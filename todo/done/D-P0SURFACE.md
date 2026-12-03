@@ -1,4 +1,4 @@
-- [ ] **INVENTORY OF CONTRACTS A-D: EVERY CELL AND ENTRY, [P] OR [A] (D-P0SURFACE).**
+- [x] **INVENTORY OF CONTRACTS A-D: EVERY CELL AND ENTRY, [P] OR [A] (D-P0SURFACE).**
       🎚️ TIER 1 — Phase 0, measurement 2.
       Page 0, the `$F368` table, the registers and memory at MSXDOS.SYS's entry and at a .COM program's entry, the
       warm-boot paths, how COMMAND.COM is loaded and reloaded, the cold/warm flag (`$F340`). Each item marked published
@@ -22,3 +22,12 @@
       ➕ 2026-12-03, the cells' meanings by their effect (our bytes written in, no value read): $D613/14 checksum start,
       $D615/16 length, $D617/18 checksum, $D619 batch active, $F23B printer echo; confirmed on HBD-F1 and NMS 8250.
       Open: $D61A, $D62F-$D63B, $DBFE-$DBFF, $F30E (DIR's date format?), $F338, how $C300 is chosen as re-entry.
+      ✅ **DONE 2026-12-03.** The inventory is the reader pages in [docs/interface/](../../docs/interface/README.md):
+      boot-in (A), the ROM surface (B: `$F37D`, the de-facto entries, what each start call does, the disk ROM's RAM
+      under DOS), the program environment (C: entry state, page 0, FCBs, the 37-byte FCB copy-back, Ctrl-C and disk
+      errors per function, `$F37D` inside DOS), the shell (D: the checksum registration, re-entry, reload from the
+      default drive, `$D61A` the warm flag, `$F338` the clock flag), with an address map; per-row state in
+      [spec-completeness.md](../../docs/spec-completeness.md). Corrections on the way: `$0005` is NOT set up at
+      MSXDOS.SYS's entry (the first run's answer was HL left by `$F37D`). Left open on the pages, none blocking the
+      build: FDEL's de-facto entry (reachable through `$F37D`), the disk ROM's RAM below drive B's FAT buffer (looks
+      like its code, not examined), R after a program's own disk error.

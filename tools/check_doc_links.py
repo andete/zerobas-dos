@@ -18,6 +18,7 @@ def main():
     files = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "*.md"], cwd=REPO,
                            capture_output=True, text=True, check=True).stdout.split()
     bad = 0
+    files = [f for f in files if os.path.exists(os.path.join(REPO, f))]     # a file moved but not yet committed
     for f in files:
         text = open(os.path.join(REPO, f)).read()
         text = re.sub(r"```.*?```", "", text, flags=re.S)          # code blocks hold no links
