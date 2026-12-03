@@ -178,8 +178,9 @@ Scripted sessions under Microsoft's MSX-DOS ([session_probe.py](../probes/dos/se
 [runs/](../probes/dos/runs/): `session_ctrl.txt`, `session_reload.txt`, `session_errors.txt`, `sessions.sh`); only the
 screen is observed `[M [session_ctrl_20261203.out](../scratchpad/session_ctrl_20261203.out),
 [session_reload_20261203.out](../scratchpad/session_reload_20261203.out),
-[session_errors_20261203.out](../scratchpad/session_errors_20261203.out)]`. The CF-3300, the VG-8020 + HBD-F1 and the NMS
-8250 show the same prompts the same number of times.
+[session_errors_20261203.out](../scratchpad/session_errors_20261203.out)]`. The table is read from the CF-3300's run.
+The VG-8020 + HBD-F1 and the NMS 8250 ran the same scripts and show the same kinds of prompts, but the per-step screen
+snapshots overlap, so their counts differ and they have not been compared step by step `[A]`.
 
 | situation | what happens |
 | --- | --- |
