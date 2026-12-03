@@ -57,6 +57,7 @@ Every address the pages name, in one list. "Who" is who provides it.
 | `$F195`, `$F1AA` (CF-3300; +1, +2 on the others) | drive A's and drive B's DPB | disk ROM | [A](boot-in.md), [B](rom-surface.md) |
 | `$F1C9` | disk-ROM RAM routine: STROUT's entry | disk ROM | [B](rom-surface.md) |
 | `$F23B`, `$F30E`, `$F338` | printer echo; date format; clock present | disk-ROM work area | [D](shell.md) |
+| `$F355`-`$F35C` (`$F357` measured) | the drive table: each drive's DPB address; `$50A9` returns the next free slot (`$F359`) | disk ROM | [B](rom-surface.md) |
 | `$F368`, `$F36B` | disk ROM into page 1; RAM back | disk ROM (RAM routines) | [B](rom-surface.md) |
 | `$F37D` | the disk ROM's BDOS entry | disk ROM | [A](boot-in.md), [B](rom-surface.md) |
 | `$F38C` | the BIOS's inter-slot call routine, used by the ROM's BDOS | BIOS | [B](rom-surface.md) |

@@ -12,6 +12,7 @@ own (the record, our FCB), cap::read gives the values, masked RAM only block has
 """
 import os
 import shutil
+import hashlib
 import signal
 import struct
 import subprocess
@@ -78,7 +79,10 @@ def run(key, sysfile, syms):
         "set throttle off",
         DC.tcl_prelude(own=[(0xC200, 0xC480, "startcall's record"), (0xC800, 0xCE3C, "startcall's code and names"),
                             (0xDC5B, 0xDC80, "startcall's FCB"), (0xD000, 0xD085, "startcall's FCBs"),
-                            (0xD400, 0xD480, "startcall's DTA")]),
+                            (0xD400, 0xD480, "startcall's DTA"),
+                            # ruling 2026-12-03 ("yes"): read at the end, summarised below unless sparse
+                            (0xDD00, 0xDF98, "ruling 2026-12-03: below drive B's FAT buffer"),
+                            (0xF356, 0xF35E, "ruling 2026-12-03: $50A9's HL")]),
         f"proc say {{s}} {{ set f [open {{{out}}} a]; puts $f $s; close $f }}",
         "proc pre {} { cap::snap s 0 0x10000 }",
         "proc post {} {",
@@ -98,7 +102,8 @@ def run(key, sysfile, syms):
         f"debug set_bp {syms['pre']} {{{ours}}} pre",
         f"debug set_bp {syms['post']} {{{ours}}} post",
         "set ::last -1; set ::same 0; set ::polls 0",
-        "proc dump {why} { say \"WHY $why\"; say \"REC [cap::read 0xC200 0x280]\"; say \"SCREEN [cap::screen]\"; exit }",
+        "proc dump {why} { say \"WHY $why\"; say \"REC [cap::read 0xC200 0x280]\"; "
+        "say \"RULED [cap::read 0xDD00 0x298]\"; say \"RULED2 [cap::read 0xF356 8]\"; say \"SCREEN [cap::screen]\"; exit }",
         "proc poll {} {",
         "  incr ::polls",
         "  if {[cap::word 0xC200] eq 21587 && [cap::byte 0xC205] == 1} { dump done; return }",
@@ -123,7 +128,7 @@ def run(key, sysfile, syms):
         os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
     if not os.path.exists(out):
         return None, ["NO OUTPUT; openMSX said: " + proc.stderr.read().decode(errors="replace")[-400:]]
-    return open(out).read().splitlines(), []
+    return open(out).read().splitlines(), bytes(img)
 
 
 def split_ours(txt):
@@ -158,7 +163,8 @@ def main():
     sysfile, syms, n = build()
     print(f"stand-in MSXDOS.SYS {len(sysfile)} bytes; our code at $C800-${0xC800 + n - 1:04X}")
     for key in keys:
-        lines, err = run(key, sysfile, syms)
+        lines, img = run(key, sysfile, syms)
+        err = img if lines is None else []
         print(f"\n===== {key}")
         if lines is None:
             print("   " + err[0])
@@ -166,7 +172,7 @@ def main():
         kv = {}
         for l in lines:
             k = l.split(" ", 1)[0]
-            if k in ("WHY", "REC", "SCREEN"):
+            if k in ("WHY", "REC", "SCREEN", "RULED", "RULED2"):
                 kv[k] = l.split(" ", 1)[1] if " " in l else ""
         print(f"   end: {kv.get('WHY')}")
         seg = [s for s in DC.segments(kv.get("REC", "")) if s["kind"] == "D"]
@@ -207,6 +213,35 @@ def main():
                 for s in DC.segments(rd):
                     if s["kind"] == "D" and not any(a <= s["addr"] < e for a, e, _ in OURS[3:5]):
                         print(f"      value ${s['addr']:04X}: {s['data'].hex()}")
+        # ruling 2026-12-03: the area below drive B's FAT buffer as a zero map (bytes only when sparse), $F359 as data
+        ar = [s0 for s0 in DC.segments(kv.get("RULED", "")) if s0["kind"] == "D"]
+        if ar:
+            data, base = ar[0]["data"], ar[0]["addr"]
+            hl = struct.unpack_from("<H", rec, 16 + 8)[0]
+            fatb = struct.unpack_from("<H", rec, 16 + RLEN * 29 + 12)[0] - 1   # step 30's IY, minus its flag byte
+            lo, hi = hl - base, fatb - base
+            seg = data[lo:hi]
+            nz = [i for i, b in enumerate(seg) if b]
+            print(f"   ruled area ${hl:04X}-${fatb - 1:04X} ({len(seg)} bytes): {len(nz)} non-zero")
+            print("      zero map, 16 bytes per mark (. all zero, # some non-zero): " +
+                  "".join("#" if any(seg[i:i + 16]) else "." for i in range(0, len(seg), 16)))
+            vals = {}
+            for b0 in seg:
+                vals[b0] = vals.get(b0, 0) + 1
+            top = sorted(vals.items(), key=lambda kv0: -kv0[1])[:2]
+            print(f"      {len(vals)} distinct byte values; the most common: " +
+                  ", ".join(f"{v:02X} x {n}" for v, n in top))
+            # is it a copy of a disk sector? hashes compared here, only the answer printed
+            secs = {hashlib.sha256(img[o:o + 512]).digest(): o // 512 for o in range(0, len(img), 512) if any(img[o:o + 512])}
+            hits = sorted({(i, secs[h]) for i in range(0, len(seg) - 511)
+                           for h in [hashlib.sha256(seg[i:i + 512]).digest()] if h in secs})
+            print("      a 512-byte window equal to a sector of the boot disk: " +
+                  (", ".join(f"${hl + i:04X} = sector {n}" for i, n in hits[:4]) if hits else "none"))
+            if 0 < len(nz) <= 32:
+                print("      non-zero bytes: " + ", ".join(f"${hl + i:04X}={seg[i]:02X}" for i in nz))
+        r2 = [s0 for s0 in DC.segments(kv.get("RULED2", "")) if s0["kind"] == "D"]
+        if r2:
+            print(f"   $F356-$F35D: {r2[0]['data'].hex(' ')} ($F359 = {r2[0]['data'][3]:02X}, word {struct.unpack_from('<H', r2[0]['data'], 3)[0]:04X})")
         svc = {}
         for l in lines:
             if l.startswith("SVC "):

@@ -172,6 +172,8 @@ stand-in MSXDOS.SYS 2174 bytes; our code at $C800-$CE2D
       changed outside our areas (2012 bytes): $DF93-$E593 (1483 of 1537), $EF95-$F194 (504 of 512), $F1BF-$F1C5 (4 of 7), $F246-$F246, $F2E1-$F2E1, $F306-$F306, $F33F-$F33F, $F3DC-$F3DC, $F3F8-$F3FA (2 of 3), $FBCC-$FBCC, $FBF0-$FBF0, $FC18-$FC1F, $FC9E-$FCA3 (4 of 6); in ours: 152 bytes
       value $CE22: 04
       value $CE25: 00020002c9026e01
+      value $DF93: 00f9
+      value $DF97: 03
       value $F3DC: 04
       value $F3F8: f1
       value $F3FA: f1
@@ -190,6 +192,11 @@ stand-in MSXDOS.SYS 2174 bytes; our code at $C800-$CE2D
       value $FBF1: 78
       value $FC9E: da
       value $FCA2: 26
+   ruled area $DD0E-$DF92 (645 bytes): 624 non-zero
+      zero map, 16 bytes per mark (. all zero, # some non-zero): #########################################
+      120 distinct byte values; the most common: FF x 115, CD x 31
+      a 512-byte window equal to a sector of the boot disk: none
+   $F356-$F35D: f1 aa f1 00 00 00 00 00 ($F359 = 00, word 0000)
    the ROM's calls into our page-0 services, per step (count x kind slot target):
       3: 1 x CALSLT 00 0038, 1 x CALSLT 87 4013, 1 x INT
       5: 1 x ENASLT 83 page1
@@ -386,6 +393,7 @@ stand-in MSXDOS.SYS 2174 bytes; our code at $C800-$CE2D
       changed outside our areas (1030 bytes): $DF94-$E593 (1006 of 1536), $F1C6-$F1C6, $F246-$F246, $F2E1-$F2E1, $F306-$F306, $F33F-$F33F, $F3DC-$F3DC, $F3F6-$F3FA (4 of 5), $FBCC-$FBCC, $FBF0-$FBF0, $FC18-$FC1F, $FC9E-$FCA3 (4 of 6); in ours: 156 bytes
       value $CE22: 6c
       value $CE25: 00020002c9026e01
+      value $DF94: 00f9
       value $F3DC: 04
       value $F3F6: 010cf1
       value $F3FA: f1
@@ -401,6 +409,11 @@ stand-in MSXDOS.SYS 2174 bytes; our code at $C800-$CE2D
       value $F3F6: 030a
       value $FC9E: 1a
       value $FCA2: e6
+   ruled area $DD08-$DF93 (652 bytes): 575 non-zero
+      zero map, 16 bytes per mark (. all zero, # some non-zero): #########################################
+      130 distinct byte values; the most common: 00 x 77, FF x 58
+      a 512-byte window equal to a sector of the boot disk: none
+   $F356-$F35D: f1 ab f1 00 00 00 00 00 ($F359 = 00, word 0000)
    the ROM's calls into our page-0 services, per step (count x kind slot target):
       3: 1 x CALSLT 00 0038, 1 x CALSLT 81 4013, 1 x INT
       5: 1 x ENASLT 03 page1
@@ -558,7 +571,7 @@ stand-in MSXDOS.SYS 2174 bytes; our code at $C800-$CE2D
       value $CE22: 4c
       value $CE27: faff7fd0
       value $CE2C: ff00
-      value $D074: 835d5276402b
+      value $D074: 835d997d402b
       value $F3F7: 02
       value $FC9E: 6a
       value $FCA2: 96
@@ -569,7 +582,7 @@ stand-in MSXDOS.SYS 2174 bytes; our code at $C800-$CE2D
       value $CE27: 01000000
       value $CE2C: 008f
       value $D070: 80
-      value $D076: 53
+      value $D076: 9a
       value $D078: 00
       value $D07A: 50015001
       value $D080: 01
@@ -590,6 +603,7 @@ stand-in MSXDOS.SYS 2174 bytes; our code at $C800-$CE2D
       changed outside our areas (1532 bytes): $DF95-$E594 (1010 of 1536), $EF97-$F196 (497 of 512), $F1C1-$F1C7 (3 of 7), $F246-$F246, $F2E1-$F2E1, $F306-$F306, $F33F-$F33F, $F3DC-$F3DC, $F3F7-$F3FA (3 of 4), $FBCC-$FBCC, $FBF0-$FBF0, $FC18-$FC1F, $FC9E-$FCA3 (4 of 6); in ours: 153 bytes
       value $CE22: 75
       value $CE25: 00020002c9026e01
+      value $DF95: 00f9ff
       value $F3DC: 04
       value $F3F7: 19f1
       value $F3FA: f1
@@ -608,6 +622,11 @@ stand-in MSXDOS.SYS 2174 bytes; our code at $C800-$CE2D
       value $FBF1: 78
       value $FC9E: 98
       value $FCA2: 68
+   ruled area $DD09-$DF94 (652 bytes): 577 non-zero
+      zero map, 16 bytes per mark (. all zero, # some non-zero): #########################################
+      128 distinct byte values; the most common: 00 x 75, FF x 61
+      a 512-byte window equal to a sector of the boot disk: none
+   $F356-$F35D: f1 ac f1 00 00 00 00 00 ($F359 = 00, word 0000)
    the ROM's calls into our page-0 services, per step (count x kind slot target):
       3: 1 x CALSLT 00 0038, 1 x CALSLT 8F 4013, 1 x INT
       5: 1 x ENASLT 8B page1

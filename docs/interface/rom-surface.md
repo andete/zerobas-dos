@@ -117,7 +117,7 @@ every call the ROM made into our page-0 services `[M [startcall_20261203.out](..
 | entry | inputs (Microsoft's) | what it does | |
 | --- | --- | --- | --- |
 | `$4030` | BC = `$0980`, HL = `$F1C9` | returns **HL = a fixed address per machine**: `$DD0E` CF-3300, `$DD08` VG-8020 + HBD-F1, `$DD09` NMS 8250, the same with BC = `$0100` / `$1234` and HL = `$E000`; A, BC, F come back as given, DE = 0; changes no RAM in pages 0, 2, 3; calls no page-0 service. **It lies at or below every RAM address the disk ROM writes** (table below), and Microsoft's resident part ends below it (`$DC80`): the bottom of the disk ROM's RAM under DOS `[M]` `[A: that this is its meaning]` | `[M]` |
-| `$50A9` | HL = `$D606`, DE = `$DC80` | returns **DE = IX = drive B's DPB** (`$F1AA` / `$F1AB` / `$F1AC`: the IX that ALLOC returns for drive B; drive A's is the boot's IX, 21 bytes lower, the size of the published DPB `[P MSX2 TH ch.3]`) and HL = `$F359` on all three, A = 0, Z set, whatever HL and DE are; changes no RAM; no page-0 service. Microsoft's code passes that IX on to FOPEN next. `$F359` was never written by any call below `[A: what it is]` | `[M]` |
+| `$50A9` | HL = `$D606`, DE = `$DC80` | returns **DE = IX = drive B's DPB** (`$F1AA` / `$F1AB` / `$F1AC`: the IX that ALLOC returns for drive B; drive A's is the boot's IX, 21 bytes lower, the size of the published DPB `[P MSX2 TH ch.3]`) and HL = `$F359` on all three, A = 0, Z set, whatever HL and DE are; changes no RAM; no page-0 service. Microsoft's code passes that IX on to FOPEN next. **HL = `$F359` is the next free slot of the drive table**: read under the 2026-12-03 ruling, `$F357`-`$F358` hold drive B's DPB address (`$F1AA` / `$F1AB` / `$F1AC`) and `$F359`-`$F35A` hold `0000` (no drive C on these one-drive machines) `[M [startcall_20261203.out](../../scratchpad/startcall_20261203.out)]`; that drive A's address sits at `$F355` follows the pattern, not read `[A]` | `[M]` |
 | `$4462` | HL = `$CE3C`, DE = an FCB, IX = `$F1AA` | FOPEN: A = 00h; the FCB gets COMMAND.COM's size (`$1980`), date, time and directory fields; the name is also written to `$F2B9`-`$F2C3`; calls DSKCHG (`$4013`) in the disk ROM's slot through CALSLT; interrupts come back **on** | `[M]` |
 | `$5604` | HL = `$DC5C`, DE = `$F2B9` | **copies 11 bytes from (HL) to (DE), upper-casing letters** (`abcdefghtxt` → `ABCDEFGHTXT`; `?` copied as is; the byte after the 11 untouched); returns HL + 11, DE + 11, BC = `$0300`; one disk-ROM work cell (`$F30C`) changed in some cases. Microsoft's call copies the FCB's name to `$F2B9` | `[M]` |
 | `$402D` | HL = `$0100` | **does not jump to HL**: returns **A = the disk ROM's slot ID** (87h / 81h / 8Fh), C = 80h + the disk ROM's primary slot, HL = that primary slot's SLTTBL entry (`$FCC5` + slot `[P MSX2 TH appendix 4]`: `$FCC8` / `$FCC6` / `$FCC8`), B = DE = 0; the same with HL = any address; no RAM, no page-0 service | `[M]` |
@@ -140,8 +140,13 @@ waits with CHGET, after KILBUF and GETDPB `$4016`) `[M [startcall_20261203.out](
 | cells written up to | `$F33F` | `$F33F` | `$F33F` |
 
 Each FAT buffer is 1,536 bytes (3 sectors) plus the byte below it. Above the DPBs the cells are the same addresses on all
-three; below them the layout moves with each ROM's DPB address `[M]`. What the 645-652 bytes between `$4030`'s HL and
-drive B's FAT buffer hold is open `[A]`.
+three; below them the layout moves with each ROM's DPB address `[M]`.
+
+The 645-652 bytes between `$4030`'s HL and drive B's FAT buffer, read under the 2026-12-03 ruling as statistics only:
+575-624 non-zero bytes, 120-130 distinct values, no 512-byte window equal to a sector of the boot disk -- neither
+power-on fill nor a sector buffer, and nothing measured writes there after boot `[M [startcall_20261203.out](../../scratchpad/startcall_20261203.out)]`. The pattern fits code
+the disk ROM puts in RAM at its start; it was not examined further (clean-room rule). For our MSXDOS.SYS it is enough
+that everything from `$4030`'s HL up belongs to the disk ROM `[A]`.
 
 So the de-facto start calls are small: two that hand back addresses (`$4030`: the bottom of the disk ROM's RAM;
 `$50A9`: drive B's DPB), one that finds the disk
@@ -152,8 +157,7 @@ answered by these calls' effects on RAM either.
 
 ## Open
 
-- What lies between `$4030`'s HL and drive B's FAT buffer (645-652 bytes no call measured writes), and what `$50A9`'s
-  HL = `$F359` points at `[A]`.
+- Whether the area below drive B's FAT buffer is the disk ROM's RAM code (not examined, by the clean-room rule) `[A]`.
 - `$5604`'s work cell `$F30C`, and its A result (41h / 61h) `[A]`.
 - FDEL's entry `[A]`. (The FCB copy at `$DA40` goes back whole, 37 bytes, after every FCB function: [program-environment.md](program-environment.md).)
 - The CF-3300's page-0 sector buffer under route 1 ([phase0-f37d.md](../phase0-f37d.md) rules 12, 16-18) `[A]`.
