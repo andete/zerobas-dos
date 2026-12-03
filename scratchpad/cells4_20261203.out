@@ -1,0 +1,236 @@
+######## G0-none (CF): 
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+######## G1-f338-00 (CF): --poke open:F338=00
+   POKE open F338 00
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+######## G0-none (M2): 
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+-- PHASE tiny
+   |  A>
+   |  A>TINY
+   |  T
+   |  A>.
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AC IY=DA40 SP=DC00
+-- PHASE dir
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+-- PHASE clobber
+   |        43 files   373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F197 IY=DC5B SP=DC00
+-- PHASE after
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+######## G2-f338-01 (M2): --poke open:F338=01
+   POKE open F338 01
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+-- PHASE tiny
+   |  A>
+   |  A>TINY
+   |  T
+   |  A>.
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AC IY=DA40 SP=DC00
+-- PHASE dir
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+-- PHASE clobber
+   |        43 files   373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F197 IY=DC5B SP=DC00
+-- PHASE after
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+######## G3-f338-00 (M2): --poke open:F338=00
+   POKE open F338 00
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun  1-01-1984
+   |  Enter new date: .
+-- PHASE date
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |
+   |  A>.
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AC IY=DA40 SP=DC00
+-- PHASE dir
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+-- PHASE clobber
+   |        43 files   373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F197 IY=DC5B SP=DC00
+-- PHASE after
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+######## D3-d61a-00 (CF): --poke tiny:D61A=00
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   POKE tiny D61A 00
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+-- PHASE clobber
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+-- PHASE after
+   |  Enter new date: DIR
+   |
+   |  Invalid date
+   |  Enter new date: .
+######## D4-d61a-batch (CF): --file TEST.BAT=TINY\r\nTINY\r\n --poke tiny:D61A=00 --cmd tiny=TEST
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   POKE tiny D61A 00
+-- PHASE tiny
+   |  A>TEST
+   |
+   |  A>TINY
+   |  .
+-- PHASE dir
+   |  A>I
+   |  Bad command or file name
+   |
+   |  A>.
+   IN C300 x2 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+-- PHASE clobber
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+-- PHASE after
+   |  Enter new date: DIR
+   |
+   |  Invalid date
+   |  Enter new date: .

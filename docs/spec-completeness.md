@@ -30,14 +30,14 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | S7 | `$0005`: how MSXDOS.SYS dispatches each function to the ROMs | M: `$F368`, the ROM BDOS entry per function (39 of 41, three vendors identical), registers (FCB copied to `$DA40`), `$F36B` / open: STROUT, FDEL (the FCB copy-back: M, 37 bytes, [program-environment.md](interface/program-environment.md)) | phase0-surface |
 | S8 | warm boot `$0000`: the checksum check, re-entry or reload | M (range from `$D613`-`$D618`; re-entry at the registered start; reload entered at `$0100` with BC = HL = the file's length) | phase0-surface D |
 | S9 | the checksum algorithm | M (16-bit sum of little-endian words; the length in words) | phase0-surface D |
-| S10 | reload: which file, from which drive, the prompt when absent | M (prompt, keys, recovery) | phase0-surface sessions |
+| S10 | reload: which file, from which drive, the prompt when absent | M (prompt, keys, recovery; the default drive) | phase0-surface sessions |
 | S11 | Ctrl-C / Ctrl-S / Ctrl-P / Ctrl-N during console calls | M (DIR, PAUSE, Ctrl-P) / open (mid-TYPE, in a batch, from a program's own console calls) | session scripts |
 | S12 | function 00h, and a program's RET | M (both: the warm boot, back at `A>`) | phase0-surface |
 | S13 | disk errors: the Abort / Retry / Ignore prompt, keys, what each returns | M (Not ready: A, R, I) / open (write errors; what a program's BDOS call returns after I or A) | session scripts; a .COM |
 | S14 | the interrupt handler at `$0038` and the slot routines `$000C`-`$0030` under DOS | M (slot routines); `$0038` hands interrupts to the BIOS (bdosmap: `$0038` calls in every row) | phase0-surface |
 | S15 | the BIOS jump table MSXDOS.SYS keeps for CP/M ("BIOS ... not normally used") | P (exists) / open (where, which entries) | look for it by behaviour only if a corpus program uses it (D-P0CORPUS) |
 | S16 | `$F37D` after MSXDOS.SYS's start | open | the same table through `$F37D` from a .COM |
-| S17 | the cells MSXDOS.SYS keeps for COMMAND.COM | M (`$D613`-`$D619`, the batch block `$D61B`-`$D658` with its FCB at `$D62F`) / open (`$D61A`) | phase0-surface D |
+| S17 | the cells MSXDOS.SYS keeps for COMMAND.COM | M (`$D613`-`$D619`, `$D61A` the warm flag, the batch block `$D61B`-`$D658` with its FCB at `$D62F`; `$F338` the clock flag) | phase0-surface D |
 
 ## COMMAND.COM
 

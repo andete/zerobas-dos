@@ -46,4 +46,4 @@ the VG-8020 + HBD-F1 set 3 March for both `[M]`; the cause is open `[A]`.
 
 - The NMS 8250's `3/3/85` → 3 January; date format 2 (no machine measured has it) `[A]`.
 - Whether `DATE` on the NMS 8250 writes the clock chip or only DOS's date `[A]`.
-- What decides the cold-start date prompt: the clock's presence, a cell, or MSXDOS.SYS `[A]`.
+- (Settled: the cold-start date prompt follows `$F338`, the clock flag: [shell.md](../interface/shell.md).)

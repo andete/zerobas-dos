@@ -1,0 +1,16 @@
+# contract D: which drive COMMAND.COM is reloaded from when the default drive is B: on a one-drive machine
+# (prediction: the default drive -- "Insert diskette for drive B:" before the reload; A:TINY, which leaves
+# COMMAND.COM intact, asks for no disk)
+F:CLOBBER.COM=2100003911C0FF19110002B7ED52444D2100023600545D130BEDB0C9
+F:TINY.COM=1E540E02CD0500C9
+Q:B:
+Q:A:TINY
+S:
+Q:A:CLOBBER
+S:
+K:x
+S:
+Q:A:
+S:
+K:x
+S:

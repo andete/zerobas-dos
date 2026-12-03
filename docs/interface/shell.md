@@ -50,6 +50,7 @@ COMMAND.COM writes these three words at its start and again after every reload `
 | the check | MSXDOS.SYS sums the registered area (for 1.08 it reads `$C300`-`$D345`) | `[P 1.3]` `[M]` |
 | passing | MSXDOS.SYS enters the registered start (`$C300`) with HL = that start, SP = `$DC00` | `[M commandcom, cells3, regshell]` |
 | failing | COMMAND.COM is loaded again and entered at `$0100` with **BC = HL = its length** (as MSXDOS.SYS's own entry) | `[M regshell_words]` |
+| which drive the reload reads | **the default drive**: with `B>` current on a one-drive machine, `A:CLOBBER` (run from A:) is followed by "Insert diskette for drive B:", then the reload and `B>`; `A:TINY`, which leaves COMMAND.COM intact, asks for no disk | `[M [cmd_reload_drive_20261203.out](../../scratchpad/cmd_reload_drive_20261203.out)]` |
 | no COMMAND.COM on the disk | "Insert DOS disk in default drive" / "and strike any key when ready"; a key with it still missing asks again; with it present, a key reloads it and returns to `A>` | `[P 1.3]` `[M session_reload]` |
 
 The Handbook's prompt reads "INSERT A DISKETTE"; the wording is free, the keys and the result are not (ruling
@@ -60,7 +61,7 @@ The Handbook's prompt reads "INSERT A DISKETTE"; the wording is free, the keys a
 | cell | meaning | | |
 | --- | --- | --- | --- |
 | `$D619` | **a batch file is running**: FFh written makes the next prompt "Insert disk with batch file / and strike any key when ready" | read every command | `[M cells]` |
-| `$D61A` | written at COMMAND.COM's start, read every command; FFh or 01 written showed no effect | | `[A]` |
+| `$D61A` | **COMMAND.COM's warm flag**: written non-zero at its first start; when MSXDOS.SYS reloads it (entry at `$0100`) and the cell reads 00h, COMMAND.COM starts as at power-on -- banner, date prompt -- instead of going straight to the prompt. 00h written before TINY: TINY and DIR re-enter normally, the reload after CLOBBER shows "COMMAND version 1.08" and the date prompt; 01h / FFh: no change | read every command | `[M [cells4_20261203.out](../../scratchpad/cells4_20261203.out)]` |
 | `$D61B`-`$D658` | the running batch file's state; all of it written when a batch starts | | `[M cells3]` |
 | `$D62F`-`$D63B` | **the running batch file's FCB**: `TEST    BAT` written there with `$D619` = FFh, then `REM`: TEST.BAT's next line runs. It is not the reload's file name | | `[M cells3]` |
 | `$DBFE`-`$DBFF` | COMMAND.COM's stack (it is entered with SP = `$DC00`) | | `[M cells3]` |
@@ -71,7 +72,7 @@ Disk-ROM work-area cells COMMAND.COM uses `[M commandcom, cells3]`:
 | --- | --- | --- |
 | `$F23B` | printer echo (Ctrl-P): 01 written, output waits for a printer; read and written every command | `[M]` |
 | `$F30E` | the date format: 0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY (DIR, DATE; [DATE.md](../command/DATE.md)) | `[M]` |
-| `$F338` | 01 before COMMAND.COM starts; nothing visible | `[A]` |
+| `$F338` | **the clock flag**: non-zero, COMMAND.COM skips the cold-start date prompt. The NMS 8250 (clock) with 00h written at COMMAND.COM's start asks the date and shows DOS's own date (`Sun  1-01-1984`), not the clock's; 01h there, or 00h on the CF-3300 (no clock), changes nothing | `[M [cells4_20261203.out](../../scratchpad/cells4_20261203.out)]` |
 
 Published cells it reads: `$0007`, `$005C`-`$005D`, `$0081`; `$F3B0` LINLEN, `$F3DD` CSRX `[M]` `[P MSX2 TH appendix 4]`.
 DIR's layout follows the screen width ([DIR.md](../command/DIR.md)), likely read from LINLEN `[A]`. It writes `$005C`-`$007C` and
@@ -84,7 +85,7 @@ DIR's layout follows the screen width ([DIR.md](../command/DIR.md)), likely read
 | MSXDOS.SYS prints the banner ("MSX-DOS version 1.03", "Copyright 1984 by Microsoft") before COMMAND.COM starts | 53 characters through the ROM's DIRIO | `[M msxstart]` |
 | COMMAND.COM prints "COMMAND version 1.08" | | `[M]` |
 | AUTOEXEC.BAT on the disk: run as a batch file, in place of the date prompt | first boot only | `[P 1.3]` `[M]` |
-| no AUTOEXEC.BAT, no clock (CF-3300, VG-8020 + HBD-F1): the date prompt; with a clock (NMS 8250): none | | `[M]` |
+| no AUTOEXEC.BAT: the date prompt unless `$F338` is non-zero (the NMS 8250, which has a clock) | | `[M]` |
 
 ### Mixing the two
 
@@ -97,10 +98,9 @@ DIR's layout follows the screen width ([DIR.md](../command/DIR.md)), likely read
 
 ## Open
 
-- `$D61A`, `$F338`; the batch block's layout beyond the FCB `[A]`.
-- The cold / warm flag (spec-plan's `$F340`) and what triggers AUTOEXEC.BAT `[A]`.
-- What decides the date prompt at a cold start: the clock, a cell, or MSXDOS.SYS `[A]`.
-- Which drive the reload reads, and the search when the default drive changed `[A]`.
+- The batch block's layout beyond the FCB; `$D61A` = 00h during a batch file (that run's keys were mistimed) `[A]`.
+- Who sets `$F338` (the disk ROM at its start, from the clock's presence?) and `$D61A` = 00h at power-on (MSXDOS.SYS,
+  so our MSXDOS.SYS must clear it) `[A]`; whether AUTOEXEC.BAT also follows `$D61A` `[A]`.
 
 ## Related
 
