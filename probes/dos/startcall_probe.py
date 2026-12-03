@@ -159,7 +159,12 @@ def fmt_ranges(rs):
 
 
 def main():
-    keys = sys.argv[1:] or ["CF"]
+    args = sys.argv[1:]
+    if "--zb" in args:                        # ZB: a zerobas machine of our own (probes/dos/zb_machine.py)
+        i = args.index("--zb")
+        MACHINES["ZB"] = ["-machine", args[i + 1]]
+        del args[i:i + 2]
+    keys = args or ["CF"]
     sysfile, syms, n = build()
     print(f"stand-in MSXDOS.SYS {len(sysfile)} bytes; our code at $C800-${0xC800 + n - 1:04X}")
     for key in keys:
