@@ -217,6 +217,56 @@ def pair_checks():
     return res
 
 
+def changed_run(variant=None, slots=("3 0",) * 4):
+    """One stub machine: snapshot $0000-$FFFF, then bytes change at $0040 (page 0), $5000 (page 1), $D800-$D807 (a MARK
+    in masked RAM), $F3B0 (readable), $FDA0 (CODE) and $FFFF; returns cap::changed's output."""
+    m = base_mem(3)
+    pre = DC.tcl_prelude(salt="t")
+    if variant == "leaky":      # a cap::changed that also hands out the new bytes: the check must catch it
+        pre += ("rename cap::changed cap::_changed0\n"
+                "proc cap::changed {n} { set r [cap::_changed0 $n]; binary scan [debug read_block memory 0xD800 8] H* h;"
+                " return [list $r $h] }\n")
+    if variant == "noslot":     # a cap::changed that ignores which pages show RAM
+        pre += "proc cap::_slots {} { variable ramp {1 1 1 1} }\nproc cap::_ram {p} { return 1 }\n"
+    body = "\n".join([
+        "proc poke {a v} { set ::mem [string replace $::mem $a $a [binary format c $v]] }",
+        "cap::snap all 0 0x10000",
+        "poke 0x0040 [expr {([debug read memory 0x0040] + 1) & 255}]",
+        "poke 0x5000 [expr {([debug read memory 0x5000] + 1) & 255}]",
+        *[f"poke {0xD800 + i} {MARK[i]}" for i in range(8)],
+        "poke 0xF3B0 [expr {([debug read memory 0xF3B0] + 1) & 255}]",
+        "poke 0xFDA0 [expr {([debug read memory 0xFDA0] + 1) & 255}]",
+        "poke 0xFFFF [expr {([debug read memory 0xFFFF] + 1) & 255}]",
+        "puts [cap::changed all]", ""])
+    return run_tcl(stubs(bytes(m).hex(), slots) + pre + body).strip(), m
+
+
+def changed_checks():
+    """cap::changed: address ranges only, RAM pages only, never $FFFF; each with a control."""
+    res = []
+    out, m = changed_run()
+    want = [(0x0040, 0x0041), (0x5000, 0x5001)] + \
+        [(a, a + 1) for a in range(0xD800, 0xD808)] + [(0xF3B0, 0xF3B1), (0xFDA0, 0xFDA1)]
+
+    def ranges(txt):
+        got = []
+        for tok in txt.replace("{", " ").replace("}", " ").split():
+            got.append(int(tok))
+        return [(got[i], got[i + 1]) for i in range(0, len(got), 2)]
+
+    def covered(rs):
+        return {a for s, e in rs for a in range(s, e)}
+    want_set = {a for s, e in want for a in range(s, e) if not (0xD800 <= a < 0xD808 and m[a] == MARK[a - 0xD800])}
+    ok = covered(ranges(out)) == want_set and MARK.hex() not in out
+    ctl, _ = changed_run("leaky")
+    res.append(("changed: addresses only, every RAM change, never $FFFF", ok and MARK.hex() in ctl))
+    out_rom, _ = changed_run(slots=("3 0", "0 0", "3 0", "3 0"))      # page 1 shows a ROM
+    ok_rom = 0x5000 not in covered(ranges(out_rom)) and 0x0040 in covered(ranges(out_rom))
+    ctl_rom, _ = changed_run("noslot", slots=("3 0", "0 0", "3 0", "3 0"))
+    res.append(("changed: a page showing a ROM is never reported", ok_rom and 0x5000 in covered(ranges(ctl_rom))))
+    return res
+
+
 def disk_checks():
     """dos_capture.disk_contents on a synthetic FAT12 image: MSXDOS.SYS's bytes are never returned even when
     named own; an own file's bytes are; image_diff counts without bytes."""
@@ -254,7 +304,7 @@ def main():
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'}  {fn.__name__:34s} check={'ok' if got else 'FALSE'}  "
               f"control={'FALSE (as it must)' if not ctl else 'ok -- the check cannot fail'}")
-    for name, ok in pair_checks() + disk_checks():
+    for name, ok in pair_checks() + changed_checks() + disk_checks():
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'}  disk: {name}")
     print(f"\n{'ALL PASS' if not bad else f'{bad} FAILED'}")

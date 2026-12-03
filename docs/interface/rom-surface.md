@@ -100,10 +100,37 @@ registers `[M msxstart]`:
 The BIOS's `$0038` / `$0030` are reached by interrupts in between; they lead to each ROM's own timer routine, whose
 address differs per ROM and which Microsoft's code does not call `[M]`.
 
+### Route 2: what each start call does, measured by calling it
+
+Our stand-in MSXDOS.SYS ([startcall.asm](../../probes/dos/startcall.asm) + [startcall_probe.py](../../probes/dos/startcall_probe.py),
+driver [runs/startcall.sh](../../probes/dos/runs/startcall.sh)) is started by the boot as Microsoft's would be, installs
+**our** page-0 services (CALLF, CALSLT, ENASLT, `$0038` to the BIOS) and no `$0005`, and calls each entry with
+Microsoft's registers, then with other inputs on buffers of ours. Per call it records the registers and slots after,
+**the RAM addresses the call changed** (pages showing RAM before and after; addresses only, ruling 2026-12-03), and
+every call the ROM made into our page-0 services `[M [startcall_20261203.out](../../scratchpad/startcall_20261203.out)]`.
+
+| entry | inputs (Microsoft's) | what it does | |
+| --- | --- | --- | --- |
+| `$4030` | BC = `$0980`, HL = `$F1C9` | returns **HL = a fixed address per machine**: `$DD0E` CF-3300, `$DD08` VG-8020 + HBD-F1, `$DD09` NMS 8250, the same with BC = `$0100` / `$1234` and HL = `$E000`; A, BC, F come back as given, DE = 0; changes no RAM in pages 0, 2, 3; calls no page-0 service. What the address is: open | `[M]` |
+| `$50A9` | HL = `$D606`, DE = `$DC80` | returns **DE = IX = the entry IX + 15h** (`$F1AA` / `$F1AB` / `$F1AC`) and HL = `$F359` on all three, A = 0, Z set, whatever HL and DE are; changes no RAM; no page-0 service. Microsoft's code passes that IX on to FOPEN next | `[M]` |
+| `$4462` | HL = `$CE3C`, DE = an FCB, IX = `$F1AA` | FOPEN: A = 00h; the FCB gets COMMAND.COM's size (`$1980`), date, time and directory fields; the name is also written to `$F2B9`-`$F2C3`; calls DSKCHG (`$4013`) in the disk ROM's slot through CALSLT; interrupts come back **on** | `[M]` |
+| `$5604` | HL = `$DC5C`, DE = `$F2B9` | **copies 11 bytes from (HL) to (DE), upper-casing letters** (`abcdefghtxt` → `ABCDEFGHTXT`; `?` copied as is; the byte after the 11 untouched); returns HL + 11, DE + 11, BC = `$0300`; one disk-ROM work cell (`$F30C`) changed in some cases. Microsoft's call copies the FCB's name to `$F2B9` | `[M]` |
+| `$402D` | HL = `$0100` | **does not jump to HL**: returns **A = the disk ROM's slot ID** (87h / 81h / 8Fh), C = 80h + the disk ROM's primary slot, HL = that primary slot's SLTTBL entry (`$FCC5` + slot `[P MSX2 TH appendix 4]`: `$FCC8` / `$FCC6` / `$FCC8`), B = DE = 0; the same with HL = any address; no RAM, no page-0 service | `[M]` |
+| `$F36B` | | page 1 to **page 3's RAM slot**, by calling page-0 **ENASLT** (`$0024`) with that slot (83h / 03h / 8Bh), H = page 1; registers kept | `[M]` |
+| `$F368` | | page 1 to **the disk ROM**, by calling page-0 ENASLT with its slot (87h / 81h / 8Fh) | `[M]` |
+
+So the de-facto start calls are small: two that hand back fixed addresses (`$4030`, `$50A9`), one that finds the disk
+ROM's slot (`$402D`), a name copy (`$5604`), FOPEN, and two page-1 switches that **need a working page-0 ENASLT**.
+None of `$4030`, `$50A9`, `$402D` changes RAM in pages 0, 2, 3 when called like this; page 1 shows the ROM throughout,
+so a write there would not be seen `[A]`. The CF-3300's page-0 sector buffer question (rule 18) is therefore not
+answered by these calls' effects on RAM either.
+
 ## Open
 
-- What `$4030`, `$50A9`, `$5604` and `$402D` do, and `$F368` / `$F36B`'s exact effects: call each from our stand-in
-  `[A]` (completeness map S4).
+- What `$4030`'s returned address is (`$DD0E` / `$DD08` / `$DD09`) and what `$50A9`'s HL = `$F359` points at; which
+  of the de-facto entries need which page-0 service beyond those seen here (CALSLT for DSKCHG, ENASLT for page 1)
+  `[A]`.
+- `$5604`'s work cell `$F30C`, and its A result (41h / 61h) `[A]`.
 - FDEL's entry; when the FCB copy at `$DA40` goes back to the caller `[A]`.
 - `$F37D` after MSXDOS.SYS's start (completeness map S16) `[A]`.
 - The CF-3300's page-0 sector buffer under route 1 ([phase0-f37d.md](../phase0-f37d.md) rules 12, 16-18) `[A]`.

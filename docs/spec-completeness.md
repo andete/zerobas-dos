@@ -24,7 +24,7 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | S1 | entered at `$0100`; entry registers, slots, interrupts | M | phase0-surface A |
 | S2 | the ROM's environment at entry (RDSLT and `$F37D` answer; `$0005` is not set up: zeros) | M | phase0-surface A |
 | S3 | the de-facto disk-ROM calls at its start, in order, with registers | M (targets, registers) | phase0-surface; their *contracts*: S4 |
-| S4 | what each de-facto entry does | M for the BDOS entries (`$4462` FOPEN, `$47B2` RDBLK, `$5454` DIRIO, ...: they are BDOS functions); open: `$4030`, `$50A9`, `$5604`, `$402D`, `$F368` / `$F36B` exact effects | call each from our stand-in |
+| S4 | what each de-facto entry does | M: the BDOS entries are BDOS functions; `$4030` / `$50A9` return fixed addresses, `$402D` the disk ROM's slot, `$5604` an upper-casing 11-byte copy, `$F368` / `$F36B` switch page 1 through page-0 ENASLT ([rom-surface.md](interface/rom-surface.md)) / open: what `$4030`'s and `$50A9`'s addresses are | startcall probe |
 | S5 | relocation: where its resident part lives (`$D606` up, `$0006`) and what it leaves in page 0 | M (`$0006` = `$D606`; RDSLT, WRSLT, CALSLT, CALLF, ENASLT answer, leaving interrupts off) | phase0-surface C |
 | S6 | page 1 = RAM after its start; slots a program finds | open | .COM entry state probe (C1) |
 | S7 | `$0005`: how MSXDOS.SYS dispatches each function to the ROMs | M: `$F368`, the ROM BDOS entry per function (39 of 41, three vendors identical), registers (FCB copied to `$DA40`), `$F36B` / open: STROUT, FDEL; the FCB copy-back | phase0-surface |

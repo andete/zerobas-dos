@@ -1,0 +1,265 @@
+stand-in MSXDOS.SYS 1956 bytes; our code at $C800-$CD53
+
+===== CF
+   end: done
+   entry IX=F195 IY=C0AB; A8h=FF; page 3 secondary=04
+   1 $4030 BC=$0980 HL=$F1C9 (Microsoft's): returned
+      A=C2 F=80 BC=0980 DE=0000 HL=DD0E IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 28 bytes
+      value $CD43: c7
+   2 $50A9 HL=$D606 DE=$DC80 (Microsoft's): returned
+      A=00 F=42 BC=0000 DE=F1AA HL=F359 IX=F1AA IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 29 bytes
+   3 $4462 FOPEN HL=$CE3C DE=$DC5B (our FCB, COMMAND.COM) IX=$F1AA: returned
+      A=00 F=44 BC=FFFA DE=DC7A HL=EC6D IX=F195 IY=EC55 SP=C700 interrupts=on A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (16 bytes): $F1BF-$F1C0, $F2B8-$F2C3 (11 of 12), $F3F6-$F3F6, $FC9E-$FCA2 (2 of 5); in ours: 129 bytes
+      value $CAFD: 38
+      value $CD48: 01
+      value $CD4B: 2a
+      value $CD4D: f901bcf295f1
+      value $DC6A: 338019
+      value $DC6F: 502d14a040063e
+      value $DC77: 3e
+      value $F3F6: 02
+      value $FC9E: 91
+      value $FCA2: 6f
+   4 $5604 HL=$DC5C DE=$F2B9 (Microsoft's): returned
+      A=00 F=0C BC=0300 DE=F2C4 HL=DC67 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 26 bytes
+   5 $F36B: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=00
+      changed outside our areas (0 bytes): nothing; in ours: 41 bytes
+      value $CD53: 83
+   6 $F368: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 13 bytes
+      value $CD53: 87
+   7 $F36B: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=00
+      changed outside our areas (0 bytes): nothing; in ours: 12 bytes
+      value $CD53: 83
+   8 $F368: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 13 bytes
+      value $CD53: 87
+   9 $4030 BC=$0100 HL=$F1C9: returned
+      A=C2 F=80 BC=0100 DE=0000 HL=DD0E IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 19 bytes
+   10 $4030 BC=$0980 HL=$E000: returned
+      A=01 F=00 BC=0980 DE=0000 HL=DD0E IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 18 bytes
+   11 $4030 BC=$1234 HL=$E000: returned
+      A=01 F=00 BC=1234 DE=0000 HL=DD0E IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 16 bytes
+   12 $50A9 HL=$E000 DE=$E800: returned
+      A=00 F=42 BC=0000 DE=F1AA HL=F359 IX=F1AA IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 29 bytes
+   13 $5604 HL=ABCDEFGHTXT DE=ABCDEFGHTXT: returned
+      A=41 F=00 BC=0300 DE=CC11 HL=CC06 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (1 bytes): $F30C-$F30C; in ours: 26 bytes
+   14 $5604 HL=ABCDEFGHTXT DE=ABCDEFGHTXU: returned
+      A=41 F=00 BC=0300 DE=CC1C HL=CC06 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 17 bytes
+      value $CC1B: 54
+   15 $5604 HL=ABCDEFGHTXU DE=ABCDEFGHTXT: returned
+      A=41 F=00 BC=0300 DE=CC06 HL=CC1C IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 18 bytes
+   16 $5604 HL=A???????TXT DE=ABCDEFGHTXT: returned
+      A=61 F=00 BC=0300 DE=CC06 HL=CC27 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (1 bytes): $F30C-$F30C; in ours: 25 bytes
+      value $CBFC: 3f3f3f3f3f3f3f
+   17 $5604 HL=ABCDEFGHTXT DE=A???????TXT: returned
+      A=41 F=00 BC=0300 DE=CC27 HL=CC06 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (1 bytes): $F30C-$F30C; in ours: 19 bytes
+   18 $5604 HL=abcdefghtxt DE=fresh buffer + sentinel: returned
+      A=41 F=00 BC=0300 DE=CC3D HL=CC32 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 29 bytes
+      value $CC32: 4142434445464748545854
+   19 $402D HL=$0100 (JP to our code there): returned
+      A=87 F=84 BC=0083 DE=0000 HL=FCC8 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 26 bytes
+   20 $402D HL = our code: returned
+      A=87 F=84 BC=0083 DE=0000 HL=FCC8 IX=F195 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=04
+      changed outside our areas (0 bytes): nothing; in ours: 14 bytes
+   the ROM's calls into our page-0 services, per step (count x kind slot target):
+      3: 1 x CALSLT 00 0038, 1 x CALSLT 87 4013, 1 x INT
+      5: 1 x ENASLT 83 page1
+      6: 1 x ENASLT 87 page1
+      7: 1 x ENASLT 83 page1
+      8: 1 x ENASLT 87 page1
+
+===== HB
+   end: done
+   entry IX=F196 IY=C0AB; A8h=F7; page 3 secondary=n/a
+   1 $4030 BC=$0980 HL=$F1C9 (Microsoft's): returned
+      A=C2 F=80 BC=0980 DE=0000 HL=DD08 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 28 bytes
+      value $CD43: c7
+   2 $50A9 HL=$D606 DE=$DC80 (Microsoft's): returned
+      A=00 F=42 BC=0000 DE=F1AB HL=F359 IX=F1AB IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 29 bytes
+   3 $4462 FOPEN HL=$CE3C DE=$DC5B (our FCB, COMMAND.COM) IX=$F1AA: returned
+      A=00 F=44 BC=FFFA DE=DC7A HL=EC6E IX=F196 IY=EC56 SP=C700 interrupts=on A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (14 bytes): $F2B8-$F2C3 (11 of 12), $F3F6-$F3F6, $FC9E-$FCA2 (2 of 5); in ours: 112 bytes
+      value $CAFD: 38
+      value $CD48: 02
+      value $CD4B: 4243
+      value $CD4E: 0abaf257ec
+      value $DC6A: 338019
+      value $DC6F: 502d14a040063e
+      value $DC77: 3e
+      value $F3F6: 03
+      value $FC9E: 30
+      value $FCA2: d0
+   4 $5604 HL=$DC5C DE=$F2B9 (Microsoft's): returned
+      A=00 F=0C BC=0300 DE=F2C4 HL=DC67 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 26 bytes
+   5 $F36B: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 36 bytes
+      value $CD53: 03
+   6 $F368: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 17 bytes
+      value $CD53: 81
+   7 $F36B: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 12 bytes
+      value $CD53: 03
+   8 $F368: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 12 bytes
+      value $CD53: 81
+   9 $4030 BC=$0100 HL=$F1C9: returned
+      A=C2 F=80 BC=0100 DE=0000 HL=DD08 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 19 bytes
+   10 $4030 BC=$0980 HL=$E000: returned
+      A=01 F=00 BC=0980 DE=0000 HL=DD08 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 18 bytes
+   11 $4030 BC=$1234 HL=$E000: returned
+      A=01 F=00 BC=1234 DE=0000 HL=DD08 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 16 bytes
+   12 $50A9 HL=$E000 DE=$E800: returned
+      A=00 F=42 BC=0000 DE=F1AB HL=F359 IX=F1AB IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 29 bytes
+   13 $5604 HL=ABCDEFGHTXT DE=ABCDEFGHTXT: returned
+      A=41 F=00 BC=0300 DE=CC11 HL=CC06 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (1 bytes): $F30C-$F30C; in ours: 26 bytes
+   14 $5604 HL=ABCDEFGHTXT DE=ABCDEFGHTXU: returned
+      A=41 F=00 BC=0300 DE=CC1C HL=CC06 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 17 bytes
+      value $CC1B: 54
+   15 $5604 HL=ABCDEFGHTXU DE=ABCDEFGHTXT: returned
+      A=41 F=00 BC=0300 DE=CC06 HL=CC1C IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 18 bytes
+   16 $5604 HL=A???????TXT DE=ABCDEFGHTXT: returned
+      A=61 F=00 BC=0300 DE=CC06 HL=CC27 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (1 bytes): $F30C-$F30C; in ours: 25 bytes
+      value $CBFC: 3f3f3f3f3f3f3f
+   17 $5604 HL=ABCDEFGHTXT DE=A???????TXT: returned
+      A=41 F=00 BC=0300 DE=CC27 HL=CC06 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (1 bytes): $F30C-$F30C; in ours: 19 bytes
+   18 $5604 HL=abcdefghtxt DE=fresh buffer + sentinel: returned
+      A=41 F=00 BC=0300 DE=CC3D HL=CC32 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 29 bytes
+      value $CC32: 4142434445464748545854
+   19 $402D HL=$0100 (JP to our code there): returned
+      A=81 F=84 BC=0081 DE=0000 HL=FCC6 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 26 bytes
+   20 $402D HL = our code: returned
+      A=81 F=84 BC=0081 DE=0000 HL=FCC6 IX=F196 IY=C0AB SP=C700 interrupts=off A8h=F7 (pages 0-3: 3 1 3 3) sec3=n/a
+      changed outside our areas (0 bytes): nothing; in ours: 14 bytes
+   the ROM's calls into our page-0 services, per step (count x kind slot target):
+      3: 2 x CALSLT 00 0038, 1 x CALSLT 81 4013, 2 x INT
+      5: 1 x ENASLT 03 page1
+      6: 1 x ENASLT 81 page1
+      7: 1 x ENASLT 03 page1
+      8: 1 x ENASLT 81 page1
+
+===== M2
+   end: done
+   entry IX=F197 IY=C0AB; A8h=FF; page 3 secondary=AE
+   1 $4030 BC=$0980 HL=$F1C9 (Microsoft's): returned
+      A=C2 F=80 BC=0980 DE=0000 HL=DD09 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 27 bytes
+      value $CD43: c7
+   2 $50A9 HL=$D606 DE=$DC80 (Microsoft's): returned
+      A=00 F=42 BC=0000 DE=F1AC HL=F359 IX=F1AC IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 29 bytes
+   3 $4462 FOPEN HL=$CE3C DE=$DC5B (our FCB, COMMAND.COM) IX=$F1AA: returned
+      A=00 F=44 BC=FFFA DE=DC7A HL=EC6F IX=F197 IY=EC57 SP=C700 interrupts=on A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (16 bytes): $F1C1-$F1C2, $F2B8-$F2C3 (11 of 12), $F3F7-$F3F7, $FC9E-$FCA2 (2 of 5); in ours: 129 bytes
+      value $CAFD: 38
+      value $CD48: 01
+      value $CD4B: 2a
+      value $CD4D: f901bcf297f1
+      value $DC6A: 338019
+      value $DC6F: 502d14a040063e
+      value $DC77: 3e
+      value $F3F7: 02
+      value $FC9E: 1e
+      value $FCA2: e2
+   4 $5604 HL=$DC5C DE=$F2B9 (Microsoft's): returned
+      A=00 F=0C BC=0300 DE=F2C4 HL=DC67 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 26 bytes
+   5 $F36B: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AA
+      changed outside our areas (0 bytes): nothing; in ours: 42 bytes
+      value $CD53: 8b
+   6 $F368: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 13 bytes
+      value $CD53: 8f
+   7 $F36B: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AA
+      changed outside our areas (0 bytes): nothing; in ours: 13 bytes
+      value $CD53: 8b
+   8 $F368: returned
+      A=01 F=00 BC=0000 DE=0000 HL=0000 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 13 bytes
+      value $CD53: 8f
+   9 $4030 BC=$0100 HL=$F1C9: returned
+      A=C2 F=80 BC=0100 DE=0000 HL=DD09 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 19 bytes
+   10 $4030 BC=$0980 HL=$E000: returned
+      A=01 F=00 BC=0980 DE=0000 HL=DD09 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 18 bytes
+   11 $4030 BC=$1234 HL=$E000: returned
+      A=01 F=00 BC=1234 DE=0000 HL=DD09 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 16 bytes
+   12 $50A9 HL=$E000 DE=$E800: returned
+      A=00 F=42 BC=0000 DE=F1AC HL=F359 IX=F1AC IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 29 bytes
+   13 $5604 HL=ABCDEFGHTXT DE=ABCDEFGHTXT: returned
+      A=41 F=00 BC=0300 DE=CC11 HL=CC06 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (1 bytes): $F30C-$F30C; in ours: 26 bytes
+   14 $5604 HL=ABCDEFGHTXT DE=ABCDEFGHTXU: returned
+      A=41 F=00 BC=0300 DE=CC1C HL=CC06 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 17 bytes
+      value $CC1B: 54
+   15 $5604 HL=ABCDEFGHTXU DE=ABCDEFGHTXT: returned
+      A=41 F=00 BC=0300 DE=CC06 HL=CC1C IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 18 bytes
+   16 $5604 HL=A???????TXT DE=ABCDEFGHTXT: returned
+      A=61 F=00 BC=0300 DE=CC06 HL=CC27 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (1 bytes): $F30C-$F30C; in ours: 25 bytes
+      value $CBFC: 3f3f3f3f3f3f3f
+   17 $5604 HL=ABCDEFGHTXT DE=A???????TXT: returned
+      A=41 F=00 BC=0300 DE=CC27 HL=CC06 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (1 bytes): $F30C-$F30C; in ours: 19 bytes
+   18 $5604 HL=abcdefghtxt DE=fresh buffer + sentinel: returned
+      A=41 F=00 BC=0300 DE=CC3D HL=CC32 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 29 bytes
+      value $CC32: 4142434445464748545854
+   19 $402D HL=$0100 (JP to our code there): returned
+      A=8F F=88 BC=0083 DE=0000 HL=FCC8 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 26 bytes
+   20 $402D HL = our code: returned
+      A=8F F=88 BC=0083 DE=0000 HL=FCC8 IX=F197 IY=C0AB SP=C700 interrupts=off A8h=FF (pages 0-3: 3 3 3 3) sec3=AE
+      changed outside our areas (0 bytes): nothing; in ours: 14 bytes
+   the ROM's calls into our page-0 services, per step (count x kind slot target):
+      3: 1 x CALSLT 00 0038, 1 x CALSLT 8F 4013, 1 x INT
+      5: 1 x ENASLT 8B page1
+      6: 1 x ENASLT 8F page1
+      7: 1 x ENASLT 8B page1
+      8: 1 x ENASLT 8F page1

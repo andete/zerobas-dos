@@ -191,3 +191,38 @@ proc cap::transplant {ma mb addrs} {
     }
     return $n
 }
+
+# cap::snap / cap::changed -- ruling 2026-12-03 ("addresses only"): which RAM addresses changed on ONE machine between
+# two moments, e.g. across a ROM call. The snapshot's bytes stay inside this interpreter and are dropped when
+# cap::changed answers; cap::changed returns address RANGES {start end-exclusive}, never a value. An address counts
+# only when its page showed RAM (page 3's slot) at both moments; $FFFF (the slot register) never. Code areas count:
+# an address is not a byte. A probe that wants a value calls cap::read, with its masking, as always.
+namespace eval cap { variable snaps; array set snaps {} }
+proc cap::snap {name s e} {
+    variable snaps
+    variable ramp
+    cap::_slots
+    set s [expr {$s}]; set e [expr {$e}]
+    if {$s < 0 || $e > 0x10000 || $s >= $e} { error "cap::snap: bad range $s $e" }
+    set snaps($name) [list $s $e $ramp [debug read_block memory $s [expr {$e - $s}]]]
+    return {}
+}
+proc cap::changed {name} {
+    variable snaps
+    lassign $snaps($name) s e ramp0 b0
+    unset snaps($name)
+    cap::_slots
+    binary scan $b0 cu* v0
+    binary scan [debug read_block memory $s [expr {$e - $s}]] cu* v1
+    set out {}; set from -1
+    for {set i 0} {$i <= $e - $s} {incr i} {
+        set hit 0
+        if {$i < $e - $s} {
+            set a [expr {$s + $i}]; set p [expr {$a >> 14}]
+            set hit [expr {$a != 0xFFFF && [lindex $ramp0 $p] && [cap::_ram $p] && [lindex $v0 $i] != [lindex $v1 $i]}]
+        }
+        if {$hit && $from < 0} { set from [expr {$s + $i}] }
+        if {!$hit && $from >= 0} { lappend out [list $from [expr {$s + $i}]]; set from -1 }
+    }
+    return $out
+}
