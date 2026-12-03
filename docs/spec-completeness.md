@@ -22,7 +22,7 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | # | behaviour | state | where / how it closes |
 | --- | --- | --- | --- |
 | S1 | entered at `$0100`; entry registers, slots, interrupts | M | phase0-surface A |
-| S2 | the ROM's environment at entry (RDSLT, `$F37D`, `$0005` already answer) | M | phase0-surface A |
+| S2 | the ROM's environment at entry (RDSLT and `$F37D` answer; `$0005` is not set up: zeros) | M | phase0-surface A |
 | S3 | the de-facto disk-ROM calls at its start, in order, with registers | M (targets, registers) | phase0-surface; their *contracts*: S4 |
 | S4 | what each de-facto entry does | M for the BDOS entries (`$4462` FOPEN, `$47B2` RDBLK, `$5454` DIRIO, ...: they are BDOS functions); open: `$4030`, `$50A9`, `$5604`, `$402D`, `$F368` / `$F36B` exact effects | call each from our stand-in |
 | S5 | relocation: where its resident part lives (`$D606` up, `$0006`) and what it leaves in page 0 | M (`$0006` = `$D606`; RDSLT, WRSLT, CALSLT, CALLF, ENASLT answer, leaving interrupts off) | phase0-surface C |

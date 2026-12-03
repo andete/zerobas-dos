@@ -57,11 +57,12 @@ def delete_file(img, name):
     raise SystemExit(f"{name} not on the image")
 
 
-def assemble(pad=6000):
-    d = probe_tmp.tmp(f"bootin_pad{pad}")
+def assemble(pad=6000, order="231"):
+    d = probe_tmp.tmp(f"bootin_pad{pad}_{order}")
     os.makedirs(d, exist_ok=True)
     shutil.copy(os.path.join(HERE, "bootin.asm"), d)
-    open(os.path.join(d, "bootin_pad.inc"), "w").write(f"PAD equ {pad}\n")
+    open(os.path.join(d, "bootin_pad.inc"), "w").write(f"PAD equ {pad}\n" + "".join(
+        f"ORDER{i + 1} equ {c}\n" for i, c in enumerate(order)))
     out, sym = os.path.join(d, "bootin.bin"), os.path.join(d, "bootin.sym")
     p = subprocess.run([PASMO, "bootin.asm", out, sym], cwd=d, capture_output=True, text=True, timeout=60)
     if p.returncode:
@@ -143,8 +144,20 @@ def main():
     if "--inplace" in args:
         INPLACE = True
         args.remove("--inplace")
+    order = "231"
+    if "--order" in args:                     # the tests' order: 1 RDSLT, 2 $F37D, 3 $0005 (e.g. 3 = $0005 first)
+        i = args.index("--order")
+        order = args[i + 1]
+        del args[i:i + 2]
+        if sorted(order) != ["1", "2", "3"]:
+            raise SystemExit("--order is a permutation of 123")
+    if "--zb" in args:                        # ZB: a machine of our own (probes/dos/zb_machine.py), not the shared one
+        i = args.index("--zb")
+        MACHINES["ZB"] = ["-machine", args[i + 1]]
+        del args[i:i + 2]
     keys = args or ["CF", "VG", "HB", "ZB", "M2"]
-    binary, syms = assemble(pad)
+    binary, syms = assemble(pad, order)
+    print(f"order {order} (1 RDSLT, 2 $F37D, 3 $0005); ZB = {MACHINES['ZB'][1]}")
     print(f"stand-in MSXDOS.SYS: {len(binary)} bytes")
     for k in keys:
         rec, why, scr = run(k, binary, syms)
@@ -167,7 +180,9 @@ def main():
             r = rec[40 + 8 * i:48 + 8 * i]
             st = {0: "returned", 2: "did not return (hang or reset)", 0xFF: "not run"}.get(r[0], f"status {r[0]}")
             print(f"   {name}: {st}" + (f"; A={r[1]:02X} F={r[2]:02X} HL={w(44 + 8 * i):04X} BC={w(46 + 8 * i):04X}"
-                                         if r[0] == 0 else ""))
+                                         if r[0] == 0 else "") + (f"; then $0005-$0007 = {rec[68 + 4 * i:71 + 4 * i].hex()}"
+                                                                  if r[0] == 0 else ""))
+        print(f"   page 0 $0005-$0007 at entry: {rec[64:67].hex()}")
     return 0
 
 

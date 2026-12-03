@@ -45,21 +45,31 @@ What a MSXDOS.SYS finds at its entry, on the three machines where ours was enter
 | slots | pages 0, 2, 3: page 3's RAM slot; **page 1: the disk ROM** (CF-3300 3-1, HBD-F1 slot 1, NMS 8250 3-3) | `[M]` |
 | RDSLT `$000C` | works: reads our own byte from page 3's slot | `[M]` |
 | `$F37D` | works: version → A = 22h, HL = `$0022` | `[M]` |
-| `$0005` | **already works** before any MSXDOS.SYS code: version → HL = `$0022` (A = 00h) | `[M]` |
+| `$0005` | **not set up**: `$0005`-`$0007` read `00 00 00` at entry and after each call (CF-3300). A call there runs through page 0's bytes; it came back with A = 03h, HL = `$04DB` / `$04DA`, no BDOS answer. (Corrected 2026-12-03: the first run's "HL = `$0022`" was HL left by the `$F37D` call made just before; zerobas questioned it.) | `[M` [standin_zb_order231_20261203.out](../scratchpad/standin_zb_order231_20261203.out), [standin_zb_order321_20261203.out](../scratchpad/standin_zb_order321_20261203.out)`]` |
 
-So the disk ROM's "environment for MSX-DOS" already provides a working `$0005` and page-0 slot routines; MSXDOS.SYS
-replaces them with its own and moves itself up `[P 1.3]`. What MSXDOS.SYS does in that move (page 1 to RAM, its
+So the disk ROM's "environment for MSX-DOS" provides RDSLT and `$F37D`, but **no `$0005`**; MSXDOS.SYS installs its
+own page 0 and moves itself up `[P 1.3]`. What MSXDOS.SYS does in that move (page 1 to RAM, its
 kernel at `$D606`, `$0006`) is the part not yet measured `[A]`.
 
 **Machines where ours was not entered:**
 
 - **VG-8020 + NMS 1200:** never reached our file, as Microsoft's MSX-DOS never boots there in openMSX
   ([phase0-f37d.md](phase0-f37d.md) rule 10) `[M bootin_slide]`.
-- **zerobas's disk ROM:** loads our file at `$0100` and enters it. With RDSLT as our first call, it resets and boots
+- **zerobas's disk ROM:** loads our file at `$0100` and enters it. **Superseded by the pinned runs below**: the first
+  runs used the shared machine zerobas reinstalls during its own work. With RDSLT as our first call, it resets and boots
   again every 3.5 s (a breakpoint on our own entry fired 7 times in 25 s in a session check); with `$F37D` first, it is
   entered once and page 0 then shows slot 1, an empty slot, for the rest of the minute `[M
   [bootwatch_20261203.out](../scratchpad/bootwatch_20261203.out), the kept probe
-  [bootwatch_probe.py](../probes/dos/bootwatch_probe.py)]`. Our code then resets the machine with its first
+  [bootwatch_probe.py](../probes/dos/bootwatch_probe.py)]`.
+  **Pinned** (machine ZBDOS_91afb407d, built by [zb_machine.py](../probes/dos/zb_machine.py) from zerobas's pushed
+  commit 91afb407d; the same program on the CF-3300; driver [runs/standin_zb.sh](../probes/dos/runs/standin_zb.sh)):
+  calls `$F37D`, `$0005`, RDSLT in that order: entered at `$0100` 17 times in 60 s, every 3.55 s (the CF-3300: once);
+  RDSLT, `$F37D`, `$0005` or `$0005`, `$F37D`, RDSLT: entered once, then page 0 shows slot 0 (the main ROM) from 8 s to 60 s
+  (the CF-3300: once, page 0 RAM again from 15 s) `[M [standin_zb_watch_20261203.out](../scratchpad/standin_zb_watch_20261203.out),
+  [standin_zb_watch123_20261203.out](../scratchpad/standin_zb_watch123_20261203.out),
+  [standin_zb_watch321_20261203.out](../scratchpad/standin_zb_watch321_20261203.out)]`. The re-entering order includes
+  a call to the empty `$0005`, a fault of the program's own; the entry state matched zerobas's report (DE = `$0001`,
+  F = 44h against the CF-3300's 0 and 42h) `[M [standin_zb_order231_20261203.out](../scratchpad/standin_zb_order231_20261203.out), [standin_zb_order321_20261203.out](../scratchpad/standin_zb_order321_20261203.out)]`. Our code then resets the machine with its first
   call out: RDSLT (`$000C`) in one order, `$F37D` in the other `[M bootin_report]`. Two later runs of the same file
   entered without our record surviving `[M bootin_zb, bootin_zb2]`: not reproducible as one behaviour. Microsoft's
   MSXDOS.SYS boots on zerobas (it never calls those before setting up its own page 0). Reported to zerobas.

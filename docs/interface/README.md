@@ -40,7 +40,7 @@ Every address the pages name, in one list. "Who" is who provides it.
 | address | what | who | page |
 | --- | --- | --- | --- |
 | `$0000` | warm boot | MSXDOS.SYS | [C](program-environment.md), [D](shell.md) |
-| `$0005`, `($0006)` | BDOS entry; the TPA's end (`$D606`) | MSXDOS.SYS (the disk ROM's own before it starts) | [A](boot-in.md), [C](program-environment.md) |
+| `$0005`, `($0006)` | BDOS entry; the TPA's end (`$D606`) | MSXDOS.SYS (not set up before it starts: zeros) | [A](boot-in.md), [C](program-environment.md) |
 | `$000C`-`$0024`, `$0030`, `$0038` | slot routines, CALLF, interrupts | page 0 under DOS | [C](program-environment.md) |
 | `$005C`, `$006C`, `$0080` | FCBs, DMA / tail | COMMAND.COM fills them | [C](program-environment.md) |
 | `$0100` | load and entry address of MSXDOS.SYS, COMMAND.COM and programs | | [A](boot-in.md), [C](program-environment.md), [D](shell.md) |

@@ -12,9 +12,12 @@
 ; AF' BC' DE' HL' (+22), I (+30), IFF (+31: 1 on, 0 off), port A8h (+32), the secondary-slot register of page 3's
 ; primary slot (+33, or FFh when it is not expanded), entered at $0100 (+34: 1), the tail marker present (+35: 1),
 ; then three calls (+40, 8 bytes each: status 0 returned / 2 hung, A, F, -, HL, BC):
-;   T2 CALL $F37D, C = 0Ch (version)       run first
-;   T3 CALL $0005, C = 0Ch (version)       second
-;   T1 RDSLT ($000C) of our own byte $C7F0 in page 3's slot (expect A = 5Ah)   last
+;   T2 CALL $F37D, C = 0Ch (version)
+;   T3 CALL $0005, C = 0Ch (version)
+;   T1 RDSLT ($000C) of our own byte $C7F0 in page 3's slot (expect A = 5Ah)
+; run in the order ORDER1, ORDER2, ORDER3 (bootin_pad.inc; 2, 3, 1 by default). Page 0's $0005-$0007 -- the published
+; BDOS entry and the TPA's top word -- are copied as found: at entry to +64, after test N to +64 + 4 * N. Nothing of
+; ours writes page 0 below $0100.
 
 REC     equ 0C700h
 
@@ -133,7 +136,35 @@ tchk:   ld a,(de)
         ld a,1
         ld (REC+35),a
 tbad:
+        ld de,REC+64
+        call snap5
         call report             ; the harness saves the record here (a reset may follow a test)
+        jp next_test
+
+; the next test in ORDER1..3, or done
+next_test:
+        ld a,(seq_i)
+        cp 3
+        jp z,done
+        ld e,a
+        inc a
+        ld (seq_i),a
+        ld d,0
+        ld hl,order
+        add hl,de
+        ld a,(hl)
+        cp 1
+        jp z,t1go
+        cp 2
+        jp z,t2go
+        jp t3go
+
+; page 0's $0005-$0007 to (DE)
+snap5:  ld hl,0005h
+        ld bc,3
+        ldir
+        ret
+
         ; T2: $F37D version
 t2go:   ld a,2
         ld (stage),a
@@ -144,7 +175,10 @@ t2go:   ld a,2
         call 0F37Dh
         ld ix,REC+48
         call store
+        ld de,REC+72
+        call snap5
         call report
+        jp next_test
         ; T3: $0005 version
 t3go:   ld a,3
         ld (stage),a
@@ -155,7 +189,10 @@ t3go:   ld a,3
         call 0005h
         ld ix,REC+56
         call store
+        ld de,REC+76
+        call snap5
         call report
+        jp next_test
         ; T1: RDSLT our own byte (last: on zerobas's ROM it resets the machine)
 t1go:   ld a,5Ah
         ld (0C7F0h),a
@@ -184,7 +221,10 @@ t1ne:   ld hl,0C7F0h
         call 000Ch
         ld ix,REC+40
         call store
+        ld de,REC+68
+        call snap5
         call report
+        jp next_test
 done:   ld a,1
         ld (REC+5),a
 fin:    jr fin
@@ -206,17 +246,14 @@ store:  ld (ix+0),0
 hang_res:
         ld sp,stack
         call report
-        ld a,(stage)
-        cp 2
-        jp z,t3go
-        cp 3
-        jp z,t1go
-        jp done
+        jp next_test
 
 magic:  db "BOOT"
 tailmark: db "TAIL"
 ps3:    db 0
 stage:  db 0
+seq_i:  db 0
+order:  db ORDER1, ORDER2, ORDER3
 kind:   db 0
 r_sp:   dw 0
 row_sp: dw 0

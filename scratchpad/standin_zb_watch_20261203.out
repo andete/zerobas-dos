@@ -1,0 +1,40 @@
+ZB = ZBDOS_91afb407d; stand-in order 231
+
+===== ZB (our stand-in, 2626 bytes)
+   arrivals at our entry: 17
+     HIT 0100 t=3.3687024468193583
+     HIT 0100 t=6.915633411509004
+     HIT 0100 t=10.464364884363794
+     HIT 0100 t=14.013080992137269
+     HIT 0100 t=17.561798496736316
+     HIT 0100 t=21.110516001335366
+     HIT 0100 t=24.659218140853095
+     HIT 0100 t=28.20795101053346
+     HIT 0100 t=31.75665175322562
+     HIT 0100 t=35.30538322608041
+   T3 slots0=3 0 slots3=3 0 tpatop=0
+   T8 slots0=0 X slots3=3 0 tpatop=
+     |................................
+     |................................
+     |................................
+   T15 slots0=0 X slots3=3 0 tpatop=
+     |................................
+     |................................
+     |................................
+   T30 slots0=0 X slots3=3 0 tpatop=
+     |................................
+     |................................
+     |................................
+   T60 slots0=3 0 slots3=3 0 tpatop=0
+
+===== CF (our stand-in, 2626 bytes)
+   arrivals at our entry: 1
+     HIT 0100 t=10.244964373963729
+   T3 slots0=0 X slots3=3 0 tpatop=
+     |           MSX  system
+     |           version 1.0
+     |   Copyright 1983 by Microsoft
+   T8 slots0=0 X slots3=3 0 tpatop=
+   T15 slots0=3 0 slots3=3 0 tpatop=0
+   T30 slots0=3 0 slots3=3 0 tpatop=0
+   T60 slots0=3 0 slots3=3 0 tpatop=0

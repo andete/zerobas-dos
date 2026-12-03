@@ -12,7 +12,7 @@ screen; and, with --standin, every arrival of the PC at OUR file's entry address
 NOP slide) while page 0 shows RAM -- our own code's addresses, through a breakpoint that reads nothing.
 
     python3 -u probes/dos/bootwatch_probe.py VG --oracle
-    python3 -u probes/dos/bootwatch_probe.py ZB CF --standin 1500
+    python3 -u probes/dos/bootwatch_probe.py ZB CF --standin 1500 [--order 321] [--zb ZBDOS_91afb407d]
 """
 import os
 import signal
@@ -41,8 +41,18 @@ def main():
         del args[i:i + 2]
     if "--oracle" in args:
         args.remove("--oracle")
+    order = "231"
+    if "--order" in args:                     # the stand-in's test order (bootin_probe.py --order)
+        i = args.index("--order")
+        order = args[i + 1]
+        del args[i:i + 2]
+    if "--zb" in args:                        # ZB: a machine of our own (probes/dos/zb_machine.py)
+        i = args.index("--zb")
+        B.MACHINES["ZB"] = ["-machine", args[i + 1]]
+        del args[i:i + 2]
     keys = args or ["VG"]
-    binary = B.assemble(pad)[0] if pad is not None else None
+    binary = B.assemble(pad, order)[0] if pad is not None else None
+    print(f"ZB = {B.MACHINES['ZB'][1]}; stand-in order {order}")
     for key in keys:
         img = bytearray(open(B.DOS, "rb").read())          # a copy: the original is never attached
         if binary:

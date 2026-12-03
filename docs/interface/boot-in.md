@@ -16,8 +16,8 @@ SPDX-License-Identifier: BSD-2-Clause
 
 At a cold start the disk ROM reads the boot sector to `$C000` and calls it; when the machine has 64 KB of RAM, the
 boot sector loads the whole of MSXDOS.SYS at `$0100` and jumps there. At that moment pages 0, 2 and 3 are RAM, page 1
-is still the disk ROM, interrupts are off, and **`$0005` already works**: the disk ROM has set up a small DOS
-environment of its own. MSXDOS.SYS's job from there is to set up its resident part (found afterwards from `$D606` up,
+is still the disk ROM, interrupts are off. RDSLT and the disk ROM's `$F37D` answer, but **`$0005` is not set up
+yet**: page 0 there holds zeros. MSXDOS.SYS's job from there is to set up its resident part (found afterwards from `$D606` up,
 `($0006)` = `$D606` `[M]`), put RAM in page 1, install its own page 0, and load COMMAND.COM ([shell.md](shell.md));
 how it does that in between is not measured `[A]`.
 
@@ -51,9 +51,9 @@ The same on the three machines, where a value differs the machine is named `[M b
 | page 1 | **the disk ROM** (slot 3-1 CF-3300, 1 VG-8020 + HBD-F1, 3-3 NMS 8250) | `[M]` |
 | RDSLT `$000C` | answers: reads a byte of ours from page 3's slot | `[M]` |
 | `$F37D` | answers: version → A = 22h, HL = `$0022` | `[M]` |
-| `$0005` | answers before any code of ours has run: version → HL = `$0022` (A = 00h) | `[M]` |
+| `$0005`-`$0007` | `00 00 00` (CF-3300; at entry and after each call): **no BDOS entry yet**. A call there runs through page 0 and returns, if at all, with no answer (A = 03h, HL = `$04DB` in one run). Corrected 2026-12-03: an earlier reading of HL = `$0022` was HL left by a `$F37D` call made just before | `[M [standin_zb_order231_20261203.out](../../scratchpad/standin_zb_order231_20261203.out)]` |
 
-A MSXDOS.SYS may therefore be larger than Microsoft's `[M]` (the limit is open `[A]`), may use `$0005` and RDSLT
+A MSXDOS.SYS may therefore be larger than Microsoft's `[M]` (the limit is open `[A]`), may use RDSLT and `$F37D`, but not `$0005`,
 from its first instruction `[M]`, and must not assume page 1 is RAM `[M]`.
 
 ### The machines where it does not start
@@ -61,9 +61,13 @@ from its first instruction `[M]`, and must not assume page 1 is RAM `[M]`.
 - **VG-8020 + NMS 1200**: under openMSX the oracle disk never reaches MSXDOS.SYS (page 0 becomes RAM, `$0006` stays
   0, the screen stays blank for 60 s), with Microsoft's file or ours `[M bootin_slide;
   [bootwatch_20261203.out](../../scratchpad/bootwatch_20261203.out)]`.
-- **zerobas's disk ROM**: loads our file at `$0100` and enters it; our first call out (RDSLT, or `$F37D`) then fails:
-  the machine resets, or page 0 shows an empty slot `[M bootwatch, bootin_report]`. Microsoft's MSXDOS.SYS boots
-  there, as it never calls those before installing its own page 0. Reported to zerobas.
+- **zerobas's disk ROM** (a machine built from zerobas's pushed commit 91afb407d, so no zerobas build changes it
+  during the run, [zb_machine.py](../../probes/dos/zb_machine.py)): loads our file at `$0100` and enters it, with the
+  entry state above except DE = `$0001` and F = 44h. A program calling `$F37D`, then `$0005`, then RDSLT is entered
+  again every 3.55 s (the CF-3300: once); with RDSLT or `$0005` first it is entered once, then page 0 shows the main
+  ROM's slot for the rest of the minute (the CF-3300: RAM) `[M [standin_zb_watch_20261203.out](../../scratchpad/standin_zb_watch_20261203.out),
+  [standin_zb_watch123_20261203.out](../../scratchpad/standin_zb_watch123_20261203.out)]`. Microsoft's MSXDOS.SYS
+  boots there. Reported to zerobas.
 
 ## Open
 
