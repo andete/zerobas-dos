@@ -11,6 +11,7 @@ SPDX-License-Identifier: BSD-2-Clause
 > [bootin_slide_20261203.out](../scratchpad/bootin_slide_20261203.out), the zerobas runs
 > [bootin_report_20261203.out](../scratchpad/bootin_report_20261203.out),
 > [bootin_zb_20261203.out](../scratchpad/bootin_zb_20261203.out) / [bootin_zb2_20261203.out](../scratchpad/bootin_zb2_20261203.out),
+> [msxstart_20261203.out](../scratchpad/msxstart_20261203.out), [absbridge_v8.out](../scratchpad/absbridge_v8.out),
 > and [phase0-f37d.md](phase0-f37d.md). Probe: [bootin.asm](../probes/dos/bootin.asm) +
 > [bootin_probe.py](../probes/dos/bootin_probe.py): on a copy of the oracle disk, Microsoft's MSXDOS.SYS is replaced by
 > ours, so the disk ROM and the disk's own boot sector start it.
@@ -55,6 +56,37 @@ kernel at `$D606`, `$0006`) is the part not yet measured `[A]`.
   entered without our record surviving `[M bootin_zb, bootin_zb2]`: not reproducible as one behaviour. Microsoft's
   MSXDOS.SYS boots on zerobas (it never calls those before setting up its own page 0). Reported to zerobas.
 
+## MSXDOS.SYS's own start: its calls into the ROMs
+
+Ruling 2026-12-03: Microsoft's code calling the ROMs is a call on an external interface; targets and registers may be
+recorded. [msxstart_probe.py](../probes/dos/msxstart_probe.py) boots an unmodified copy of the oracle disk and, from
+MSXDOS.SYS's entry (`$0100`, RAM in page 0) to COMMAND.COM's start (the next such arrival), records every move of
+control from RAM into a ROM: target, slot, registers. A move with SP two higher than the step before is a return into
+a ROM that had called RAM code, counted and not given an address `[M [msxstart_20261203.out](../scratchpad/msxstart_20261203.out)]`.
+
+| target | ROM | calls (CF / HBD-F1 / NMS 8250) | registers at the first call (CF-3300) | published? |
+| --- | --- | --- | --- | --- |
+| `$4030` | disk | 1 / 1 / 1 | BC = `$0980` (its own length), HL = `$F1C9`, IX = `$F195` | no |
+| `$5454` | disk | 53 / 53 / 53 | E = the character (the banner) | no |
+| `$00A2` | BIOS | 53 / 53 / 53 | CHPUT, reached from `$5454` | yes (BIOS) |
+| `$0038`, `$0030` | BIOS | 19+21 / 5+7 / 7+8 | the interrupt; `$0030` then reaches each ROM's own timer routine (`$782B` / `$78B7` / `$7900`) | yes (BIOS) |
+| `$50A9` | disk | 1 / 1 / 1 | HL = `$D606` (its kernel's base), DE = `$DC80`, IX = `$F195` | no |
+| `$4462` | disk | 1 / 1 / 1 | HL = `$CE3C`, DE = `$DC5B`, IX = `$F1AA` | no |
+| `$5604` | disk | 1 / 1 / 1 | HL = `$DC5C`, DE = `$F2B9` | no |
+| `$4013` | disk | 1 / 1 / 1 | DSKCHG | yes (MSX2 TH, disk ROM entries) |
+| `$47B2` | disk | 1 / 1 / 1 | (loads COMMAND.COM: the window closes after it) | no |
+| `$4010` | disk | 2 / 2 / 2 | DSKIO, HL = `$0100` | yes |
+| `$402D` | disk | 1 / – / 1 | HL = `$0100` | no |
+
+**Microsoft's MSXDOS.SYS calls the same unpublished disk-ROM addresses, in the same order and with the same registers,
+on three vendors' disk ROMs** (National, Sony, Philips) `[M]`: a de-facto interface, not one ROM's internals. Only the
+timer routines' addresses differ, and those are reached from the BIOS's interrupt hook, not called by Microsoft's code.
+
+**The CF-3300 question (phase0-f37d.md rule 18) is not answered by `$4030` + `$50A9`:** our stand-in calling both, with
+Microsoft's registers, before putting RAM in page 1, still hangs on every absolute sector call `[M
+[absbridge_v8.out](../scratchpad/absbridge_v8.out)]`. The remaining candidates (`$4462`, `$5604`, what `$F37D` leads to
+after a DOS boot) take arguments that point into Microsoft's kernel `[A]`.
+
 ## Contract C — what a program sees (published part)
 
 | item | | |
@@ -82,8 +114,7 @@ kernel at `$D606`, `$0006`) is the part not yet measured `[A]`.
 
 ## Open
 
-- **MSXDOS.SYS's own start**, between its entry and COMMAND.COM: what it sets (page 1 RAM, `$0005`, `$0006`, page 0),
-  and its calls into the disk ROM. On the CF-3300 the ROM needs something done there ([phase0-f37d.md](phase0-f37d.md)
-  rule 18). Observing Microsoft's code calling the ROM needs a ruling first `[A]`.
+- **What MSXDOS.SYS's start sets** (page 1 RAM, `$0005`, `$0006`, page 0) beyond its ROM calls above `[A]`; and on the
+  CF-3300, which of them its ROM needs for `$F37D` from a full-RAM environment (rule 18) `[A]`.
 - Warm boot (`$0000`), Ctrl-C, the COMMAND.COM reload, measured `[A]`.
 - The inventory of page 0 after MSXDOS.SYS's start: which entries answer as what `[A]`.

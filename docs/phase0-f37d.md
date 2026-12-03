@@ -178,7 +178,7 @@ works and CF V4 still fails as in rule 13 `[M absbridge_20261203 vs absbridge_st
 | option | what MSXDOS.SYS needs | evidence it works |
 | --- | --- | --- |
 | **published only**: `$0005` → `$F37D` | page-0 CALLF, CALSLT, ENASLT (pages 0-2), `$0038` → BIOS; code and stack in page 3 while calling; for `$2F` / `$30` a page-3 bounce buffer | all rows on all five ROMs; the bounce case is "buffer in page 3", which worked in every state (rule 15). Without the bounce: NMS 8250 fine after the ROM's DOS boot (rule 11), CF-3300 page-0 writes hang (rule 12) |
-| **the de-facto kernel entries** (`$4030`, `$50A9`, `$47B2`, `$5454`, … as zerobas's ROM implements them) | those entries' contracts, from zerobas's spec, after the provenance check D-KABIPROV | not measured here |
+| **the de-facto kernel entries** (`$4030`, `$50A9`, `$47B2`, `$5454`, … as zerobas's ROM implements them) | those entries' contracts, from zerobas's spec, after the provenance check D-KABIPROV | Microsoft's MSXDOS.SYS calls the same entries with the same registers on three vendors' ROMs ([phase0-surface.md](phase0-surface.md)) |
 
 The page-0 services the first option needs are contract C anyway (zerobas measured that programs call `$000C` …
 `$0030` under DOS). So the published-only route adds no new surface; it moves the BDOS work into the ROM.

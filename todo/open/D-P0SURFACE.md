@@ -12,3 +12,6 @@
       interrupts off, page 1 = the disk ROM; RDSLT, `$F37D` and `$0005` already work at entry (CF-3300, HBD-F1,
       NMS 8250). zerobas enters ours but resets on its first call (reported to zerobas). Published parts of C and D
       inventoried. Still open: MSXDOS.SYS's own start (needs a ruling), warm boot, Ctrl-C, the COMMAND.COM reload.
+      ➕ 2026-12-03 (ruling: Microsoft's calls into the ROMs are an external interface): MSXDOS.SYS's start calls the
+      same unpublished disk-ROM entries ($4030, $5454, $50A9, $4462, $5604, $47B2, $402D) plus DSKCHG / DSKIO, with the
+      same registers, on the CF-3300, HBD-F1 and NMS 8250. Calling $4030 + $50A9 does not fix the CF-3300 (rule 18).

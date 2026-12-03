@@ -77,6 +77,7 @@ be presentation.
 | Contract B | Measured 2026-12-03 ([phase0-f37d.md](phase0-f37d.md)): the published-only route works on five ROMs given page-0 CALLF / CALSLT / ENASLT / `$0038`, plus a page-3 bounce buffer for absolute sectors on two of them (D-P0ABSBUF). Joost's decision. |
 | Transplanting state between emulated machines (2026-12-03) | Allowed: a probe may copy bytes between two machines inside one openMSX process, even bytes Microsoft's or a ROM's code wrote, as long as they never leave the emulator (no file, no output). Only addresses and outcomes are recorded. |
 | Transplanting code areas (2026-12-03) | Allowed: the same diff / transplant may include code areas (hooks, the inter-slot routines in RAM, Microsoft's resident kernel), so a machine may end up running Microsoft's code; the bytes still never leave the emulator. |
+| Microsoft's code calling the ROMs (2026-12-03) | Allowed, as calls on an external interface: a probe may record where Microsoft's MSXDOS.SYS / COMMAND.COM calls into the disk ROM or the BIOS -- the call target (an entry address) and the registers at that moment. Never a PC inside either side, never a byte. |
 | Reading cells found that way (2026-12-03) | Allowed: once a transplant identifies the cells that matter, the probe may read those cells' values (data, not code), and nothing around them. |
 | Issues with zerobas's disk ROM | Reported to zerobas as they are found; Joost decides then whether to pause this project or go on (2026-12-03). |
 

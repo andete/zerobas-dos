@@ -42,6 +42,17 @@ start:  di
         rlca
         and 3
         ld (H_PS3),a
+    if PRECALL                      ; variant 8: first what Microsoft's MSXDOS.SYS calls at its start (msxstart
+        ld hl,0                     ; trace, 2026-12-03): $4030, then $50A9 with the registers it used. Page 1
+        call 4030h                  ; still shows the disk ROM here, as at MSXDOS.SYS's entry.
+        ld hl,0D606h
+        ld de,0DC80h
+        ld bc,0
+        ld ix,0F195h
+        ld iy,0C0ABh
+        call 50A9h
+        ld (HDR+12),a               ; what $50A9 returned in A
+    endif
     if TRAPS                        ; stand-in variants: a DOS environment has RAM in pages 0-2 -- page 3's slot
         ld a,(H_PS3)                ; (after the disk ROM's DOS boot, page 1 still shows the disk ROM: transplant
         ld b,a                      ;  run, 2026-12-03)
