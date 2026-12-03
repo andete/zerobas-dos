@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Joost Yervante Damad
+# SPDX-License-Identifier: BSD-2-Clause
+"""session_probe -- a scripted MSX-DOS session under Microsoft's MSXDOS.SYS / COMMAND.COM, the screen after each
+step (completeness map S10-S13, C3, C5-C8). Everything observed is the screen; disks are COPIES of the oracle disk.
+
+A script is a list of steps, one per argument after --steps (or a file with one per line, --script FILE):
+  T:text      type the text, then Enter
+  K:text      type the text as is; \\r is Enter, \\xNN a control key (\\x03 Ctrl-C, \\x13 Ctrl-S, \\x10 Ctrl-P)
+  W:seconds   wait (emulated time)
+  D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy
+  F:NAME.EXT=hexbytes   (before boot) one more file of ours on the disk copy
+  S:          wait as T: does
+T: and S: wait until the A> prompt is back and steady for 0.5 s (another prompt: the screen unchanged for 3 s; 60 s at
+most); K: and D: wait 0.3 s; the screen is saved after every step.
+
+    python3 -u probes/dos/session_probe.py CF --steps "T:VER" "K:\\x03"
+"""
+import os
+import signal
+import subprocess
+import sys
+import time
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(REPO, "probes", "lib"))
+sys.path.insert(0, HERE)
+import omsx_preflight  # noqa: E402
+import probe_tmp  # noqa: E402
+import dos_capture as DC  # noqa: E402
+from disk_probe_bdos import fat12_add  # noqa: E402
+from absbuf_probe import MACHINES, DOS, OMSX, screen_text  # noqa: E402
+
+
+def tcl_text(s):
+    """a Tcl double-quoted string with the step's text; \\xNN stays a Tcl escape"""
+    t = s.replace("\\", "\\\\").replace("\\\\x", "\\x").replace("\\\\r", "\\r")
+    return '"' + t.replace('"', '\\"').replace("[", "\\[").replace("$", "\\$") + '"'
+
+
+def build(steps, out, dsk):
+    """A Tcl state machine: each step acts, then waits -- T: and S: until the screen has not changed for 1 s
+    (60 s at most), K: and D: 0.3 s, W: the given time -- then the screen is saved and the next step starts."""
+    acts = []
+    for st in steps:
+        kind, _, arg = st.partition(":")
+        if kind == "T":
+            acts.append(("type " + tcl_text(arg) + "; type \"\\r\"", "stable"))
+        elif kind == "K":
+            acts.append(("type " + tcl_text(arg), "0.3"))
+        elif kind == "D":
+            cmd = ("diska eject" if arg == "eject" else f"diska {{{dsk}}}" if arg == "main" else f"diska {{{dsk}.fresh}}")
+            acts.append((cmd, "0.3"))
+        elif kind == "W":
+            acts.append(("", arg))
+        elif kind == "S":
+            acts.append(("", "stable"))
+        else:
+            raise SystemExit(f"unknown step {st!r}")
+    return "\n".join([
+        "set throttle off", DC.tcl_prelude(),
+        f"proc shot {{tag}} {{ set f [open {{{out}}} a]; puts $f \"STEP $tag SCREEN [cap::screen]\"; close $f }}",
+        "set ::acts [list " + " ".join("[list %s %s]" % ("{" + a + "}", w) for a, w in acts) + "]",
+        "set ::i -1; set ::last {}; set ::same 0; set ::waited 0",
+        "proc step {} {",
+        "  incr ::i",
+        "  if {$::i >= [llength $::acts]} { exit }",
+        "  lassign [lindex $::acts $::i] act w",
+        "  if {$act ne {}} { eval $act }",
+        "  if {$w eq {stable}} { set ::last {}; set ::same 0; set ::waited 0; after time 0.25 stable } else {",
+        "    after time $w { shot $::i; step } } }",
+        # back at the A> prompt (cursor at column 3 of a row reading "A>", the published CSRY / CSRX cells) and
+        # steady for 0.5 s; any other prompt: the screen unchanged for 3 s; 60 s at most
+        "proc atprompt {} {",
+        "  lassign [cap::screen] w h",
+        "  set y [cap::byte 0xF3DC]; set x [cap::byte 0xF3DD]",
+        "  set row [string range $h [expr {($y-1)*$w*2}] [expr {($y-1)*$w*2+3}]]",
+        "  expr {$x == 3 && $row eq \"413e\"} }",
+        "proc stable {} {",
+        "  incr ::waited",
+        "  set s [cap::screen]",
+        "  if {$s eq $::last} { incr ::same } else { set ::same 0; set ::last $s }",
+        "  if {($::same >= 2 && [atprompt]) || $::same >= 12 || $::waited > 240} { shot $::i; step; return }",
+        "  after time 0.25 stable }",
+        'after time 14 { type "\\r"; after time 4 step }',
+        "after time 900 exit", ""])
+
+
+def main():
+    args = sys.argv[1:]
+    steps, files = [], []
+    if "--steps" in args:
+        i = args.index("--steps")
+        steps = args[i + 1:]
+        args = args[:i]
+    if "--script" in args:
+        i = args.index("--script")
+        steps = [l.rstrip("\n") for l in open(args[i + 1]) if l.strip() and not l.startswith("#")]
+        del args[i:i + 2]
+    files = [s[2:] for s in steps if s.startswith("F:")]
+    steps = [s for s in steps if not s.startswith("F:")]
+    keys = args or ["CF"]
+    for key in keys:
+        out = probe_tmp.tmp(f"session_{key}.txt")
+        dsk = probe_tmp.tmp(f"session_{key}.dsk")
+        img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
+        for f in files:
+            name, hx = f.split("=")
+            n, e = name.split(".")
+            fat12_add(img, n, e, bytes.fromhex(hx))
+        open(dsk, "wb").write(img)
+        open(dsk + ".fresh", "wb").write(img)
+        script = probe_tmp.tmp(f"session_{key}.tcl")
+        open(script, "w").write(build(steps, out, dsk))
+        p = subprocess.Popen(omsx_preflight.guarded(
+            [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+                                      "-script", script]),
+            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
+        deadline = time.time() + 600
+        while p.poll() is None and time.time() < deadline:
+            time.sleep(0.5)
+        if p.poll() is None:
+            os.killpg(os.getpgid(p.pid), signal.SIGTERM)
+        print(f"\n===== {key}")
+        for l in open(out).read().splitlines() if os.path.exists(out) else ["NO OUTPUT"]:
+            if not l.startswith("STEP"):
+                print(l)
+                continue
+            idx = int(l.split()[1])
+            print(f"-- step {idx}: {steps[idx]!r}")
+            for r in screen_text(l.split(" SCREEN ", 1)[1])[-5:]:
+                print(f"   |{r}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

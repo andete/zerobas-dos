@@ -1,0 +1,20 @@
+# completeness map S13: disk errors (Not ready) and the A / R / I answers
+D:eject
+T:DIR
+K:R
+S:
+D:main
+K:R
+S:
+D:eject
+T:DIR
+K:I
+S:
+D:main
+T:DIR SDR.TXT
+D:eject
+T:TYPE SDR.TXT
+K:A
+S:
+D:main
+T:DIR SDR.TXT

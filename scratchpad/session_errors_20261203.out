@@ -1,0 +1,348 @@
+
+===== CF
+-- step 0: 'D:eject'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>.
+-- step 1: 'T:DIR'
+   |  Enter new date:
+   |  A>DIR
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 2: 'K:R'
+   |  Enter new date:
+   |  A>DIR
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+-- step 3: 'S:'
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 4: 'D:main'
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'K:R'
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+-- step 6: 'S:'
+   |  RYTHM    BAS    1799 02-03-25
+   |  SIMPLE   BAS     104 02-04-11
+   |        41 files
+   |    375808 bytes free
+   |  A>.
+-- step 7: 'D:eject'
+   |  RYTHM    BAS    1799 02-03-25
+   |  SIMPLE   BAS     104 02-04-11
+   |        41 files
+   |    375808 bytes free
+   |  A>.
+-- step 8: 'T:DIR'
+   |    375808 bytes free
+   |  A>DIR
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 9: 'K:I'
+   |    375808 bytes free
+   |  A>DIR
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+-- step 10: 'S:'
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 11: 'D:main'
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 12: 'T:DIR SDR.TXT'
+   |  RYTHM    BAS    1799 02-03-25
+   |  SIMPLE   BAS     104 02-04-11
+   |        41 files
+   |    375808 bytes free
+   |  A>R SDR.TXT.
+-- step 13: 'D:eject'
+   |  RYTHM    BAS    1799 02-03-25
+   |  SIMPLE   BAS     104 02-04-11
+   |        41 files
+   |    375808 bytes free
+   |  A>R SDR.TXT.
+-- step 14: 'T:TYPE SDR.TXT'
+   |    375808 bytes free
+   |  A>R SDR.TXTTYPE SDR.TXT
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 15: 'K:A'
+   |  A>R SDR.TXTTYPE SDR.TXT
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 16: 'S:'
+   |  A>R SDR.TXTTYPE SDR.TXT
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 17: 'D:main'
+   |  A>R SDR.TXTTYPE SDR.TXT
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 18: 'T:DIR SDR.TXT'
+   |  A>DIR SDR.TXT
+   |  SDR      TXT    3000 03-04-14
+   |         1 file
+   |    375808 bytes free
+   |  A>.
+
+===== HB
+-- step 0: 'D:eject'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>.
+-- step 1: 'T:DIR'
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 2: 'K:R'
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+-- step 3: 'S:'
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 4: 'D:main'
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'K:R'
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  LIST            1415  0-04-02 12:04
+-- step 6: 'S:'
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>.
+-- step 7: 'D:eject'
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>.
+-- step 8: 'T:DIR'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 9: 'K:I'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+-- step 10: 'S:'
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 11: 'D:main'
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 12: 'T:DIR SDR.TXT'
+   |  Abort, Retry, Ignore? I
+   |  File not found
+   |  A>R SDR.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 13: 'D:eject'
+   |  Abort, Retry, Ignore? I
+   |  File not found
+   |  A>R SDR.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 14: 'T:TYPE SDR.TXT'
+   |  A>R SDR.TXT
+   |  Bad command or file name
+   |  A>TYPE SDR.TXT
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 15: 'K:A'
+   |  Bad command or file name
+   |  A>TYPE SDR.TXT
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 16: 'S:'
+   |  Bad command or file name
+   |  A>TYPE SDR.TXT
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 17: 'D:main'
+   |  Bad command or file name
+   |  A>TYPE SDR.TXT
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 18: 'T:DIR SDR.TXT'
+   |  Abort, Retry, Ignore? A
+   |  A>DIR SDR.TXT
+   |  SDR      TXT    3000  4-14-03  8:57p
+   |         1 file   375808 bytes free
+   |  A>.
+
+===== M2
+-- step 0: 'D:eject'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>.
+-- step 1: 'T:DIR'
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 2: 'K:R'
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+-- step 3: 'S:'
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 4: 'D:main'
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'K:R'
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+-- step 6: 'S:'
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>.
+-- step 7: 'D:eject'
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>.
+-- step 8: 'T:DIR'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 9: 'K:I'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+-- step 10: 'S:'
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 11: 'D:main'
+   |  A>DIR
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 12: 'T:DIR SDR.TXT'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>RD.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 13: 'D:eject'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>RD.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 14: 'T:TYPE SDR.TXT'
+   |  A>RD.TXT
+   |  Bad command or file name
+   |  A>TYPE SDR.TXT
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 15: 'K:A'
+   |  Bad command or file name
+   |  A>TYPE SDR.TXT
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 16: 'S:'
+   |  Bad command or file name
+   |  A>TYPE SDR.TXT
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 17: 'D:main'
+   |  Bad command or file name
+   |  A>TYPE SDR.TXT
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 18: 'T:DIR SDR.TXT'
+   |  Abort, Retry, Ignore? A
+   |  A>DIR SDR.TXT
+   |  SDR      TXT    3000  4-14-03  8:57p
+   |         1 file   375808 bytes free
+   |  A>.

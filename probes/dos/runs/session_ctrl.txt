@@ -1,0 +1,22 @@
+# completeness map S11: Ctrl-S / Ctrl-C / Ctrl-P during commands (probes/dos/session_probe.py --script)
+K:DIR\r
+W:0.5
+K:\x13
+W:2
+K:x
+S:
+K:DIR\r
+W:0.5
+K:\x03
+S:
+K:TYPE SDR.TXT\r
+W:1.5
+K:\x03
+S:
+T:PAUSE
+K:\x03
+S:
+K:\x10
+T:VERIFY ON
+K:\x0e
+T:VERIFY OFF

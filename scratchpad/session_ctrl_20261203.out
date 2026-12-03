@@ -1,0 +1,384 @@
+
+===== CF
+-- step 0: 'K:DIR\\r'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR.
+-- step 1: 'W:0.5'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR
+-- step 2: 'K:\\x13'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR
+-- step 3: 'W:2'
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR
+   |  .
+-- step 4: 'K:x'
+   |  Enter new date:
+   |  A>DIR
+   |  LIST            1415 02-00-04
+   |  OPENMSX1 MBK   32824 02-05-03
+   |  OPENMSX1 MBM     450 02-05-03
+-- step 5: 'S:'
+   |  RYTHM    BAS    1799 02-03-25
+   |  SIMPLE   BAS     104 02-04-11
+   |        41 files
+   |    375808 bytes free
+   |  A>.
+-- step 6: 'K:DIR\\r'
+   |  RYTHM    BAS    1799 02-03-25
+   |  SIMPLE   BAS     104 02-04-11
+   |        41 files
+   |    375808 bytes free
+   |  A>DIR
+-- step 7: 'W:0.5'
+   |  RYTHM    BAS    1799 02-03-25
+   |  SIMPLE   BAS     104 02-04-11
+   |        41 files
+   |    375808 bytes free
+   |  A>DIR
+-- step 8: 'K:\\x03'
+   |  RYTHM    BAS    1799 02-03-25
+   |  SIMPLE   BAS     104 02-04-11
+   |        41 files
+   |    375808 bytes free
+   |  A>DIR
+-- step 9: 'S:'
+   |        41 files
+   |    375808 bytes free
+   |  A>DIR
+   |  ^C
+   |  A>.
+-- step 10: 'K:TYPE SDR.TXT\\r'
+   |        41 files
+   |    375808 bytes free
+   |  A>DIR
+   |  ^C
+   |  A>TYPE.
+-- step 11: 'W:1.5'
+   |        41 files
+   |    375808 bytes free
+   |  A>DIR
+   |  ^C
+   |  A>TYPE SDR.TXT
+-- step 12: 'K:\\x03'
+   |        41 files
+   |    375808 bytes free
+   |  A>DIR
+   |  ^C
+   |  A>TYPE SDR.TXT
+-- step 13: 'S:'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>.
+-- step 14: 'T:PAUSE'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready .
+-- step 15: 'K:\\x03'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>.
+-- step 16: 'S:'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>.
+-- step 17: 'K:\\x10'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>.
+-- step 18: 'T:VERIFY ON'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>V
+-- step 19: 'K:\\x0e'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>V
+-- step 20: 'T:VERIFY OFF'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>V
+
+===== HB
+-- step 0: 'K:DIR\\r'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR
+-- step 1: 'W:0.5'
+   |  LIST            1415  0-04-02 12:04p
+   |  OPENMSX1 MBK   32824  5-03-02 10:10a
+   |  OPENMSX1 MBM     450  5-03-02 10:10a
+   |  AAA      BAS    1793  6-28-02  8:24p
+   |  IDEFDISK COM    7340 10-14-02
+-- step 2: 'K:\\x13'
+   |  OPENMSX1 MBK   32824  5-03-02 10:10a
+   |  OPENMSX1 MBM     450  5-03-02 10:10a
+   |  AAA      BAS    1793  6-28-02  8:24p
+   |  IDEFDISK COM    7340 10-14-02  5:59p
+   |  .OMMAND  COM    6528 10-16-02  8:00p
+-- step 3: 'W:2'
+   |  OPENMSX1 MBK   32824  5-03-02 10:10a
+   |  OPENMSX1 MBM     450  5-03-02 10:10a
+   |  AAA      BAS    1793  6-28-02  8:24p
+   |  IDEFDISK COM    7340 10-14-02  5:59p
+   |  .OMMAND  COM    6528 10-16-02  8:00p
+-- step 4: 'K:x'
+   |  IDEFDISK COM    7340 10-14-02  5:59p
+   |  COMMAND  COM    6528 10-16-02  8:00p
+   |  MSXDOS   SYS    2432 10-16-02  8:01p
+   |  DUMP-DEL BIN   16391 10-16-02  9:21p
+   |  DUMP     BIN   16391 10-16-02
+-- step 5: 'S:'
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>.
+-- step 6: 'K:DIR\\r'
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+-- step 7: 'W:0.5'
+   |        41 files   375808 bytes free
+   |  A>DIR
+   |  LIST            1415  0-04-02 12:04p
+   |  OPENMSX1 MBK   32824  5-03-02 10:10a
+   |  OPENMSX1 MBM     450  5-0
+-- step 8: 'K:\\x03'
+   |  LIST            1415  0-04-02 12:04p
+   |  OPENMSX1 MBK   32824  5-03-02 10:10a
+   |  OPENMSX1 MBM     450  5-03-02 10:10a
+   |  AAA      BAS    1793  6-28^C
+   |  A>.
+-- step 9: 'S:'
+   |  LIST            1415  0-04-02 12:04p
+   |  OPENMSX1 MBK   32824  5-03-02 10:10a
+   |  OPENMSX1 MBM     450  5-03-02 10:10a
+   |  AAA      BAS    1793  6-28^C
+   |  A>.
+-- step 10: 'K:TYPE SDR.TXT\\r'
+   |  LIST            1415  0-04-02 12:04p
+   |  OPENMSX1 MBK   32824  5-03-02 10:10a
+   |  OPENMSX1 MBM     450  5-03-02 10:10a
+   |  AAA      BAS    1793  6-28^C
+   |  A>TYPE.
+-- step 11: 'W:1.5'
+   |  LIST            1415  0-04-02 12:04p
+   |  OPENMSX1 MBK   32824  5-03-02 10:10a
+   |  OPENMSX1 MBM     450  5-03-02 10:10a
+   |  AAA      BAS    1793  6-28^C
+   |  A>TYPE SDR.TXT
+-- step 12: 'K:\\x03'
+   |  OPENMSX1 MBM     450  5-03-02 10:10a
+   |  AAA      BAS    1793  6-28^C
+   |  A>TYPE SDR.TXT
+   |  ^C      ORG     #0100
+   |  A>.
+-- step 13: 'S:'
+   |  OPENMSX1 MBM     450  5-03-02 10:10a
+   |  AAA      BAS    1793  6-28^C
+   |  A>TYPE SDR.TXT
+   |  ^C      ORG     #0100
+   |  A>.
+-- step 14: 'T:PAUSE'
+   |  AAA      BAS    1793  6-28^C
+   |  A>TYPE SDR.TXT
+   |  ^C      ORG     #0100
+   |  A>PAUSE
+   |  Strike a key when ready .
+-- step 15: 'K:\\x03'
+   |  A>TYPE SDR.TXT
+   |  ^C      ORG     #0100
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>.
+-- step 16: 'S:'
+   |  A>TYPE SDR.TXT
+   |  ^C      ORG     #0100
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>.
+-- step 17: 'K:\\x10'
+   |  A>TYPE SDR.TXT
+   |  ^C      ORG     #0100
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>.
+-- step 18: 'T:VERIFY ON'
+   |  A>TYPE SDR.TXT
+   |  ^C      ORG     #0100
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>V
+-- step 19: 'K:\\x0e'
+   |  A>TYPE SDR.TXT
+   |  ^C      ORG     #0100
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>V
+-- step 20: 'T:VERIFY OFF'
+   |  A>TYPE SDR.TXT
+   |  ^C      ORG     #0100
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>V
+
+===== M2
+-- step 0: 'K:DIR\\r'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR
+-- step 1: 'W:0.5'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR
+-- step 2: 'K:\\x13'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR
+   |  LIST           .
+-- step 3: 'W:2'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR
+   |  LIST           .
+-- step 4: 'K:x'
+   |  A>
+   |  A>DIR
+   |  LIST            1415  0-04-02 12:04p
+   |  OPENMSX1 MBK   32824  5-03-02 10:10a
+   |  OPENMSX1 MBM     450  5-03-02
+-- step 5: 'S:'
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>.
+-- step 6: 'K:DIR\\r'
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+-- step 7: 'W:0.5'
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+-- step 8: 'K:\\x03'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+   |  LIST     ^C
+   |  A>.
+-- step 9: 'S:'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+   |  LIST     ^C
+   |  A>.
+-- step 10: 'K:TYPE SDR.TXT\\r'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+   |  LIST     ^C
+   |  A>TYPE.
+-- step 11: 'W:1.5'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+   |  LIST     ^C
+   |  A>TYPE SDR.TXT
+-- step 12: 'K:\\x03'
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        41 files   375808 bytes free
+   |  A>DIR
+   |  LIST     ^C
+   |  A>TYPE SDR.TXT
+-- step 13: 'S:'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>.
+-- step 14: 'T:PAUSE'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready .
+-- step 15: 'K:\\x03'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>.
+-- step 16: 'S:'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>.
+-- step 17: 'K:\\x10'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>.
+-- step 18: 'T:VERIFY ON'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>V
+-- step 19: 'K:\\x0e'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>V
+-- step 20: 'T:VERIFY OFF'
+   |[removed: a file on the oracle disk that is not ours]
+   |[removed: a file on the oracle disk that is not ours]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  A>V

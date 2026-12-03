@@ -29,10 +29,10 @@ The work is done when no row says open; then each contract gets its spec page wi
 | S7 | `$0005`: how MSXDOS.SYS dispatches each function to the ROMs | M: `$F368`, the ROM BDOS entry per function (39 of 41, three vendors identical), registers (FCB copied to `$DA40`), `$F36B` / open: STROUT, FDEL; the FCB copy-back | phase0-surface |
 | S8 | warm boot `$0000`: the checksum check, re-entry or reload | M (range from `$D613`-`$D618`; re-entry at the registered start; reload entered at `$0100` with BC = HL = the file's length) | phase0-surface D |
 | S9 | the checksum algorithm | M (16-bit sum of little-endian words; the length in words) | phase0-surface D |
-| S10 | reload: which file, from which drive, "INSERT A DISKETTE" when absent | P (message) / open (behaviour, keys) | delete COMMAND.COM on a copy after boot; probe the prompt and keys |
-| S11 | Ctrl-C / Ctrl-S / Ctrl-P / Ctrl-N during console calls | P (meaning) / open (exact moments, what Ctrl-C returns to) | console probe with typed control keys |
-| S12 | function 00h, and a program's RET | M (RET → `$0000`) / open (function 00h's path) | .COM calling function 00h |
-| S13 | disk errors: the Abort / Retry / Ignore prompt, keys, what each returns | P (text, keys) / open (results) | write-protected disk image + a .COM writing; the three answers |
+| S10 | reload: which file, from which drive, the prompt when absent | M (prompt, keys, recovery) | phase0-surface sessions |
+| S11 | Ctrl-C / Ctrl-S / Ctrl-P / Ctrl-N during console calls | M (DIR, PAUSE, Ctrl-P) / open (mid-TYPE, in a batch, from a program's own console calls) | session scripts |
+| S12 | function 00h, and a program's RET | M (both: the warm boot, back at `A>`) | phase0-surface |
+| S13 | disk errors: the Abort / Retry / Ignore prompt, keys, what each returns | M (Not ready: A, R, I) / open (write errors; what a program's BDOS call returns after I or A) | session scripts; a .COM |
 | S14 | the interrupt handler at `$0038` and the slot routines `$000C`-`$0030` under DOS | M (slot routines); `$0038` hands interrupts to the BIOS (bdosmap: `$0038` calls in every row) | phase0-surface |
 | S15 | the BIOS jump table MSXDOS.SYS keeps for CP/M ("BIOS ... not normally used") | P (exists) / open (where, which entries) | look for it by behaviour only if a corpus program uses it (D-P0CORPUS) |
 | S16 | `$F37D` after MSXDOS.SYS's start | open | the same table through `$F37D` from a .COM |

@@ -1,0 +1,186 @@
+
+===== CF
+-- step 0: 'T:FN0'
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FN0
+   |  A>.
+-- step 1: 'T:DEL COMMAND.COM'
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FN0
+   |  A>DEL COMMAND.COM
+-- step 2: 'T:DIR COMMAND.COM'
+   |  A>FN0
+   |  A>DEL COMMAND.COM
+   |  A>DMMAND.COM
+   |  Bad command or file name
+   |  A>.
+-- step 3: 'T:CLOBBER'
+   |  A>CLOBBER
+   |  Insert DOS disk in default dr
+   |  ive
+   |  and strike any key when ready
+   |  .
+-- step 4: 'K:x'
+   |  A>CLOBBER
+   |  Insert DOS disk in default dr
+   |  ive
+   |  and strike any key when ready
+   |  .
+-- step 5: 'S:'
+   |  and strike any key when ready
+   |  Insert DOS disk in default dr
+   |  ive
+   |  and strike any key when ready
+   |  .
+-- step 6: 'D:fresh'
+   |  and strike any key when ready
+   |  Insert DOS disk in default dr
+   |  ive
+   |  and strike any key when ready
+   |  .
+-- step 7: 'K:x'
+   |  and strike any key when ready
+   |  Insert DOS disk in default dr
+   |  ive
+   |  and strike any key when ready
+   |  .
+-- step 8: 'S:'
+   |  and strike any key when ready
+   |  Insert DOS disk in default dr
+   |  ive
+   |  and strike any key when ready
+   |  A>.
+-- step 9: 'T:DIR COMMAND.COM'
+   |  A>DIR COMMAND.COM
+   |  COMMAND  COM    6528 02-10-16
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+
+===== HB
+-- step 0: 'T:FN0'
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FN0
+   |  A>.
+-- step 1: 'T:DEL COMMAND.COM'
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FN0
+   |  A>DEL COMMAND.COM
+   |  A>.
+-- step 2: 'T:DIR COMMAND.COM'
+   |  A>FN0
+   |  A>DEL COMMAND.COM
+   |  A>DIR COMMAND.COM
+   |  File not found
+   |  A>.
+-- step 3: 'T:CLOBBER'
+   |  File not found
+   |  A>CLOBBER
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  .
+-- step 4: 'K:x'
+   |  File not found
+   |  A>CLOBBER
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  .
+-- step 5: 'S:'
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  .
+-- step 6: 'D:fresh'
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  .
+-- step 7: 'K:x'
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  .
+-- step 8: 'S:'
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  A>.
+-- step 9: 'T:DIR COMMAND.COM'
+   |  and strike any key when ready
+   |  A>DIR COMMAND.COM
+   |  COMMAND  COM    6528 10-16-02  8:00p
+   |         1 file   373760 bytes free
+   |  A>.
+
+===== M2
+-- step 0: 'T:FN0'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FN0
+   |  A>.
+-- step 1: 'T:DEL COMMAND.COM'
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FN0
+   |  A>DEL COMMAND.COM
+   |  A>.
+-- step 2: 'T:DIR COMMAND.COM'
+   |  A>FN0
+   |  A>DEL COMMAND.COM
+   |  A>DIR COMMAND.COM
+   |  File not found
+   |  A>.
+-- step 3: 'T:CLOBBER'
+   |  File not found
+   |  A>CLOBBER
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  .
+-- step 4: 'K:x'
+   |  File not found
+   |  A>CLOBBER
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  .
+-- step 5: 'S:'
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  .
+-- step 6: 'D:fresh'
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  .
+-- step 7: 'K:x'
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  .
+-- step 8: 'S:'
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  Insert DOS disk in default drive
+   |  and strike any key when ready
+   |  A>.
+-- step 9: 'T:DIR COMMAND.COM'
+   |  and strike any key when ready
+   |  A>DIR COMMAND.COM
+   |  COMMAND  COM    6528 10-16-02  8:00p
+   |         1 file   373760 bytes free
+   |  A>.

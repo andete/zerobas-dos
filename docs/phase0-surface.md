@@ -172,6 +172,32 @@ calls each page-0 slot routine on its own memory only, on all three machines wit
 | `$0024` ENASLT | page 3's slot, H = 80h (page 2) | page 2 still answers | off |
 | `$001C` CALSLT | the main ROM's slot (EXPTBL), IX = `$009C` CHSNS | Z set (no key) | on |
 
+## Sessions: warm boot, reload, control keys, disk errors
+
+Scripted sessions under Microsoft's MSX-DOS ([session_probe.py](../probes/dos/session_probe.py), scripts and driver in
+[runs/](../probes/dos/runs/): `session_ctrl.txt`, `session_reload.txt`, `session_errors.txt`, `sessions.sh`); only the
+screen is observed `[M [session_ctrl_20261203.out](../scratchpad/session_ctrl_20261203.out),
+[session_reload_20261203.out](../scratchpad/session_reload_20261203.out),
+[session_errors_20261203.out](../scratchpad/session_errors_20261203.out)]`. The CF-3300, the VG-8020 + HBD-F1 and the NMS
+8250 show the same prompts the same number of times.
+
+| situation | what happens |
+| --- | --- |
+| function 00h from a .COM | back at `A>`, no banner: the warm boot |
+| COMMAND.COM missing when it must be reloaded | "Insert DOS disk in default drive / and strike any key when ready"; a key with it still missing repeats the prompt; with a disk that has it, a key reloads it and returns to `A>` (the Handbook's text is "INSERT A DISKETTE": wording is free, keys and result are not) |
+| Ctrl-S during DIR | output stops; any key resumes it |
+| Ctrl-C during DIR | `^C`, the listing stops, back at the prompt |
+| Ctrl-C at PAUSE's "Strike a key when ready" | `^C` echoed `[A: what follows]` |
+| Ctrl-P | printer echo on: output stops while no printer is ready (as `$F23B` = 01) |
+| a disk read with no disk | "Not ready error reading drive A / Abort, Retry, Ignore?" |
+| R | retries: the same prompt while the disk is out; the command goes on once it is back |
+| I | ignores this sector: with the disk still out, the next read gives the same prompt |
+| A | ends the command: back at `A>` |
+
+Open: Ctrl-C in the middle of TYPE's output (the run's Ctrl-C came after the file had been shown), what follows
+Ctrl-C at PAUSE and inside a batch file, the write errors (write protect) `[A]`. The harness loses some keys typed
+right after a disk-heavy command (DEL, I): its prompt detection is not yet exact there.
+
 ## Contract C — what a program sees (published part)
 
 | item | | |
