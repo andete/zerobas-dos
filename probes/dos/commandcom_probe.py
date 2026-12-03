@@ -66,8 +66,13 @@ proc reset_phase {} {
   array unset ::trd; array unset ::twr; array unset ::krd
   array set ::out {}; array set ::outr {}; array set ::bdos {}; array set ::rets {}; array set ::in {}
   array set ::trd {}; array set ::twr {}; array set ::krd {} }
+proc poke {ph} {
+  # --poke: OUR bytes written at the start of a phase, never a read (the cells' meanings by their effect)
+  foreach p $::pokes { lassign $p pp a hx
+    if {$pp eq $ph} { debug write_block memory $a [binary format H* $hx]; say "POKE $ph [format %%04X $a] $hx" } } }
 proc flush_phase {} {
   say "PHASE $::phase"
+  say "SCREEN [cap::screen]"
   foreach k [lsort [array names ::out]] { say "OUT $k x$::out($k) $::outr($k)" }
   foreach k [lsort -integer [array names ::bdos]] { say "BDOS [format %%02X $k] x$::bdos($k)" }
   foreach k [lsort [array names ::rets]] { say "RET $k x$::rets($k)" }
@@ -89,12 +94,12 @@ proc at0100 {} {
   debug set_watchpoint write_mem [list $::top 0xFFFF] {[tpacode]} {set ::twr($::wp_last_address) 1}
   debug set_watchpoint read_mem [list 0x0100 [expr {$::top - 1}]] {![tpacode] && [ramacc]} {set ::krd($::wp_last_address) 1}
   set ::phase start
-  after time 4 { flush_phase; set ::phase date; type "\r" }
-  after time 8 { flush_phase; set ::phase tiny; type "TINY\r" }
-  after time 12 { flush_phase; set ::phase dir; type "DIR\r" }
-  after time 20 { flush_phase; set ::phase clobber; type "CLOBBER\r" }
-  after time 30 { flush_phase; set ::phase after; type "DIR\r" }
-  after time 38 { flush_phase; say "SCREEN [cap::screen]"; exit } }
+  after time 4 { flush_phase; set ::phase date; poke date; type "\r" }
+  after time 8 { flush_phase; set ::phase tiny; poke tiny; type "TINY\r" }
+  after time 12 { flush_phase; set ::phase dir; poke dir; type "DIR\r" }
+  after time 20 { flush_phase; set ::phase clobber; poke clobber; type "CLOBBER\r" }
+  after time 30 { flush_phase; set ::phase after; poke after; type "DIR\r" }
+  after time 38 { flush_phase; exit } }
 proc ramacc {} { ramp [expr {$::wp_last_address >> 14}] }
 proc tpacode {} {
   set pc [reg pc]
@@ -112,6 +117,7 @@ proc trk {} {
         incr ::out($key) } } elseif {$k eq "tpa" && !$ret} { incr ::in([format %%04X $pc]) } }
   set ::prevk $k; set ::prevsp $sp
   return 0 }
+set ::pokes {%(pokes)s}
 debug set_bp 0x0100 {} at0100
 after time 200 { say "TIMEOUT hits=$::hits"; exit }
 """
@@ -130,7 +136,15 @@ def ranges(nums):
 
 
 def main():
-    keys = sys.argv[1:] or ["CF"]
+    args = sys.argv[1:]
+    pokes = []
+    while "--poke" in args:          # --poke phase:ADDR=hexbytes (our bytes, written at that phase's start)
+        i = args.index("--poke")
+        ph, rest = args[i + 1].split(":")
+        a, hx = rest.split("=")
+        pokes.append("{%s 0x%s %s}" % (ph, a, hx))
+        del args[i:i + 2]
+    keys = args or ["CF"]
     for key in keys:
         log = probe_tmp.tmp(f"cc_{key}.log")
         dsk = probe_tmp.tmp(f"cc_{key}.dsk")
@@ -139,7 +153,7 @@ def main():
         fat12_add(img, "CLOBBER", "COM", CLOBBER)
         open(dsk, "wb").write(img)
         script = probe_tmp.tmp(f"cc_{key}.tcl")
-        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log})
+        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "pokes": " ".join(pokes)})
         t0 = time.time()
         proc = subprocess.Popen(omsx_preflight.guarded(
             [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
@@ -161,10 +175,12 @@ def main():
             elif tag == "SCREEN":
                 w, hx = DC._tcl_split(line.split(" ", 1)[1])
                 w, b = int(w), bytes.fromhex(hx)
-                for r in range(24):
-                    t = "".join(chr(c) if 32 <= c < 127 else "." for c in b[r * w:(r + 1) * w]).rstrip()
-                    if t:
-                        print(f"   |{t}")
+                rows = ["".join(chr(c) if 32 <= c < 127 else "." for c in b[r * w:(r + 1) * w]).rstrip()
+                        for r in range(24)]
+                while rows and not rows[-1]:
+                    rows.pop()
+                for t in rows[-4:]:
+                    print(f"   |{t}")
             elif tag == "PHASE":
                 print(f"-- {line}")
             else:

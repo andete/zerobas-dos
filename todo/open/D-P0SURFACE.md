@@ -19,3 +19,6 @@
       $0005; after a command's RET MSXDOS.SYS checks $C300-$D345 and enters COMMAND.COM at $C300, or reloads it and
       enters at $0100; COMMAND.COM writes MSXDOS.SYS cells $D613-$D63B / $DBFE-$DBFF and uses $F23B, $F30E, $F338.
       Same on CF-3300, HBD-F1, NMS 8250. Next: those cells' meanings; Ctrl-C; a .COM program's entry state.
+      ➕ 2026-12-03, the cells' meanings by their effect (our bytes written in, no value read): $D613/14 checksum start,
+      $D615/16 length, $D617/18 checksum, $D619 batch active, $F23B printer echo; confirmed on HBD-F1 and NMS 8250.
+      Open: $D61A, $D62F-$D63B, $DBFE-$DBFF, $F30E (DIR's date format?), $F338, how $C300 is chosen as re-entry.

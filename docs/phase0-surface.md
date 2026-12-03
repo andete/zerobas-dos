@@ -13,6 +13,7 @@ SPDX-License-Identifier: BSD-2-Clause
 > [bootin_zb_20261203.out](../scratchpad/bootin_zb_20261203.out) / [bootin_zb2_20261203.out](../scratchpad/bootin_zb2_20261203.out),
 > [msxstart_20261203.out](../scratchpad/msxstart_20261203.out), [absbridge_v8.out](../scratchpad/absbridge_v8.out),
 > [commandcom_CF_20261203.out](../scratchpad/commandcom_CF_20261203.out), [commandcom_HBM2_20261203.out](../scratchpad/commandcom_HBM2_20261203.out),
+> [cells_CF_20261203.out](../scratchpad/cells_CF_20261203.out), [cells_HBM2_20261203.out](../scratchpad/cells_HBM2_20261203.out),
 > and [phase0-f37d.md](phase0-f37d.md). Probe: [bootin.asm](../probes/dos/bootin.asm) +
 > [bootin_probe.py](../probes/dos/bootin_probe.py): on a copy of the oracle disk, Microsoft's MSXDOS.SYS is replaced by
 > ours, so the disk ROM and the disk's own boot sector start it.
@@ -128,13 +129,39 @@ HBD-F1 and the NMS 8250, where `$0006` = `$D606` on all three:
 | page 0 it writes | `$005C`-`$007C` (the two FCBs), `$0080`-`$0081` (the tail) before running a command | `[M]` `[P 2.4]` |
 | BDOS functions used | 02, 09, 0A, 0E, 0F, 11, 12, 19, 1A, 1B, 27, 2A in this session | `[M]` |
 
+### What the cells mean
+
+Each cell's meaning comes from its effect: our own bytes are written into it at the start of a phase (`--poke`), and
+the change shows in what may be recorded -- where MSXDOS.SYS enters COMMAND.COM, which range it reads, the screen. No
+value Microsoft's code put there is read `[M [cells_CF_20261203.out](../scratchpad/cells_CF_20261203.out)]`:
+
+| cell | meaning | the experiment (before TINY unless said) |
+| --- | --- | --- |
+| `$D613`/`$D614` | **start of COMMAND.COM's checksummed area** (`$C300`) | `$C400` written: MSXDOS.SYS reads `$C400`-`$D445` instead, finds a mismatch, reloads COMMAND.COM |
+| `$D615`/`$D616` | **its length** (`$1046`) | `$C400` written: MSXDOS.SYS reads from `$C300` on past the TPA's top; zeroing all six bytes the same |
+| `$D617`/`$D618` | **the checksum** | `$C400` written: the same `$C300`-`$D345` read, a mismatch, a reload (entered at `$0100`) |
+| `$D619` | **a batch file is running** | FFh written: the next prompt is "Insert disk with batch file / and strike any key when ready" |
+| `$D61A` | not visible with FFh | COMMAND.COM writes it at its start and reads it every command `[A]` |
+| `$D62F`-`$D63B` | **not** the name the reload uses | `TINY    COM` written over `$D630`-`$D63A` before CLOBBER: COMMAND.COM is still the one reloaded `[A]` |
+| `$F23B` | **printer echo on** (Ctrl-P) | 01 written before DIR: the "D" echoes and output stops, waiting for a printer that is not there |
+
+The start, the checksum and the batch flag were repeated on the VG-8020 + HBD-F1 and the NMS 8250 with the same effect
+`[M [cells_HBM2_20261203.out](../scratchpad/cells_HBM2_20261203.out)]`. In the same runs **DIR shows dates per machine**:
+`02-03-25` without a time on the CF-3300, ` 3-25-02  6:03p` on the HBD-F1 and the NMS 8250; COMMAND.COM reads `$F30E`
+during DIR, the likely source `[A]`. (By the 2026-12-02 ruling DIR's layout is presentation; its dates are not.)
+
+So COMMAND.COM **registers its own checksum** -- where, how long, what -- in MSXDOS.SYS's memory, and MSXDOS.SYS checks
+it after every program: our COMMAND.COM on Microsoft's MSXDOS.SYS can register whatever area it keeps resident, and our
+MSXDOS.SYS must honour the same three words for Microsoft's COMMAND.COM.
+
 So, for mixing:
 - **Microsoft's COMMAND.COM on our MSXDOS.SYS** needs: `$0005`; our kernel's cells at `$D613`-`$D63B` and `$DBFE`-`$DBFF`
-  with the meaning COMMAND.COM gives them; the warm path `$0000` → check `$C300`-`$D345` → enter `$C300`, or reload and
+  with the meanings above; the warm path `$0000` → check `$C300`-`$D345` → enter `$C300`, or reload and
   enter `$0100`; and the disk-ROM cells `$F23B`, `$F30E`, `$F338` as the ROM keeps them `[M]`. The cells' meanings are
   the next measurement `[A]`.
-- **Our COMMAND.COM on Microsoft's MSXDOS.SYS** must keep a resident part at `$C300`-`$D345` that passes Microsoft's
-  checksum, or be reloaded after every command; and write the cells Microsoft's MSXDOS.SYS expects of it `[A]`.
+- **Our COMMAND.COM on Microsoft's MSXDOS.SYS** registers its own resident area and checksum at `$D613`-`$D618`, keeps
+  the batch flag at `$D619`, and re-enters at the address MSXDOS.SYS jumps to after a passing check (`$C300` for
+  Microsoft's: how that address is chosen is open) `[A]`.
 
 ## Contract D — MSXDOS.SYS and COMMAND.COM (published part)
 
@@ -150,7 +177,7 @@ So, for mixing:
 
 - **What MSXDOS.SYS's start sets** (page 1 RAM, `$0005`, `$0006`, page 0) beyond its ROM calls above `[A]`; and on the
   CF-3300, which of them its ROM needs for `$F37D` from a full-RAM environment (rule 18) `[A]`.
-- The meanings of the MSXDOS.SYS cells COMMAND.COM writes (`$D613`-`$D63B`, `$DBFE`-`$DBFF`) and of `$F23B`, `$F30E`,
-  `$F338`: what changes when each changes `[A]`.
+- `$D61A`, `$D62F`-`$D63B`, `$DBFE`-`$DBFF`, `$F30E`, `$F338`, and how MSXDOS.SYS chooses `$C300` as the re-entry
+  address `[A]`.
 - Ctrl-C, function 00h, and what a .COM program sees at its entry (registers, stack) `[A]`.
 - The inventory of page 0 after MSXDOS.SYS's start: which entries answer as what `[A]`.

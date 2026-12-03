@@ -1,0 +1,332 @@
+######## X1-fcb-name: --poke clobber:D630=54494E5920202020434F4D
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   RET page0 x1
+   IN C300 x1
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D50B-$D52A
+   POKE clobber D630 54494E5920202020434F4D
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A
+######## X2-d613-zero: --poke tiny:D613=000000000000
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+   POKE tiny D613 000000000000
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>TINY
+   |  T.
+   RET page0 x1
+   KRD $0100-$3FFF $8000-$D605
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   IN 0100 x1
+   KRD $9ADA-$D605
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D509-$D52A
+######## X3-d613-c400: --poke tiny:D613=00C4
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+   POKE tiny D613 00C4
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>TINY
+   |  T.
+   RET page0 x1
+   KRD $C400-$D445 $D51F-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   |  A>IR
+   |  Bad command or file name
+   |
+   |  A>.
+   IN 0100 x1
+   KRD $D1C1-$D1DB $D356-$D3D7 $D3DE-$D3EC $D519-$D52A
+-- PHASE clobber
+   |
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D509-$D52A
+######## X4-d615-c400: --poke tiny:D615=00C4
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+   POKE tiny D615 00C4
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>TINY
+   |  T.
+   RET page0 x1
+   KRD $0100-$3FFF $8000-$D605
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   IN 0100 x1
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D509-$D52A
+######## X5-d617-c400: --poke tiny:D617=00C4
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+   POKE tiny D617 00C4
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>TINY
+   |  T.
+   RET page0 x1
+   KRD $C300-$D345 $D356 $D3DE-$D3EC $D403-$D427 $D51F-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   |  A>IR
+   |  Bad command or file name
+   |
+   |  A>.
+   IN 0100 x1
+   KRD $D1C1-$D1DB $D356-$D3D7 $D3DE-$D3EC $D519-$D52A
+-- PHASE clobber
+   |
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D509-$D52A
+######## X6-d619-ff: --poke tiny:D619=FF
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+   POKE tiny D619 FF
+-- PHASE tiny
+   |  A>TINY
+   |  T
+   |  A>
+   |  In.
+   RET page0 x1
+   IN C300 x1
+   KRD $C300-$D345 $D356 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   |  Insert disk with batch file
+   |  and strike any key when ready
+   |
+   |  .
+   KRD $D119-$D158 $D51D-$D520 $D529-$D52A
+-- PHASE clobber
+   |  and strike any key when ready
+   |
+   |
+   |  A>.
+   KRD $D119-$D158 $D51D-$D520 $D529-$D52A
+-- PHASE after
+   |  Insert disk with batch file
+   |  and strike any key when ready
+   |
+   |  .
+   KRD $D119-$D158 $D529-$D52A
+######## X7-d61a-ff: --poke tiny:D61A=FF
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+   POKE tiny D61A FF
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   RET page0 x1
+   IN C300 x1
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D50B-$D52A
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A
+######## X8-f23b-01: --poke dir:F23B=01
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   RET page0 x1
+   IN C300 x1
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+   POKE dir F23B 01
+-- PHASE dir
+   |
+   |  A>TINY
+   |  T
+   |  A>D.
+   KRD -
+-- PHASE clobber
+   |
+   |  A>TINY
+   |  T
+   |  A>D.
+   KRD -
+-- PHASE after
+   |
+   |  A>TINY
+   |  T
+   |  A>D.
+   KRD -
