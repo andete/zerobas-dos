@@ -7,6 +7,6 @@
 # Run from the repository root:  bash probes/dos/runs/sessions_cmd.sh [names...]
 set -u
 cd "$(dirname "$0")/../../.."
-for s in ${@:-dir type copy delren misc batch}; do
+for s in ${@:-dir type copy delren misc batch width}; do
   python3 -u probes/dos/session_probe.py CF HB M2 --rows 10 --script probes/dos/runs/cmd_$s.txt > scratchpad/cmd_${s}_20261203.out 2>&1
 done

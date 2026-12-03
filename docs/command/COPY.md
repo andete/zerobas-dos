@@ -5,8 +5,9 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `COPY` — copy and concatenate files
 
-> **Spec:** DRAFT 1 (2026-12-03). CF-3300, COMMAND.COM 1.08 ([cmd_copy_20261203.out](../../scratchpad/cmd_copy_20261203.out), script
-> [cmd_copy.txt](../../probes/dos/runs/cmd_copy.txt)); the files afterwards are read from the disk image.
+> **Spec:** DRAFT 2 (2026-12-03). CF-3300, VG-8020 + HBD-F1, NMS 8250; COMMAND.COM 1.08
+> ([cmd_copy_20261203.out](../../scratchpad/cmd_copy_20261203.out), script [cmd_copy.txt](../../probes/dos/runs/cmd_copy.txt); compared step by step:
+> [compare_20261203.out](../../scratchpad/compare_20261203.out)); the files afterwards are read from the disk image.
 
 ## Summary
 
@@ -32,6 +33,10 @@ Forms `[P]`: `COPY <file spec> [<destination>]`, `+` to concatenate, `/A` and `/
 | `COPY T1.TXT NUL` | `1 file copied` | nothing written | `[M]` |
 | `COPY T1.TXT CON` | the text, then `1 file copied` | | `[M]` |
 | `COPY CON C6.TXT`, `ABC`, Ctrl-Z | `1 file copied` | `ABC` CR LF Ctrl-Z (6 bytes), today's date | `[M]` |
+
+"Today's date" is the DOS date with time 0 on the two machines with no clock (`0821h` = 1984-01-01, the cold-start
+date), and the clock's date **and time** on the NMS 8250 (`5D83h` = 2026-12-03, times `7058h`... rising in step) `[M]`.
+Every file's bytes were identical on the three machines `[M]`.
 
 ## Open
 

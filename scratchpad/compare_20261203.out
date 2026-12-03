@@ -1,0 +1,290 @@
+== scratchpad/cmd_dir_20261203.out: machines CF, HB, M2
+  step 0: 'T:DIR T1.TXT'
+    CF:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun 84-01-01 |   Enter new date: |   A>DIR T1.TXT |   T1       TXT      15 |          1 file |     372736 bytes free |   A>
+    HB:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun  1-01-1984 |   Enter new date: |   A>DIR T1.TXT |   T1       TXT      15 |          1 file   372736 bytes free |   A>
+    M2:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   A> |   A>DIR T1.TXT |   T1       TXT      15 |          1 file   372736 bytes free |   A>
+  step 1: 'T:DIR /W'
+    CF:   SPLIT3   ASM    SPLIT3   COM |   SPLIT4   ASM    SPLIT4   COM |   T1       TXT    T2       TXT |   B1       DAT    README   TXT |   TEST     BAS    MOD      BAS |   MUS      BAS    SCR0     BAS |   RYTHM    BAS    SIMPLE   BAS |         44 files |     372736 bytes free |   A>
+    HB:   SPLIT2   ASM    SPLIT2   COM |   SPLIT3   ASM    SPLIT3   COM |   SPLIT4   ASM    SPLIT4   COM |   T1       TXT    T2       TXT |   B1       DAT    README   TXT |   TEST     BAS    MOD      BAS |   MUS      BAS    SCR0     BAS |   RYTHM    BAS    SIMPLE   BAS |         44 files   372736 bytes free |   A>
+    M2:   SPLIT2   ASM    SPLIT2   COM |   SPLIT3   ASM    SPLIT3   COM |   SPLIT4   ASM    SPLIT4   COM |   T1       TXT    T2       TXT |   B1       DAT    README   TXT |   TEST     BAS    MOD      BAS |   MUS      BAS    SCR0     BAS |   RYTHM    BAS    SIMPLE   BAS |         44 files   372736 bytes free |   A>
+  step 2: 'T:DIR *.TXT'
+    CF:   A>DIR *.TXT |   SDR      TXT    3000 03-04-14 |   T1       TXT      15 |   T2       TXT       9 |   README   TXT     687 99-08-16 |          4 files |     372736 bytes free |   A>
+    HB:   A>DIR *.TXT |   SDR      TXT    3000  4-14-03  8:57p |   T1       TXT      15 |   T2       TXT       9 |   README   TXT     687  8-16-99  2:01p |          4 files   372736 bytes free |   A>
+    M2:   A>DIR *.TXT |   SDR      TXT    3000  4-14-03  8:57p |   T1       TXT      15 |   T2       TXT       9 |   README   TXT     687  8-16-99  2:01p |          4 files   372736 bytes free |   A>
+  step 3: 'T:DIR T1'
+    CF:   A>DIR T1 |   T1       TXT      15 |          1 file |     372736 bytes free |   A>
+    HB:   A>DIR T1 |   T1       TXT      15 |          1 file   372736 bytes free |   A>
+    M2:   A>DIR T1 |   T1       TXT      15 |          1 file   372736 bytes free |   A>
+  step 4: 'T:DIR .TXT'
+    CF:   A>DIR .TXT |   SDR      TXT    3000 03-04-14 |   T1       TXT      15 |   T2       TXT       9 |   README   TXT     687 99-08-16 |          4 files |     372736 bytes free |   A>
+    HB:   A>DIR .TXT |   SDR      TXT    3000  4-14-03  8:57p |   T1       TXT      15 |   T2       TXT       9 |   README   TXT     687  8-16-99  2:01p |          4 files   372736 bytes free |   A>
+    M2:   A>DIR .TXT |   SDR      TXT    3000  4-14-03  8:57p |   T1       TXT      15 |   T2       TXT       9 |   README   TXT     687  8-16-99  2:01p |          4 files   372736 bytes free |   A>
+  step 5: 'T:DIR A:T?.TXT'
+    CF:   A>DIR A:T?.TXT |   T1       TXT      15 |   T2       TXT       9 |          2 files |     372736 bytes free |   A>
+    HB:   A>DIR A:T?.TXT |   T1       TXT      15 |   T2       TXT       9 |          2 files   372736 bytes free |   A>
+    M2:   A>DIR A:T?.TXT |   T1       TXT      15 |   T2       TXT       9 |          2 files   372736 bytes free |   A>
+  step 7: 'T:DIR T*.TXT /W'
+    CF:   A>DIR T*.TXT /W |   T1       TXT    T2       TXT |          2 files |     372736 bytes free |   A>
+    HB:   A>DIR T*.TXT /W |   T1       TXT    T2       TXT |          2 files   372736 bytes free |   A>
+    M2:   A>DIR T*.TXT /W |   T1       TXT    T2       TXT |          2 files   372736 bytes free |   A>
+  step 8: 'T:DIR T1.TXT /P'
+    CF:   A>DIR T1.TXT /P |   T1       TXT      15 |          1 file |     372736 bytes free |   A>
+    HB:   A>DIR T1.TXT /P |   T1       TXT      15 |          1 file   372736 bytes free |   A>
+    M2:   A>DIR T1.TXT /P |   T1       TXT      15 |          1 file   372736 bytes free |   A>
+  step 9: 'Q:DIR /P'
+    CF:   NAME     ASC    2554 02-12-16 |   BUNSDUMP ASC    2701 02-12-16 |   MSXBUNSE ROM   32768 02-12-17 |   MSXBUDIC ROM  131072 02-12-17 |   LINES    BAS     118 03-03-25 |   L        BAS     130 03-03-25 |   SPRITES1 BAS     141 03-04-10 |   SPRITES2 BAS     156 03-04-10 |   SCROLL   BAS     146 03-04-12 |   Strike a key when ready
+    HB:   NAME     ASC    2554 12-16-02  9:54p |   BUNSDUMP ASC    2701 12-16-02 10:08p |   MSXBUNSE ROM   32768 12-17-02  8:09p |   MSXBUDIC ROM  131072 12-17-02  8:10p |   LINES    BAS     118  3-25-03 10:59p |   L        BAS     130  3-25-03 11:40p |   SPRITES1 BAS     141  4-10-03  6:49p |   SPRITES2 BAS     156  4-10-03  6:52p |   SCROLL   BAS     146  4-12-03  2:17p |   Strike a key when ready
+    M2:   NAME     ASC    2554 12-16-02  9:54p |   BUNSDUMP ASC    2701 12-16-02 10:08p |   MSXBUNSE ROM   32768 12-17-02  8:09p |   MSXBUDIC ROM  131072 12-17-02  8:10p |   LINES    BAS     118  3-25-03 10:59p |   L        BAS     130  3-25-03 11:40p |   SPRITES1 BAS     141  4-10-03  6:49p |   SPRITES2 BAS     156  4-10-03  6:52p |   SCROLL   BAS     146  4-12-03  2:17p |   Strike a key when ready
+  step 10: 'K:x'
+    CF:   Strike a key when ready x |   SDR      COM     630 03-04-13 |   SDR      TXT    3000 03
+    HB:   Strike a key when ready x |   SDR      COM     630  4-13-03  9:31p |   SDR      TXT    3000  4-14-0
+    M2:   Strike a key when ready x |   SDR      COM     630  4-13-03  9:31p |   SDR      TXT    3000
+  step 11: 'S:'
+    CF:   README   TXT     687 99-08-16 |   TEST     BAS    1793 02-01-25 |   MOD      BAS    1793 02-01-25 |   MUS      BAS    1793 02-01-25 |   SCR0     BAS      51 02-03-22 |   RYTHM    BAS    1799 02-03-25 |   SIMPLE   BAS     104 02-04-11 |         44 files |     372736 bytes free |   A>
+    HB:   B1       DAT       5 |   README   TXT     687  8-16-99  2:01p |   TEST     BAS    1793  1-25-02  9:58p |   MOD      BAS    1793  1-25-02  9:58p |   MUS      BAS    1793  1-25-02  9:58p |   SCR0     BAS      51  3-22-02 12:14a |   RYTHM    BAS    1799  3-25-02  6:03p |   SIMPLE   BAS     104  4-11-02  4:17p |         44 files   372736 bytes free |   A>
+    M2:   B1       DAT       5 |   README   TXT     687  8-16-99  2:01p |   TEST     BAS    1793  1-25-02  9:58p |   MOD      BAS    1793  1-25-02  9:58p |   MUS      BAS    1793  1-25-02  9:58p |   SCR0     BAS      51  3-22-02 12:14a |   RYTHM    BAS    1799  3-25-02  6:03p |   SIMPLE   BAS     104  4-11-02  4:17p |         44 files   372736 bytes free |   A>
+  step 16: 'P:'
+    CF:   and strike a key when ready |   T1       TXT      15 |          1 file |     372736 bytes free |   A>
+    HB:   and strike a key when ready |   T1       TXT      15 |          1 file   372736 bytes free |   A>
+    M2:   and strike a key when ready |   T1       TXT      15 |          1 file   372736 bytes free |   A>
+  step 19: 'P:'
+    CF:   and strike a key when ready |   T1       TXT      15 |          1 file |     372736 bytes free |   A>
+    HB:   and strike a key when ready |   T1       TXT      15 |          1 file   372736 bytes free |   A>
+    M2:   and strike a key when ready |   T1       TXT      15 |          1 file   372736 bytes free |   A>
+  13 difference(s)
+== scratchpad/cmd_type_20261203.out: machines CF, HB, M2
+  step 0: 'T:TYPE T1.TXT'
+    CF:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun 84-01-01 |   Enter new date: |   A>TYPE T1.TXT |   HELLO |   WORLD |   A>
+    HB:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun  1-01-1984 |   Enter new date: |   A>TYPE T1.TXT |   HELLO |   WORLD |   A>
+    M2:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   A> |   A>TYPE T1.TXT |   HELLO |   WORLD |   A>
+  1 difference(s)
+== scratchpad/cmd_copy_20261203.out: machines CF, HB, M2
+  step 0: 'T:COPY T1.TXT C1.TXT'
+    CF:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun 84-01-01 |   Enter new date: |   A>COPY T1.TXT C1.TXT |          1 file copied |   A>
+    HB:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun  1-01-1984 |   Enter new date: |   A>COPY T1.TXT C1.TXT |          1 file copied |   A>
+    M2:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   A> |   A>COPY T1.TXT C1.TXT |          1 file copied |   A>
+  step 5: 'T:COPY /B T1.TXT+B1.DAT C3.DAT'
+    CF:   A>COPY /B T1.TXT+B1.DAT C3.DA |   T |          1 file copied |   A>
+    HB:   A>COPY /B T1.TXT+B1.DAT C3.DAT |          1 file copied |   A>
+    M2:   A>COPY /B T1.TXT+B1.DAT C3.DAT |          1 file copied |   A>
+  step 12: 'K:COPY CON C6.TXT\\r'
+    CF:   A>COPY
+    HB:   A>COP
+    M2:   A>COPY
+  step 14: 'K:\\x1a\\r'
+    CF:   A>COPY CON C6.T
+    HB:   A>COPY CON C6
+    M2:   A>COPY CON C6.T
+  file C2.TXT: CF=[23 date=0821 time=0000 attr=00 sha=48d7bda88ca9]  HB=[23 date=0821 time=0000 attr=00 sha=48d7bda88ca9]  M2=[23 date=5D83 time=7058 attr=00 sha=48d7bda88ca9]
+  file C3.DAT: CF=[20 date=0821 time=0000 attr=00 sha=07babbe5fcfa]  HB=[20 date=0821 time=0000 attr=00 sha=07babbe5fcfa]  M2=[20 date=5D83 time=7078 attr=00 sha=07babbe5fcfa]
+  file C4.DAT: CF=[3 date=0821 time=0000 attr=00 sha=eaaa975001f4]  HB=[3 date=0821 time=0000 attr=00 sha=eaaa975001f4]  M2=[3 date=5D83 time=7097 attr=00 sha=eaaa975001f4]
+  file C6.TXT: CF=[6 date=0821 time=0000 attr=00 sha=04a291364d4c]  HB=[6 date=0821 time=0000 attr=00 sha=04a291364d4c]  M2=[6 date=5D83 time=7157 attr=00 sha=04a291364d4c]
+  file T1.BAK: CF=[15 date=0821 time=0000 attr=00 sha=12af4050415a]  HB=[15 date=0821 time=0000 attr=00 sha=12af4050415a]  M2=[15 date=5D83 time=70D8 attr=00 sha=12af4050415a]
+  file T2.BAK: CF=[9 date=0821 time=0000 attr=00 sha=46c2fdd00512]  HB=[9 date=0821 time=0000 attr=00 sha=46c2fdd00512]  M2=[9 date=5D83 time=70DA attr=00 sha=46c2fdd00512]
+  10 difference(s)
+== scratchpad/cmd_delren_20261203.out: machines CF, HB, M2
+  step 0: 'T:COPY T1.TXT D1.TMP'
+    CF:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun 84-01-01 |   Enter new date: |   A>COPY T1.TXT D1.TMP |          1 file copied |   A>
+    HB:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun  1-01-1984 |   Enter new date: |   A>COPY T1.TXT D1.TMP |          1 file copied |   A>
+    M2:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   A> |   A>COPY T1.TXT D1.TMP |          1 file copied |   A>
+  step 14: 'T:DIR D*.*'
+    CF:   A>DIR D*.* |   DUMP-DEL BIN   16391 02-10-16 |   DUMP     BIN   16391 02-10-16 |   D3       NEW      15 |          3 files |     371712 bytes free |   A>
+    HB:   A>DIR D*.* |   DUMP-DEL BIN   16391 10-16-02  9:21p |   DUMP     BIN   16391 10-16-02  9:25p |   D3       NEW      15 |          3 files   371712 bytes free |   A>
+    M2:   A>DIR D*.* |   DUMP-DEL BIN   16391 10-16-02  9:21p |   DUMP     BIN   16391 10-16-02  9:25p |   D3       NEW      15 |          3 files   371712 bytes free |   A>
+  2 difference(s)
+== scratchpad/cmd_misc_20261203.out: machines CF, HB, M2
+  step 0: 'Q:DATE'
+    CF:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun 84-01-01 |   Enter new date: |   A>DATE |   Current date is Sun 84-01-01 |   Enter new date:
+    HB:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun  1-01-1984 |   Enter new date: |   A>DATE |   Current date is Sun  1-01-1984 |   Enter new date:
+    M2:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   A> |   A>DATE |   Current date is Thu 12-03-2026 |   Enter new date:
+  step 3: 'T:DATE 85-02-03'
+    CF:   A>DATE 85-02-03 |   A>
+    HB:   A>DATE 85-02-03 |   Invalid date |   Enter new date:
+    M2:   A>DATE 85-02-03 |   Invalid date |   Enter new date:
+  step 4: 'Q:DATE'
+    CF:   A>DATE |   Current date is Sun 85-02-03 |   Enter new date:
+    HB:   Enter new date: DATE |   Invalid date |   Enter new date:
+    M2:   Enter new date: DATE |   Invalid date |   Enter new date:
+  step 10: 'Q:DATE 2-3-85'
+    CF:   A>DATE 2-3-85 |   Invalid date |   Enter new date:
+    HB:   A>DATE 2-3-85 |   A>
+    M2:   A>DATE 2-3-85 |   A>
+  step 11: 'K:\\r'
+    CF:   Enter new date: |   A>
+    HB:   A> |   A>
+    M2:   A> |   A>
+  step 13: 'Q:TIME'
+    CF:   A>TIME |   Current time is 12:00:00.00a |   Enter new time:
+    HB:   A>TIME |   Current time is 12:00:00.00a |   Enter new time:
+    M2:   A>TIME |   Current time is  2:04:55.00p |   Enter new time:
+  step 21: 'Q:TIME'
+    CF:   A>TIME |   Current time is 12:00:00.00a |   Enter new time:
+    HB:   A>TIME |   Current time is 12:00:00.00a |   Enter new time:
+    M2:   A>TIME |   Current time is  7:01:00.00a |   Enter new time:
+  7 difference(s)
+== scratchpad/cmd_batch_20261203.out: machines CF, HB, M2
+  step 6: 'Q:P3'
+    CF:   A>P3
+    HB:   A>P3 |   A>PAUSE in p3 |   Strike a key when ready
+    M2:   A>P3 |   A>PAUSE in p3 |   Strike a key when ready
+  step 7: 'K:\\x03'
+    CF:   A>P3
+    HB:   Strike a key when ready ^C |   Terminate batch file (Y/N)?
+    M2:   Strike a key when ready ^C |   Terminate batch file (Y/N)?
+  step 8: 'S:'
+    CF:   A>P3 |   A>PAUSE in p3 |   Strike a key when ready
+    HB:   Terminate batch file (Y/N)?
+    M2:   Terminate batch file (Y/N)?
+  step 9: 'K:N'
+    CF:   Strike a key when ready N |   A>
+    HB:   Terminate batch file (Y/N)? N |   A>
+    M2:   Terminate batch file (Y/N)? N |   A>
+  4 difference(s)
+== scratchpad/cmd_width_20261203.out: machines CF, HB, M2
+  step 0: 'T:DIR SDR.TXT'
+    CF:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun 84-01-01 |   Enter new date: |   A>DIR SDR.TXT |   SDR      TXT    3000 03-04-14 |          1 file |     374784 bytes free |   A>
+    HB:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun  1-01-1984 |   Enter new date: |   A>DIR SDR.TXT |   SDR      TXT    3000  4-14-03  8:57p |          1 file   374784 bytes free |   A>
+    M2:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   A> |   A>DIR SDR.TXT |   SDR      TXT    3000  4-14-03  8:57p |          1 file   374784 bytes free |   A>
+  step 2: 'T:DIR SDR.TXT'
+    CF: A>DIR SDR.TXT | SDR      TXT    3000 03-04-14 |        1 file |   374784 bytes free | A>
+    HB: A>DIR SDR.TXT | SDR      TXT    3000  4-14-03 |        1 file |   374784 bytes free | A>
+    M2: A>DIR SDR.TXT | SDR      TXT    3000  4-14-03 |        1 file |   374784 bytes free | A>
+  step 4: 'T:DIR SDR.TXT'
+    CF: A>DIR SDR.TXT | SDR      TXT    3000 03-04-14  8:57p |        1 file   374784 bytes free | A>
+    HB: A>DIR SDR.TXT | SDR      TXT    3000  4-14-03  8:57p |        1 file   374784 bytes free | A>
+    M2: A>DIR SDR.TXT | SDR      TXT    3000  4-14-03  8:57p |        1 file   374784 bytes free | A>
+  step 7: 'T:DIR SDR.TXT'
+    CF:   A>DIR SDR.TXT |   SDR      TXT    3000 03-04-14  8:57p |          1 file   374784 bytes free |   A>
+    HB:   A>DIR SDR.TXT |   SDR      TXT    3000  4-14-03  8:57p |          1 file   374784 bytes free |   A>
+    M2:   A>DIR SDR.TXT |   SDR      TXT    3000  4-14-03  8:57p |          1 file   374784 bytes free |   A>
+  step 9: 'T:DIR SDR.TXT'
+    CF:   A>DIR SDR.TXT |   SDR      TXT    3000 03-04-14  8:57p |          1 file   374784 bytes free |   A>
+    HB:   A>DIR SDR.TXT |   SDR      TXT    3000  4-14-03  8:57p |          1 file   374784 bytes free |   A>
+    M2:   A>DIR SDR.TXT |   SDR      TXT    3000  4-14-03  8:57p |          1 file   374784 bytes free |   A>
+  step 11: 'T:DIR SDR.TXT'
+    CF:  A>DIR SDR.TXT |  SDR      TXT    3000 03-04-14  8:57p |         1 file   374784 bytes free |  A>
+    HB:  A>DIR SDR.TXT |  SDR      TXT    3000  4-14-03  8:57p |         1 file   374784 bytes free |  A>
+    M2:  A>DIR SDR.TXT |  SDR      TXT    3000  4-14-03  8:57p |         1 file   374784 bytes free |  A>
+  step 13: 'T:DIR SDR.TXT'
+    CF:  A>DIR SDR.TXT |  SDR      TXT    3000 03-04-14  8:57p |         1 file   374784 bytes free |  A>
+    HB:  A>DIR SDR.TXT |  SDR      TXT    3000  4-14-03  8:57p |         1 file   374784 bytes free |  A>
+    M2:  A>DIR SDR.TXT |  SDR      TXT    3000  4-14-03  8:57p |         1 file   374784 bytes free |  A>
+  7 difference(s)
+== scratchpad/session_ctrl_20261203.out: machines CF, HB, M2
+  step 0: 'K:DIR\\r'
+    CF:   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun 84-01-01 |   Enter new date: |   A>DIR
+    HB:   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun  1-01-1984 |   Enter new date: |   A>DIR
+    M2:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   A> |   A>DIR
+  step 1: 'W:0.5'
+    CF:   A>DIR
+    HB:   LIST            1415  0-04-02 12:04p |   OPENMSX1 MBK   32824  5-03-02 10:10a |   OPENMSX1 MBM     450  5-03-02 10:10a |   AAA      BAS    1793  6-28-02  8:24p |   IDEFDISK COM    7340 10-14-02
+    M2:   A>DIR
+  step 2: 'K:\\x13'
+    CF:   A>DIR
+    HB:   IDEFDISK COM    7340 10-14-02  5:59p |   .OMMAND  COM    6528 10-16-02  8:00p
+    M2:   A>DIR |   LIST
+  step 3: 'W:2'
+    CF:   A>DIR | 
+    HB:   .OMMAND  COM    6528 10-16-02  8:00p
+    M2:   LIST
+  step 4: 'K:x'
+    CF:   LIST            1415 02-00-04 |   OPENMSX1 MBK   32824 02-05-03 |   OPENMSX1 MBM     450 02-05-03
+    HB:   COMMAND  COM    6528 10-16-02  8:00p |   MSXDOS   SYS    2432 10-16-02  8:01p |   DUMP-DEL BIN   16391 10-16-02  9:21p |   DUMP     BIN   16391 10-16-02
+    M2:   LIST            1415  0-04-02 12:04p |   OPENMSX1 MBK   32824  5-03-02 10:10a |   OPENMSX1 MBM     450  5-03-02
+  step 5: 'S:'
+    CF:   RYTHM    BAS    1799 02-03-25 |   SIMPLE   BAS     104 02-04-11 |         41 files |     375808 bytes free |   A>
+    HB:   SCR0     BAS      51  3-22-02 12:14a |   RYTHM    BAS    1799  3-25-02  6:03p |   SIMPLE   BAS     104  4-11-02  4:17p |         41 files   375808 bytes free |   A>
+    M2:   SCR0     BAS      51  3-22-02 12:14a |   RYTHM    BAS    1799  3-25-02  6:03p |   SIMPLE   BAS     104  4-11-02  4:17p |         41 files   375808 bytes free |   A>
+  step 7: 'W:0.5'
+    CF:   A>DIR
+    HB:   A>DIR |   LIST            1415  0-04-02 12:04p |   OPENMSX1 MBK   32824  5-03-02 10:10a |   OPENMSX1 MBM     450  5
+    M2:   A>DIR
+  step 8: 'K:\\x03'
+    CF:   A>DIR
+    HB:   OPENMSX1 MBM     450  5-03-02 10:10a |   AAA      BAS    1^C |   A>
+    M2:   A>DIR |   LIST     ^C |   A>
+  step 9: 'S:'
+    CF:   A>DIR |   ^C |   A>
+    HB:   A>
+    M2:   A>
+  step 10: 'K:TYPE SDR.TXT\\r'
+    CF:   A>TYPE
+    HB:   A>TYP
+    M2:   A>TYPE
+  step 12: 'K:\\x03'
+    CF:   A>TYPE SDR.TXT
+    HB:   A>TYPE SDR.TXT |         ^C |   A>
+    M2:   A>TYPE SDR.TXT
+  step 13: 'S:'
+    CF:   J02DC:  LD      A,#FF | [removed: a file on the oracle disk that is not ours] | [removed: a file on the oracle disk that is not ours] | [removed: a file on the oracle disk that is not ours] |   A>
+    HB:   A>
+    M2:   J02DC:  LD      A,#FF | [removed: a file on the oracle disk that is not ours] | [removed: a file on the oracle disk that is not ours] | [removed: a file on the oracle disk that is not ours] |   A>
+  12 difference(s)
+== scratchpad/session_reload_20261203.out: machines CF, HB, M2
+  step 0: 'T:FN0'
+    CF:   COMMAND version 1.08 |   Current date is Sun 84-01-01 |   Enter new date: |   A>FN0 |   A>
+    HB:   COMMAND version 1.08 |   Current date is Sun  1-01-1984 |   Enter new date: |   A>FN0 |   A>
+    M2:   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   A> |   A>FN0 |   A>
+  step 3: 'Q:CLOBBER'
+    CF:   A>CLOBBER | 
+    HB:   A>CLOBBER |   Insert DOS disk in default drive |   and strike any key when ready | 
+    M2:   A>CLOBBER |   Insert DOS disk in default drive |   and strike any key when ready | 
+  step 4: 'K:x'
+    CF:   Insert DOS disk in default dr |   ive |   and strike any key wh
+    HB: 
+    M2: 
+  step 5: 'S:'
+    CF:   and strike any key when ready | 
+    HB:   Insert DOS disk in default drive |   and strike any key when ready | 
+    M2:   Insert DOS disk in default drive |   and strike any key when ready | 
+  step 9: 'T:DIR COMMAND.COM'
+    CF:   A>DIR COMMAND.COM |   COMMAND  COM    6528 02-10-16 |          1 file |     373760 bytes free |   A>
+    HB:   A>DIR COMMAND.COM |   COMMAND  COM    6528 10-16-02  8:00p |          1 file   373760 bytes free |   A>
+    M2:   A>DIR COMMAND.COM |   COMMAND  COM    6528 10-16-02  8:00p |          1 file   373760 bytes free |   A>
+  5 difference(s)
+== scratchpad/session_errors_20261203.out: machines CF, HB, M2
+  step 0: 'D:eject'
+    CF:   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun 84-01-01 |   Enter new date: |   A>
+    HB:   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   Current date is Sun  1-01-1984 |   Enter new date: |   A>
+    M2:   MSX-DOS version 1.03 |   Copyright 1984 by Microsoft |   COMMAND version 1.08 |   A> |   A>
+  step 1: 'Q:DIR'
+    CF:   A>DIR |   Not ready error reading drive |    A |   Abort, Retry, Ignore?
+    HB:   A>DIR |   Not ready error reading drive A |   Abort, Retry, Ignore?
+    M2:   A>DIR |   Not ready error reading drive A |   Abort, Retry, Ignore?
+  step 3: 'S:'
+    CF:   Abort, Retry, Ignore? R |   Not ready error reading drive |    A |   Abort, Retry, Ignore?
+    HB:   Abort, Retry, Ignore? R |   Not ready error reading drive A |   Abort, Retry, Ignore?
+    M2:   Abort, Retry, Ignore? R |   Not ready error reading drive A |   Abort, Retry, Ignore?
+  step 5: 'K:R'
+    CF:   Abort, Retry, Ignore? R
+    HB:   Abort, Retry, Ignore? R |   LIST            1415  0-04-02 12:04p |   OPENMSX1 MBK   32824  5-03-02
+    M2:   Abort, Retry, Ignore? R
+  step 6: 'P:'
+    CF:   RYTHM    BAS    1799 02-03-25 |   SIMPLE   BAS     104 02-04-11 |         41 files |     375808 bytes free |   A>
+    HB:   SCR0     BAS      51  3-22-02 12:14a |   RYTHM    BAS    1799  3-25-02  6:03p |   SIMPLE   BAS     104  4-11-02  4:17p |         41 files   375808 bytes free |   A>
+    M2:   SCR0     BAS      51  3-22-02 12:14a |   RYTHM    BAS    1799  3-25-02  6:03p |   SIMPLE   BAS     104  4-11-02  4:17p |         41 files   375808 bytes free |   A>
+  step 8: 'Q:DIR'
+    CF:   A>DIR |   Not ready error reading drive |    A |   Abort, Retry, Ignore?
+    HB:   A>DIR |   Not ready error reading drive A |   Abort, Retry, Ignore?
+    M2:   A>DIR |   Not ready error reading drive A |   Abort, Retry, Ignore?
+  step 10: 'S:'
+    CF:   Abort, Retry, Ignore? I |   Not ready error reading drive |    A |   Abort, Retry, Ignore?
+    HB:   Abort, Retry, Ignore? I |   Not ready error reading drive A |   Abort, Retry, Ignore?
+    M2:   Abort, Retry, Ignore? I |   Not ready error reading drive A |   Abort, Retry, Ignore?
+  step 12: 'T:DIR SDR.TXT'
+    CF:   RYTHM    BAS    1799 02-03-25 |   SIMPLE   BAS     104 02-04-11 |         41 files |     375808 bytes free |   A>R SDR.TXT
+    HB:   Abort, Retry, Ignore? I |   File not found |   A>R SDR.TXT |   Bad command or file name |   A>
+    M2:   SIMPLE   BAS     104  4-11-02  4:17p |         41 files   375808 bytes free |   A>DTXT |   Bad command or file name |   A>
+  step 13: 'D:eject'
+    CF:   A>R SDR.TXT
+    HB:   A>
+    M2:   A>
+  step 14: 'Q:TYPE SDR.TXT'
+    CF:   A>R SDR.TXTTYPE SDR.TXT |   Not ready error reading drive |    A |   Abort, Retry, Ignore?
+    HB:   A>TYPE SDR.TXT |   Not ready error reading drive A |   Abort, Retry, Ignore?
+    M2:   A>TYPE SDR.TXT |   Not ready error reading drive A |   Abort, Retry, Ignore?
+  step 18: 'T:DIR SDR.TXT'
+    CF:   A>DIR SDR.TXT |   SDR      TXT    3000 03-04-14 |          1 file |     375808 bytes free |   A>
+    HB:   A>DIR SDR.TXT |   SDR      TXT    3000  4-14-03  8:57p |          1 file   375808 bytes free |   A>
+    M2:   A>DIR SDR.TXT |   SDR      TXT    3000  4-14-03  8:57p |          1 file   375808 bytes free |   A>
+  11 difference(s)

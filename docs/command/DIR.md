@@ -5,9 +5,11 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `DIR` — list the files on a disk
 
-> **Spec:** DRAFT 1 (2026-12-03). Measured on the National CF-3300 under Microsoft's COMMAND.COM 1.08 / MSXDOS.SYS 1.03
-> ([cmd_dir_20261203.out](../../scratchpad/cmd_dir_20261203.out), script [cmd_dir.txt](../../probes/dos/runs/cmd_dir.txt)); the VG-8020 + HBD-F1 and
-> the NMS 8250 ran the same script, not yet compared step by step.
+> **Spec:** DRAFT 2 (2026-12-03). Measured on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250
+> under Microsoft's COMMAND.COM 1.08 / MSXDOS.SYS 1.03 ([cmd_dir_20261203.out](../../scratchpad/cmd_dir_20261203.out), script
+> [cmd_dir.txt](../../probes/dos/runs/cmd_dir.txt); the layout against the screen width:
+> [cmd_width_20261203.out](../../scratchpad/cmd_width_20261203.out), [cmd_width2_20261203.out](../../scratchpad/cmd_width2_20261203.out);
+> the machines compared step by step: [compare_20261203.out](../../scratchpad/compare_20261203.out)).
 
 ## Summary
 
@@ -25,7 +27,7 @@ Form `[P]`: `DIR [<file spec>] [/W] [/P]` (MSX2 Technical Handbook ch.3 2.2).
 | `DIR *.TXT`, `DIR .TXT` | the same files; `N files` | `[M]` |
 | `DIR T1` | as `DIR T1.*` | `[M]` `[P]` |
 | `DIR A:T?.TXT` | a drive prefix and `?` wildcards | `[M]` |
-| `DIR /W` | names only, two per row on the 32-column screen; the count and free space after | `[M]` |
+| `DIR /W` | names only, two per row (at width 32 and at 40); the count and free space after | `[M]` |
 | `DIR T*.TXT /W` | a switch after the name | `[M]` |
 | `DIR /P` | stops when the screen is full with "Strike a key when ready"; any key continues | `[M]` |
 | no match | `File not found` | `[M]` |
@@ -33,10 +35,32 @@ Form `[P]`: `DIR [<file spec>] [/W] [/P]` (MSX2 Technical Handbook ch.3 2.2).
 | Ctrl-C during the listing | `^C`, back at the prompt | `[M]` |
 
 The listing's columns and the date's form are presentation (ruling 2026-12-02); the files, their order (directory
-order), sizes and dates, the count and the free bytes are the result. The date's form follows `$F30E` (0 YY-MM-DD, 1
-M-DD-YY, 2 DD-MM-YY; [phase0-surface.md](../phase0-surface.md)); MSX2 machines also show a time column `[A]`.
+order), sizes and dates, the count and the free bytes are the result. The files, order, sizes, dates, count and free
+bytes were the same on all three machines `[M]`.
+
+### The layout follows the screen width, not the machine
+
+| screen width (`MODE n`) | file line | count line | |
+| --- | --- | --- | --- |
+| 32, 33 | name, extension, size, date | `N files` on one line, `<n> bytes free` on the next | `[M]` |
+| 34, 35 | name, extension, size, date | `N files   <n> bytes free` on one line | `[M]` |
+| 36 and up (36-40 measured) | name, extension, size, date, **time** (`h:mm` + `a`/`p`, e.g. ` 8:57p`) | one line | `[M]` |
+
+The same widths gave the same layout on all three machines. The machines differ only in the width they start at:
+the CF-3300 starts at 32 (no time column, split count line), the VG-8020 + HBD-F1 and the NMS 8250 at 36 or more `[M]`
+(the exact start width is the machine's, not COMMAND.COM's `[P]`).
+
+The date's form follows `$F30E` (0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY; [phase0-surface.md](../phase0-surface.md)):
+
+| machine | `$F30E` | date shown | |
+| --- | --- | --- | --- |
+| CF-3300 | 0 | `03-04-14` (YY-MM-DD, zero-padded) | `[M]` |
+| VG-8020 + HBD-F1, NMS 8250 | 1 | ` 4-14-03` (month space-padded, MM-DD-YY) | `[M]` |
+
+An entry whose date word is 0 shows no date (and no time) on all three `[M]`.
 
 ## Open
 
-- The time column on MSX2 machines, and what decides it `[A]`.
+- `DIR /W` at 80 columns (MSX2 `MODE 80`); widths below 32 `[A]`.
+- Date format 2 (DD-MM-YY): no machine measured has it `[A]`.
 - Hidden or system attributes in the listing `[A]`.

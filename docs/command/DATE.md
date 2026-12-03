@@ -5,21 +5,30 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `DATE` — show or set the date
 
-> **Spec:** DRAFT 1 (2026-12-03). CF-3300 (no clock), COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out), script
-> [cmd_misc.txt](../../probes/dos/runs/cmd_misc.txt)).
+> **Spec:** DRAFT 2 (2026-12-03). CF-3300 (no clock, date format 0), VG-8020 + HBD-F1 (no clock, date format 1), NMS 8250
+> (clock, date format 1); COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out), script
+> [cmd_misc.txt](../../probes/dos/runs/cmd_misc.txt); compared step by step: [compare_20261203.out](../../scratchpad/compare_20261203.out)).
 
 ## Specification
 
 | case | what happens | |
 | --- | --- | --- |
-| `DATE` | "Current date is Sun 84-01-01" / "Enter new date:"; Enter alone keeps the date | `[M]` |
-| `DATE 85-02-03` | sets it: the next `DATE` shows "Sun 85-02-03" (the weekday computed) | `[M]` |
-| `DATE 13-13-13`, `DATE 2-3-85` | "Invalid date" and "Enter new date:" again; Enter keeps the old date | `[M]` |
+| `DATE` | "Current date is" + weekday + date, then "Enter new date:"; Enter alone keeps the date | `[M]` |
+| the date shown, format 0 (CF-3300) | `Sun 84-01-01` (YY-MM-DD, two-digit year, zero-padded) | `[M]` |
+| the date shown, format 1 (VG-8020 + HBD-F1, NMS 8250) | `Sun  1-01-1984`, `Thu 12-03-2026` (MM-DD-YYYY: four-digit year, month space-padded) | `[M]` |
+| `DATE 85-02-03`, format 0 | sets it: the next `DATE` shows "Sun 85-02-03" (the weekday computed) | `[M]` |
+| `DATE 2-3-85`, format 1 | sets it (back at the prompt) | `[M]` |
+| `DATE 2-3-85` on format 0, `DATE 85-02-03` on format 1, `DATE 13-13-13` | "Invalid date" and "Enter new date:" again; Enter keeps the old date | `[M]` |
+| NMS 8250 (clock) | `DATE` shows the clock's date (the host's date under openMSX) | `[M]` |
 
-The input's order follows the machine's date format (`$F30E`): on the CF-3300 YY-MM-DD, so the Handbook's
-`<month>-<day>-<year>` example is refused there `[M]` `[P]`. The date stamps files written afterwards
+The input's order follows the machine's date format (`$F30E`): YY-MM-DD on the CF-3300, MM-DD-YY on the two Philips
+machines. The Handbook's `<month>-<day>-<year>` example is format 1's order, refused on the CF-3300 `[M]` `[P]`. The
+shown year has two digits in format 0 and four in format 1 `[M]`. A machine with a clock skips the date prompt at a cold
+start ([command-line.md](command-line.md)) `[M]`. The date stamps files written afterwards
 ([COPY.md](COPY.md)).
 
 ## Open
 
 - The accepted separators and ranges (years 80-99 / 2000+?, two- or four-digit years) on each date format `[A]`.
+- Whether `DATE` on the NMS 8250 writes the clock chip or only DOS's date `[A]`.
+- What decides the cold-start date prompt: the clock's presence, a cell, or MSXDOS.SYS `[A]`.

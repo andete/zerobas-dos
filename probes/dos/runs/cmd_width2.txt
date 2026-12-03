@@ -1,0 +1,11 @@
+# C5 DIR layout: the width threshold between 32 and 36, and DIR /W's names per row at 40
+T:MODE 33
+T:DIR SDR.TXT
+T:MODE 34
+T:DIR SDR.TXT
+T:MODE 35
+T:DIR SDR.TXT
+T:MODE 40
+T:DIR *.BAS /W
+T:MODE 32
+T:DIR *.BAS /W

@@ -13,5 +13,5 @@ SPDX-License-Identifier: BSD-2-Clause
 | case | what happens | |
 | --- | --- | --- |
 | `PAUSE look here` | "Strike a key when ready" (the comment is not printed again); any key continues | `[M]` |
-| Ctrl-C at that prompt (in a batch file) | `^C`, then "Terminate batch file (Y/N)?"; `Y` ends the batch | `[M]` |
+| Ctrl-C at that prompt (in a batch file) | `^C`, then "Terminate batch file (Y/N)?"; `Y` ends the batch, `N` goes on with the next line ([batch.md](batch.md)) | `[M]` |
 | `REM anything` | nothing | `[M]` |

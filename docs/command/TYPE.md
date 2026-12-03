@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `TYPE` — show a file's contents
 
-> **Spec:** DRAFT 1 (2026-12-03). CF-3300, COMMAND.COM 1.08 ([cmd_type_20261203.out](../../scratchpad/cmd_type_20261203.out), script
+> **Spec:** DRAFT 2 (2026-12-03). CF-3300, VG-8020 + HBD-F1, NMS 8250 the same apart from DIR's layout and the dates shown ([compare_20261203.out](../../scratchpad/compare_20261203.out)); COMMAND.COM 1.08 ([cmd_type_20261203.out](../../scratchpad/cmd_type_20261203.out), script
 > [cmd_type.txt](../../probes/dos/runs/cmd_type.txt)).
 
 ## Summary

@@ -1,0 +1,16 @@
+# C5 DIR layout vs screen width: is the time column / one-line count a width rule or a machine rule?
+F:T1.TXT="HELLO\r\n\x1a"
+T:DIR SDR.TXT
+T:MODE 32
+T:DIR SDR.TXT
+T:MODE 40
+T:DIR SDR.TXT
+T:DIR SDR.TXT /W
+T:MODE 36
+T:DIR SDR.TXT
+T:MODE 37
+T:DIR SDR.TXT
+T:MODE 38
+T:DIR SDR.TXT
+T:MODE 39
+T:DIR SDR.TXT
