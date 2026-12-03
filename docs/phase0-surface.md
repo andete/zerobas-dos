@@ -5,6 +5,8 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # Phase 0, measurement 2 — the surface of contracts A to D (D-P0SURFACE)
 
+> The reader-facing pages built from these notes: [interface/](interface/README.md). This page stays the lab record.
+
 > **In progress** (2026-12-03). Published facts from the MSX2 Technical Handbook (ASCII 1987; the public English text
 > by Nestor Soriano, 1997), chapter 3 "MSX-DOS", cited `[P §]`. Measured facts cite their run `[M file]`; open ones
 > are `[A]`. Evidence: [bootin_20261203.out](../scratchpad/bootin_20261203.out),

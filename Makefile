@@ -6,17 +6,21 @@
 PYTHON ?= python3
 PASMO ?= pasmo
 
-.PHONY: all check temp-root-check todo-check capture-check capture-test capture-live transplant-selftest
+.PHONY: all check temp-root-check todo-check doc-links capture-check capture-test capture-live transplant-selftest
 
 all: check
 
-check: temp-root-check todo-check capture-check capture-test
+check: temp-root-check todo-check doc-links capture-check capture-test
 
 temp-root-check:
 	$(PYTHON) -u tools/check_temp_root.py
 
 todo-check:
 	$(PYTHON) -u tools/todo_items.py --check
+
+# every relative link in the docs points at a file that exists
+doc-links:
+	$(PYTHON) -u tools/check_doc_links.py
 
 # D-P0MASK: every memory read goes through probes/lib/capture.tcl ...
 capture-check:

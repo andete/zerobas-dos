@@ -13,8 +13,10 @@ also meant to run on a stock MSX1 or MSX2 with its own disk ROM.
 
 **State:** the specification phase. Nothing is built yet. The plan is [docs/spec-plan.md](docs/spec-plan.md); the
 pickup list is [TODO.md](TODO.md). The documentation is a deliverable of its own: the commands are documented in
-[docs/command/](docs/command/README.md), the interfaces in [docs/phase0-surface.md](docs/phase0-surface.md) and
-[docs/phase0-f37d.md](docs/phase0-f37d.md); what is still open is in [docs/spec-completeness.md](docs/spec-completeness.md).
+[docs/command/](docs/command/README.md), the interfaces (boot-in, the ROM surface, the program environment, the shell,
+with an address map) in [docs/interface/](docs/interface/README.md); the lab notes behind them are
+[docs/phase0-surface.md](docs/phase0-surface.md) and [docs/phase0-f37d.md](docs/phase0-f37d.md); what is still open is in
+[docs/spec-completeness.md](docs/spec-completeness.md).
 
 ## The clean-room rule
 
@@ -41,7 +43,7 @@ Nothing to build yet. The toolchain will be the same as zerobas's: `pasmo` (0.5.
 make check
 ```
 
-runs the static checks that exist today (temp root, TODO index).
+runs the static checks that exist today (temp root, TODO index, doc links, the capture library).
 
 ## Licence
 

@@ -110,7 +110,7 @@ it is what makes the audit affordable. A missing citation is itself the first
 finding.
 
 The cheap, scriptable part of this is mechanized as `make audit-citations`
-([`tools/audit_citations.py`](../tools/audit_citations.py)): a gating
+([`tools/audit_citations.py`](https://github.com/andete/zerobas/blob/main/tools/audit_citations.py)): a gating
 forbidden-source scan (every `disassembl` / byte-copy / reverse-engineer / Red
 Book mention must sit in a negation/attestation context — `byte-identical`, the
 legitimate oracle-match outcome, is *not* flagged) plus a per-file clean-room
@@ -118,7 +118,7 @@ attestation check, and an advisory disk section-citation presence report. It is
 the mechanical floor, **not** a substitute for either check below — it cannot
 make the one non-mechanical judgement (next section).
 
-**Where it runs (2026-08-06, D-CITEJUDGE — [`spec-audit-citations-gate.md`](spec-audit-citations-gate.md)).**
+**Where it runs (2026-08-06, D-CITEJUDGE — [`spec-audit-citations-gate.md`](https://github.com/andete/zerobas/blob/main/docs/spec-audit-citations-gate.md)).**
 A step of `make basic-reloc` and a step of `.github/workflows/ci.yml`. This
 paragraph used to say *"run it on demand / in CI"*; both clauses were measured
 false — CI did not run it, and *on demand* left the gate **red for 268 of its
@@ -132,7 +132,7 @@ that pins check 1's rule against the four false positives it produced in its
 first 761 commits. **Exit 2 means the instrument is not working and nothing
 below it was measured; exit 1 means the tree regressed.**
 
-**The decoded-listing floor (2026-08-06, D-DOCJUDGE — [`spec-audit-citations-docs.md`](spec-audit-citations-docs.md)).**
+**The decoded-listing floor (2026-08-06, D-DOCJUDGE — [`spec-audit-citations-docs.md`](https://github.com/andete/zerobas/blob/main/docs/spec-audit-citations-docs.md)).**
 Check 5 sweeps **every** first-party text file — prose *and* asm comments, 692 of
 them — for a run of ≥2 consecutive `<address>  <mnemonic>` lines, the shape a
 decoded listing takes. It exists because the forbidden-vocabulary scan is
@@ -147,7 +147,7 @@ file, [`allowed-sources.md`](allowed-sources.md) and the check's own spec. The
 address"*) was implemented literally and **also declined**: 738 hits over 137
 files, because stock's disk ROM occupies the same `$4000–$7FFF` window ours does,
 so the address cannot say whose code it is. Allowlist:
-[`tools/citations-listing-allow.txt`](../tools/citations-listing-allow.txt) —
+[`tools/citations-listing-allow.txt`](https://github.com/andete/zerobas/blob/main/tools/citations-listing-allow.txt) —
 digest-anchored, reasons mandatory, and every entry must **keep** matching (a
 stale entry and a blind sweep are both exit 2). ⚠️ **The inline form
 (`$0246: LD A,(…) / AND A / CALL Z,…`) stays uncovered** — measured undecidable:

@@ -1,0 +1,66 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# MSX-DOS 1 — the interfaces
+
+MSXDOS.SYS sits between four neighbours, and COMMAND.COM adds a fifth, the user. Each boundary has its own page.
+Every row is published (`[P]`, MSX2 Technical Handbook ch.3), measured black-box on the references (`[M]`, with the
+run cited), or open (`[A]`). The references are Microsoft's MSXDOS.SYS 1.03 and COMMAND.COM 1.08 on the National
+CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250. The method: [spec-plan.md](../spec-plan.md),
+[spec-method.md](../spec-method.md); the lab notes: [phase0-surface.md](../phase0-surface.md),
+[phase0-f37d.md](../phase0-f37d.md).
+
+```
+                                   User
+                                    ^ E  commands, prompts, errors
+                                    v
+   .COM programs                COMMAND.COM
+        | C  $0005, page 0          ^ D  loads, checks, reloads it
+        v                           |
+   +------------------- MSXDOS.SYS -------------------+
+        ^ A  loads it, enters it    | B  which ROM entries it calls
+        |                           v
+   Boot sector                   Disk ROM
+```
+
+| | page | state |
+| --- | --- | --- |
+| A | [Boot-in](boot-in.md): how the disk ROM starts MSXDOS.SYS | DRAFT 1 |
+| B | [The ROM surface](rom-surface.md): `$F37D`, and the de-facto entries Microsoft's MSXDOS.SYS uses | DRAFT 1 |
+| C | [The program environment](program-environment.md): page 0, `$0005`, FCBs, the tail, keys, disk errors | DRAFT 1 |
+| D | [MSXDOS.SYS and COMMAND.COM](shell.md): the checksum registration, re-entry, reload, shared cells | DRAFT 1 |
+| E | [The commands](../command/README.md) | DRAFT 2 |
+
+## The address map
+
+Every address the pages name, in one list. "Who" is who provides it.
+
+| address | what | who | page |
+| --- | --- | --- | --- |
+| `$0000` | warm boot | MSXDOS.SYS | [C](program-environment.md), [D](shell.md) |
+| `$0005`, `($0006)` | BDOS entry; the TPA's end (`$D606`) | MSXDOS.SYS (the disk ROM's own before it starts) | [A](boot-in.md), [C](program-environment.md) |
+| `$000C`-`$0024`, `$0030`, `$0038` | slot routines, CALLF, interrupts | page 0 under DOS | [C](program-environment.md) |
+| `$005C`, `$006C`, `$0080` | FCBs, DMA / tail | COMMAND.COM fills them | [C](program-environment.md) |
+| `$0100` | load and entry address of MSXDOS.SYS, COMMAND.COM and programs | | [A](boot-in.md), [C](program-environment.md), [D](shell.md) |
+| `$C000`, `$C01E` | the boot sector and its entry | the disk | [A](boot-in.md) |
+| `$C300`-`$D345` | COMMAND.COM 1.08's resident, checksummed part | COMMAND.COM | [D](shell.md) |
+| `$D529` | a program's SP at entry | COMMAND.COM | [C](program-environment.md) |
+| `$D606` | MSXDOS.SYS's resident part starts | MSXDOS.SYS | [C](program-environment.md) |
+| `$D613`-`$D618` | the checksum registration (start, words, sum) | MSXDOS.SYS's memory, written by COMMAND.COM | [D](shell.md) |
+| `$D619`, `$D61A`, `$D61B`-`$D658` | batch running; open; the batch state (FCB at `$D62F`) | the same | [D](shell.md) |
+| `$DA40` | MSXDOS.SYS's copy of an FCB handed to the ROM; a program's IY at entry | MSXDOS.SYS | [B](rom-surface.md), [C](program-environment.md) |
+| `$DC00` | COMMAND.COM's SP at re-entry | | [D](shell.md) |
+| `$F1C9` | disk-ROM RAM routine: STROUT's entry | disk ROM | [B](rom-surface.md) |
+| `$F23B`, `$F30E`, `$F338` | printer echo; date format; open | disk-ROM work area | [D](shell.md) |
+| `$F368`, `$F36B` | disk ROM into page 1; RAM back | disk ROM (RAM routines) | [B](rom-surface.md) |
+| `$F37D` | the disk ROM's BDOS entry | disk ROM | [A](boot-in.md), [B](rom-surface.md) |
+| `$F38C` | the BIOS's inter-slot call routine, used by the ROM's BDOS | BIOS | [B](rom-surface.md) |
+| `$4010`, `$4013` | DSKIO, DSKCHG `[P]` | disk ROM | [B](rom-surface.md) |
+| `$41EF`-`$55FF`, `$4030`, `$50A9`, `$5604`, `$402D` | the de-facto BDOS entries; unpublished start calls | disk ROM | [B](rom-surface.md) |
+
+## What is still open
+
+The open lists on each page; the whole map, with the probe that closes each row, is
+[spec-completeness.md](../spec-completeness.md).

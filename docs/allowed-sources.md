@@ -10,9 +10,9 @@ SPDX-License-Identifier: BSD-2-Clause
 
 This is the **detailed, per-document** companion to the allowed-sources policy in
 [`../README.md`](../README.md) (the firewall: the governing test + the category
-list) and the per-component logs ([`../disk/PROVENANCE.md`](../disk/PROVENANCE.md),
-[`../basic/PROVENANCE.md`](../basic/PROVENANCE.md),
-[`../tape/PROVENANCE.md`](../tape/PROVENANCE.md)). The README states the rules; this
+list) and the per-component logs ([`../disk/PROVENANCE.md`](https://github.com/andete/zerobas/blob/main/disk/PROVENANCE.md),
+[`../basic/PROVENANCE.md`](https://github.com/andete/zerobas/blob/main/basic/PROVENANCE.md),
+[`../tape/PROVENANCE.md`](https://github.com/andete/zerobas/blob/main/tape/PROVENANCE.md)). The README states the rules; this
 file rates the concrete documents and maps each to the **MSX generation(s)** it serves.
 
 ## The one governing test

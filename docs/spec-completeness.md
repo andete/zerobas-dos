@@ -13,7 +13,8 @@ with minimal iteration." This page lists every behaviour MSXDOS.SYS and COMMAND.
 - **open** not yet known well enough to code from: each names the probe that will close it.
 
 The work is done when no row says open; then each contract gets its spec page with rules files
-([spec-method.md](spec-method.md)) and the build follows. Pages: [phase0-surface.md](phase0-surface.md) (A, C, D),
+([spec-method.md](spec-method.md)) and the build follows. Reader pages: [interface/](interface/README.md) (A to D, DRAFT 1
+each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-surface.md) (A, C, D),
 [phase0-f37d.md](phase0-f37d.md) (B's background).
 
 ## MSXDOS.SYS
