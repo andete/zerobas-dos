@@ -1,0 +1,165 @@
+
+===== CF: done
+   26 rows
+   FOPEN   A: $0005 00  $F37D 00
+      $0005 changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      $F37D changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      the two paths differ at: nothing
+   RDSEQ   A: $0005 01  $F37D 01
+      $0005 changed +32
+      $F37D changed +32
+      the two paths differ at: nothing
+   SETRND  A: $0005 25  $F37D 12
+      $0005 changed +33,34,35
+      $F37D changed +33,34,35
+      the two paths differ at: nothing
+   RDRND   A: $0005 01  $F37D 01
+      $0005 changed +32
+      $F37D changed +32
+      the two paths differ at: nothing
+   FSIZE   A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   RDBLK   A: $0005 00  $F37D 00
+      $0005 changed +33
+      $F37D changed +33
+      the two paths differ at: nothing
+   FCLOSE  A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   FMAKE   A: $0005 00  $F37D 00
+      $0005 changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      $F37D changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      the two paths differ at: nothing
+   WRSEQ   A: $0005 00  $F37D 00
+      $0005 changed +16,17,24,26,27,28,29,30,32
+      $F37D changed +16,17,24,26,27,28,29,30,32
+      the two paths differ at: nothing
+   WRBLK   A: $0005 00  $F37D 00
+      $0005 changed +28,30,33
+      $F37D changed +28,30,33
+      the two paths differ at: nothing
+   FCLOSE  A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   FREN    A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   FDEL    A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+
+===== HB: done
+   26 rows
+   FOPEN   A: $0005 00  $F37D 00
+      $0005 changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      $F37D changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      the two paths differ at: nothing
+   RDSEQ   A: $0005 01  $F37D 01
+      $0005 changed +32
+      $F37D changed +32
+      the two paths differ at: nothing
+   SETRND  A: $0005 25  $F37D 12
+      $0005 changed +33,34,35
+      $F37D changed +33,34,35
+      the two paths differ at: nothing
+   RDRND   A: $0005 01  $F37D 01
+      $0005 changed +32
+      $F37D changed +32
+      the two paths differ at: nothing
+   FSIZE   A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   RDBLK   A: $0005 00  $F37D 00
+      $0005 changed +33
+      $F37D changed +33
+      the two paths differ at: nothing
+   FCLOSE  A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   FMAKE   A: $0005 00  $F37D 00
+      $0005 changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      $F37D changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      the two paths differ at: nothing
+   WRSEQ   A: $0005 00  $F37D 00
+      $0005 changed +16,17,24,26,27,28,29,30,32
+      $F37D changed +16,17,24,26,27,28,29,30,32
+      the two paths differ at: nothing
+   WRBLK   A: $0005 00  $F37D 00
+      $0005 changed +28,30,33
+      $F37D changed +28,30,33
+      the two paths differ at: nothing
+   FCLOSE  A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   FREN    A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   FDEL    A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+
+===== M2: done
+   26 rows
+   FOPEN   A: $0005 00  $F37D 00
+      $0005 changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      $F37D changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      the two paths differ at: nothing
+   RDSEQ   A: $0005 01  $F37D 01
+      $0005 changed +32
+      $F37D changed +32
+      the two paths differ at: nothing
+   SETRND  A: $0005 25  $F37D 12
+      $0005 changed +33,34,35
+      $F37D changed +33,34,35
+      the two paths differ at: nothing
+   RDRND   A: $0005 01  $F37D 01
+      $0005 changed +32
+      $F37D changed +32
+      the two paths differ at: nothing
+   FSIZE   A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   RDBLK   A: $0005 00  $F37D 00
+      $0005 changed +33
+      $F37D changed +33
+      the two paths differ at: nothing
+   FCLOSE  A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   FMAKE   A: $0005 00  $F37D 00
+      $0005 changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      $F37D changed +14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31
+      the two paths differ at: +22 (E1 / E6)
+   WRSEQ   A: $0005 00  $F37D 00
+      $0005 changed +16,17,24,26,27,28,29,30,32
+      $F37D changed +16,17,24,26,27,28,29,30,32
+      the two paths differ at: +22 (E1 / E6)
+   WRBLK   A: $0005 00  $F37D 00
+      $0005 changed +28,30,33
+      $F37D changed +28,30,33
+      the two paths differ at: +22 (E1 / E6)
+   FCLOSE  A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: +22 (E1 / E6)
+   FREN    A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing
+   FDEL    A: $0005 00  $F37D 00
+      $0005 changed nothing
+      $F37D changed nothing
+      the two paths differ at: nothing

@@ -150,7 +150,7 @@ answered by these calls' effects on RAM either.
 - What lies between `$4030`'s HL and drive B's FAT buffer (645-652 bytes no call measured writes), and what `$50A9`'s
   HL = `$F359` points at `[A]`.
 - `$5604`'s work cell `$F30C`, and its A result (41h / 61h) `[A]`.
-- FDEL's entry; when the FCB copy at `$DA40` goes back to the caller `[A]`.
+- FDEL's entry `[A]`. (The FCB copy at `$DA40` goes back whole, 37 bytes, after every FCB function: [program-environment.md](program-environment.md).)
 - `$F37D` after MSXDOS.SYS's start (completeness map S16) `[A]`.
 - The CF-3300's page-0 sector buffer under route 1 ([phase0-f37d.md](../phase0-f37d.md) rules 12, 16-18) `[A]`.
 - Whether zerobas's disk ROM provides the de-facto entries, after the provenance check D-KABIPROV `[A]`.

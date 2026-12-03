@@ -79,8 +79,25 @@ the disk ROM. Under MSX-DOS:
 | --- | --- | --- |
 | VERSION (0Ch) | HL = `$0022` | `[P 4]` `[M]` |
 | function 00h | the warm boot: back at `A>` with no banner | `[P 4]` `[M]` |
-| FCB functions | the ROM works on a copy of the FCB at `$DA40` ([rom-surface.md](rom-surface.md)) | `[M]` |
+| FCB functions | the ROM works on a copy of the FCB at `$DA40` ([rom-surface.md](rom-surface.md)); **afterwards the caller's FCB is byte for byte what the ROM leaves when it works on the caller's FCB itself** (through `$F37D`), for FOPEN, RDSEQ, SETRND, RDRND, FSIZE, RDBLK, FCLOSE, FMAKE, WRSEQ, WRBLK, FREN, FDEL, including +32..+36; the three bytes after +36 are never touched. So the copy goes back whole: 37 bytes | `[M [fcbcopy_20261203.out](../../scratchpad/fcbcopy_20261203.out)]` |
 | absolute sectors (2Fh / 30h) | work with the buffer in any page | `[M phase0-f37d rule 7]` |
+
+### What each FCB function writes in the FCB
+
+Measured through `$0005` on FCBs whose bytes +13..+36 held a pattern; the same through `$F37D`; the same on the three
+machines (the NMS 8250's clock aside, which stamps +22) `[M [fcbcopy_20261203.out](../../scratchpad/fcbcopy_20261203.out)]`:
+
+| function | FCB bytes it changed |
+| --- | --- |
+| FOPEN (0Fh), FMAKE (16h) | +14..+31 (record size, file size, date, time, device, directory place, clusters) |
+| RDSEQ (14h), RDRND (21h) | +32 (current record) |
+| SETRND (24h) | +33..+35 (random record) |
+| RDBLK (27h), one record | +33 (random record moved on) |
+| WRSEQ (15h) | +16, +17, +24, +26..+30, +32 |
+| WRBLK (26h), one record | +28, +30, +33 |
+| FSIZE (23h), FCLOSE (10h), FREN (17h), FDEL (13h) | nothing (FSIZE: the random record already held the size here) |
+
+A after SETRND differs between the two paths (25h through `$0005`, 12h through `$F37D`): SETRND publishes no A `[P 4]`.
 
 ### Keys and disk errors
 
