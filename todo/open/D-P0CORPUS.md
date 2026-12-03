@@ -23,4 +23,6 @@
       - `$D700`-`$D702`: a 40 KB program reads and writes these three kernel bytes (and passes HL = `$D702` to CALSLT);
       - `$F347`-`$F348`: read by both (disk-ROM work area; `$F341`-`$F344`, RAMAD0-3, read by the memory manager).
       A memory-mapper tool read nearly all memory and then looped through `$0100`: inconclusive.
+      ⏸️ 2026-12-03, Joost: "decide later" -- whether our MSXDOS.SYS honours `$D606` + 3n (the jump table's layout),
+      `$D700`-`$D702` and `$F347`-`$F348` stays open; nothing in the build is to rely on either answer until then.
 
