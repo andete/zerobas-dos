@@ -53,8 +53,11 @@ kernel at `$D606`, `$0006`) is the part not yet measured `[A]`.
 
 - **VG-8020 + NMS 1200:** never reached our file, as Microsoft's MSX-DOS never boots there in openMSX
   ([phase0-f37d.md](phase0-f37d.md) rule 10) `[M bootin_slide]`.
-- **zerobas's disk ROM:** loads our file at `$0100` and enters it every 3.5 s: a breakpoint on our own entry fired 7
-  times in 25 s, the CF-3300's once `[M session check, not saved]`. Our code then resets the machine with its first
+- **zerobas's disk ROM:** loads our file at `$0100` and enters it. With RDSLT as our first call, it resets and boots
+  again every 3.5 s (a breakpoint on our own entry fired 7 times in 25 s in a session check); with `$F37D` first, it is
+  entered once and page 0 then shows slot 1, an empty slot, for the rest of the minute `[M
+  [bootwatch_20261203.out](../scratchpad/bootwatch_20261203.out), the kept probe
+  [bootwatch_probe.py](../probes/dos/bootwatch_probe.py)]`. Our code then resets the machine with its first
   call out: RDSLT (`$000C`) in one order, `$F37D` in the other `[M bootin_report]`. Two later runs of the same file
   entered without our record surviving `[M bootin_zb, bootin_zb2]`: not reproducible as one behaviour. Microsoft's
   MSXDOS.SYS boots on zerobas (it never calls those before setting up its own page 0). Reported to zerobas.
@@ -89,6 +92,26 @@ timer routines' addresses differ, and those are reached from the BIOS's interrup
 Microsoft's registers, before putting RAM in page 1, still hangs on every absolute sector call `[M
 [absbridge_v8.out](../scratchpad/absbridge_v8.out)]`. The remaining candidates (`$4462`, `$5604`, what `$F37D` leads to
 after a DOS boot) take arguments that point into Microsoft's kernel `[A]`.
+
+## Contract C — what a program receives from COMMAND.COM, measured
+
+[args.asm](../probes/dos/args.asm) / [args_probe.py](../probes/dos/args_probe.py) record a .COM's entry state and the
+FCBs and tail it gets, for 25 command lines, on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250: **identical on
+all three**, IX aside (each ROM's own DPB address) `[M [args_20261203.out](../scratchpad/args_20261203.out)]`.
+
+| item | value |
+| --- | --- |
+| registers at entry | AF = `$0044`, BC = `$581A`, DE = `$0080`, HL = `$0000`, IX = a DPB address, IY = `$DA40` |
+| SP, and the word on its top | `$D529`; `$0000` (a RET goes to `$0000`, the warm boot) |
+| interrupts; slots | on; all four pages RAM (page 3's slot) |
+| `($0006)` | `$D606` |
+| FCB names | upper-cased, cut to 8.3, `*` filled with `?` to the field's end |
+| FCB drive byte | 0 none, 1 `A:`, 2 `B:`, FFh a drive that does not exist (`C:`, `x:`) |
+| between arguments | space, `,`, `;`, `=`, `+` separate; `/` takes the next character with it (`/SW` → `W`); `"` ends the parse (both FCBs blank) |
+| inside a name | `<`, `>`, `|`, `:` (when not a drive) stay part of it; a second dot ends the extension (`1.2.3` → `1`.`2`) |
+| the tail at `$0080` | length byte, then the text after the command's name exactly as typed (case, spaces), then CR |
+| the command's own name | `A:ARGS` and a leading space both run ARGS |
+| batch parameters | `ARGS %1 %2 %0` run as `ARGB one two` gives the tail ` one two ARGB` |
 
 ## Contract C — what a program sees (published part)
 

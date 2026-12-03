@@ -1,0 +1,31 @@
+
+===== VG (oracle disk)
+   T3 slots0=0 X slots3=3 X tpatop=
+     |           MSX  system
+     |           version 1.0
+     |   Copyright 1983 by Microsoft
+   T8 slots0=3 X slots3=3 X tpatop=0
+   T15 slots0=3 X slots3=3 X tpatop=0
+   T30 slots0=3 X slots3=3 X tpatop=0
+   T60 slots0=3 X slots3=3 X tpatop=0
+
+===== ZB (our stand-in, 2557 bytes)
+   arrivals at our entry: 1
+     HIT 0100 t=3.335092309218071
+   T3 slots0=3 0 slots3=3 0 tpatop=0
+   T8 slots0=1 X slots3=3 0 tpatop=
+   T15 slots0=1 X slots3=3 0 tpatop=
+   T30 slots0=1 X slots3=3 0 tpatop=
+   T60 slots0=1 X slots3=3 0 tpatop=
+
+===== CF (our stand-in, 2557 bytes)
+   arrivals at our entry: 1
+     HIT 0100 t=10.415010287620353
+   T3 slots0=0 X slots3=3 0 tpatop=
+     |           MSX  system
+     |           version 1.0
+     |   Copyright 1983 by Microsoft
+   T8 slots0=0 X slots3=3 0 tpatop=
+   T15 slots0=3 0 slots3=3 0 tpatop=0
+   T30 slots0=3 0 slots3=3 0 tpatop=0
+   T60 slots0=3 0 slots3=3 0 tpatop=0

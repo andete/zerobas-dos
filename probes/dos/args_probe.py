@@ -83,7 +83,13 @@ def show(line, rec):
 
 
 def main():
-    keys = sys.argv[1:] or ["CF"]
+    args = sys.argv[1:]
+    global LINES
+    if "--first" in args:            # a quick check: only the first N command lines
+        i = args.index("--first")
+        LINES = LINES[:int(args[i + 1])]
+        del args[i:i + 2]
+    keys = args or ["CF"]
     com = assemble()
     for key in keys:
         log = probe_tmp.tmp(f"args_{key}.log")

@@ -1,0 +1,232 @@
+
+===== CF
+'ARGS':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'        '.'   '  FCB2 00:'        '.'   '  tail[0]=''  after-tail=13
+'ARGS A':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'A       '.'   '  FCB2 00:'        '.'   '  tail[2]=' A'  after-tail=13
+'ARGS a b':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'A       '.'   '  FCB2 00:'B       '.'   '  tail[4]=' a b'  after-tail=13
+'ARGS FOO.TXT BAR.DAT':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'FOO     '.'TXT'  FCB2 00:'BAR     '.'DAT'  tail[16]=' FOO.TXT BAR.DAT'  after-tail=13
+'ARGS B:X.Y C:Z':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 02:'X       '.'Y  '  FCB2 FF:'Z       '.'   '  tail[10]=' B:X.Y C:Z'  after-tail=13
+'ARGS *.COM ?A*.B*':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'????????'.'COM'  FCB2 00:'?A??????'.'B??'  tail[13]=' *.COM ?A*.B*'  after-tail=13
+'ARGS VERYLONGNAME.EXTENSION X':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'VERYLONG'.'EXT'  FCB2 00:'X       '.'   '  tail[25]=' VERYLONGNAME.EXTENSION X'  after-tail=13
+'ARGS   lead   spaces  ':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'LEAD    '.'   '  FCB2 00:'SPACES  '.'   '  tail[18]='   lead   spaces  '  after-tail=13
+'ARGS,comma;semi=eq':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'COMMA   '.'   '  FCB2 00:'SEMI    '.'   '  tail[14]=',comma;semi=eq'  after-tail=13
+'ARGS/SW /X Y':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'W       '.'   '  FCB2 00:'Y       '.'   '  tail[8]='/SW /X Y'  after-tail=13
+'ARGS +plus':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'PLUS    '.'   '  FCB2 00:'        '.'   '  tail[6]=' +plus'  after-tail=13
+'ARGS "quoted name"':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'        '.'   '  FCB2 00:'        '.'   '  tail[14]=' "quoted name"'  after-tail=13
+'args lower.case':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'LOWER   '.'CAS'  FCB2 00:'        '.'   '  tail[11]=' lower.case'  after-tail=13
+'ARGS A:':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 01:'        '.'   '  FCB2 00:'        '.'   '  tail[3]=' A:'  after-tail=13
+'ARGS .ext':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'        '.'EXT'  FCB2 00:'        '.'   '  tail[5]=' .ext'  after-tail=13
+'ARGS 12345678.1234 1.2.3':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'12345678'.'123'  FCB2 00:'1       '.'2  '  tail[20]=' 12345678.1234 1.2.3'  after-tail=13
+'ARGS A:*.* B:?':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 01:'????????'.'???'  FCB2 02:'?       '.'   '  tail[10]=' A:*.* B:?'  after-tail=13
+'A:ARGS X':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'X       '.'   '  FCB2 00:'        '.'   '  tail[2]=' X'  after-tail=13
+'ARGS X<Y>Z':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'X<Y>Z   '.'   '  FCB2 00:'        '.'   '  tail[6]=' X<Y>Z'  after-tail=13
+'ARGS |pipe':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'|PIPE   '.'   '  FCB2 00:'        '.'   '  tail[6]=' |pipe'  after-tail=13
+'ARGS :colon x:y':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:':COLON  '.'   '  FCB2 FF:'Y       '.'   '  tail[11]=' :colon x:y'  after-tail=13
+'ARGS NUL CON':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'NUL     '.'   '  FCB2 00:'CON     '.'   '  tail[8]=' NUL CON'  after-tail=13
+'ARGB one two': did not run; screen: ['  A>ARGS one two ARGB', '  .']
+'ARGB':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'ARGB    '.'   '  FCB2 00:'        '.'   '  tail[7]='   ARGB'  after-tail=13
+' ARGS leading':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'LEADING '.'   '  FCB2 00:'        '.'   '  tail[8]=' leading'  after-tail=13
+END
+
+===== HB
+'ARGS':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'        '.'   '  FCB2 00:'        '.'   '  tail[0]=''  after-tail=13
+'ARGS A':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'A       '.'   '  FCB2 00:'        '.'   '  tail[2]=' A'  after-tail=13
+'ARGS a b':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'A       '.'   '  FCB2 00:'B       '.'   '  tail[4]=' a b'  after-tail=13
+'ARGS FOO.TXT BAR.DAT':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'FOO     '.'TXT'  FCB2 00:'BAR     '.'DAT'  tail[16]=' FOO.TXT BAR.DAT'  after-tail=13
+'ARGS B:X.Y C:Z':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 02:'X       '.'Y  '  FCB2 FF:'Z       '.'   '  tail[10]=' B:X.Y C:Z'  after-tail=13
+'ARGS *.COM ?A*.B*':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'????????'.'COM'  FCB2 00:'?A??????'.'B??'  tail[13]=' *.COM ?A*.B*'  after-tail=13
+'ARGS VERYLONGNAME.EXTENSION X':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'VERYLONG'.'EXT'  FCB2 00:'X       '.'   '  tail[25]=' VERYLONGNAME.EXTENSION X'  after-tail=13
+'ARGS   lead   spaces  ':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'LEAD    '.'   '  FCB2 00:'SPACES  '.'   '  tail[18]='   lead   spaces  '  after-tail=13
+'ARGS,comma;semi=eq':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'COMMA   '.'   '  FCB2 00:'SEMI    '.'   '  tail[14]=',comma;semi=eq'  after-tail=13
+'ARGS/SW /X Y':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'W       '.'   '  FCB2 00:'Y       '.'   '  tail[8]='/SW /X Y'  after-tail=13
+'ARGS +plus':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'PLUS    '.'   '  FCB2 00:'        '.'   '  tail[6]=' +plus'  after-tail=13
+'ARGS "quoted name"':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'        '.'   '  FCB2 00:'        '.'   '  tail[14]=' "quoted name"'  after-tail=13
+'args lower.case':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'LOWER   '.'CAS'  FCB2 00:'        '.'   '  tail[11]=' lower.case'  after-tail=13
+'ARGS A:':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 01:'        '.'   '  FCB2 00:'        '.'   '  tail[3]=' A:'  after-tail=13
+'ARGS .ext':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'        '.'EXT'  FCB2 00:'        '.'   '  tail[5]=' .ext'  after-tail=13
+'ARGS 12345678.1234 1.2.3':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'12345678'.'123'  FCB2 00:'1       '.'2  '  tail[20]=' 12345678.1234 1.2.3'  after-tail=13
+'ARGS A:*.* B:?':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 01:'????????'.'???'  FCB2 02:'?       '.'   '  tail[10]=' A:*.* B:?'  after-tail=13
+'A:ARGS X':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'X       '.'   '  FCB2 00:'        '.'   '  tail[2]=' X'  after-tail=13
+'ARGS X<Y>Z':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'X<Y>Z   '.'   '  FCB2 00:'        '.'   '  tail[6]=' X<Y>Z'  after-tail=13
+'ARGS |pipe':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'|PIPE   '.'   '  FCB2 00:'        '.'   '  tail[6]=' |pipe'  after-tail=13
+'ARGS :colon x:y':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:':COLON  '.'   '  FCB2 FF:'Y       '.'   '  tail[11]=' :colon x:y'  after-tail=13
+'ARGS NUL CON':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'NUL     '.'   '  FCB2 00:'CON     '.'   '  tail[8]=' NUL CON'  after-tail=13
+'ARGB one two':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'ONE     '.'   '  FCB2 00:'TWO     '.'   '  tail[13]=' one two ARGB'  after-tail=13
+'ARGB':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'ARGB    '.'   '  FCB2 00:'        '.'   '  tail[7]='   ARGB'  after-tail=13
+' ARGS leading':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'LEADING '.'   '  FCB2 00:'        '.'   '  tail[8]=' leading'  after-tail=13
+END
+
+===== M2
+'ARGS':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'        '.'   '  FCB2 00:'        '.'   '  tail[0]=''  after-tail=13
+'ARGS A':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'A       '.'   '  FCB2 00:'        '.'   '  tail[2]=' A'  after-tail=13
+'ARGS a b':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'A       '.'   '  FCB2 00:'B       '.'   '  tail[4]=' a b'  after-tail=13
+'ARGS FOO.TXT BAR.DAT':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'FOO     '.'TXT'  FCB2 00:'BAR     '.'DAT'  tail[16]=' FOO.TXT BAR.DAT'  after-tail=13
+'ARGS B:X.Y C:Z':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 02:'X       '.'Y  '  FCB2 FF:'Z       '.'   '  tail[10]=' B:X.Y C:Z'  after-tail=13
+'ARGS *.COM ?A*.B*':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'????????'.'COM'  FCB2 00:'?A??????'.'B??'  tail[13]=' *.COM ?A*.B*'  after-tail=13
+'ARGS VERYLONGNAME.EXTENSION X':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'VERYLONG'.'EXT'  FCB2 00:'X       '.'   '  tail[25]=' VERYLONGNAME.EXTENSION X'  after-tail=13
+'ARGS   lead   spaces  ':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'LEAD    '.'   '  FCB2 00:'SPACES  '.'   '  tail[18]='   lead   spaces  '  after-tail=13
+'ARGS,comma;semi=eq':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'COMMA   '.'   '  FCB2 00:'SEMI    '.'   '  tail[14]=',comma;semi=eq'  after-tail=13
+'ARGS/SW /X Y':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'W       '.'   '  FCB2 00:'Y       '.'   '  tail[8]='/SW /X Y'  after-tail=13
+'ARGS +plus':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'PLUS    '.'   '  FCB2 00:'        '.'   '  tail[6]=' +plus'  after-tail=13
+'ARGS "quoted name"':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'        '.'   '  FCB2 00:'        '.'   '  tail[14]=' "quoted name"'  after-tail=13
+'args lower.case':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'LOWER   '.'CAS'  FCB2 00:'        '.'   '  tail[11]=' lower.case'  after-tail=13
+'ARGS A:':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 01:'        '.'   '  FCB2 00:'        '.'   '  tail[3]=' A:'  after-tail=13
+'ARGS .ext':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'        '.'EXT'  FCB2 00:'        '.'   '  tail[5]=' .ext'  after-tail=13
+'ARGS 12345678.1234 1.2.3':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'12345678'.'123'  FCB2 00:'1       '.'2  '  tail[20]=' 12345678.1234 1.2.3'  after-tail=13
+'ARGS A:*.* B:?':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 01:'????????'.'???'  FCB2 02:'?       '.'   '  tail[10]=' A:*.* B:?'  after-tail=13
+'A:ARGS X':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'X       '.'   '  FCB2 00:'        '.'   '  tail[2]=' X'  after-tail=13
+'ARGS X<Y>Z':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'X<Y>Z   '.'   '  FCB2 00:'        '.'   '  tail[6]=' X<Y>Z'  after-tail=13
+'ARGS |pipe':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'|PIPE   '.'   '  FCB2 00:'        '.'   '  tail[6]=' |pipe'  after-tail=13
+'ARGS :colon x:y':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:':COLON  '.'   '  FCB2 FF:'Y       '.'   '  tail[11]=' :colon x:y'  after-tail=13
+'ARGS NUL CON':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'NUL     '.'   '  FCB2 00:'CON     '.'   '  tail[8]=' NUL CON'  after-tail=13
+'ARGB one two':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'ONE     '.'   '  FCB2 00:'TWO     '.'   '  tail[13]=' one two ARGB'  after-tail=13
+'ARGB':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'ARGB    '.'   '  FCB2 00:'        '.'   '  tail[7]='   ARGB'  after-tail=13
+' ARGS leading':
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+   FCB1 00:'LEADING '.'   '  FCB2 00:'        '.'   '  tail[8]=' leading'  after-tail=13
+END

@@ -42,10 +42,10 @@ The work is done when no row says open; then each contract gets its spec page wi
 
 | # | behaviour | state | where / how it closes |
 | --- | --- | --- | --- |
-| C1 | what a .COM finds at entry: registers, SP and the stack's top, page 0, slots, interrupts | open | a .COM recording its entry state, run from the prompt and from a batch file |
+| C1 | what a .COM finds at entry: registers, SP and the stack's top, page 0, slots, interrupts | M | phase0-surface C |
 | C2 | start: banner, date prompt, AUTOEXEC.BAT on a cold start only | P / M (sessions) | phase0-surface D |
 | C3 | the prompt `A>`, default drive, changing drive (`B:`) | P / open (B: on one drive: the swap prompt) | session probe |
-| C4 | the command line: parsing, separators, upper-casing, `$005C` / `$006C` / `$0080` filled | P / open (exact rules: spaces, delimiters, wildcard expansion into the FCBs, long names) | a .COM printing what it receives, for a matrix of command lines |
+| C4 | the command line: parsing, separators, upper-casing, `$005C` / `$006C` / `$0080` filled | M (25 lines, three machines) | phase0-surface C |
 | C5 | internal commands: BASIC COPY DATE DEL DIR FORMAT MODE PAUSE REM REN TIME TYPE VERIFY | P (syntax) / M partly (zerobas's dossession: 25 rows) / open (each one's full matrix: options, errors, wildcards, devices) | one spec page per command, each with its case matrix (spec-method) |
 | C6 | external commands: search order, `.COM` vs `.BAT`, drive prefixes, "Bad command or file name" | P / open | session probe matrix |
 | C7 | batch files: `%0`-`%9`, nesting (a batch calling a batch does not return), PAUSE, Ctrl-C during a batch | P / open | batch matrix; batch FCB (`$D62F`?) running |
@@ -60,6 +60,6 @@ The work is done when no row says open; then each contract gets its spec page wi
 | # | behaviour | state | where / how it closes |
 | --- | --- | --- | --- |
 | X1 | every row above on CF-3300, VG-8020 + HBD-F1, NMS 8250 (and the MSX2 set) | partly | each probe runs on all three |
-| X2 | zerobas's ROM: boots our MSXDOS.SYS | open (reset on the first call; in zerobas's inbox) | zerobas's side |
+| X2 | zerobas's ROM: boots our MSXDOS.SYS | M: it fails on our first call out (bootwatch); in zerobas's inbox | zerobas's side |
 | X3 | VG-8020 + NMS 1200: does not boot this oracle disk in openMSX | M | a second oracle disk, if Joost has one |
 | X4 | programs that need more than the published surface | open | D-P0CORPUS |

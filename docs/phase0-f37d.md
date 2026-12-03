@@ -98,7 +98,7 @@ Rules, each with its evidence:
 9. **Interrupt state after a return differs by ROM**: CF-3300 and HBD-F1 always off; NMS 1200 and NMS 8250 always on;
    zerobas off, on after its console functions `[M E1]`. A program cannot rely on either; MSXDOS.SYS can normalise it.
 10. **In openMSX, the oracle disk does not boot MSX-DOS on the VG-8020 + NMS 1200**: page 0 becomes RAM, then `$0006`
-    stays 0 and the screen blank for 60 s `[M session check, not saved]`. So that ROM has no Microsoft-DOS reading.
+    stays 0 and the screen blank for 60 s `[M [bootwatch_20261203.out](../scratchpad/bootwatch_20261203.out)]`. So that ROM has no Microsoft-DOS reading.
 
 ## D-ABSBRIDGE: where the page-0 sector buffer is bridged
 
