@@ -20,6 +20,7 @@
 ; them through capture.tcl.
 ; Assemble: pasmo --msx f37dx.asm F37DX.BIN f37dx.sym
 
+SSW      equ 0300h           ; page 0: set a secondary-slot register (page 3 is switched away while it runs)
 FCB_REC  equ 0FCC1h          ; EXPTBL (MSX2 TH appendix 4): bit 7 = primary slot expanded
 BDOSB    equ 0F37Dh          ; the BDOS entry from Disk BASIC (MSX2 TH ch.3 4)
 HDR      equ 0C7F0h          ; record header, in page 3 (the ROM may switch page 2 away)
@@ -250,7 +251,11 @@ p0lp:   ld e,(hl)
         ld a,trap / 256
         ld (de),a
         jr p0lp
-p0x:    ld a,0C3h
+p0x:    ld hl,sswt
+        ld de,SSW
+        ld bc,sswe-sswt
+        ldir
+        ld a,0C3h
         ld (0005h),a
         ld hl,t5
         ld (0006h),hl
@@ -261,6 +266,21 @@ p0x:    ld a,0C3h
         ret
 p0ent:  dw 0000h, 0008h, 000Ch, 0010h, 0014h, 0018h, 001Ch, 0020h, 0024h, 0028h, 002Ch, 0030h, 0034h
         dw 0FFFFh
+
+; SSW: B = A8h with page 3 on the slot to change, C = AND mask, D = OR value, H = A8h to restore;
+; (FFFFh) := (its value AND C) OR D; returns L = its value before. Runs from page 0, so page 3 may go.
+sswt:   ld a,b
+        out (0A8h),a
+        ld a,(0FFFFh)
+        cpl
+        ld l,a
+        and c
+        or d
+        ld (0FFFFh),a
+        ld a,h
+        out (0A8h),a
+        ret
+sswe:
 
 intst:  push af
         in a,(099h)
@@ -338,21 +358,20 @@ cf_sh0: in a,(0A8h)
         rrca
         rrca
         ld l,a                   ; primary << 6
+        push bc
+        push de
         in a,(0A8h)
         ld h,a
         and 3Fh
         or l
-        out (0A8h),a             ; page 3 := the primary slot (no stack until it is back)
-        ld a,(0FFFFh)
-        cpl
-        ld l,a                   ; its secondary-slot register, as it was
+        ld b,a                   ; A8h with page 3 on that primary slot
         ld a,c
         cpl
-        and l
-        or e
-        ld (0FFFFh),a
-        ld a,h
-        out (0A8h),a             ; page 3 back
+        ld c,a                   ; keep the other pages' secondary slots
+        ld d,e                   ; and set this one
+        call SSW                 ; L = the register as it was
+        pop de
+        pop bc
         ld a,(cf_slot)
         or 80h
         ld h,a
@@ -386,28 +405,24 @@ cf_set: in a,(0A8h)
         ld a,d
         or a
         jr z,cf_nr
+        push hl
         and 3
         rrca
         rrca
         ld b,a
         in a,(0A8h)
-        ld c,a
+        ld h,a
         and 3Fh
         or b
-        out (0A8h),a             ; page 3 := that primary slot (no stack)
-        ld a,(0FFFFh)
-        cpl
-        ld b,a
+        ld b,a                   ; A8h with page 3 on that primary slot
         ld a,l
         cpl
-        and b
-        ld b,a
+        ld c,a                   ; keep the other pages' secondary slots
         ld a,e
         and l
-        or b
-        ld (0FFFFh),a            ; only this page's secondary slot back
-        ld a,c
-        out (0A8h),a
+        ld d,a                   ; only this page's secondary slot back
+        call SSW
+        pop hl
 cf_nr:  in a,(0A8h)
         ld b,a
         ld a,l
@@ -526,21 +541,20 @@ en_sh0: ld a,(cf_slot)
         rrca
         rrca
         ld l,a
+        push bc
+        push de
         in a,(0A8h)
         ld h,a
         and 3Fh
         or l
-        out (0A8h),a
-        ld a,(0FFFFh)
-        cpl
-        ld l,a
+        ld b,a
         ld a,c
         cpl
-        and l
-        or e
-        ld (0FFFFh),a
-        ld a,h
-        out (0A8h),a
+        ld c,a
+        ld d,e
+        call SSW
+        pop de
+        pop bc
 en_nx:  in a,(0A8h)
         ld h,a
         ld a,c

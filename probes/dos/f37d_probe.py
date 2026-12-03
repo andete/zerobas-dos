@@ -37,6 +37,7 @@ PASMO = os.environ.get("PASMO") or shutil.which("pasmo") or "pasmo"
 MACHINES = {
     "CF": ["-machine", "National_CF-3300"],
     "VG": ["-machine", "Philips_VG_8020", "-ext", "Philips_NMS_1200"],
+    "HB": ["-machine", "Philips_VG_8020_HBDF1"],      # zerobas's machine file: the VG-8020 with a Sony HBD-F1
     "ZB": ["-machine", "C-BIOS_MSX1_EU_REPACK_DISK"],
     "M2": ["-machine", "Philips_NMS_8250"],
 }

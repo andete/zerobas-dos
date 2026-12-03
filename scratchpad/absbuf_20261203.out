@@ -1,0 +1,49 @@
+
+CF: end=done
+   buffer $C000 (page 3): read+write returned; RDABS A=00 F=42 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $8000 (page 2): read+write returned; RDABS A=00 F=42 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $4000 (page 1): read+write returned; RDABS A=00 F=42 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 F=42 first=f9ffff03 sum=C15D; WRABS A=00
+   screen (at the end):
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>ABSBUF
+   |  ROW 0
+   |  ROW 1
+   |  ROW 2
+   |  ROW 3
+   |  ABSBUF DONE.
+
+VG: end=timeout
+   NO READING
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the hang of row 255):
+   screen (at the end):
+
+M2: end=done
+   buffer $C000 (page 3): read+write returned; RDABS A=00 F=42 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $8000 (page 2): read+write returned; RDABS A=00 F=42 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $4000 (page 1): read+write returned; RDABS A=00 F=42 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 F=42 first=f9ffff03 sum=C15D; WRABS A=00
+   screen (at the end):
+   |  COMMAND version 1.08
+   |  A>ABSBUF
+   |  ROW 0
+   |  ROW 1
+   |  ROW 2
+   |  ROW 3
+   |  ABSBUF DONE
+   |  .
