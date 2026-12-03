@@ -1,0 +1,11 @@
+
+CF V5 (our stand-in MSXDOS.SYS: no Microsoft code after the boot sector; $F37D, our services): end=done
+   TPA top ($0006) = $0000
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=BE60; WRABS A=00
+   buffer $2000 (page 0): WRITE HUNG; RDABS A=00 first=f9ffff03 sum=BE60; WRABS A=00
+   screen (at a hang, row counter 2):
+
+M2 V5 (our stand-in MSXDOS.SYS: no Microsoft code after the boot sector; $F37D, our services): end=done
+   TPA top ($0006) = $0000
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=BE60; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=BE60; WRABS A=00

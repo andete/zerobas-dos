@@ -56,7 +56,7 @@ THIRD = b"THIRD FILE\r\n\x1a" + bytes(115)
 def assemble():
     out = probe_tmp.tmp("F37DX.BIN")
     sym = probe_tmp.tmp("f37dx.sym")
-    p = subprocess.run([PASMO, "--msx", os.path.join(HERE, "f37dx.asm"), out, sym],
+    p = subprocess.run([PASMO, "--msx", "f37dx.asm", out, sym], cwd=HERE,      # cwd: pasmo finds p0svc.inc there
                        capture_output=True, text=True, timeout=60)
     if p.returncode:
         raise SystemExit(f"pasmo failed:\n{p.stderr}")

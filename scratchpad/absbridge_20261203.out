@@ -1,0 +1,65 @@
+
+M2 V1 ($0005, Microsoft's page 0): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+
+M2 V2 ($F37D, Microsoft's page 0): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+
+M2 V3 ($F37D, our page-0 services): end=timeout
+   NO READING
+
+M2 V4 ($0005, our page-0 services): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+
+CF V1 ($0005, Microsoft's page 0): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+
+CF V2 ($F37D, Microsoft's page 0): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+
+CF V3 ($F37D, our page-0 services): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+
+CF V4 ($0005, our page-0 services): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): WRITE HUNG; RDABS A=00 first=00000000 sum=0000; WRABS A=00
+   screen (at a hang, row counter 2):
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>ABSBRIDG
+   |  Disk error reading drive
+   |  Abort, Retry, Ignore? .
+
+HB V1 ($0005, Microsoft's page 0): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+
+HB V2 ($F37D, Microsoft's page 0): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+
+HB V3 ($F37D, our page-0 services): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+
+HB V4 ($0005, our page-0 services): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C15D; WRABS A=00

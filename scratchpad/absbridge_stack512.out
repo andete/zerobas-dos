@@ -1,0 +1,27 @@
+
+M2 V3 ($F37D, our page-0 services): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C1AF; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C1AF; WRABS A=00
+
+M2 V4 ($0005, our page-0 services): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C1AF; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C1AF; WRABS A=00
+
+CF V3 ($F37D, our page-0 services): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C1AF; WRABS A=00
+   buffer $2000 (page 0): read+write returned; RDABS A=00 first=f9ffff03 sum=C1AF; WRABS A=00
+
+CF V4 ($0005, our page-0 services): end=done
+   TPA top ($0006) = $D606
+   buffer $C400 (page 3): read+write returned; RDABS A=00 first=f9ffff03 sum=C1AF; WRABS A=00
+   buffer $2000 (page 0): WRITE HUNG; RDABS A=00 first=00000000 sum=0000; WRABS A=00
+   screen (at a hang, row counter 2):
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>ABSBRIDG
+   |  Disk error reading drive
+   |  Abort, Retry, Ignore? .

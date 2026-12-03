@@ -3,7 +3,7 @@ Copyright (c) 2026 Joost Yervante Damad
 SPDX-License-Identifier: BSD-2-Clause
 -->
 
-# Phase 0, measurement 1 — the disk ROM's own `$F37D`, with no MSXDOS.SYS (D-P0F37D, D-P0ABSBUF)
+# Phase 0, measurement 1 — the disk ROM's own `$F37D`, with no MSXDOS.SYS (D-P0F37D, D-P0ABSBUF, D-ABSBRIDGE)
 
 > **Measured** 2026-12-03 on five disk ROMs: National CF-3300; Philips VG-8020 with a Philips NMS 1200 and with a
 > Sony HBD-F1 (zerobas's `Philips_VG_8020_HBDF1` machine); zerobas's disk ROM (C-BIOS_MSX1_EU_REPACK_DISK as
@@ -12,8 +12,13 @@ SPDX-License-Identifier: BSD-2-Clause
 > [run 11](../scratchpad/f37d_CF_run11.out)), [f37d_vgm2_buf3.out](../scratchpad/f37d_vgm2_buf3.out),
 > [f37d_M2_20261203.out](../scratchpad/f37d_M2_20261203.out), and under Microsoft's MSX-DOS
 > [absbuf_20261203.out](../scratchpad/absbuf_20261203.out) / [absbuf_HB_20261203.out](../scratchpad/absbuf_HB_20261203.out).
+> D-ABSBRIDGE: [absbridge_20261203.out](../scratchpad/absbridge_20261203.out),
+> [absbridge_stack512.out](../scratchpad/absbridge_stack512.out), [absbridge_v5.out](../scratchpad/absbridge_v5.out),
+> [absbridge_v5_traps.out](../scratchpad/absbridge_v5_traps.out).
 > Probes: [f37dx.asm](../probes/dos/f37dx.asm) + [f37d_probe.py](../probes/dos/f37d_probe.py);
-> [absbuf.asm](../probes/dos/absbuf.asm) + [absbuf_probe.py](../probes/dos/absbuf_probe.py).
+> [absbuf.asm](../probes/dos/absbuf.asm) + [absbuf_probe.py](../probes/dos/absbuf_probe.py);
+> [absbridge.asm](../probes/dos/absbridge.asm) + [absbridge_probe.py](../probes/dos/absbridge_probe.py); the page-0
+> services both `$F37D` probes share: [p0svc.inc](../probes/dos/p0svc.inc).
 
 ## Answer
 
@@ -25,8 +30,9 @@ environment with the same A as from BASIC on the CF-3300, the HBD-F1 and zerobas
 **One gap, on two ROMs, with a measured workaround:** on the NMS 1200 and the NMS 8250, absolute sector I/O (`$2F` /
 `$30`) with the sector buffer in page 0 hangs from that environment; with the buffer in page 3 it works on all five
 `[M E3 rows 34-38]`. Under Microsoft's MSXDOS.SYS a page-0 buffer works (NMS 8250, CF-3300, HBD-F1) `[M absbuf]`, so
-Microsoft's MSXDOS.SYS bridges something there that black-box measurement has not named yet. A page-3 bounce buffer
-for `$2F` / `$30` in our MSXDOS.SYS closes the gap on the evidence we have.
+the machine's state bridges it; which state differs per ROM (D-ABSBRIDGE, below): on the NMS 8250 the disk ROM's own
+DOS boot is enough (a stand-in MSXDOS.SYS of ours works), on the CF-3300 it takes what Microsoft's MSXDOS.SYS sets up
+at its start. A page-3 bounce buffer for `$2F` / `$30` works in every state on every ROM measured.
 
 ## How
 
@@ -91,11 +97,50 @@ Rules, each with its evidence:
 10. **In openMSX, the oracle disk does not boot MSX-DOS on the VG-8020 + NMS 1200**: page 0 becomes RAM, then `$0006`
     stays 0 and the screen blank for 60 s `[M session check, not saved]`. So that ROM has no Microsoft-DOS reading.
 
+## D-ABSBRIDGE: where the page-0 sector buffer is bridged
+
+Each variant boots a copy of the oracle disk; V1-V4 run our exerciser as a .COM under Microsoft's MSXDOS.SYS /
+COMMAND.COM, V5 replaces MSXDOS.SYS's contents on the copy with a stand-in of ours (a NOP sled, then a stub that
+copies the exerciser to `$C800`), so no Microsoft code runs after the boot sector. Sector 1 is read and written back,
+buffer at `$C400` (page 3) and `$2000` (page 0).
+
+| variant | entry | page 0 | CF-3300 | VG + HBD-F1 | NMS 8250 |
+| --- | --- | --- | --- | --- | --- |
+| V1 | `$0005` | Microsoft's | both | both | both |
+| V2 | `$F37D` | Microsoft's | both | both | both |
+| V3 | `$F37D` | ours (CALLF, CALSLT, ENASLT, `$0038`) over Microsoft's | both | both | both |
+| V4 | `$0005` | ours over Microsoft's | page 0: read leaves zeros, write hangs | both | both |
+| V5 | `$F37D` | ours; our stand-in MSXDOS.SYS, every other entry a trap | page 0: read works, write hangs, no entry reached | both | both |
+| E3 (above) | `$F37D` | ours, after a Disk BASIC boot | both | both | page 0: write hangs |
+
+"both" = the page-3 and the page-0 buffer read and write back the FAT sector, A = 00.
+
+Rules:
+
+11. **On the NMS 8250 the bridge is the disk ROM's DOS-boot state**: after a Disk BASIC boot our page-0 services fail on
+    a page-0 buffer (E3); after the ROM's DOS boot the same services work, with Microsoft's MSXDOS.SYS (V3) and without
+    it (V5) `[M absbridge_stack512, absbridge_v5]`. Our MSXDOS.SYS, booted the same way, inherits it.
+12. **On the CF-3300 a page-0 WRABS needs more than the ROM's DOS boot**: it works after a Disk BASIC boot (E3) and
+    after Microsoft's MSXDOS.SYS has started (V3), and hangs after the ROM's DOS boot with our stand-in (V5) without
+    reaching any page-0 entry (all were traps) `[M absbridge_v5_traps]`. So Microsoft's MSXDOS.SYS sets up some state at
+    its start that the write path needs; pinning it means reading the disk ROM's work area (`$F100`-`$F37F`), which the
+    capture library masks because the ROM's resident code lives there too `[A]`.
+13. **V4 on the CF-3300** (Microsoft's `$0005` with our routines under it) fails on page 0 in both runs: Microsoft's
+    kernel and our routines do not combine there. It does not arise for our own MSXDOS.SYS `[M absbridge_20261203,
+    absbridge_stack512]`.
+14. **The TPA top (`$0006`) under Microsoft's MSX-DOS is `$D606` on the CF-3300, the VG + HBD-F1 and the NMS 8250**
+    `[M absbridge V1-V4]` (the floor ruled 2026-12-02 for our `$0006`).
+15. **A page-3 buffer works in every variant and state, on every ROM measured** `[M all of the above]`.
+
+A probe bug on the way: absbridge first gave itself a 96-byte stack, which the kernel, nested inter-slot calls and the
+BIOS interrupt handler overflowed into its variables (NMS 8250 V3 crashed, CF V4 misread); with 512 bytes NMS 8250 V3
+works and CF V4 still fails as in rule 13 `[M absbridge_20261203 vs absbridge_stack512]`.
+
 ## What this means for contract B
 
 | option | what MSXDOS.SYS needs | evidence it works |
 | --- | --- | --- |
-| **published only**: `$0005` → `$F37D` | page-0 CALLF, CALSLT, ENASLT (pages 0-2), `$0038` → BIOS; code and stack in page 3 while calling; for `$2F` / `$30` a page-3 bounce buffer | all rows on all five ROMs, the bounce case measured as "buffer in page 3" |
+| **published only**: `$0005` → `$F37D` | page-0 CALLF, CALSLT, ENASLT (pages 0-2), `$0038` → BIOS; code and stack in page 3 while calling; for `$2F` / `$30` a page-3 bounce buffer | all rows on all five ROMs; the bounce case is "buffer in page 3", which worked in every state (rule 15). Without the bounce: NMS 8250 fine after the ROM's DOS boot (rule 11), CF-3300 page-0 writes hang (rule 12) |
 | **the de-facto kernel entries** (`$4030`, `$50A9`, `$47B2`, `$5454`, … as zerobas's ROM implements them) | those entries' contracts, from zerobas's spec, after the provenance check D-KABIPROV | not measured here |
 
 The page-0 services the first option needs are contract C anyway (zerobas measured that programs call `$000C` …
@@ -103,9 +148,9 @@ The page-0 services the first option needs are contract C anyway (zerobas measur
 
 ## Open
 
-- **What Microsoft's MSXDOS.SYS bridges for page-0 sector buffers** on the NMS 8250 (rule 6 vs rule 7) `[A]`. A
-  candidate: a work-area cell MSXDOS.SYS's boot sets (zerobas's spec-diskrom-kernel.md §7.1 lists DOS-only cells
-  seeded at hand-off) that changes the ROM's transfer path. Not needed if the bounce buffer is accepted.
+- **What Microsoft's MSXDOS.SYS sets up at its start that the CF-3300's page-0 WRABS needs** (rule 12) `[A]`. Needs
+  reads of the disk ROM's work area, masked today: a ruling on reading data cells there. Not needed if the bounce
+  buffer is accepted.
 - Absolute sectors with the buffer in **page 1 or 2** from E3 were not tried `[A]`; RDBLK / WRBLK at `$4000` returned
   on all five `[M E3 rows 21, 27]`.
 - zerobas's ROM was the machine installed here, not rebuilt from [pins/zerobas.pin](../pins/zerobas.pin) `[A]`.
