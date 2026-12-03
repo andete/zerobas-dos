@@ -24,7 +24,7 @@ The work is done when no row says open; then each contract gets its spec page wi
 | S2 | the ROM's environment at entry (RDSLT, `$F37D`, `$0005` already answer) | M | phase0-surface A |
 | S3 | the de-facto disk-ROM calls at its start, in order, with registers | M (targets, registers) | phase0-surface; their *contracts*: S4 |
 | S4 | what each de-facto entry does | M for the BDOS entries (`$4462` FOPEN, `$47B2` RDBLK, `$5454` DIRIO, ...: they are BDOS functions); open: `$4030`, `$50A9`, `$5604`, `$402D`, `$F368` / `$F36B` exact effects | call each from our stand-in |
-| S5 | relocation: where its resident part lives (`$D606` up, `$0006`) and what it leaves in page 0 | M (`$0006` = `$D606`); open (page 0's entries after its start) | page-0 inventory by behaviour: call each entry from a .COM, as in phase0-f37d |
+| S5 | relocation: where its resident part lives (`$D606` up, `$0006`) and what it leaves in page 0 | M (`$0006` = `$D606`; RDSLT, WRSLT, CALSLT, CALLF, ENASLT answer, leaving interrupts off) | phase0-surface C |
 | S6 | page 1 = RAM after its start; slots a program finds | open | .COM entry state probe (C1) |
 | S7 | `$0005`: how MSXDOS.SYS dispatches each function to the ROMs | M: `$F368`, the ROM BDOS entry per function (39 of 41, three vendors identical), registers (FCB copied to `$DA40`), `$F36B` / open: STROUT, FDEL; the FCB copy-back | phase0-surface |
 | S8 | warm boot `$0000`: the checksum check, re-entry or reload | M (range from `$D613`-`$D618`; re-entry at the registered start; reload entered at `$0100` with BC = HL = the file's length) | phase0-surface D |
@@ -33,7 +33,7 @@ The work is done when no row says open; then each contract gets its spec page wi
 | S11 | Ctrl-C / Ctrl-S / Ctrl-P / Ctrl-N during console calls | P (meaning) / open (exact moments, what Ctrl-C returns to) | console probe with typed control keys |
 | S12 | function 00h, and a program's RET | M (RET → `$0000`) / open (function 00h's path) | .COM calling function 00h |
 | S13 | disk errors: the Abort / Retry / Ignore prompt, keys, what each returns | P (text, keys) / open (results) | write-protected disk image + a .COM writing; the three answers |
-| S14 | the interrupt handler at `$0038` and the slot routines `$000C`-`$0030` under DOS | open | page-0 inventory (S5) |
+| S14 | the interrupt handler at `$0038` and the slot routines `$000C`-`$0030` under DOS | M (slot routines); `$0038` hands interrupts to the BIOS (bdosmap: `$0038` calls in every row) | phase0-surface |
 | S15 | the BIOS jump table MSXDOS.SYS keeps for CP/M ("BIOS ... not normally used") | P (exists) / open (where, which entries) | look for it by behaviour only if a corpus program uses it (D-P0CORPUS) |
 | S16 | `$F37D` after MSXDOS.SYS's start | open | the same table through `$F37D` from a .COM |
 | S17 | the cells MSXDOS.SYS keeps for COMMAND.COM | M (`$D613`-`$D619`, the batch block `$D61B`-`$D658` with its FCB at `$D62F`) / open (`$D61A`) | phase0-surface D |

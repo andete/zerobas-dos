@@ -129,6 +129,10 @@ functions, where DE = `$DA40`: MSXDOS.SYS hands the ROM a copy of the caller's F
 `$4F65`, `$7758`, `$42F6`) carry IX = `$4010` / IY = `$0314` or DPB pointers: returns from the ROM's own inter-slot calls,
 not entries.
 
+**STROUT** (09h) is entered by RET at `$F1C9`, a disk-ROM RAM routine (B = `$C9`, DE = the string), which prints each
+character through the ROM's `$53A8`. **FDEL**'s entry is not visible: for the FCB functions MSXDOS.SYS calls `$F368`
+with BC = 0, and FDEL's work starts in a disk-ROM RAM routine reached without a recorded transition `[A]`.
+
 MSXDOS.SYS's start calls are the same table: `$4462` FOPEN and `$47B2` RDBLK load COMMAND.COM, `$5454` DIRIO prints
 the banner. STROUT and FDEL enter by another path (via a disk-ROM RAM routine into `$53A8` / `$5604`) `[A]`; when the
 FCB copy goes back to the caller `[A]`.
@@ -152,6 +156,21 @@ all three**, IX aside (each ROM's own DPB address) `[M [args_20261203.out](../sc
 | the tail at `$0080` | length byte, then the text after the command's name exactly as typed (case, spaces), then CR |
 | the command's own name | `A:ARGS` and a leading space both run ARGS |
 | batch parameters | `ARGS %1 %2 %0` run as `ARGB one two` gives the tail ` one two ARGB` |
+
+## Contract C — page 0's slot routines for a program, measured
+
+[pg0.asm](../probes/dos/pg0.asm), run from the prompt through [args_probe.py](../probes/dos/args_probe.py) `--asm pg0`,
+calls each page-0 slot routine on its own memory only, on all three machines with the same results `[M
+[pg0_20261203.out](../scratchpad/pg0_20261203.out)]`:
+
+| entry | call | result | interrupts after |
+| --- | --- | --- | --- |
+| `$000C` RDSLT | page 3's slot, our byte | the byte (5Ah) | off |
+| `$0014` WRSLT | page 3's slot, our byte, E = A5h | written | off |
+| `$001C` CALSLT | IY high = page 3's slot, IX = our routine | our routine ran (A = 77h) | off |
+| `$0030` CALLF | RST 30h + slot + our routine | our routine ran (A = 66h) | off |
+| `$0024` ENASLT | page 3's slot, H = 80h (page 2) | page 2 still answers | off |
+| `$001C` CALSLT | the main ROM's slot (EXPTBL), IX = `$009C` CHSNS | Z set (no key) | on |
 
 ## Contract C — what a program sees (published part)
 

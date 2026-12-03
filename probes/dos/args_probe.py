@@ -36,9 +36,9 @@ LINES = [
 ]
 
 
-def assemble():
-    out = probe_tmp.tmp("ARGS.COM")
-    p = subprocess.run([PASMO, "args.asm", out], cwd=HERE, capture_output=True, text=True, timeout=60)
+def assemble(name="args"):
+    out = probe_tmp.tmp(f"{name.upper()}.COM")
+    p = subprocess.run([PASMO, f"{name}.asm", out], cwd=HERE, capture_output=True, text=True, timeout=60)
     if p.returncode:
         raise SystemExit(p.stderr)
     return open(out, "rb").read()
@@ -89,13 +89,27 @@ def main():
         i = args.index("--first")
         LINES = LINES[:int(args[i + 1])]
         del args[i:i + 2]
+    name = "args"
+    if "--asm" in args:              # another program of ours with the same record header ($B000, counter at +4)
+        i = args.index("--asm")
+        name = args[i + 1]
+        del args[i:i + 2]
+    lines = []
+    while "--line" in args:
+        i = args.index("--line")
+        lines.append(args[i + 1])
+        del args[i:i + 2]
+    if lines:
+        LINES = lines
+    elif name != "args":
+        LINES = [name.upper()]
     keys = args or ["CF"]
-    com = assemble()
+    com = assemble(name)
     for key in keys:
         log = probe_tmp.tmp(f"args_{key}.log")
         dsk = probe_tmp.tmp(f"args_{key}.dsk")
         img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
-        fat12_add(img, "ARGS", "COM", com)
+        fat12_add(img, name.upper(), "COM", com)
         fat12_add(img, "ARGB", "BAT", b"ARGS %1 %2 %0\r\n\x1a")
         open(dsk, "wb").write(img)
         script = probe_tmp.tmp(f"args_{key}.tcl")
@@ -122,7 +136,14 @@ def main():
             rec_s = l.split(" REC ", 1)[1].split(" SCREEN ", 1)[0]
             seg = [s for s in DC.segments(rec_s) if s["kind"] == "D"]
             print(f"{line!r}:")
-            print(show(line, seg[0]["data"]) if seg else "   (record unreadable)")
+            if not seg:
+                print("   (record unreadable)")
+            elif name == "args":
+                print(show(line, seg[0]["data"]))
+            else:
+                rec = seg[0]["data"]
+                for o in range(0, 0x40, 8):
+                    print(f"   +{o:02X}: " + " ".join(f"{b:02X}" for b in rec[o:o + 8]))
     return 0
 
 

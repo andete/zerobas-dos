@@ -61,7 +61,7 @@ proc trk {} {
     # a ROM calling out pushes a return address: remember that stack depth, so the matching return into the ROM can be
     # told from an entry into it made by RET (MSXDOS.SYS dispatching), which is recorded with its target
     if {$::prevk eq "rom" && $sp == $::prevsp - 2} { lappend ::frames $sp }
-    if {$k eq "rom" && $sp == $::prevsp + 2} {
+    if {$k in {rom diskrom-ram bios-ram} && $sp == $::prevsp + 2 && ($k eq "rom" || $::prevk in {kernel page0})} {
       set i [lsearch -exact $::frames [expr {$sp - 2}]]
       if {$i >= 0} { set ::frames [lreplace $::frames $i end] } elseif {$::prevk in {kernel page0}} {
         say [format "CALL %%s %%s-by-RET %%04X %%s AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X" $row $::prevk $pc \
@@ -133,7 +133,7 @@ def main():
                 seen.setdefault((src, tgt, slot), [0, regs])[0] += 1
             print(f"   row {row:2d} {name:10s} " + "  ".join(f"{s}->${t}({sl})x{n}" for (s, t, sl), (n, _) in seen.items()))
             for (s, t, sl), (n, regs) in seen.items():
-                if s.endswith("-by-RET") or (s in ("kernel", "page0") and sl != "3-0"):
+                if s.endswith("-by-RET") or (s in ("kernel", "page0") and (sl != "3-0" or t == "F368")):
                     print(f"          {s}->${t}: {regs}")
     return 0
 
