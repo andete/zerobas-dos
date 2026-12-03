@@ -6,7 +6,7 @@
 PYTHON ?= python3
 PASMO ?= pasmo
 
-.PHONY: all check temp-root-check todo-check capture-check capture-test capture-live
+.PHONY: all check temp-root-check todo-check capture-check capture-test capture-live transplant-selftest
 
 all: check
 
@@ -29,3 +29,7 @@ capture-test:
 # the same library inside a real openMSX (C-BIOS_MSX1_EU: no Microsoft code), one emulator run
 capture-live:
 	$(PYTHON) -u probes/dos/capture_live.py
+
+# the two-machine transplant method on C-BIOS (seconds, no Microsoft code): it must find exactly the planted cell
+transplant-selftest:
+	TP_WALL=90 $(PYTHON) -u probes/dos/absbridge_transplant.py --selftest | tee /dev/stderr | grep -q "^MIN 1: \$$D123"

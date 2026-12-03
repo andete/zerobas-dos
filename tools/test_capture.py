@@ -166,6 +166,52 @@ def rom_page_not_read(variant=None):
     return MARK not in data_bytes(segs) and all(s["kind"] == "N" for s in segs)
 
 
+def pair_run(variant=None):
+    """Two stub machines m1 / m2 with different bytes; returns (diff output, m2 after transplant, transplant error)."""
+    r = random.Random(7)
+    m1 = bytearray(r.randrange(256) for _ in range(0x10000))
+    m2 = bytearray(m1)
+    for a in (0xF200, 0xF201, 0xF2F0, 0xFDA0, 0xC123):      # $FDA0 is in the hook area: CODE
+        m2[a] ^= 0x5A
+    m1[0xF2F0:0xF2F8] = MARK
+    pre = DC.tcl_prelude(salt="t")
+    if variant == "leaky":     # a diff that returns values: the check below must catch it
+        pre += "proc cap::diff {ma mb ranges} { return [${ma}::debug read_block memory 0xF2F0 8] }\n"
+    if variant == "nocode":    # a transplant that does not refuse code ranges
+        pre += "proc cap::_pair_ok {a} { return 1 }\n"
+    body = "\n".join([
+        f"namespace eval m1 {{}}; namespace eval m2 {{}}",
+        f"set ::mem1 [binary format H* {m1.hex()}]; set ::mem2 [binary format H* {m2.hex()}]",
+        "proc mread {v a} { binary scan [string index [set $v] $a] cu x; return $x }",
+        "proc m1::debug {op what a {n 1}} { if {$op eq {read}} { return [mread ::mem1 $a] }; "
+        "  if {$op eq {read_block}} { return [string range $::mem1 $a [expr {$a+$n-1}]] } }",
+        "proc m2::debug {op what a {n 1}} { if {$op eq {read}} { return [mread ::mem2 $a] }; "
+        "  if {$op eq {read_block}} { return [string range $::mem2 $a [expr {$a+$n-1}]] }; "
+        "  if {$op eq {write}} { set ::mem2 [string replace $::mem2 $a $a [binary format c $n]] } }",
+        "puts [cap::diff m1 m2 {{0xC000 0xFFFF}}]",
+        "puts [catch {cap::transplant m1 m2 {0xF200 0xF201 0xF2F0 0xF2F1 0xFDA0}} e]",
+        "binary scan [string range $::mem2 0xF2F0 0xF2F7] H* h; puts $h",
+        "binary scan [string index $::mem2 0xFDA0] cu h2; puts $h2", ""])
+    out = run_tcl(stubs(bytes(0x10000).hex(), ("0 0",) * 4) + pre + body).splitlines()
+    return out, m1, m2
+
+
+def pair_checks():
+    """cap::diff returns addresses only and skips code; cap::transplant copies and refuses code; each with a control."""
+    res = []
+    out, m1, m2 = pair_run()
+    addrs = [int(x) for x in out[0].split()]
+    ok_diff = set(addrs) == {0xF200, 0xF201, 0xF2F0, 0xF2F1, 0xF2F2, 0xF2F3, 0xF2F4, 0xF2F5, 0xF2F6, 0xF2F7, 0xC123} \
+        - {a for a in range(0xF2F0, 0xF2F8) if m1[a] == m2[a]} and MARK.hex() not in out[0]
+    ctl_out, _, _ = pair_run("leaky")
+    ctl_diff = MARK.hex() not in ctl_out[0].encode().hex() and MARK not in ctl_out[0].encode("latin-1")
+    res.append(("pair: diff gives addresses only, no code range", ok_diff and not ctl_diff))
+    refused = out[1] == "1"
+    ctl_out, _, _ = pair_run("nocode")
+    res.append(("pair: transplant refuses a code range", refused and ctl_out[1] == "0"))
+    return res
+
+
 def disk_checks():
     """dos_capture.disk_contents on a synthetic FAT12 image: MSXDOS.SYS's bytes are never returned even when
     named own; an own file's bytes are; image_diff counts without bytes."""
@@ -203,7 +249,7 @@ def main():
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'}  {fn.__name__:34s} check={'ok' if got else 'FALSE'}  "
               f"control={'FALSE (as it must)' if not ctl else 'ok -- the check cannot fail'}")
-    for name, ok in disk_checks():
+    for name, ok in pair_checks() + disk_checks():
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'}  disk: {name}")
     print(f"\n{'ALL PASS' if not bad else f'{bad} FAILED'}")

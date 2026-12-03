@@ -172,6 +172,17 @@ sum1:   inc hl
         ld a,(ix+9)
         cp 0FFh
         jr nz,skipwr
+    if PAUSE                        ; variants 6 / 7: wait at the page-0 WRABS for the transplant harness
+        ld a,(rowi)
+        cp 1
+        jr nz,nopause
+        ld a,1
+        ld (HDR+7),a
+pwait:  ld a,(HDR+7)
+        cp 2
+        jr nz,pwait
+nopause:
+    endif
         ld a,3
         ld (stat),a
         ld (row_sp),sp

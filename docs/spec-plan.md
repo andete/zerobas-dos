@@ -75,6 +75,8 @@ be presentation.
 | Corpus scan | May record where a third-party .COM program jumps outside its TPA, and which kernel-RAM addresses it touches. It records addresses only, never values (zerobas's game-internal-addresses precedent). |
 | Programs that peek into the kernel | Decided per address, once the corpus scan shows whether any exist. |
 | Contract B | Measured 2026-12-03 ([phase0-f37d.md](phase0-f37d.md)): the published-only route works on five ROMs given page-0 CALLF / CALSLT / ENASLT / `$0038`, plus a page-3 bounce buffer for absolute sectors on two of them (D-P0ABSBUF). Joost's decision. |
+| Transplanting state between emulated machines (2026-12-03) | Allowed: a probe may copy bytes between two machines inside one openMSX process, even bytes Microsoft's or a ROM's code wrote, as long as they never leave the emulator (no file, no output). Only addresses and outcomes are recorded. |
+| Reading cells found that way (2026-12-03) | Allowed: once a transplant identifies the cells that matter, the probe may read those cells' values (data, not code), and nothing around them. |
 | Issues with zerobas's disk ROM | Reported to zerobas as they are found; Joost decides then whether to pause this project or go on (2026-12-03). |
 
 ## Acceptance backbone: the swap matrix

@@ -132,3 +132,39 @@ proc cap::screen {} {
     binary scan [debug read_block VRAM $base [expr {$w * 24}]] H* h
     return [list $w $h]
 }
+
+# ---- two machines (rulings 2026-12-03, docs/spec-plan.md): compare and transplant state, values never returned ----
+# Both take machine ids (create_machine / list_machines) and act through their prefixed debug commands. Page 3 only
+# ($C000-$FFFF: RAM on every machine measured), and never a CODE range. cap::diff returns ADDRESSES that differ;
+# cap::transplant copies the bytes at the given addresses from machine A to machine B and returns how many.
+
+proc cap::_pair_ok {a} {
+    variable code
+    return [expr {$a >= 0xC000 && $a <= 0xFFFF && ![cap::_in $a $code]}]
+}
+
+proc cap::diff {ma mb ranges} {
+    set out {}
+    foreach r $ranges {
+        lassign $r s e
+        set s [expr {$s}]; set e [expr {$e}]
+        if {$s < 0xC000} { error "cap::diff: page 3 only ($s)" }
+        binary scan [${ma}::debug read_block memory $s [expr {$e - $s}]] cu* va
+        binary scan [${mb}::debug read_block memory $s [expr {$e - $s}]] cu* vb
+        for {set i 0} {$i < $e - $s} {incr i} {
+            set a [expr {$s + $i}]
+            if {[lindex $va $i] != [lindex $vb $i] && [cap::_pair_ok $a]} { lappend out $a }
+        }
+    }
+    return $out
+}
+
+proc cap::transplant {ma mb addrs} {
+    set n 0
+    foreach a $addrs {
+        if {![cap::_pair_ok $a]} { error "cap::transplant: $a is outside page 3 or in a code range" }
+        ${mb}::debug write memory $a [${ma}::debug read memory $a]
+        incr n
+    }
+    return $n
+}

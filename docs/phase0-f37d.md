@@ -12,7 +12,8 @@ SPDX-License-Identifier: BSD-2-Clause
 > [run 11](../scratchpad/f37d_CF_run11.out)), [f37d_vgm2_buf3.out](../scratchpad/f37d_vgm2_buf3.out),
 > [f37d_M2_20261203.out](../scratchpad/f37d_M2_20261203.out), and under Microsoft's MSX-DOS
 > [absbuf_20261203.out](../scratchpad/absbuf_20261203.out) / [absbuf_HB_20261203.out](../scratchpad/absbuf_HB_20261203.out).
-> D-ABSBRIDGE: [absbridge_20261203.out](../scratchpad/absbridge_20261203.out),
+> D-ABSBRIDGE: [transplant_CF_20261203.out](../scratchpad/transplant_CF_20261203.out),
+> [transplant_CF_wide.out](../scratchpad/transplant_CF_wide.out), [absbridge_20261203.out](../scratchpad/absbridge_20261203.out),
 > [absbridge_stack512.out](../scratchpad/absbridge_stack512.out), [absbridge_v5.out](../scratchpad/absbridge_v5.out),
 > [absbridge_v5_traps.out](../scratchpad/absbridge_v5_traps.out).
 > Probes: [f37dx.asm](../probes/dos/f37dx.asm) + [f37d_probe.py](../probes/dos/f37d_probe.py);
@@ -132,6 +133,19 @@ Rules:
     `[M absbridge V1-V4]` (the floor ruled 2026-12-02 for our `$0006`).
 15. **A page-3 buffer works in every variant and state, on every ROM measured** `[M all of the above]`.
 
+16. **On the CF-3300 the needed state is not a data cell in page 3's data areas.** Two CF-3300s in one openMSX process
+    (rulings 2026-12-03): A under Microsoft's MSX-DOS, B under our stand-in, both paused just before the page-0 WRABS.
+    They differ in 445 cells of `$DE00`-`$F37F` and the published work area, 474 with `$DD0E`-`$DDFF` and
+    `$FFE7`-`$FFFE` added (addresses only, never values). Transplanting **all** of them from A into B still leaves B's
+    write hanging; with nothing transplanted it hangs; A released writes `[M transplant_CF_20261203, transplant_CF_wide]`.
+    What remains: code areas (the hooks, the inter-slot routines in RAM, Microsoft's resident kernel at `$D606`-`$DD0D`),
+    pages 0-2, or state outside memory (FDC, VDP, interrupt mode) `[A]`.
+
+The transplant method is checked by `make transplant-selftest` (two C-BIOS machines, our own program, one planted cell
+among 16 noise cells; it must find exactly that cell). Two openMSX facts it relies on, measured on the way: a
+`reverse goto` comes back as a new machine id, and after it openMSX replays the old future, debugger writes included,
+until `reverse truncatereplay`.
+
 A probe bug on the way: absbridge first gave itself a 96-byte stack, which the kernel, nested inter-slot calls and the
 BIOS interrupt handler overflowed into its variables (NMS 8250 V3 crashed, CF V4 misread); with 512 bytes NMS 8250 V3
 works and CF V4 still fails as in rule 13 `[M absbridge_20261203 vs absbridge_stack512]`.
@@ -148,9 +162,9 @@ The page-0 services the first option needs are contract C anyway (zerobas measur
 
 ## Open
 
-- **What Microsoft's MSXDOS.SYS sets up at its start that the CF-3300's page-0 WRABS needs** (rule 12) `[A]`. Needs
-  reads of the disk ROM's work area, masked today: a ruling on reading data cells there. Not needed if the bounce
-  buffer is accepted.
+- **What Microsoft's MSXDOS.SYS sets up at its start that the CF-3300's page-0 WRABS needs** (rules 12, 16) `[A]`: not
+  a page-3 data cell. The next candidates are code areas (hooks, Microsoft's resident kernel) and pages 0-2, which the
+  rulings so far do not cover.
 - Absolute sectors with the buffer in **page 1 or 2** from E3 were not tried `[A]`; RDBLK / WRBLK at `$4000` returned
   on all five `[M E3 rows 21, 27]`.
 - zerobas's ROM was the machine installed here, not rebuilt from [pins/zerobas.pin](../pins/zerobas.pin) `[A]`.

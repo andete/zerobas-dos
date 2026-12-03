@@ -32,7 +32,9 @@ from absbuf_probe import MACHINES, DOS, OMSX, PASMO, screen_text  # noqa: E402
 
 VARIANTS = {1: (0x0005, 0, "$0005, Microsoft's page 0"), 2: (0xF37D, 0, "$F37D, Microsoft's page 0"),
             3: (0xF37D, 1, "$F37D, our page-0 services"), 4: (0x0005, 1, "$0005, our page-0 services"),
-            5: (0xF37D, 1, "our stand-in MSXDOS.SYS: no Microsoft code after the boot sector; $F37D, our services")}
+            5: (0xF37D, 1, "our stand-in MSXDOS.SYS: no Microsoft code after the boot sector; $F37D, our services"),
+            6: (0xF37D, 1, "as V3, paused before the page-0 WRABS (transplant source)"),
+            7: (0xF37D, 1, "as V5, paused before the page-0 WRABS (transplant target)")}
 STAT = {0: "read+write returned", 1: "write skipped (read not a FAT)", 2: "READ HUNG", 3: "WRITE HUNG", 4: "TRAP"}
 
 
@@ -86,7 +88,8 @@ def build(variant):
         shutil.copy(os.path.join(HERE, f), d)
     entry, install, _ = VARIANTS[variant]
     open(os.path.join(d, "absbridge_v.inc"), "w").write(
-        f"VARIANT equ {variant}\nENTRY equ 0{entry:04X}h\nINSTALL equ {install}\nTRAPS equ {int(variant == 5)}\n")
+        f"VARIANT equ {variant}\nENTRY equ 0{entry:04X}h\nINSTALL equ {install}\nTRAPS equ {int(variant in (5, 7))}\n"
+        f"PAUSE equ {int(variant in (6, 7))}\n")
     blob, sym = os.path.join(d, "blob.bin"), os.path.join(d, "blob.sym")
     p = subprocess.run([PASMO, "absbridge.asm", blob, sym], cwd=d, capture_output=True, text=True, timeout=60)
     if p.returncode:
@@ -99,7 +102,7 @@ def build(variant):
     p = subprocess.run([PASMO, "loader.asm", "loader.bin"], cwd=d, capture_output=True, text=True, timeout=60)
     if p.returncode:
         raise SystemExit(f"pasmo failed:\n{p.stderr}")
-    if variant == 5:
+    if variant in (5, 7):
         return standin(b), syms
     return open(os.path.join(d, "loader.bin"), "rb").read() + b, syms
 
@@ -109,7 +112,7 @@ def run(key, variant):
     out = probe_tmp.tmp(f"absbridge_{key}_{variant}.txt")
     dsk = probe_tmp.tmp(f"absbridge_{key}_{variant}.dsk")
     img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
-    if variant == 5:
+    if variant in (5, 7):
         replace_file(img, "MSXDOS.SYS", com)        # on the copy: Microsoft's MSXDOS.SYS never runs
     else:
         fat12_add(img, "ABSBRIDG", "COM", com)
