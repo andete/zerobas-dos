@@ -84,6 +84,8 @@ proc cap::_blockhash {blk} {
 
 proc cap::read {addr len} {
     cap::_slots
+    set addr [expr {$addr}]
+    set len [expr {$len}]
     set out {}
     set a $addr
     set end [expr {$addr + $len}]

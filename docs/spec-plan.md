@@ -74,7 +74,7 @@ be presentation.
 | Generations | MSX1 and MSX2. |
 | Corpus scan | May record where a third-party .COM program jumps outside its TPA, and which kernel-RAM addresses it touches. It records addresses only, never values (zerobas's game-internal-addresses precedent). |
 | Programs that peek into the kernel | Decided per address, once the corpus scan shows whether any exist. |
-| Contract B | To be investigated: Phase 0, measurement 1. |
+| Contract B | Measured 2026-12-03 ([phase0-f37d.md](phase0-f37d.md)): the published-only route works given page-0 CALLF / CALSLT / ENASLT / `$0038`, with one gap on two ROMs (D-P0ABSBUF). Joost's decision. |
 | Issues with zerobas's disk ROM | Reported to zerobas as they are found; Joost decides then whether to pause this project or go on (2026-12-03). |
 
 ## Acceptance backbone: the swap matrix

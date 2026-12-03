@@ -12,7 +12,8 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 
 - [x] **MASK THE REFERENCE'S CODE IN RAM BEFORE ANY CAPTURE (D-P0MASK, 2026-12-03).** -> [D-P0MASK](todo/done/D-P0MASK.md) <!-- item:done/D-P0MASK -->
 
-- [ ] **WHAT THE DISK ROM'S OWN $F37D ANSWERS WITH NO MSXDOS.SYS LOADED (D-P0F37D, decides contract B).** -> [D-P0F37D](todo/open/D-P0F37D.md) <!-- item:open/D-P0F37D -->
+- [x] **WHAT THE DISK ROM'S OWN $F37D ANSWERS WITH NO MSXDOS.SYS LOADED (D-P0F37D, decides contract B).** -> [D-P0F37D](todo/done/D-P0F37D.md) <!-- item:done/D-P0F37D -->
+- [ ] **UNDER MICROSOFT'S MSXDOS.SYS, DOES RDABS / WRABS WITH THE DMA IN PAGE 0 WORK ON THE VG-8020 + NMS 1200 AND...** -> [D-P0ABSBUF](todo/open/D-P0ABSBUF.md) <!-- item:open/D-P0ABSBUF -->
 
 - [ ] **INVENTORY OF CONTRACTS A-D: EVERY CELL AND ENTRY, [P] OR [A] (D-P0SURFACE).** -> [D-P0SURFACE](todo/open/D-P0SURFACE.md) <!-- item:open/D-P0SURFACE -->
 
