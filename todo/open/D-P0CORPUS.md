@@ -25,4 +25,8 @@
       A memory-mapper tool read nearly all memory and then looped through `$0100`: inconclusive.
       ⏸️ 2026-12-03, Joost: "decide later" -- whether our MSXDOS.SYS honours `$D606` + 3n (the jump table's layout),
       `$D700`-`$D702` and `$F347`-`$F348` stays open; nothing in the build is to rely on either answer until then.
+      ➕ 2026-12-03, rulings (spec-plan.md): the corpus check becomes a **differential test** once our MSXDOS.SYS exists
+      -- the same programs under ours and under Microsoft's, outcomes compared, the tracer only on divergent ones; each
+      divergence judged by the three criteria (the program depends on it; it holds on every reference; it fits the
+      budget), else documented as not supported. The code may start once only deferred rows are open.
 
