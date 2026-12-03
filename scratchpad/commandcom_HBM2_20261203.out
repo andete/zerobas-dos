@@ -1,0 +1,208 @@
+
+===== HB (wall 137 s)
+   OPEN 11.864841201884596 ram=3 X tpatop=D606
+-- PHASE start
+   OUT 0038-interrupt x5 
+   BDOS 02 x14
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+   TRD $0007 $0081 $D61A $F30E $F338
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D519-$D52A
+-- PHASE date
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+   TRD $D619
+   TWR -
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+-- PHASE tiny
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C300 x1
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   OUT 0038-interrupt x12 
+   BDOS 02 x1625
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A
+-- PHASE clobber
+   OUT 0038-interrupt x24 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+-- PHASE after
+   OUT 0038-interrupt x17 
+   BDOS 02 x1625
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A
+   |  SPRITES2 BAS     156  4-10-03  6:52p
+   |  SCROLL   BAS     146  4-12-03  2:17p
+   |  SDR      COM     630  4-13-03  9:31p
+   |  SDR      TXT    3000  4-14-03  8:57p
+   |  SPLIT1   ASM    6476  4-23-03  6:07p
+   |  SCORES   HIG     540  8-16-99  1:36p
+   |  SPLIT1   COM     674  4-23-03  6:07p
+   |  SPLIT2   ASM    7012  4-23-03  6:07p
+   |  SPLIT2   COM     700  4-23-03  6:07p
+   |  SPLIT3   ASM    6751  4-23-03  6:07p
+   |  SPLIT3   COM     696  4-23-03  6:07p
+   |  SPLIT4   ASM    7379  4-23-03  6:07p
+   |  SPLIT4   COM     707  4-23-03  6:07p
+   |  TINY     COM       8
+   |  CLOBBER  COM      28
+   |  README   TXT     687  8-16-99  2:01p
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |  MOD      BAS    1793  1-25-02  9:58p
+   |  MUS      BAS    1793  1-25-02  9:58p
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+
+===== M2 (wall 132 s)
+   OPEN 11.132527737463839 ram=3 2 tpatop=D606
+-- PHASE start
+   OUT 0038-interrupt x5 
+   BDOS 02 x4
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 19 x1
+   TRD $0007 $D619-$D61A $F338
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+   KRD $C284-$C29E $D356-$D3D7 $D519-$D52A
+-- PHASE date
+   BDOS 02 x3
+   BDOS 0A x1
+   BDOS 19 x1
+   TRD $D619
+   TWR -
+   KRD $D356-$D3D7 $D51F-$D520 $D527-$D52A
+-- PHASE tiny
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C300 x1
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   OUT 0038-interrupt x13 
+   BDOS 02 x1625
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D509-$D52A
+-- PHASE clobber
+   OUT 0038-interrupt x26 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+-- PHASE after
+   OUT 0038-interrupt x10 
+   BDOS 02 x1624
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D509-$D52A
+   |  SPRITES2 BAS     156  4-10-03  6:52p
+   |  SCROLL   BAS     146  4-12-03  2:17p
+   |  SDR      COM     630  4-13-03  9:31p
+   |  SDR      TXT    3000  4-14-03  8:57p
+   |  SPLIT1   ASM    6476  4-23-03  6:07p
+   |  SCORES   HIG     540  8-16-99  1:36p
+   |  SPLIT1   COM     674  4-23-03  6:07p
+   |  SPLIT2   ASM    7012  4-23-03  6:07p
+   |  SPLIT2   COM     700  4-23-03  6:07p
+   |  SPLIT3   ASM    6751  4-23-03  6:07p
+   |  SPLIT3   COM     696  4-23-03  6:07p
+   |  SPLIT4   ASM    7379  4-23-03  6:07p
+   |  SPLIT4   COM     707  4-23-03  6:07p
+   |  TINY     COM       8
+   |  CLOBBER  COM      28
+   |  README   TXT     687  8-16-99  2:01p
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |  MOD      BAS    1793  1-25-02  9:58p
+   |  MUS      BAS    1793  1-25-02  9:58p
+   |  SCR0     BAS      51  3-22-02 12:14a
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.

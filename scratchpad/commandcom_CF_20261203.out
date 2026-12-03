@@ -1,0 +1,104 @@
+
+===== CF (wall 179 s)
+   OPEN 11.288102538171751 ram=3 0 tpatop=D606
+-- PHASE start
+   OUT 0038-interrupt x7 
+   BDOS 02 x12
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+   TRD $0007 $0081 $D61A $F30E $F338 $F3B0
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+-- PHASE date
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+   TRD $D619
+   TWR -
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+-- PHASE tiny
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C300 x1
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   OUT 0038-interrupt x18 
+   BDOS 02 x1257
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D50B-$D52A
+-- PHASE clobber
+   OUT 0038-interrupt x29 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+-- PHASE after
+   OUT 0038-interrupt x9 
+   BDOS 02 x1257
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A
+   |  SCROLL   BAS     146 03-04-12
+   |  SDR      COM     630 03-04-13
+   |  SDR      TXT    3000 03-04-14
+   |  SPLIT1   ASM    6476 03-04-23
+   |  SCORES   HIG     540 99-08-16
+   |  SPLIT1   COM     674 03-04-23
+   |  SPLIT2   ASM    7012 03-04-23
+   |  SPLIT2   COM     700 03-04-23
+   |  SPLIT3   ASM    6751 03-04-23
+   |  SPLIT3   COM     696 03-04-23
+   |  SPLIT4   ASM    7379 03-04-23
+   |  SPLIT4   COM     707 03-04-23
+   |  TINY     COM       8
+   |  CLOBBER  COM      28
+   |  README   TXT     687 99-08-16
+   |  TEST     BAS    1793 02-01-25
+   |  MOD      BAS    1793 02-01-25
+   |  MUS      BAS    1793 02-01-25
+   |  SCR0     BAS      51 02-03-22
+   |  RYTHM    BAS    1799 02-03-25
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.

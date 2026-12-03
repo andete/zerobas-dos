@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Joost Yervante Damad
+# SPDX-License-Identifier: BSD-2-Clause
+"""commandcom_probe -- D-P0SURFACE, contract D: COMMAND.COM's interface beyond $0005, and MSXDOS.SYS's use of the TPA.
+
+Rulings 2026-12-03 (docs/spec-plan.md): calls between Microsoft's COMMAND.COM, MSXDOS.SYS and the ROMs are calls on an
+external interface -- targets and registers may be recorded -- and so are the ADDRESSES of cells one reads or writes in
+the other's memory. Never a value, never a PC inside either side.
+
+An unmodified COPY of the oracle disk, plus two programs of ours: TINY.COM (prints "T", returns) and CLOBBER.COM
+(zeroes $0200 up to 64 bytes below its own stack, then returns: COMMAND.COM's transient part is gone, so MSXDOS.SYS's
+checksum must notice). The window opens at COMMAND.COM's start (the second arrival at $0100 with RAM in page 0, MSX2 TH
+ch.3 1.3). Phases, by typed keys: date (Enter), TINY, DIR, CLOBBER, after.
+
+Per phase it records:
+  OUT   each move of control from TPA code (PC in $0100..TPA top on a page showing RAM) to outside it: the target, its
+        class (page0 / kernel / diskrom-ram / bios-ram / hooks / rom), the registers of the first one; $0005 tallied
+        by function (C), $0038 as interrupts; returns (SP two higher) counted per class, not addressed;
+  IN    each move from outside into the TPA that is not a return: the target (where MSXDOS.SYS enters COMMAND.COM);
+  TRD / TWR  addresses outside the TPA (page 0, from TPA top up) that TPA code reads / writes;
+  KRD   TPA addresses that code outside the TPA reads (where MSXDOS.SYS looks, e.g. its checksum).
+
+    python3 -u probes/dos/commandcom_probe.py [CF HB M2]
+"""
+import os
+import signal
+import subprocess
+import sys
+import time
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(REPO, "probes", "lib"))
+sys.path.insert(0, HERE)
+import omsx_preflight  # noqa: E402
+import probe_tmp  # noqa: E402
+import dos_capture as DC  # noqa: E402
+from disk_probe_bdos import fat12_add  # noqa: E402
+from absbuf_probe import MACHINES, DOS, OMSX  # noqa: E402
+
+# TINY.COM: ld e,'T' / ld c,2 / call 5 / ret
+TINY = bytes.fromhex("1E540E02CD0500C9")
+# CLOBBER.COM: ld hl,0 / add hl,sp / ld de,-64 / add hl,de  (HL = SP - 64)
+#              ld de,0200h / or a / sbc hl,de / ld b,h / ld c,l  (BC = count)
+#              ld hl,0200h / ld (hl),0 / ld d,h / ld e,l / inc de / dec bc / ldir / ret
+CLOBBER = bytes.fromhex("210000" "39" "11C0FF" "19" "110002" "B7" "ED52" "44" "4D"
+                        "210002" "3600" "54" "5D" "13" "0B" "EDB0" "C9")
+
+TCL = r"""
+set ::log [open {%(log)s} w]
+proc say {s} { puts $::log $s; flush $::log }
+set ::hits 0; set ::open 0; set ::phase boot
+proc ramp {p} { expr {[get_selected_slot $p] eq $::ram} }
+proc klass {a} {
+  set p [expr {$a >> 14}]
+  if {$p < 3 && ![ramp $p]} { return rom }
+  if {$a < 0x100} { return page0 }
+  if {$a < $::top} { return tpa }
+  if {$a < 0xF100} { return kernel }
+  if {$a < 0xF380} { return diskrom-ram }
+  if {$a < 0xF3AE} { return bios-ram }
+  if {$a >= 0xFD9A && $a < 0xFFCA} { return hooks }
+  return workarea }
+proc reset_phase {} {
+  array unset ::out; array unset ::outr; array unset ::bdos; array unset ::rets; array unset ::in
+  array unset ::trd; array unset ::twr; array unset ::krd
+  array set ::out {}; array set ::outr {}; array set ::bdos {}; array set ::rets {}; array set ::in {}
+  array set ::trd {}; array set ::twr {}; array set ::krd {} }
+proc flush_phase {} {
+  say "PHASE $::phase"
+  foreach k [lsort [array names ::out]] { say "OUT $k x$::out($k) $::outr($k)" }
+  foreach k [lsort -integer [array names ::bdos]] { say "BDOS [format %%02X $k] x$::bdos($k)" }
+  foreach k [lsort [array names ::rets]] { say "RET $k x$::rets($k)" }
+  foreach k [lsort [array names ::in]] { say "IN $k x$::in($k)" }
+  foreach {n a} {TRD trd TWR twr KRD krd} { say "$n [lsort -integer [array names ::$a]]" }
+  reset_phase }
+proc at0100 {} {
+  if {![expr {[get_selected_slot 0] eq [get_selected_slot 3]}]} { return }
+  incr ::hits
+  if {$::hits != 2 || $::open} { return }
+  set ::open 1; set ::ram [get_selected_slot 3]; set ::top [cap::word 6]
+  say "OPEN [machine_info time] ram=$::ram tpatop=[format %%04X $::top]"
+  set ::prevk tpa; set ::prevsp [reg sp]; reset_phase
+  debug set_condition {[trk]} {}
+  # only accesses to a page that shows RAM count: a ROM reading itself is never recorded
+  debug set_watchpoint read_mem {0x0000 0x00FF} {[tpacode] && [ramp 0]} {set ::trd($::wp_last_address) 1}
+  debug set_watchpoint write_mem {0x0000 0x00FF} {[tpacode] && [ramp 0]} {set ::twr($::wp_last_address) 1}
+  debug set_watchpoint read_mem [list $::top 0xFFFF] {[tpacode]} {set ::trd($::wp_last_address) 1}
+  debug set_watchpoint write_mem [list $::top 0xFFFF] {[tpacode]} {set ::twr($::wp_last_address) 1}
+  debug set_watchpoint read_mem [list 0x0100 [expr {$::top - 1}]] {![tpacode] && [ramacc]} {set ::krd($::wp_last_address) 1}
+  set ::phase start
+  after time 4 { flush_phase; set ::phase date; type "\r" }
+  after time 8 { flush_phase; set ::phase tiny; type "TINY\r" }
+  after time 12 { flush_phase; set ::phase dir; type "DIR\r" }
+  after time 20 { flush_phase; set ::phase clobber; type "CLOBBER\r" }
+  after time 30 { flush_phase; set ::phase after; type "DIR\r" }
+  after time 38 { flush_phase; say "SCREEN [cap::screen]"; exit } }
+proc ramacc {} { ramp [expr {$::wp_last_address >> 14}] }
+proc tpacode {} {
+  set pc [reg pc]
+  expr {$pc >= 0x100 && $pc < $::top && [ramp [expr {$pc >> 14}]]} }
+proc trk {} {
+  set pc [reg pc]; set sp [reg sp]
+  set k [klass $pc]
+  if {$k ne $::prevk} {
+    set ret [expr {$sp == $::prevsp + 2}]
+    if {$::prevk eq "tpa"} {
+      if {$ret} { incr ::rets($k) } elseif {$pc == 0x0005} { incr ::bdos([reg c]) } elseif {$pc == 0x0038} {
+        incr ::out(0038-interrupt) ; set ::outr(0038-interrupt) "" } else {
+        set key [format "%%04X-%%s" $pc $k]
+        if {![info exists ::out($key)]} { set ::out($key) 0; set ::outr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp] }
+        incr ::out($key) } } elseif {$k eq "tpa" && !$ret} { incr ::in([format %%04X $pc]) } }
+  set ::prevk $k; set ::prevsp $sp
+  return 0 }
+debug set_bp 0x0100 {} at0100
+after time 200 { say "TIMEOUT hits=$::hits"; exit }
+"""
+
+
+def ranges(nums):
+    nums = sorted(int(x) for x in nums)
+    out, i = [], 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        out.append(f"${nums[i]:04X}" + (f"-${nums[j]:04X}" if j > i else ""))
+        i = j + 1
+    return " ".join(out) if out else "-"
+
+
+def main():
+    keys = sys.argv[1:] or ["CF"]
+    for key in keys:
+        log = probe_tmp.tmp(f"cc_{key}.log")
+        dsk = probe_tmp.tmp(f"cc_{key}.dsk")
+        img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
+        fat12_add(img, "TINY", "COM", TINY)
+        fat12_add(img, "CLOBBER", "COM", CLOBBER)
+        open(dsk, "wb").write(img)
+        script = probe_tmp.tmp(f"cc_{key}.tcl")
+        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log})
+        t0 = time.time()
+        proc = subprocess.Popen(omsx_preflight.guarded(
+            [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+                                      "-script", script]),
+            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
+        deadline = time.time() + 1200
+        while proc.poll() is None and time.time() < deadline:
+            time.sleep(1)
+        if proc.poll() is None:
+            os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+        print(f"\n===== {key} (wall {time.time() - t0:.0f} s)")
+        if not os.path.exists(log):
+            print("NO READING", proc.stderr.read().decode(errors="replace")[-400:])
+            continue
+        for line in open(log).read().splitlines():
+            tag = line.split(" ", 1)[0]
+            if tag in ("TRD", "TWR", "KRD"):
+                print(f"   {tag} {ranges(line.split()[1:])}")
+            elif tag == "SCREEN":
+                w, hx = DC._tcl_split(line.split(" ", 1)[1])
+                w, b = int(w), bytes.fromhex(hx)
+                for r in range(24):
+                    t = "".join(chr(c) if 32 <= c < 127 else "." for c in b[r * w:(r + 1) * w]).rstrip()
+                    if t:
+                        print(f"   |{t}")
+            elif tag == "PHASE":
+                print(f"-- {line}")
+            else:
+                print(f"   {line}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

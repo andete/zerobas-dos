@@ -15,3 +15,7 @@
       ➕ 2026-12-03 (ruling: Microsoft's calls into the ROMs are an external interface): MSXDOS.SYS's start calls the
       same unpublished disk-ROM entries ($4030, $5454, $50A9, $4462, $5604, $47B2, $402D) plus DSKCHG / DSKIO, with the
       same registers, on the CF-3300, HBD-F1 and NMS 8250. Calling $4030 + $50A9 does not fix the CF-3300 (rule 18).
+      ➕ 2026-12-03, contract D measured ([phase0-surface.md](../../docs/phase0-surface.md)): COMMAND.COM calls only
+      $0005; after a command's RET MSXDOS.SYS checks $C300-$D345 and enters COMMAND.COM at $C300, or reloads it and
+      enters at $0100; COMMAND.COM writes MSXDOS.SYS cells $D613-$D63B / $DBFE-$DBFF and uses $F23B, $F30E, $F338.
+      Same on CF-3300, HBD-F1, NMS 8250. Next: those cells' meanings; Ctrl-C; a .COM program's entry state.

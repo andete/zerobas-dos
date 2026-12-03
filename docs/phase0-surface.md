@@ -12,6 +12,7 @@ SPDX-License-Identifier: BSD-2-Clause
 > [bootin_report_20261203.out](../scratchpad/bootin_report_20261203.out),
 > [bootin_zb_20261203.out](../scratchpad/bootin_zb_20261203.out) / [bootin_zb2_20261203.out](../scratchpad/bootin_zb2_20261203.out),
 > [msxstart_20261203.out](../scratchpad/msxstart_20261203.out), [absbridge_v8.out](../scratchpad/absbridge_v8.out),
+> [commandcom_CF_20261203.out](../scratchpad/commandcom_CF_20261203.out), [commandcom_HBM2_20261203.out](../scratchpad/commandcom_HBM2_20261203.out),
 > and [phase0-f37d.md](phase0-f37d.md). Probe: [bootin.asm](../probes/dos/bootin.asm) +
 > [bootin_probe.py](../probes/dos/bootin_probe.py): on a copy of the oracle disk, Microsoft's MSXDOS.SYS is replaced by
 > ours, so the disk ROM and the disk's own boot sector start it.
@@ -102,6 +103,39 @@ after a DOS boot) take arguments that point into Microsoft's kernel `[A]`.
 | version (0Ch): HL = `$0022` | `[P 4]` |
 | the slot routines at `$000C`-`$0030` and `$0038` under MSX-DOS | not in chapter 3 `[A]`; zerobas measured programs calling them under DOS |
 
+## Contract D — what COMMAND.COM and MSXDOS.SYS use of each other, measured
+
+Ruling 2026-12-03: their calls on each other (targets, registers) and the addresses of cells one reads or writes in
+the other's memory may be recorded. [commandcom_probe.py](../probes/dos/commandcom_probe.py) boots an unmodified copy of
+the oracle disk with two programs of ours (TINY.COM prints a character and returns; CLOBBER.COM zeroes `$0200` up to 64
+bytes below its stack and returns), types: Enter at the date, `TINY`, `DIR`, `CLOBBER`, `DIR`, and records from
+COMMAND.COM's start. Only accesses to a page showing RAM count, so a ROM reading itself is never recorded `[M
+[commandcom_CF_20261203.out](../scratchpad/commandcom_CF_20261203.out),
+[commandcom_HBM2_20261203.out](../scratchpad/commandcom_HBM2_20261203.out)]`. The same on the CF-3300, the VG-8020 +
+HBD-F1 and the NMS 8250, where `$0006` = `$D606` on all three:
+
+| item | value | |
+| --- | --- | --- |
+| COMMAND.COM's calls out of the TPA | only `$0005` (plus interrupts); no direct ROM call | `[M]` |
+| an external command's RET | goes to `$0000` (the return address its caller left) | `[M]` |
+| MSXDOS.SYS's check after it | reads `$C300`-`$D345`: COMMAND.COM's resident part, the checksum the Handbook describes `[P 1.3]` | `[M]` |
+| re-entry, part intact | MSXDOS.SYS enters COMMAND.COM at `$C300` | `[M]` |
+| re-entry, part destroyed (CLOBBER) | COMMAND.COM is reloaded and entered at `$0100`; it then writes `$D613`-`$D618` and `$DBFE`-`$DBFF` again | `[M]` |
+| cells COMMAND.COM writes in MSXDOS.SYS's memory | at its start: `$D613`-`$D618`, `$D61A`, `$D62F`-`$D63B`, `$DBFE`-`$DBFF` | `[M]` |
+| cells COMMAND.COM reads there | `$D619`, `$D61A` (every command) | `[M]` |
+| disk-ROM work-area cells it uses | `$F23B` (read and written every command), `$F30E` (DIR, start), `$F338` (start) | `[M]` |
+| published cells it reads | `$0007`, `$005C`-`$005D`, `$0081`; `$F3B0` LINLEN, `$F3DD` CSRX (MSX2 TH appendix 4) | `[M]` |
+| page 0 it writes | `$005C`-`$007C` (the two FCBs), `$0080`-`$0081` (the tail) before running a command | `[M]` `[P 2.4]` |
+| BDOS functions used | 02, 09, 0A, 0E, 0F, 11, 12, 19, 1A, 1B, 27, 2A in this session | `[M]` |
+
+So, for mixing:
+- **Microsoft's COMMAND.COM on our MSXDOS.SYS** needs: `$0005`; our kernel's cells at `$D613`-`$D63B` and `$DBFE`-`$DBFF`
+  with the meaning COMMAND.COM gives them; the warm path `$0000` → check `$C300`-`$D345` → enter `$C300`, or reload and
+  enter `$0100`; and the disk-ROM cells `$F23B`, `$F30E`, `$F338` as the ROM keeps them `[M]`. The cells' meanings are
+  the next measurement `[A]`.
+- **Our COMMAND.COM on Microsoft's MSXDOS.SYS** must keep a resident part at `$C300`-`$D345` that passes Microsoft's
+  checksum, or be reloaded after every command; and write the cells Microsoft's MSXDOS.SYS expects of it `[A]`.
+
 ## Contract D — MSXDOS.SYS and COMMAND.COM (published part)
 
 | item | |
@@ -116,5 +150,7 @@ after a DOS boot) take arguments that point into Microsoft's kernel `[A]`.
 
 - **What MSXDOS.SYS's start sets** (page 1 RAM, `$0005`, `$0006`, page 0) beyond its ROM calls above `[A]`; and on the
   CF-3300, which of them its ROM needs for `$F37D` from a full-RAM environment (rule 18) `[A]`.
-- Warm boot (`$0000`), Ctrl-C, the COMMAND.COM reload, measured `[A]`.
+- The meanings of the MSXDOS.SYS cells COMMAND.COM writes (`$D613`-`$D63B`, `$DBFE`-`$DBFF`) and of `$F23B`, `$F30E`,
+  `$F338`: what changes when each changes `[A]`.
+- Ctrl-C, function 00h, and what a .COM program sees at its entry (registers, stack) `[A]`.
 - The inventory of page 0 after MSXDOS.SYS's start: which entries answer as what `[A]`.
