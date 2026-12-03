@@ -104,6 +104,9 @@ A after SETRND differs between the two paths (25h through `$0005`, 12h through `
 | situation | what happens | |
 | --- | --- | --- |
 | Ctrl-C at console input | ends the program (system reset) | `[P 4, function 0Ah]` |
+| Ctrl-C at a program's CONIN (01h), BUFIN (0Ah) or input 08h | `^C`, the program ends, back at `A>` | `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out)]` |
+| Ctrl-C at DIRIO (06h, E = FFh) or raw input 07h | returned as 03h; the program goes on | `[M]` |
+| Ctrl-C typed while a program prints with CONOUT (02h) | output stops at once with `^C`; the program ends | `[M]` |
 | Ctrl-C during COMMAND.COM's DIR | `^C`, the listing stops, back at the prompt | `[M]` |
 | Ctrl-S | output stops; any key resumes it | `[P 4]` `[M]` |
 | Ctrl-P / Ctrl-N | printer echo on / off; with no printer ready, output stops (`$F23B` = 01) | `[P 4]` `[M]` |
@@ -111,13 +114,13 @@ A after SETRND differs between the two paths (25h through `$0005`, 12h through `
 | R | retries: the same prompt while the disk is out; goes on once it is back | `[M]` |
 | I | ignores this sector; the next read gives the prompt again | `[M]` |
 | A | ends the command: back at `A>` | `[M]` |
+| A program's own RDABS (2Fh) or FOPEN (0Fh) meets "Not ready" | **A ends the program** (it never gets control back); **I returns to it with A = FFh** | `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out)]` |
 | a write to a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; R asks again; I goes on (the next write asks again); A ends the command -- COPY asks once more after A; another key is echoed and the question asked again | `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
 
 ## Open
 
 - Page 1's contents and the slots after MSXDOS.SYS's start, beyond "all RAM" (completeness map S6) `[A]`.
-- What a program's own BDOS call returns after I or A `[A]`.
-- Ctrl-C from a program's own console calls; Ctrl-C mid-TYPE `[A]`.
+- R after a program's own disk error; I on a write; Ctrl-C mid-TYPE `[A]`.
 - The CP/M BIOS jump table MSXDOS.SYS keeps (published as existing, "not normally used") `[P]` `[A]`.
 - Which programs need more than this surface (D-P0CORPUS) `[A]`.
 

@@ -10,6 +10,7 @@ A script is a list of steps, one per argument after --steps (or a file with one 
   Q:text      type the text, then Enter; wait for a still screen (2 s): a step that ends at another prompt
   K:text      type the text as is, wait 0.3 s; \r is Enter, \xNN a control key (\x03 Ctrl-C, \x13 Ctrl-S)
   P:          wait for the A> prompt;   S:  wait for a still screen (2 s);   W:seconds  wait
+  U:text      wait until the screen's last text line ends with `text` (a program's own marker), 60 s at most
   D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy;
               D:blank  an all-zero 720 KB image of ours (to FORMAT); its BPB and directory are printed afterwards
   F:NAME.EXT=hexbytes or F:NAME.EXT="text" (\r \n \xNN escapes)   (before boot) one more file of ours on the copy;
@@ -83,6 +84,8 @@ def build(steps, out, dsk):
             acts.append(("", arg))
         elif kind == "S":
             acts.append(("", "stable"))
+        elif kind == "U":
+            acts.append(("set ::want " + tcl_text(arg), "until"))
         else:
             raise SystemExit(f"unknown step {st!r}")
     return "\n".join([
@@ -96,7 +99,7 @@ def build(steps, out, dsk):
         " set ::waited 0; set ::waitmode prompt; incr ::i -1; after time 0.25 stable; return }",
         "  lassign [lindex $::acts $::i] act w",
         "  if {$act ne {}} { eval $act }",
-        "  if {$w in {stable prompt}} { set ::waitmode $w; set ::last {}; set ::same 0; set ::waited 0; after time 0.25 stable } else {",
+        "  if {$w in {stable prompt until}} { set ::waitmode $w; set ::last {}; set ::same 0; set ::waited 0; after time 0.25 stable } else {",
         "    after time $w { shot $::i; step } } }",
         # back at the A> prompt (cursor at column 3 of a row reading "A>", the published CSRY / CSRX cells) and
         # steady for 0.5 s; any other prompt: the screen unchanged for 8 s; 60 s at most
@@ -107,11 +110,22 @@ def build(steps, out, dsk):
         "  set row [string range $h [expr {($y-1)*$w*2}] [expr {$y*$w*2-1}]]",
         "  while {[string range $row 0 1] eq {20}} { set row [string range $row 2 end] }",
         "  expr {$x == 3 && [string range $row 0 3] eq \"413e\"} }",
+        # the screen's last non-blank text line (the name table's cells as characters), trailing blanks dropped
+        "proc lastline {} {",
+        "  lassign [cap::screen] w h",
+        "  set t [binary format H* $h]; set last {}",
+        "  for {set r 0} {$r * $w < [string length $t]} {incr r} {",
+        "    set row [string range $t [expr {$r*$w}] [expr {$r*$w+$w-1}]]",
+        "    regsub -all {[^\\x20-\\x7e]} $row { } row",    # the cursor glyph and graphics count as blank
+        "    set row [string trimright $row]",
+        "    if {$row ne {}} { set last [string trim $row] } }",
+        "  return $last }",
         "proc stable {} {",
         "  incr ::waited",
         "  set s [cap::screen]",
         "  if {$s eq $::last} { incr ::same } else { set ::same 0; set ::last $s }",
         "  if {($::waitmode eq {prompt} && $::same >= 2 && [atprompt]) || ($::waitmode eq {stable} && $::same >= 8)",
+        "      || ($::waitmode eq {until} && [string match \"*$::want\" [lastline]])",
         "      || $::waited > 240} { if {$::waited > 240} { shot \"$::i TIMEOUT\" } else { shot $::i }; step; return }",
         "  after time 0.25 stable }",
         'after time 14 { type "\\r"; after time 4 step }',

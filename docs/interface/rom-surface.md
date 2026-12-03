@@ -46,6 +46,11 @@ Which route our MSXDOS.SYS takes is a ruling still to make (spec-plan "contract 
 With those every function answered with the same A as from BASIC `[M rule 5]`. On the CF-3300 a page-0 sector
 buffer also needs what Microsoft's MSXDOS.SYS sets up at its start; what that is is open `[A]`.
 
+**`$F37D` inside MSX-DOS.** From a .COM under Microsoft's MSX-DOS, VERSION, CURDRV, GDATE, GTIME, ALLOC and CONST
+through `$F37D` return the same A, BC, HL (and DE where published) as through `$0005`; only VERSION's DE differs (0000h
+/ 0300h, not a published result); CONOUT and STROUT print. The 13 FCB functions give the same FCB through both
+([program-environment.md](program-environment.md)). The same on the three machines `[M [cmd_progenv1_20261203.out](../../scratchpad/cmd_progenv1_20261203.out), [fcbcopy_20261203.out](../../scratchpad/fcbcopy_20261203.out)]`.
+
 ### Route 2: the de-facto entries
 
 **The call.** For every function Microsoft's MSXDOS.SYS calls `$F368` (page 1 → the disk ROM), enters the ROM by RET
@@ -151,7 +156,6 @@ answered by these calls' effects on RAM either.
   HL = `$F359` points at `[A]`.
 - `$5604`'s work cell `$F30C`, and its A result (41h / 61h) `[A]`.
 - FDEL's entry `[A]`. (The FCB copy at `$DA40` goes back whole, 37 bytes, after every FCB function: [program-environment.md](program-environment.md).)
-- `$F37D` after MSXDOS.SYS's start (completeness map S16) `[A]`.
 - The CF-3300's page-0 sector buffer under route 1 ([phase0-f37d.md](../phase0-f37d.md) rules 12, 16-18) `[A]`.
 - Whether zerobas's disk ROM provides the de-facto entries, after the provenance check D-KABIPROV `[A]`.
 

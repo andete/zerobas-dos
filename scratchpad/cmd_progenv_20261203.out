@@ -1,0 +1,2544 @@
+
+===== CF
+-- step 0: 'T:PROGENV 1'  (t=23.3 s)
+   |  0005 2A 00 0000 0101 07C0
+   |  F37D 2A 00 0000 0101 07C0
+   |  0005 2C 00 0000 0000 0000
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>.
+-- step 1: 'K:PROGENV 2\\r'  (t=23.6 s)
+   |  0005 2A 00 0000 0101 07C0
+   |  F37D 2A 00 0000 0101 07C0
+   |  0005 2C 00 0000 0000 0000
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROG.
+-- step 2: 'U:W'  (t=27.1 s)
+   |  0005 2C 00 0000 0000 0000
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  .
+-- step 3: 'K:\\x03'  (t=27.4 s)
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>.
+-- step 4: 'S:'  (t=29.6 s)
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>.
+-- step 5: 'P:'  (t=30.4 s)
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>.
+-- step 6: 'K:PROGENV 3\\r'  (t=30.7 s)
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PRO.
+-- step 7: 'U:W'  (t=34.2 s)
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+-- step 8: 'K:\\x03'  (t=34.5 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>.
+-- step 9: 'S:'  (t=36.7 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>.
+-- step 10: 'P:'  (t=37.5 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>.
+-- step 11: 'K:PROGENV 4\\r'  (t=37.8 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PRO.
+-- step 12: 'U:W'  (t=41.3 s)
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+-- step 13: 'K:\\x03'  (t=41.6 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>.
+-- step 14: 'S:'  (t=43.8 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>.
+-- step 15: 'P:'  (t=44.6 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>.
+-- step 16: 'K:PROGENV 5\\r'  (t=44.9 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROG.
+-- step 17: 'U:W'  (t=48.4 s)
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  .
+-- step 18: 'K:\\x03'  (t=48.7 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>.
+-- step 19: 'S:'  (t=50.9 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>.
+-- step 20: 'P:'  (t=51.7 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>.
+-- step 21: 'K:PROGENV 6\\r'  (t=52.0 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROG.
+-- step 22: 'U:W'  (t=55.5 s)
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  .
+-- step 23: 'K:\\x03'  (t=55.8 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>.
+-- step 24: 'S:'  (t=58.0 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>.
+-- step 25: 'P:'  (t=58.8 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>.
+-- step 26: 'K:PROGENV 7\\r'  (t=59.1 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PRO.
+-- step 27: 'U:....'  (t=62.6 s)
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  ..........
+-- step 28: 'K:\\x03'  (t=62.9 s)
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>.
+-- step 29: 'S:'  (t=65.1 s)
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>.
+-- step 30: 'P:'  (t=65.9 s)
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>.
+-- step 31: 'K:PROGENV 8\\r'  (t=66.2 s)
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PRO.
+-- step 32: 'U:E'  (t=69.7 s)
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 33: 'D:eject'  (t=70.0 s)
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 34: 'K:x'  (t=70.3 s)
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 35: 'U:Ignore?'  (t=71.0 s)
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 36: 'K:A'  (t=71.3 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 37: 'S:'  (t=73.6 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 38: 'D:main'  (t=73.9 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 39: 'S:'  (t=76.1 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 40: 'P:'  (t=76.9 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 41: 'K:PROGENV A\\r'  (t=77.2 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PRO.
+-- step 42: 'U:E'  (t=80.2 s)
+   |  .............................
+   |  .^C       ...................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+-- step 43: 'D:eject'  (t=80.5 s)
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  .
+-- step 44: 'K:x'  (t=80.8 s)
+   |  .............................
+   |  .^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  .
+-- step 45: 'U:Ignore?'  (t=81.3 s)
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 46: 'K:A'  (t=81.6 s)
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 47: 'S:'  (t=83.8 s)
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 48: 'D:main'  (t=84.1 s)
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 49: 'S:'  (t=86.4 s)
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 50: 'P:'  (t=87.1 s)
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 51: 'K:PROGENV 9\\r'  (t=87.4 s)
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROG.
+-- step 52: 'U:E'  (t=90.7 s)
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  .
+-- step 53: 'D:eject'  (t=91.0 s)
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  .
+-- step 54: 'K:x'  (t=91.3 s)
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  .
+-- step 55: 'U:Ignore?'  (t=92.0 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 56: 'K:I'  (t=92.3 s)
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 57: 'S:'  (t=94.6 s)
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 58: 'D:main'  (t=94.9 s)
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 59: 'S:'  (t=97.1 s)
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 60: 'P:'  (t=97.9 s)
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 61: 'K:PROGENV B\\r'  (t=98.2 s)
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROG.
+-- step 62: 'U:E'  (t=101.2 s)
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  .
+-- step 63: 'D:eject'  (t=101.5 s)
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  .
+-- step 64: 'K:x'  (t=101.8 s)
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  .
+-- step 65: 'U:Ignore?'  (t=102.5 s)
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 66: 'K:I'  (t=102.8 s)
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 67: 'S:'  (t=105.1 s)
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 68: 'D:main'  (t=105.4 s)
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 69: 'S:'  (t=107.6 s)
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 70: 'P:'  (t=108.4 s)
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 71: 'T:DIR T*.*'  (t=111.6 s)
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>DIR T*.*
+   |  TEST     BAS    1793 02-01-25
+   |         1 file
+   |    374784 bytes free
+   |  A>.
+-- step 71: 'T:DIR T*.*'  (t=112.4 s)
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>DIR T*.*
+   |  TEST     BAS    1793 02-01-25
+   |         1 file
+   |    374784 bytes free
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   PROGENV.COM     563 date=0000 time=0000 attr=20 sha=9aed08091760
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== HB
+-- step 0: 'T:PROGENV 1'  (t=21.8 s)
+   |  0005 2A 00 0000 0101 07C0
+   |  F37D 2A 00 0000 0101 07C0
+   |  0005 2C 00 0000 0000 0000
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>.
+-- step 1: 'K:PROGENV 2\\r'  (t=22.1 s)
+   |  0005 2A 00 0000 0101 07C0
+   |  F37D 2A 00 0000 0101 07C0
+   |  0005 2C 00 0000 0000 0000
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PRO.
+-- step 2: 'U:W'  (t=24.1 s)
+   |  0005 2C 00 0000 0000 0000
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  .
+-- step 3: 'K:\\x03'  (t=24.4 s)
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>.
+-- step 4: 'S:'  (t=26.6 s)
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>.
+-- step 5: 'P:'  (t=27.4 s)
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>.
+-- step 6: 'K:PROGENV 3\\r'  (t=27.7 s)
+   |  F37D 2C 00 0000 0000 0000
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PRO.
+-- step 7: 'U:W'  (t=29.7 s)
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  .
+-- step 8: 'K:\\x03'  (t=30.0 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>.
+-- step 9: 'S:'  (t=32.2 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>.
+-- step 10: 'P:'  (t=33.0 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>.
+-- step 11: 'K:PROGENV 4\\r'  (t=33.3 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROG.
+-- step 12: 'U:W'  (t=35.3 s)
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  .
+-- step 13: 'K:\\x03'  (t=35.6 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>.
+-- step 14: 'S:'  (t=37.8 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>.
+-- step 15: 'P:'  (t=38.6 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>.
+-- step 16: 'K:PROGENV 5\\r'  (t=38.9 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PRO.
+-- step 17: 'U:W'  (t=40.9 s)
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  .
+-- step 18: 'K:\\x03'  (t=41.2 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>.
+-- step 19: 'S:'  (t=43.4 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>.
+-- step 20: 'P:'  (t=44.2 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>.
+-- step 21: 'K:PROGENV 6\\r'  (t=44.5 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROG.
+-- step 22: 'U:W'  (t=46.5 s)
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  .
+-- step 23: 'K:\\x03'  (t=46.8 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>.
+-- step 24: 'S:'  (t=49.0 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>.
+-- step 25: 'P:'  (t=49.8 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>.
+-- step 26: 'K:PROGENV 7\\r'  (t=50.1 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROG.
+-- step 27: 'U:....'  (t=52.1 s)
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ....
+-- step 28: 'K:\\x03'  (t=52.4 s)
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>.
+-- step 29: 'S:'  (t=54.6 s)
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>.
+-- step 30: 'P:'  (t=55.4 s)
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>.
+-- step 31: 'K:PROGENV 8\\r'  (t=55.7 s)
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROG.
+-- step 32: 'U:E'  (t=57.7 s)
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 33: 'D:eject'  (t=58.0 s)
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 34: 'K:x'  (t=58.3 s)
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 35: 'U:Ignore?'  (t=59.8 s)
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 36: 'K:A'  (t=60.1 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 37: 'S:'  (t=62.3 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 38: 'D:main'  (t=62.6 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 39: 'S:'  (t=64.9 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 40: 'P:'  (t=65.6 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 41: 'K:PROGENV A\\r'  (t=65.9 s)
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PRO.
+-- step 42: 'U:E'  (t=68.2 s)
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  .
+-- step 43: 'D:eject'  (t=68.5 s)
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  .
+-- step 44: 'K:x'  (t=68.8 s)
+   |  .....................................
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  .
+-- step 45: 'U:Ignore?'  (t=70.3 s)
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 46: 'K:A'  (t=70.6 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 47: 'S:'  (t=72.8 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 48: 'D:main'  (t=73.1 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 49: 'S:'  (t=75.4 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 50: 'P:'  (t=76.1 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 51: 'K:PROGENV 9\\r'  (t=76.4 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROG.
+-- step 52: 'U:E'  (t=78.7 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  .
+-- step 53: 'D:eject'  (t=79.0 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  .
+-- step 54: 'K:x'  (t=79.3 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  .
+-- step 55: 'U:Ignore?'  (t=80.8 s)
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 56: 'K:I'  (t=81.1 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 57: 'S:'  (t=83.3 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 58: 'D:main'  (t=83.6 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 59: 'S:'  (t=85.9 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 60: 'P:'  (t=86.6 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 61: 'K:PROGENV B\\r'  (t=86.9 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PRO.
+-- step 62: 'U:E'  (t=89.2 s)
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  .
+-- step 63: 'D:eject'  (t=89.5 s)
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  .
+-- step 64: 'K:x'  (t=89.8 s)
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  .
+-- step 65: 'U:Ignore?'  (t=91.3 s)
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 66: 'K:I'  (t=91.6 s)
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  .
+-- step 67: 'S:'  (t=94.8 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 68: 'D:main'  (t=95.1 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 69: 'S:'  (t=97.4 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 70: 'P:' TIMEOUT  (t=157.6 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 71: 'T:DIR T*.*'  (t=160.1 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? D
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>R T*.*
+   |  Bad command or file name
+   |  A>.
+-- step 71: 'T:DIR T*.*'  (t=160.9 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? D
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>R T*.*
+   |  Bad command or file name
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   PROGENV.COM     563 date=0000 time=0000 attr=20 sha=9aed08091760
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== M2
+-- step 0: 'T:PROGENV 1'  (t=22.5 s)
+   |  0005 2A 04 0F28 0C03 07EA
+   |  F37D 2A 04 0F28 0C03 07EA
+   |  0005 2C 00 0F28 0200 0F28
+   |  F37D 2C 00 0F28 0200 0F28
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>.
+-- step 1: 'K:PROGENV 2\\r'  (t=22.8 s)
+   |  0005 2A 04 0F28 0C03 07EA
+   |  F37D 2A 04 0F28 0C03 07EA
+   |  0005 2C 00 0F28 0200 0F28
+   |  F37D 2C 00 0F28 0200 0F28
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROG.
+-- step 2: 'U:W'  (t=25.3 s)
+   |  0005 2C 00 0F28 0200 0F28
+   |  F37D 2C 00 0F28 0200 0F28
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  .
+-- step 3: 'K:\\x03'  (t=25.6 s)
+   |  F37D 2C 00 0F28 0200 0F28
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>.
+-- step 4: 'S:'  (t=27.9 s)
+   |  F37D 2C 00 0F28 0200 0F28
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>.
+-- step 5: 'P:'  (t=28.6 s)
+   |  F37D 2C 00 0F28 0200 0F28
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>.
+-- step 6: 'K:PROGENV 3\\r'  (t=28.9 s)
+   |  F37D 2C 00 0F28 0200 0F28
+   |  0005 1B 02 0200 02C9 016E
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROG.
+-- step 7: 'U:W'  (t=31.4 s)
+   |  F37D 1B 02 0200 02C9 016E
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  .
+-- step 8: 'K:\\x03'  (t=31.7 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>.
+-- step 9: 'S:'  (t=34.0 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>.
+-- step 10: 'P:'  (t=34.7 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>.
+-- step 11: 'K:PROGENV 4\\r'  (t=35.0 s)
+   |  0005 0B 00 3C0B 0300 3C00
+   |  F37D 0B 00 3C0B 0300 3C00
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROG.
+-- step 12: 'U:W'  (t=37.5 s)
+   |  XXSS
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  .
+-- step 13: 'K:\\x03'  (t=37.8 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>.
+-- step 14: 'S:'  (t=40.1 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>.
+-- step 15: 'P:'  (t=40.8 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>.
+-- step 16: 'K:PROGENV 5\\r'  (t=41.1 s)
+   |  A>PROGENV 2
+   |  W
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROG.
+-- step 17: 'U:W'  (t=43.6 s)
+   |  ^C
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  .
+-- step 18: 'K:\\x03'  (t=43.9 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>.
+-- step 19: 'S:'  (t=46.2 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>.
+-- step 20: 'P:'  (t=46.9 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>.
+-- step 21: 'K:PROGENV 6\\r'  (t=47.2 s)
+   |  A>PROGENV 3
+   |  W
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROG.
+-- step 22: 'U:W'  (t=49.7 s)
+   |  ^C
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  .
+-- step 23: 'K:\\x03'  (t=50.0 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>.
+-- step 24: 'S:'  (t=52.3 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>.
+-- step 25: 'P:'  (t=53.0 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>.
+-- step 26: 'K:PROGENV 7\\r'  (t=53.3 s)
+   |  A>PROGENV 4
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROG.
+-- step 27: 'U:....'  (t=55.8 s)
+   |  W
+   |  R=03
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .................
+-- step 28: 'K:\\x03'  (t=56.1 s)
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>.
+-- step 29: 'S:'  (t=58.4 s)
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>.
+-- step 30: 'P:'  (t=59.1 s)
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>.
+-- step 31: 'K:PROGENV 8\\r'  (t=59.4 s)
+   |  A>PROGENV 5
+   |  W
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROG.
+-- step 32: 'U:E'  (t=61.9 s)
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 33: 'D:eject'  (t=62.2 s)
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 34: 'K:x'  (t=62.5 s)
+   |  R=03
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 35: 'U:Ignore?'  (t=63.3 s)
+   |  A>PROGENV 6
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 36: 'K:A'  (t=63.6 s)
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 37: 'S:'  (t=65.8 s)
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 38: 'D:main'  (t=66.1 s)
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 39: 'S:'  (t=68.4 s)
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 40: 'P:'  (t=69.1 s)
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 41: 'K:PROGENV A\\r'  (t=69.4 s)
+   |  W
+   |  ^C
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROG.
+-- step 42: 'U:E'  (t=71.7 s)
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  .
+-- step 43: 'D:eject'  (t=72.0 s)
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  .
+-- step 44: 'K:x'  (t=72.3 s)
+   |  A>PROGENV 7
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  .
+-- step 45: 'U:Ignore?'  (t=73.0 s)
+   |  .....................................
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 46: 'K:A'  (t=73.3 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 47: 'S:'  (t=75.6 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 48: 'D:main'  (t=75.9 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 49: 'S:'  (t=78.1 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 50: 'P:'  (t=78.9 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 51: 'K:PROGENV 9\\r'  (t=79.2 s)
+   |  ^C
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROG.
+-- step 52: 'U:E'  (t=81.4 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  .
+-- step 53: 'D:eject'  (t=81.7 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  .
+-- step 54: 'K:x'  (t=82.0 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  .
+-- step 55: 'U:Ignore?'  (t=82.8 s)
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 56: 'K:I'  (t=83.1 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 57: 'S:'  (t=85.3 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 58: 'D:main'  (t=85.6 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 59: 'S:'  (t=87.9 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 60: 'P:'  (t=88.6 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 61: 'K:PROGENV B\\r'  (t=88.9 s)
+   |  A>PROGENV A
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROG.
+-- step 62: 'U:E'  (t=91.2 s)
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  .
+-- step 63: 'D:eject'  (t=91.5 s)
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  .
+-- step 64: 'K:x'  (t=91.8 s)
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  .
+-- step 65: 'U:Ignore?'  (t=92.5 s)
+   |  Abort, Retry, Ignore? A
+   |  A>PROGENV 9
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 66: 'K:I'  (t=92.8 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 67: 'S:'  (t=95.1 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 68: 'D:main'  (t=95.4 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 69: 'S:'  (t=97.6 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 70: 'P:'  (t=98.4 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>.
+-- step 71: 'T:DIR T*.*'  (t=100.9 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>DIR T*.*
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         1 file   374784 bytes free
+   |  A>.
+-- step 71: 'T:DIR T*.*'  (t=101.6 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>DIR T*.*
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         1 file   374784 bytes free
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   PROGENV.COM     563 date=0000 time=0000 attr=20 sha=9aed08091760
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
