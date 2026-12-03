@@ -1,0 +1,25 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# zerobas-dos roadmap
+
+The plan is [docs/spec-plan.md](docs/spec-plan.md); how to work is [docs/dev-workflow.md](docs/dev-workflow.md). One
+file per item under `todo/`; the stub lines below are generated (`python3 tools/todo_items.py --index`).
+
+## Phase 0 — measure before any code
+
+- [ ] **MASK THE REFERENCE'S CODE IN RAM BEFORE ANY CAPTURE (D-P0MASK, 2026-12-03).** -> [D-P0MASK](todo/open/D-P0MASK.md) <!-- item:open/D-P0MASK -->
+
+- [ ] **WHAT THE DISK ROM'S OWN $F37D ANSWERS WITH NO MSXDOS.SYS LOADED (D-P0F37D, decides contract B).** -> [D-P0F37D](todo/open/D-P0F37D.md) <!-- item:open/D-P0F37D -->
+
+- [ ] **INVENTORY OF CONTRACTS A-D: EVERY CELL AND ENTRY, [P] OR [A] (D-P0SURFACE).** -> [D-P0SURFACE](todo/open/D-P0SURFACE.md) <!-- item:open/D-P0SURFACE -->
+
+- [ ] **WHICH CORPUS PROGRAMS USE MORE THAN $0005 AND PAGE 0 (D-P0CORPUS).** -> [D-P0CORPUS](todo/open/D-P0CORPUS.md) <!-- item:open/D-P0CORPUS -->
+
+- [ ] **THE SWAP MATRIX'S REFERENCE TRANSCRIPTS (D-P0BASELINE).** -> [D-P0BASELINE](todo/open/D-P0BASELINE.md) <!-- item:open/D-P0BASELINE -->
+
+- [ ] **PROVENANCE CHECK ON ZEROBAS'S KERNEL ABI SPEC BEFORE CONTRACT B RELIES ON IT (D-KABIPROV).** -> [D-KABIPROV](todo/open/D-KABIPROV.md) <!-- item:open/D-KABIPROV -->
+
+- [ ] **ADAPT THE TOOLS COPIED FROM ZEROBAS AS EACH IS FIRST USED (D-TOOLADAPT).** -> [D-TOOLADAPT](todo/open/D-TOOLADAPT.md) <!-- item:open/D-TOOLADAPT -->

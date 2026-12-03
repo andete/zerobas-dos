@@ -1,0 +1,25 @@
+# Build output
+/build/
+*.rom
+*.bin
+
+# Disk images are oracle inputs or generated. A real disk holds Microsoft's DOS files and must never be committed.
+*.dsk
+*.di1
+*.di2
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Claude Code agent state + worktrees
+.claude/
+
+# Scratchpad: tracked are .py / .json / .md / .out / .asm (knives, characterisations, run summaries that docs cite);
+# logs, ad-hoc drivers and commit-message scaffolding are not.
+scratchpad/*.log
+scratchpad/*.sh
+scratchpad/*.txt

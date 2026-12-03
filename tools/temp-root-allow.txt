@@ -1,0 +1,25 @@
+# tools/temp-root-allow.txt — the hardcoded `/tmp/...` literals that predate
+# the single temp root (probes/lib/probe_tmp.py, `/tmp/zerobas-dos`).
+#
+# 🔴 THIS SET MAY SHRINK, NEVER GROW. `tools/check_temp_root.py` treats a new
+# literal as RED and a pin that no longer matches as STALE, so the file cannot
+# drift away from what it claims -- an allowlist that only suppresses is rot.
+#
+# ⚠️ THESE ARE NOT ALL WRONG. Eleven are `argparse` defaults: a documented
+# output location a person may be relying on, which is exactly why they were not
+# moved in bulk. The rest are one-shot capture files in probes that no gate
+# runs; each is a small, safe conversion for whoever next touches that probe.
+# 📋 Filed in TODO.md under "Apparatus / tooling".
+# zerobas-dos: the probes/dos/*.py literals below came with the copy from zerobas; route each through probe_tmp.tmp() when that probe is adapted, then drop its pin.
+probes/dos/disk_probe_bdos.py:"/tmp/disk_probe_bdos_ours.txt"
+probes/dos/disk_probe_bdos.py:"/tmp/disk_probe_bdos_ours2.txt"
+probes/dos/disk_probe_bdos.py:"/tmp/disk_probe_bdos_ref.txt"
+probes/dos/disk_probe_bdos.py:"/tmp/disk_probe_bdos_ref2.txt"
+probes/dos/disk_probe_bdos.py:"/tmp/zerobas-dos_bdos_dos.dsk"
+probes/dos/disk_probe_bdos.py:"/tmp/zerobas-dos_bdos_dos2.dsk"
+probes/dos/disk_probe_filewrite.py:"/tmp/zwrite.txt"
+probes/dos/disk_probe_filewrite.py:"/tmp/zwrite_ref.txt"
+probes/lib/probe_tmp.py:"/tmp/..."
+probes/lib/probe_tmp.py:"/tmp/zerobas-dos"
+tools/check_temp_root.py:"/tmp/..."
+tools/check_temp_root.py:'/tmp/zerobas-dos'
