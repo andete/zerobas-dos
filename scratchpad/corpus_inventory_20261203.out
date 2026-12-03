@@ -1,0 +1,72 @@
+corpus: 137 images (1 more .dsk / .di2 names that are not files, not read); 6 unreadable as FAT12
+with MSXDOS.SYS or COMMAND.COM: 29; with .COM programs besides COMMAND.COM: 51 (304 programs)
+id          size     MSXDOS.SYS COMMAND.COM .COM .BAT AUTOEXEC.BAT
+c3fe995c00   737280  -          -             31    1 -
+c559ddb183   737280  -          -             30    1 -
+d6239756b6   737280  -          -             29    0 -
+44709ec373   737280  other      -             18    0 -
+6b5443c8b2   737280  other      -             18    0 -
+1a8eaf7793   737280  -          -             16    1 yes
+33409ab040   737280  -          -             15    0 -
+a512dee4fa   737280  -          -             15    0 -
+3f8e68ee88   737280  -          -             12    0 -
+bd59e56e52   737280  -          -             12    0 -
+bb2e2f8fea   737280  -          -             10    0 -
+bac6a506c6   737280  -          -              9    0 -
+2071d2085d   737280  ref        ref            7    1 -
+666cbc6dd1   737280  ref        other          6    0 -
+847a28f9f0   737280  ref        ref            6    0 -
+3ea341cf27   737280  -          -              5    0 -
+8183c29d40   737280  other      -              5    0 -
+b482f9470b   737280  -          -              5    0 -
+43ebf14930   737280  ref        other          4    1 yes
+3af60e2fb7   737280  -          -              3    0 -
+46d5bba8b4   737280  -          -              3    0 -
+d62a9735a0   737280  -          -              3    1 yes
+035d6e7836   737280  ref        other          2    3 yes
+0eddfda6d7   737280  ref        other          2    0 -
+2f3d23e1aa   737280  -          -              2    0 -
+534079eb06   737280  ref        other          2    0 -
+53b217d2c3   737280  -          -              2    0 -
+5bdf8be89f   737280  -          -              2    0 -
+67cfad1433   737280  other      other          2    0 -
+8398309d32   737280  ref        ref            2    0 -
+b8d84ad81f   737280  ref        ref            2    0 -
+bd83905565   737280  -          -              2    0 -
+ca600a8922   737280  ref        other          2    2 yes
+cfcd8ba8e7   737280  other      -              2    2 yes
+d6ef470b33   737280  ref        other          2    3 yes
+0df579cc8a   737280  -          -              1    0 -
+0e2b269579   737280  -          -              1    0 -
+3a08be4d6c   737280  -          -              1    0 -
+50f9d0305a   737280  -          -              1    0 -
+52493e4027   737280  -          -              1    0 -
+596d8df185   737280  -          -              1    1 yes
+66f1fdab22   737280  -          -              1    1 -
+6b6b1797ed   737280  ref        other          1    0 -
+a11b67cacc   704512  other      other          1    0 -
+a494fb1e11   737280  -          -              1    0 -
+b15c2aebbf   737280  -          -              1    0 -
+c3553fbeb9   737280  -          -              1    0 -
+cde30c6dd5   737280  -          -              1    0 -
+d30a377432   737280  -          -              1    0 -
+dacdc99f32   737280  -          -              1    0 -
+fd7060e25e   737280  -          -              1    1 -
+25f65ec053   737280  other      -              0    0 -
+33e912395e   368640  ref        other          0    0 -
+57bfa68f27   737280  other      other          0    0 -
+743f4cb68c   737280  other      -              0    0 -
+7d6744da2f   737280  other      -              0    0 -
+7d6744da2f   737280  other      -              0    0 -
+82ee2b1625   737280  other      -              0    0 -
+884b4148b6   737280  other      -              0    0 -
+957f8e4f34   184320  other      -              0    0 -
+ab9f5d0f93   737280  other      -              0    0 -
+dfbfd5b9a6   737280  other      -              0    0 -
+086efa9ae9   737280  unreadable (error)
+57dad447c3   737280  unreadable (error)
+c828908dea   737280  unreadable (error)
+c86908eb78   737280  unreadable (error)
+d595423e1f   737280  unreadable (IndexError)
+fadfa63f55   737280  unreadable (error)
+(images with neither DOS file nor a .COM program: 69, not listed)
