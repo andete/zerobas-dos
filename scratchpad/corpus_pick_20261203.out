@@ -1,0 +1,104 @@
+7 programs picked; machines CF
+
+## baseline: TINY.COM (ours, prints T), CF
+   dir  BDOS 02 x3; 0A x1; 19 x1
+   dir  KRD  $D356-$D3D7; $D51F-$D520; $D527-$D52A
+   dir  TRD  $D619
+   dir  TWR  
+   tiny BDOS 02 x6; 09 x1; 0A x1; 0E x1; 0F x1; 11 x1; 19 x1; 1A x3; 27 x1
+   tiny IN   C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+   tiny KRD  $C300-$D345; $D356-$D3D7; $D3DE-$D3EC; $D403-$D427; $D51D-$D520; $D523-$D524; $D527-$D52A
+   tiny RET  page0 x1
+   tiny TRD  $D619; $F23B
+   tiny TWR  $005C-$007C; $0080-$0081; $F23B
+
+## program 1: id 34923a7ed8, 8704 bytes, from image 2071d2085d, CF -- beyond the baseline:
+   dir  KRD  $D5D8-$D5FF
+   dir  OUT  
+             0038-interrupt x479
+   tiny BDOS 
+             02 x1
+             09 x3
+   tiny KRD  $0203-$0221 $1DDA-$1DF5 $D33D-$D341 $D356 $D51F-$D520 $D5DC-$D5FD
+   tiny OUT  
+             0038-interrupt x10
+   tiny TRD  $0006-$0007
+
+## program 2: id a17938d4c9, 128 bytes, from image 0eddfda6d7, CF -- beyond the baseline:
+   tiny BDOS 
+             02 x5
+   tiny KRD  $D517-$D52A
+   tiny OUT  
+             0038-interrupt x1
+   tiny TRD  $FFE8
+   tiny TWR  $FFE8
+
+## program 3: id 0396e87a00, 7680 bytes, from image d62a9735a0, CF -- beyond the baseline:
+   dir  IN   
+             8283 x1 AF=0054 BC=4601 DE=0007 HL=DB97 IX=7D31 IY=0000 SP=DB95
+   dir  KRD  $8000-$8002 $C1DD-$C1E2 $C1E7-$C1EA $C1F8-$C1FF
+   dir  OUT  
+             001C-rom x1 AF=C341 BC=0304 DE=FF00 HL=8283 IX=4022 IY=8702 SP=C1EB
+             00A2-rom x27 AF=0A1C BC=4601 DE=0007 HL=833D IX=7D31 IY=0000 SP=DB8D
+   dir  RET  
+             rom x1
+   dir  TRD  $D606-$D607 $D609-$D60A $D60C-$D60D $D60F-$D610 $D612-$D613 $D615-$D616 $D618 $D61B-$D61C $D61E-$D61F $D621-$D622 $D624-$D625 $D627-$D628 $D62A-$D62B $D62D-$D62E $D630-$D631 $D633 $D636-$D637 $D639-$D63A $D63C-$D63D $D63F-$D640 $D642-$D643 $D645-$D646 $D648-$D649 $D64B-$D64C $D64E-$D64F $D651-$D652 $D654-$D655 $D657-$D658 $D65A-$D65B $D65D-$D65E $D660-$D661 $D663-$D664 $D666-$D667 $D669-$D66A $D66
+   dir  TWR  $DB8D-$DB94 $FEDA-$FEDC
+   tiny BDOS 
+             02 x1
+             6B x1
+             6C x1
+   tiny IN   
+             8200 x1 AF=0054 BC=4601 DE=0007 HL=DB97 IX=7D31 IY=0000 SP=DB95
+   tiny KRD  $C1DB-$C1E8 $C1EB-$C1EC $C1F6-$C1FF $D33D-$D341 $D356 $D517-$D52A
+   tiny OUT  
+             001C-page0 x1 AF=C393 BC=0000 DE=9F77 HL=0080 IX=4022 IY=8702 SP=D529
+             0024-rom x28 AF=0000 BC=0100 DE=C025 HL=4000 IX=9F70 IY=0000 SP=C1E3
+             0038-interrupt x3
+             FFCA-workarea x2 AF=B218 BC=4601 DE=4D1E HL=FB20 IX=7D31 IY=0000 SP=C1EB
+   tiny TRD  $0000 $0080 $F341-$F344 $F347-$F348 $FB20 $FCC1-$FCC5 $FCC8
+   tiny TWR  $0000 $FCC5 $FCC8 $FEDA-$FEDC $FFFF
+
+## program 4: id 56a173e4c6, 128 bytes, from image c3fe995c00, CF -- beyond the baseline:
+   dir  IN   
+             0100 x49 AF=0044 BC=0100 DE=013A HL=6016 IX=F195 IY=0210 SP=0037
+   dir  KRD  $D4D7-$D526
+   dir  OUT  
+             0038-interrupt x11855
+   dir  RET  
+             page0 x1
+   tiny BDOS 
+             02 x1
+   tiny KRD  $D33D-$D341 $D356 $D4D7-$D52A
+   tiny OUT  
+             0038-interrupt x2417
+   tiny TRD  $0000-$0015 $D606-$D78C $D78E-$D88F $D891-$D8AA $D8AC-$DA6A $DA6C-$DA99 $DA9B-$DAB0 $DAB2-$DF49 $DF4B-$DF5A $DF5C-$DF60 $DF62-$DF7A $DF7C-$EDA4 $EDA6-$F40F $F411-$F41E $F420-$FFFF
+
+## program 5: id f17e1c3480, 142 bytes, from image 2071d2085d, CF -- beyond the baseline:
+   tiny BDOS 
+             00 x1
+             02 x5
+             09 x2
+   tiny KRD  $0142-$0167
+
+## program 6: id 5384b29126, 40960 bytes, from image 534079eb06, CF -- beyond the baseline:
+   dir  BDOS 
+             1A x1
+   dir  KRD  $D4ED-$D52A
+   dir  OUT  
+             001C-page0 x1 AF=C94A BC=581A DE=041D HL=D702 IX=006C IY=0000 SP=D527
+   dir  TRD  $D700-$D702 $F347 $FDA4
+   dir  TWR  $D700-$D702 $FCAF
+   tiny BDOS 
+             02 x1
+             1A x2
+   tiny KRD  $D33D-$D341 $D356 $D51F-$D520
+
+## program 7: id 7be643fc6f, 128 bytes, from image c3fe995c00, CF -- beyond the baseline:
+   dir  KRD  $0401-$0410 $0801-$0810 $0C01-$0C10 $1001-$1010 $1401-$1410 $1801-$1810 $1C01-$1C10 $2001-$2010 $2401-$2410 $2801-$2810 $2C01-$2C10 $3001-$3010 $3401-$3410 $3801-$3810 $3C01-$3C10 $4000-$4010 $4401-$4410 $4801-$4810 $4C01-$4C10 $5001-$5010 $5401-$5410 $5801-$5810 $5C01-$5C10 $6001-$6010 $6401-$6410 $6801-$6810 $6C01-$6C10 $7001-$7010 $7401-$7410 $7801-$7810 $7C01-$7C10 $8000-$A3FF $A4A2-$A4FF $C19
+   tiny BDOS 
+             02 x1
+   tiny KRD  $8000-$D605
+   tiny OUT  
+             001C-page0 x1 AF=8016 BC=581A DE=0080 HL=0000 IX=0180 IY=0000 SP=D527
+   tiny TRD  $002D $FCC0-$FCC1

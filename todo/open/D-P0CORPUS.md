@@ -10,8 +10,17 @@
       ([corpus_inventory_20261203.out](../../scratchpad/corpus_inventory_20261203.out)); the names go to a private map
       outside the repository. 137 images (6 unreadable as FAT12); **304 .COM programs on 51 images**; 29 images carry
       MSXDOS.SYS or COMMAND.COM (4 with Microsoft's 1.03 + 1.08 exactly, by hash).
-      Step 2 (not built yet): per image, a copy with Microsoft's MSXDOS.SYS / COMMAND.COM added where missing; boot it
-      on the CF-3300, run each program for a fixed time from the prompt, and record with commandcom_probe's tracer
-      every jump and memory access from TPA code outside the TPA other than `$0005` / `$0000` -- addresses only, per
-      image id and program number. About 300 runs: two to three hours of emulator time per machine.
+      A full step 2 (every program, a fixed time each) was rejected (Joost: "a terrible idea"): it would not exercise
+      the programs and costs hours. Instead a few, by hand (Joost: "less then 10").
+      ➕ 2026-12-03, seven hand-picked programs (small stand-alone utilities; the pick list is private) run on the
+      CF-3300 under Microsoft's 1.03 / 1.08 by [corpus_pick.py](../../probes/dos/corpus_pick.py), each against a
+      baseline of our TINY.COM, so COMMAND.COM's own accesses drop out
+      ([corpus_pick_20261203.out](../../scratchpad/corpus_pick_20261203.out): programs by number and hash only).
+      Published only: a Z80 exerciser (`$0006`), an emulator check (`$0005`), a 60 Hz switch (`$FFE8`), a turbo switch
+      (CALSLT, `$002D`, EXPTBL). Beyond the published surface -- **for Joost to decide per address**:
+      - `$D606` + 3n: a memory manager reads the address word of every entry of MSXDOS.SYS's jump table from `$D606`
+        up (and writes its own stack at `$DB8D`-`$DB94`, inside MSXDOS.SYS's area; also DOS-2 calls 6Bh / 6Ch);
+      - `$D700`-`$D702`: a 40 KB program reads and writes these three kernel bytes (and passes HL = `$D702` to CALSLT);
+      - `$F347`-`$F348`: read by both (disk-ROM work area; `$F341`-`$F344`, RAMAD0-3, read by the memory manager).
+      A memory-mapper tool read nearly all memory and then looped through `$0100`: inconclusive.
 

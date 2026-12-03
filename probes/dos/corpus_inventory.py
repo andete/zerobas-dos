@@ -6,7 +6,7 @@
 The corpus is private (zerobas's rules, 2026-12-03): its location comes ONLY from the environment (CORPUS_DIR), and
 nothing that names an image, a path or a program goes into the repository. So the output (stdout, which may be
 committed) identifies each image by a hash of its bytes and gives counts only; the names go to a private map file
-(CORPUS_PRIVATE, default a file in the probe's temp root), never to stdout.
+(CORPUS_PRIVATE, default corpus_private_map.json in the probes' temp root, outside the repository), never to stdout.
 
 Per image only the file system is read, through dos_capture.disk_contents: the BPB, the root directory, a SHA-256
 per file (no file's bytes are returned). MSXDOS.SYS / COMMAND.COM are compared by hash with the oracle disk's
@@ -37,7 +37,8 @@ def main():
         raise SystemExit("set CORPUS_DIR to the corpus directory (never written into the repository)")
     if os.path.basename(os.path.normpath(root)) in REFUSE:
         raise SystemExit("that directory is not a corpus")
-    private = os.environ.get("CORPUS_PRIVATE") or probe_tmp.tmp("corpus_private_map.json")
+    # the temp ROOT itself, not this run's own folder (which is removed at exit): kept until cleaned up by hand
+    private = os.environ.get("CORPUS_PRIVATE") or os.path.join(probe_tmp.ROOT, "corpus_private_map.json")
     ref = {e["name"]: e["sha256"] for e in DC.disk_contents(open(DOS, "rb").read())["entries"]
            if e["name"] in ("MSXDOS.SYS", "COMMAND.COM")}
     cand = sorted(p for p in glob.glob(os.path.join(root, "*")) if p.lower().endswith((".dsk", ".di2")))
