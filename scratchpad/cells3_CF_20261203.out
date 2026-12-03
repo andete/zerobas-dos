@@ -1,0 +1,335 @@
+######## B0-batch-run: --file TEST.BAT=TINY\r\n --cmd tiny=TEST
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   TRD $0007 $0081 $D61A $F30E $F338 $F3B0
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   TRD $D619
+   TWR -
+-- PHASE tiny
+   |  A>TEST
+   |
+   |  A>TINY
+   |  .
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $D619 $D61B-$D658 $F23B
+-- PHASE dir
+   |  A>I
+   |  Bad command or file name
+   |
+   |  A>.
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $D619 $D63D-$D63E $F23B
+-- PHASE clobber
+   |
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        44 files
+   |    372736 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+######## B1-batch-fcb: --file TEST.BAT=TINY\r\n --poke tiny:D62F=00544553542020202042415400 --poke tiny:D619=FF --cmd tiny=REM
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   TRD $0007 $0081 $D61A $F30E $F338 $F3B0
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   TRD $D619
+   TWR -
+   POKE tiny D62F 00544553542020202042415400
+   POKE tiny D619 FF
+-- PHASE tiny
+   |  A>REM
+   |
+   |  A>TINY
+   |  .
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $D63D-$D63E $F23B
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        44 files
+   |    372736 bytes free
+   |  A>.
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $D619 $D63D-$D63E $F23B
+-- PHASE clobber
+   |    372736 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        44 files
+   |    372736 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+######## D2-d61a-01: --poke tiny:D61A=01
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   TRD $0007 $0081 $D61A $F30E $F338 $F3B0
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   TRD $D619
+   TWR -
+   POKE tiny D61A 01
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+######## F1-f30e-00: --poke dir:F30E=00
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   TRD $0007 $0081 $D61A $F30E $F338 $F3B0
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   TRD $D619
+   TWR -
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   POKE dir F30E 00
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+######## F2-f30e-01: --poke dir:F30E=01
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   TRD $0007 $0081 $D61A $F30E $F338 $F3B0
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   TRD $D619
+   TWR -
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   POKE dir F30E 01
+-- PHASE dir
+   |  SIMPLE   BAS     104  4-11-02
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+-- PHASE after
+   |  SIMPLE   BAS     104  4-11-02
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+######## F3-f30e-02: --poke dir:F30E=02
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   TRD $0007 $0081 $D61A $F30E $F338 $F3B0
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   TRD $D619
+   TWR -
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   POKE dir F30E 02
+-- PHASE dir
+   |  SIMPLE   BAS     104 11-04-02
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+-- PHASE after
+   |  SIMPLE   BAS     104 11-04-02
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+######## F4-f338-01: --poke open:F338=01
+   POKE open F338 01
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+   TRD $0007 $D619-$D61A $F338
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+   TRD $D619
+   TWR -
+-- PHASE tiny
+   |  A>
+   |  A>TINY
+   |  T
+   |  A>.
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B

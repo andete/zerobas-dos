@@ -63,7 +63,7 @@ proc klass {a} {
   return workarea }
 proc reset_phase {} {
   array unset ::out; array unset ::outr; array unset ::bdos; array unset ::rets; array unset ::in
-  array unset ::trd; array unset ::twr; array unset ::krd
+  array unset ::trd; array unset ::twr; array unset ::krd; array unset ::inr; array set ::inr {}
   array set ::out {}; array set ::outr {}; array set ::bdos {}; array set ::rets {}; array set ::in {}
   array set ::trd {}; array set ::twr {}; array set ::krd {} }
 proc poke {ph} {
@@ -76,7 +76,7 @@ proc flush_phase {} {
   foreach k [lsort [array names ::out]] { say "OUT $k x$::out($k) $::outr($k)" }
   foreach k [lsort -integer [array names ::bdos]] { say "BDOS [format %%02X $k] x$::bdos($k)" }
   foreach k [lsort [array names ::rets]] { say "RET $k x$::rets($k)" }
-  foreach k [lsort [array names ::in]] { say "IN $k x$::in($k)" }
+  foreach k [lsort [array names ::in]] { say "IN $k x$::in($k) $::inr($k)" }
   foreach {n a} {TRD trd TWR twr KRD krd} { say "$n [lsort -integer [array names ::$a]]" }
   reset_phase }
 proc at0100 {} {
@@ -85,6 +85,7 @@ proc at0100 {} {
   if {$::hits != 2 || $::open} { return }
   set ::open 1; set ::ram [get_selected_slot 3]; set ::top [cap::word 6]
   say "OPEN [machine_info time] ram=$::ram tpatop=[format %%04X $::top]"
+  poke open
   set ::prevk tpa; set ::prevsp [reg sp]; reset_phase
   debug set_condition {[trk]} {}
   # only accesses to a page that shows RAM count: a ROM reading itself is never recorded
@@ -95,10 +96,10 @@ proc at0100 {} {
   debug set_watchpoint read_mem [list 0x0100 [expr {$::top - 1}]] {![tpacode] && [ramacc]} {set ::krd($::wp_last_address) 1}
   set ::phase start
   after time 4 { flush_phase; set ::phase date; poke date; type "\r" }
-  after time 8 { flush_phase; set ::phase tiny; poke tiny; type "TINY\r" }
-  after time 12 { flush_phase; set ::phase dir; poke dir; type "DIR\r" }
-  after time 20 { flush_phase; set ::phase clobber; poke clobber; type "CLOBBER\r" }
-  after time 30 { flush_phase; set ::phase after; poke after; type "DIR\r" }
+  after time 8 { flush_phase; set ::phase tiny; poke tiny; type "$::cmd(tiny)\r" }
+  after time 12 { flush_phase; set ::phase dir; poke dir; type "$::cmd(dir)\r" }
+  after time 20 { flush_phase; set ::phase clobber; poke clobber; type "$::cmd(clobber)\r" }
+  after time 30 { flush_phase; set ::phase after; poke after; type "$::cmd(after)\r" }
   after time 38 { flush_phase; exit } }
 proc ramacc {} { ramp [expr {$::wp_last_address >> 14}] }
 proc tpacode {} {
@@ -114,10 +115,14 @@ proc trk {} {
         incr ::out(0038-interrupt) ; set ::outr(0038-interrupt) "" } else {
         set key [format "%%04X-%%s" $pc $k]
         if {![info exists ::out($key)]} { set ::out($key) 0; set ::outr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp] }
-        incr ::out($key) } } elseif {$k eq "tpa" && !$ret} { incr ::in([format %%04X $pc]) } }
+        incr ::out($key) } } elseif {$k eq "tpa" && !$ret} {
+      set key [format %%04X $pc]
+      if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp] }
+      incr ::in($key) } }
   set ::prevk $k; set ::prevsp $sp
   return 0 }
 set ::pokes {%(pokes)s}
+array set ::cmd {%(cmds)s}
 debug set_bp 0x0100 {} at0100
 after time 200 { say "TIMEOUT hits=$::hits"; exit }
 """
@@ -144,6 +149,19 @@ def main():
         a, hx = rest.split("=")
         pokes.append("{%s 0x%s %s}" % (ph, a, hx))
         del args[i:i + 2]
+    cmds = {"tiny": "TINY", "dir": "DIR", "clobber": "CLOBBER", "after": "DIR"}
+    while "--cmd" in args:           # --cmd phase=TEXT: what is typed in that phase
+        i = args.index("--cmd")
+        ph, text = args[i + 1].split("=", 1)
+        cmds[ph] = text
+        del args[i:i + 2]
+    files = []
+    while "--file" in args:          # --file NAME.EXT=@path or NAME.EXT=text: one more file of ours on the disk
+        i = args.index("--file")
+        name, val = args[i + 1].split("=", 1)
+        data = open(val[1:], "rb").read() if val.startswith("@") else val.replace("\\r", "\r").replace("\\n", "\n").encode()
+        files.append((name, data))
+        del args[i:i + 2]
     keys = args or ["CF"]
     for key in keys:
         log = probe_tmp.tmp(f"cc_{key}.log")
@@ -151,9 +169,13 @@ def main():
         img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
         fat12_add(img, "TINY", "COM", TINY)
         fat12_add(img, "CLOBBER", "COM", CLOBBER)
+        for name, data in files:
+            n, e = name.split(".")
+            fat12_add(img, n, e, data)
         open(dsk, "wb").write(img)
         script = probe_tmp.tmp(f"cc_{key}.tcl")
-        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "pokes": " ".join(pokes)})
+        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "pokes": " ".join(pokes),
+                                                                            "cmds": " ".join("%s {%s}" % kv for kv in cmds.items())})
         t0 = time.time()
         proc = subprocess.Popen(omsx_preflight.guarded(
             [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",

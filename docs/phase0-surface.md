@@ -14,6 +14,7 @@ SPDX-License-Identifier: BSD-2-Clause
 > [msxstart_20261203.out](../scratchpad/msxstart_20261203.out), [absbridge_v8.out](../scratchpad/absbridge_v8.out),
 > [commandcom_CF_20261203.out](../scratchpad/commandcom_CF_20261203.out), [commandcom_HBM2_20261203.out](../scratchpad/commandcom_HBM2_20261203.out),
 > [cells_CF_20261203.out](../scratchpad/cells_CF_20261203.out), [cells_HBM2_20261203.out](../scratchpad/cells_HBM2_20261203.out),
+> [cells3_CF_20261203.out](../scratchpad/cells3_CF_20261203.out), [regshell_CF_20261203.out](../scratchpad/regshell_CF_20261203.out),
 > and [phase0-f37d.md](phase0-f37d.md). Probe: [bootin.asm](../probes/dos/bootin.asm) +
 > [bootin_probe.py](../probes/dos/bootin_probe.py): on a copy of the oracle disk, Microsoft's MSXDOS.SYS is replaced by
 > ours, so the disk ROM and the disk's own boot sector start it.
@@ -141,9 +142,18 @@ value Microsoft's code put there is read `[M [cells_CF_20261203.out](../scratchp
 | `$D615`/`$D616` | **its length** (`$1046`) | `$C400` written: MSXDOS.SYS reads from `$C300` on past the TPA's top; zeroing all six bytes the same |
 | `$D617`/`$D618` | **the checksum** | `$C400` written: the same `$C300`-`$D345` read, a mismatch, a reload (entered at `$0100`) |
 | `$D619` | **a batch file is running** | FFh written: the next prompt is "Insert disk with batch file / and strike any key when ready" |
-| `$D61A` | not visible with FFh | COMMAND.COM writes it at its start and reads it every command `[A]` |
-| `$D62F`-`$D63B` | **not** the name the reload uses | `TINY    COM` written over `$D630`-`$D63A` before CLOBBER: COMMAND.COM is still the one reloaded `[A]` |
+| `$D61A` | not visible with FFh or 01 | COMMAND.COM writes it at its start and reads it every command `[A]` |
+| `$D62F`-`$D63B` | **the running batch file's FCB** (not the reload's file) | `TEST    BAT` written there with `$D619` = FFh, then `REM`: COMMAND.COM reads and runs TEST.BAT's next line (`TINY`). `TINY    COM` there before CLOBBER: COMMAND.COM is still the one reloaded `[M cells3]` |
+| `$D61B`-`$D658` | the batch's state | running a batch file writes `$D619` and all of it `[M cells3, B0]` |
+| `$DBFE`-`$DBFF` | stack | COMMAND.COM is entered with SP = `$DC00` `[M cells3: IN C300 ... SP=DC00]` |
+| `$F30E` | **the date format** DIR uses: 0 YY-MM-DD, 1 M-DD-YY, 2 DD-MM-YY | written before DIR: `02-04-11` / ` 4-11-02` / `11-04-02` `[M cells3]` |
+| `$F338` | 01 before COMMAND.COM starts: nothing visible | `[M cells3, F4]` `[A]` |
 | `$F23B` | **printer echo on** (Ctrl-P) | 01 written before DIR: the "D" echoes and output stops, waiting for a printer that is not there |
+
+The checksum's length counts **words**: our own block registered with length 14 made MSXDOS.SYS read 28 bytes
+(`$B000`-`$B01B`) `[M [regshell_CF_20261203.out](../scratchpad/regshell_CF_20261203.out)]`, so COMMAND.COM's
+`$C300`-`$D345` is `$0823` words. At COMMAND.COM's re-entry HL = `$C300`, the start it registered; whether MSXDOS.SYS
+always re-enters at the registered start is tested by regshell (our block registered, entered or not).
 
 The start, the checksum and the batch flag were repeated on the VG-8020 + HBD-F1 and the NMS 8250 with the same effect
 `[M [cells_HBM2_20261203.out](../scratchpad/cells_HBM2_20261203.out)]`. In the same runs **DIR shows dates per machine**:
