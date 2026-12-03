@@ -36,10 +36,15 @@ STEPS = ["$4030 BC=$0980 HL=$F1C9 (Microsoft's)", "$50A9 HL=$D606 DE=$DC80 (Micr
          "$5604 HL=ABCDEFGHTXT DE=ABCDEFGHTXT", "$5604 HL=ABCDEFGHTXT DE=ABCDEFGHTXU",
          "$5604 HL=ABCDEFGHTXU DE=ABCDEFGHTXT", "$5604 HL=A???????TXT DE=ABCDEFGHTXT",
          "$5604 HL=ABCDEFGHTXT DE=A???????TXT", "$5604 HL=abcdefghtxt DE=fresh buffer + sentinel",
-         "$402D HL=$0100 (JP to our code there)", "$402D HL = our code"]
+         "$402D HL=$0100 (JP to our code there)", "$402D HL = our code",
+         "$F37D ALLOC (1Bh)", "$F37D SETDTA (1Ah)", "$F37D SFIRST (11h) ???????????", "$F37D SNEXT (12h)",
+         "$F37D FOPEN (0Fh) SIMPLE.BAS", "$F37D RDSEQ (14h)", "$F37D FMAKE (16h) ZZNEW.TMP", "$F37D WRSEQ (15h)",
+         "$F37D FCLOSE (10h)", "$F37D ALLOC (1Bh) drive B", "$F37D ALLOC (1Bh) drive A"]
+FOOT = [3] + list(range(21, 32))
+KEYSTEPS = (30, 31)                        # a one-drive machine asks for B's / A's disk: the harness types a key           # the steps whose RAM writes make the disk ROM's footprint
 OURS = [(0x0000, 0x0040, "our page-0 services"), (0x0100, 0x0103, "our JP at $0100"), (0x0300, 0x0340, "our SSW"),
-        (0xC200, 0xC3B0, "our record"), (0xC3B0, 0xC700, "our stacks"), (0xC800, 0xCE00, "our code and data"),
-        (0xDC5B, 0xDC80, "our FCB")]
+        (0xC200, 0xC480, "our record"), (0xC480, 0xC700, "our stacks"), (0xC800, 0xCE3C, "our code and data"),
+        (0xDC5B, 0xDC80, "our FCB"), (0xD000, 0xD085, "our FCBs"), (0xD400, 0xD480, "our DTA")]
 STAT = {0: "returned", 2: "DID NOT RETURN in 10 s", 3: "jumped to our HL", 4: "trap (a page-0 service refused)",
         0xFF: "not run"}
 RLEN = 20
@@ -56,8 +61,8 @@ def build():
         raise SystemExit(f"pasmo failed:\n{p.stderr}")
     syms = {l.split()[0]: int(l.split()[2].rstrip("H"), 16) for l in open(sym) if " EQU " in l.replace("\t", " ")}
     b = open(blob, "rb").read()
-    if 0xC800 + len(b) > 0xCE00:
-        raise SystemExit(f"blob ends at {0xC800 + len(b):#x}: past $CE00, our declared area (FOPEN gets HL = $CE3C)")
+    if 0xC800 + len(b) > 0xCE3C:
+        raise SystemExit(f"blob ends at {0xC800 + len(b):#x}: past $CE3C, FOPEN's HL")
     return standin(b), syms, len(b)
 
 
@@ -71,8 +76,9 @@ def run(key, sysfile, syms):
     ours = "[cap::word 0xC200] == 21587"           # "ST": our record is there
     open(script, "w").write("\n".join([
         "set throttle off",
-        DC.tcl_prelude(own=[(0xC200, 0xC3B0, "startcall's record"), (0xC800, 0xCE00, "startcall's code and names"),
-                            (0xDC5B, 0xDC80, "startcall's FCB")]),
+        DC.tcl_prelude(own=[(0xC200, 0xC480, "startcall's record"), (0xC800, 0xCE3C, "startcall's code and names"),
+                            (0xDC5B, 0xDC80, "startcall's FCB"), (0xD000, 0xD085, "startcall's FCBs"),
+                            (0xD400, 0xD480, "startcall's DTA")]),
         f"proc say {{s}} {{ set f [open {{{out}}} a]; puts $f $s; close $f }}",
         "proc pre {} { cap::snap s 0 0x10000 }",
         "proc post {} {",
@@ -92,13 +98,14 @@ def run(key, sysfile, syms):
         f"debug set_bp {syms['pre']} {{{ours}}} pre",
         f"debug set_bp {syms['post']} {{{ours}}} post",
         "set ::last -1; set ::same 0; set ::polls 0",
-        "proc dump {why} { say \"WHY $why\"; say \"REC [cap::read 0xC200 0x1B0]\"; say \"SCREEN [cap::screen]\"; exit }",
+        "proc dump {why} { say \"WHY $why\"; say \"REC [cap::read 0xC200 0x280]\"; say \"SCREEN [cap::screen]\"; exit }",
         "proc poll {} {",
         "  incr ::polls",
         "  if {[cap::word 0xC200] eq 21587 && [cap::byte 0xC205] == 1} { dump done; return }",
         "  set st [cap::byte 0xC204]",
         "  if {$st eq $::last} { incr ::same } else { set ::same 0; set ::last $st }",
-        f"  if {{[cap::word 0xC200] eq 21587 && $st > 0 && $::same >= 20}} {{ say \"HANG $st\"; "
+        f"  if {{$st in {{{' '.join(map(str, KEYSTEPS))}}} && $::same > 0 && $::same % 4 == 0}} {{ say \"KEY $st\"; type x }}",
+        f"  if {{[cap::word 0xC200] eq 21587 && $st > 0 && $::same >= 40}} {{ say \"HANG $st\"; "
         f"reg pc {syms['hang_res']}; set ::same 0 }}",
         "  if {$::polls > 900} { dump timeout; return }",
         "  after time 0.5 poll }",
@@ -209,8 +216,23 @@ def main():
         print("   the ROM's calls into our page-0 services, per step (count x kind slot target):")
         for st in sorted(svc):
             print(f"      {st}: " + ", ".join(f"{n} x {k}" for k, n in sorted(svc[st].items())))
+        # the disk ROM's RAM footprint: every address the FOOT steps changed, outside ours, below $F380 (the BIOS's)
+        foot = set()
+        for st in FOOT:
+            if st in changed:
+                _, rest = split_ours(changed[st])
+                foot |= {a for s0, e0 in rest for a in range(s0, e0) if 0xC000 <= a < 0xF380}
+        if foot:
+            rs = []
+            for a in sorted(foot):
+                if rs and rs[-1][1] == a:
+                    rs[-1] = (rs[-1][0], a + 1)
+                else:
+                    rs.append((a, a + 1))
+            txt, total = fmt_ranges(rs)
+            print(f"   the disk ROM's writes in $C000-$F37F over steps {FOOT}: lowest ${min(foot):04X}, {total} bytes: {txt}")
         for l in lines:
-            if l.startswith("HANG"):
+            if l.startswith("HANG") or l.startswith("KEY"):
                 print(f"   harness: {l}")
     return 0
 

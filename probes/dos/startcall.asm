@@ -27,6 +27,10 @@ stack   equ 0C700h              ; page 3, free once the boot sector has run: dow
 stack2  equ 0C4C0h              ; where `back` / `land` push the registers they record
 ENTRYIX equ 0                   ; in the table: IX / IY as found at entry
 LANDHL  equ 0FFFFh              ; in the table: HL = our `land`
+FCBS    equ 0D000h              ; our FCBs and DTA for the BDOS footprint steps (page 3, unused by our stand-in)
+FCBR    equ 0D030h
+FCBW    equ 0D060h
+DTA     equ 0D400h
 
         org 0C800h
 
@@ -86,6 +90,27 @@ start:  di
         ldir
         ld hl,fname
         ld de,FCB+1
+        ld bc,11
+        ldir
+        ; our FCBs: "???????????" (search), SIMPLE.BAS (read), ZZNEW.TMP (create); the DTA filled with "Z"
+        ld hl,FCBS
+        ld de,FCBS+1
+        ld bc,FCBW+37-FCBS-1
+        ld (hl),0
+        ldir
+        ld hl,DTA
+        ld de,DTA+1
+        ld bc,128-1
+        ld (hl),'Z'
+        ldir
+        ld hl,fnames
+        ld de,FCBS+1
+        ld bc,11
+        ldir
+        ld de,FCBR+1
+        ld bc,11
+        ldir
+        ld de,FCBW+1
         ld bc,11
         ldir
         ld a,0FFh
@@ -272,6 +297,7 @@ n_w:    db "A???????TXT"
 n_low:  db "abcdefghtxt"
 n_d:    db "-----------"           ; a fresh target, then a sentinel byte
 n_s:    db 0A5h
+fnames: db "???????????SIMPLE  BASZZNEW   TMP"
 ; the calls: target, BC, DE, HL, IX, IY (IX / IY 0: as at entry; HL LANDHL: our `land`)
 steps:  dw 4030h, 0980h, 0, 0F1C9h, ENTRYIX, ENTRYIX          ; 1  Microsoft's start calls, its registers
         dw 50A9h, 0, 0DC80h, 0D606h, ENTRYIX, ENTRYIX         ; 2
@@ -293,7 +319,19 @@ steps:  dw 4030h, 0980h, 0, 0F1C9h, ENTRYIX, ENTRYIX          ; 1  Microsoft's s
         dw 5604h, 0, n_d, n_low, ENTRYIX, ENTRYIX             ; 18 lower case from HL's, into a fresh buffer
         dw 402Dh, 0, 0, 0100h, ENTRYIX, ENTRYIX               ; 19 $402D with HL = $0100 (JP land there)
         dw 402Dh, 0, 0, LANDHL, ENTRYIX, ENTRYIX              ; 20 $402D with HL = land
-NSTEPS  equ 20
+        ; the disk ROM's RAM footprint: published BDOS functions through $F37D (C the function)
+        dw 0F37Dh, 001Bh, 0, 0, ENTRYIX, ENTRYIX              ; 21 ALLOC, default drive: IX = DPB, IY = FAT buffer
+        dw 0F37Dh, 001Ah, DTA, 0, ENTRYIX, ENTRYIX            ; 22 SETDTA
+        dw 0F37Dh, 0011h, FCBS, 0, ENTRYIX, ENTRYIX           ; 23 SFIRST ???????????
+        dw 0F37Dh, 0012h, FCBS, 0, ENTRYIX, ENTRYIX           ; 24 SNEXT
+        dw 0F37Dh, 000Fh, FCBR, 0, ENTRYIX, ENTRYIX           ; 25 FOPEN SIMPLE.BAS
+        dw 0F37Dh, 0014h, FCBR, 0, ENTRYIX, ENTRYIX           ; 26 RDSEQ
+        dw 0F37Dh, 0016h, FCBW, 0, ENTRYIX, ENTRYIX           ; 27 FMAKE ZZNEW.TMP
+        dw 0F37Dh, 0015h, FCBW, 0, ENTRYIX, ENTRYIX           ; 28 WRSEQ (128 x "Z")
+        dw 0F37Dh, 0010h, FCBW, 0, ENTRYIX, ENTRYIX           ; 29 FCLOSE
+        dw 0F37Dh, 001Bh, 0002h, 0, ENTRYIX, ENTRYIX          ; 30 ALLOC drive B (a one-drive machine asks for the disk)
+        dw 0F37Dh, 001Bh, 0001h, 0, ENTRYIX, ENTRYIX          ; 31 ALLOC drive A again
+NSTEPS  equ 31
 tptr:   dw 0
 vtgt:   dw 0
 vbc:    dw 0

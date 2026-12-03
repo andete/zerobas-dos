@@ -52,6 +52,9 @@ Every address the pages name, in one list. "Who" is who provides it.
 | `$D619`, `$D61A`, `$D61B`-`$D658` | batch running; open; the batch state (FCB at `$D62F`) | the same | [D](shell.md) |
 | `$DA40` | MSXDOS.SYS's copy of an FCB handed to the ROM; a program's IY at entry | MSXDOS.SYS | [B](rom-surface.md), [C](program-environment.md) |
 | `$DC00` | COMMAND.COM's SP at re-entry | | [D](shell.md) |
+| `$DD0E` (CF-3300; `$DD08`, `$DD09`) | the bottom of the disk ROM's RAM under DOS, as `$4030` returns it | disk ROM | [B](rom-surface.md) |
+| `$DF94`, `$E595` (CF-3300; +1, +2 on the others) | drive B's and drive A's FAT buffers | disk ROM | [B](rom-surface.md) |
+| `$F195`, `$F1AA` (CF-3300; +1, +2 on the others) | drive A's and drive B's DPB | disk ROM | [A](boot-in.md), [B](rom-surface.md) |
 | `$F1C9` | disk-ROM RAM routine: STROUT's entry | disk ROM | [B](rom-surface.md) |
 | `$F23B`, `$F30E`, `$F338` | printer echo; date format; open | disk-ROM work area | [D](shell.md) |
 | `$F368`, `$F36B` | disk ROM into page 1; RAM back | disk ROM (RAM routines) | [B](rom-surface.md) |
