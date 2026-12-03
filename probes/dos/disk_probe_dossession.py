@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.join(REPO, "probes", "lib"))
 sys.path.insert(0, os.path.join(REPO, "probes", "dos"))
 import omsx_preflight                               # noqa: E402
 import probe_tmp                                    # noqa: E402
+import dos_capture                                  # noqa: E402
 from disk_probe_bdos import fat12_add               # noqa: E402  (reuse, don't duplicate)
 
 OMSX = os.environ.get("OPENMSX") or shutil.which("openmsx") or "/opt/homebrew/bin/openmsx"
@@ -109,13 +110,10 @@ def tcl(out):
                      for tag, typed, wait in SESSION)
     return "\n".join([
         "set throttle off",
-        "proc rd {a} { debug read memory $a }",
-        "proc rd16 {a} { expr {[rd $a] + 256*[rd [expr {$a+1}]]} }",
-        "proc screen {} {",
-        "  set m [rd 0xFCAF]",
-        "  if {$m == 0} { set base [rd16 0xF3B3]; set w 40 } else { set base [rd16 0xF3BD]; set w 32 }",
-        "  binary scan [debug read_block VRAM $base [expr {$w*24}]] H* h",
-        "  return [list $w $h] }",
+        # D-P0MASK: every read goes through capture.tcl (system work-area cells, the text screen's name table)
+        dos_capture.tcl_prelude(),
+        "proc rd {a} { cap::byte $a }",
+        "proc screen {} { cap::screen }",
         "proc snap {tag} {",
         "  lassign [screen] w h",
         f"  set f [open {{{out}}} a]",

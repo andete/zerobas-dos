@@ -23,8 +23,10 @@ this project finds its own.
 - Microsoft's `MSXDOS.SYS` (2432 B, 1.03) and `COMMAND.COM` (6528 B, 1.08) come from a private disk image outside
   this repo. **Copy the image before attaching it; never attach the original.**
 - Never commit the image, either file, or any byte of them. `.gitignore` refuses `*.dsk`.
-- Captures mask the reference's code in RAM (the resident kernel, COMMAND.COM's image) to a hash. See
-  [spec-plan.md](spec-plan.md), "Clean-room hazards".
+- **Every memory read goes through [capture.tcl](../probes/lib/capture.tcl)**, loaded by
+  `dos_capture.tcl_prelude(own=[...])`: `cap::read`, `cap::word`, `cap::byte`, `cap::screen`. Declare your
+  program and buffers as `own`; everything else that is not a published data cell comes back masked. Disk images go
+  through `dos_capture.disk_contents` / `image_diff`. `make capture-check` fails a raw read.
 
 ## Commits
 

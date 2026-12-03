@@ -6,14 +6,26 @@
 PYTHON ?= python3
 PASMO ?= pasmo
 
-.PHONY: all check temp-root-check todo-check
+.PHONY: all check temp-root-check todo-check capture-check capture-test capture-live
 
 all: check
 
-check: temp-root-check todo-check
+check: temp-root-check todo-check capture-check capture-test
 
 temp-root-check:
 	$(PYTHON) -u tools/check_temp_root.py
 
 todo-check:
 	$(PYTHON) -u tools/todo_items.py --check
+
+# D-P0MASK: every memory read goes through probes/lib/capture.tcl ...
+capture-check:
+	$(PYTHON) -u tools/check_captures.py
+
+# ... and its masking holds, each check with a control that must fail (tclsh, no emulator)
+capture-test:
+	$(PYTHON) -u tools/test_capture.py
+
+# the same library inside a real openMSX (C-BIOS_MSX1_EU: no Microsoft code), one emulator run
+capture-live:
+	$(PYTHON) -u probes/dos/capture_live.py

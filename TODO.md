@@ -10,7 +10,7 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 
 ## Phase 0 — measure before any code
 
-- [ ] **MASK THE REFERENCE'S CODE IN RAM BEFORE ANY CAPTURE (D-P0MASK, 2026-12-03).** -> [D-P0MASK](todo/open/D-P0MASK.md) <!-- item:open/D-P0MASK -->
+- [x] **MASK THE REFERENCE'S CODE IN RAM BEFORE ANY CAPTURE (D-P0MASK, 2026-12-03).** -> [D-P0MASK](todo/done/D-P0MASK.md) <!-- item:done/D-P0MASK -->
 
 - [ ] **WHAT THE DISK ROM'S OWN $F37D ANSWERS WITH NO MSXDOS.SYS LOADED (D-P0F37D, decides contract B).** -> [D-P0F37D](todo/open/D-P0F37D.md) <!-- item:open/D-P0F37D -->
 

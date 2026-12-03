@@ -1,0 +1,17 @@
+slots 0 X | 0 X | 3 X | 3 X
+  N $0000-$7FFF  
+  M $8000-$CFFF  blocks 80/80 hashed
+  D $D000-$D00F  16 bytes
+  M $D010-$F3AD  blocks 36/36 hashed
+  D $F3AE-$FD99  2540 bytes
+  M $FD9A-$FFE6  blocks 3/3 hashed
+  D $FFE7-$FFFF  25 bytes
+PASS  pages 0-1 are ROM: N, nothing read
+PASS  the marker is in no D segment
+PASS  $C000's block is hashed
+PASS  own $D000-$D00F exact
+PASS  work area $F3AE-$FD99 read
+PASS  code ranges masked: no D byte inside them
+PASS  screen is a name table
+
+ALL AS PREDICTED

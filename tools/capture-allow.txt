@@ -1,0 +1,10 @@
+# tools/capture-allow.txt -- probe files that read memory or VRAM without probes/lib/capture.tcl, and how many raw
+# reads each has. tools/check_captures.py: this set may shrink, never grow.
+#
+# omsx_preflight: answers the date prompt; reads SCRMOD, TXTNAM / T32NAM (published work-area cells, MSX2 TH
+# appendix 4) and the text screen's name table -- the same cells cap::screen reads. To move to cap::screen.
+probes/lib/omsx_preflight.py 6
+# Copied from zerobas with the scaffold; they read RAM buffers and the screen directly. Each moves to capture.tcl
+# when it is first used here (D-TOOLADAPT), and its pin goes.
+probes/dos/disk_probe_bdos.py 4
+probes/dos/disk_probe_filewrite.py 1

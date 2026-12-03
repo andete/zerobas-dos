@@ -1,0 +1,132 @@
+# Copyright (c) 2026 Joost Yervante Damad
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# capture.tcl -- the ONLY road from a running machine's memory to a probe's output (D-P0MASK).
+#
+# Under MSX-DOS the reference's code lives in RAM: MSXDOS.SYS above the TPA, COMMAND.COM inside it, the disk ROM's
+# resident routines in its work area, and the BIOS's own routines and hooks in the system area. A RAM capture would
+# copy that code into our files. So every byte is MASKED unless it is on a readable list: a cell a published
+# interface document names as data (probes/lib/dos_capture.py, READABLE, each with its source), or a range the probe
+# declares as its own (its program, its buffers). A masked byte never leaves this interpreter: it is reported only as
+# part of a salted block hash, which says "changed / unchanged" and nothing else.
+#
+# Rules this file enforces, not the probe's discipline:
+#   1. CODE ranges (BIOS routines in RAM, hooks, pointers into ROM) are masked even when a probe declares them its own.
+#   2. A byte in pages 0-2 is read only while that page shows the same slot as page 3 (RAM). Otherwise it is NOT RAM:
+#      a ROM is mapped there, and its bytes are neither returned nor hashed.
+#   3. A masked byte is hashed only as part of its whole 256-byte block (all masked RAM bytes of the block, whatever
+#      the request covered), so no choice of window can single a byte out; a block with fewer than MINHASH masked
+#      bytes gets no hash at all.
+#   4. VRAM: only the current text screen's name table (cap::screen). The pattern tables hold the reference's font.
+#
+# Output of cap::read: one Tcl list per segment
+#   {D <addr> <hex>}                 readable bytes
+#   {M <addr> <len> <blk:hash ...>}  masked RAM; one hash per touched block ("-" when the block has too few)
+#   {N <addr> <len>}                 not RAM (a ROM is mapped in that page)
+
+namespace eval cap {
+    variable salt ""
+    variable readable {}   ;# {start end name}, end exclusive -- set by the Python side from READABLE
+    variable code {}       ;# {start end name} -- masked always
+    variable own {}        ;# {start end reason} -- the probe's own ranges
+    variable MINHASH 16
+}
+
+proc cap::_in {a ranges} {
+    foreach r $ranges {
+        if {$a >= [lindex $r 0] && $a < [lindex $r 1]} { return 1 }
+    }
+    return 0
+}
+
+# which of pages 0-3 show RAM; taken once per cap::read (the probe is paused while a Tcl callback runs)
+proc cap::_slots {} {
+    variable ramp {}
+    for {set p 0} {$p < 4} {incr p} {
+        lappend ramp [expr {$p == 3 || [get_selected_slot $p] eq [get_selected_slot 3]}]
+    }
+}
+
+proc cap::_ram {page} {
+    variable ramp
+    return [lindex $ramp $page]
+}
+
+# 0 readable, 1 masked RAM, 2 not RAM
+proc cap::class {a} {
+    variable readable; variable code; variable own
+    if {![cap::_ram [expr {$a >> 14}]]} { return 2 }
+    if {[cap::_in $a $code]} { return 1 }
+    if {[cap::_in $a $own] || [cap::_in $a $readable]} { return 0 }
+    return 1
+}
+
+proc cap::_fnv {bytes} {
+    variable salt
+    set h 0xcbf29ce484222325
+    foreach c [concat [split $salt ""] $bytes] {
+        if {[string is integer -strict $c]} { set v $c } else { scan $c %c v }
+        set h [expr {(($h ^ $v) * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF}]
+    }
+    return [format %016llx $h]
+}
+
+proc cap::_blockhash {blk} {
+    variable MINHASH
+    set masked {}
+    set base [expr {$blk << 8}]
+    for {set a $base} {$a < $base + 256} {incr a} {
+        if {[cap::class $a] == 1} { lappend masked $a [debug read memory $a] }
+    }
+    if {[llength $masked] / 2 < $MINHASH} { return - }
+    return [cap::_fnv $masked]
+}
+
+proc cap::read {addr len} {
+    cap::_slots
+    set out {}
+    set a $addr
+    set end [expr {$addr + $len}]
+    while {$a < $end} {
+        set k [cap::class $a]
+        set s $a
+        while {$a < $end && [cap::class $a] == $k} { incr a }
+        if {$k == 0} {
+            binary scan [debug read_block memory $s [expr {$a - $s}]] H* hx
+            lappend out [list D $s $hx]
+        } elseif {$k == 1} {
+            set hs {}
+            for {set b [expr {$s >> 8}]} {$b <= (($a - 1) >> 8)} {incr b} {
+                lappend hs [format %02x:%s $b [cap::_blockhash $b]]
+            }
+            lappend out [list M $s [expr {$a - $s}] $hs]
+        } else {
+            lappend out [list N $s [expr {$a - $s}]]
+        }
+    }
+    return $out
+}
+
+# a 16-bit little-endian cell, or "" when either byte is not readable
+proc cap::word {addr} {
+    set segs [cap::read $addr 2]
+    if {[llength $segs] != 1 || [lindex $segs 0 0] ne "D"} { return "" }
+    scan [lindex $segs 0 2] %2x%2x lo hi
+    return [expr {$lo + 256 * $hi}]
+}
+
+proc cap::byte {addr} {
+    set segs [cap::read $addr 1]
+    if {[lindex $segs 0 0] ne "D"} { return "" }
+    scan [lindex $segs 0 2] %2x v
+    return $v
+}
+
+# The text screen: {width hex} of the name table of SCREEN 0 or 1 (SCRMOD $FCAF; TXTNAM $F3B3 / T32NAM $F3BD, MSX2
+# Technical Handbook appendix 4), 24 rows. The only VRAM read this library offers.
+proc cap::screen {} {
+    set m [cap::byte 0xFCAF]
+    if {$m == 0} { set base [cap::word 0xF3B3]; set w 40 } else { set base [cap::word 0xF3BD]; set w 32 }
+    binary scan [debug read_block VRAM $base [expr {$w * 24}]] H* h
+    return [list $w $h]
+}

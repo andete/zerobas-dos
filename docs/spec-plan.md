@@ -122,7 +122,9 @@ In zerobas the reference code lived in ROM, which probes never captured; here it
 sits at `$D606`–`$DD0E` on the CF-3300, COMMAND.COM sits in the TPA, and both are on every disk image.
 
 - **Masking in the probe library.** Captures replace the kernel range and COMMAND.COM's image with a hash. The library
-  enforces this, so it does not depend on discipline.
+  enforces this, so it does not depend on discipline: [capture.tcl](../probes/lib/capture.tcl) returns only cells a
+  published document names as data or ranges the probe owns, and `make capture-check` fails any other memory read
+  (D-P0MASK).
 - **Disk images** are compared through FAT, directory and file contents. The two DOS files are compared by hash only.
 - **PCs.** We record where a program jumps into the reference (the call target and its registers), as zerobas's
   `callseq` and game catalogue do. We never record a PC inside reference code, and never print decoded instructions
@@ -150,7 +152,7 @@ Then Joost gets the job size: contract items per page, programs needing kernel i
 
 ## Order of work
 
-1. Scaffold the repo (done 2026-12-03). Add RAM masking to the probe library before any capture.
+1. Scaffold the repo, and add RAM masking to the probe library before any capture (both done 2026-12-03).
 2. Phase 0, measurements 1 to 4.
 3. Size report to Joost, with contract B decided on the `$F37D` evidence.
 4. Spec pages and rules for A, C and D (MSXDOS.SYS), reviewed until FINAL. Then build.
