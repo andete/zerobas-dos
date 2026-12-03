@@ -1,0 +1,29 @@
+
+===== CF
+   OPEN 14.81379560810103 tpatop=D606
+   DONE
+   row  3 0E SELDSK  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1
+   row  8 0B CONST   bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1
+   row  9 02 CONOUT  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  bios-ram->$00A2(0-X)x1
+   row 10 09 STROUT  diskrom-ram->$53A8(3-1)x3  bios-ram->$00B7(0-X)x3  bios-ram->$009C(0-X)x3  bios-ram->$00A2(0-X)x3  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1
+   row 11 06 DIRIO   bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1
+   row 12 1B ALLOC   bios-ram->$4013(3-1)x1  bios-ram->$0038(0-X)x5  hooks->$0030(0-X)x5  bios-ram->$782B(3-1)x5
+   row 13 11 SFIRST  diskrom-ram->$5604(3-1)x1  bios-ram->$4013(3-1)x1  bios-ram->$4010(3-1)x3  bios-ram->$0038(0-X)x30  hooks->$0030(0-X)x30  bios-ram->$782B(3-1)x30
+   row 14 12 SNEXT   diskrom-ram->$5604(3-1)x1  bios-ram->$4010(3-1)x2  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$782B(3-1)x3
+   row 15 0F FOPEN   bios-ram->$0038(0-X)x4  hooks->$0030(0-X)x4  bios-ram->$782B(3-1)x4  diskrom-ram->$5604(3-1)x1  bios-ram->$4013(3-1)x1  bios-ram->$4010(3-1)x3
+   row 16 14 RDSEQ   bios-ram->$4010(3-1)x1  bios-ram->$0038(0-X)x29  hooks->$0030(0-X)x29  bios-ram->$782B(3-1)x29
+   row 17 23 FSIZE   diskrom-ram->$5604(3-1)x1  bios-ram->$4013(3-1)x1  bios-ram->$4010(3-1)x3  bios-ram->$0038(0-X)x31  hooks->$0030(0-X)x32  bios-ram->$782B(3-1)x32
+   row 21 27 RDBLK   bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1
+   row 23 10 FCLOSE  diskrom-ram->$5604(3-1)x1
+   row 24 16 FMAKE   diskrom-ram->$5604(3-1)x1  bios-ram->$4013(3-1)x1  bios-ram->$4010(3-1)x7  bios-ram->$0038(0-X)x9  hooks->$0030(0-X)x9  bios-ram->$782B(3-1)x9
+   row 25 15 WRSEQ   bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$782B(3-1)x3
+   row 27 26 WRBLK   bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1
+   row 29 22 WRRND   bios-ram->$4010(3-1)x1  bios-ram->$0038(0-X)x31  hooks->$0030(0-X)x31  bios-ram->$782B(3-1)x31
+   row 30 28 WRZER   bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1
+   row 31 10 FCLOSE  diskrom-ram->$5604(3-1)x1  bios-ram->$4010(3-1)x5  bios-ram->$0038(0-X)x40  hooks->$0030(0-X)x41  bios-ram->$782B(3-1)x41
+   row 32 17 FREN    diskrom-ram->$5604(3-1)x2  bios-ram->$4013(3-1)x1  bios-ram->$4010(3-1)x12  bios-ram->$0038(0-X)x19  hooks->$0030(0-X)x19  bios-ram->$782B(3-1)x19
+   row 33 13 FDEL    diskrom-ram->$5604(3-1)x1  bios-ram->$4013(3-1)x1  bios-ram->$4010(3-1)x8  bios-ram->$0038(0-X)x14  hooks->$0030(0-X)x14  bios-ram->$782B(3-1)x14
+   row 35 2F RDABS   bios-ram->$4010(3-1)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1
+   row 36 30 WRABS   bios-ram->$4010(3-1)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1
+   row 38 2B SDATE   bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1
+   row 255 ?          kernel->$50A9(3-1)x1  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$782B(3-1)x3

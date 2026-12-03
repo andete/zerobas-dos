@@ -93,6 +93,23 @@ Microsoft's registers, before putting RAM in page 1, still hangs on every absolu
 [absbridge_v8.out](../scratchpad/absbridge_v8.out)]`. The remaining candidates (`$4462`, `$5604`, what `$F37D` leads to
 after a DOS boot) take arguments that point into Microsoft's kernel `[A]`.
 
+## `$0005` under MSX-DOS: which ROM entries each function reaches (CF-3300, first pass)
+
+[bdosmap.asm](../probes/dos/bdosmap.asm) calls 41 rows of MSX-DOS 1 functions through `$0005` from a .COM, writing its
+row number to a cell of its own before each; [bdosmap_probe.py](../probes/dos/bdosmap_probe.py) records each move of
+control from RAM code outside the TPA into a ROM, with the row `[M [bdosmap_CF_20261203.out](../scratchpad/bdosmap_CF_20261203.out)]`:
+
+- **No ROM call at all** for VERSION, CURDRV, LOGIN, SETDTA, GDATE, GTIME, VERIFY, SETRND and others: answered in RAM.
+- **Console:** CONOUT and DIRIO reach the BIOS (`$00B7`, `$009C`, `$00A2` CHPUT); STROUT also the disk ROM at `$53A8`.
+- **Files:** SFIRST, SNEXT, FOPEN, FSIZE, FCLOSE, FMAKE, FREN, FDEL reach the disk ROM at `$5604` once, then sector
+  I/O through DSKIO `$4010` and DSKCHG `$4013`; RDSEQ, WRRND, RDABS, WRABS only DSKIO.
+- Almost all of these calls come **from RAM routines outside Microsoft's code**: the disk ROM's resident routines
+  (`$F100`-`$F37F`, e.g. into `$5604`, `$53A8`) or the BIOS's inter-slot routines (`$F380`-`$F3AD`, into DSKIO, DSKCHG and
+  the BIOS); the interrupt adds `$0038` and the disk ROM's timer via the hook.
+
+So the path is `$0005` → MSXDOS.SYS's resident code → the ROMs' RAM-resident routines → the ROMs. Which RAM routine
+each function enters, and with which registers, is the missing hop `[A]` (needs a ruling: see the completeness map).
+
 ## Contract C — what a program receives from COMMAND.COM, measured
 
 [args.asm](../probes/dos/args.asm) / [args_probe.py](../probes/dos/args_probe.py) record a .COM's entry state and the

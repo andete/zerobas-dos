@@ -26,7 +26,7 @@ The work is done when no row says open; then each contract gets its spec page wi
 | S4 | what each de-facto entry does (`$4030`, `$50A9`, `$4462`, `$5604`, `$47B2`, `$402D`, `$5454`): inputs → outputs, memory it changes | open | call each from our stand-in, the inputs varied; outputs and changed published / our cells recorded |
 | S5 | relocation: where its resident part lives (`$D606` up, `$0006`) and what it leaves in page 0 | M (`$0006` = `$D606`); open (page 0's entries after its start) | page-0 inventory by behaviour: call each entry from a .COM, as in phase0-f37d |
 | S6 | page 1 = RAM after its start; slots a program finds | open | .COM entry state probe (C1) |
-| S7 | `$0005`: every function, as the ROM's kernel answers it, through MSXDOS.SYS | M for most via zerobas's exercisers + phase0-f37d; open: through Microsoft's `$0005` under DOS for the full set | run f37dx's table as a .COM under Microsoft's MSX-DOS |
+| S7 | `$0005`: how MSXDOS.SYS dispatches each function to the ROMs | M (which ROM entries each function reaches, CF-3300) / open (which ROM-resident RAM routine MSXDOS.SYS calls for each, with registers: pending a ruling) | bdosmap |
 | S8 | warm boot `$0000`: the checksum check, re-entry or reload | M (range from `$D613`-`$D618`; re-entry at the registered start; reload entered at `$0100` with BC = HL = the file's length) | phase0-surface D |
 | S9 | the checksum algorithm | M (16-bit sum of little-endian words; the length in words) | phase0-surface D |
 | S10 | reload: which file, from which drive, "INSERT A DISKETTE" when absent | P (message) / open (behaviour, keys) | delete COMMAND.COM on a copy after boot; probe the prompt and keys |
