@@ -1,0 +1,19 @@
+stand-in MSXDOS.SYS: 2546 bytes
+
+ZB: end=timeout; our record vanished 1 time(s)
+   entered at $0100; whole file loaded: yes
+   AF=0144 BC=09F2 DE=0001 HL=09F2 IX=F195 IY=C0AB SP=F51F
+   AF'=FC54 BC'=00FC DE'=0000 HL'=006C I=00 interrupts=off
+   port A8h=FF (pages 0-3: 3 3 3 3); page 3's secondary register=04
+   T1 RDSLT $000C own byte (expect A=5A): returned; A=00 F=00 HL=0000 BC=0000
+   T2 $F37D version: HUNG
+   T3 $0005 version: returned; A=00 F=00 HL=0000 BC=0000
+
+CF: end=done; our record vanished 0 time(s)
+   entered at $0100; whole file loaded: yes
+   AF=0142 BC=09F2 DE=0000 HL=09F2 IX=F195 IY=C0AB SP=F51F
+   AF'=FFAC BC'=FFC0 DE'=F304 HL'=FCC8 I=00 interrupts=off
+   port A8h=FF (pages 0-3: 3 3 3 3); page 3's secondary register=04
+   T1 RDSLT $000C own byte (expect A=5A): returned; A=5A F=AC HL=C7F0 BC=FFC0
+   T2 $F37D version: returned; A=22 F=80 HL=0022 BC=000C
+   T3 $0005 version: returned; A=00 F=AC HL=0022 BC=03FC

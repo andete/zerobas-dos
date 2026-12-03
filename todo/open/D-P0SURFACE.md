@@ -7,3 +7,8 @@
       Microsoft's MSXDOS.SYS does at its start (absolute sectors hang without it; [phase0-f37d.md](../../docs/phase0-f37d.md)
       rule 18). Include MSXDOS.SYS's calls into the ROM during its start (call targets + registers, callseq-style, never
       a PC inside the reference) in this inventory.
+      ➕ 2026-12-03, contract A measured ([phase0-surface.md](../../docs/phase0-surface.md)): MSXDOS.SYS entered at
+      `$0100`, the whole file loaded (6.5 KB tried), BC = HL = its length, IX = a DPB, IY = `$C0AB`, SP = `$F51F`,
+      interrupts off, page 1 = the disk ROM; RDSLT, `$F37D` and `$0005` already work at entry (CF-3300, HBD-F1,
+      NMS 8250). zerobas enters ours but resets on its first call (reported to zerobas). Published parts of C and D
+      inventoried. Still open: MSXDOS.SYS's own start (needs a ruling), warm boot, Ctrl-C, the COMMAND.COM reload.

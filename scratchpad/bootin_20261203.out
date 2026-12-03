@@ -1,0 +1,33 @@
+
+CF: end=done
+   entered at $0100: yes; whole file loaded: yes
+   AF=0142 BC=195D DE=0000 HL=195D IX=F195 IY=C0AB SP=F51F
+   AF'=FFAC BC'=FFC0 DE'=F304 HL'=FCC8 I=00 interrupts=off
+   port A8h=FF (pages 0-3: 3 3 3 3); page 3's secondary register=04
+   T1 RDSLT $000C own byte (expect A=5A): returned; A=5A F=AC HL=C7F0 BC=FFC0
+   T2 $F37D version: returned; A=22 F=80 HL=0022 BC=000C
+   T3 $0005 version: returned; A=00 F=AC HL=0022 BC=03FC
+
+VG: end=timeout
+   NOT ENTERED (no record)
+
+HB: end=done
+   entered at $0100: yes; whole file loaded: yes
+   AF=0142 BC=195D DE=0000 HL=195D IX=F196 IY=C0AB SP=F51F
+   AF'=F724 BC'=F740 DE'=F3F0 HL'=FCC6 I=00 interrupts=off
+   port A8h=F7 (pages 0-3: 3 1 3 3); page 3's secondary register=not expanded
+   T1 RDSLT $000C own byte (expect A=5A): returned; A=5A F=A0 HL=C7F0 BC=C03F
+   T2 $F37D version: returned; A=22 F=80 HL=0022 BC=000C
+   T3 $0005 version: returned; A=00 F=A0 HL=0022 BC=03FC
+
+ZB: end=timeout
+   NOT ENTERED (no record)
+
+M2: end=done
+   entered at $0100: yes; whole file loaded: yes
+   AF=0142 BC=195D DE=0000 HL=195D IX=F197 IY=C0AB SP=F51F
+   AF'=FFAC BC'=FFC0 DE'=F3AE HL'=FCC8 I=00 interrupts=off
+   port A8h=FF (pages 0-3: 3 3 3 3); page 3's secondary register=AE
+   T1 RDSLT $000C own byte (expect A=5A): returned; A=5A F=AC HL=C7F0 BC=FFC0
+   T2 $F37D version: returned; A=22 F=80 HL=0022 BC=000C
+   T3 $0005 version: returned; A=00 F=AC HL=0022 BC=03FC
