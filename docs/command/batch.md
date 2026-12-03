@@ -18,8 +18,11 @@ SPDX-License-Identifier: BSD-2-Clause
 | a batch file naming another | the other runs; control does not come back (published) | `[P]` / `[A]` (measured run ambiguous) |
 | Ctrl-C at PAUSE | `^C`, "Terminate batch file (Y/N)?"; `Y` ends it | `[M]` |
 | ... answered `N` | the batch goes on with the line after `PAUSE` (`TYPE T1.TXT` ran, then `A>`) | `[M]` (VG-8020 + HBD-F1, NMS 8250; the CF-3300 run's Ctrl-C came too early to land) |
+| another key at "Terminate batch file (Y/N)?" | echoed, the question again `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]` | `[M]` |
+| `%5` with fewer arguments | empty | `[M]` |
+| `%%` / `%` before a non-digit (`[%]`) | `%` / both characters dropped (`[%]` → `[`) | `[M]` |
 | AUTOEXEC.BAT | run at a cold start in place of the date prompt | `[P]` `[M]` (the probes start that way) |
 
 ## Open
 
-- Answers other than `Y` / `N` at "Terminate batch file (Y/N)?"; Ctrl-C during a command inside a batch; a lone `%`, a missing argument `[A]`.
+- Ctrl-C during a command inside a batch; a `%` at the line's end `[A]`.

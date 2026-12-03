@@ -59,8 +59,10 @@ The date's form follows `$F30E` (0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY; [phase0-sur
 
 An entry whose date word is 0 shows no date (and no time) on all three `[M]`.
 
+Hidden (02h) and system (04h) files are not listed, not counted, and not found by TYPE, COPY or DEL; a read-only file
+(01h) is listed `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]`.
+
 ## Open
 
 - `DIR /W` at 80 columns (MSX2 `MODE 80`); widths below 32 `[A]`.
 - Date format 2 (DD-MM-YY): no machine measured has it `[A]`.
-- Hidden or system attributes in the listing `[A]`.

@@ -1,0 +1,3315 @@
+
+===== CF
+-- step 0: 'Q:DATE 85/3/3'  (t=21.0 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  A>.
+-- step 1: 'K:\\r'  (t=21.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  A>
+   |  A>.
+-- step 2: 'P:'  (t=22.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  A>
+   |  A>.
+-- step 3: 'Q:DATE'  (t=24.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date: .
+-- step 4: 'K:\\r'  (t=24.9 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>.
+-- step 5: 'P:'  (t=25.6 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>.
+-- step 6: 'Q:DATE 3/3/85'  (t=28.6 s)
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  Invalid date
+   |  Enter new date: .
+-- step 7: 'K:\\r'  (t=28.9 s)
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 8: 'P:'  (t=29.7 s)
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 9: 'Q:DATE'  (t=32.2 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date: .
+-- step 10: 'K:\\r'  (t=32.5 s)
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>.
+-- step 11: 'P:'  (t=33.2 s)
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>.
+-- step 12: 'Q:DATE 85.3.3'  (t=36.2 s)
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  A>.
+-- step 13: 'K:\\r'  (t=36.5 s)
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  A>
+   |  A>.
+-- step 14: 'P:'  (t=37.3 s)
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  A>
+   |  A>.
+-- step 15: 'Q:DATE'  (t=40.0 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date: .
+-- step 16: 'K:\\r'  (t=40.3 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>.
+-- step 17: 'P:'  (t=41.1 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>.
+-- step 18: 'Q:DATE 3.3.85'  (t=44.3 s)
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  Invalid date
+   |  Enter new date: .
+-- step 19: 'K:\\r'  (t=44.6 s)
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 20: 'P:'  (t=45.4 s)
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 21: 'Q:DATE'  (t=48.1 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date: .
+-- step 22: 'K:\\r'  (t=48.4 s)
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>.
+-- step 23: 'P:'  (t=49.2 s)
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>.
+-- step 24: 'Q:DATE 2001-3-3'  (t=52.4 s)
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  A>.
+-- step 25: 'K:\\r'  (t=52.7 s)
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  A>
+   |  A>.
+-- step 26: 'P:'  (t=53.5 s)
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  A>
+   |  A>.
+-- step 27: 'Q:DATE'  (t=56.2 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Sat 01-03-03
+   |  Enter new date: .
+-- step 28: 'K:\\r'  (t=56.5 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>.
+-- step 29: 'P:'  (t=57.3 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>.
+-- step 30: 'Q:DATE 3-3-2001'  (t=60.5 s)
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>.
+-- step 31: 'K:\\r'  (t=60.8 s)
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>.
+-- step 32: 'P:'  (t=61.6 s)
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>.
+-- step 33: 'Q:DATE'  (t=64.3 s)
+   |  A>DATE 2001-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Thu 03-03-20
+   |  Enter new date: .
+-- step 34: 'K:\\r'  (t=64.6 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Thu 03-03-20
+   |  Enter new date:
+   |  A>.
+-- step 35: 'P:'  (t=65.4 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Thu 03-03-20
+   |  Enter new date:
+   |  A>.
+-- step 36: 'Q:DATE 79-3-3'  (t=68.4 s)
+   |  A>DATE
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Thu 03-03-20
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  A>.
+-- step 37: 'K:\\r'  (t=68.7 s)
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Thu 03-03-20
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  A>
+   |  A>.
+-- step 38: 'P:'  (t=69.4 s)
+   |  Current date is Sat 01-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Thu 03-03-20
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  A>
+   |  A>.
+-- step 39: 'Q:DATE'  (t=72.2 s)
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Thu 03-03-20
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date: .
+-- step 40: 'K:\\r'  (t=72.5 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Thu 03-03-20
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>.
+-- step 41: 'P:'  (t=73.2 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Thu 03-03-20
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>.
+-- step 42: 'Q:DATE 3-3-79'  (t=76.5 s)
+   |  Current date is Thu 03-03-20
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  Invalid date
+   |  Enter new date: .
+-- step 43: 'K:\\r'  (t=76.8 s)
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 44: 'P:'  (t=77.5 s)
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 45: 'Q:DATE'  (t=80.3 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date: .
+-- step 46: 'K:\\r'  (t=80.6 s)
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>.
+-- step 47: 'P:'  (t=81.3 s)
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>.
+-- step 48: 'Q:DATE 0-3-3'  (t=84.3 s)
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  A>.
+-- step 49: 'K:\\r'  (t=84.6 s)
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  A>
+   |  A>.
+-- step 50: 'P:'  (t=85.4 s)
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  A>
+   |  A>.
+-- step 51: 'Q:DATE'  (t=88.1 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date: .
+-- step 52: 'K:\\r'  (t=88.4 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>.
+-- step 53: 'P:'  (t=89.2 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>.
+-- step 54: 'Q:DATE 3-3-0'  (t=92.2 s)
+   |  Current date is Fri 79-03-03
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  Invalid date
+   |  Enter new date: .
+-- step 55: 'K:\\r'  (t=92.5 s)
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 56: 'P:'  (t=93.2 s)
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 57: 'Q:DATE'  (t=96.0 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date: .
+-- step 58: 'K:\\r'  (t=96.3 s)
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>.
+-- step 59: 'P:'  (t=97.0 s)
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>.
+-- step 60: 'Q:DATE 85-2-30'  (t=100.3 s)
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date: .
+-- step 61: 'K:\\r'  (t=100.6 s)
+   |  A>DATE 3-3-0
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 62: 'P:'  (t=101.3 s)
+   |  A>DATE 3-3-0
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 63: 'Q:DATE'  (t=104.1 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date: .
+-- step 64: 'K:\\r'  (t=104.4 s)
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>.
+-- step 65: 'P:'  (t=105.1 s)
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>.
+-- step 66: 'Q:DATE 2-30-85'  (t=108.4 s)
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date: .
+-- step 67: 'K:\\r'  (t=108.7 s)
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 68: 'P:'  (t=109.4 s)
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 69: 'Q:DATE'  (t=112.2 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date: .
+-- step 70: 'K:\\r'  (t=112.5 s)
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>.
+-- step 71: 'P:'  (t=113.2 s)
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>.
+-- step 72: 'Q:DATE 99-12-31'  (t=116.5 s)
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  A>.
+-- step 73: 'K:\\r'  (t=116.8 s)
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  A>
+   |  A>.
+-- step 74: 'P:'  (t=117.5 s)
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  A>
+   |  A>.
+-- step 75: 'Q:DATE'  (t=120.3 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date: .
+-- step 76: 'K:\\r'  (t=120.6 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>.
+-- step 77: 'P:'  (t=121.3 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>.
+-- step 78: 'Q:DATE 12-31-99'  (t=124.6 s)
+   |  Current date is Fri 00-03-03
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  Invalid date
+   |  Enter new date: .
+-- step 79: 'K:\\r'  (t=124.9 s)
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 80: 'P:'  (t=125.6 s)
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 81: 'Q:DATE'  (t=128.4 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date: .
+-- step 82: 'K:\\r'  (t=128.7 s)
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>.
+-- step 83: 'P:'  (t=129.4 s)
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>.
+-- step 84: 'Q:DATE 80-1-1'  (t=132.4 s)
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  A>.
+-- step 85: 'K:\\r'  (t=132.7 s)
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  A>
+   |  A>.
+-- step 86: 'P:'  (t=133.5 s)
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  A>
+   |  A>.
+-- step 87: 'Q:DATE'  (t=136.2 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  A>
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date: .
+-- step 88: 'K:\\r'  (t=136.5 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  A>
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>.
+-- step 89: 'P:'  (t=137.3 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  A>
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>.
+-- step 90: 'Q:DATE 1-1-80'  (t=140.3 s)
+   |  Current date is Fri 99-12-31
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  A>
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  Invalid date
+   |  Enter new date: .
+-- step 91: 'K:\\r'  (t=140.6 s)
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  A>
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 92: 'P:'  (t=141.3 s)
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  A>
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 93: 'Q:DATE'  (t=144.1 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date: .
+-- step 94: 'K:\\r'  (t=144.4 s)
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>.
+-- step 95: 'P:'  (t=145.1 s)
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>.
+-- step 95: 'P:'  (t=145.9 s)
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Tue 80-01-01
+   |  Enter new date:
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== HB
+-- step 0: 'Q:DATE 85/3/3'  (t=21.0 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date: .
+-- step 1: 'K:\\r'  (t=21.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 2: 'P:'  (t=22.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 3: 'Q:DATE'  (t=24.6 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date: .
+-- step 4: 'K:\\r'  (t=24.9 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>.
+-- step 5: 'P:'  (t=25.6 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>.
+-- step 6: 'Q:DATE 3/3/85'  (t=28.6 s)
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>.
+-- step 7: 'K:\\r'  (t=28.9 s)
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>.
+-- step 8: 'P:'  (t=29.7 s)
+   |  Enter new date:
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>.
+-- step 9: 'Q:DATE'  (t=32.2 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date: .
+-- step 10: 'K:\\r'  (t=32.5 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 11: 'P:'  (t=33.2 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 12: 'Q:DATE 85.3.3'  (t=36.2 s)
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date: .
+-- step 13: 'K:\\r'  (t=36.5 s)
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 14: 'P:'  (t=37.3 s)
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 15: 'Q:DATE'  (t=40.0 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date: .
+-- step 16: 'K:\\r'  (t=40.3 s)
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 17: 'P:'  (t=41.1 s)
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 18: 'Q:DATE 3.3.85'  (t=44.1 s)
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>.
+-- step 19: 'K:\\r'  (t=44.4 s)
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>.
+-- step 20: 'P:'  (t=45.1 s)
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>.
+-- step 21: 'Q:DATE'  (t=47.9 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date: .
+-- step 22: 'K:\\r'  (t=48.2 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 23: 'P:'  (t=48.9 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 24: 'Q:DATE 2001-3-3'  (t=52.2 s)
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date: .
+-- step 25: 'K:\\r'  (t=52.5 s)
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: .
+-- step 26: 'P:' TIMEOUT  (t=112.7 s)
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: .
+-- step 27: 'Q:DATE'  (t=115.5 s)
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date: .
+-- step 28: 'K:\\r'  (t=115.8 s)
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 29: 'P:'  (t=116.5 s)
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 30: 'Q:DATE 3-3-2001'  (t=119.8 s)
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>.
+-- step 31: 'K:\\r'  (t=120.1 s)
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>.
+-- step 32: 'P:'  (t=120.8 s)
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>.
+-- step 33: 'Q:DATE'  (t=123.6 s)
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date: .
+-- step 34: 'K:\\r'  (t=123.9 s)
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>.
+-- step 35: 'P:'  (t=124.6 s)
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>.
+-- step 36: 'Q:DATE 79-3-3'  (t=127.9 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date: .
+-- step 37: 'K:\\r'  (t=128.2 s)
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 38: 'P:'  (t=128.9 s)
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 39: 'Q:DATE'  (t=131.7 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date: .
+-- step 40: 'K:\\r'  (t=132.0 s)
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>.
+-- step 41: 'P:'  (t=132.7 s)
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>.
+-- step 42: 'Q:DATE 3-3-79'  (t=135.7 s)
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>.
+-- step 43: 'K:\\r'  (t=136.0 s)
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>.
+-- step 44: 'P:'  (t=136.8 s)
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>.
+-- step 45: 'Q:DATE'  (t=139.5 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date: .
+-- step 46: 'K:\\r'  (t=139.8 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>.
+-- step 47: 'P:'  (t=140.6 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>.
+-- step 48: 'Q:DATE 0-3-3'  (t=143.6 s)
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date: .
+-- step 49: 'K:\\r'  (t=143.9 s)
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 50: 'P:'  (t=144.6 s)
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 51: 'Q:DATE'  (t=147.4 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date: .
+-- step 52: 'K:\\r'  (t=147.7 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>.
+-- step 53: 'P:'  (t=148.4 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>.
+-- step 54: 'Q:DATE 3-3-0'  (t=151.4 s)
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>.
+-- step 55: 'K:\\r'  (t=151.7 s)
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>.
+-- step 56: 'P:'  (t=152.5 s)
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>.
+-- step 57: 'Q:DATE'  (t=155.2 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date: .
+-- step 58: 'K:\\r'  (t=155.5 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 59: 'P:'  (t=156.3 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 60: 'Q:DATE 85-2-30'  (t=159.5 s)
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date: .
+-- step 61: 'K:\\r'  (t=159.8 s)
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 62: 'P:'  (t=160.6 s)
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 63: 'Q:DATE'  (t=163.3 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date: .
+-- step 64: 'K:\\r'  (t=163.6 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 65: 'P:'  (t=164.4 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 66: 'Q:DATE 2-30-85'  (t=167.6 s)
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date: .
+-- step 67: 'K:\\r'  (t=167.9 s)
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 68: 'P:'  (t=168.7 s)
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 69: 'Q:DATE'  (t=171.4 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date: .
+-- step 70: 'K:\\r'  (t=171.7 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 71: 'P:'  (t=172.5 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 72: 'Q:DATE 99-12-31'  (t=175.7 s)
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date: .
+-- step 73: 'K:\\r'  (t=176.0 s)
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 74: 'P:'  (t=176.8 s)
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 75: 'Q:DATE'  (t=179.5 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date: .
+-- step 76: 'K:\\r'  (t=179.8 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 77: 'P:'  (t=180.6 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 78: 'Q:DATE 12-31-99'  (t=183.8 s)
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>.
+-- step 79: 'K:\\r'  (t=184.1 s)
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>.
+-- step 80: 'P:'  (t=184.9 s)
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>.
+-- step 81: 'Q:DATE'  (t=187.6 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date: .
+-- step 82: 'K:\\r'  (t=187.9 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>.
+-- step 83: 'P:'  (t=188.7 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>.
+-- step 84: 'Q:DATE 80-1-1'  (t=191.7 s)
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date: .
+-- step 85: 'K:\\r'  (t=192.0 s)
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 86: 'P:'  (t=192.7 s)
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 87: 'Q:DATE'  (t=195.5 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date: .
+-- step 88: 'K:\\r'  (t=195.8 s)
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>.
+-- step 89: 'P:'  (t=196.5 s)
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>.
+-- step 90: 'Q:DATE 1-1-80'  (t=199.5 s)
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>.
+-- step 91: 'K:\\r'  (t=199.8 s)
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>.
+-- step 92: 'P:'  (t=200.6 s)
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>.
+-- step 93: 'Q:DATE'  (t=203.3 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>DATE
+   |  Current date is Tue  1-01-1980
+   |  Enter new date: .
+-- step 94: 'K:\\r'  (t=203.6 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>DATE
+   |  Current date is Tue  1-01-1980
+   |  Enter new date:
+   |  A>.
+-- step 95: 'P:'  (t=204.4 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>DATE
+   |  Current date is Tue  1-01-1980
+   |  Enter new date:
+   |  A>.
+-- step 95: 'P:'  (t=205.1 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>DATE
+   |  Current date is Tue  1-01-1980
+   |  Enter new date:
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== M2
+-- step 0: 'Q:DATE 85/3/3'  (t=21.0 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date: .
+-- step 1: 'K:\\r'  (t=21.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 2: 'P:'  (t=22.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 3: 'Q:DATE'  (t=24.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu 12-03-2026
+   |  Enter new date: .
+-- step 4: 'K:\\r'  (t=24.9 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu 12-03-2026
+   |  Enter new date:
+   |  A>.
+-- step 5: 'P:'  (t=25.6 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu 12-03-2026
+   |  Enter new date:
+   |  A>.
+-- step 6: 'Q:DATE 3/3/85'  (t=28.6 s)
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu 12-03-2026
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>.
+-- step 7: 'K:\\r'  (t=28.9 s)
+   |  A>
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu 12-03-2026
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>.
+-- step 8: 'P:'  (t=29.7 s)
+   |  A>
+   |  A>DATE 85/3/3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu 12-03-2026
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>.
+-- step 9: 'Q:DATE'  (t=32.2 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu 12-03-2026
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date: .
+-- step 10: 'K:\\r'  (t=32.5 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu 12-03-2026
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 11: 'P:'  (t=33.2 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu 12-03-2026
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 12: 'Q:DATE 85.3.3'  (t=36.2 s)
+   |  Current date is Thu 12-03-2026
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date: .
+-- step 13: 'K:\\r'  (t=36.5 s)
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 14: 'P:'  (t=37.3 s)
+   |  Enter new date:
+   |  A>DATE 3/3/85
+   |  A>
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 15: 'Q:DATE'  (t=40.0 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date: .
+-- step 16: 'K:\\r'  (t=40.3 s)
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 17: 'P:'  (t=41.1 s)
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 18: 'Q:DATE 3.3.85'  (t=44.1 s)
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>.
+-- step 19: 'K:\\r'  (t=44.4 s)
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>.
+-- step 20: 'P:'  (t=45.1 s)
+   |  Enter new date:
+   |  A>DATE 85.3.3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>.
+-- step 21: 'Q:DATE'  (t=47.9 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date: .
+-- step 22: 'K:\\r'  (t=48.2 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 23: 'P:'  (t=48.9 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>.
+-- step 24: 'Q:DATE 2001-3-3'  (t=52.2 s)
+   |  Current date is Thu  1-03-1985
+   |  Enter new date:
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date: .
+-- step 25: 'K:\\r'  (t=52.5 s)
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: .
+-- step 26: 'P:' TIMEOUT  (t=112.7 s)
+   |  A>DATE 3.3.85
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: .
+-- step 27: 'Q:DATE'  (t=115.2 s)
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date: .
+-- step 28: 'K:\\r'  (t=115.5 s)
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 29: 'P:'  (t=116.3 s)
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 30: 'Q:DATE 3-3-2001'  (t=119.5 s)
+   |  Enter new date:
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>.
+-- step 31: 'K:\\r'  (t=119.8 s)
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>.
+-- step 32: 'P:'  (t=120.6 s)
+   |  A>DATE 2001-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>.
+-- step 33: 'Q:DATE'  (t=123.3 s)
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date: .
+-- step 34: 'K:\\r'  (t=123.6 s)
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>.
+-- step 35: 'P:'  (t=124.4 s)
+   |  Invalid date
+   |  Enter new date: DATE
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>.
+-- step 36: 'Q:DATE 79-3-3'  (t=127.4 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date: .
+-- step 37: 'K:\\r'  (t=127.7 s)
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 38: 'P:'  (t=128.4 s)
+   |  Enter new date:
+   |  A>DATE 3-3-2001
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 39: 'Q:DATE'  (t=131.2 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date: .
+-- step 40: 'K:\\r'  (t=131.5 s)
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>.
+-- step 41: 'P:'  (t=132.2 s)
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>.
+-- step 42: 'Q:DATE 3-3-79'  (t=135.2 s)
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>.
+-- step 43: 'K:\\r'  (t=135.5 s)
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>.
+-- step 44: 'P:'  (t=136.3 s)
+   |  Enter new date:
+   |  A>DATE 79-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>.
+-- step 45: 'Q:DATE'  (t=139.0 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date: .
+-- step 46: 'K:\\r'  (t=139.3 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>.
+-- step 47: 'P:'  (t=140.1 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>.
+-- step 48: 'Q:DATE 0-3-3'  (t=143.1 s)
+   |  Current date is Sat  3-03-2001
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date: .
+-- step 49: 'K:\\r'  (t=143.4 s)
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 50: 'P:'  (t=144.1 s)
+   |  Enter new date:
+   |  A>DATE 3-3-79
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 51: 'Q:DATE'  (t=146.9 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date: .
+-- step 52: 'K:\\r'  (t=147.2 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>.
+-- step 53: 'P:'  (t=147.9 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>.
+-- step 54: 'Q:DATE 3-3-0'  (t=150.9 s)
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>.
+-- step 55: 'K:\\r'  (t=151.2 s)
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>.
+-- step 56: 'P:'  (t=152.0 s)
+   |  Enter new date:
+   |  A>DATE 0-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>.
+-- step 57: 'Q:DATE'  (t=154.7 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date: .
+-- step 58: 'K:\\r'  (t=155.0 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 59: 'P:'  (t=155.8 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 60: 'Q:DATE 85-2-30'  (t=159.0 s)
+   |  Current date is Fri  3-03-2079
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date: .
+-- step 61: 'K:\\r'  (t=159.3 s)
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 62: 'P:'  (t=160.1 s)
+   |  Enter new date:
+   |  A>DATE 3-3-0
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 63: 'Q:DATE'  (t=162.8 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date: .
+-- step 64: 'K:\\r'  (t=163.1 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 65: 'P:'  (t=163.9 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 66: 'Q:DATE 2-30-85'  (t=167.1 s)
+   |  Enter new date:
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date: .
+-- step 67: 'K:\\r'  (t=167.4 s)
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 68: 'P:'  (t=168.2 s)
+   |  A>DATE 85-2-30
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 69: 'Q:DATE'  (t=170.9 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date: .
+-- step 70: 'K:\\r'  (t=171.2 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 71: 'P:'  (t=172.0 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 72: 'Q:DATE 99-12-31'  (t=175.2 s)
+   |  Enter new date:
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date: .
+-- step 73: 'K:\\r'  (t=175.5 s)
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 74: 'P:'  (t=176.3 s)
+   |  A>DATE 2-30-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 75: 'Q:DATE'  (t=179.0 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date: .
+-- step 76: 'K:\\r'  (t=179.3 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 77: 'P:'  (t=180.1 s)
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>.
+-- step 78: 'Q:DATE 12-31-99'  (t=183.3 s)
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>.
+-- step 79: 'K:\\r'  (t=183.6 s)
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>.
+-- step 80: 'P:'  (t=184.4 s)
+   |  Enter new date:
+   |  A>DATE 99-12-31
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>.
+-- step 81: 'Q:DATE'  (t=187.1 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date: .
+-- step 82: 'K:\\r'  (t=187.4 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>.
+-- step 83: 'P:'  (t=188.2 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>.
+-- step 84: 'Q:DATE 80-1-1'  (t=191.2 s)
+   |  Current date is Fri  3-03-2000
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date: .
+-- step 85: 'K:\\r'  (t=191.5 s)
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 86: 'P:'  (t=192.2 s)
+   |  Enter new date:
+   |  A>DATE 12-31-99
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>.
+-- step 87: 'Q:DATE'  (t=195.0 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date: .
+-- step 88: 'K:\\r'  (t=195.3 s)
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>.
+-- step 89: 'P:'  (t=196.0 s)
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>.
+-- step 90: 'Q:DATE 1-1-80'  (t=199.0 s)
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>.
+-- step 91: 'K:\\r'  (t=199.3 s)
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>.
+-- step 92: 'P:'  (t=200.1 s)
+   |  Enter new date:
+   |  A>DATE 80-1-1
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>.
+-- step 93: 'Q:DATE'  (t=202.8 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>DATE
+   |  Current date is Tue  1-01-1980
+   |  Enter new date: .
+-- step 94: 'K:\\r'  (t=203.1 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>DATE
+   |  Current date is Tue  1-01-1980
+   |  Enter new date:
+   |  A>.
+-- step 95: 'P:'  (t=203.9 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>DATE
+   |  Current date is Tue  1-01-1980
+   |  Enter new date:
+   |  A>.
+-- step 95: 'P:'  (t=204.6 s)
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Fri 12-31-1999
+   |  Enter new date:
+   |  A>DATE 1-1-80
+   |  A>
+   |  A>DATE
+   |  Current date is Tue  1-01-1980
+   |  Enter new date:
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c

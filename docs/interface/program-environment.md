@@ -111,11 +111,12 @@ A after SETRND differs between the two paths (25h through `$0005`, 12h through `
 | R | retries: the same prompt while the disk is out; goes on once it is back | `[M]` |
 | I | ignores this sector; the next read gives the prompt again | `[M]` |
 | A | ends the command: back at `A>` | `[M]` |
+| a write to a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; R asks again; I goes on (the next write asks again); A ends the command -- COPY asks once more after A; another key is echoed and the question asked again | `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
 
 ## Open
 
 - Page 1's contents and the slots after MSXDOS.SYS's start, beyond "all RAM" (completeness map S6) `[A]`.
-- What a program's own BDOS call returns after I or A; write errors (write protect) `[A]`.
+- What a program's own BDOS call returns after I or A `[A]`.
 - Ctrl-C from a program's own console calls; Ctrl-C mid-TYPE `[A]`.
 - The CP/M BIOS jump table MSXDOS.SYS keeps (published as existing, "not normally used") `[P]` `[A]`.
 - Which programs need more than this surface (D-P0CORPUS) `[A]`.

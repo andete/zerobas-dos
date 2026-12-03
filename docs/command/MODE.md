@@ -13,7 +13,8 @@ SPDX-License-Identifier: BSD-2-Clause
 | case | what happens | |
 | --- | --- | --- |
 | `MODE 32`, `MODE 40`, `MODE 33`-`MODE 39` | accepted, back at the prompt; the new width shows in the next output (e.g. `DIR`'s layout, [DIR.md](DIR.md)) | `[M]` |
-| `MODE 80`, `MODE` with no number | `Invalid parameter`, on the MSX2 (NMS 8250) as on the MSX1 machines | `[M]` |
+| `MODE 20`, `MODE 1` | accepted: the text that follows wraps at that width (at 1, one character per line) `[M [cmd_open_misc_20261203.out](../../scratchpad/cmd_open_misc_20261203.out)]` | `[M]` |
+| `MODE 0`, `MODE 41`, `MODE 80`, `MODE` with no number | `Invalid parameter`, on the MSX2 (NMS 8250) as on the MSX1 machines | `[M]` |
 
 ## Open
 

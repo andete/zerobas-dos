@@ -17,6 +17,16 @@ SPDX-License-Identifier: BSD-2-Clause
 | `DEL NOSUCH.TMP` | `File not found` | `[M]` |
 | `DEL *.*` | "Are you sure (Y/N)?"; `N` deletes nothing | `[M]` `[P]` |
 
+### More cases `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]`
+
+| case | |
+| --- | --- |
+| `DEL C?.TXT` | deletes every match, no question (VG-8020 + HBD-F1; the CF-3300's run typed it too early) |
+| `DEL *.*` | "Are you sure (Y/N)?"; another key is echoed and the question asked again; `N` deletes nothing; `Y` deletes every file DIR shows (hidden and system files stay) |
+| a read-only file (attribute 01h) | deleted, no message |
+| a hidden or system file | `File not found` |
+| a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; one `A` ends it `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
+
 ## Open
 
-- `DEL *.*` answered `Y`, and other answers; wildcards other than `*.*`; read-only files `[A]`.
+- Retry and Ignore on a write-protected disk for DEL `[A]`.

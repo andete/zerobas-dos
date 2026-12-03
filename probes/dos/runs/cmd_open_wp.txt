@@ -1,0 +1,41 @@
+# C5 / S13 write errors on a write-protected disk, and FORMAT's Ctrl-C at 'Strike a key' (prediction: 'Write
+# protect error writing drive A' / Abort, Retry, Ignore?; R asks again, I goes on, A ends the command;
+# after A a second question may follow: a second A answers it)
+F:T1.TXT="HELLO\r\n\x1a"
+D:ro
+T:DIR T1.TXT
+Q:COPY T1.TXT W1.TXT
+K:R
+S:
+K:I
+S:
+K:A
+S:
+K:A
+S:
+P:
+Q:DEL T1.TXT
+K:A
+S:
+K:A
+S:
+P:
+Q:REN T1.TXT T9.TXT
+K:I
+S:
+K:A
+S:
+K:A
+S:
+P:
+D:main
+P:
+T:DIR T*.TXT
+Q:FORMAT
+K:A
+S:
+K:1
+S:
+K:\x03
+S:
+P:

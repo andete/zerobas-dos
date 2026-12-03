@@ -25,6 +25,7 @@ Form `[P]`: `BASIC [<file spec>]` (MSX2 Technical Handbook ch.3 2.2).
 | `CALL SYSTEM` | back at `A>`: no MSX-DOS banner, no date prompt, no "Insert DOS disk" (COMMAND.COM is on the disk) | `[M]` |
 | `BASIC HI.BAS` | the start screen, then the program runs (`HI THERE`); its own `CALL SYSTEM` returns to `A>` | `[M]` |
 | `BASIC NOFILE.BAS` | the start screen, then `File not found` and `Ok`: BASIC stays | `[M]` |
+| `BASIC HI` (no extension) | the start screen, then `File not found`: no `.BAS` is added `[M [cmd_open_misc_20261203.out](../../scratchpad/cmd_open_misc_20261203.out)]` | `[M]` |
 | afterwards | DOS works as before (`DIR` lists the disk; our file unchanged) | `[M]` |
 
 The start screen and the memory figures are the BASIC ROM's and the disk ROM's, not COMMAND.COM's: COMMAND.COM's part
@@ -34,7 +35,7 @@ is to hand over, with the file's name when given `[P]` `[A: how the name is hand
 
 - How COMMAND.COM hands over: what it calls, and how the file name reaches BASIC (contract D/B) `[A]`.
 - Whether `CALL SYSTEM` reloads COMMAND.COM from disk (and with COMMAND.COM missing: "Insert DOS disk"?) `[A]`.
-- A file name without `.BAS`, a binary (`BSAVE`) file, a drive prefix `[A]`.
+- A binary (`BSAVE`) file, a drive prefix (that run typed it inside BASIC) `[A]`.
 - The screen mode and width BASIC starts in, and what DOS shows after `CALL SYSTEM` from SCREEN 2 `[A]`.
 
 ## Related

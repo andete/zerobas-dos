@@ -38,7 +38,19 @@ Forms `[P]`: `COPY <file spec> [<destination>]`, `+` to concatenate, `/A` and `/
 date), and the clock's date **and time** on the NMS 8250 (`5D83h` = 2026-12-03, times `7058h`... rising in step) `[M]`.
 Every file's bytes were identical on the three machines `[M]`.
 
+### More cases `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]`
+
+| command | result |
+| --- | --- |
+| `COPY T1.* C7.*` (wildcards, one file to one) | the name is listed, `1 file copied`; **T1's date kept** |
+| `COPY T?.TXT C9.TXT` (two files, a fixed target) | **concatenated** (8 + 9 − 1 = 16 bytes), `1 file copied`, today's date (the NMS 8250: its clock's) |
+| `COPY T1.TXT NUL` / `CON` | `1 file copied`; CON shows the text |
+| a hidden or system file as the source | `File not found` |
+| onto a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; R asks again, I goes on to the next write (asked again), **A is followed by a second question** (a second A ends it); nothing is written `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
+
+So "date kept" is one source file to one target file; several source files into one fixed name concatenate and take
+today's date `[M]`.
+
 ## Open
 
-- The rule behind "date kept" (one file to one file) versus "today's date" (concatenation, wildcards) `[A]`.
-- Copying to another drive (`B:` on one drive), `PRN`, `AUX`, full disk, write errors `[A]`.
+- Copying to another drive (`B:` on one drive), `PRN`, `AUX`, full disk `[A]`.

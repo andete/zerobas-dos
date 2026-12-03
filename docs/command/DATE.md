@@ -27,8 +27,23 @@ shown year has two digits in format 0 and four in format 1 `[M]`. A machine with
 start ([command-line.md](command-line.md)) `[M]`. The date stamps files written afterwards
 ([COPY.md](COPY.md)).
 
+### Separators, years, ranges `[M [cmd_open_date_20261203.out](../../scratchpad/cmd_open_date_20261203.out)]`
+
+| input | CF-3300 (format 0, YY-MM-DD) | VG-8020 + HBD-F1, NMS 8250 (format 1, MM-DD-YY) |
+| --- | --- | --- |
+| `-`, `/`, `.` between the fields | all accepted, in the machine's order (`85/3/3`, `85.3.3`) | all accepted (`3/3/85`, `3.3.85`) |
+| the other machine's order | `Invalid date` | `Invalid date` |
+| two-digit years | 80-99 → 1980-1999, 00-79 → 2000-2079 (`79-3-3` shows Fri: 2079-03-03; `0-3-3` Fri: 2000) | the same (`3-3-79` → 3-03-2079, `1-1-80` → 1-01-1980) |
+| four-digit year | `2001-3-3` → 01-03-03 (Sat 2001) | `3-3-2001` → 3-03-2001; `2001-3-3` refused |
+| a long last field | `3-3-2001` → 2003-03-20: the day takes two digits, the rest is ignored | |
+| 30 February, `13-13-13` | `Invalid date` | `Invalid date` |
+| 31 December | accepted | accepted |
+
+On the NMS 8250, `3/3/85` set **3 January 1985** (shown `Thu  1-03-1985`) in both runs, while `3.3.85` set 3 March;
+the VG-8020 + HBD-F1 set 3 March for both `[M]`; the cause is open `[A]`.
+
 ## Open
 
-- The accepted separators and ranges (years 80-99 / 2000+?, two- or four-digit years) on each date format `[A]`.
+- The NMS 8250's `3/3/85` → 3 January; date format 2 (no machine measured has it) `[A]`.
 - Whether `DATE` on the NMS 8250 writes the clock chip or only DOS's date `[A]`.
 - What decides the cold-start date prompt: the clock's presence, a cell, or MSXDOS.SYS `[A]`.

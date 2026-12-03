@@ -26,7 +26,12 @@ SPDX-License-Identifier: BSD-2-Clause
 
 The text shown is file content: exact (ruling 2026-12-02).
 
+### Control characters `[M [cmd_open_misc_20261203.out](../../scratchpad/cmd_open_misc_20261203.out)]`
+
+A tab moves to the next multiple of 8 (`A<tab>B` shows `A       B`; `12345678<tab>9` puts 9 at column 17); BEL and DEL
+show nothing; Ctrl-A makes the next character a graphic one (the screen's text shows no `D` after it) -- the console's
+own handling, the same on the three machines.
+
 ## Open
 
 - Ctrl-C and Ctrl-S in the middle of a long output `[A]`.
-- Tabs, and other control characters inside the file `[A]`.

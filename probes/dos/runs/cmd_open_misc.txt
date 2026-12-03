@@ -1,0 +1,80 @@
+# C5 TIME / MODE / TYPE / BASIC edge cases (prediction: TIME accepts h, h:m, h:m:s.cc, refuses 7:60 and 24;
+# MODE accepts 1-40, refuses 0 and 41; TYPE shows a tab as spaces to the next multiple of 8, other control codes raw;
+# BASIC HI runs HI.BAS)
+F:T1.TXT="HELLO\r\n\x1a"
+F:TAB.TXT="A\tB\x07C\x01D\x7fE\r\n12345678\t9\r\n\x1a"
+F:HI.BAS="10 PRINT \"HI THERE\"\r\n20 CALL SYSTEM\r\n\x1a"
+Q:TIME 7:30
+K:\r
+P:
+Q:TIME
+K:\r
+P:
+Q:TIME 23:59:59.99
+K:\r
+P:
+Q:TIME
+K:\r
+P:
+Q:TIME 7:30:15.5
+K:\r
+P:
+Q:TIME
+K:\r
+P:
+Q:TIME 7.30
+K:\r
+P:
+Q:TIME
+K:\r
+P:
+Q:TIME 13
+K:\r
+P:
+Q:TIME
+K:\r
+P:
+Q:TIME 7:60
+K:\r
+P:
+Q:TIME
+K:\r
+P:
+Q:TIME 24
+K:\r
+P:
+Q:TIME
+K:\r
+P:
+Q:TIME 12:00a
+K:\r
+P:
+Q:TIME
+K:\r
+P:
+Q:MODE 20
+K:\r
+P:
+T:DIR T1.TXT
+Q:MODE 1
+K:\r
+P:
+T:DIR T1.TXT
+Q:MODE 0
+K:\r
+P:
+T:DIR T1.TXT
+Q:MODE 41
+K:\r
+P:
+T:DIR T1.TXT
+Q:MODE 32
+K:\r
+P:
+T:DIR T1.TXT
+T:TYPE TAB.TXT
+Q:BASIC HI
+P:
+Q:BASIC A:HI.BAS
+P:
+T:DIR T1.TXT

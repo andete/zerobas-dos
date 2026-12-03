@@ -1,0 +1,41 @@
+# C5 / C7 COPY's date rule, DEL, DIR with attributes, batch edge cases (prediction: DIR hides hidden and system
+# files; a one-to-one COPY keeps the date even with wildcards; DEL ignores read-only; any key other than Y/N at
+# 'Terminate batch file' asks again; %5 missing is empty)
+F:T1.TXT="HELLO\r\n\x1a"
+F:T2.TXT="SECOND\r\n\x1a"
+F:HID.TXT@02="H\r\n\x1a"
+F:SYS.TXT@04="S\r\n\x1a"
+F:RO.TXT@01="R\r\n\x1a"
+F:B1.BAT="REM [%5] [%] [%%]\r\nPAUSE\r\nTYPE T1.TXT\r\n"
+T:DIR *.TXT
+T:TYPE HID.TXT
+T:TYPE SYS.TXT
+T:COPY T1.* C7.*
+T:COPY T1.TXT C8.TXT
+T:COPY T?.TXT C9.TXT
+T:COPY T1.TXT NUL
+T:COPY T1.TXT CON
+T:COPY HID.TXT C6.TXT
+T:DEL RO.TXT
+T:DEL HID.TXT
+T:DEL SYS.TXT
+T:DIR *.TXT
+Q:B1 A B
+K:\x03
+S:
+K:x
+S:
+K:N
+P:
+T:DEL C?.TXT
+T:DIR C*.*
+Q:DEL *.*
+K:x
+S:
+K:N
+P:
+T:DIR T*.*
+Q:DEL *.*
+K:Y
+P:
+T:DIR

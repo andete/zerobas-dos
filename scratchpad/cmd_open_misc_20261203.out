@@ -1,0 +1,2351 @@
+
+===== CF
+-- step 0: 'Q:TIME 7:30'  (t=20.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>.
+-- step 1: 'K:\\r'  (t=21.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>.
+-- step 2: 'P:'  (t=21.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>.
+-- step 3: 'Q:TIME'  (t=24.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 4: 'K:\\r'  (t=24.6 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 5: 'P:'  (t=25.4 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 6: 'Q:TIME 23:59:59.99'  (t=28.9 s)
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time: .
+-- step 7: 'K:\\r'  (t=29.2 s)
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 8: 'P:'  (t=29.9 s)
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 9: 'Q:TIME'  (t=32.4 s)
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 10: 'K:\\r'  (t=32.7 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 11: 'P:'  (t=33.5 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 12: 'Q:TIME 7:30:15.5'  (t=36.7 s)
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time: .
+-- step 13: 'K:\\r'  (t=37.0 s)
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 14: 'P:'  (t=37.8 s)
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 15: 'Q:TIME'  (t=40.5 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 16: 'K:\\r'  (t=40.8 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 17: 'P:'  (t=41.6 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 18: 'Q:TIME 7.30'  (t=44.6 s)
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time: .
+-- step 19: 'K:\\r'  (t=44.9 s)
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 20: 'P:'  (t=45.6 s)
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 21: 'Q:TIME'  (t=48.4 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 22: 'K:\\r'  (t=48.7 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 23: 'P:'  (t=49.4 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 24: 'Q:TIME 13'  (t=52.2 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>.
+-- step 25: 'K:\\r'  (t=52.5 s)
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>.
+-- step 26: 'P:'  (t=53.2 s)
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>.
+-- step 27: 'Q:TIME'  (t=56.0 s)
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 28: 'K:\\r'  (t=56.3 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 29: 'P:'  (t=57.0 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 30: 'Q:TIME 7:60'  (t=60.0 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time: .
+-- step 31: 'K:\\r'  (t=60.3 s)
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 32: 'P:'  (t=61.1 s)
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 33: 'Q:TIME'  (t=63.8 s)
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 34: 'K:\\r'  (t=64.1 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 35: 'P:'  (t=64.9 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 36: 'Q:TIME 24'  (t=67.9 s)
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time: .
+-- step 37: 'K:\\r'  (t=68.2 s)
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 38: 'P:'  (t=68.9 s)
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 39: 'Q:TIME'  (t=71.7 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 40: 'K:\\r'  (t=72.0 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 41: 'P:'  (t=72.7 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 42: 'Q:TIME 12:00a'  (t=75.7 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>.
+-- step 43: 'K:\\r'  (t=76.0 s)
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>.
+-- step 44: 'P:'  (t=76.8 s)
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>.
+-- step 45: 'Q:TIME'  (t=79.5 s)
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 46: 'K:\\r'  (t=79.8 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 47: 'P:'  (t=80.6 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 48: 'Q:MODE 20'  (t=83.6 s)
+   |      A>.
+-- step 49: 'K:\\r'  (t=83.9 s)
+   |      A>
+   |      A>.
+-- step 50: 'P:'  (t=84.6 s)
+   |      A>
+   |      A>.
+-- step 51: 'T:DIR T1.TXT'  (t=87.6 s)
+   |      A>
+   |      A>DIR T1.TXT
+   |      T1       TXT       8
+   |             1 file
+   |        372736 bytes free
+   |      A>.
+-- step 52: 'Q:MODE 1'  (t=90.6 s)
+   |                A
+   |                >
+   |                .
+-- step 53: 'K:\\r'  (t=90.9 s)
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 54: 'P:' TIMEOUT  (t=151.2 s)
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 55: 'T:DIR T1.TXT' TIMEOUT  (t=211.4 s)
+   |                t
+   |                e
+   |                s
+   |                f
+   |                r
+   |                e
+   |                e
+   |                A
+   |                >
+   |                .
+-- step 56: 'Q:MODE 0'  (t=214.2 s)
+   |                r
+   |                a
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                .
+-- step 57: 'K:\\r'  (t=214.5 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 58: 'P:' TIMEOUT  (t=274.7 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 59: 'T:DIR T1.TXT' TIMEOUT  (t=335.0 s)
+   |                t
+   |                e
+   |                s
+   |                f
+   |                r
+   |                e
+   |                e
+   |                A
+   |                >
+   |                .
+-- step 60: 'Q:MODE 41'  (t=338.0 s)
+   |                r
+   |                a
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                .
+-- step 61: 'K:\\r'  (t=338.3 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 62: 'P:' TIMEOUT  (t=398.5 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 63: 'T:DIR T1.TXT' TIMEOUT  (t=458.8 s)
+   |                t
+   |                e
+   |                s
+   |                f
+   |                r
+   |                e
+   |                e
+   |                A
+   |                >
+   |                .
+-- step 64: 'Q:MODE 32'  (t=461.8 s)
+   |A>.
+-- step 65: 'K:\\r'  (t=462.1 s)
+   |A>
+   |A>.
+-- step 66: 'P:'  (t=462.8 s)
+   |A>
+   |A>.
+-- step 67: 'T:DIR T1.TXT'  (t=465.6 s)
+   |A>
+   |A>DIR T1.TXT
+   |T1       TXT       8
+   |       1 file
+   |  372736 bytes free
+   |A>.
+-- step 68: 'T:TYPE TAB.TXT'  (t=468.6 s)
+   |A>
+   |A>DIR T1.TXT
+   |T1       TXT       8
+   |       1 file
+   |  372736 bytes free
+   |A>TYPE TAB.TXT
+   |A       BCE
+   |12345678        9
+   |A>.
+-- step 69: 'Q:BASIC HI'  (t=473.1 s)
+   |MSX BASIC version 1.0
+   |Copyright 1983 by Microsoft
+   |23430 Bytes free
+   |Disk BASIC version 1.0
+   |File not found
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- step 70: 'P:' TIMEOUT  (t=533.3 s)
+   |MSX BASIC version 1.0
+   |Copyright 1983 by Microsoft
+   |23430 Bytes free
+   |Disk BASIC version 1.0
+   |File not found
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- step 71: 'Q:BASIC A:HI.BAS'  (t=536.6 s)
+   |Copyright 1983 by Microsoft
+   |23430 Bytes free
+   |Disk BASIC version 1.0
+   |File not found
+   |Ok
+   |BASIC A:HI.BAS
+   |Syntax error
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- step 72: 'P:' TIMEOUT  (t=596.8 s)
+   |Copyright 1983 by Microsoft
+   |23430 Bytes free
+   |Disk BASIC version 1.0
+   |File not found
+   |Ok
+   |BASIC A:HI.BAS
+   |Syntax error
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- step 73: 'T:DIR T1.TXT' TIMEOUT  (t=657.1 s)
+   |File not found
+   |Ok
+   |BASIC A:HI.BAS
+   |Syntax error
+   |Ok
+   |DIR T1.TXT
+   |Syntax error
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- step 73: 'T:DIR T1.TXT' TIMEOUT  (t=717.3 s)
+   |File not found
+   |Ok
+   |BASIC A:HI.BAS
+   |Syntax error
+   |Ok
+   |DIR T1.TXT
+   |Syntax error
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            8 date=0000 time=0000 attr=20 sha=764018edee99 bytes=b'HELLO\r\n\x1a'
+   TAB.TXT          24 date=0000 time=0000 attr=20 sha=b8d636b627fb bytes=b'A\tB\x07C\x01D\x7fE\r\n12345678\t9\r\n\x1a'
+   HI.BAS           38 date=0000 time=0000 attr=20 sha=9433a7384d34 bytes=b'10 PRINT "HI THERE"\r\n20 CALL SYSTEM\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== HB
+-- step 0: 'Q:TIME 7:30'  (t=20.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>.
+-- step 1: 'K:\\r'  (t=21.1 s)
+   |           MSX-DOS version 1.03
+   |                   Copyright 198
+   |4 by Microsoft
+   |   COMMAND version 1.08
+   |                   Current date
+   |is Sun  1-01-1984          Enter
+   | new date:
+   |           A>TIME 7:30
+   |                           A>
+   |   A>.
+-- step 2: 'P:'  (t=21.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>.
+-- step 3: 'Q:TIME'  (t=24.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 4: 'K:\\r'  (t=24.6 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 5: 'P:'  (t=25.4 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 6: 'Q:TIME 23:59:59.99'  (t=28.9 s)
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time: .
+-- step 7: 'K:\\r'  (t=29.2 s)
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 8: 'P:'  (t=29.9 s)
+   |  Enter new date:
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 9: 'Q:TIME'  (t=32.4 s)
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 10: 'K:\\r'  (t=32.7 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 11: 'P:'  (t=33.5 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 12: 'Q:TIME 7:30:15.5'  (t=36.7 s)
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time: .
+-- step 13: 'K:\\r'  (t=37.0 s)
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 14: 'P:'  (t=37.8 s)
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 15: 'Q:TIME'  (t=40.5 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 16: 'K:\\r'  (t=40.8 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 17: 'P:'  (t=41.6 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 18: 'Q:TIME 7.30'  (t=44.6 s)
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time: .
+-- step 19: 'K:\\r'  (t=44.9 s)
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 20: 'P:'  (t=45.6 s)
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 21: 'Q:TIME'  (t=48.4 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 22: 'K:\\r'  (t=48.7 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 23: 'P:'  (t=50.2 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 24: 'Q:TIME 13'  (t=52.9 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>.
+-- step 25: 'K:\\r'  (t=53.2 s)
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>.
+-- step 26: 'P:'  (t=54.0 s)
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>.
+-- step 27: 'Q:TIME'  (t=56.7 s)
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 28: 'K:\\r'  (t=57.0 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 29: 'P:'  (t=57.8 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 30: 'Q:TIME 7:60'  (t=60.8 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time: .
+-- step 31: 'K:\\r'  (t=61.1 s)
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 32: 'P:'  (t=61.8 s)
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 33: 'Q:TIME'  (t=64.6 s)
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 34: 'K:\\r'  (t=64.9 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 35: 'P:'  (t=65.6 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 36: 'Q:TIME 24'  (t=68.6 s)
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time: .
+-- step 37: 'K:\\r'  (t=68.9 s)
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 38: 'P:'  (t=69.7 s)
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 39: 'Q:TIME'  (t=72.4 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 40: 'K:\\r'  (t=72.7 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 41: 'P:'  (t=73.5 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 42: 'Q:TIME 12:00a'  (t=76.5 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>.
+-- step 43: 'K:\\r'  (t=76.8 s)
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>.
+-- step 44: 'P:'  (t=77.5 s)
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>.
+-- step 45: 'Q:TIME'  (t=80.3 s)
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: .
+-- step 46: 'K:\\r'  (t=80.6 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 47: 'P:'  (t=81.3 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time:
+   |  A>.
+-- step 48: 'Q:MODE 20'  (t=84.3 s)
+   |      A>.
+-- step 49: 'K:\\r'  (t=84.6 s)
+   |      A>
+   |      A>.
+-- step 50: 'P:'  (t=85.4 s)
+   |      A>
+   |      A>.
+-- step 51: 'T:DIR T1.TXT'  (t=87.4 s)
+   |      A>
+   |      A>DIR T1.TXT
+   |      T1       TXT       8
+   |             1 file
+   |        372736 bytes free
+   |      A>.
+-- step 52: 'Q:MODE 1'  (t=90.4 s)
+   |                A
+   |                >
+   |                .
+-- step 53: 'K:\\r'  (t=90.7 s)
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 54: 'P:' TIMEOUT  (t=150.9 s)
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 55: 'T:DIR T1.TXT' TIMEOUT  (t=211.2 s)
+   |                t
+   |                e
+   |                s
+   |                f
+   |                r
+   |                e
+   |                e
+   |                A
+   |                >
+   |                .
+-- step 56: 'Q:MODE 0'  (t=213.9 s)
+   |                r
+   |                a
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                .
+-- step 57: 'K:\\r'  (t=214.2 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 58: 'P:' TIMEOUT  (t=274.5 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 59: 'T:DIR T1.TXT' TIMEOUT  (t=334.7 s)
+   |                t
+   |                e
+   |                s
+   |                f
+   |                r
+   |                e
+   |                e
+   |                A
+   |                >
+   |                .
+-- step 60: 'Q:MODE 41'  (t=337.7 s)
+   |                r
+   |                a
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                .
+-- step 61: 'K:\\r'  (t=338.0 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 62: 'P:' TIMEOUT  (t=398.3 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 63: 'T:DIR T1.TXT' TIMEOUT  (t=458.5 s)
+   |                t
+   |                e
+   |                s
+   |                f
+   |                r
+   |                e
+   |                e
+   |                A
+   |                >
+   |                .
+-- step 64: 'Q:MODE 32'  (t=461.5 s)
+   |A>.
+-- step 65: 'K:\\r'  (t=461.8 s)
+   |A>
+   |A>.
+-- step 66: 'P:'  (t=462.6 s)
+   |A>
+   |A>.
+-- step 67: 'T:DIR T1.TXT'  (t=464.6 s)
+   |A>
+   |A>DIR T1.TXT
+   |T1       TXT       8
+   |       1 file
+   |  372736 bytes free
+   |A>.
+-- step 68: 'T:TYPE TAB.TXT'  (t=467.1 s)
+   |A>
+   |A>DIR T1.TXT
+   |T1       TXT       8
+   |       1 file
+   |  372736 bytes free
+   |A>TYPE TAB.TXT
+   |A       BCE
+   |12345678        9
+   |A>.
+-- step 69: 'Q:BASIC HI'  (t=471.1 s)
+   |MSX BASIC version 1.0
+   |Copyright 1983 by Microsoft
+   |23431 Bytes free
+   |Disk BASIC version 1.0
+   |File not found
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- step 70: 'P:' TIMEOUT  (t=531.3 s)
+   |MSX BASIC version 1.0
+   |Copyright 1983 by Microsoft
+   |23431 Bytes free
+   |Disk BASIC version 1.0
+   |File not found
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- step 71: 'Q:BASIC A:HI.BAS'  (t=534.6 s)
+   |Copyright 1983 by Microsoft
+   |23431 Bytes free
+   |Disk BASIC version 1.0
+   |File not found
+   |Ok
+   |BASIC A:HI.BAS
+   |Syntax error
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- step 72: 'P:' TIMEOUT  (t=594.8 s)
+   |Copyright 1983 by Microsoft
+   |23431 Bytes free
+   |Disk BASIC version 1.0
+   |File not found
+   |Ok
+   |BASIC A:HI.BAS
+   |Syntax error
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- step 73: 'T:DIR T1.TXT' TIMEOUT  (t=655.1 s)
+   |File not found
+   |Ok
+   |BASIC A:HI.BAS
+   |Syntax error
+   |Ok
+   |DIR T1.TXT
+   |Syntax error
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- step 73: 'T:DIR T1.TXT' TIMEOUT  (t=715.3 s)
+   |File not found
+   |Ok
+   |BASIC A:HI.BAS
+   |Syntax error
+   |Ok
+   |DIR T1.TXT
+   |Syntax error
+   |Ok
+   |.
+   |color auto  goto  list  run
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            8 date=0000 time=0000 attr=20 sha=764018edee99 bytes=b'HELLO\r\n\x1a'
+   TAB.TXT          24 date=0000 time=0000 attr=20 sha=b8d636b627fb bytes=b'A\tB\x07C\x01D\x7fE\r\n12345678\t9\r\n\x1a'
+   HI.BAS           38 date=0000 time=0000 attr=20 sha=9433a7384d34 bytes=b'10 PRINT "HI THERE"\r\n20 CALL SYSTEM\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== M2
+-- step 0: 'Q:TIME 7:30'  (t=20.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>TIME 7:30
+   |  A>.
+-- step 1: 'K:\\r'  (t=21.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>TIME 7:30
+   |  A>
+   |  A>.
+-- step 2: 'P:'  (t=21.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>TIME 7:30
+   |  A>
+   |  A>.
+-- step 3: 'Q:TIME'  (t=24.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is  7:30:03.00a
+   |  Enter new time: .
+-- step 4: 'K:\\r'  (t=24.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is  7:30:03.00a
+   |  Enter new time:
+   |  A>.
+-- step 5: 'P:'  (t=25.4 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is  7:30:03.00a
+   |  Enter new time:
+   |  A>.
+-- step 6: 'Q:TIME 23:59:59.99'  (t=28.9 s)
+   |  COMMAND version 1.08
+   |  A>
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is  7:30:03.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time: .
+-- step 7: 'K:\\r'  (t=29.2 s)
+   |  A>
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is  7:30:03.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 8: 'P:'  (t=29.9 s)
+   |  A>
+   |  A>TIME 7:30
+   |  A>
+   |  A>TIME
+   |  Current time is  7:30:03.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 9: 'Q:TIME'  (t=32.4 s)
+   |  A>
+   |  A>TIME
+   |  Current time is  7:30:03.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:11.00a
+   |  Enter new time: .
+-- step 10: 'K:\\r'  (t=32.7 s)
+   |  A>TIME
+   |  Current time is  7:30:03.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:11.00a
+   |  Enter new time:
+   |  A>.
+-- step 11: 'P:'  (t=33.5 s)
+   |  A>TIME
+   |  Current time is  7:30:03.00a
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:11.00a
+   |  Enter new time:
+   |  A>.
+-- step 12: 'Q:TIME 7:30:15.5'  (t=36.7 s)
+   |  Enter new time:
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:11.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time: .
+-- step 13: 'K:\\r'  (t=37.0 s)
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:11.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 14: 'P:'  (t=37.8 s)
+   |  A>TIME 23:59:59.99
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:11.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 15: 'Q:TIME'  (t=40.5 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:11.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:19.00a
+   |  Enter new time: .
+-- step 16: 'K:\\r'  (t=40.8 s)
+   |  A>TIME
+   |  Current time is  7:30:11.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:19.00a
+   |  Enter new time:
+   |  A>.
+-- step 17: 'P:'  (t=41.6 s)
+   |  A>TIME
+   |  Current time is  7:30:11.00a
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:19.00a
+   |  Enter new time:
+   |  A>.
+-- step 18: 'Q:TIME 7.30'  (t=44.6 s)
+   |  Enter new time:
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:19.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time: .
+-- step 19: 'K:\\r'  (t=44.9 s)
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:19.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 20: 'P:'  (t=45.6 s)
+   |  A>TIME 7:30:15.5
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:19.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 21: 'Q:TIME'  (t=48.4 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:19.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:27.00a
+   |  Enter new time: .
+-- step 22: 'K:\\r'  (t=48.7 s)
+   |  A>TIME
+   |  Current time is  7:30:19.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:27.00a
+   |  Enter new time:
+   |  A>.
+-- step 23: 'P:'  (t=49.4 s)
+   |  A>TIME
+   |  Current time is  7:30:19.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:27.00a
+   |  Enter new time:
+   |  A>.
+-- step 24: 'Q:TIME 13'  (t=52.2 s)
+   |  Current time is  7:30:19.00a
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:27.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>.
+-- step 25: 'K:\\r'  (t=52.5 s)
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:27.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>.
+-- step 26: 'P:'  (t=53.2 s)
+   |  Enter new time:
+   |  A>TIME 7.30
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:27.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>.
+-- step 27: 'Q:TIME'  (t=56.0 s)
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:27.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is  1:00:03.00p
+   |  Enter new time: .
+-- step 28: 'K:\\r'  (t=56.3 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:27.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is  1:00:03.00p
+   |  Enter new time:
+   |  A>.
+-- step 29: 'P:'  (t=57.0 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  7:30:27.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is  1:00:03.00p
+   |  Enter new time:
+   |  A>.
+-- step 30: 'Q:TIME 7:60'  (t=60.0 s)
+   |  Current time is  7:30:27.00a
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is  1:00:03.00p
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time: .
+-- step 31: 'K:\\r'  (t=60.3 s)
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is  1:00:03.00p
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 32: 'P:'  (t=61.1 s)
+   |  Enter new time:
+   |  A>TIME 13
+   |  A>
+   |  A>TIME
+   |  Current time is  1:00:03.00p
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 33: 'Q:TIME'  (t=63.8 s)
+   |  A>
+   |  A>TIME
+   |  Current time is  1:00:03.00p
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:11.00p
+   |  Enter new time: .
+-- step 34: 'K:\\r'  (t=64.1 s)
+   |  A>TIME
+   |  Current time is  1:00:03.00p
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:11.00p
+   |  Enter new time:
+   |  A>.
+-- step 35: 'P:'  (t=64.9 s)
+   |  A>TIME
+   |  Current time is  1:00:03.00p
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:11.00p
+   |  Enter new time:
+   |  A>.
+-- step 36: 'Q:TIME 24'  (t=67.6 s)
+   |  Enter new time:
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:11.00p
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time: .
+-- step 37: 'K:\\r'  (t=67.9 s)
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:11.00p
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 38: 'P:'  (t=68.7 s)
+   |  A>TIME 7:60
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:11.00p
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>.
+-- step 39: 'Q:TIME'  (t=71.4 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:11.00p
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:19.00p
+   |  Enter new time: .
+-- step 40: 'K:\\r'  (t=71.7 s)
+   |  A>TIME
+   |  Current time is  1:00:11.00p
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:19.00p
+   |  Enter new time:
+   |  A>.
+-- step 41: 'P:'  (t=72.5 s)
+   |  A>TIME
+   |  Current time is  1:00:11.00p
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:19.00p
+   |  Enter new time:
+   |  A>.
+-- step 42: 'Q:TIME 12:00a'  (t=75.5 s)
+   |  Current time is  1:00:11.00p
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:19.00p
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>.
+-- step 43: 'K:\\r'  (t=75.8 s)
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:19.00p
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>.
+-- step 44: 'P:'  (t=76.5 s)
+   |  Enter new time:
+   |  A>TIME 24
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:19.00p
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>.
+-- step 45: 'Q:TIME'  (t=79.3 s)
+   |  Invalid time
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:19.00p
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:03.00a
+   |  Enter new time: .
+-- step 46: 'K:\\r'  (t=79.6 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:19.00p
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:03.00a
+   |  Enter new time:
+   |  A>.
+-- step 47: 'P:'  (t=80.3 s)
+   |  Enter new time:
+   |  A>TIME
+   |  Current time is  1:00:19.00p
+   |  Enter new time:
+   |  A>TIME 12:00a
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:03.00a
+   |  Enter new time:
+   |  A>.
+-- step 48: 'Q:MODE 20'  (t=83.6 s)
+   |      A>.
+-- step 49: 'K:\\r'  (t=83.9 s)
+   |      A>
+   |      A>.
+-- step 50: 'P:'  (t=84.6 s)
+   |      A>
+   |      A>.
+-- step 51: 'T:DIR T1.TXT'  (t=87.1 s)
+   |      A>
+   |      A>DIR T1.TXT
+   |      T1       TXT       8
+   |             1 file
+   |        372736 bytes free
+   |      A>.
+-- step 52: 'Q:MODE 1'  (t=90.4 s)
+   |                A
+   |                >
+   |                .
+-- step 53: 'K:\\r'  (t=90.7 s)
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 54: 'P:' TIMEOUT  (t=150.9 s)
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 55: 'T:DIR T1.TXT' TIMEOUT  (t=211.2 s)
+   |                t
+   |                e
+   |                s
+   |                f
+   |                r
+   |                e
+   |                e
+   |                A
+   |                >
+   |                .
+-- step 56: 'Q:MODE 0'  (t=214.2 s)
+   |                r
+   |                a
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                .
+-- step 57: 'K:\\r'  (t=214.5 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 58: 'P:' TIMEOUT  (t=274.7 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 59: 'T:DIR T1.TXT' TIMEOUT  (t=335.0 s)
+   |                t
+   |                e
+   |                s
+   |                f
+   |                r
+   |                e
+   |                e
+   |                A
+   |                >
+   |                .
+-- step 60: 'Q:MODE 41'  (t=338.0 s)
+   |                r
+   |                a
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                .
+-- step 61: 'K:\\r'  (t=338.3 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 62: 'P:' TIMEOUT  (t=398.5 s)
+   |                m
+   |                e
+   |                t
+   |                e
+   |                r
+   |                A
+   |                >
+   |                A
+   |                >
+   |                .
+-- step 63: 'T:DIR T1.TXT' TIMEOUT  (t=458.8 s)
+   |                t
+   |                e
+   |                s
+   |                f
+   |                r
+   |                e
+   |                e
+   |                A
+   |                >
+   |                .
+-- step 64: 'Q:MODE 32'  (t=462.0 s)
+   |A>.
+-- step 65: 'K:\\r'  (t=462.3 s)
+   |A>
+   |A>.
+-- step 66: 'P:'  (t=463.1 s)
+   |A>
+   |A>.
+-- step 67: 'T:DIR T1.TXT'  (t=465.3 s)
+   |A>
+   |A>DIR T1.TXT
+   |T1       TXT       8
+   |       1 file
+   |  372736 bytes free
+   |A>.
+-- step 68: 'T:TYPE TAB.TXT'  (t=468.1 s)
+   |A>
+   |A>DIR T1.TXT
+   |T1       TXT       8
+   |       1 file
+   |  372736 bytes free
+   |A>TYPE TAB.TXT
+   |A       BCE
+   |12345678        9
+   |A>.
+-- step 69: 'Q:BASIC HI'  (t=472.8 s)
+   |  MSX BASIC version 2.1
+   |  Copyright 1986 by Microsoft
+   |  Disk BASIC version 1.0
+   |  File not found
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 70: 'P:' TIMEOUT  (t=533.1 s)
+   |  MSX BASIC version 2.1
+   |  Copyright 1986 by Microsoft
+   |  Disk BASIC version 1.0
+   |  File not found
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 71: 'Q:BASIC A:HI.BAS'  (t=536.3 s)
+   |  MSX BASIC version 2.1
+   |  Copyright 1986 by Microsoft
+   |  Disk BASIC version 1.0
+   |  File not found
+   |  Ok
+   |  BASIC A:HI.BAS
+   |  Syntax error
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 72: 'P:' TIMEOUT  (t=596.6 s)
+   |  MSX BASIC version 2.1
+   |  Copyright 1986 by Microsoft
+   |  Disk BASIC version 1.0
+   |  File not found
+   |  Ok
+   |  BASIC A:HI.BAS
+   |  Syntax error
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 73: 'T:DIR T1.TXT' TIMEOUT  (t=656.8 s)
+   |  File not found
+   |  Ok
+   |  BASIC A:HI.BAS
+   |  Syntax error
+   |  Ok
+   |  DIR T1.TXT
+   |  Syntax error
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 73: 'T:DIR T1.TXT' TIMEOUT  (t=717.1 s)
+   |  File not found
+   |  Ok
+   |  BASIC A:HI.BAS
+   |  Syntax error
+   |  Ok
+   |  DIR T1.TXT
+   |  Syntax error
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            8 date=0000 time=0000 attr=20 sha=764018edee99 bytes=b'HELLO\r\n\x1a'
+   TAB.TXT          24 date=0000 time=0000 attr=20 sha=b8d636b627fb bytes=b'A\tB\x07C\x01D\x7fE\r\n12345678\t9\r\n\x1a'
+   HI.BAS           38 date=0000 time=0000 attr=20 sha=9433a7384d34 bytes=b'10 PRINT "HI THERE"\r\n20 CALL SYSTEM\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c

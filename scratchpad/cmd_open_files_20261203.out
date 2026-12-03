@@ -1,0 +1,1104 @@
+
+===== CF
+-- step 0: 'T:DIR *.TXT'  (t=21.5 s)
+   |  Enter new date:
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000 03-04-14
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  RO       TXT       4
+   |  README   TXT     687 99-08-16
+   |         5 files
+   |    369664 bytes free
+   |  A>.
+-- step 1: 'T:TYPE HID.TXT'  (t=24.3 s)
+   |  SDR      TXT    3000 03-04-14
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  RO       TXT       4
+   |  README   TXT     687 99-08-16
+   |         5 files
+   |    369664 bytes free
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>.
+-- step 2: 'T:TYPE SYS.TXT'  (t=27.0 s)
+   |  T2       TXT       9
+   |  RO       TXT       4
+   |  README   TXT     687 99-08-16
+   |         5 files
+   |    369664 bytes free
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>.
+-- step 3: 'T:COPY T1.* C7.*'  (t=35.3 s)
+   |         5 files
+   |    369664 bytes free
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>.
+-- step 4: 'T:COPY T1.TXT C8.TXT'  (t=44.3 s)
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>.
+-- step 5: 'T:COPY T?.TXT C9.TXT'  (t=54.8 s)
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>.
+-- step 6: 'T:COPY T1.TXT NUL'  (t=58.3 s)
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>.
+-- step 7: 'T:COPY T1.TXT CON'  (t=62.5 s)
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>.
+-- step 8: 'T:COPY HID.TXT C6.TXT'  (t=66.8 s)
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>.
+-- step 9: 'T:DEL RO.TXT'  (t=70.8 s)
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>DEL RO.TXT
+   |  A>.
+-- step 10: 'T:DEL HID.TXT'  (t=73.8 s)
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>DEL RO.TXT
+   |  A>DEL HID.TXT
+   |  File not found
+   |  A>.
+-- step 11: 'T:DEL SYS.TXT'  (t=76.5 s)
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>DEL RO.TXT
+   |  A>DEL HID.TXT
+   |  File not found
+   |  A>DEL SYS.TXT
+   |  File not found
+   |  A>.
+-- step 12: 'T:DIR *.TXT'  (t=79.8 s)
+   |  SDR      TXT    3000 03-04-14
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  C7       TXT       8
+   |  C8       TXT       8
+   |  C9       TXT      16 84-01-01
+   |  README   TXT     687 99-08-16
+   |         7 files
+   |    367616 bytes free
+   |  A>.
+-- step 13: 'Q:B1 A B'  (t=86.5 s)
+   |  C7       TXT       8
+   |  C8       TXT       8
+   |  C9       TXT      16 84-01-01
+   |  README   TXT     687 99-08-16
+   |         7 files
+   |    367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready .
+-- step 14: 'K:\\x03'  (t=86.8 s)
+   |  C8       TXT       8
+   |  C9       TXT      16 84-01-01
+   |  README   TXT     687 99-08-16
+   |         7 files
+   |    367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? .
+-- step 15: 'S:'  (t=89.1 s)
+   |  C8       TXT       8
+   |  C9       TXT      16 84-01-01
+   |  README   TXT     687 99-08-16
+   |         7 files
+   |    367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? .
+-- step 16: 'K:x'  (t=89.4 s)
+   |  C9       TXT      16 84-01-01
+   |  README   TXT     687 99-08-16
+   |         7 files
+   |    367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? .
+-- step 17: 'S:'  (t=91.6 s)
+   |  C9       TXT      16 84-01-01
+   |  README   TXT     687 99-08-16
+   |         7 files
+   |    367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? .
+-- step 18: 'K:N'  (t=91.9 s)
+   |  README   TXT     687 99-08-16
+   |         7 files
+   |    367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>
+-- step 19: 'P:'  (t=92.7 s)
+   |  README   TXT     687 99-08-16
+   |         7 files
+   |    367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>
+-- step 20: 'T:DEL C?.TXT'  (t=93.4 s)
+   |  README   TXT     687 99-08-16
+   |         7 files
+   |    367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>
+-- step 21: 'T:DIR C*.*'  (t=96.4 s)
+   |    367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+-- step 22: 'Q:DEL *.*'  (t=100.2 s)
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>.
+-- step 23: 'K:x'  (t=100.5 s)
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>x.
+-- step 24: 'S:'  (t=102.7 s)
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>x.
+-- step 25: 'K:N'  (t=103.0 s)
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>xN.
+-- step 26: 'P:' TIMEOUT  (t=163.3 s)
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>xN.
+-- step 27: 'T:DIR T*.*'  (t=166.5 s)
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>xNDIR T*.*
+   |  Bad command or file name
+   |  A>.
+-- step 28: 'Q:DEL *.*'  (t=169.3 s)
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>xNDIR T*.*
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? .
+-- step 29: 'K:Y'  (t=169.6 s)
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>xNDIR T*.*
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+-- step 30: 'P:'  (t=174.3 s)
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>xNDIR T*.*
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+   |  A>.
+-- step 31: 'T:DIR'  (t=176.3 s)
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>xNDIR T*.*
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 31: 'T:DIR'  (t=177.1 s)
+   |  A>
+   |  A>LTDI *.*L *.*
+   |  Bad command or file name
+   |  A>xNDIR T*.*
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- disk after:
+   HID.TXT           4 date=0000 time=0000 attr=02 sha=7223ec707084 bytes=b'H\r\n\x1a'
+   SYS.TXT           4 date=0000 time=0000 attr=04 sha=df9db9974733 bytes=b'S\r\n\x1a'
+
+===== HB
+-- step 0: 'T:DIR *.TXT'  (t=20.5 s)
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000  4-14-03  8:57p
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  RO       TXT       4
+   |  README   TXT     687  8-16-99  2:01p
+   |         5 files   369664 bytes free
+   |  A>.
+-- step 1: 'T:TYPE HID.TXT'  (t=22.8 s)
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000  4-14-03  8:57p
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  RO       TXT       4
+   |  README   TXT     687  8-16-99  2:01p
+   |         5 files   369664 bytes free
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>.
+-- step 2: 'T:TYPE SYS.TXT'  (t=25.3 s)
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  RO       TXT       4
+   |  README   TXT     687  8-16-99  2:01p
+   |         5 files   369664 bytes free
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>.
+-- step 3: 'T:COPY T1.* C7.*'  (t=31.0 s)
+   |  README   TXT     687  8-16-99  2:01p
+   |         5 files   369664 bytes free
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>.
+-- step 4: 'T:COPY T1.TXT C8.TXT'  (t=36.8 s)
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>.
+-- step 5: 'T:COPY T?.TXT C9.TXT'  (t=44.0 s)
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>.
+-- step 6: 'T:COPY T1.TXT NUL'  (t=47.0 s)
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>.
+-- step 7: 'T:COPY T1.TXT CON'  (t=50.0 s)
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>.
+-- step 8: 'T:COPY HID.TXT C6.TXT'  (t=53.0 s)
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>.
+-- step 9: 'T:DEL RO.TXT'  (t=55.8 s)
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>DEL RO.TXT
+   |  A>.
+-- step 10: 'T:DEL HID.TXT'  (t=58.3 s)
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>DEL RO.TXT
+   |  A>DEL HID.TXT
+   |  File not found
+   |  A>.
+-- step 11: 'T:DEL SYS.TXT'  (t=60.5 s)
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>DEL RO.TXT
+   |  A>DEL HID.TXT
+   |  File not found
+   |  A>DEL SYS.TXT
+   |  File not found
+   |  A>.
+-- step 12: 'T:DIR *.TXT'  (t=63.5 s)
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000  4-14-03  8:57p
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  C7       TXT       8
+   |  C8       TXT       8
+   |  C9       TXT      16  1-01-84
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>.
+-- step 13: 'Q:B1 A B'  (t=69.5 s)
+   |  T2       TXT       9
+   |  C7       TXT       8
+   |  C8       TXT       8
+   |  C9       TXT      16  1-01-84
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready .
+-- step 14: 'K:\\x03'  (t=69.8 s)
+   |  C7       TXT       8
+   |  C8       TXT       8
+   |  C9       TXT      16  1-01-84
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? .
+-- step 15: 'S:'  (t=72.1 s)
+   |  C7       TXT       8
+   |  C8       TXT       8
+   |  C9       TXT      16  1-01-84
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? .
+-- step 16: 'K:x'  (t=72.4 s)
+   |  C8       TXT       8
+   |  C9       TXT      16  1-01-84
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? .
+-- step 17: 'S:'  (t=74.6 s)
+   |  C8       TXT       8
+   |  C9       TXT      16  1-01-84
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? .
+-- step 18: 'K:N'  (t=74.9 s)
+   |  C9       TXT      16  1-01-84
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>
+-- step 19: 'P:'  (t=77.2 s)
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+-- step 20: 'T:DEL C?.TXT'  (t=79.9 s)
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>DEL C?.TXT
+   |  A>.
+-- step 21: 'T:DIR C*.*'  (t=82.2 s)
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>DEL C?.TXT
+   |  A>DIR C*.*
+   |  COMMAND  COM    6528 10-16-02  8:00p
+   |         1 file   370688 bytes free
+   |  A>.
+-- step 22: 'Q:DEL *.*'  (t=84.9 s)
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>DEL C?.TXT
+   |  A>DIR C*.*
+   |  COMMAND  COM    6528 10-16-02  8:00p
+   |         1 file   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? .
+-- step 23: 'K:x'  (t=85.2 s)
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>DEL C?.TXT
+   |  A>DIR C*.*
+   |  COMMAND  COM    6528 10-16-02  8:00p
+   |         1 file   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? .
+-- step 24: 'S:'  (t=87.5 s)
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>DEL C?.TXT
+   |  A>DIR C*.*
+   |  COMMAND  COM    6528 10-16-02  8:00p
+   |         1 file   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? .
+-- step 25: 'K:N'  (t=87.8 s)
+   |  HELLO
+   |  A>
+   |  A>DEL C?.TXT
+   |  A>DIR C*.*
+   |  COMMAND  COM    6528 10-16-02  8:00p
+   |         1 file   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>.
+-- step 26: 'P:'  (t=88.5 s)
+   |  HELLO
+   |  A>
+   |  A>DEL C?.TXT
+   |  A>DIR C*.*
+   |  COMMAND  COM    6528 10-16-02  8:00p
+   |         1 file   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>.
+-- step 27: 'T:DIR T*.*'  (t=90.8 s)
+   |         1 file   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   370688 bytes free
+   |  A>.
+-- step 28: 'Q:DEL *.*'  (t=93.5 s)
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? .
+-- step 29: 'K:Y'  (t=93.8 s)
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+-- step 30: 'P:'  (t=96.1 s)
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+   |  A>.
+-- step 31: 'T:DIR'  (t=98.1 s)
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 31: 'T:DIR'  (t=98.8 s)
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   370688 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- disk after:
+   HID.TXT           4 date=0000 time=0000 attr=02 sha=7223ec707084 bytes=b'H\r\n\x1a'
+   SYS.TXT           4 date=0000 time=0000 attr=04 sha=df9db9974733 bytes=b'S\r\n\x1a'
+
+===== M2
+-- step 0: 'T:DIR *.TXT'  (t=21.3 s)
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000  4-14-03  8:57p
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  RO       TXT       4
+   |  README   TXT     687  8-16-99  2:01p
+   |         5 files   369664 bytes free
+   |  A>.
+-- step 1: 'T:TYPE HID.TXT'  (t=24.0 s)
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000  4-14-03  8:57p
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  RO       TXT       4
+   |  README   TXT     687  8-16-99  2:01p
+   |         5 files   369664 bytes free
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>.
+-- step 2: 'T:TYPE SYS.TXT'  (t=26.8 s)
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  RO       TXT       4
+   |  README   TXT     687  8-16-99  2:01p
+   |         5 files   369664 bytes free
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>.
+-- step 3: 'T:COPY T1.* C7.*'  (t=33.0 s)
+   |  README   TXT     687  8-16-99  2:01p
+   |         5 files   369664 bytes free
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>.
+-- step 4: 'T:COPY T1.TXT C8.TXT'  (t=39.3 s)
+   |  A>TYPE HID.TXT
+   |  File not found
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>.
+-- step 5: 'T:COPY T?.TXT C9.TXT'  (t=47.0 s)
+   |  A>TYPE SYS.TXT
+   |  File not found
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>.
+-- step 6: 'T:COPY T1.TXT NUL'  (t=50.3 s)
+   |  A>COPY T1.* C7.*
+   |  T1       TXT
+   |         1 file copied
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>.
+-- step 7: 'T:COPY T1.TXT CON'  (t=53.8 s)
+   |  A>COPY T1.TXT C8.TXT
+   |         1 file copied
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>.
+-- step 8: 'T:COPY HID.TXT C6.TXT'  (t=57.3 s)
+   |  A>COPY T?.TXT C9.TXT
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>.
+-- step 9: 'T:DEL RO.TXT'  (t=60.5 s)
+   |         1 file copied
+   |  A>COPY T1.TXT NUL
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>DEL RO.TXT
+   |  A>.
+-- step 10: 'T:DEL HID.TXT'  (t=63.3 s)
+   |         1 file copied
+   |  A>COPY T1.TXT CON
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>DEL RO.TXT
+   |  A>DEL HID.TXT
+   |  File not found
+   |  A>.
+-- step 11: 'T:DEL SYS.TXT'  (t=66.0 s)
+   |  HELLO
+   |         1 file copied
+   |  A>COPY HID.TXT C6.TXT
+   |  File not found
+   |  A>DEL RO.TXT
+   |  A>DEL HID.TXT
+   |  File not found
+   |  A>DEL SYS.TXT
+   |  File not found
+   |  A>.
+-- step 12: 'T:DIR *.TXT'  (t=69.3 s)
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000  4-14-03  8:57p
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  C7       TXT       8
+   |  C8       TXT       8
+   |  C9       TXT      16 12-03-26  3:00p
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>.
+-- step 13: 'Q:B1 A B'  (t=75.5 s)
+   |  T2       TXT       9
+   |  C7       TXT       8
+   |  C8       TXT       8
+   |  C9       TXT      16 12-03-26  3:00p
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready .
+-- step 14: 'K:\\x03'  (t=75.8 s)
+   |  C7       TXT       8
+   |  C8       TXT       8
+   |  C9       TXT      16 12-03-26  3:00p
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? .
+-- step 15: 'S:'  (t=78.1 s)
+   |  C7       TXT       8
+   |  C8       TXT       8
+   |  C9       TXT      16 12-03-26  3:00p
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? .
+-- step 16: 'K:x'  (t=78.4 s)
+   |  C8       TXT       8
+   |  C9       TXT      16 12-03-26  3:00p
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? .
+-- step 17: 'S:'  (t=80.6 s)
+   |  C8       TXT       8
+   |  C9       TXT      16 12-03-26  3:00p
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? .
+-- step 18: 'K:N'  (t=80.9 s)
+   |  C9       TXT      16 12-03-26  3:00p
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>
+-- step 19: 'P:'  (t=81.7 s)
+   |  C9       TXT      16 12-03-26  3:00p
+   |  README   TXT     687  8-16-99  2:01p
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>
+-- step 20: 'T:DEL C?.TXT'  (t=84.2 s)
+   |         7 files   367616 bytes free
+   |  A>B1 A B
+   |  A>REM [] [ [%]
+   |  A>PAUSE
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+-- step 21: 'T:DIR C*.*'  (t=86.9 s)
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>EL C?.TXT
+   |  Bad command or file name
+   |  A>DIC*
+   |  Bad command or file name
+   |  A>.
+-- step 22: 'Q:DEL *.*'  (t=89.7 s)
+   |  Terminate batch file (Y/N)? N
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>EL C?.TXT
+   |  Bad command or file name
+   |  A>DIC*
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? .
+-- step 23: 'K:x'  (t=90.0 s)
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>EL C?.TXT
+   |  Bad command or file name
+   |  A>DIC*
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? .
+-- step 24: 'S:'  (t=92.2 s)
+   |  A>TYPE T1.TXT
+   |  HELLO
+   |  A>
+   |  A>EL C?.TXT
+   |  Bad command or file name
+   |  A>DIC*
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? .
+-- step 25: 'K:N'  (t=92.5 s)
+   |  HELLO
+   |  A>
+   |  A>EL C?.TXT
+   |  Bad command or file name
+   |  A>DIC*
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>.
+-- step 26: 'P:'  (t=93.3 s)
+   |  HELLO
+   |  A>
+   |  A>EL C?.TXT
+   |  Bad command or file name
+   |  A>DIC*
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>.
+-- step 27: 'T:DIR T*.*'  (t=96.0 s)
+   |  Bad command or file name
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   367616 bytes free
+   |  A>.
+-- step 28: 'Q:DEL *.*'  (t=98.8 s)
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   367616 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? .
+-- step 29: 'K:Y'  (t=99.1 s)
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   367616 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+-- step 30: 'P:'  (t=102.1 s)
+   |  Are you sure (Y/N)? x
+   |  Are you sure (Y/N)? N
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   367616 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+   |  A>.
+-- step 31: 'T:DIR'  (t=104.1 s)
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   367616 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 31: 'T:DIR'  (t=104.8 s)
+   |  A>DIR T*.*
+   |  T1       TXT       8
+   |  T2       TXT       9
+   |  TEST     BAS    1793  1-25-02  9:58p
+   |         3 files   367616 bytes free
+   |  A>DEL *.*
+   |  Are you sure (Y/N)? Y
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- disk after:
+   HID.TXT           4 date=0000 time=0000 attr=02 sha=7223ec707084 bytes=b'H\r\n\x1a'
+   SYS.TXT           4 date=0000 time=0000 attr=04 sha=df9db9974733 bytes=b'S\r\n\x1a'

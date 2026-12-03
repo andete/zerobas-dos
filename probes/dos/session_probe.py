@@ -12,7 +12,9 @@ A script is a list of steps, one per argument after --steps (or a file with one 
   P:          wait for the A> prompt;   S:  wait for a still screen (2 s);   W:seconds  wait
   D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy;
               D:blank  an all-zero 720 KB image of ours (to FORMAT); its BPB and directory are printed afterwards
-  F:NAME.EXT=hexbytes or F:NAME.EXT="text" (\r \n \xNN escapes)   (before boot) one more file of ours on the copy
+  F:NAME.EXT=hexbytes or F:NAME.EXT="text" (\r \n \xNN escapes)   (before boot) one more file of ours on the copy;
+              F:NAME.EXT@HH=... gives it attribute byte HH (02 hidden, 04 system, 01 read-only)
+  D:ro        a write-protected copy of the session's disk as it was before boot (a read-only image file)
 The screen's last rows are printed after every step, then the disk's directory (bytes only for files of ours);
 --rows N shows N rows.
 
@@ -44,8 +46,22 @@ def tcl_text(s):
     return '"' + t.replace('"', '\\"').replace("[", "\\[").replace("$", "\\$") + '"'
 
 
+def set_attr(img, name, attr):
+    """the attribute byte of a root-directory entry of ours, on the image copy"""
+    p = DC.bpb(img)
+    for i in range(p["root_entries"]):
+        off = p["root_off"] + 32 * i
+        e = img[off:off + 32]
+        if e[0] in (0, 0xE5):
+            continue
+        if e[0:8].decode("latin-1").rstrip() + "." + e[8:11].decode("latin-1").rstrip() == name:
+            img[off + 11] = attr
+            return
+    raise SystemExit(f"{name} not on the image")
+
+
 def build(steps, out, dsk):
-    """A Tcl state machine: each step acts, then waits -- T: and S: until the screen has not changed for 1 s
+    """A Tcl state machine: each step acts, then waits -- T: / P: until the A> prompt, Q: / S: until the screen has not changed for 2 s
     (60 s at most), K: and D: 0.3 s, W: the given time -- then the screen is saved and the next step starts."""
     acts = []
     for st in steps:
@@ -59,7 +75,7 @@ def build(steps, out, dsk):
         elif kind == "K":
             acts.append(("type " + tcl_text(arg), "0.3"))
         elif kind == "D":
-            if arg not in ("eject", "main", "fresh", "blank"):
+            if arg not in ("eject", "main", "fresh", "blank", "ro"):
                 raise SystemExit(f"unknown disk step {st!r}")
             cmd = "diska eject" if arg == "eject" else f"diska {{{dsk}}}" if arg == "main" else f"diska {{{dsk}.{arg}}}"
             acts.append((cmd, "0.3"))
@@ -71,7 +87,7 @@ def build(steps, out, dsk):
             raise SystemExit(f"unknown step {st!r}")
     return "\n".join([
         "set throttle off", DC.tcl_prelude(),
-        f"proc shot {{tag}} {{ set f [open {{{out}}} a]; puts $f \"STEP $tag SCREEN [cap::screen]\"; close $f }}",
+        f"proc shot {{tag}} {{ set f [open {{{out}}} a]; puts $f \"STEP $tag T [format %.1f [machine_info time]] SCREEN [cap::screen]\"; close $f }}",
         "set ::acts [list " + " ".join("[list %s %s]" % ("{" + a + "}", w) for a, w in acts) + "]",
         "set ::i -1; set ::last {}; set ::same 0; set ::waited 0; set ::final 0",
         "proc step {} {",
@@ -87,8 +103,10 @@ def build(steps, out, dsk):
         "proc atprompt {} {",
         "  lassign [cap::screen] w h",
         "  set y [cap::byte 0xF3DC]; set x [cap::byte 0xF3DD]",
-        "  set row [string range $h [expr {($y-1)*$w*2}] [expr {($y-1)*$w*2+3}]]",
-        "  expr {$x == 3 && $row eq \"413e\"} }",
+        # the row's text starts after the screen's left margin (the BIOS shows 29 of 32 / 37 of 40 columns): skip blanks
+        "  set row [string range $h [expr {($y-1)*$w*2}] [expr {$y*$w*2-1}]]",
+        "  while {[string range $row 0 1] eq {20}} { set row [string range $row 2 end] }",
+        "  expr {$x == 3 && [string range $row 0 3] eq \"413e\"} }",
         "proc stable {} {",
         "  incr ::waited",
         "  set s [cap::screen]",
@@ -126,16 +144,26 @@ def main():
         ours = []
         for f in files:
             name, val = f.split("=", 1)
+            attr = None
+            if "@" in name:
+                name, a = name.split("@")
+                attr = int(a, 16)
             n, e = name.split(".")
             if val.startswith('"'):          # F:NAME.EXT="text" with \r \n \xNN escapes
                 data = val.strip('"').encode().decode("unicode_escape").encode("latin-1")
             else:
                 data = bytes.fromhex(val)
             fat12_add(img, n, e, data)
+            if attr is not None:
+                set_attr(img, name.upper(), attr)
             ours.append(name.upper())
         open(dsk, "wb").write(img)
         open(dsk + ".fresh", "wb").write(img)
         open(dsk + ".blank", "wb").write(bytes(737280))
+        if os.path.exists(dsk + ".ro"):
+            os.chmod(dsk + ".ro", 0o644)
+        open(dsk + ".ro", "wb").write(img)
+        os.chmod(dsk + ".ro", 0o444)                  # read-only: openMSX write-protects it
         script = probe_tmp.tmp(f"session_{key}.tcl")
         open(script, "w").write(build(steps, out, dsk))
         p = subprocess.Popen(omsx_preflight.guarded(
@@ -154,8 +182,10 @@ def main():
             if not l.startswith("STEP"):
                 print(l)
                 continue
-            idx = int(l.split()[1])
-            print(f"-- step {idx}: {steps[idx]!r}")
+            head = l.split(" SCREEN ", 1)[0].split()
+            idx = int(head[1])
+            t = head[head.index("T") + 1] if "T" in head else "?"
+            print(f"-- step {idx}: {steps[idx]!r}" + (" TIMEOUT" if "TIMEOUT" in head else "") + f"  (t={t} s)")
             for r in screen_text(l.split(" SCREEN ", 1)[1])[-ROWS:]:
                 print(f"   |{r}")
         # the disk afterwards: every file's name, size, date, time, attribute and hash; bytes only for files of ours

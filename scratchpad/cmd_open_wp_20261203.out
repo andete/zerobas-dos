@@ -1,0 +1,1368 @@
+
+===== CF
+-- step 0: 'D:ro'  (t=18.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>.
+-- step 1: 'T:DIR T1.TXT'  (t=21.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    374784 bytes free
+   |  A>.
+-- step 2: 'Q:COPY T1.TXT W1.TXT'  (t=24.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+-- step 3: 'K:R'  (t=25.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+-- step 4: 'S:'  (t=28.6 s)
+   |  T1       TXT       8
+   |         1 file
+   |    374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'K:I'  (t=28.9 s)
+   |  T1       TXT       8
+   |         1 file
+   |    374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+-- step 6: 'S:'  (t=32.2 s)
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+-- step 7: 'K:A'  (t=32.5 s)
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+-- step 8: 'S:'  (t=35.7 s)
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+-- step 9: 'K:A'  (t=36.0 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 10: 'S:'  (t=38.3 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 11: 'P:'  (t=39.0 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 12: 'Q:DEL T1.TXT'  (t=43.5 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+-- step 13: 'K:A'  (t=43.8 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 14: 'S:'  (t=46.1 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 15: 'K:A'  (t=46.4 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>A.
+-- step 16: 'S:'  (t=48.6 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>A.
+-- step 17: 'P:' TIMEOUT  (t=108.9 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>A.
+-- step 18: 'Q:REN T1.TXT T9.TXT'  (t=114.4 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 19: 'K:I'  (t=114.7 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>I.
+-- step 20: 'S:'  (t=116.9 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>I.
+-- step 21: 'K:A'  (t=117.2 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IA.
+-- step 22: 'S:'  (t=119.5 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IA.
+-- step 23: 'K:A'  (t=119.8 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 24: 'S:'  (t=122.0 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 25: 'P:' TIMEOUT  (t=182.3 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 26: 'D:main'  (t=182.6 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 27: 'P:' TIMEOUT  (t=242.8 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 28: 'T:DIR T*.TXT'  (t=246.1 s)
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 29: 'Q:FORMAT'  (t=248.8 s)
+   |  A>DEL T1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 30: 'K:A'  (t=249.1 s)
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+-- step 31: 'S:'  (t=251.4 s)
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? .
+-- step 32: 'K:1'  (t=251.7 s)
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready .
+-- step 33: 'S:'  (t=253.9 s)
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready .
+-- step 34: 'K:\\x03'  (t=254.2 s)
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 35: 'S:'  (t=256.5 s)
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 36: 'P:'  (t=257.2 s)
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 36: 'P:'  (t=258.0 s)
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            8 date=0000 time=0000 attr=20 sha=764018edee99 bytes=b'HELLO\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== HB
+-- step 0: 'D:ro'  (t=18.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>.
+-- step 1: 'T:DIR T1.TXT'  (t=20.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>.
+-- step 2: 'Q:COPY T1.TXT W1.TXT'  (t=24.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+-- step 3: 'K:R'  (t=24.4 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 4: 'S:'  (t=26.6 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'K:I'  (t=26.9 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+-- step 6: 'S:'  (t=29.2 s)
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 7: 'K:A'  (t=29.5 s)
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+-- step 8: 'S:'  (t=31.7 s)
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 9: 'K:A'  (t=32.0 s)
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 10: 'S:'  (t=34.3 s)
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 11: 'P:'  (t=35.0 s)
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 12: 'Q:DEL T1.TXT'  (t=38.5 s)
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 13: 'K:A'  (t=38.8 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 14: 'S:'  (t=41.1 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 15: 'K:A'  (t=41.4 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>A.
+-- step 16: 'S:'  (t=43.6 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>A.
+-- step 17: 'P:' TIMEOUT  (t=103.9 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>A.
+-- step 18: 'Q:REN T1.TXT T9.TXT'  (t=108.1 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 19: 'K:I'  (t=108.4 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>I.
+-- step 20: 'S:'  (t=110.7 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>I.
+-- step 21: 'K:A'  (t=111.0 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IA.
+-- step 22: 'S:'  (t=113.2 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IA.
+-- step 23: 'K:A'  (t=113.5 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 24: 'S:'  (t=115.8 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 25: 'P:' TIMEOUT  (t=176.0 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 26: 'D:main'  (t=176.3 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 27: 'P:' TIMEOUT  (t=236.6 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 28: 'T:DIR T*.TXT'  (t=239.3 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 29: 'Q:FORMAT'  (t=242.1 s)
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 30: 'K:A'  (t=242.4 s)
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+-- step 31: 'S:'  (t=244.6 s)
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? .
+-- step 32: 'K:1'  (t=244.9 s)
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready .
+-- step 33: 'S:'  (t=247.2 s)
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready .
+-- step 34: 'K:\\x03'  (t=247.5 s)
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 35: 'S:'  (t=249.7 s)
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 36: 'P:'  (t=250.5 s)
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 36: 'P:'  (t=251.2 s)
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            8 date=0000 time=0000 attr=20 sha=764018edee99 bytes=b'HELLO\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== M2
+-- step 0: 'D:ro'  (t=18.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>.
+-- step 1: 'T:DIR T1.TXT'  (t=20.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>.
+-- step 2: 'Q:COPY T1.TXT W1.TXT'  (t=24.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+-- step 3: 'K:R'  (t=24.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+-- step 4: 'S:'  (t=27.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'K:I'  (t=27.4 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+-- step 6: 'S:'  (t=29.7 s)
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 7: 'K:A'  (t=30.0 s)
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+-- step 8: 'S:'  (t=32.2 s)
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 9: 'K:A'  (t=32.5 s)
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 10: 'S:'  (t=34.8 s)
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 11: 'P:'  (t=35.5 s)
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 12: 'Q:DEL T1.TXT'  (t=39.3 s)
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 13: 'K:A'  (t=39.6 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 14: 'S:'  (t=41.8 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 15: 'K:A'  (t=42.1 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>A.
+-- step 16: 'S:'  (t=44.4 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>A.
+-- step 17: 'P:' TIMEOUT  (t=104.6 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>A.
+-- step 18: 'Q:REN T1.TXT T9.TXT'  (t=109.1 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 19: 'K:I'  (t=109.4 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>I.
+-- step 20: 'S:'  (t=111.7 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>I.
+-- step 21: 'K:A'  (t=112.0 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IA.
+-- step 22: 'S:'  (t=114.2 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IA.
+-- step 23: 'K:A'  (t=114.5 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 24: 'S:'  (t=116.8 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 25: 'P:' TIMEOUT  (t=177.0 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 26: 'D:main'  (t=177.3 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 27: 'P:' TIMEOUT  (t=237.6 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAA.
+-- step 28: 'T:DIR T*.TXT'  (t=240.3 s)
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 29: 'Q:FORMAT'  (t=243.1 s)
+   |  Abort, Retry, Ignore? A
+   |  A>DEL T1.TXT
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 30: 'K:A'  (t=243.4 s)
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? .
+-- step 31: 'S:'  (t=245.6 s)
+   |  Abort, Retry, Ignore? A
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? .
+-- step 32: 'K:1'  (t=245.9 s)
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready .
+-- step 33: 'S:'  (t=248.2 s)
+   |  A>AREN T1.TXT T9.TXT
+   |  Bad command or file name
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready .
+-- step 34: 'K:\\x03'  (t=248.5 s)
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 35: 'S:'  (t=250.7 s)
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 36: 'P:'  (t=251.5 s)
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 36: 'P:'  (t=252.2 s)
+   |  A>IAADIR T*.TXT
+   |  Bad command or file name
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            8 date=0000 time=0000 attr=20 sha=764018edee99 bytes=b'HELLO\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c

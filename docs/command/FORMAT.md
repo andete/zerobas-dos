@@ -33,7 +33,7 @@ Form `[P]`: `FORMAT` (MSX2 Technical Handbook ch.3 2.2).
 | another letter (`C`) | echoed, "Drive name? (A,B)" again | `[M]` |
 | Ctrl-C at the drive question | "Aborted", back at `A>` | `[M]` |
 | a digit at "?" | echoed; then "Strike a key when ready", whether or not the digit is in the list | `[M]` |
-| Ctrl-C at "Strike a key when ready" | "Aborted", back at `A>`; nothing written | `[M]` (VG-8020 + HBD-F1, NMS 8250) |
+| Ctrl-C at "Strike a key when ready" | "Aborted", back at `A>`; nothing written | `[M]` (all three: [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)) |
 | any other key, digit in the list | the disk is formatted; "Format complete"; back at `A>` -- no "format another?" question | `[M]` |
 | any other key, digit not in the list (`9`) | "Bad parameter", back at `A>`; the disk is untouched | `[M]` |
 
@@ -77,7 +77,6 @@ The layout is the disk ROM's (DSKFMT, MSX2 TH disk ROM entries `[P]`); COMMAND.C
 - `B` on a one-drive machine (the "insert diskette for drive B" path), a write-protected disk `[A]`.
 - How COMMAND.COM hands the drive to the ROM, and whether the list and the "?" prompt come from the ROM's CHOICE entry
   (zerobas measured `CALL FORMAT` driving CHOICE and DSKFMT on the CF-3300) `[A]`.
-- Ctrl-C at "Strike a key when ready" on the CF-3300 (that run's keys landed elsewhere) `[A]`.
 
 ## Related
 
