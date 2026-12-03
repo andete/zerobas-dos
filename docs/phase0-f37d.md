@@ -13,7 +13,9 @@ SPDX-License-Identifier: BSD-2-Clause
 > [f37d_M2_20261203.out](../scratchpad/f37d_M2_20261203.out), and under Microsoft's MSX-DOS
 > [absbuf_20261203.out](../scratchpad/absbuf_20261203.out) / [absbuf_HB_20261203.out](../scratchpad/absbuf_HB_20261203.out).
 > D-ABSBRIDGE: [transplant_CF_20261203.out](../scratchpad/transplant_CF_20261203.out),
-> [transplant_CF_wide.out](../scratchpad/transplant_CF_wide.out), [absbridge_20261203.out](../scratchpad/absbridge_20261203.out),
+> [transplant_CF_wide.out](../scratchpad/transplant_CF_wide.out), [transplant_CF_code_coarse.out](../scratchpad/transplant_CF_code_coarse.out),
+> [transplant_CF_kernel.out](../scratchpad/transplant_CF_kernel.out), [transplant_CF_all.out](../scratchpad/transplant_CF_all.out),
+> [absbridge_v5_ram.out](../scratchpad/absbridge_v5_ram.out), [absbridge_20261203.out](../scratchpad/absbridge_20261203.out),
 > [absbridge_stack512.out](../scratchpad/absbridge_stack512.out), [absbridge_v5.out](../scratchpad/absbridge_v5.out),
 > [absbridge_v5_traps.out](../scratchpad/absbridge_v5_traps.out).
 > Probes: [f37dx.asm](../probes/dos/f37dx.asm) + [f37d_probe.py](../probes/dos/f37d_probe.py);
@@ -141,6 +143,27 @@ Rules:
     What remains: code areas (the hooks, the inter-slot routines in RAM, Microsoft's resident kernel at `$D606`-`$DD0D`),
     pages 0-2, or state outside memory (FDC, VDP, interrupt mode) `[A]`.
 
+17. **Microsoft's MSXDOS.SYS changes no hook, no inter-slot routine and nothing in `$FFCA`-`$FFFE`**: those ranges are
+    identical between the two CF-3300s `[M transplant_CF_code_coarse: DIFF 0 each]`. Transplanting everything from
+    `$D606` up, code included (2,126 / 2,131 bytes), still leaves B hanging `[M transplant_CF_code_coarse,
+    transplant_CF_kernel]`. Transplanting all of pages 0-3 but our own program (10,744 bytes) crashes B
+    `[M transplant_CF_all]`: the method's limit, a machine whose CPU and I/O state differ.
+18. **After the disk ROM's DOS boot, the CF-3300's page 1 still shows the disk ROM (slot 3-1); under Microsoft's
+    MSX-DOS it shows RAM (3-0)** `[M transplant_CF_20261203 SLOTS]`. Setting RAM there is MSXDOS.SYS's job. With our
+    stand-in setting RAM in pages 0-2, the CF-3300's `$F37D` hangs on every absolute sector call, page-3 buffer
+    included; the NMS 8250 and the HBD-F1 then answer everything, page-0 buffer included `[M absbridge_v5_ram]`.
+
+    | CF-3300 state | page 1 | page-3 buffer | page-0 buffer |
+    | --- | --- | --- | --- |
+    | Disk BASIC boot, our DOS environment (E3) | RAM | works | works |
+    | disk ROM's DOS boot, our stand-in | disk ROM | works | write hangs |
+    | disk ROM's DOS boot, our stand-in | RAM | read hangs | read hangs |
+    | Microsoft's MSX-DOS started | RAM | works | works |
+
+    So after a DOS boot the CF-3300's ROM expects something Microsoft's MSXDOS.SYS does at its start, and it is not a
+    page-3 data cell, a hook, or Microsoft's kernel with page 3's state `[M rules 16, 17]`. What MSXDOS.SYS does at its
+    start (its calls into the ROM: targets and registers, black-box) is D-P0SURFACE's ground `[A]`.
+
 The transplant method is checked by `make transplant-selftest` (two C-BIOS machines, our own program, one planted cell
 among 16 noise cells; it must find exactly that cell). Two openMSX facts it relies on, measured on the way: a
 `reverse goto` comes back as a new machine id, and after it openMSX replays the old future, debugger writes included,
@@ -162,9 +185,9 @@ The page-0 services the first option needs are contract C anyway (zerobas measur
 
 ## Open
 
-- **What Microsoft's MSXDOS.SYS sets up at its start that the CF-3300's page-0 WRABS needs** (rules 12, 16) `[A]`: not
-  a page-3 data cell. The next candidates are code areas (hooks, Microsoft's resident kernel) and pages 0-2, which the
-  rulings so far do not cover.
+- **What Microsoft's MSXDOS.SYS does at its start that the CF-3300's ROM needs after a DOS boot** (rules 12, 16-18)
+  `[A]`: not memory state the transplant can carry. Next: measure MSXDOS.SYS's start black-box (its calls into the ROM,
+  their registers) under D-P0SURFACE.
 - Absolute sectors with the buffer in **page 1 or 2** from E3 were not tried `[A]`; RDBLK / WRBLK at `$4000` returned
   on all five `[M E3 rows 21, 27]`.
 - zerobas's ROM was the machine installed here, not rebuilt from [pins/zerobas.pin](../pins/zerobas.pin) `[A]`.

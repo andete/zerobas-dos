@@ -179,6 +179,8 @@ def pair_run(variant=None):
         pre += "proc cap::diff {ma mb ranges} { return [${ma}::debug read_block memory 0xF2F0 8] }\n"
     if variant == "nocode":    # a transplant that does not refuse code ranges
         pre += "proc cap::_pair_ok {a} { return 1 }\n"
+    if variant == "code_on":   # the ruled option: code areas allowed
+        pre += "set cap::pair_code 1\n"
     body = "\n".join([
         f"namespace eval m1 {{}}; namespace eval m2 {{}}",
         f"set ::mem1 [binary format H* {m1.hex()}]; set ::mem2 [binary format H* {m2.hex()}]",
@@ -209,6 +211,9 @@ def pair_checks():
     refused = out[1] == "1"
     ctl_out, _, _ = pair_run("nocode")
     res.append(("pair: transplant refuses a code range", refused and ctl_out[1] == "0"))
+    on_out, on_m1, _ = pair_run("code_on")
+    res.append(("pair: with cap::pair_code a code byte is diffed and copied",
+                str(0xFDA0) in on_out[0].split() and on_out[1] == "0" and int(on_out[3]) == on_m1[0xFDA0]))
     return res
 
 

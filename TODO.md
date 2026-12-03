@@ -23,6 +23,6 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 - [ ] **THE SWAP MATRIX'S REFERENCE TRANSCRIPTS (D-P0BASELINE).** -> [D-P0BASELINE](todo/open/D-P0BASELINE.md) <!-- item:open/D-P0BASELINE -->
 
 - [ ] **PROVENANCE CHECK ON ZEROBAS'S KERNEL ABI SPEC BEFORE CONTRACT B RELIES ON IT (D-KABIPROV).** -> [D-KABIPROV](todo/open/D-KABIPROV.md) <!-- item:open/D-KABIPROV -->
-- [ ] **CF-3300: THE PAGE-0 WRABS BRIDGE IS NOT A PAGE-3 DATA CELL -- CODE AREAS NEXT, PENDING A RULING (D-ABSCODE,...** -> [D-ABSCODE](todo/open/D-ABSCODE.md) <!-- item:open/D-ABSCODE -->
+- [x] **CF-3300: THE PAGE-0 WRABS BRIDGE IS NOT A PAGE-3 DATA CELL -- CODE AREAS NEXT, PENDING A RULING (D-ABSCODE,...** -> [D-ABSCODE](todo/done/D-ABSCODE.md) <!-- item:done/D-ABSCODE -->
 
 - [ ] **ADAPT THE TOOLS COPIED FROM ZEROBAS AS EACH IS FIRST USED (D-TOOLADAPT).** -> [D-TOOLADAPT](todo/open/D-TOOLADAPT.md) <!-- item:open/D-TOOLADAPT -->

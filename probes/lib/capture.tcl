@@ -25,6 +25,7 @@
 #   {N <addr> <len>}                 not RAM (a ROM is mapped in that page)
 
 namespace eval cap {
+    variable pair_code 0
     variable salt ""
     variable readable {}   ;# {start end name}, end exclusive -- set by the Python side from READABLE
     variable code {}       ;# {start end name} -- masked always
@@ -135,12 +136,34 @@ proc cap::screen {} {
 
 # ---- two machines (rulings 2026-12-03, docs/spec-plan.md): compare and transplant state, values never returned ----
 # Both take machine ids (create_machine / list_machines) and act through their prefixed debug commands. Page 3 only
-# ($C000-$FFFF: RAM on every machine measured), and never a CODE range. cap::diff returns ADDRESSES that differ;
+# ($C000-$FFFF: RAM on every machine measured), and never a CODE range -- unless cap::pair_code is set (ruling
+# 2026-12-03): then code too, and pages 0-2 where cap::pair_ram found RAM on both machines. cap::diff returns ADDRESSES that differ;
 # cap::transplant copies the bytes at the given addresses from machine A to machine B and returns how many.
 
+# code areas only with cap::pair_code set (ruling 2026-12-03, "code areas too"); $FFFF (the slot register) never
+# pages 0-2 only with cap::pair_code too, and only where both machines show the same slot as their page 3 (RAM):
+# cap::pair_pages is set by cap::diff from the two machines' slot maps
+variable pair_pages {0 0 0 1}
 proc cap::_pair_ok {a} {
     variable code
-    return [expr {$a >= 0xC000 && $a <= 0xFFFF && ![cap::_in $a $code]}]
+    variable pair_code
+    variable pair_pages
+    if {$a < 0 || $a >= 0xFFFF} { return 0 }
+    if {$a < 0xC000 && !($pair_code && [lindex $pair_pages [expr {$a >> 14}]])} { return 0 }
+    return [expr {$pair_code || ![cap::_in $a $code]}]
+}
+proc cap::pair_ram {ma mb} {
+    # which pages show RAM (page 3's slot) on BOTH machines; switches the active machine and back
+    variable pair_pages
+    set was [activate_machine]
+    set ram {1 1 1 1}
+    foreach m [list $ma $mb] {
+        activate_machine $m
+        for {set p 0} {$p < 3} {incr p} {
+            if {[get_selected_slot $p] ne [get_selected_slot 3]} { lset ram $p 0 } } }
+    activate_machine $was
+    set pair_pages $ram
+    return $ram
 }
 
 proc cap::diff {ma mb ranges} {
@@ -148,7 +171,7 @@ proc cap::diff {ma mb ranges} {
     foreach r $ranges {
         lassign $r s e
         set s [expr {$s}]; set e [expr {$e}]
-        if {$s < 0xC000} { error "cap::diff: page 3 only ($s)" }
+        if {$s < 0xC000 && !$::cap::pair_code} { error "cap::diff: page 3 only ($s)" }
         binary scan [${ma}::debug read_block memory $s [expr {$e - $s}]] cu* va
         binary scan [${mb}::debug read_block memory $s [expr {$e - $s}]] cu* vb
         for {set i 0} {$i < $e - $s} {incr i} {

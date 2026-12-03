@@ -33,8 +33,8 @@ from absbuf_probe import MACHINES, DOS, OMSX, PASMO, screen_text  # noqa: E402
 VARIANTS = {1: (0x0005, 0, "$0005, Microsoft's page 0"), 2: (0xF37D, 0, "$F37D, Microsoft's page 0"),
             3: (0xF37D, 1, "$F37D, our page-0 services"), 4: (0x0005, 1, "$0005, our page-0 services"),
             5: (0xF37D, 1, "our stand-in MSXDOS.SYS: no Microsoft code after the boot sector; $F37D, our services"),
-            6: (0xF37D, 1, "as V3, paused before the page-0 WRABS (transplant source)"),
-            7: (0xF37D, 1, "as V5, paused before the page-0 WRABS (transplant target)")}
+            6: (0xF37D, 1, "as V3, paused before the first sector call (transplant source)"),
+            7: (0xF37D, 1, "as V5, paused before the first sector call (transplant target)")}
 STAT = {0: "read+write returned", 1: "write skipped (read not a FAT)", 2: "READ HUNG", 3: "WRITE HUNG", 4: "TRAP"}
 
 

@@ -38,6 +38,9 @@ set ::log [open {%(log)s} w]
 proc say {s} { puts $::log $s; flush $::log }
 set ::A [activate_machine]
 set ::ranges {%(ranges)s}
+set cap::pair_code %(code)s
+set ::fixedr {%(fixed)s}
+set ::ctlonly %(ctlonly)s
 set ::phase bootA
 set ::polls 0
 set ::selftest %(selftest)s
@@ -53,9 +56,9 @@ proc plant {which} {
   reg pc 0xC000 }
 proc waiting {} { expr {[cap::byte 0xC707] eq 1} }
 proc result {} {
-  set d [cap::byte 0xC705]; set st [cap::byte 0xC726]
-  if {$d == 1 && $st == 0} { return works }
-  return "hangs(done=$d,status=$st)" }
+  set d [cap::byte 0xC705]; set s0 [cap::byte 0xC716]; set st [cap::byte 0xC726]
+  if {$d == 1 && $s0 == 0 && $st == 0} { return works }
+  return "hangs(done=$d,status=$s0/$st)" }
 proc poll {} {
   incr ::polls
   if {$::polls > 400} { say "TIMEOUT in $::phase"; exit }
@@ -79,8 +82,15 @@ proc poll {} {
     if {[waiting] && (!$::selftest || [machine_info time] > $::plantB + 1.5)} {
       set ::t0 [machine_info time]
       say "B paused at $::t0; reverse [reverse status]"
-      set ::D [cap::diff $::A $::B $::ranges]
+      foreach m [list $::A $::B] {
+        activate_machine $m
+        say "SLOTS $m [get_selected_slot 0] | [get_selected_slot 1] | [get_selected_slot 2] | [get_selected_slot 3]" }
+      activate_machine $::B
+      if {$cap::pair_code} { say "RAM pages (both machines) [cap::pair_ram $::A $::B]" }
+      if {[catch {set ::D [cap::diff $::A $::B $::ranges]} e]} { say "ERROR diff: $e"; exit }
+      set ::F [expr {[llength $::fixedr] ? [cap::diff $::A $::B $::fixedr] : {}}]
       say "DIFF [llength $::D] $::D"
+      say "FIXED [llength $::F] (always transplanted)"
       set ::phase trials
       set ::queue [list {} $::D]
       set ::ctl 0
@@ -101,13 +111,15 @@ proc continue_trial {} {
   if {![waiting]} {
     say "ERROR rewind: B is not at its pause at [machine_info time]; trial not valid; machines [list_machines] active [activate_machine] A=$::A flag=[cap::byte 0xC707] pc=[reg pc] slots=[get_selected_slot 2]|[get_selected_slot 3]"
     finish; return }
-  if {[catch {cap::transplant $::A $::B $::cur} e]} { say "ERROR transplant: $e"; finish; return }
+  if {[catch {cap::transplant $::A $::B [concat $::F $::cur]} e]} { say "ERROR transplant: $e"; finish; return }
   debug write memory 0xC707 2
   after time 4 check }
 proc next_trial {} {
   if {$::ctl < 2} { start_trial [lindex $::queue $::ctl]; return }
   ddmin_next }
 proc check {} {
+  if {[catch check_body e]} { say "ERROR check: $e"; exit } }
+proc check_body {} {
   set r [result]
   incr ::ntrial
   say "TRIAL $::ntrial size [llength $::cur] $r"
@@ -116,6 +128,7 @@ proc check {} {
     incr ::ctl
     if {$::ctl == 2} {
       if {$r ne "works"} { say "STOP: transplanting everything does not make it work"; finish; return }
+      if {$::ctlonly} { finish; return }
       set ::C $::D; set ::n 2; set ::i 0; mkchunks
     }
     next_trial; return }
@@ -172,6 +185,17 @@ def main():
         i = args.index("--ranges")
         ranges = args[i + 1]
         del args[i:i + 2]
+    fixed = ""
+    if "--fixed" in args:
+        i = args.index("--fixed")
+        fixed = args[i + 1]
+        del args[i:i + 2]
+    ctlonly = "--controls-only" in args
+    if ctlonly:
+        args.remove("--controls-only")
+    code = "--code" in args
+    if code:
+        args.remove("--code")
     selftest = "--selftest" in args
     if selftest:
         args.remove("--selftest")
@@ -199,7 +223,9 @@ def main():
     script = probe_tmp.tmp(f"tp_{key}.tcl")
     open(script, "w").write("set throttle off\n" + DC.tcl_prelude(own=[(0xC700, 0xC730, "absbridge's records")])
                             + TCL % {"log": log, "ranges": tcl_ranges, "machine": machine, "dskb": dskb,
-                                     "selftest": int(selftest), "prog": prog})
+                                     "selftest": int(selftest), "prog": prog, "code": int(code),
+                                     "ctlonly": int(ctlonly),
+                                     "fixed": " ".join("{%s %s}" % tuple(r.split("-")) for r in fixed.split(",") if r)})
     first = ["-machine", machine] if selftest else MACHINES[key] + ["-diska", dska]
     proc = subprocess.Popen(omsx_preflight.guarded(
         [OMSX] + first + [ "-command", "set renderer none; set sound_driver null",

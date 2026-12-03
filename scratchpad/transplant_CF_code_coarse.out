@@ -1,0 +1,30 @@
+=== ranges 0xD606-0xFFFF
+DIFF 2126
+CONTROL none-transplanted hangs(done=0,status=0)
+CONTROL all-transplanted hangs(done=0,status=0)
+STOP: transplanting everything does not make it work
+CONTROL A-released works
+=== ranges 0xFD9A-0xFFCA
+DIFF 0
+CONTROL none-transplanted hangs(done=0,status=0)
+CONTROL all-transplanted hangs(done=0,status=0)
+STOP: transplanting everything does not make it work
+CONTROL A-released works
+=== ranges 0xD606-0xDD0E
+DIFF 1652
+CONTROL none-transplanted hangs(done=0,status=0)
+CONTROL all-transplanted hangs(done=0,status=0)
+STOP: transplanting everything does not make it work
+CONTROL A-released works
+=== ranges 0xF380-0xF3AE
+DIFF 0
+CONTROL none-transplanted hangs(done=0,status=0)
+CONTROL all-transplanted hangs(done=0,status=0)
+STOP: transplanting everything does not make it work
+CONTROL A-released works
+=== ranges 0xFFCA-0xFFFF
+DIFF 0
+CONTROL none-transplanted hangs(done=0,status=0)
+CONTROL all-transplanted hangs(done=0,status=0)
+STOP: transplanting everything does not make it work
+CONTROL A-released works

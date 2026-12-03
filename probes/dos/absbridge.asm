@@ -42,6 +42,45 @@ start:  di
         rlca
         and 3
         ld (H_PS3),a
+    if TRAPS                        ; stand-in variants: a DOS environment has RAM in pages 0-2 -- page 3's slot
+        ld a,(H_PS3)                ; (after the disk ROM's DOS boot, page 1 still shows the disk ROM: transplant
+        ld b,a                      ;  run, 2026-12-03)
+        add a,a
+        add a,a
+        or b
+        ld b,a
+        add a,a
+        add a,a
+        add a,a
+        add a,a
+        or b                        ; ps * 55h
+        ld c,a
+        ld a,(H_PS3)
+        ld e,a
+        ld d,0
+        ld hl,0FCC1h                ; EXPTBL: is that primary slot expanded?
+        add hl,de
+        bit 7,(hl)
+        jr z,ramnx
+        ld a,(0FFFFh)
+        cpl
+        rlca
+        rlca
+        and 3                       ; page 3's secondary slot
+        ld b,a
+        add a,a
+        add a,a
+        or b
+        ld b,a
+        add a,a
+        add a,a
+        add a,a
+        add a,a
+        or b
+        ld (0FFFFh),a               ; every page: that secondary slot
+ramnx:  ld a,c
+        out (0A8h),a                ; every page: that primary slot
+    endif
     if INSTALL
         ld hl,sswt
         ld de,SSW
@@ -85,6 +124,13 @@ trx:    ld a,0C3h
         ld (0006h),hl
     endif
         ei
+    if PAUSE                        ; variants 6 / 7: wait before the first sector call for the transplant harness
+        ld a,1
+        ld (HDR+7),a
+pwait:  ld a,(HDR+7)
+        cp 2
+        jr nz,pwait
+    endif
         xor a
         ld (rowi),a
 rowlp:  ld a,(rowi)
@@ -172,17 +218,6 @@ sum1:   inc hl
         ld a,(ix+9)
         cp 0FFh
         jr nz,skipwr
-    if PAUSE                        ; variants 6 / 7: wait at the page-0 WRABS for the transplant harness
-        ld a,(rowi)
-        cp 1
-        jr nz,nopause
-        ld a,1
-        ld (HDR+7),a
-pwait:  ld a,(HDR+7)
-        cp 2
-        jr nz,pwait
-nopause:
-    endif
         ld a,3
         ld (stat),a
         ld (row_sp),sp
