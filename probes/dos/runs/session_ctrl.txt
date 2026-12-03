@@ -13,9 +13,9 @@ K:TYPE SDR.TXT\r
 W:1.5
 K:\x03
 S:
-T:PAUSE
+Q:PAUSE
 K:\x03
-S:
+P:
 K:\x10
 T:VERIFY ON
 K:\x0e

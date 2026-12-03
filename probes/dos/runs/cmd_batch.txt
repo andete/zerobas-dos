@@ -1,0 +1,20 @@
+# C7 batch files: parameters, nesting (no return), PAUSE, Ctrl-C in a batch (MSX2 TH ch.3 2.3)
+F:T1.TXT="HELLO\r\nWORLD\r\n\x1a"
+F:T2.TXT="SECOND\r\n\x1a"
+F:B1.DAT="AB\x1aCD"
+F:P1.BAT="REM first\r\nTYPE %1\r\nP2 %2 %0\r\nTYPE T2.TXT\r\n"
+F:P2.BAT="TYPE %1\r\nREM %2 is %2\r\n"
+F:P3.BAT="PAUSE in p3\r\nTYPE T1.TXT\r\n"
+F:P4.BAT="REM [%0] [%1] [%9] [%%] [%]\r\n"
+T:P1 T1.TXT T2.TXT
+Q:P3
+K:\x03
+S:
+K:Y
+P:
+Q:P3
+K:\x03
+S:
+K:N
+P:
+T:P4 A B C D E F G H I J

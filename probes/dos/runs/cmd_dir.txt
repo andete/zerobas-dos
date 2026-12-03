@@ -1,0 +1,24 @@
+# C5 DIR: forms, switches, abbreviations, errors, drive B on one drive (MSX2 TH ch.3 2.2 DIR)
+F:T1.TXT="HELLO\r\nWORLD\r\n\x1a"
+F:T2.TXT="SECOND\r\n\x1a"
+F:B1.DAT="AB\x1aCD"
+T:DIR T1.TXT
+T:DIR /W
+T:DIR *.TXT
+T:DIR T1
+T:DIR .TXT
+T:DIR A:T?.TXT
+T:DIR NOSUCH.XYZ
+T:DIR T*.TXT /W
+T:DIR T1.TXT /P
+Q:DIR /P
+K:x
+S:
+K:\x03
+P:
+Q:DIR B:T1.TXT
+K:x
+P:
+Q:DIR T1.TXT
+K:x
+P:

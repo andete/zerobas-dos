@@ -44,11 +44,11 @@ The work is done when no row says open; then each contract gets its spec page wi
 | --- | --- | --- | --- |
 | C1 | what a .COM finds at entry: registers, SP and the stack's top, page 0, slots, interrupts | M | phase0-surface C |
 | C2 | start: banner, date prompt, AUTOEXEC.BAT on a cold start only | P / M (sessions) | phase0-surface D |
-| C3 | the prompt `A>`, default drive, changing drive (`B:`) | P / open (B: on one drive: the swap prompt) | session probe |
+| C3 | the prompt `A>`, default drive, changing drive (`B:`) | M ([command-line.md](command/command-line.md)) | |
 | C4 | the command line: parsing, separators, upper-casing, `$005C` / `$006C` / `$0080` filled | M (25 lines, three machines) | phase0-surface C |
-| C5 | internal commands: BASIC COPY DATE DEL DIR FORMAT MODE PAUSE REM REN TIME TYPE VERIFY | P (syntax) / M partly (zerobas's dossession: 25 rows) / open (each one's full matrix: options, errors, wildcards, devices) | one spec page per command, each with its case matrix (spec-method) |
-| C6 | external commands: search order, `.COM` vs `.BAT`, drive prefixes, "Bad command or file name" | P / open | session probe matrix |
-| C7 | batch files: `%0`-`%9`, nesting (a batch calling a batch does not return), PAUSE, Ctrl-C during a batch | P / open | batch matrix; batch FCB (`$D62F`?) running |
+| C5 | internal commands: BASIC COPY DATE DEL DIR FORMAT MODE PAUSE REM REN TIME TYPE VERIFY | M (CF-3300: [docs/command/](command/README.md), DRAFT 1 each) / open: BASIC, FORMAT, the other two machines compared, each page's open list | session scripts `runs/cmd_*.txt` |
+| C6 | external commands: search order, `.COM` vs `.BAT`, drive prefixes, "Bad command or file name" | M partly (prefixes, the error) / open (.COM and .BAT of the same name) | session probe |
+| C7 | batch files: `%0`-`%9`, nesting (a batch calling a batch does not return), PAUSE, Ctrl-C during a batch | M (CF-3300: [batch.md](command/batch.md)) / open: nesting confirmed, N at the terminate prompt | `runs/cmd_batch.txt` |
 | C8 | template editing at the command line (the special keys) | P (key list) / open (exact behaviour) | key-matrix probe |
 | C9 | the checksum registration (`$D613`-`$D618`) and its re-entry point | M | phase0-surface D |
 | C10 | DIR's date format per machine | M (`$F30E`: 0 YMD, 1 MDY, 2 DMY) / open (the time column on MSX2: a clock?) | phase0-surface D |

@@ -12,7 +12,9 @@ zerobas's disk ROM, these two files make a bootable MSX-DOS 1 disk with no Micro
 also meant to run on a stock MSX1 or MSX2 with its own disk ROM.
 
 **State:** the specification phase. Nothing is built yet. The plan is [docs/spec-plan.md](docs/spec-plan.md); the
-pickup list is [TODO.md](TODO.md).
+pickup list is [TODO.md](TODO.md). The documentation is a deliverable of its own: the commands are documented in
+[docs/command/](docs/command/README.md), the interfaces in [docs/phase0-surface.md](docs/phase0-surface.md) and
+[docs/phase0-f37d.md](docs/phase0-f37d.md); what is still open is in [docs/spec-completeness.md](docs/spec-completeness.md).
 
 ## The clean-room rule
 

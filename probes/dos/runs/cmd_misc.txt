@@ -1,0 +1,48 @@
+# C5 DATE TIME MODE VERIFY PAUSE REM, an unknown command, drive change (MSX2 TH ch.3 2.2)
+Q:DATE
+K:\r
+P:
+T:DATE 85-02-03
+Q:DATE
+K:\r
+P:
+Q:DATE 13-13-13
+K:\r
+P:
+Q:DATE 2-3-85
+K:\r
+P:
+Q:TIME
+K:\r
+P:
+T:TIME 12:34:56
+Q:TIME 25:00
+K:\r
+P:
+T:TIME 7
+Q:TIME
+K:\r
+P:
+T:MODE 32
+T:MODE 40
+T:MODE 80
+T:MODE
+T:VERIFY
+T:VERIFY ON
+T:VERIFY
+T:VERIFY XYZ
+T:VERIFY OFF
+Q:PAUSE look here
+K:x
+P:
+T:REM anything at all
+T:NOSUCH
+Q:B:
+K:x
+P:
+Q:DIR T1.TXT
+K:x
+P:
+Q:A:
+K:x
+P:

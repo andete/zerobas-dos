@@ -1,0 +1,32 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# `TYPE` — show a file's contents
+
+> **Spec:** DRAFT 1 (2026-12-03). CF-3300, COMMAND.COM 1.08 ([cmd_type_20261203.out](../../scratchpad/cmd_type_20261203.out), script
+> [cmd_type.txt](../../probes/dos/runs/cmd_type.txt)).
+
+## Summary
+
+`TYPE <file>` prints a text file on the screen, up to its first Ctrl-Z.
+
+## Specification
+
+| case | what happens | |
+| --- | --- | --- |
+| `TYPE T1.TXT` | the text, line by line | `[M]` |
+| a file with Ctrl-Z inside (`AB`, Ctrl-Z, `CD`) | stops at the Ctrl-Z: `AB` | `[M]` |
+| `TYPE NOSUCH.TXT`, `TYPE` with no name | `File not found` | `[M]` |
+| `TYPE *.TXT` | the FIRST matching file in directory order | `[M]` |
+| `TYPE A:T2.TXT` | a drive prefix | `[M]` |
+| `TYPE T1` | no default extension: `File not found` | `[M]` |
+| Ctrl-C while the file is opened | `^C`, back at the prompt ([phase0-surface.md](../phase0-surface.md) sessions) | `[M]` |
+
+The text shown is file content: exact (ruling 2026-12-02).
+
+## Open
+
+- Ctrl-C and Ctrl-S in the middle of a long output `[A]`.
+- Tabs, and other control characters inside the file `[A]`.

@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Joost Yervante Damad
 # SPDX-License-Identifier: BSD-2-Clause
-"""session_probe -- a scripted MSX-DOS session under Microsoft's MSXDOS.SYS / COMMAND.COM, the screen after each
+r"""session_probe -- a scripted MSX-DOS session under Microsoft's MSXDOS.SYS / COMMAND.COM, the screen after each
 step (completeness map S10-S13, C3, C5-C8). Everything observed is the screen; disks are COPIES of the oracle disk.
 
 A script is a list of steps, one per argument after --steps (or a file with one per line, --script FILE):
-  T:text      type the text, then Enter
-  K:text      type the text as is; \\r is Enter, \\xNN a control key (\\x03 Ctrl-C, \\x13 Ctrl-S, \\x10 Ctrl-P)
-  W:seconds   wait (emulated time)
+  T:text      type the text, then Enter; wait for the A> prompt (cursor at column 3 of a row reading "A>", the
+              published CSRY / CSRX cells, steady 0.5 s; 60 s at most, then the step is marked TIMEOUT)
+  Q:text      type the text, then Enter; wait for a still screen (2 s): a step that ends at another prompt
+  K:text      type the text as is, wait 0.3 s; \r is Enter, \xNN a control key (\x03 Ctrl-C, \x13 Ctrl-S)
+  P:          wait for the A> prompt;   S:  wait for a still screen (2 s);   W:seconds  wait
   D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy
-  F:NAME.EXT=hexbytes   (before boot) one more file of ours on the disk copy
-  S:          wait as T: does
-T: and S: wait until the A> prompt is back and steady for 0.5 s (another prompt: the screen unchanged for 3 s; 60 s at
-most); K: and D: wait 0.3 s; the screen is saved after every step.
+  F:NAME.EXT=hexbytes or F:NAME.EXT="text" (\r \n \xNN escapes)   (before boot) one more file of ours on the copy
+The screen's last rows are printed after every step, then the disk's directory (bytes only for files of ours);
+--rows N shows N rows.
 
     python3 -u probes/dos/session_probe.py CF --steps "T:VER" "K:\\x03"
 """
@@ -33,6 +34,9 @@ from disk_probe_bdos import fat12_add  # noqa: E402
 from absbuf_probe import MACHINES, DOS, OMSX, screen_text  # noqa: E402
 
 
+ROWS = 5
+
+
 def tcl_text(s):
     """a Tcl double-quoted string with the step's text; \\xNN stays a Tcl escape"""
     t = s.replace("\\", "\\\\").replace("\\\\x", "\\x").replace("\\\\r", "\\r")
@@ -46,7 +50,11 @@ def build(steps, out, dsk):
     for st in steps:
         kind, _, arg = st.partition(":")
         if kind == "T":
+            acts.append(("type " + tcl_text(arg) + "; type \"\\r\"", "prompt"))
+        elif kind == "Q":
             acts.append(("type " + tcl_text(arg) + "; type \"\\r\"", "stable"))
+        elif kind == "P":
+            acts.append(("", "prompt"))
         elif kind == "K":
             acts.append(("type " + tcl_text(arg), "0.3"))
         elif kind == "D":
@@ -62,16 +70,17 @@ def build(steps, out, dsk):
         "set throttle off", DC.tcl_prelude(),
         f"proc shot {{tag}} {{ set f [open {{{out}}} a]; puts $f \"STEP $tag SCREEN [cap::screen]\"; close $f }}",
         "set ::acts [list " + " ".join("[list %s %s]" % ("{" + a + "}", w) for a, w in acts) + "]",
-        "set ::i -1; set ::last {}; set ::same 0; set ::waited 0",
+        "set ::i -1; set ::last {}; set ::same 0; set ::waited 0; set ::final 0",
         "proc step {} {",
         "  incr ::i",
-        "  if {$::i >= [llength $::acts]} { exit }",
+        "  if {$::i >= [llength $::acts]} { if {$::final} { exit }; set ::final 1; set ::last {}; set ::same 0;"
+        " set ::waited 0; set ::waitmode prompt; incr ::i -1; after time 0.25 stable; return }",
         "  lassign [lindex $::acts $::i] act w",
         "  if {$act ne {}} { eval $act }",
-        "  if {$w eq {stable}} { set ::last {}; set ::same 0; set ::waited 0; after time 0.25 stable } else {",
+        "  if {$w in {stable prompt}} { set ::waitmode $w; set ::last {}; set ::same 0; set ::waited 0; after time 0.25 stable } else {",
         "    after time $w { shot $::i; step } } }",
         # back at the A> prompt (cursor at column 3 of a row reading "A>", the published CSRY / CSRX cells) and
-        # steady for 0.5 s; any other prompt: the screen unchanged for 3 s; 60 s at most
+        # steady for 0.5 s; any other prompt: the screen unchanged for 8 s; 60 s at most
         "proc atprompt {} {",
         "  lassign [cap::screen] w h",
         "  set y [cap::byte 0xF3DC]; set x [cap::byte 0xF3DD]",
@@ -81,7 +90,8 @@ def build(steps, out, dsk):
         "  incr ::waited",
         "  set s [cap::screen]",
         "  if {$s eq $::last} { incr ::same } else { set ::same 0; set ::last $s }",
-        "  if {($::same >= 2 && [atprompt]) || $::same >= 12 || $::waited > 240} { shot $::i; step; return }",
+        "  if {($::waitmode eq {prompt} && $::same >= 2 && [atprompt]) || ($::waitmode eq {stable} && $::same >= 8)",
+        "      || $::waited > 240} { if {$::waited > 240} { shot \"$::i TIMEOUT\" } else { shot $::i }; step; return }",
         "  after time 0.25 stable }",
         'after time 14 { type "\\r"; after time 4 step }',
         "after time 900 exit", ""])
@@ -100,15 +110,26 @@ def main():
         del args[i:i + 2]
     files = [s[2:] for s in steps if s.startswith("F:")]
     steps = [s for s in steps if not s.startswith("F:")]
+    global ROWS
+    if "--rows" in args:
+        i = args.index("--rows")
+        ROWS = int(args[i + 1])
+        del args[i:i + 2]
     keys = args or ["CF"]
     for key in keys:
         out = probe_tmp.tmp(f"session_{key}.txt")
         dsk = probe_tmp.tmp(f"session_{key}.dsk")
         img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
+        ours = []
         for f in files:
-            name, hx = f.split("=")
+            name, val = f.split("=", 1)
             n, e = name.split(".")
-            fat12_add(img, n, e, bytes.fromhex(hx))
+            if val.startswith('"'):          # F:NAME.EXT="text" with \r \n \xNN escapes
+                data = val.strip('"').encode().decode("unicode_escape").encode("latin-1")
+            else:
+                data = bytes.fromhex(val)
+            fat12_add(img, n, e, data)
+            ours.append(name.upper())
         open(dsk, "wb").write(img)
         open(dsk + ".fresh", "wb").write(img)
         script = probe_tmp.tmp(f"session_{key}.tcl")
@@ -123,14 +144,23 @@ def main():
         if p.poll() is None:
             os.killpg(os.getpgid(p.pid), signal.SIGTERM)
         print(f"\n===== {key}")
-        for l in open(out).read().splitlines() if os.path.exists(out) else ["NO OUTPUT"]:
+        if not os.path.exists(out):
+            print("NO OUTPUT; openMSX said: " + p.stderr.read().decode(errors="replace")[-600:])
+        for l in open(out).read().splitlines() if os.path.exists(out) else []:
             if not l.startswith("STEP"):
                 print(l)
                 continue
             idx = int(l.split()[1])
             print(f"-- step {idx}: {steps[idx]!r}")
-            for r in screen_text(l.split(" SCREEN ", 1)[1])[-5:]:
+            for r in screen_text(l.split(" SCREEN ", 1)[1])[-ROWS:]:
                 print(f"   |{r}")
+        # the disk afterwards: every file's name, size, date, time, attribute and hash; bytes only for files of ours
+        dc = DC.disk_contents(open(dsk, "rb").read(), own_files=tuple(ours))
+        print("-- disk after:")
+        for e in dc["entries"]:
+            extra = f" bytes={e['bytes'][:64]!r}" if "bytes" in e and e["size"] <= 64 else ""
+            print(f"   {e['name']:12s} {e['size']:6d} date={e['date']:04X} time={e['time']:04X} attr={e['attr']:02X} "
+                  f"sha={e['sha256'][:12]}{extra}")
     return 0
 
 
