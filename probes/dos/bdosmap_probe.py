@@ -6,7 +6,9 @@
 Ruling 2026-12-03: calls of Microsoft's code into the ROMs are calls on an external interface (targets, registers).
 A copy of the oracle disk with our BDOSMAP.COM (probes/dos/bdosmap.asm, started from AUTOEXEC.BAT) and SECOND.DAT.
 From BDOSMAP's start until it writes FFh to its ROW cell, every move of control from RAM code outside the TPA (page 0,
-MSXDOS.SYS's resident part from ($0006) up, the RAM routines and hooks) into a ROM is recorded with the row it belongs
+MSXDOS.SYS's resident part from ($0006) up, the RAM routines and hooks) into a ROM is recorded, and (ruling 2026-12-03)
+every call from MSXDOS.SYS's code into the ROMs' RAM-resident routines ($F100-$F37F, $F380-$F3AD); never a move into
+MSXDOS.SYS's own code with the row it belongs
 to, its source class, target, slot and registers. Returns into a ROM (SP two higher) are not addressed.
 
     python3 -u probes/dos/bdosmap_probe.py [CF HB M2]
@@ -33,7 +35,7 @@ from f37d_probe import FUNC, SECOND  # noqa: E402
 TCL = r"""
 set ::log [open {%(log)s} w]
 proc say {s} { puts $::log $s; flush $::log }
-set ::on 0; set ::prevk tpa; set ::prevsp 0
+set ::on 0; set ::prevk tpa; set ::prevsp 0; set ::frames {}
 proc ramp {p} { expr {[get_selected_slot $p] eq $::ram} }
 proc klass {a} {
   set p [expr {$a >> 14}]
@@ -56,8 +58,19 @@ proc trk {} {
   set k [klass $pc]
   if {$k ne $::prevk} {
     set row [cap::byte 0xB000]
+    # a ROM calling out pushes a return address: remember that stack depth, so the matching return into the ROM can be
+    # told from an entry into it made by RET (MSXDOS.SYS dispatching), which is recorded with its target
+    if {$::prevk eq "rom" && $sp == $::prevsp - 2} { lappend ::frames $sp }
+    if {$k eq "rom" && $sp == $::prevsp + 2} {
+      set i [lsearch -exact $::frames [expr {$sp - 2}]]
+      if {$i >= 0} { set ::frames [lreplace $::frames $i end] } elseif {$::prevk in {kernel page0}} {
+        say [format "CALL %%s %%s-by-RET %%04X %%s AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X" $row $::prevk $pc \
+          [string map {" " "-"} [get_selected_slot [expr {$pc >> 14}]]] [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy]] } }
     if {$row == 255 && $k eq "tpa"} { say "DONE"; exit }
-    if {$k eq "rom" && $::prevk ne "tpa" && $sp != $::prevsp + 2} {
+    # recorded: a call into a ROM from RAM code outside the TPA; and (ruling 2026-12-03, "that hop only") a call from
+    # MSXDOS.SYS's code (kernel, page 0) into the ROMs' RAM-resident routines. Never a move into MSXDOS.SYS's own code.
+    if {$sp != $::prevsp + 2 && (($k eq "rom" && $::prevk ne "tpa") ||
+                                 ($k in {diskrom-ram bios-ram} && $::prevk in {kernel page0}))} {
       say [format "CALL %%s %%s %%04X %%s AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X" $row $::prevk $pc \
         [string map {" " "-"} [get_selected_slot [expr {$pc >> 14}]]] [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy]] } }
   set ::prevk $k; set ::prevsp $sp
@@ -119,6 +132,9 @@ def main():
             for src, tgt, slot, regs in calls:
                 seen.setdefault((src, tgt, slot), [0, regs])[0] += 1
             print(f"   row {row:2d} {name:10s} " + "  ".join(f"{s}->${t}({sl})x{n}" for (s, t, sl), (n, _) in seen.items()))
+            for (s, t, sl), (n, regs) in seen.items():
+                if s.endswith("-by-RET") or (s in ("kernel", "page0") and sl != "3-0"):
+                    print(f"          {s}->${t}: {regs}")
     return 0
 
 

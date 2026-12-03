@@ -1,0 +1,92 @@
+
+===== HB
+   OPEN 14.59262112922173 tpatop=D606
+   DONE
+   row  0 0C VERSION kernel->$F368(3-X)x1  kernel-by-RET->$41EF(1-0)x1  kernel->$F36B(3-X)x1
+   row  1 19 CURDRV  kernel->$F368(3-X)x1  kernel-by-RET->$50C4(1-0)x1  kernel->$F36B(3-X)x1
+   row  2 18 LOGIN   kernel->$F368(3-X)x1  kernel-by-RET->$504E(1-0)x1  kernel->$F36B(3-X)x1
+   row  3 0E SELDSK  kernel->$F368(3-X)x1  kernel-by-RET->$50D5(1-0)x1  kernel->$F36B(3-X)x1
+   row  4 1A SETDTA  kernel->$F368(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+   row  5 2A GDATE   kernel->$F368(3-X)x1  kernel-by-RET->$553C(1-0)x1  kernel->$F36B(3-X)x1
+   row  6 2C GTIME   kernel->$F368(3-X)x1  kernel-by-RET->$55DB(1-0)x1  kernel->$F36B(3-X)x1
+   row  7 2E VERIFY  kernel->$F368(3-X)x1  kernel-by-RET->$55FF(1-0)x1  kernel->$F36B(3-X)x1
+   row  8 0B CONST   kernel->$F368(3-X)x1  kernel-by-RET->$543C(1-0)x1  kernel->$F38C(3-X)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F36B(3-X)x1
+   row  9 02 CONOUT  kernel->$F368(3-X)x1  kernel-by-RET->$53A7(1-0)x1  kernel->$F38C(3-X)x3  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  bios-ram->$00A2(0-X)x1  kernel->$F36B(3-X)x1
+   row 10 09 STROUT  kernel->$F368(3-X)x1  diskrom-ram->$53A8(1-0)x3  kernel->$F38C(3-X)x9  bios-ram->$00B7(0-X)x3  bios-ram->$009C(0-X)x3  bios-ram->$00A2(0-X)x3  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel->$F36B(3-X)x1
+   row 11 06 DIRIO   kernel->$F368(3-X)x1  kernel-by-RET->$5454(1-0)x1  kernel->$F38C(3-X)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F36B(3-X)x1
+   row 12 1B ALLOC   kernel->$F368(3-X)x1  kernel-by-RET->$505D(1-0)x1  kernel->$F38C(3-X)x5  bios-ram->$4013(1-0)x1  bios-ram->$0038(0-X)x4  hooks->$0030(0-X)x4  bios-ram->$78B7(1-0)x4  kernel-by-RET->$5087(1-0)x1  kernel->$F36B(3-X)x1
+   row 13 11 SFIRST  kernel->$F368(3-X)x1  kernel-by-RET->$4FB8(1-0)x1  diskrom-ram->$5604(1-0)x1  kernel->$F38C(3-X)x21  bios-ram->$4013(1-0)x1  bios-ram->$4010(1-0)x3  bios-ram->$0038(0-X)x17  hooks->$0030(0-X)x17  bios-ram->$78B7(1-0)x17  kernel->$F36B(3-X)x1
+   row 14 12 SNEXT   kernel->$F368(3-X)x1  kernel-by-RET->$5006(1-0)x1  diskrom-ram->$5604(1-0)x1  kernel->$F38C(3-X)x5  bios-ram->$4010(1-0)x2  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$78B7(1-0)x3  kernel->$F36B(3-X)x1
+   row 15 0F FOPEN   kernel->$F368(3-X)x1  kernel-by-RET->$4462(1-0)x1  diskrom-ram->$5604(1-0)x1  kernel->$F38C(3-X)x7  bios-ram->$4013(1-0)x1  bios-ram->$4010(1-0)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x5  bios-ram->$78B7(1-0)x5  kernel->$F36B(3-X)x1
+   row 16 14 RDSEQ   kernel->$F368(3-X)x1  kernel-by-RET->$4775(1-0)x1  kernel->$F38C(3-X)x15  bios-ram->$4010(1-0)x1  bios-ram->$0038(0-X)x14  hooks->$0030(0-X)x14  bios-ram->$78B7(1-0)x14  kernel->$F36B(3-X)x1
+   row 17 23 FSIZE   kernel->$F368(3-X)x1  kernel-by-RET->$501E(1-0)x1  diskrom-ram->$5604(1-0)x1  kernel->$F38C(3-X)x20  bios-ram->$0038(0-X)x16  hooks->$0030(0-X)x16  bios-ram->$78B7(1-0)x16  bios-ram->$4013(1-0)x1  bios-ram->$4010(1-0)x3  kernel->$F36B(3-X)x1
+   row 18 24 SETRND  kernel->$F368(3-X)x1  kernel-by-RET->$50C8(1-0)x1  kernel->$F36B(3-X)x1
+   row 19 21 RDRND   kernel->$F368(3-X)x1  kernel->$F38C(3-X)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel-by-RET->$4788(1-0)x1  kernel->$F36B(3-X)x1
+   row 20 1A SETDTA  kernel->$F368(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+   row 21 27 RDBLK   kernel->$F368(3-X)x1  kernel-by-RET->$47B2(1-0)x1  kernel->$F36B(3-X)x1
+   row 22 1A SETDTA  kernel->$F368(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+   row 23 10 FCLOSE  kernel->$F368(3-X)x1  kernel-by-RET->$456F(1-0)x1  diskrom-ram->$5604(1-0)x1  kernel->$F36B(3-X)x1
+   row 24 16 FMAKE   kernel->$F368(3-X)x1  kernel-by-RET->$461D(1-0)x1  diskrom-ram->$5604(1-0)x1  kernel->$F38C(3-X)x20  bios-ram->$0038(0-X)x12  hooks->$0030(0-X)x13  bios-ram->$78B7(1-0)x13  bios-ram->$4013(1-0)x1  bios-ram->$4010(1-0)x7  kernel-by-RET->$4346(1-0)x1  kernel->$F36B(3-X)x1
+   row 25 15 WRSEQ   kernel->$F368(3-X)x1  kernel-by-RET->$477D(1-0)x1  kernel->$F38C(3-X)x2  bios-ram->$0038(0-X)x2  hooks->$0030(0-X)x2  bios-ram->$78B7(1-0)x2  kernel->$F36B(3-X)x1
+   row 26 1A SETDTA  kernel->$F368(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+   row 27 26 WRBLK   kernel->$F368(3-X)x1  kernel-by-RET->$47BE(1-0)x1  kernel->$F38C(3-X)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel->$F36B(3-X)x1
+   row 28 1A SETDTA  kernel->$F368(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+   row 29 22 WRRND   kernel->$F368(3-X)x1  kernel-by-RET->$4793(1-0)x1  kernel->$F38C(3-X)x14  bios-ram->$4010(1-0)x1  bios-ram->$0038(0-X)x13  hooks->$0030(0-X)x13  bios-ram->$78B7(1-0)x13  kernel->$F36B(3-X)x1
+   row 30 28 WRZER   kernel->$F368(3-X)x1  kernel-by-RET->$47D1(1-0)x1  kernel->$F36B(3-X)x1  kernel->$F38C(3-X)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1
+   row 31 10 FCLOSE  kernel->$F368(3-X)x1  kernel-by-RET->$456F(1-0)x1  diskrom-ram->$5604(1-0)x1  kernel->$F38C(3-X)x22  bios-ram->$4010(1-0)x5  bios-ram->$0038(0-X)x17  hooks->$0030(0-X)x17  bios-ram->$78B7(1-0)x17  kernel->$F36B(3-X)x1
+   row 32 17 FREN    kernel->$F368(3-X)x1  kernel-by-RET->$4392(1-0)x1  diskrom-ram->$5604(1-0)x2  kernel->$F38C(3-X)x25  bios-ram->$4013(1-0)x1  bios-ram->$4010(1-0)x12  bios-ram->$0038(0-X)x12  hooks->$0030(0-X)x12  bios-ram->$78B7(1-0)x12  kernel->$F36B(3-X)x1
+   row 33 13 FDEL    kernel->$F368(3-X)x1  diskrom-ram->$5604(1-0)x1  kernel->$F38C(3-X)x20  bios-ram->$4013(1-0)x1  bios-ram->$4010(1-0)x8  bios-ram->$0038(0-X)x11  hooks->$0030(0-X)x11  bios-ram->$78B7(1-0)x11  kernel->$F36B(3-X)x1
+   row 34 1A SETDTA  kernel->$F368(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+   row 35 2F RDABS   kernel->$F368(3-X)x1  kernel-by-RET->$46BA(1-0)x1  kernel->$F38C(3-X)x2  bios-ram->$4010(1-0)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel->$F36B(3-X)x1
+   row 36 30 WRABS   kernel->$F368(3-X)x1  kernel-by-RET->$4720(1-0)x1  kernel->$F38C(3-X)x2  bios-ram->$4010(1-0)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel->$F36B(3-X)x1
+   row 37 1A SETDTA  kernel->$F368(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+   row 38 2B SDATE   kernel->$F368(3-X)x1  kernel-by-RET->$5552(1-0)x1  kernel->$F36B(3-X)x1
+   row 39 2D STIME   kernel->$F368(3-X)x1  kernel-by-RET->$55E6(1-0)x1  kernel->$F36B(3-X)x1
+   row 40 0D DSKRST  kernel->$F368(3-X)x1  kernel-by-RET->$509F(1-0)x1  kernel->$F38C(3-X)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel->$F36B(3-X)x1
+   row 255 ?          kernel->$F368(3-X)x1  kernel->$50A9(1-0)x1  kernel->$F38C(3-X)x2  bios-ram->$0038(0-X)x2  hooks->$0030(0-X)x2  bios-ram->$78B7(1-0)x2  kernel->$F36B(3-X)x1
+
+===== M2
+   OPEN 14.058314953436819 tpatop=D606
+   DONE
+   row  0 0C VERSION kernel->$F368(3-2)x1  kernel-by-RET->$41EF(3-3)x1  kernel->$F36B(3-2)x1
+   row  1 19 CURDRV  kernel->$F368(3-2)x1  kernel-by-RET->$50C4(3-3)x1  kernel->$F36B(3-2)x1
+   row  2 18 LOGIN   kernel->$F368(3-2)x1  kernel-by-RET->$504E(3-3)x1  kernel->$F36B(3-2)x1
+   row  3 0E SELDSK  kernel->$F368(3-2)x1  kernel-by-RET->$50D5(3-3)x1  kernel->$F36B(3-2)x1
+   row  4 1A SETDTA  kernel->$F368(3-2)x1  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+   row  5 2A GDATE   kernel->$F368(3-2)x1  kernel-by-RET->$553C(3-3)x1  kernel->$F36B(3-2)x1
+   row  6 2C GTIME   kernel->$F368(3-2)x1  kernel-by-RET->$55DB(3-3)x1  kernel->$F38C(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1  kernel->$F36B(3-2)x1
+   row  7 2E VERIFY  kernel->$F368(3-2)x1  kernel-by-RET->$55FF(3-3)x1  kernel->$F36B(3-2)x1
+   row  8 0B CONST   kernel->$F368(3-2)x1  kernel-by-RET->$543C(3-3)x1  kernel->$F38C(3-2)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F36B(3-2)x1
+   row  9 02 CONOUT  kernel->$F368(3-2)x1  kernel-by-RET->$53A7(3-3)x1  kernel->$F38C(3-2)x3  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  bios-ram->$00A2(0-X)x1  kernel->$F36B(3-2)x1
+   row 10 09 STROUT  kernel->$F368(3-2)x1  diskrom-ram->$53A8(3-3)x3  kernel->$F38C(3-2)x10  bios-ram->$00B7(0-X)x3  bios-ram->$009C(0-X)x3  bios-ram->$00A2(0-X)x3  kernel->$F36B(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1
+   row 11 06 DIRIO   kernel->$F368(3-2)x1  kernel-by-RET->$5454(3-3)x1  kernel->$F38C(3-2)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F36B(3-2)x1
+   row 12 1B ALLOC   kernel->$F368(3-2)x1  kernel-by-RET->$505D(3-3)x1  kernel->$F38C(3-2)x5  bios-ram->$4013(3-3)x1  bios-ram->$0038(0-X)x4  hooks->$0030(0-X)x4  bios-ram->$7900(3-3)x4  kernel-by-RET->$5088(3-3)x1  kernel-by-RET->$5086(3-3)x1  kernel->$F36B(3-2)x1
+   row 13 11 SFIRST  kernel->$F368(3-2)x1  kernel-by-RET->$4FB8(3-3)x1  diskrom-ram->$5604(3-3)x1  kernel->$F38C(3-2)x22  bios-ram->$4013(3-3)x1  bios-ram->$4010(3-3)x3  bios-ram->$0038(0-X)x18  hooks->$0030(0-X)x18  bios-ram->$7900(3-3)x18  kernel->$F36B(3-2)x1
+   row 14 12 SNEXT   kernel->$F368(3-2)x1  kernel-by-RET->$5006(3-3)x1  diskrom-ram->$5604(3-3)x1  kernel->$F38C(3-2)x4  bios-ram->$4010(3-3)x2  bios-ram->$0038(0-X)x2  hooks->$0030(0-X)x3  bios-ram->$7900(3-3)x3  kernel->$F36B(3-2)x1
+   row 15 0F FOPEN   kernel->$F368(3-2)x1  kernel-by-RET->$4462(3-3)x1  diskrom-ram->$5604(3-3)x1  kernel->$F38C(3-2)x7  bios-ram->$4013(3-3)x1  bios-ram->$4010(3-3)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x4  bios-ram->$7900(3-3)x4  kernel->$F36B(3-2)x1
+   row 16 14 RDSEQ   kernel->$F368(3-2)x1  kernel-by-RET->$4775(3-3)x1  kernel->$F38C(3-2)x16  bios-ram->$4010(3-3)x1  bios-ram->$0038(0-X)x15  hooks->$0030(0-X)x15  bios-ram->$7900(3-3)x15  kernel->$F36B(3-2)x1
+   row 17 23 FSIZE   kernel->$F368(3-2)x1  kernel-by-RET->$501E(3-3)x1  diskrom-ram->$5604(3-3)x1  kernel->$F38C(3-2)x21  bios-ram->$4013(3-3)x1  bios-ram->$4010(3-3)x3  bios-ram->$0038(0-X)x17  hooks->$0030(0-X)x17  bios-ram->$7900(3-3)x17  kernel->$F36B(3-2)x1
+   row 18 24 SETRND  kernel->$F368(3-2)x1  kernel-by-RET->$50C8(3-3)x1  kernel->$F36B(3-2)x1
+   row 19 21 RDRND   kernel->$F368(3-2)x1  kernel-by-RET->$4788(3-3)x1  kernel->$F36B(3-2)x1
+   row 20 1A SETDTA  kernel->$F368(3-2)x1  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+   row 21 27 RDBLK   kernel->$F368(3-2)x1  kernel-by-RET->$47B2(3-3)x1  kernel->$F38C(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1  kernel->$F36B(3-2)x1
+   row 22 1A SETDTA  kernel->$F368(3-2)x1  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+   row 23 10 FCLOSE  kernel->$F368(3-2)x1  kernel-by-RET->$456F(3-3)x1  diskrom-ram->$5604(3-3)x1  kernel->$F36B(3-2)x1
+   row 24 16 FMAKE   kernel->$F368(3-2)x1  kernel-by-RET->$461D(3-3)x1  diskrom-ram->$5604(3-3)x1  kernel->$F38C(3-2)x15  bios-ram->$4013(3-3)x1  bios-ram->$4010(3-3)x7  bios-ram->$0038(0-X)x7  hooks->$0030(0-X)x7  bios-ram->$7900(3-3)x7  kernel->$F36B(3-2)x1
+   row 25 15 WRSEQ   kernel->$F368(3-2)x1  kernel-by-RET->$477D(3-3)x1  kernel->$F38C(3-2)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$7900(3-3)x3  kernel-by-RET->$4F52(3-3)x1  kernel->$F36B(3-2)x1
+   row 26 1A SETDTA  kernel->$F368(3-2)x1  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+   row 27 26 WRBLK   kernel->$F368(3-2)x1  kernel-by-RET->$47BE(3-3)x1  kernel->$F36B(3-2)x1  kernel->$F38C(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1
+   row 28 1A SETDTA  kernel->$F368(3-2)x1  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+   row 29 22 WRRND   kernel->$F368(3-2)x1  kernel-by-RET->$4793(3-3)x1  kernel->$F38C(3-2)x16  bios-ram->$4010(3-3)x1  bios-ram->$0038(0-X)x15  hooks->$0030(0-X)x15  bios-ram->$7900(3-3)x15  kernel->$F36B(3-2)x1
+   row 30 28 WRZER   kernel->$F368(3-2)x1  kernel-by-RET->$47D1(3-3)x1  kernel->$F38C(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1  kernel-by-RET->$4CA6(3-3)x1  kernel->$F36B(3-2)x1
+   row 31 10 FCLOSE  kernel->$F368(3-2)x1  kernel-by-RET->$456F(3-3)x1  diskrom-ram->$5604(3-3)x1  kernel->$F38C(3-2)x25  bios-ram->$0038(0-X)x20  hooks->$0030(0-X)x21  bios-ram->$7900(3-3)x21  bios-ram->$4010(3-3)x5  kernel->$F36B(3-2)x1
+   row 32 17 FREN    kernel->$F368(3-2)x1  kernel-by-RET->$4392(3-3)x1  diskrom-ram->$5604(3-3)x2  kernel->$F38C(3-2)x29  bios-ram->$4013(3-3)x1  bios-ram->$4010(3-3)x12  bios-ram->$0038(0-X)x16  hooks->$0030(0-X)x19  bios-ram->$7900(3-3)x19  kernel-by-RET->$77AF(3-3)x1  kernel->$F36B(3-2)x1
+   row 33 13 FDEL    kernel->$F368(3-2)x1  diskrom-ram->$5604(3-3)x1  kernel->$F38C(3-2)x17  bios-ram->$4013(3-3)x1  bios-ram->$4010(3-3)x8  bios-ram->$0038(0-X)x8  hooks->$0030(0-X)x9  bios-ram->$7900(3-3)x9  kernel->$F36B(3-2)x1
+   row 34 1A SETDTA  kernel->$F368(3-2)x1  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+   row 35 2F RDABS   kernel->$F368(3-2)x1  kernel-by-RET->$46BA(3-3)x1  kernel->$F38C(3-2)x2  bios-ram->$4010(3-3)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1  kernel->$F36B(3-2)x1
+   row 36 30 WRABS   kernel->$F368(3-2)x1  kernel-by-RET->$4720(3-3)x1  kernel->$F38C(3-2)x2  bios-ram->$4010(3-3)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1  kernel->$F36B(3-2)x1
+   row 37 1A SETDTA  kernel->$F368(3-2)x1  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+   row 38 2B SDATE   kernel->$F368(3-2)x1  kernel-by-RET->$5552(3-3)x1  kernel->$F36B(3-2)x1
+   row 39 2D STIME   kernel->$F368(3-2)x1  kernel-by-RET->$55E6(3-3)x1  kernel->$F36B(3-2)x1
+   row 40 0D DSKRST  kernel->$F368(3-2)x1  kernel-by-RET->$509F(3-3)x1  kernel->$F36B(3-2)x1
+   row 255 ?          kernel->$F368(3-2)x1  kernel->$50A9(3-3)x1  kernel->$F38C(3-2)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$7900(3-3)x3  kernel->$F36B(3-2)x1

@@ -23,10 +23,10 @@ The work is done when no row says open; then each contract gets its spec page wi
 | S1 | entered at `$0100`; entry registers, slots, interrupts | M | phase0-surface A |
 | S2 | the ROM's environment at entry (RDSLT, `$F37D`, `$0005` already answer) | M | phase0-surface A |
 | S3 | the de-facto disk-ROM calls at its start, in order, with registers | M (targets, registers) | phase0-surface; their *contracts*: S4 |
-| S4 | what each de-facto entry does (`$4030`, `$50A9`, `$4462`, `$5604`, `$47B2`, `$402D`, `$5454`): inputs → outputs, memory it changes | open | call each from our stand-in, the inputs varied; outputs and changed published / our cells recorded |
+| S4 | what each de-facto entry does | M for the BDOS entries (`$4462` FOPEN, `$47B2` RDBLK, `$5454` DIRIO, ...: they are BDOS functions); open: `$4030`, `$50A9`, `$5604`, `$402D`, `$F368` / `$F36B` exact effects | call each from our stand-in |
 | S5 | relocation: where its resident part lives (`$D606` up, `$0006`) and what it leaves in page 0 | M (`$0006` = `$D606`); open (page 0's entries after its start) | page-0 inventory by behaviour: call each entry from a .COM, as in phase0-f37d |
 | S6 | page 1 = RAM after its start; slots a program finds | open | .COM entry state probe (C1) |
-| S7 | `$0005`: how MSXDOS.SYS dispatches each function to the ROMs | M (which ROM entries each function reaches, CF-3300) / open (which ROM-resident RAM routine MSXDOS.SYS calls for each, with registers: pending a ruling) | bdosmap |
+| S7 | `$0005`: how MSXDOS.SYS dispatches each function to the ROMs | M: `$F368`, the ROM BDOS entry per function (39 of 41, three vendors identical), registers (FCB copied to `$DA40`), `$F36B` / open: STROUT, FDEL; the FCB copy-back | phase0-surface |
 | S8 | warm boot `$0000`: the checksum check, re-entry or reload | M (range from `$D613`-`$D618`; re-entry at the registered start; reload entered at `$0100` with BC = HL = the file's length) | phase0-surface D |
 | S9 | the checksum algorithm | M (16-bit sum of little-endian words; the length in words) | phase0-surface D |
 | S10 | reload: which file, from which drive, "INSERT A DISKETTE" when absent | P (message) / open (behaviour, keys) | delete COMMAND.COM on a copy after boot; probe the prompt and keys |

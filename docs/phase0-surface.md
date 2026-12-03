@@ -93,22 +93,45 @@ Microsoft's registers, before putting RAM in page 1, still hangs on every absolu
 [absbridge_v8.out](../scratchpad/absbridge_v8.out)]`. The remaining candidates (`$4462`, `$5604`, what `$F37D` leads to
 after a DOS boot) take arguments that point into Microsoft's kernel `[A]`.
 
-## `$0005` under MSX-DOS: which ROM entries each function reaches (CF-3300, first pass)
+## `$0005` under MSX-DOS: MSXDOS.SYS's dispatch into the disk ROM's BDOS
 
-[bdosmap.asm](../probes/dos/bdosmap.asm) calls 41 rows of MSX-DOS 1 functions through `$0005` from a .COM, writing its
-row number to a cell of its own before each; [bdosmap_probe.py](../probes/dos/bdosmap_probe.py) records each move of
-control from RAM code outside the TPA into a ROM, with the row `[M [bdosmap_CF_20261203.out](../scratchpad/bdosmap_CF_20261203.out)]`:
+Rulings 2026-12-03: Microsoft's code calling the ROMs is an external interface; Joost approved explicitly the hop from
+MSXDOS.SYS's code into the ROMs' RAM-resident routines. [bdosmap.asm](../probes/dos/bdosmap.asm) calls 41 rows of
+MSX-DOS 1 functions through `$0005` from a .COM; [bdosmap_probe.py](../probes/dos/bdosmap_probe.py) records, per row,
+every call into a ROM from RAM code outside the TPA, MSXDOS.SYS's calls into the ROMs' RAM-resident routines, and its
+entries into a ROM made by RET (told from real returns: a real return matches an earlier call out of that ROM at the
+same stack depth). Nothing inside MSXDOS.SYS's own code is recorded `[M [bdosmap_CF_20261203.out](../scratchpad/bdosmap_CF_20261203.out),
+[bdosmap_HBM2_20261203.out](../scratchpad/bdosmap_HBM2_20261203.out)]`.
 
-- **No ROM call at all** for VERSION, CURDRV, LOGIN, SETDTA, GDATE, GTIME, VERIFY, SETRND and others: answered in RAM.
-- **Console:** CONOUT and DIRIO reach the BIOS (`$00B7`, `$009C`, `$00A2` CHPUT); STROUT also the disk ROM at `$53A8`.
-- **Files:** SFIRST, SNEXT, FOPEN, FSIZE, FCLOSE, FMAKE, FREN, FDEL reach the disk ROM at `$5604` once, then sector
-  I/O through DSKIO `$4010` and DSKCHG `$4013`; RDSEQ, WRRND, RDABS, WRABS only DSKIO.
-- Almost all of these calls come **from RAM routines outside Microsoft's code**: the disk ROM's resident routines
-  (`$F100`-`$F37F`, e.g. into `$5604`, `$53A8`) or the BIOS's inter-slot routines (`$F380`-`$F3AD`, into DSKIO, DSKCHG and
-  the BIOS); the interrupt adds `$0038` and the disk ROM's timer via the hook.
+**Every function:** MSXDOS.SYS calls `$F368` (the disk ROM's RAM routine that puts the disk ROM in page 1), **enters
+the disk ROM's BDOS by RET at a function-specific address**, and at the end calls `$F36B` (RAM back in page 1). The
+ROM's own calls go through the BIOS's inter-slot routine `$F38C` (CHPUT, CONST, DSKIO `$4010`, DSKCHG `$4013`) and,
+for files, the disk ROM's `$5604`. **The entries, identical on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250:**
 
-So the path is `$0005` → MSXDOS.SYS's resident code → the ROMs' RAM-resident routines → the ROMs. Which RAM routine
-each function enters, and with which registers, is the missing hop `[A]` (needs a ruling: see the completeness map).
+| function | entry | function | entry | function | entry |
+| --- | --- | --- | --- | --- | --- |
+| 0C VERSION | `$41EF` | 1B ALLOC | `$505D` | 23 FSIZE | `$501E` |
+| 19 CURDRV | `$50C4` | 11 SFIRST | `$4FB8` | 24 SETRND | `$50C8` |
+| 18 LOGIN | `$504E` | 12 SNEXT | `$5006` | 21 RDRND | `$4788` |
+| 0E SELDSK | `$50D5` | 0F FOPEN | `$4462` | 27 RDBLK | `$47B2` |
+| 1A SETDTA | `$5058` | 14 RDSEQ | `$4775` | 10 FCLOSE | `$456F` |
+| 2A GDATE | `$553C` | 16 FMAKE | `$461D` | 15 WRSEQ | `$477D` |
+| 2C GTIME | `$55DB` | 26 WRBLK | `$47BE` | 22 WRRND | `$4793` |
+| 2E VERIFY | `$55FF` | 28 WRZER | `$47D1` | 17 FREN | `$4392` |
+| 0B CONST | `$543C` | 2F RDABS | `$46BA` | 30 WRABS | `$4720` |
+| 02 CONOUT | `$53A7` | 2B SDATE | `$5552` | 2D STIME | `$55E6` |
+| 06 DIRIO | `$5454` | 0D DSKRST | `$509F` | | |
+
+**Registers at the entry** (CF-3300): C = the function, B = the entry's low byte (MSXDOS.SYS takes the entry from a
+table); DE and HL as the caller passed them (SETDTA's DE, RDABS's DE / HL, CONOUT's E), **except for the FCB
+functions, where DE = `$DA40`: MSXDOS.SYS hands the ROM a copy of the caller's FCB in its own memory**, not `$005C`
+(how a page-0 FCB is bridged); IX and IY are the caller's. Further RET targets in some rows (`$5087`, `$7497`, `$4348`,
+`$4F65`, `$7758`, `$42F6`) carry IX = `$4010` / IY = `$0314` or DPB pointers: returns from the ROM's own inter-slot calls,
+not entries.
+
+MSXDOS.SYS's start calls are the same table: `$4462` FOPEN and `$47B2` RDBLK load COMMAND.COM, `$5454` DIRIO prints
+the banner. STROUT and FDEL enter by another path (via a disk-ROM RAM routine into `$53A8` / `$5604`) `[A]`; when the
+FCB copy goes back to the caller `[A]`.
 
 ## Contract C — what a program receives from COMMAND.COM, measured
 
