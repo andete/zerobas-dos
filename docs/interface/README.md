@@ -31,7 +31,7 @@ CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250. The method: [spe
 | B | [The ROM surface](rom-surface.md): `$F37D`, and the de-facto entries Microsoft's MSXDOS.SYS uses | DRAFT 1 |
 | C | [The program environment](program-environment.md): page 0, `$0005`, FCBs, the tail, keys, disk errors | DRAFT 1 |
 | D | [MSXDOS.SYS and COMMAND.COM](shell.md): the checksum registration, re-entry, reload, shared cells | DRAFT 1 |
-| E | [The commands](../command/README.md) | DRAFT 2 |
+| E | [The commands](../command/README.md) | DRAFT 1-2 |
 
 ## The address map
 

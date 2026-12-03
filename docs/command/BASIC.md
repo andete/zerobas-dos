@@ -1,0 +1,42 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# `BASIC` — start Disk BASIC
+
+> **Spec:** DRAFT 1 (2026-12-03). National CF-3300, Philips VG-8020 + HBD-F1, Philips NMS 8250; COMMAND.COM 1.08
+> ([cmd_basic_20261203.out](../../scratchpad/cmd_basic_20261203.out), script [cmd_basic.txt](../../probes/dos/runs/cmd_basic.txt)).
+
+## Summary
+
+`BASIC` leaves MSX-DOS for the machine's own Disk BASIC. `BASIC <file>` also loads and runs a BASIC program. From
+BASIC, `CALL SYSTEM` (or `_SYSTEM`) comes back to the `A>` prompt.
+
+## Specification
+
+Form `[P]`: `BASIC [<file spec>]` (MSX2 Technical Handbook ch.3 2.2).
+
+| case | what happens | |
+| --- | --- | --- |
+| `BASIC` | the machine's BASIC start screen: "MSX BASIC version 1.0" / "Copyright 1983 by Microsoft" / "N Bytes free" / "Disk BASIC version 1.0" (MSX1); "MSX BASIC version 2.1" / "Copyright 1986 by Microsoft" / "Disk BASIC version 1.0", no bytes-free line (NMS 8250); then `Ok` and the function-key row | `[M]` |
+| memory BASIC gets | 23430 / 23431 / 23432 bytes free (CF-3300 / HBD-F1 / NMS 8250); HIMEM (`$FC4A`) `$DE77` / `$DE78` / `$DE79` | `[M]` |
+| the disk in BASIC | `FILES` lists the same disk | `[M]` |
+| `CALL SYSTEM` | back at `A>`: no MSX-DOS banner, no date prompt, no "Insert DOS disk" (COMMAND.COM is on the disk) | `[M]` |
+| `BASIC HI.BAS` | the start screen, then the program runs (`HI THERE`); its own `CALL SYSTEM` returns to `A>` | `[M]` |
+| `BASIC NOFILE.BAS` | the start screen, then `File not found` and `Ok`: BASIC stays | `[M]` |
+| afterwards | DOS works as before (`DIR` lists the disk; our file unchanged) | `[M]` |
+
+The start screen and the memory figures are the BASIC ROM's and the disk ROM's, not COMMAND.COM's: COMMAND.COM's part
+is to hand over, with the file's name when given `[P]` `[A: how the name is handed over]`.
+
+## Open
+
+- How COMMAND.COM hands over: what it calls, and how the file name reaches BASIC (contract D/B) `[A]`.
+- Whether `CALL SYSTEM` reloads COMMAND.COM from disk (and with COMMAND.COM missing: "Insert DOS disk"?) `[A]`.
+- A file name without `.BAS`, a binary (`BSAVE`) file, a drive prefix `[A]`.
+- The screen mode and width BASIC starts in, and what DOS shows after `CALL SYSTEM` from SCREEN 2 `[A]`.
+
+## Related
+
+[README.md](README.md), [FORMAT.md](FORMAT.md), [shell.md](../interface/shell.md).

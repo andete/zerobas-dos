@@ -1,0 +1,34 @@
+# C5 FORMAT: Ctrl-C at each prompt, wrong keys (drive C, choice 9), the unformatted disk, then choice 1 and DIR on it
+F:T1.TXT="HELLO\r\n\x1a"
+Q:FORMAT
+K:\x03
+S:
+Q:FORMAT
+K:C
+S:
+K:A
+S:
+K:9
+S:
+K:1
+S:
+D:blank
+T:DIR
+Q:FORMAT
+K:A
+S:
+K:1
+S:
+K:\x03
+S:
+Q:FORMAT
+K:A
+S:
+K:1
+S:
+K:x
+P:
+T:DIR
+D:main
+P:
+T:DIR T1.TXT

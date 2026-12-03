@@ -1,0 +1,14 @@
+# C5 FORMAT: the dialogue, choice 4 (CF-3300 only), the disk it writes (a blank 720 KB image of ours), DIR on it (MSX2 TH ch.3 2.2)
+F:T1.TXT="HELLO\r\n\x1a"
+Q:FORMAT
+K:A
+S:
+K:4
+S:
+D:blank
+K:x
+P:
+T:DIR
+D:main
+P:
+T:DIR T1.TXT

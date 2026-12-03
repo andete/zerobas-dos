@@ -47,7 +47,7 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | C2 | start: banner, date prompt, AUTOEXEC.BAT on a cold start only | P / M (sessions) | phase0-surface D |
 | C3 | the prompt `A>`, default drive, changing drive (`B:`) | M ([command-line.md](command/command-line.md)) | |
 | C4 | the command line: parsing, separators, upper-casing, `$005C` / `$006C` / `$0080` filled | M (25 lines, three machines) | phase0-surface C |
-| C5 | internal commands: BASIC COPY DATE DEL DIR FORMAT MODE PAUSE REM REN TIME TYPE VERIFY | M (three machines compared step by step: [docs/command/](command/README.md), DRAFT 2; machine differences are the date format, the screen width and the clock) / open: BASIC, FORMAT, each page's open list | session scripts `runs/cmd_*.txt` |
+| C5 | internal commands: BASIC COPY DATE DEL DIR FORMAT MODE PAUSE REM REN TIME TYPE VERIFY | M (three machines compared step by step: [docs/command/](command/README.md), DRAFT 2; machine differences are the date format, the screen width and the clock) / open: each page's open list (BASIC and FORMAT DRAFT 1) | session scripts `runs/cmd_*.txt` |
 | C6 | external commands: search order, `.COM` vs `.BAT`, drive prefixes, "Bad command or file name" | M partly (prefixes, the error) / open (.COM and .BAT of the same name) | session probe |
 | C7 | batch files: `%0`-`%9`, nesting (a batch calling a batch does not return), PAUSE, Ctrl-C during a batch | M (three machines: [batch.md](command/batch.md); N at the terminate prompt goes on) / open: nesting confirmed | `runs/cmd_batch.txt` |
 | C8 | template editing at the command line (the special keys) | P (key list) / open (exact behaviour) | key-matrix probe |

@@ -1,0 +1,171 @@
+
+===== CF
+-- step 0: 'Q:FORMAT'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 1: 'K:A'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? .
+-- step 2: 'S:'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? .
+-- step 3: 'K:4'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 4
+   |  Strike a key when ready .
+-- step 4: 'S:'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 4
+   |  Strike a key when ready .
+-- step 5: 'D:blank'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 4
+   |  Strike a key when ready .
+-- step 6: 'K:x'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 4
+   |  Strike a key when ready
+-- step 7: 'P:'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 4
+   |  Strike a key when ready
+-- step 8: 'T:DIR'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 4
+   |  Strike a key when ready
+-- step 9: 'D:main'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 4
+   |  Strike a key when ready
+-- step 10: 'P:'
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 4
+   |  Strike a key when ready
+   |  Format complete
+   |  A>D.
+-- step 11: 'T:DIR T1.TXT'
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 4
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DDIR T1.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 11: 'T:DIR T1.TXT'
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 4
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DDIR T1.TXT
+   |  Bad command or file name
+   |  A>.
+-- disk after:
+-- blank disk after (BPB fields and directory only; the boot code is never read):
+   directory not readable as FAT12: IndexError('index out of range')
+   bpb bytes_per_sector=16448 sectors_per_cluster=64 reserved_sectors=16448 fats=64 root_entries=16448 total_sectors=16448 media=64 sectors_per_fat=16448 sectors_per_track=16448 heads=16448
+   fat[0:3] = 

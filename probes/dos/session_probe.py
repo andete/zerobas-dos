@@ -10,7 +10,8 @@ A script is a list of steps, one per argument after --steps (or a file with one 
   Q:text      type the text, then Enter; wait for a still screen (2 s): a step that ends at another prompt
   K:text      type the text as is, wait 0.3 s; \r is Enter, \xNN a control key (\x03 Ctrl-C, \x13 Ctrl-S)
   P:          wait for the A> prompt;   S:  wait for a still screen (2 s);   W:seconds  wait
-  D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy
+  D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy;
+              D:blank  an all-zero 720 KB image of ours (to FORMAT); its BPB and directory are printed afterwards
   F:NAME.EXT=hexbytes or F:NAME.EXT="text" (\r \n \xNN escapes)   (before boot) one more file of ours on the copy
 The screen's last rows are printed after every step, then the disk's directory (bytes only for files of ours);
 --rows N shows N rows.
@@ -58,7 +59,9 @@ def build(steps, out, dsk):
         elif kind == "K":
             acts.append(("type " + tcl_text(arg), "0.3"))
         elif kind == "D":
-            cmd = ("diska eject" if arg == "eject" else f"diska {{{dsk}}}" if arg == "main" else f"diska {{{dsk}.fresh}}")
+            if arg not in ("eject", "main", "fresh", "blank"):
+                raise SystemExit(f"unknown disk step {st!r}")
+            cmd = "diska eject" if arg == "eject" else f"diska {{{dsk}}}" if arg == "main" else f"diska {{{dsk}.{arg}}}"
             acts.append((cmd, "0.3"))
         elif kind == "W":
             acts.append(("", arg))
@@ -132,6 +135,7 @@ def main():
             ours.append(name.upper())
         open(dsk, "wb").write(img)
         open(dsk + ".fresh", "wb").write(img)
+        open(dsk + ".blank", "wb").write(bytes(737280))
         script = probe_tmp.tmp(f"session_{key}.tcl")
         open(script, "w").write(build(steps, out, dsk))
         p = subprocess.Popen(omsx_preflight.guarded(
@@ -161,6 +165,25 @@ def main():
             extra = f" bytes={e['bytes'][:64]!r}" if "bytes" in e and e["size"] <= 64 else ""
             print(f"   {e['name']:12s} {e['size']:6d} date={e['date']:04X} time={e['time']:04X} attr={e['attr']:02X} "
                   f"sha={e['sha256'][:12]}{extra}")
+        blank = open(dsk + ".blank", "rb").read()
+        if "D:blank" in steps:
+            print("-- blank disk after (BPB fields and directory only; the boot code is never read):")
+            if not any(blank):
+                print("   still all zero")
+            else:
+                try:
+                    bc = DC.disk_contents(blank)
+                    print("   bpb " + " ".join(f"{k}={v}" for k, v in bc["bpb"].items()))
+                    fo = DC.bpb(blank)["fat_off"]           # the FAT's first three bytes: media id and the reserved entry
+                    print(f"   fat[0:3] = {blank[fo:fo + 3].hex()}")
+                    for e in bc["entries"]:
+                        print(f"   {e['name']:12s} {e['size']:6d} date={e['date']:04X} time={e['time']:04X} attr={e['attr']:02X}")
+                    print(f"   {len(bc['entries'])} entries")
+                except Exception as ex:            # an unexpected layout: the BPB fields alone, then nothing further
+                    print(f"   directory not readable as FAT12: {ex!r}")
+                    pb = DC.bpb(blank)
+                    print("   bpb " + " ".join(f"{k}={v}" for k, v in pb.items() if not k.endswith("_off")))
+                    print(f"   fat[0:3] = {blank[pb['fat_off']:pb['fat_off'] + 3].hex()}")
     return 0
 
 

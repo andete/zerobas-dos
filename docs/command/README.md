@@ -23,8 +23,8 @@ MSXDOS.SYS 1.03, or cited from the MSX2 Technical Handbook (ch.3); open points a
 | [TIME](TIME.md) | DRAFT 2 |
 | [TYPE](TYPE.md) | DRAFT 2 |
 | [VERIFY](VERIFY.md) | DRAFT 2 |
-| BASIC | not measured yet |
-| FORMAT | not measured yet (zerobas measured its dialogue on the CF-3300 for `CALL FORMAT`) |
+| [BASIC](BASIC.md) | DRAFT 1 |
+| [FORMAT](FORMAT.md) | DRAFT 1 |
 
 Every script ran on three machines: the National CF-3300 (MSX1, date format 0, 32 columns at start), the Philips
 VG-8020 + HBD-F1 (MSX1, date format 1, wider at start) and the Philips NMS 8250 (MSX2, date format 1, clock). The

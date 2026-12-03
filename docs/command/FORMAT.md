@@ -1,0 +1,84 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# `FORMAT` — format a disk
+
+> **Spec:** DRAFT 1 (2026-12-03). National CF-3300, Philips VG-8020 + HBD-F1, Philips NMS 8250; COMMAND.COM 1.08. Runs:
+> [cmd_format_20261203.out](../../scratchpad/cmd_format_20261203.out) (choice 2),
+> [cmd_format2_20261203.out](../../scratchpad/cmd_format2_20261203.out) (Ctrl-C, wrong keys, an unformatted disk, choice 1),
+> [cmd_format3_20261203.out](../../scratchpad/cmd_format3_20261203.out), [cmd_format4_20261203.out](../../scratchpad/cmd_format4_20261203.out)
+> (the CF-3300's choices 3 and 4); scripts `cmd_format*.txt` in [runs/](../../probes/dos/runs/). The disk formatted is
+> an all-zero 720 KB image of ours; afterwards only its BPB fields, the FAT's first three bytes and its directory are
+> read, never the boot code the format writes.
+
+## Summary
+
+`FORMAT` asks for the drive, then shows **the disk ROM's own list of formats** (so the list differs per machine), waits
+for a key, formats the disk in that drive and says "Format complete". Ctrl-C at either question stops it with
+"Aborted". A wrong drive letter is asked again; a choice not in the list is refused only after the key, with
+"Bad parameter", and nothing is written.
+
+## Specification
+
+Form `[P]`: `FORMAT` (MSX2 Technical Handbook ch.3 2.2).
+
+### The dialogue
+
+| step | what happens | |
+| --- | --- | --- |
+| `FORMAT` | "Drive name? (A,B)" | `[M]` |
+| `A` (or `B`) | echoed; then the ROM's format list and a "?" prompt (below) | `[M]` |
+| another letter (`C`) | echoed, "Drive name? (A,B)" again | `[M]` |
+| Ctrl-C at the drive question | "Aborted", back at `A>` | `[M]` |
+| a digit at "?" | echoed; then "Strike a key when ready", whether or not the digit is in the list | `[M]` |
+| Ctrl-C at "Strike a key when ready" | "Aborted", back at `A>`; nothing written | `[M]` (VG-8020 + HBD-F1, NMS 8250) |
+| any other key, digit in the list | the disk is formatted; "Format complete"; back at `A>` -- no "format another?" question | `[M]` |
+| any other key, digit not in the list (`9`) | "Bad parameter", back at `A>`; the disk is untouched | `[M]` |
+
+### The format list: the disk ROM's, per machine
+
+| machine | list shown | |
+| --- | --- | --- |
+| CF-3300 | `1 - 1 side`, `2 - 2 sides`, `3 - 1 side, double track`, `4 - 2 sides,double track` | `[M]` |
+| VG-8020 + HBD-F1 | `1 - Single sided, 9 sectors`, `2 - Double sided, 9 sectors` | `[M]` |
+| NMS 8250 | `1 - Single Side`, `2 - Double Side` | `[M]` |
+
+### The disk written
+
+All with 512-byte sectors, 9 sectors per track, 1 reserved sector, 2 FATs, an empty root directory, and the FAT
+starting with the media byte and `FF FF` `[M]`:
+
+| machine, choice | sectors | heads | media | sectors / cluster | root entries | sectors / FAT | size | |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CF-3300, 1 | 360 | 1 | FCh | 1 | 64 | 2 | 180 KB | `[M]` |
+| CF-3300, 2 | 720 | 2 | FDh | 2 | 112 | 2 | 360 KB | `[M]` |
+| CF-3300, 3 | 720 | 1 | F8h | 2 | 112 | 2 | 360 KB | `[M]` |
+| CF-3300, 4 | "Format complete", but sector 0 of the image holds only filler (40h) | | | | | | | `[M]` `[A]` |
+| HBD-F1 and NMS 8250, 1 | 720 | 1 | F8h | 2 | 112 | 2 | 360 KB | `[M]` |
+| HBD-F1 and NMS 8250, 2 | 1440 | 2 | F9h | 2 | 112 | 3 | 720 KB | `[M]` |
+
+The layout is the disk ROM's (DSKFMT, MSX2 TH disk ROM entries `[P]`); COMMAND.COM asks the drive and hands over
+`[A: how]`. On the new disk `DIR` says `File not found` `[M]`.
+
+### An unformatted disk
+
+`DIR` on the all-zero image (before any format) `[M]`:
+
+| machine | what happens |
+| --- | --- |
+| CF-3300 | "Disk error reading drive A" / "Abort, Retry, Ignore?"; another letter is echoed and the question asked again; `R` retries (the same error); `A` ends the command |
+| VG-8020 + HBD-F1, NMS 8250 | "Unsupported media type error reading drive A", back at `A>` with no question |
+
+## Open
+
+- The CF-3300's choice 4 under openMSX with a 720 KB image: the emulated drive, or the ROM `[A]`.
+- `B` on a one-drive machine (the "insert diskette for drive B" path), a write-protected disk `[A]`.
+- How COMMAND.COM hands the drive to the ROM, and whether the list and the "?" prompt come from the ROM's CHOICE entry
+  (zerobas measured `CALL FORMAT` driving CHOICE and DSKFMT on the CF-3300) `[A]`.
+- Ctrl-C at "Strike a key when ready" on the CF-3300 (that run's keys landed elsewhere) `[A]`.
+
+## Related
+
+[README.md](README.md), [DIR.md](DIR.md), [rom-surface.md](../interface/rom-surface.md).

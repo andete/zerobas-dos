@@ -1,0 +1,1218 @@
+
+===== CF
+-- step 0: 'Q:FORMAT'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 1: 'K:\\x03'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>.
+-- step 2: 'S:'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>.
+-- step 3: 'Q:FORMAT'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 4: 'K:C'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) .
+-- step 5: 'S:'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) .
+-- step 6: 'K:A'
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? .
+-- step 7: 'S:'
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? .
+-- step 8: 'K:9'
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 9
+   |  Strike a key when ready .
+-- step 9: 'S:'
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 9
+   |  Strike a key when ready .
+-- step 10: 'K:1'
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>.
+-- step 11: 'S:'
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>.
+-- step 12: 'D:blank'
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>.
+-- step 13: 'T:DIR'
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>DIR
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 14: 'Q:FORMAT'
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? F
+   |  Abort, Retry, Ignore? O
+   |  Abort, Retry, Ignore? R
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? M
+   |  Abort, Retry, Ignore? A
+   |  A>T
+   |  Bad command or file name
+   |  A>.
+-- step 15: 'K:A'
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? F
+   |  Abort, Retry, Ignore? O
+   |  Abort, Retry, Ignore? R
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? M
+   |  Abort, Retry, Ignore? A
+   |  A>T
+   |  Bad command or file name
+   |  A>A.
+-- step 16: 'S:'
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? F
+   |  Abort, Retry, Ignore? O
+   |  Abort, Retry, Ignore? R
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? M
+   |  Abort, Retry, Ignore? A
+   |  A>T
+   |  Bad command or file name
+   |  A>A.
+-- step 17: 'K:1'
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? F
+   |  Abort, Retry, Ignore? O
+   |  Abort, Retry, Ignore? R
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? M
+   |  Abort, Retry, Ignore? A
+   |  A>T
+   |  Bad command or file name
+   |  A>A1.
+-- step 18: 'S:'
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? F
+   |  Abort, Retry, Ignore? O
+   |  Abort, Retry, Ignore? R
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? M
+   |  Abort, Retry, Ignore? A
+   |  A>T
+   |  Bad command or file name
+   |  A>A1.
+-- step 19: 'K:\\x03'
+   |  Abort, Retry, Ignore? F
+   |  Abort, Retry, Ignore? O
+   |  Abort, Retry, Ignore? R
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? M
+   |  Abort, Retry, Ignore? A
+   |  A>T
+   |  Bad command or file name
+   |  A>A1^C
+   |  A>.
+-- step 20: 'S:'
+   |  Abort, Retry, Ignore? F
+   |  Abort, Retry, Ignore? O
+   |  Abort, Retry, Ignore? R
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? M
+   |  Abort, Retry, Ignore? A
+   |  A>T
+   |  Bad command or file name
+   |  A>A1^C
+   |  A>.
+-- step 21: 'Q:FORMAT'
+   |  Abort, Retry, Ignore? O
+   |  Abort, Retry, Ignore? R
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? M
+   |  Abort, Retry, Ignore? A
+   |  A>T
+   |  Bad command or file name
+   |  A>A1^C
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 22: 'K:A'
+   |  Abort, Retry, Ignore? M
+   |  Abort, Retry, Ignore? A
+   |  A>T
+   |  Bad command or file name
+   |  A>A1^C
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+-- step 23: 'S:'
+   |  A>T
+   |  Bad command or file name
+   |  A>A1^C
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? .
+-- step 24: 'K:1'
+   |  Bad command or file name
+   |  A>A1^C
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready .
+-- step 25: 'S:'
+   |  Bad command or file name
+   |  A>A1^C
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready .
+-- step 26: 'K:x'
+   |  Bad command or file name
+   |  A>A1^C
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready
+-- step 27: 'P:'
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>.
+-- step 28: 'T:DIR'
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 29: 'D:main'
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 30: 'P:'
+   |  1 - 1 side
+   |  2 - 2 sides
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 31: 'T:DIR T1.TXT'
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    374784 bytes free
+   |  A>.
+-- step 31: 'T:DIR T1.TXT'
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    374784 bytes free
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            8 date=0000 time=0000 attr=20 sha=764018edee99 bytes=b'HELLO\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+-- blank disk after (BPB fields and directory only; the boot code is never read):
+   bpb bytes_per_sector=512 sectors_per_cluster=1 reserved_sectors=1 fats=2 root_entries=64 total_sectors=360 media=252 sectors_per_fat=2 sectors_per_track=9 heads=1
+   fat[0:3] = fcffff
+   0 entries
+
+===== HB
+-- step 0: 'Q:FORMAT'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 1: 'K:\\x03'
+   |4 by Microsoft
+   |   COMMAND version 1.08
+   |                   Current date
+   |is Sun  1-01-1984          Enter
+   | new date:
+   |           A>FORMAT
+   |                   Drive name? (
+   |A,B)                       Abort
+   |ed
+   |   A>.
+-- step 2: 'S:'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>.
+-- step 3: 'Q:FORMAT'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 4: 'K:C'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) .
+-- step 5: 'S:'
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) .
+-- step 6: 'K:A'
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? .
+-- step 7: 'S:'
+   |  Enter new date:
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? .
+-- step 8: 'K:9'
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 9
+   |  Strike a key when ready .
+-- step 9: 'S:'
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 9
+   |  Strike a key when ready .
+-- step 10: 'K:1'
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>.
+-- step 11: 'S:'
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>.
+-- step 12: 'D:blank'
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>.
+-- step 13: 'T:DIR'
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>.
+-- step 14: 'Q:FORMAT'
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 15: 'K:A'
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+-- step 16: 'S:'
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? .
+-- step 17: 'K:1'
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready .
+-- step 18: 'S:'
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready .
+-- step 19: 'K:\\x03'
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 20: 'S:'
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 21: 'Q:FORMAT'
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 22: 'K:A'
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+-- step 23: 'S:'
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? .
+-- step 24: 'K:1'
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready .
+-- step 25: 'S:'
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready .
+-- step 26: 'K:x'
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+-- step 27: 'P:'
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>.
+-- step 28: 'T:DIR'
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 29: 'D:main'
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 30: 'P:'
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 31: 'T:DIR T1.TXT'
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>.
+-- step 31: 'T:DIR T1.TXT'
+   |  2 - Double sided, 9 sectors
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            8 date=0000 time=0000 attr=20 sha=764018edee99 bytes=b'HELLO\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+-- blank disk after (BPB fields and directory only; the boot code is never read):
+   bpb bytes_per_sector=512 sectors_per_cluster=2 reserved_sectors=1 fats=2 root_entries=112 total_sectors=720 media=248 sectors_per_fat=2 sectors_per_track=9 heads=1
+   fat[0:3] = f8ffff
+   0 entries
+
+===== M2
+-- step 0: 'Q:FORMAT'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 1: 'K:\\x03'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>.
+-- step 2: 'S:'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>.
+-- step 3: 'Q:FORMAT'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 4: 'K:C'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) .
+-- step 5: 'S:'
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) .
+-- step 6: 'K:A'
+   |  A>
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? .
+-- step 7: 'S:'
+   |  A>
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? .
+-- step 8: 'K:9'
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 9
+   |  Strike a key when ready .
+-- step 9: 'S:'
+   |  A>FORMAT
+   |  Drive name? (A,B)
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 9
+   |  Strike a key when ready .
+-- step 10: 'K:1'
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>.
+-- step 11: 'S:'
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>.
+-- step 12: 'D:blank'
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) C
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>.
+-- step 13: 'T:DIR'
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>.
+-- step 14: 'Q:FORMAT'
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 9
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 15: 'K:A'
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? .
+-- step 16: 'S:'
+   |  Strike a key when ready
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? .
+-- step 17: 'K:1'
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready .
+-- step 18: 'S:'
+   |  Bad parameter
+   |  A>DIR
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready .
+-- step 19: 'K:\\x03'
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 20: 'S:'
+   |  Unsupported media type error reading
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>.
+-- step 21: 'Q:FORMAT'
+   |  drive A
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+-- step 22: 'K:A'
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? .
+-- step 23: 'S:'
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? .
+-- step 24: 'K:1'
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready .
+-- step 25: 'S:'
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready .
+-- step 26: 'K:x'
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+-- step 27: 'P:'
+   |  Strike a key when ready
+   |  Aborted
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>.
+-- step 28: 'T:DIR'
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 29: 'D:main'
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 30: 'P:'
+   |  A>FORMAT
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>.
+-- step 31: 'T:DIR T1.TXT'
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>.
+-- step 31: 'T:DIR T1.TXT'
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+   |  Format complete
+   |  A>DIR
+   |  File not found
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   374784 bytes free
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            8 date=0000 time=0000 attr=20 sha=764018edee99 bytes=b'HELLO\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+-- blank disk after (BPB fields and directory only; the boot code is never read):
+   bpb bytes_per_sector=512 sectors_per_cluster=2 reserved_sectors=1 fats=2 root_entries=112 total_sectors=720 media=248 sectors_per_fat=2 sectors_per_track=9 heads=1
+   fat[0:3] = f8ffff
+   0 entries
