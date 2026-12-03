@@ -27,8 +27,8 @@ The work is done when no row says open; then each contract gets its spec page wi
 | S5 | relocation: where its resident part lives (`$D606` up, `$0006`) and what it leaves in page 0 | M (`$0006` = `$D606`); open (page 0's entries after its start) | page-0 inventory by behaviour: call each entry from a .COM, as in phase0-f37d |
 | S6 | page 1 = RAM after its start; slots a program finds | open | .COM entry state probe (C1) |
 | S7 | `$0005`: every function, as the ROM's kernel answers it, through MSXDOS.SYS | M for most via zerobas's exercisers + phase0-f37d; open: through Microsoft's `$0005` under DOS for the full set | run f37dx's table as a .COM under Microsoft's MSX-DOS |
-| S8 | warm boot `$0000`: the checksum check, re-entry or reload | M (range from `$D613`-`$D618`, re-entry `$C300`, reload at `$0100`) | the re-entry rule: regshell (running) |
-| S9 | the checksum algorithm | M (over WORDS: length in words) / open (the sum) | regshell, length in words (running) |
+| S8 | warm boot `$0000`: the checksum check, re-entry or reload | M (range from `$D613`-`$D618`; re-entry at the registered start; reload entered at `$0100` with BC = HL = the file's length) | phase0-surface D |
+| S9 | the checksum algorithm | M (16-bit sum of little-endian words; the length in words) | phase0-surface D |
 | S10 | reload: which file, from which drive, "INSERT A DISKETTE" when absent | P (message) / open (behaviour, keys) | delete COMMAND.COM on a copy after boot; probe the prompt and keys |
 | S11 | Ctrl-C / Ctrl-S / Ctrl-P / Ctrl-N during console calls | P (meaning) / open (exact moments, what Ctrl-C returns to) | console probe with typed control keys |
 | S12 | function 00h, and a program's RET | M (RET → `$0000`) / open (function 00h's path) | .COM calling function 00h |
@@ -50,7 +50,7 @@ The work is done when no row says open; then each contract gets its spec page wi
 | C6 | external commands: search order, `.COM` vs `.BAT`, drive prefixes, "Bad command or file name" | P / open | session probe matrix |
 | C7 | batch files: `%0`-`%9`, nesting (a batch calling a batch does not return), PAUSE, Ctrl-C during a batch | P / open | batch matrix; batch FCB (`$D62F`?) running |
 | C8 | template editing at the command line (the special keys) | P (key list) / open (exact behaviour) | key-matrix probe |
-| C9 | the checksum registration (`$D613`-`$D618`) and its re-entry point | M / open (S8, S9) | regshell |
+| C9 | the checksum registration (`$D613`-`$D618`) and its re-entry point | M | phase0-surface D |
 | C10 | DIR's date format per machine | M (`$F30E`: 0 YMD, 1 MDY, 2 DMY) / open (the time column on MSX2: a clock?) | phase0-surface D |
 | C11 | device names (CON, PRN, LST, NUL, AUX) in COPY / TYPE | P / open | COPY matrix |
 | C12 | messages: one class per situation | open | the message catalogue, built from all of the above |

@@ -8,9 +8,9 @@
 set -u
 cd "$(dirname "$0")/../../.."
 D="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/regbuild"; mkdir -p $D; cp probes/dos/regshell.asm $D/
-for alg in 1 2 3 4 5; do
+for alg in ${ALGS:-1 2 3 4 5}; do
   echo "ALG equ $alg" > $D/regshell_v.inc
   (cd $D && pasmo regshell.asm REG$alg.COM >/dev/null) || { echo "pasmo failed $alg"; continue; }
   echo "######## ALG $alg ($(wc -c < $D/REG$alg.COM) bytes)"
-  python3 -u probes/dos/commandcom_probe.py CF --file REG.COM=@$D/REG$alg.COM --cmd tiny=REG 2>&1 | awk '/PHASE tiny/{p=1} /PHASE dir/{p=0} p' | grep -E "PHASE|IN |RET|KRD|\|" | cut -c1-200
+  python3 -u probes/dos/commandcom_probe.py CF --file REG.COM=@$D/REG$alg.COM --cmd tiny=REG 2>&1 | awk '/PHASE tiny/{p=1} /PHASE clobber/{p=0} p' | grep -E "PHASE|IN |RET|KRD|\|" | cut -c1-200
 done

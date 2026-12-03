@@ -152,13 +152,21 @@ value Microsoft's code put there is read `[M [cells_CF_20261203.out](../scratchp
 
 The checksum's length counts **words**: our own block registered with length 14 made MSXDOS.SYS read 28 bytes
 (`$B000`-`$B01B`) `[M [regshell_CF_20261203.out](../scratchpad/regshell_CF_20261203.out)]`, so COMMAND.COM's
-`$C300`-`$D345` is `$0823` words. At COMMAND.COM's re-entry HL = `$C300`, the start it registered; whether MSXDOS.SYS
-always re-enters at the registered start is tested by regshell (our block registered, entered or not).
+`$C300`-`$D345` is `$0823` words. At COMMAND.COM's re-entry HL = `$C300`, the start it registered.
 
 The start, the checksum and the batch flag were repeated on the VG-8020 + HBD-F1 and the NMS 8250 with the same effect
 `[M [cells_HBM2_20261203.out](../scratchpad/cells_HBM2_20261203.out)]`. In the same runs **DIR shows dates per machine**:
 `02-03-25` without a time on the CF-3300, ` 3-25-02  6:03p` on the HBD-F1 and the NMS 8250; COMMAND.COM reads `$F30E`
 during DIR, the likely source `[A]`. (By the 2026-12-02 ruling DIR's layout is presentation; its dates are not.)
+
+**The checksum and the re-entry, from our own registered block** ([regshell.asm](../probes/dos/regshell.asm), driver
+[runs/reg.sh](../probes/dos/runs/reg.sh)): with the length in words, MSXDOS.SYS reads exactly our 14 bytes
+(`$B000`-`$B00D`); the **16-bit sum of the little-endian words** is accepted -- MSXDOS.SYS then runs our block at **the
+registered start** (`$B000`: our routine's "R" appears) -- while a byte sum (and three other candidates) is rejected
+and COMMAND.COM reloaded, entered at `$0100` with **BC = HL = `$1980`, COMMAND.COM's length** (as MSXDOS.SYS's own
+entry gets its length) `[M [regshell_words_CF_20261203.out](../scratchpad/regshell_words_CF_20261203.out),
+[regshell_words2_CF_20261203.out](../scratchpad/regshell_words2_CF_20261203.out)]`. The tracer logged no entry at
+`$B000`: an entry made by RET counts as a return under its SP rule; the screen shows it.
 
 So COMMAND.COM **registers its own checksum** -- where, how long, what -- in MSXDOS.SYS's memory, and MSXDOS.SYS checks
 it after every program: our COMMAND.COM on Microsoft's MSXDOS.SYS can register whatever area it keeps resident, and our

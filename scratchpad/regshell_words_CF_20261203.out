@@ -1,0 +1,42 @@
+######## ALG 1 (      63 bytes)
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>REG
+   |  .
+   RET page0 x1
+   KRD $B000-$B00D $D33D-$D341 $D356 $D3DE-$D3EC $D403-$D427 $D51F-$D520 $D523-$D524 $D527-$D52A
+WARNING: Var bsum1 is never used on line 54 of file regshell.asm
+######## ALG 2 (      60 bytes)
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>REG
+   |  .
+   RET page0 x1
+   KRD $B000-$B00D $D33D-$D341 $D356 $D3DE-$D3EC $D403-$D427 $D51F-$D520 $D523-$D524 $D527-$D52A
+######## ALG 3 (      65 bytes)
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>REG
+   |  R.
+   RET page0 x1
+   KRD $B000-$B00D $D33D-$D341 $D356 $D3DE-$D3EC $D403-$D427 $D51F-$D520 $D523-$D524 $D527-$D52A
+WARNING: Var bsum1 is never used on line 54 of file regshell.asm
+######## ALG 4 (      60 bytes)
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>REG
+   |  .
+   RET page0 x1
+   KRD $B000-$B00D $D33D-$D341 $D356 $D3DE-$D3EC $D403-$D427 $D51F-$D520 $D523-$D524 $D527-$D52A
+######## ALG 5 (      70 bytes)
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>REG
+   |  .
+   RET page0 x1
+   KRD $B000-$B00D $D33D-$D341 $D356 $D3DE-$D3EC $D403-$D427 $D51F-$D520 $D523-$D524 $D527-$D52A
