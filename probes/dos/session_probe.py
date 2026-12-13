@@ -60,6 +60,36 @@ def tcl_text(s):
     return '"' + t.replace('"', '\\"').replace("[", "\\[").replace("$", "\\$") + '"'
 
 
+DEVICES = {"CON", "PRN", "LST", "NUL", "AUX"}
+
+
+def guard_contents(steps, ours):
+    """Clean-room guard: a step may show on screen (TYPE, COPY ... CON) only files of ours. The oracle disk holds files
+    we did not write, and a screen capture of one would copy its bytes into our outputs (2026-12-13: an assembly
+    listing reached the repository that way). A wildcard is refused when it matches any file that is not ours."""
+    import fnmatch
+    others = {e["name"] for e in DC.disk_contents(open(DOS, "rb").read())["entries"]} - set(ours)
+    for st in steps:
+        kind, _, arg = st.partition(":")
+        if kind not in ("T", "Q", "K"):
+            continue
+        for line in arg.replace("\\r", "\r").split("\r"):
+            w = line.strip().upper().split()
+            if not w:
+                continue
+            targets = w[1:2] if w[0] == "TYPE" else (w[1:2] if w[0] == "COPY" and w[-1] in ("CON", "CON:") else [])
+            for t in targets:
+                t = t.split("+")[0]
+                t = t[2:] if len(t) > 2 and t[1] == ":" else t
+                if not t or t.rstrip(":") in DEVICES:
+                    continue
+                pat = t if "." in t else t + ".*"
+                hit = sorted(n for n in others if fnmatch.fnmatchcase(n, pat.replace("*", "*")))
+                if hit:
+                    raise SystemExit(f"clean-room guard: step {st!r} would show {', '.join(hit[:3])} -- not a file of "
+                                     "ours (show only F: files)")
+
+
 def add_files(img, files):
     """F: / FB: files of ours onto an image copy: NAME.EXT[@attr]="text" (\\r \\n \\xNN escapes) or =hexbytes"""
     ours = []
@@ -280,6 +310,7 @@ def main():
         dsk = probe_tmp.tmp(f"session_{key}.dsk")
         img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
         ours = add_files(img, files)
+        guard_contents(steps, ours)
         open(dsk, "wb").write(img)
         two = key in TWO_DRIVES
         dskb = probe_tmp.tmp(f"session_{key}_b.dsk") if two else None

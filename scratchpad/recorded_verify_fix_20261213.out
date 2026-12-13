@@ -1,0 +1,3 @@
+cmd_type (5 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+session_ctrl (13 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+session_errors (2 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;

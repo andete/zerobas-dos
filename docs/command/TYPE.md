@@ -19,7 +19,7 @@ SPDX-License-Identifier: BSD-2-Clause
 | `TYPE T1.TXT` | the text, line by line | `[M]` |
 | a file with Ctrl-Z inside (`AB`, Ctrl-Z, `CD`) | stops at the Ctrl-Z: `AB` | `[M]` |
 | `TYPE NOSUCH.TXT`, `TYPE` with no name | `File not found` | `[M]` |
-| `TYPE *.TXT` | the FIRST matching file in directory order | `[M]` |
+| `TYPE T?.TXT` (a wildcard over T1.TXT and T2.TXT) | the FIRST matching file in directory order: T1.TXT `[M [cmd_type.json](../../tests/recorded/cmd_type.json)]` | `[M]` |
 | `TYPE A:T2.TXT` | a drive prefix | `[M]` |
 | `TYPE T1` | no default extension: `File not found` | `[M]` |
 | Ctrl-C while the file is opened | `^C`, back at the prompt ([phase0-surface.md](../phase0-surface.md) sessions) | `[M]` |
