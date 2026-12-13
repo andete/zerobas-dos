@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Joost Yervante Damad
+# SPDX-License-Identifier: BSD-2-Clause
+"""compare_recorded -- judge a subject's answer to a session script against the recorded reference answer, by the
+exactness levels of docs/spec-plan.md, not by equal screens.
+
+    effects       exact: the disk afterwards -- every file's name, size, attribute, date, time, and hash (MSXDOS.SYS and
+                  COMMAND.COM excepted: they are the files under test); drive B's disk the same
+    information   exact in content: per step, the items it put on the screen -- message classes with their arguments
+                  (probes/lib/messages.py), DIR's files / order / sizes / dates / count / free bytes, file contents
+                  shown, our programs' output, BASIC's screen, the current drive in the prompt
+    presentation  free: wording (through the catalogue), layout, line splits, wrapping, DIR's time column, how much
+                  scrollback a screen holds
+
+A step's items are found by the longest overlap of the normalised item lists of consecutive screens, so a different
+layout cannot shift what a step is taken to have shown. The reference and the subject must come from the same machine.
+
+    python3 tools/compare_recorded.py REF.json SUBJECT.json [MACHINE ...]     exit 1 on any difference
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "probes", "lib"))
+import messages as M  # noqa: E402
+
+UNDER_TEST = {"MSXDOS.SYS", "COMMAND.COM"}
+YMD = {"CF"}                                      # date format 0 ($F30E); the others measured are format 1 (MDY)
+
+
+def norm_date(s, machine):
+    """a shown date as (y, m, d), whatever its separators and digit counts (presentation)"""
+    p = [int(x) for x in re.findall(r"\d+", s)]
+    if len(p) != 3:
+        return s
+    y, m, d = (p[0], p[1], p[2]) if machine in YMD else (p[2], p[0], p[1])
+    if y < 100:
+        y += 1900 if y >= 80 else 2000
+    return (y, m, d)
+
+
+def is_message(text, wording=None):
+    c = M.classify(text, wording) if wording else M.classify(text)
+    return bool(c) and c[0] == "message"
+
+
+def items(rows, machine, wording=None):
+    """a screen's rows as information items, in order; presentation dropped"""
+    out = []
+    i, n = 0, len(rows)
+    while i < n:
+        r = rows[i]
+        c = M.classify(r, wording) if wording else M.classify(r)
+        if c is None and i + 1 < n:                           # a wrapped message: this row and the next
+            for joined in (M.clean(r) + M.clean(rows[i + 1]), M.clean(r) + " " + M.clean(rows[i + 1])):
+                c2 = M.classify(joined, wording) if wording else M.classify(joined)
+                if c2 and c2[0] == "message":
+                    c = c2
+                    i += 1
+                    break
+        i += 1
+        if c is None:
+            if i == 1:                                         # the top row: its first half has scrolled off
+                continue
+            prev = M.clean(rows[i - 2])
+            if M.clean(r) == prev:                             # a repeat of the row above (an overwritten screen)
+                continue
+            if any(is_message(j, wording) for j in (prev + M.clean(r), prev + " " + M.clean(r))):
+                continue                                       # the tail of the row above's message
+            out.append(("unclassified", M.clean(r)))
+            continue
+        kind, name, m = c
+        if kind == "message":
+            g = {k: v for k, v in (m.groupdict() if m else {}).items() if v is not None}
+            if name == "DATE_CURRENT":
+                g["date"] = norm_date(g.get("date", ""), machine)
+            if name in ("DIR_COUNT", "DIR_FREE"):              # one line or two: presentation
+                if "n" in g:
+                    out.append(("DIR_COUNT", (("n", g["n"]),)))
+                if "free" in g:
+                    out.append(("DIR_FREE", (("free", g["free"]),)))
+                continue
+            for k in ("key", "typed", "before"):              # echoes of keys: input, judged by what follows
+                g.pop(k, None)
+            out.append((name, tuple(sorted(g.items()))))
+        elif name == "prompt-echo":
+            out.append(("PROMPT", M.clean(r)[0]))             # the current drive is state; the echo is input
+        elif name in ("dir-row", "dir-fragment"):
+            f = M.clean(r).split()
+            if len(f) >= 3 and f[2].isdigit():                # NAME EXT size [date [time]]: the time is presentation
+                date = norm_date(f[3], machine) if len(f) >= 4 and "-" in f[3] else None
+                out.append(("DIR_FILE", (f[0], f[1], f[2], date)))
+            elif len(f) >= 2 and f[1].isdigit():              # NAME size (no extension)
+                out.append(("DIR_FILE", (f[0], "", f[1], None)))
+            else:
+                out.append(("DIR_NAMES", tuple(f)))
+        elif name == "dir-wide-row":
+            f = M.clean(r).split()
+            for k in range(0, len(f), 2):                     # DIR /W: names per row are layout
+                out.append(("DIR_NAME", tuple(f[k:k + 2])))
+        elif name in ("own-file-content", "own-program-output", "basic-screen"):
+            out.append((name, M.clean(r)))
+        # blank, typed-text, overwritten, wrap-tail: presentation or input
+    return out
+
+
+def step_items(steps, machine, wording=None):
+    """per step, the items it added: the suffix of its screen's items after the longest overlap with the step before"""
+    prev, res = [], []
+    for st in steps:
+        cur = items(st["screen"], machine, wording)
+        k = 0
+        for j in range(min(len(prev), len(cur)), 0, -1):
+            if prev[-j:] == cur[:j]:
+                k = j
+                break
+        res.append((st["step"], cur[k:]))
+        prev = cur
+    return res
+
+
+def disk_view(entries):
+    return {e["name"]: (e["size"], e["attr"], e["date"], e["time"], e["sha256"]) for e in entries
+            if e["name"] not in UNDER_TEST}
+
+
+def compare(ref, sub, machine, wording=None):
+    """the differences between a reference answer and a subject's, as (level, where, what)"""
+    diffs = []
+    rs, ss = step_items(ref["steps"], machine), step_items(sub["steps"], machine, wording)
+    if len(rs) != len(ss):
+        diffs.append(("information", "steps", f"{len(ss)} steps against {len(rs)}"))
+    for i, ((st, a), (_, b)) in enumerate(zip(rs, ss)):
+        if a != b:
+            k = next((j for j in range(min(len(a), len(b))) if a[j] != b[j]), min(len(a), len(b)))
+            diffs.append(("information", f"step {i} {st!r}",
+                          f"reference {a[k] if k < len(a) else '(nothing)'} / subject {b[k] if k < len(b) else '(nothing)'}"))
+    for label, key in (("drive A's disk", "disk"), ("drive B's disk", "diskb")):
+        if key not in ref and key not in sub:
+            continue
+        ra, sa = disk_view(ref.get(key, [])), disk_view(sub.get(key, []))
+        for name in sorted(set(ra) | set(sa)):
+            if ra.get(name) != sa.get(name):
+                diffs.append(("effect", label, f"{name}: reference {ra.get(name)} / subject {sa.get(name)}"))
+    return diffs
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) < 2:
+        raise SystemExit(__doc__)
+    ref, sub = json.load(open(args[0])), json.load(open(args[1]))
+    if ref["script"] != sub["script"]:
+        raise SystemExit("the two answers come from different scripts")
+    keys = args[2:] or sorted(set(ref["machines"]) & set(sub["machines"]))
+    bad = 0
+    for k in keys:
+        d = compare(ref["machines"][k], sub["machines"][k], k)
+        print(f"{k}: " + ("AGREE" if not d else f"{len(d)} difference(s)"))
+        for level, where, what in d[:20]:
+            print(f"   {level:11s} {where}: {what}")
+        bad += bool(d)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -10,7 +10,7 @@ and the keys it accepts. Our own files will carry a table of their own wording m
 
     CLASSES        message classes: (name, origin, pattern, keys, what it means)
     NON_MESSAGES   screen rows that are not messages: (kind, pattern)
-    classify(row)  -> ("message", name, match) | ("other", kind, match) | None
+    classify(row[, wording])  -> ("message", name, match) | ("other", kind, match) | None
 
 Patterns match a row with surrounding blanks and a trailing cursor mark removed. A message the CF-3300 wraps at its
 29-column line width is matched by the checker on the joined rows (tools/message_catalogue.py).
@@ -114,8 +114,21 @@ def clean(row):
     return t
 
 
-def classify(row):
+_WCACHE = {}
+
+
+def classify(row, wording=None):
+    """`wording`: a subject's own wording, {class: pattern}, tried before the references' patterns -- so our files
+    may word a message their own way and still be judged by its class"""
     t = clean(row)
+    if wording:
+        key = id(wording)
+        if key not in _WCACHE:
+            _WCACHE[key] = [(n, re.compile(r"(?:" + p + r")$")) for n, p in wording.items()]
+        for n, rx in _WCACHE[key]:
+            m = rx.match(t)
+            if m:
+                return ("message", n, m)
     if not t:
         return ("other", "blank", None)
     if t in OVERWRITTEN:

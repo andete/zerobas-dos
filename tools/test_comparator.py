@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Joost Yervante Damad
+# SPDX-License-Identifier: BSD-2-Clause
+"""test_comparator -- tools/compare_recorded.py judged on mutations of a recorded answer, no emulator.
+
+Each case mutates the CF-3300's answer to cmd_copy (tests/recorded/cmd_copy.json) as a subject might differ, and
+states what the comparator must say: AGREE where only presentation changed (wording mapped to its class, a line
+split, DIR's time column, a file under test), DIFFER where information or an effect changed. Every case first checks
+that its mutation really changed something, so a mutation that matches nothing cannot pass by accident.
+
+    python3 tools/test_comparator.py
+"""
+import copy
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+sys.path.insert(0, os.path.join(ROOT, "probes", "lib"))
+import compare_recorded as C  # noqa: E402
+
+REF = json.load(open(os.path.join(ROOT, "tests", "recorded", "cmd_copy.json")))["machines"]["CF"]
+
+
+def rows_map(ans, fn):
+    """apply fn to every screen (a list of rows) of an answer copy; returns (copy, changed?)"""
+    sub = copy.deepcopy(ans)
+    changed = False
+    for st in sub["steps"]:
+        new = fn(st["screen"])
+        if new != st["screen"]:
+            changed = True
+            st["screen"] = new
+    return sub, changed
+
+
+def replace_rows(old, new):
+    return lambda rows: [r.replace(old, new) for r in rows]
+
+
+def join_count(rows):
+    """DIR's count and free bytes on one line, as a wider screen shows them"""
+    out, i = [], 0
+    while i < len(rows):
+        if re.fullmatch(r"\s*\d+ files?", rows[i]) and i + 1 < len(rows) and re.fullmatch(r"\s*\d+ bytes free\s*", rows[i + 1]):
+            out.append(rows[i].rstrip() + "   " + rows[i + 1].strip())
+            i += 2
+        else:
+            out.append(rows[i])
+            i += 1
+    return out
+
+
+def add_time(rows):
+    return [r + "  8:57p" if re.fullmatch(r"\s*[A-Z0-9]{1,8} +[A-Z0-9]{0,3} +\d+ \d\d-\d\d-\d\d", r) else r for r in rows]
+
+
+def disk_map(ans, fn):
+    sub = copy.deepcopy(ans)
+    before = json.dumps(sub["disk"])
+    sub["disk"] = [fn(dict(e)) for e in sub["disk"]]
+    return sub, json.dumps(sub["disk"]) != before
+
+
+def case_cases():
+    w = {"FILE_NOT_FOUND": r"No such file"}
+    yield "A1 the reference against itself", (copy.deepcopy(REF), True), None, True
+    yield "A2 File not found reworded, the wording mapped to its class", rows_map(REF, replace_rows("File not found", "No such file")), w, True
+    yield "A3 DIR's count and free bytes on one line", rows_map(REF, join_count), None, True
+    yield "A4 a time column on DIR's rows", rows_map(REF, add_time), None, True
+    yield "A5 MSXDOS.SYS's hash changed (a file under test)", disk_map(REF, lambda e: dict(e, sha256="0" * 64) if e["name"] == "MSXDOS.SYS" else e), None, True
+    yield "D1 a size in a DIR listing changed", rows_map(REF, lambda rows: [re.sub(r"^(\s*C2\s+TXT\s+)(\d+)", lambda m: m.group(1) + str(int(m.group(2)) + 1), r) for r in rows]), None, False
+    yield "D2 File not found turned into Bad command or file name", rows_map(REF, replace_rows("File not found", "Bad command or file name")), None, False
+    yield "D3 a file's date on disk changed", disk_map(REF, lambda e: dict(e, date=e["date"] ^ 1) if e["name"] == "C1.TXT" else e), None, False
+    yield "D4 a line of a file's contents shown changed", rows_map(REF, lambda rows: [("  HELL0" if r.strip() == "HELLO" else r) for r in rows]), None, False
+    yield "D5 the reworded message without its wording table", rows_map(REF, replace_rows("File not found", "No such file")), None, False
+
+
+def main():
+    bad = 0
+    for name, (sub, changed), wording, agree in case_cases():
+        if not changed:
+            print(f"FAIL  {name}: the mutation changed nothing")
+            bad += 1
+            continue
+        d = C.compare(REF, sub, "CF", wording)
+        ok = (not d) == agree
+        bad += not ok
+        print(f"{'PASS' if ok else 'FAIL'}  {name}: {'AGREE' if not d else f'{len(d)} difference(s), first: {d[0][0]} {d[0][2][:70]}'}")
+    print(f"\n{'ALL PASS' if not bad else f'{bad} FAILED'}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -6,11 +6,11 @@
 PYTHON ?= python3
 PASMO ?= pasmo
 
-.PHONY: all check temp-root-check todo-check doc-links msg-catalogue capture-check capture-test capture-live transplant-selftest
+.PHONY: all check temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test capture-live transplant-selftest
 
 all: check
 
-check: temp-root-check todo-check doc-links msg-catalogue capture-check capture-test
+check: temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test
 
 temp-root-check:
 	$(PYTHON) -u tools/check_temp_root.py
@@ -22,6 +22,11 @@ todo-check:
 # control row that must be caught
 msg-catalogue:
 	$(PYTHON) -u tools/message_catalogue.py
+
+# the comparator (tools/compare_recorded.py) on mutations of a recorded answer: presentation must agree, information
+# and effects must differ
+comparator-test:
+	$(PYTHON) -u tools/test_comparator.py
 
 # every relative link in the docs points at a file that exists
 doc-links:

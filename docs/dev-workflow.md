@@ -71,9 +71,14 @@ have lasting value"):
   it takes, an edge case -- and waits on markers (`P:`, `U:`), never on time. Exploratory runs stay in
   `scratchpad/` as evidence; they are not tests.
 - **How our code will be compared.** Our files run as the subject, never replayed; the reference side comes from
-  the recorded answers, so no reference ROM and no Microsoft file is needed. The comparison follows the exactness
-  levels of [spec-plan.md](spec-plan.md) (input and effects exact, information exact in content, presentation free),
-  not screen equality -- it needs the message catalogue (completeness map C12).
+  the recorded answers, so no reference ROM and no Microsoft file is needed. [compare_recorded.py](../tools/compare_recorded.py)
+  judges a subject's answer by the exactness levels of [spec-plan.md](spec-plan.md), not by equal screens: the disk
+  afterwards exact (MSXDOS.SYS and COMMAND.COM excepted); per step, the information items it showed -- message classes
+  from the catalogue ([messages.md](command/messages.md)) with their arguments, DIR's files / order / sizes / dates /
+  count / free bytes, file contents, the current drive -- exact; wording, layout, wrapping, DIR's time column free.
+  Our files give their own wording to the catalogue as a table mapped onto its classes. Its controls
+  ([test_comparator.py](../tools/test_comparator.py), in `make check`) mutate a recorded answer: presentation changes
+  must agree, information and effect changes must differ.
 - **Three runs.** On commit: `make check` (seconds). On push: GitHub CI ([ci.yml](../.github/workflows/ci.yml)) runs
   `make check`; it will replay the recorded answers against our files on C-BIOS 0.34's disk machine (all open source)
   once they exist. By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
