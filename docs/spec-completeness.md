@@ -54,7 +54,7 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | C9 | the checksum registration (`$D613`-`$D618`) and its re-entry point | M | phase0-surface D |
 | C10 | DIR's date format per machine | M (`$F30E`: 0 YMD, 1 MDY, 2 DMY; the time column and the one-line count follow the line width, not a clock: [DIR.md](command/DIR.md)) | cmd_width |
 | C11 | device names (CON, PRN, LST, NUL, AUX) in COPY / TYPE | M (PRN / LST wait for a printer, AUX at once, NUL as source writes no file: [COPY.md](command/COPY.md)) | `runs/cmd_more.txt` |
-| C12 | messages: one class per situation | open | the message catalogue, built from all of the above |
+| C12 | messages: one class per situation | M (33 classes with origin and keys, every recorded screen row classified, checked by `make check` with a control: [messages.md](command/messages.md)) | `tools/message_catalogue.py`, `probes/lib/messages.py` |
 
 ## Both, across machines
 

@@ -24,6 +24,7 @@ MSXDOS.SYS 1.03, or cited from the MSX2 Technical Handbook (ch.3); open points a
 | [TYPE](TYPE.md) | DRAFT 2 |
 | [VERIFY](VERIFY.md) | DRAFT 2 |
 | [BASIC](BASIC.md) | DRAFT 1 |
+| [Messages](messages.md): the catalogue of message classes (C12) | DRAFT 1 |
 | [FORMAT](FORMAT.md) | DRAFT 1 |
 
 Every script ran on three machines: the National CF-3300 (MSX1, date format 0, 32 columns at start), the Philips

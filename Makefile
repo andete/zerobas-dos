@@ -6,17 +6,22 @@
 PYTHON ?= python3
 PASMO ?= pasmo
 
-.PHONY: all check temp-root-check todo-check doc-links capture-check capture-test capture-live transplant-selftest
+.PHONY: all check temp-root-check todo-check doc-links msg-catalogue capture-check capture-test capture-live transplant-selftest
 
 all: check
 
-check: temp-root-check todo-check doc-links capture-check capture-test
+check: temp-root-check todo-check doc-links msg-catalogue capture-check capture-test
 
 temp-root-check:
 	$(PYTHON) -u tools/check_temp_root.py
 
 todo-check:
 	$(PYTHON) -u tools/todo_items.py --check
+
+# every row of every recorded reference screen is a catalogued message class or a named non-message (C12), with a
+# control row that must be caught
+msg-catalogue:
+	$(PYTHON) -u tools/message_catalogue.py
 
 # every relative link in the docs points at a file that exists
 doc-links:
