@@ -46,12 +46,12 @@ One file per item, as in zerobas: `todo/open/<id>.md`, a stub line in [TODO.md](
 | --- | --- |
 | Primary MSX1 + its own disk ROM | `National_CF-3300` |
 | Second MSX1 disk reference | `Philips_VG_8020` with `-ext Philips_NMS_1200` |
-| zerobas's disk ROM | `C-BIOS_MSX1_EU_REPACK_DISK`, built by zerobas `make repack-machine` at the tag in [pins/zerobas.pin](../pins/zerobas.pin) |
+| zerobas's disk ROM | machines of our own at the tag in [pins/zerobas.pin](../pins/zerobas.pin): `ZBDOS_<commit>` ([zb_machine.py](../probes/dos/zb_machine.py), zerobas's machine) and `CBDOS_v0_34` ([cbios_machine.py](../probes/dos/cbios_machine.py), C-BIOS's release disk machine, the same disk ROM); never zerobas's live `C-BIOS_MSX1_EU_REPACK_DISK`, which its builds rewrite |
 | MSX2 | openMSX's MSX2 machines, as in zerobas (to be chosen in Phase 0) |
 
 ## Copied tooling
 
-These came from zerobas at the commit named in [pins/zerobas.pin](../pins/zerobas.pin) and are adapted as they are
+These came from zerobas at commit `7a5c56c5` (tag `cbios-disk-rom-1`, the first pin) and are adapted as they are
 first used: `probes/lib/` (omsx_preflight, probe_tmp, probe_refcache), `probes/dos/` (the DOS session harness,
 `fat12_add`, the file-write probe), and `tools/` (gate_wt, todo_items, todo_inventory, check_todo_citations,
 spec_rules, spec_live, check_temp_root, make_dos_boot_disk, openmsx_paths, docs_tier). Until a tool is adapted it

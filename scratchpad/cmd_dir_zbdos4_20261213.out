@@ -1,0 +1,554 @@
+
+===== ZB
+-- step 0: 'T:DIR T1.TXT'  (t=20.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 1984-01-01
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- step 1: 'T:DIR /W'  (t=31.0 s)
+   |  SPLIT2   ASM    SPLIT2   COM
+   |  SPLIT3   ASM    SPLIT3   COM
+   |  SPLIT4   ASM    SPLIT4   COM
+   |  T1       TXT    T2       TXT
+   |  B1       DAT    README   TXT
+   |  TEST     BAS    MOD      BAS
+   |  MUS      BAS    SCR0     BAS
+   |  RYTHM    BAS    SIMPLE   BAS
+   |        44 files   372736 bytes free
+   |  A>
+-- step 2: 'T:DIR *.TXT'  (t=34.0 s)
+   |  MUS      BAS    SCR0     BAS
+   |  RYTHM    BAS    SIMPLE   BAS
+   |        44 files   372736 bytes free
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000 03-04-14  8:57p
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |  README   TXT     687 99-08-16  2:01p
+   |         4 files   372736 bytes free
+   |  A>
+-- step 3: 'T:DIR T1'  (t=36.3 s)
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000 03-04-14  8:57p
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |  README   TXT     687 99-08-16  2:01p
+   |         4 files   372736 bytes free
+   |  A>DIR T1
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- step 4: 'T:DIR .TXT'  (t=39.5 s)
+   |  A>DIR T1
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>DIR .TXT
+   |  SDR      TXT    3000 03-04-14  8:57p
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |  README   TXT     687 99-08-16  2:01p
+   |         4 files   372736 bytes free
+   |  A>
+-- step 5: 'T:DIR A:T?.TXT'  (t=42.5 s)
+   |  SDR      TXT    3000 03-04-14  8:57p
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |  README   TXT     687 99-08-16  2:01p
+   |         4 files   372736 bytes free
+   |  A>DIR A:T?.TXT
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |         2 files   372736 bytes free
+   |  A>
+-- step 6: 'T:DIR NOSUCH.XYZ'  (t=45.5 s)
+   |  T2       TXT       9
+   |  README   TXT     687 99-08-16  2:01p
+   |         4 files   372736 bytes free
+   |  A>DIR A:T?.TXT
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |         2 files   372736 bytes free
+   |  A>DIR NOSUCH.XYZ
+   |  File not found
+   |  A>
+-- step 7: 'T:DIR T*.TXT /W'  (t=48.5 s)
+   |  A>DIR A:T?.TXT
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |         2 files   372736 bytes free
+   |  A>DIR NOSUCH.XYZ
+   |  File not found
+   |  A>DIR T*.TXT /W
+   |  T1       TXT    T2       TXT
+   |         2 files   372736 bytes free
+   |  A>
+-- step 8: 'T:DIR T1.TXT /P'  (t=51.0 s)
+   |         2 files   372736 bytes free
+   |  A>DIR NOSUCH.XYZ
+   |  File not found
+   |  A>DIR T*.TXT /W
+   |  T1       TXT    T2       TXT
+   |         2 files   372736 bytes free
+   |  A>DIR T1.TXT /P
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- step 9: 'Q:DIR /P'  (t=58.5 s)
+   |  NAME     ASC    2554 02-12-16  9:54p
+   |  BUNSDUMP ASC    2701 02-12-16 10:08p
+   |  MSXBUNSE ROM   32768 02-12-17  8:09p
+   |  MSXBUDIC ROM  131072 02-12-17  8:10p
+   |  LINES    BAS     118 03-03-25 10:59p
+   |  L        BAS     130 03-03-25 11:40p
+   |  SPRITES1 BAS     141 03-04-10  6:49p
+   |  SPRITES2 BAS     156 03-04-10  6:52p
+   |  SCROLL   BAS     146 03-04-12  2:17p
+   |  Strike a key when ready
+-- step 10: 'K:x'  (t=58.8 s)
+   |  NAME     ASC    2554 02-12-16  9:54p
+   |  BUNSDUMP ASC    2701 02-12-16 10:08p
+   |  MSXBUNSE ROM   32768 02-12-17  8:09p
+   |  MSXBUDIC ROM  131072 02-12-17  8:10p
+   |  LINES    BAS     118 03-03-25 10:59p
+   |  L        BAS     130 03-03-25 11:40p
+   |  SPRITES1 BAS     141 03-04-10  6:49p
+   |  SPRITES2 BAS     156 03-04-10  6:52p
+   |  SCROLL   BAS     146 03-04-12  2:17p
+   |  Strike a key when ready x
+-- step 11: 'S:'  (t=65.6 s)
+   |  B1       DAT       5
+   |  README   TXT     687 99-08-16  2:01p
+   |  TEST     BAS    1793 02-01-25  9:58p
+   |  MOD      BAS    1793 02-01-25  9:58p
+   |  MUS      BAS    1793 02-01-25  9:58p
+   |  SCR0     BAS      51 02-03-22 12:14a
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>
+-- step 12: 'K:\\x03'  (t=65.9 s)
+   |  README   TXT     687 99-08-16  2:01p
+   |  TEST     BAS    1793 02-01-25  9:58p
+   |  MOD      BAS    1793 02-01-25  9:58p
+   |  MUS      BAS    1793 02-01-25  9:58p
+   |  SCR0     BAS      51 02-03-22 12:14a
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>
+-- step 13: 'P:'  (t=66.6 s)
+   |  README   TXT     687 99-08-16  2:01p
+   |  TEST     BAS    1793 02-01-25  9:58p
+   |  MOD      BAS    1793 02-01-25  9:58p
+   |  MUS      BAS    1793 02-01-25  9:58p
+   |  SCR0     BAS      51 02-03-22 12:14a
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>
+-- step 14: 'Q:DIR B:T1.TXT'  (t=69.9 s)
+   |  MOD      BAS    1793 02-01-25  9:58p
+   |  MUS      BAS    1793 02-01-25  9:58p
+   |  SCR0     BAS      51 02-03-22 12:14a
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>DIR B:T1.TXT
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+-- step 15: 'K:x'  (t=70.2 s)
+   |  MOD      BAS    1793 02-01-25  9:58p
+   |  MUS      BAS    1793 02-01-25  9:58p
+   |  SCR0     BAS      51 02-03-22 12:14a
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>DIR B:T1.TXT
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+-- step 16: 'P:'  (t=71.7 s)
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>DIR B:T1.TXT
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- step 17: 'Q:DIR T1.TXT'  (t=74.7 s)
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>DIR B:T1.TXT
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>DIR T1.TXT
+   |  Insert diskette for drive A:
+   |  and strike a key when ready
+-- step 18: 'K:x'  (t=75.0 s)
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>DIR B:T1.TXT
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>DIR T1.TXT
+   |  Insert diskette for drive A:
+   |  and strike a key when ready
+-- step 19: 'P:'  (t=76.2 s)
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>DIR T1.TXT
+   |  Insert diskette for drive A:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- step 19: 'P:'  (t=77.0 s)
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>DIR T1.TXT
+   |  Insert diskette for drive A:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT           15 date=0000 time=0000 attr=20 sha=12af4050415a bytes=b'HELLO\r\nWORLD\r\n\x1a'
+   T2.TXT            9 date=0000 time=0000 attr=20 sha=46c2fdd00512 bytes=b'SECOND\r\n\x1a'
+   B1.DAT            5 date=0000 time=0000 attr=20 sha=aec94494529f bytes=b'AB\x1aCD'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== CB
+-- step 0: 'T:DIR T1.TXT'  (t=20.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 1984-01-01
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- step 1: 'T:DIR /W'  (t=31.3 s)
+   |  SPLIT2   ASM    SPLIT2   COM
+   |  SPLIT3   ASM    SPLIT3   COM
+   |  SPLIT4   ASM    SPLIT4   COM
+   |  T1       TXT    T2       TXT
+   |  B1       DAT    README   TXT
+   |  TEST     BAS    MOD      BAS
+   |  MUS      BAS    SCR0     BAS
+   |  RYTHM    BAS    SIMPLE   BAS
+   |        44 files   372736 bytes free
+   |  A>
+-- step 2: 'T:DIR *.TXT'  (t=34.5 s)
+   |  MUS      BAS    SCR0     BAS
+   |  RYTHM    BAS    SIMPLE   BAS
+   |        44 files   372736 bytes free
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000 03-04-14  8:57p
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |  README   TXT     687 99-08-16  2:01p
+   |         4 files   372736 bytes free
+   |  A>
+-- step 3: 'T:DIR T1'  (t=36.8 s)
+   |  A>DIR *.TXT
+   |  SDR      TXT    3000 03-04-14  8:57p
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |  README   TXT     687 99-08-16  2:01p
+   |         4 files   372736 bytes free
+   |  A>DIR T1
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- step 4: 'T:DIR .TXT'  (t=40.0 s)
+   |  A>DIR T1
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>DIR .TXT
+   |  SDR      TXT    3000 03-04-14  8:57p
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |  README   TXT     687 99-08-16  2:01p
+   |         4 files   372736 bytes free
+   |  A>
+-- step 5: 'T:DIR A:T?.TXT'  (t=43.0 s)
+   |  SDR      TXT    3000 03-04-14  8:57p
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |  README   TXT     687 99-08-16  2:01p
+   |         4 files   372736 bytes free
+   |  A>DIR A:T?.TXT
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |         2 files   372736 bytes free
+   |  A>
+-- step 6: 'T:DIR NOSUCH.XYZ'  (t=45.8 s)
+   |  T2       TXT       9
+   |  README   TXT     687 99-08-16  2:01p
+   |         4 files   372736 bytes free
+   |  A>DIR A:T?.TXT
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |         2 files   372736 bytes free
+   |  A>DIR NOSUCH.XYZ
+   |  File not found
+   |  A>
+-- step 7: 'T:DIR T*.TXT /W'  (t=49.0 s)
+   |  A>DIR A:T?.TXT
+   |  T1       TXT      15
+   |  T2       TXT       9
+   |         2 files   372736 bytes free
+   |  A>DIR NOSUCH.XYZ
+   |  File not found
+   |  A>DIR T*.TXT /W
+   |  T1       TXT    T2       TXT
+   |         2 files   372736 bytes free
+   |  A>
+-- step 8: 'T:DIR T1.TXT /P'  (t=51.5 s)
+   |         2 files   372736 bytes free
+   |  A>DIR NOSUCH.XYZ
+   |  File not found
+   |  A>DIR T*.TXT /W
+   |  T1       TXT    T2       TXT
+   |         2 files   372736 bytes free
+   |  A>DIR T1.TXT /P
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- step 9: 'Q:DIR /P'  (t=59.0 s)
+   |  NAME     ASC    2554 02-12-16  9:54p
+   |  BUNSDUMP ASC    2701 02-12-16 10:08p
+   |  MSXBUNSE ROM   32768 02-12-17  8:09p
+   |  MSXBUDIC ROM  131072 02-12-17  8:10p
+   |  LINES    BAS     118 03-03-25 10:59p
+   |  L        BAS     130 03-03-25 11:40p
+   |  SPRITES1 BAS     141 03-04-10  6:49p
+   |  SPRITES2 BAS     156 03-04-10  6:52p
+   |  SCROLL   BAS     146 03-04-12  2:17p
+   |  Strike a key when ready
+-- step 10: 'K:x'  (t=59.3 s)
+   |  NAME     ASC    2554 02-12-16  9:54p
+   |  BUNSDUMP ASC    2701 02-12-16 10:08p
+   |  MSXBUNSE ROM   32768 02-12-17  8:09p
+   |  MSXBUDIC ROM  131072 02-12-17  8:10p
+   |  LINES    BAS     118 03-03-25 10:59p
+   |  L        BAS     130 03-03-25 11:40p
+   |  SPRITES1 BAS     141 03-04-10  6:49p
+   |  SPRITES2 BAS     156 03-04-10  6:52p
+   |  SCROLL   BAS     146 03-04-12  2:17p
+   |  Strike a key when ready x
+-- step 11: 'S:'  (t=66.1 s)
+   |  B1       DAT       5
+   |  README   TXT     687 99-08-16  2:01p
+   |  TEST     BAS    1793 02-01-25  9:58p
+   |  MOD      BAS    1793 02-01-25  9:58p
+   |  MUS      BAS    1793 02-01-25  9:58p
+   |  SCR0     BAS      51 02-03-22 12:14a
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>
+-- step 12: 'K:\\x03'  (t=66.4 s)
+   |  README   TXT     687 99-08-16  2:01p
+   |  TEST     BAS    1793 02-01-25  9:58p
+   |  MOD      BAS    1793 02-01-25  9:58p
+   |  MUS      BAS    1793 02-01-25  9:58p
+   |  SCR0     BAS      51 02-03-22 12:14a
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>
+-- step 13: 'P:'  (t=67.1 s)
+   |  README   TXT     687 99-08-16  2:01p
+   |  TEST     BAS    1793 02-01-25  9:58p
+   |  MOD      BAS    1793 02-01-25  9:58p
+   |  MUS      BAS    1793 02-01-25  9:58p
+   |  SCR0     BAS      51 02-03-22 12:14a
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>
+-- step 14: 'Q:DIR B:T1.TXT'  (t=70.4 s)
+   |  MOD      BAS    1793 02-01-25  9:58p
+   |  MUS      BAS    1793 02-01-25  9:58p
+   |  SCR0     BAS      51 02-03-22 12:14a
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>DIR B:T1.TXT
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+-- step 15: 'K:x'  (t=70.7 s)
+   |  MOD      BAS    1793 02-01-25  9:58p
+   |  MUS      BAS    1793 02-01-25  9:58p
+   |  SCR0     BAS      51 02-03-22 12:14a
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>DIR B:T1.TXT
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+-- step 16: 'P:'  (t=72.2 s)
+   |  RYTHM    BAS    1799 02-03-25  6:03p
+   |  SIMPLE   BAS     104 02-04-11  4:17p
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>DIR B:T1.TXT
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- step 17: 'Q:DIR T1.TXT'  (t=75.2 s)
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>DIR B:T1.TXT
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>DIR T1.TXT
+   |  Insert diskette for drive A:
+   |  and strike a key when ready
+-- step 18: 'K:x'  (t=75.5 s)
+   |        44 files   372736 bytes free
+   |  A>^C
+   |  A>DIR B:T1.TXT
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>DIR T1.TXT
+   |  Insert diskette for drive A:
+   |  and strike a key when ready
+-- step 19: 'P:'  (t=76.7 s)
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>DIR T1.TXT
+   |  Insert diskette for drive A:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- step 19: 'P:'  (t=77.5 s)
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>DIR T1.TXT
+   |  Insert diskette for drive A:
+   |  and strike a key when ready
+   |  T1       TXT      15
+   |         1 file   372736 bytes free
+   |  A>
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT           15 date=0000 time=0000 attr=20 sha=12af4050415a bytes=b'HELLO\r\nWORLD\r\n\x1a'
+   T2.TXT            9 date=0000 time=0000 attr=20 sha=46c2fdd00512 bytes=b'SECOND\r\n\x1a'
+   B1.DAT            5 date=0000 time=0000 attr=20 sha=aec94494529f bytes=b'AB\x1aCD'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c

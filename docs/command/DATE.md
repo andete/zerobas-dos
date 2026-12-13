@@ -14,16 +14,19 @@ SPDX-License-Identifier: BSD-2-Clause
 | case | what happens | |
 | --- | --- | --- |
 | `DATE` | "Current date is" + weekday + date, then "Enter new date:"; Enter alone keeps the date | `[M]` |
-| the date shown, format 0 (CF-3300) | `Sun 84-01-01` (YY-MM-DD, two-digit year, zero-padded) | `[M]` |
-| the date shown, format 1 (VG-8020 + HBD-F1, NMS 8250) | `Sun  1-01-1984`, `Thu 12-03-2026` (MM-DD-YYYY: four-digit year, month space-padded) | `[M]` |
+| the date shown, format 0 (CF-3300) | `Sun 84-01-01` at the power-on width (29), `Sun 1984-01-01` from width 30 up (YY-MM-DD, zero-padded) | `[M]` |
+| the date shown, format 1 (VG-8020 + HBD-F1, NMS 8250) | `Sun  1-01-1984`, `Thu 12-03-2026` (MM-DD-YY, month space-padded; four-digit year at their widths) | `[M]` |
 | `DATE 85-02-03`, format 0 | sets it: the next `DATE` shows "Sun 85-02-03" (the weekday computed) | `[M]` |
 | `DATE 2-3-85`, format 1 | sets it (back at the prompt) | `[M]` |
 | `DATE 2-3-85` on format 0, `DATE 85-02-03` on format 1, `DATE 13-13-13` | "Invalid date" and "Enter new date:" again; Enter keeps the old date | `[M]` |
 | NMS 8250 (clock) | `DATE` shows the clock's date (the host's date under openMSX) | `[M]` |
 
 The input's order follows the machine's date format (`$F30E`): YY-MM-DD on the CF-3300, MM-DD-YY on the two Philips
-machines. The Handbook's `<month>-<day>-<year>` example is format 1's order, refused on the CF-3300 `[M]` `[P]`. The
-shown year has two digits in format 0 and four in format 1 `[M]`. A machine with a clock skips the date prompt at a cold
+machines. The Handbook's `<month>-<day>-<year>` example is format 1's order, refused on the CF-3300 `[M]` `[P]`. **The
+shown year's digits follow the line width (LINLEN), not the date format**: two digits at width 29 or less, four from
+30 up -- the CF-3300 shows `84-01-01` at its power-on width 29 and `1984-01-01` after `MODE 30` / `31` / `32` / `40`,
+`84-01-01` again after `MODE 29`; the machines that start wider show four digits throughout `[M [cmd_datewidth_20261213.out](../../scratchpad/cmd_datewidth_20261213.out), [cmd_datewidth2_20261213.out](../../scratchpad/cmd_datewidth2_20261213.out)]`. (Corrected
+2026-12-13: this page first tied the digits to the date format.) A machine with a clock skips the date prompt at a cold
 start ([command-line.md](command-line.md)) `[M]`. The date stamps files written afterwards
 ([COPY.md](COPY.md)).
 

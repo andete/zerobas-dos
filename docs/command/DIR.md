@@ -47,7 +47,7 @@ bytes were the same on all three machines `[M]`.
 | 36 and up (36-40 measured) | name, extension, size, date, **time** (`h:mm` + `a`/`p`, e.g. ` 8:57p`) | one line | `[M]` |
 
 The same widths gave the same layout on all three machines. The machines differ only in the width they start at:
-the CF-3300 starts at 32 (no time column, split count line), the VG-8020 + HBD-F1 and the NMS 8250 at 36 or more `[M]`
+the CF-3300 starts at 29 (its 32-cell screen with the BIOS's margin; no time column, split count line -- `MODE 32` sets 32, which lays out the same), the VG-8020 + HBD-F1 and the NMS 8250 at 36 or more `[M]` (corrected 2026-12-13)
 (the exact start width is the machine's, not COMMAND.COM's `[P]`).
 
 The date's form follows `$F30E` (0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY; [phase0-surface.md](../phase0-surface.md)):

@@ -1,0 +1,21 @@
+# C5 DATE: the shown year's digits against the line width, CF-3300 (prediction: 2 digits at 29, 4 from 32)
+T:MODE 29
+Q:DATE
+K:\r
+P:
+T:MODE 30
+Q:DATE
+K:\r
+P:
+T:MODE 31
+Q:DATE
+K:\r
+P:
+T:MODE 32
+Q:DATE
+K:\r
+P:
+T:MODE 29
+Q:DATE
+K:\r
+P:

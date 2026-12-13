@@ -1,0 +1,16 @@
+# C5 DATE: does the shown year's digit count follow the date format or the screen width? (prediction: the width)
+Q:DATE
+K:\r
+P:
+T:MODE 40
+Q:DATE
+K:\r
+P:
+T:MODE 32
+Q:DATE
+K:\r
+P:
+T:MODE 36
+Q:DATE
+K:\r
+P:

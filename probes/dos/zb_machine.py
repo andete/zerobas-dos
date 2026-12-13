@@ -8,9 +8,11 @@ slice, so a run against it can meet any build. This clones zerobas at COMMIT int
 from the local zerobas repository; its working tree is never touched), builds the three ROMs there, takes the
 installer's own config (--dry-run), and writes it as machine ZBDOS_<commit> with copies of the ROMs beside it.
 
-    python3 -u probes/dos/zb_machine.py 91afb407d       # prints the machine name
+    python3 -u probes/dos/zb_machine.py 91afb407d          # prints the machine name
+    python3 -u probes/dos/zb_machine.py cbios-disk-rom-4   # a tag: the machine is named after its commit
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -34,7 +36,7 @@ def run(cmd, cwd, timeout=600):
 
 def main():
     commit = sys.argv[1] if len(sys.argv) > 1 else "origin/main"
-    full = run(["git", "rev-parse", commit], ZEROBAS).strip()
+    full = run(["git", "rev-parse", commit + "^{commit}"], ZEROBAS).strip()   # a tag names its commit, not itself
     pushed = run(["git", "branch", "-r", "--contains", full], ZEROBAS).strip()
     if not pushed:
         raise SystemExit(f"{full} is not on any remote branch: not a pushed commit")
@@ -61,8 +63,17 @@ def main():
     for c in copies:
         if c not in cfg:
             raise SystemExit(f"the config does not name {c}")
-    if os.path.join(clone, "build") in cfg:
-        raise SystemExit("the config still names the clone's build directory")
+    # any other file the config names inside the clone (from cbios-disk-rom-4 on: the repacked logo ROM) is copied
+    # beside the ROMs and the config pointed at the copy, so the machine never depends on the clone
+    real = os.path.realpath(clone)                 # macOS: /tmp is /private/tmp, and the config may say either
+    for m in sorted(set(re.findall(r"<filename>([^<]+)</filename>", cfg))):
+        if os.path.realpath(m).startswith(real + os.sep):
+            dst = os.path.join(romdir, os.path.basename(m))
+            shutil.copy(m, dst)
+            cfg = cfg.replace(m, dst)
+    if clone in cfg or real in cfg:
+        where = [l.strip()[:160] for l in cfg.splitlines() if clone in l or real in l]
+        raise SystemExit("the config still names the clone:\n  " + "\n  ".join(where))
     open(os.path.join(mdir, name + ".xml"), "w").write(cfg)
     print(f"machine {name}: zerobas {full} (on {pushed.split()[0]}), ROMs in {romdir}")
     return 0

@@ -30,7 +30,7 @@ from absbridge_probe import replace_file  # noqa: E402
 
 INPLACE = False
 
-MACHINES = dict(MACHINES, ZB=["-machine", "C-BIOS_MSX1_EU_REPACK_DISK"])
+MACHINES = dict(MACHINES)                         # ZB, CB: pinned machines (absbuf_probe.MACHINES)
 
 
 def delete_file(img, name):

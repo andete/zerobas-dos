@@ -1,3 +1,5 @@
-# zerobas, the disk ROM we test against (machine C-BIOS_MSX1_EU_REPACK_DISK, built by zerobas `make repack-machine`).
+# zerobas, the disk ROM we test against: tag cbios-disk-rom-4 (= C-BIOS 0.34's cbios_disk.rom, byte for byte).
+# Machines of our own, never zerobas's live build: ZBDOS_<commit> from probes/dos/zb_machine.py <tag>, and C-BIOS's
+# release disk machine CBDOS_v0_34 from probes/dos/cbios_machine.py v0.34 (probes/dos/absbuf_probe.py keys ZB / CB).
 # tag      commit
-cbios-disk-rom-1 7a5c56c5e32d17133bdae364ef769649542b2c71
+cbios-disk-rom-4 8e3c68c95dba87507a98e9023fae9e198169fd6c
