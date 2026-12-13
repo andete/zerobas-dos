@@ -19,8 +19,14 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 The screen's last rows are printed after every step, then the disk's directory (bytes only for files of ours);
 --rows N shows N rows.
 
+Recorded reference answers (D-P0BASELINE, after zerobas's D-TESTSTRATEGY): --record FILE writes each machine's
+answer -- every step's whole screen, the disk afterwards -- into FILE (tests/recorded/<script>.json), keyed by the
+script's own lines; --verify FILE runs live and reports per machine AGREE, or DIFFERS with the first difference,
+and exits 1 on any difference or missing entry. Microsoft's files appear only as hashes, as everywhere.
+
     python3 -u probes/dos/session_probe.py CF --steps "T:VER" "K:\\x03"
 """
+import json
 import os
 import signal
 import subprocess
@@ -61,7 +67,17 @@ def set_attr(img, name, attr):
     raise SystemExit(f"{name} not on the image")
 
 
-def build(steps, out, dsk):
+# Machines with a clock chip (RP5C01, ports B4h / B5h: register select / data). Their clock takes the host's time at
+# power-on, so no two runs agree; the harness sets a fixed time instead, at 0.1 s, before the BIOS and DOS read it,
+# through the chip's own ports as a program would: block 0 with the timer stopped (mode register 0Dh = 0), the
+# digits of 2026-12-01 10:00:00 (registers 0-0Ch: seconds, minutes, hours, weekday, day, month, year - 1980; units
+# then tens), then the timer started (0Dh = 08h). openMSX advances it with emulated time from there.
+CLOCKED = {"M2"}
+CLOCK_TCL = ("proc setclock {} { foreach {r v} {13 0  0 0 1 0  2 0 3 0  4 0 5 1  6 2  7 1 8 0  9 2 10 1  11 6 12 4  13 8} "
+             "{ debug write ioports 0xB4 $r; debug write ioports 0xB5 $v } }\nafter time 0.1 setclock")
+
+
+def build(steps, out, dsk, clock=False):
     """A Tcl state machine: each step acts, then waits -- T: / P: until the A> prompt, Q: / S: until the screen has not changed for 2 s
     (60 s at most), K: and D: 0.3 s, W: the given time -- then the screen is saved and the next step starts."""
     acts = []
@@ -89,7 +105,7 @@ def build(steps, out, dsk):
         else:
             raise SystemExit(f"unknown step {st!r}")
     return "\n".join([
-        "set throttle off", DC.tcl_prelude(),
+        "set throttle off", CLOCK_TCL if clock else "", DC.tcl_prelude(),
         f"proc shot {{tag}} {{ set f [open {{{out}}} a]; puts $f \"STEP $tag T [format %.1f [machine_info time]] SCREEN [cap::screen]\"; close $f }}",
         "set ::acts [list " + " ".join("[list %s %s]" % ("{" + a + "}", w) for a, w in acts) + "]",
         "set ::i -1; set ::last {}; set ::same 0; set ::waited 0; set ::final 0",
@@ -132,9 +148,53 @@ def build(steps, out, dsk):
         "after time 900 exit", ""])
 
 
+def answer(key, steps, out, dc, blank_entries):
+    """one machine's recorded answer: per step its text and whole screen, then the disk afterwards"""
+    rec = {"machine": MACHINES[key][1], "steps": [], "disk": [
+        {"name": e["name"], "size": e["size"], "date": e["date"], "time": e["time"], "attr": e["attr"],
+         "sha256": e["sha256"]} for e in dc["entries"]]}
+    for l in open(out).read().splitlines() if os.path.exists(out) else []:
+        if l.startswith("STEP"):
+            head = l.split(" SCREEN ", 1)[0].split()
+            rows = screen_text(l.split(" SCREEN ", 1)[1])
+            while rows and not rows[-1].strip():
+                rows.pop()
+            rec["steps"].append({"step": steps[int(head[1])], "timeout": "TIMEOUT" in head, "screen": rows})
+    if blank_entries is not None:
+        rec["blank"] = blank_entries
+    return rec
+
+
+def first_difference(want, got):
+    """None when the two answers agree, else a one-line description of the first difference"""
+    if len(want["steps"]) != len(got["steps"]):
+        return f"{len(got['steps'])} steps against {len(want['steps'])} recorded"
+    for i, (w, g) in enumerate(zip(want["steps"], got["steps"])):
+        if w["screen"] != g["screen"]:
+            for r, (a, b) in enumerate(zip(w["screen"] + [""] * 30, g["screen"] + [""] * 30)):
+                if a != b:
+                    return f"step {i} {w['step']!r}, screen row {r}: recorded {a!r}, now {b!r}"
+        if w["timeout"] != g["timeout"]:
+            return f"step {i} {w['step']!r}: timeout {g['timeout']} against {w['timeout']} recorded"
+    wd = {e["name"]: e for e in want["disk"]}
+    gd = {e["name"]: e for e in got["disk"]}
+    for n in sorted(set(wd) | set(gd)):
+        if wd.get(n) != gd.get(n):
+            return f"disk: {n}: recorded {wd.get(n)}, now {gd.get(n)}"
+    if want.get("blank") != got.get("blank"):
+        return "the formatted blank disk differs"
+    return None
+
+
 def main():
     args = sys.argv[1:]
     steps, files = [], []
+    mode, rfile = None, None
+    for m in ("--record", "--verify"):
+        if m in args:
+            i = args.index(m)
+            mode, rfile = m[2:], args[i + 1]
+            del args[i:i + 2]
     if "--steps" in args:
         i = args.index("--steps")
         steps = args[i + 1:]
@@ -143,6 +203,7 @@ def main():
         i = args.index("--script")
         steps = [l.rstrip("\n") for l in open(args[i + 1]) if l.strip() and not l.startswith("#")]
         del args[i:i + 2]
+    script_lines = list(steps)                     # with the F: lines: the recorded answers' key
     files = [s[2:] for s in steps if s.startswith("F:")]
     steps = [s for s in steps if not s.startswith("F:")]
     global ROWS
@@ -151,6 +212,15 @@ def main():
         ROWS = int(args[i + 1])
         del args[i:i + 2]
     keys = args or ["CF"]
+    recorded = None
+    if mode:
+        recorded = json.load(open(rfile)) if os.path.exists(rfile) else {"format": 1, "script": script_lines,
+                                                                          "machines": {}}
+        if recorded["script"] != script_lines:
+            if mode == "verify":
+                raise SystemExit(f"{rfile} was recorded from another script: record it again on purpose")
+            recorded = {"format": 1, "script": script_lines, "machines": {}}   # the script changed: start over
+    bad = 0
     for key in keys:
         out = probe_tmp.tmp(f"session_{key}.txt")
         dsk = probe_tmp.tmp(f"session_{key}.dsk")
@@ -179,7 +249,7 @@ def main():
         open(dsk + ".ro", "wb").write(img)
         os.chmod(dsk + ".ro", 0o444)                  # read-only: openMSX write-protects it
         script = probe_tmp.tmp(f"session_{key}.tcl")
-        open(script, "w").write(build(steps, out, dsk))
+        open(script, "w").write(build(steps, out, dsk, clock=key in CLOCKED))
         p = subprocess.Popen(omsx_preflight.guarded(
             [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
                                       "-script", script]),
@@ -210,6 +280,23 @@ def main():
             print(f"   {e['name']:12s} {e['size']:6d} date={e['date']:04X} time={e['time']:04X} attr={e['attr']:02X} "
                   f"sha={e['sha256'][:12]}{extra}")
         blank = open(dsk + ".blank", "rb").read()
+        blank_entries = None
+        if "D:blank" in steps:
+            try:
+                blank_entries = {"bpb": DC.disk_contents(blank)["bpb"],
+                                 "entries": [e["name"] for e in DC.disk_contents(blank)["entries"]]} if any(blank) else "zero"
+            except Exception:
+                blank_entries = {"bpb": {k: v for k, v in DC.bpb(blank).items() if not k.endswith("_off")}}
+        if mode:
+            got = answer(key, steps, out, dc, blank_entries)
+            if mode == "record":
+                recorded["machines"][key] = got
+                print(f"-- recorded into {rfile}")
+            else:
+                want = recorded["machines"].get(key)
+                diff = "NOT RECORDED" if want is None else first_difference(want, got)
+                print(f"-- verify {key}: " + ("AGREE" if diff is None else f"DIFFERS: {diff}"))
+                bad += diff is not None
         if "D:blank" in steps:
             print("-- blank disk after (BPB fields and directory only; the boot code is never read):")
             if not any(blank):
@@ -228,7 +315,12 @@ def main():
                     pb = DC.bpb(blank)
                     print("   bpb " + " ".join(f"{k}={v}" for k, v in pb.items() if not k.endswith("_off")))
                     print(f"   fat[0:3] = {blank[pb['fat_off']:pb['fat_off'] + 3].hex()}")
-    return 0
+    if mode == "record":
+        os.makedirs(os.path.dirname(os.path.abspath(rfile)), exist_ok=True)
+        with open(rfile, "w") as fh:
+            json.dump(recorded, fh, indent=1, sort_keys=True)
+            fh.write("\n")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

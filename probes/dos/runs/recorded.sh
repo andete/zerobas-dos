@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 Joost Yervante Damad
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# D-P0BASELINE: the reference answers, recorded into tests/recorded/<script>.json from Microsoft's MSXDOS.SYS 1.03 /
+# COMMAND.COM 1.08 on the three reference machines, and verified (each answer run again and compared).
+#   bash probes/dos/runs/recorded.sh record [script ...]     record (overwrites those machines' entries)
+#   bash probes/dos/runs/recorded.sh verify [script ...]     run live, compare; a summary line per script and machine
+# Machines: RECORDED_MACHINES (default "CF HB M2").
+set -u
+cd "$(dirname "$0")/../../.."
+mode=${1:-verify}; shift || true
+SUITES=${@:-cmd_dir cmd_type cmd_copy cmd_delren cmd_misc cmd_batch cmd_format cmd_format2 cmd_basic cmd_open_date cmd_open_misc cmd_open_files cmd_open_wp cmd_reload_drive cmd_progenv cmd_datewidth session_ctrl session_reload session_errors}
+for s in $SUITES; do
+  t0=$(date +%s)
+  python3 -u probes/dos/session_probe.py ${RECORDED_MACHINES:-CF HB M2} --script probes/dos/runs/$s.txt \
+      --$mode tests/recorded/$s.json > /tmp/zerobas-dos/recorded_$s.log 2>&1
+  rc=$?
+  echo "$s ($(( $(date +%s) - t0 )) s, rc $rc): $(grep -E -- '-- (verify|recorded)' /tmp/zerobas-dos/recorded_$s.log | sed 's/-- //' | tr '\n' ';' | cut -c1-300)"
+done

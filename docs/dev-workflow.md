@@ -49,6 +49,34 @@ One file per item, as in zerobas: `todo/open/<id>.md`, a stub line in [TODO.md](
 | zerobas's disk ROM | machines of our own at the tag in [pins/zerobas.pin](../pins/zerobas.pin): `ZBDOS_<commit>` ([zb_machine.py](../probes/dos/zb_machine.py), zerobas's machine) and `CBDOS_v0_34` ([cbios_machine.py](../probes/dos/cbios_machine.py), C-BIOS's release disk machine, the same disk ROM); never zerobas's live `C-BIOS_MSX1_EU_REPACK_DISK`, which its builds rewrite |
 | MSX2 | openMSX's MSX2 machines, as in zerobas (to be chosen in Phase 0) |
 
+## Test strategy
+
+Adopted 2026-12-13 from zerobas's D-TESTSTRATEGY (Joost: "the approach where we permanently record reference results
+which we can then compare with our code is a clean approach. We just have to make sure we make qualitative tests that
+have lasting value"):
+
+- **Recorded reference answers.** A session script (`probes/dos/runs/*.txt`) run on a reference machine with
+  Microsoft's MSXDOS.SYS 1.03 / COMMAND.COM 1.08 gives an answer: every step's whole screen and the disk afterwards
+  (names, sizes, dates, attributes, hashes -- never a byte of Microsoft's files). It is recorded once into
+  `tests/recorded/<script>.json` (`session_probe.py --record`), keyed by the script's own lines, and re-recorded only
+  on purpose, when the script changes. `--verify` runs live and reports AGREE or the first difference.
+  `probes/dos/runs/recorded.sh record|verify` does the whole set on the three reference machines. A machine with a
+  clock chip (the NMS 8250) gets a fixed time at power-on, 2026-12-01 10:00:00, written through the RP5C01's ports by
+  the harness, so its answers repeat; first set: 19 scripts x 3 machines, every one AGREE on verify
+  ([recorded_verify_20261213.out](../scratchpad/recorded_verify_20261213.out) for the CF-3300 and the VG-8020 + HBD-F1,
+  [recorded_verify_m2_20261213.out](../scratchpad/recorded_verify_m2_20261213.out) for the NMS 8250 after the clock fix).
+- **What earns a place.** A script tests behaviour that stays true -- a command's effect, the error class and the keys
+  it takes, an edge case -- and waits on markers (`P:`, `U:`), never on time. Exploratory runs stay in
+  `scratchpad/` as evidence; they are not tests.
+- **How our code will be compared.** Our files run as the subject, never replayed; the reference side comes from
+  the recorded answers, so no reference ROM and no Microsoft file is needed. The comparison follows the exactness
+  levels of [spec-plan.md](spec-plan.md) (input and effects exact, information exact in content, presentation free),
+  not screen equality -- it needs the message catalogue (completeness map C12).
+- **Three runs.** On commit: `make check` (seconds). On push: GitHub CI ([ci.yml](../.github/workflows/ci.yml)) runs
+  `make check`; it will replay the recorded answers against our files on C-BIOS 0.34's disk machine (all open source)
+  once they exist. By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
+  recorded answer that no longer holds is found.
+
 ## Copied tooling
 
 These came from zerobas at commit `7a5c56c5` (tag `cbios-disk-rom-1`, the first pin) and are adapted as they are

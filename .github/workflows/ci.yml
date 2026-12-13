@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Joost Yervante Damad
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# The push gate (docs/dev-workflow.md, "Test strategy"): the static checks, no emulator, no reference ROM, no
+# Microsoft file. The recorded reference answers (tests/recorded/) are replayed here once there is an MSXDOS.SYS /
+# COMMAND.COM of ours to run as the subject, on C-BIOS 0.34's disk machine (all open source).
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tclsh
+        run: sudo apt-get update && sudo apt-get install -y tcl
+      - name: Show toolchain
+        run: |
+          python3 --version
+          echo 'puts [info patchlevel]' | tclsh
+      - name: make check
+        run: make check
