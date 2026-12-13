@@ -71,4 +71,16 @@ S:
 D:main
 S:
 P:
+K:PROGENV 8\r
+U:E
+D:eject
+K:x
+U:Ignore?
+K:R
+U:Ignore?
+D:main
+S:
+K:R
+S:
+P:
 T:DIR T*.*

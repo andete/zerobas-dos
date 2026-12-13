@@ -32,6 +32,9 @@ A tab moves to the next multiple of 8 (`A<tab>B` shows `A       B`; `12345678<ta
 show nothing; Ctrl-A makes the next character a graphic one (the screen's text shows no `D` after it) -- the console's
 own handling, the same on the three machines.
 
+Ctrl-C while a long file is shown stops the output at once (a 400-line file: after its first few lines), `^C`, back
+at the prompt; `TYPE NUL` shows nothing `[M [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]`.
+
 ## Open
 
-- Ctrl-C and Ctrl-S in the middle of a long output `[A]`.
+- Ctrl-S in the middle of a long output `[A]`.

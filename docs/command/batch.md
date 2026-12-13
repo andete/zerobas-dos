@@ -15,7 +15,7 @@ SPDX-License-Identifier: BSD-2-Clause
 | --- | --- | --- |
 | each line | shown after the prompt (`A>REM ...`), then run | `[M]` |
 | `%0`-`%9` | `%0` the batch file's name, `%1`... the arguments (`%9` the ninth); `%%` gives `%` | `[M]` |
-| a batch file naming another | the other runs; control does not come back (published) | `[P]` / `[A]` (measured run ambiguous) |
+| a batch file naming another | the other runs; control does not come back: N1 (`TYPE T1.TXT`, `N2`, `TYPE T2.TXT`) never reaches its last line | `[P]` `[M [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]` |
 | Ctrl-C at PAUSE | `^C`, "Terminate batch file (Y/N)?"; `Y` ends it | `[M]` |
 | ... answered `N` | the batch goes on with the line after `PAUSE` (`TYPE T1.TXT` ran, then `A>`) | `[M]` (VG-8020 + HBD-F1, NMS 8250; the CF-3300 run's Ctrl-C came too early to land) |
 | another key at "Terminate batch file (Y/N)?" | echoed, the question again `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]` | `[M]` |

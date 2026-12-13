@@ -114,13 +114,14 @@ A after SETRND differs between the two paths (25h through `$0005`, 12h through `
 | R | retries: the same prompt while the disk is out; goes on once it is back | `[M]` |
 | I | ignores this sector; the next read gives the prompt again | `[M]` |
 | A | ends the command: back at `A>` | `[M]` |
+| ... answered R | asked again while the disk is out; with the disk back, R goes on and the program gets A = 00h `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out), CF-3300, NMS 8250]` | `[M]` |
 | A program's own RDABS (2Fh) or FOPEN (0Fh) meets "Not ready" | **A ends the program** (it never gets control back); **I returns to it with A = FFh** | `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out)]` |
 | a write to a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; R asks again; I goes on (the next write asks again); A ends the command -- COPY asks once more after A; another key is echoed and the question asked again | `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
 
 ## Open
 
 - Page 1's contents and the slots after MSXDOS.SYS's start, beyond "all RAM" (completeness map S6) `[A]`.
-- R after a program's own disk error; I on a write; Ctrl-C mid-TYPE `[A]`.
+- I on a write `[A]`.
 - The CP/M BIOS jump table MSXDOS.SYS keeps (published as existing, "not normally used") `[P]` `[A]`.
 - Which programs need more than this surface (D-P0CORPUS) `[A]`.
 

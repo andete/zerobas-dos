@@ -11,6 +11,8 @@ A script is a list of steps, one per argument after --steps (or a file with one 
   K:text      type the text as is, wait 0.3 s; \r is Enter, \xNN a control key (\x03 Ctrl-C, \x13 Ctrl-S)
   P:          wait for the A> prompt;   S:  wait for a still screen (2 s);   W:seconds  wait
   U:text      wait until the screen's last text line ends with `text` (a program's own marker), 60 s at most
+  X:stop      press CTRL+STOP for 0.2 s through the keyboard matrix (row 6 bit 1, row 7 bit 4; MSX TDB): the BIOS's
+              break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
   D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy;
               D:blank  an all-zero 720 KB image of ours (to FORMAT); its BPB and directory are printed afterwards
   F:NAME.EXT=hexbytes or F:NAME.EXT="text" (\r \n \xNN escapes)   (before boot) one more file of ours on the copy;
@@ -100,6 +102,11 @@ def build(steps, out, dsk, clock=False):
             acts.append(("", arg))
         elif kind == "S":
             acts.append(("", "stable"))
+        elif kind == "X":
+            if arg != "stop":
+                raise SystemExit(f"unknown key step {st!r}")
+            acts.append(("keymatrixdown 6 0x02; keymatrixdown 7 0x10; after time 0.2 {keymatrixup 7 0x10; keymatrixup 6 0x02}",
+                         "0.6"))
         elif kind == "U":
             acts.append(("set ::want " + tcl_text(arg), "until"))
         else:

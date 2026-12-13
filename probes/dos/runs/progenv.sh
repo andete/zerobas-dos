@@ -22,6 +22,8 @@ hex=$(python3 -c "import sys; print(open(sys.argv[1],'rb').read().hex().upper())
   for t in 8 A; do printf 'K:PROGENV %s\\r\nU:E\nD:eject\nK:x\nU:Ignore?\nK:A\nS:\nD:main\nS:\nP:\n' $t; done
   # Ignore: FOPEN may ask once per sector it reads, so the disk goes back in after the first answer
   for t in 9 B; do printf 'K:PROGENV %s\\r\nU:E\nD:eject\nK:x\nU:Ignore?\nK:I\nS:\nD:main\nS:\nP:\n' $t; done
+  # Retry: asked again while the disk is out; with the disk back, R goes on (S13)
+  printf 'K:PROGENV 8\\r\nU:E\nD:eject\nK:x\nU:Ignore?\nK:R\nU:Ignore?\nD:main\nS:\nK:R\nS:\nP:\n'
   echo "T:DIR T*.*"
 } > probes/dos/runs/cmd_progenv.txt
 python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 10 --script probes/dos/runs/cmd_progenv.txt > scratchpad/cmd_progenv_20261203.out 2>&1

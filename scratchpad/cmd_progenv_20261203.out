@@ -781,23 +781,155 @@
    |  Abort, Retry, Ignore? I
    |  R=FF
    |  A>.
--- step 71: 'T:DIR T*.*'  (t=111.6 s)
+-- step 71: 'K:PROGENV 8\\r'  (t=108.7 s)
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
    |  E
    |  Not ready error reading drive
    |   A
    |  Abort, Retry, Ignore? I
    |  R=FF
+   |  A>PRO.
+-- step 72: 'U:E'  (t=111.7 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 73: 'D:eject'  (t=112.0 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 74: 'K:x'  (t=112.3 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 75: 'U:Ignore?'  (t=113.0 s)
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 76: 'K:R'  (t=113.3 s)
+   |   A
+   |  Abort, Retry, Ignore? I
+   |  R=FF          Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+-- step 77: 'U:Ignore?'  (t=113.6 s)
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 78: 'D:main'  (t=113.9 s)
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 79: 'S:'  (t=116.1 s)
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 80: 'K:R'  (t=116.4 s)
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  .
+-- step 81: 'S:'  (t=119.2 s)
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>.
+-- step 82: 'P:'  (t=119.9 s)
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>.
+-- step 83: 'T:DIR T*.*'  (t=123.4 s)
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |  R=00
    |  A>DIR T*.*
    |  TEST     BAS    1793 02-01-25
    |         1 file
    |    374784 bytes free
    |  A>.
--- step 71: 'T:DIR T*.*'  (t=112.4 s)
-   |  E
+-- step 83: 'T:DIR T*.*'  (t=124.2 s)
+   |  Abort, Retry, Ignore? R
    |  Not ready error reading drive
    |   A
-   |  Abort, Retry, Ignore? I
-   |  R=FF
+   |  Abort, Retry, Ignore? R
+   |  R=00
    |  A>DIR T*.*
    |  TEST     BAS    1793 02-01-25
    |         1 file
@@ -1629,26 +1761,158 @@
    |  Abort, Retry, Ignore? I
    |  Not ready error reading drive A
    |  Abort, Retry, Ignore? .
--- step 71: 'T:DIR T*.*'  (t=160.1 s)
+-- step 71: 'K:PROGENV 8\\r'  (t=157.9 s)
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
    |  E
    |  Not ready error reading drive A
    |  Abort, Retry, Ignore? I
    |  Not ready error reading drive A
-   |  Abort, Retry, Ignore? D
-   |  Abort, Retry, Ignore? I
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  .
+-- step 72: 'U:E' TIMEOUT  (t=218.2 s)
    |  R=FF
-   |  A>R T*.*
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ON.
+-- step 73: 'D:eject'  (t=218.5 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ON.
+-- step 74: 'K:x'  (t=218.8 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONx.
+-- step 75: 'U:Ignore?' TIMEOUT  (t=279.0 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONx.
+-- step 76: 'K:R'  (t=279.3 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONxR.
+-- step 77: 'U:Ignore?' TIMEOUT  (t=339.6 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONxR.
+-- step 78: 'D:main'  (t=339.9 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONxR.
+-- step 79: 'S:'  (t=342.1 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONxR.
+-- step 80: 'K:R'  (t=342.4 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONxRR.
+-- step 81: 'S:'  (t=344.7 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONxRR.
+-- step 82: 'P:' TIMEOUT  (t=404.9 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONxRR.
+-- step 83: 'T:DIR T*.*'  (t=407.7 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONxRRDIR T*.*
    |  Bad command or file name
    |  A>.
--- step 71: 'T:DIR T*.*'  (t=160.9 s)
+-- step 83: 'T:DIR T*.*'  (t=408.4 s)
    |  E
    |  Not ready error reading drive A
    |  Abort, Retry, Ignore? I
    |  Not ready error reading drive A
-   |  Abort, Retry, Ignore? D
-   |  Abort, Retry, Ignore? I
-   |  R=FF
-   |  A>R T*.*
+   |  Abort, Retry, Ignore? P
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>ONxRRDIR T*.*
    |  Bad command or file name
    |  A>.
 -- disk after:
@@ -1697,10 +1961,10 @@
 
 ===== M2
 -- step 0: 'T:PROGENV 1'  (t=22.5 s)
-   |  0005 2A 04 0F28 0C03 07EA
-   |  F37D 2A 04 0F28 0C03 07EA
-   |  0005 2C 00 0F28 0200 0F28
-   |  F37D 2C 00 0F28 0200 0F28
+   |  0005 2A 02 0A00 0C01 07EA
+   |  F37D 2A 02 0A00 0C01 07EA
+   |  0005 2C 00 0A00 1500 0A00
+   |  F37D 2C 00 0A00 1500 0A00
    |  0005 1B 02 0200 02C9 016E
    |  F37D 1B 02 0200 02C9 016E
    |  0005 0B 00 3C0B 0300 3C00
@@ -1708,10 +1972,10 @@
    |  XXSS
    |  A>.
 -- step 1: 'K:PROGENV 2\\r'  (t=22.8 s)
-   |  0005 2A 04 0F28 0C03 07EA
-   |  F37D 2A 04 0F28 0C03 07EA
-   |  0005 2C 00 0F28 0200 0F28
-   |  F37D 2C 00 0F28 0200 0F28
+   |  0005 2A 02 0A00 0C01 07EA
+   |  F37D 2A 02 0A00 0C01 07EA
+   |  0005 2C 00 0A00 1500 0A00
+   |  F37D 2C 00 0A00 1500 0A00
    |  0005 1B 02 0200 02C9 016E
    |  F37D 1B 02 0200 02C9 016E
    |  0005 0B 00 3C0B 0300 3C00
@@ -1719,8 +1983,8 @@
    |  XXSS
    |  A>PROG.
 -- step 2: 'U:W'  (t=25.3 s)
-   |  0005 2C 00 0F28 0200 0F28
-   |  F37D 2C 00 0F28 0200 0F28
+   |  0005 2C 00 0A00 1500 0A00
+   |  F37D 2C 00 0A00 1500 0A00
    |  0005 1B 02 0200 02C9 016E
    |  F37D 1B 02 0200 02C9 016E
    |  0005 0B 00 3C0B 0300 3C00
@@ -1730,7 +1994,7 @@
    |  W
    |  .
 -- step 3: 'K:\\x03'  (t=25.6 s)
-   |  F37D 2C 00 0F28 0200 0F28
+   |  F37D 2C 00 0A00 1500 0A00
    |  0005 1B 02 0200 02C9 016E
    |  F37D 1B 02 0200 02C9 016E
    |  0005 0B 00 3C0B 0300 3C00
@@ -1741,7 +2005,7 @@
    |  ^C
    |  A>.
 -- step 4: 'S:'  (t=27.9 s)
-   |  F37D 2C 00 0F28 0200 0F28
+   |  F37D 2C 00 0A00 1500 0A00
    |  0005 1B 02 0200 02C9 016E
    |  F37D 1B 02 0200 02C9 016E
    |  0005 0B 00 3C0B 0300 3C00
@@ -1752,7 +2016,7 @@
    |  ^C
    |  A>.
 -- step 5: 'P:'  (t=28.6 s)
-   |  F37D 2C 00 0F28 0200 0F28
+   |  F37D 2C 00 0A00 1500 0A00
    |  0005 1B 02 0200 02C9 016E
    |  F37D 1B 02 0200 02C9 016E
    |  0005 0B 00 3C0B 0300 3C00
@@ -1763,7 +2027,7 @@
    |  ^C
    |  A>.
 -- step 6: 'K:PROGENV 3\\r'  (t=28.9 s)
-   |  F37D 2C 00 0F28 0200 0F28
+   |  F37D 2C 00 0A00 1500 0A00
    |  0005 1B 02 0200 02C9 016E
    |  F37D 1B 02 0200 02C9 016E
    |  0005 0B 00 3C0B 0300 3C00
@@ -2477,24 +2741,156 @@
    |  Abort, Retry, Ignore? I
    |  R=FF
    |  A>.
--- step 71: 'T:DIR T*.*'  (t=100.9 s)
+-- step 71: 'K:PROGENV 8\\r'  (t=98.7 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
    |  R=FF
    |  A>PROGENV B
    |  E
    |  Not ready error reading drive A
    |  Abort, Retry, Ignore? I
    |  R=FF
+   |  A>PROG.
+-- step 72: 'U:E'  (t=100.9 s)
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 73: 'D:eject'  (t=101.2 s)
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 74: 'K:x'  (t=101.5 s)
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  .
+-- step 75: 'U:Ignore?'  (t=102.3 s)
+   |  R=FF
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 76: 'K:R'  (t=102.6 s)
+   |  A>PROGENV B
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  .
+-- step 77: 'U:Ignore?'  (t=103.1 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 78: 'D:main'  (t=103.4 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 79: 'S:'  (t=105.6 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 80: 'K:R'  (t=105.9 s)
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  .
+-- step 81: 'S:'  (t=108.2 s)
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>.
+-- step 82: 'P:'  (t=108.9 s)
+   |  Abort, Retry, Ignore? I
+   |  R=FF
+   |  A>PROGENV 8
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  R=00
+   |  A>.
+-- step 83: 'T:DIR T*.*'  (t=111.7 s)
+   |  E
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  R=00
    |  A>DIR T*.*
    |  TEST     BAS    1793  1-25-02  9:58p
    |         1 file   374784 bytes free
    |  A>.
--- step 71: 'T:DIR T*.*'  (t=101.6 s)
-   |  R=FF
-   |  A>PROGENV B
+-- step 83: 'T:DIR T*.*'  (t=112.4 s)
    |  E
    |  Not ready error reading drive A
-   |  Abort, Retry, Ignore? I
-   |  R=FF
+   |  Abort, Retry, Ignore? R
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |  R=00
    |  A>DIR T*.*
    |  TEST     BAS    1793  1-25-02  9:58p
    |         1 file   374784 bytes free

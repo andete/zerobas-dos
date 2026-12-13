@@ -1,0 +1,807 @@
+
+===== CF
+-- step 0: 'T:DIR T2.TXT'  (t=21.0 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 1: 'K:\\x1c\\x1c\\x1c\\x1cT1.TXT\\r'  (t=21.3 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>DI.
+-- step 2: 'P:'  (t=23.6 s)
+   |  A>DIR T1.TXT
+   |  T1       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 3: 'T:DIR T2.TXT'  (t=25.8 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 4: 'K:\\x1f\\r'  (t=26.1 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>DIR T2.TXT
+-- step 5: 'P:'  (t=27.6 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 6: 'T:DIR T2.TXT'  (t=30.1 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 7: 'K:\\x18.\\x1f\\r'  (t=30.4 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>DIR T2.TXT
+-- step 8: 'P:'  (t=32.2 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 9: 'T:DIR T2.TXT'  (t=34.7 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 10: 'K:\\x1c\\x1c\\x1c\\x1c\\x7f\\x1f\\r'  (t=35.0 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>DI.
+-- step 11: 'P:'  (t=37.2 s)
+   |         1 file
+   |    373760 bytes free
+   |  A>DIR 2.TXT
+   |  File not found
+   |  A>.
+-- step 12: 'T:DIR T2.TXT'  (t=39.7 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 13: 'K:\\x0c2\\x1f\\r'  (t=40.0 s)
+   |  T2       TXT       6
+   |           TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>2.TXT
+-- step 14: 'P:'  (t=42.0 s)
+   |         1 file
+   |    373760 bytes free
+   |  A>2.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 15: 'T:DIR T2.TXT'  (t=44.5 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 16: 'K:XYZ\\x1b\\x1f\\r'  (t=44.8 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>
+-- step 17: 'P:'  (t=46.8 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 18: 'T:DIR T2.TXT'  (t=49.3 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 19: 'K:XYZ\\x15\\x1f\\r'  (t=49.6 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>XYZ.
+-- step 20: 'P:'  (t=51.6 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 21: 'T:DIR T2.TXT'  (t=54.1 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 22: 'K:\\x1f\\x08\\x08\\x08\\x08\\x08\\x08T1.TXT\\r'  (t=54.4 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>DIR T2.T.
+-- step 23: 'P:'  (t=57.9 s)
+   |  A>DIR T1.TXT
+   |  T1       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 24: 'T:DIR T2.TXT'  (t=60.4 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 25: 'K:\\x1c\\x1c\\x1c\\x1c\\x12A:\\x12\\x1f\\r'  (t=60.7 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>DI.
+-- step 26: 'P:'  (t=63.0 s)
+   |  A>DIR A:T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 27: 'T:DIR T2.TXT'  (t=65.7 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 28: 'K:DIR T1.TXT\\x0b\\x1b\\x1f\\r'  (t=66.0 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>DIR .
+-- step 29: 'P:'  (t=69.0 s)
+   |    DIR T1.TXT
+   |  T1       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 30: 'T:DIR T2.TXT'  (t=71.8 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 31: 'K:DIR\\x0a T1.TXT\\r'  (t=72.1 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>DIR
+-- step 32: 'P:'  (t=74.6 s)
+   |   T1.TXT
+   |  T1       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 33: 'T:DIR T2.TXT'  (t=77.1 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 34: 'K:\\x18Z\\x1f\\r'  (t=77.4 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>DIR T2.TXT.
+-- step 35: 'P:'  (t=79.1 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- step 35: 'P:'  (t=79.9 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file
+   |    373760 bytes free
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            6 date=0000 time=0000 attr=20 sha=739606d29c56 bytes=b'ONE\r\n\x1a'
+   T2.TXT            6 date=0000 time=0000 attr=20 sha=3e5c37f3b191 bytes=b'TWO\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+-- recorded into tests/recorded/cmd_edit.json
+
+===== HB
+-- step 0: 'T:DIR T2.TXT'  (t=20.0 s)
+   |  Enter new date:
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 1: 'K:\\x1c\\x1c\\x1c\\x1cT1.TXT\\r'  (t=20.3 s)
+   |  Enter new date:
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DI.
+-- step 2: 'P:'  (t=22.1 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T1.TXT
+   |  T1       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 3: 'T:DIR T2.TXT'  (t=24.1 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 4: 'K:\\x1f\\r'  (t=24.4 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+-- step 5: 'P:'  (t=25.4 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 6: 'T:DIR T2.TXT'  (t=27.4 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 7: 'K:\\x18.\\x1f\\r'  (t=27.7 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT.
+-- step 8: 'P:'  (t=29.2 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 9: 'T:DIR T2.TXT'  (t=31.2 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 10: 'K:\\x1c\\x1c\\x1c\\x1c\\x7f\\x1f\\r'  (t=31.5 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DI.
+-- step 11: 'P:'  (t=33.5 s)
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR 2.TXT
+   |  File not found
+   |  A>.
+-- step 12: 'T:DIR T2.TXT'  (t=35.7 s)
+   |  File not found
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 13: 'K:\\x0c2\\x1f\\r'  (t=36.0 s)
+   |  File not found
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>2.TXT.
+-- step 14: 'P:'  (t=37.8 s)
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>2.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 15: 'T:DIR T2.TXT'  (t=39.8 s)
+   |  Bad command or file name
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 16: 'K:XYZ\\x1b\\x1f\\r'  (t=40.1 s)
+   |  Bad command or file name
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>XYZ.
+-- step 17: 'P:'  (t=41.6 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 18: 'T:DIR T2.TXT'  (t=43.6 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 19: 'K:XYZ\\x15\\x1f\\r'  (t=43.9 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>XYZ.
+-- step 20: 'P:'  (t=45.4 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 21: 'T:DIR T2.TXT'  (t=47.4 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 22: 'K:\\x1f\\x08\\x08\\x08\\x08\\x08\\x08T1.TXT\\r'  (t=47.7 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TX.
+-- step 23: 'P:'  (t=50.2 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T1.TXT
+   |  T1       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 24: 'T:DIR T2.TXT'  (t=52.2 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 25: 'K:\\x1c\\x1c\\x1c\\x1c\\x12A:\\x12\\x1f\\r'  (t=52.5 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DI.
+-- step 26: 'P:'  (t=54.5 s)
+   |         1 file   373760 bytes free
+   |  A>DIR A:T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 27: 'T:DIR T2.TXT'  (t=56.7 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 28: 'K:DIR T1.TXT\\x0b\\x1b\\x1f\\r'  (t=57.0 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR .
+-- step 29: 'P:'  (t=59.0 s)
+   |  A>DIR T1.TXT@
+   |    DIR T1.TXT
+   |  T1       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 30: 'T:DIR T2.TXT'  (t=61.0 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 31: 'K:DIR\\x0a T1.TXT\\r'  (t=61.3 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR.
+-- step 32: 'P:'  (t=63.3 s)
+   |  A>DIR
+   |   T1.TXT
+   |  T1       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 33: 'T:DIR T2.TXT'  (t=65.6 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 34: 'K:\\x18Z\\x1f\\r'  (t=65.9 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+-- step 35: 'P:'  (t=67.4 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 35: 'P:'  (t=68.1 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            6 date=0000 time=0000 attr=20 sha=739606d29c56 bytes=b'ONE\r\n\x1a'
+   T2.TXT            6 date=0000 time=0000 attr=20 sha=3e5c37f3b191 bytes=b'TWO\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+-- recorded into tests/recorded/cmd_edit.json
+
+===== M2
+-- step 0: 'T:DIR T2.TXT'  (t=20.5 s)
+   |  A>
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 1: 'K:\\x1c\\x1c\\x1c\\x1cT1.TXT\\r'  (t=20.8 s)
+   |  A>
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DI.
+-- step 2: 'P:'  (t=23.1 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T1.TXT
+   |  T1       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 3: 'T:DIR T2.TXT'  (t=25.3 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 4: 'K:\\x1f\\r'  (t=25.6 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+-- step 5: 'P:'  (t=26.6 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 6: 'T:DIR T2.TXT'  (t=29.1 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 7: 'K:\\x18.\\x1f\\r'  (t=29.4 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+-- step 8: 'P:'  (t=31.2 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 9: 'T:DIR T2.TXT'  (t=33.7 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 10: 'K:\\x1c\\x1c\\x1c\\x1c\\x7f\\x1f\\r'  (t=34.0 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DI.
+-- step 11: 'P:'  (t=36.2 s)
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR 2.TXT
+   |  File not found
+   |  A>.
+-- step 12: 'T:DIR T2.TXT'  (t=38.7 s)
+   |  File not found
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 13: 'K:\\x0c2\\x1f\\r'  (t=39.0 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |         1 file   373760 bytes free
+   |  A>2.TXT
+-- step 14: 'P:'  (t=41.0 s)
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>2.TXT
+   |  Bad command or file name
+   |  A>.
+-- step 15: 'T:DIR T2.TXT'  (t=43.5 s)
+   |  Bad command or file name
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 16: 'K:XYZ\\x1b\\x1f\\r'  (t=43.8 s)
+   |  Bad command or file name
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 17: 'P:'  (t=45.6 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 18: 'T:DIR T2.TXT'  (t=48.1 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 19: 'K:XYZ\\x15\\x1f\\r'  (t=48.4 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 20: 'P:'  (t=50.1 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 21: 'T:DIR T2.TXT'  (t=52.4 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 22: 'K:\\x1f\\x08\\x08\\x08\\x08\\x08\\x08T1.TXT\\r'  (t=52.7 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR T2.T.
+-- step 23: 'P:'  (t=55.2 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T1.TXT
+   |  T1       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 24: 'T:DIR T2.TXT'  (t=57.7 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 25: 'K:\\x1c\\x1c\\x1c\\x1c\\x12A:\\x12\\x1f\\r'  (t=58.0 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DI.
+-- step 26: 'P:'  (t=60.2 s)
+   |         1 file   373760 bytes free
+   |  A>DIR A:T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 27: 'T:DIR T2.TXT'  (t=62.7 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 28: 'K:DIR T1.TXT\\x0b\\x1b\\x1f\\r'  (t=63.0 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR .
+-- step 29: 'P:'  (t=65.3 s)
+   |  A>DIR T1.TXT@
+   |    DIR T1.TXT
+   |  T1       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 30: 'T:DIR T2.TXT'  (t=67.8 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 31: 'K:DIR\\x0a T1.TXT\\r'  (t=68.1 s)
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR
+   |  .
+-- step 32: 'P:'  (t=70.3 s)
+   |  A>DIR
+   |   T1.TXT
+   |  T1       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 33: 'T:DIR T2.TXT'  (t=72.6 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 34: 'K:\\x18Z\\x1f\\r'  (t=72.9 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+-- step 35: 'P:'  (t=74.4 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- step 35: 'P:'  (t=75.1 s)
+   |         1 file   373760 bytes free
+   |  A>DIR T2.TXT
+   |  T2       TXT       6
+   |         1 file   373760 bytes free
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   T1.TXT            6 date=0000 time=0000 attr=20 sha=739606d29c56 bytes=b'ONE\r\n\x1a'
+   T2.TXT            6 date=0000 time=0000 attr=20 sha=3e5c37f3b191 bytes=b'TWO\r\n\x1a'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+-- recorded into tests/recorded/cmd_edit.json

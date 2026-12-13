@@ -51,6 +51,15 @@ Every file's bytes were identical on the three machines `[M]`.
 So "date kept" is one source file to one target file; several source files into one fixed name concatenate and take
 today's date `[M]`.
 
+### Devices `[M [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]`
+
+| command | result |
+| --- | --- |
+| `COPY T1.TXT PRN`, `COPY T1.TXT LST` (no printer) | waits for the printer; **CTRL+STOP** ends it with `^C` (a typed Ctrl-C does not) |
+| `COPY T1.TXT AUX` | `1 file copied` at once |
+| `COPY NUL T9.TXT` | `1 file copied`, but **no T9.TXT exists afterwards** |
+| `COPY T1.TXT NUL` / `CON` | `1 file copied`; CON shows the text (above) |
+
 ## Open
 
-- Copying to another drive (`B:` on one drive), `PRN`, `AUX`, full disk `[A]`.
+- Copying to another drive (`B:` on one drive), a full disk; why `COPY NUL T9.TXT` leaves no file `[A]`.

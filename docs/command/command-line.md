@@ -14,8 +14,34 @@ SPDX-License-Identifier: BSD-2-Clause
 | --- | --- | --- |
 | cold start, no AUTOEXEC.BAT, no clock (CF-3300, VG-8020 + HBD-F1) | the banner, then "Current date is ..." / "Enter new date:" ([DATE.md](DATE.md)), then `A>` | `[M]` |
 | cold start, no AUTOEXEC.BAT, clock (NMS 8250) | the banner, then `A>` straight away: no date prompt | `[M]` |
-| a line longer than the screen width | wraps (the CF-3300's 32 columns wrap "Not ready error reading drive A" before the `A`) | `[M]` |
+| a line longer than the screen width | wraps (the CF-3300's 29-column lines wrap "Not ready error reading drive A" before the `A`) | `[M]` |
+| a .COM and a .BAT of the same name (`SAME`) | the .COM runs `[M [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]` | `[M]` |
 | a name that is neither an internal command nor a .COM / .BAT file | `Bad command or file name` | `[M]` |
 | `B:` | the prompt becomes `B>`; the first disk access on B: of a one-drive machine asks "Insert diskette for drive B: / and strike a key when ready" | `[M]` |
 | `A:` again | prompt `A>`; the next access asks for A's disk the same way | `[M]` |
 | a drive prefix on a program's name (`A:ARGS`), a leading space | accepted | `[M]` |
+
+### Editing the line: the template
+
+The previous command line is kept as the **template**; these keys edit the new line against it (MSX2 Technical Handbook
+ch.3 2.1, tables 3.5-3.7) `[P]`. Each case below started from the template `DIR T2.TXT`; the key codes are the ones the
+named MSX keys send, and the line executed shows the result. The same on the three machines `[M [cmd_edit_20261213.out](../../scratchpad/cmd_edit_20261213.out)]`:
+
+| function, keys | measured case | result | |
+| --- | --- | --- | --- |
+| COPY1: RIGHT, ^\ (1Ch) | 4 x COPY1, then `T1.TXT` | `DIR T1.TXT`: typed characters replace template characters | `[P]` `[M]` |
+| COPYALL: DOWN, ^_ (1Fh) | COPYALL | `DIR T2.TXT` | `[P]` `[M]` |
+| COPYUP: SELECT, ^X (18h) | COPYUP `.`, COPYALL | `DIR T2.TXT`: copies up to the key given, which is not typed; a key not in the template (`Z`) copies nothing | `[P]` `[M]` |
+| SKIP1: DEL (7Fh) | 4 x COPY1, SKIP1, COPYALL | `DIR 2.TXT` | `[P]` `[M]` |
+| SKIPUP: CLS, ^L (0Ch) | SKIPUP `2`, COPYALL | `2.TXT` (Bad command or file name) | `[P]` `[M]` |
+| VOID: UP, ESC (1Bh), ^U (15h), ^^, ^[ | `XYZ`, VOID, COPYALL | `DIR T2.TXT`: the line dropped, the template kept | `[P]` `[M]` |
+| BS: LEFT, BS (08h), ^H, ^] | COPYALL, 6 x BS, `T1.TXT` | `DIR T1.TXT` | `[P]` `[M]` |
+| INSERT: INS, ^R (12h), a toggle | 4 x COPY1, INSERT, `A:`, INSERT, COPYALL | `DIR A:T2.TXT`: inserted text keeps the template position | `[P]` `[M]` |
+| NEWLINE: HOME, ^K (0Bh) | `DIR T1.TXT`, NEWLINE, VOID, COPYALL | the line ends with `@` on screen, input goes on on a new line; the line became the template (`DIR T1.TXT`) | `[P]` `[M]` |
+| ^J (0Ah) | `DIR`, ^J, ` T1.TXT` | a line feed on screen, input goes on: `DIR T1.TXT` | `[P]` `[M]` |
+| Return | | the line runs and becomes the template | `[P]` `[M]` |
+
+## Open
+
+- The template after a line longer than the screen; the keys during a program's own BUFIN (0Ah) rather than
+  COMMAND.COM's prompt `[A]`.

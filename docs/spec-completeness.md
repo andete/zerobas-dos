@@ -26,16 +26,16 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | S3 | the de-facto disk-ROM calls at its start, in order, with registers | M (targets, registers) | phase0-surface; their *contracts*: S4 |
 | S4 | what each de-facto entry does | M: the BDOS entries are BDOS functions; `$4030` returns the bottom of the disk ROM's RAM, `$50A9` drive B's DPB, `$402D` the disk ROM's slot, `$5604` an upper-casing 11-byte copy, `$F368` / `$F36B` switch page 1 through page-0 ENASLT ([rom-surface.md](interface/rom-surface.md)) (`$50A9`'s HL: the drive table's next free slot) / open: none for the build (the area below drive B's FAT buffer is the ROM's, not examined) | startcall probe |
 | S5 | relocation: where its resident part lives (`$D606` up, `$0006`) and what it leaves in page 0 | M (`$0006` = `$D606`; RDSLT, WRSLT, CALSLT, CALLF, ENASLT answer, leaving interrupts off) | phase0-surface C |
-| S6 | page 1 = RAM after its start; slots a program finds | open | .COM entry state probe (C1) |
-| S7 | `$0005`: how MSXDOS.SYS dispatches each function to the ROMs | M: `$F368`, the ROM BDOS entry per function (39 of 41, three vendors identical), registers (FCB copied to `$DA40`), `$F36B` / open: STROUT, FDEL (the FCB copy-back: M, 37 bytes, [program-environment.md](interface/program-environment.md)) | phase0-surface |
+| S6 | page 1 = RAM after its start; slots a program finds | M (all four pages RAM, page 3's slot, at a program's entry: [program-environment.md](interface/program-environment.md)) | args probe |
+| S7 | `$0005`: how MSXDOS.SYS dispatches each function to the ROMs | M: `$F368`, the ROM BDOS entry per function (39 of 41, three vendors identical), registers (FCB copied to `$DA40`), `$F36B` / STROUT measured (via `$F1C9`); FDEL's de-facto entry not seen -- the build reaches FDEL through `$F37D`, measured to answer as `$0005` ([rom-surface.md](interface/rom-surface.md)) (the FCB copy-back: M, 37 bytes, [program-environment.md](interface/program-environment.md)) | phase0-surface |
 | S8 | warm boot `$0000`: the checksum check, re-entry or reload | M (range from `$D613`-`$D618`; re-entry at the registered start; reload entered at `$0100` with BC = HL = the file's length) | phase0-surface D |
 | S9 | the checksum algorithm | M (16-bit sum of little-endian words; the length in words) | phase0-surface D |
 | S10 | reload: which file, from which drive, the prompt when absent | M (prompt, keys, recovery; the default drive) | phase0-surface sessions |
-| S11 | Ctrl-C / Ctrl-S / Ctrl-P / Ctrl-N during console calls | M (DIR, PAUSE, Ctrl-P; a program's CONIN / BUFIN / 08h / CONOUT end it, DIRIO / 07h return 03h) / open (mid-TYPE) | session scripts, progenv |
+| S11 | Ctrl-C / Ctrl-S / Ctrl-P / Ctrl-N during console calls | M (DIR, PAUSE, Ctrl-P, mid-TYPE; a program's CONIN / BUFIN / 08h / CONOUT end it, DIRIO / 07h return 03h; a printer wait needs CTRL+STOP) | session scripts, progenv |
 | S12 | function 00h, and a program's RET | M (both: the warm boot, back at `A>`) | phase0-surface |
-| S13 | disk errors: the Abort / Retry / Ignore prompt, keys, what each returns | M (Not ready and write protect: A, R, I; a program's call: A ends it, I returns A = FFh) / open (R in a program) | session scripts; progenv |
+| S13 | disk errors: the Abort / Retry / Ignore prompt, keys, what each returns | M (Not ready and write protect: A, R, I; a program's call: A ends it, I returns A = FFh, R goes on once the disk is back) | session scripts; progenv |
 | S14 | the interrupt handler at `$0038` and the slot routines `$000C`-`$0030` under DOS | M (slot routines); `$0038` hands interrupts to the BIOS (bdosmap: `$0038` calls in every row) | phase0-surface |
-| S15 | the BIOS jump table MSXDOS.SYS keeps for CP/M ("BIOS ... not normally used") | P (exists) / open (where, which entries) | look for it by behaviour only if a corpus program uses it (D-P0CORPUS) |
+| S15 | the BIOS jump table MSXDOS.SYS keeps for CP/M ("BIOS ... not normally used") | P (exists) / deferred with D-P0CORPUS (Joost 2026-12-03: decide later) | look for it by behaviour only if a corpus program uses it (D-P0CORPUS) |
 | S16 | `$F37D` after MSXDOS.SYS's start | M (answers as `$0005` for every published result measured: [rom-surface.md](interface/rom-surface.md)) | progenv test 1 |
 | S17 | the cells MSXDOS.SYS keeps for COMMAND.COM | M (`$D613`-`$D619`, `$D61A` the warm flag, the batch block `$D61B`-`$D658` with its FCB at `$D62F`; `$F338` the clock flag) | phase0-surface D |
 
@@ -48,19 +48,19 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | C3 | the prompt `A>`, default drive, changing drive (`B:`) | M ([command-line.md](command/command-line.md)) | |
 | C4 | the command line: parsing, separators, upper-casing, `$005C` / `$006C` / `$0080` filled | M (25 lines, three machines) | phase0-surface C |
 | C5 | internal commands: BASIC COPY DATE DEL DIR FORMAT MODE PAUSE REM REN TIME TYPE VERIFY | M (three machines compared step by step: [docs/command/](command/README.md), DRAFT 2; machine differences are the date format, the screen width and the clock) / open: each page's open list (BASIC and FORMAT DRAFT 1) | session scripts `runs/cmd_*.txt` |
-| C6 | external commands: search order, `.COM` vs `.BAT`, drive prefixes, "Bad command or file name" | M partly (prefixes, the error) / open (.COM and .BAT of the same name) | session probe |
-| C7 | batch files: `%0`-`%9`, nesting (a batch calling a batch does not return), PAUSE, Ctrl-C during a batch | M (three machines: [batch.md](command/batch.md); N at the terminate prompt goes on) / open: nesting confirmed | `runs/cmd_batch.txt` |
-| C8 | template editing at the command line (the special keys) | P (key list) / open (exact behaviour) | key-matrix probe |
+| C6 | external commands: search order, `.COM` vs `.BAT`, drive prefixes, "Bad command or file name" | M (prefixes, the error; a .COM before a .BAT of the same name) | session probe |
+| C7 | batch files: `%0`-`%9`, nesting (a batch calling a batch does not return), PAUSE, Ctrl-C during a batch | M (three machines: [batch.md](command/batch.md); nesting confirmed) | `runs/cmd_batch.txt`, `cmd_more.txt` |
+| C8 | template editing at the command line (the special keys) | M (every key of MSX2 TH tables 3.5-3.7, three machines: [command-line.md](command/command-line.md)) | `runs/cmd_edit.txt` |
 | C9 | the checksum registration (`$D613`-`$D618`) and its re-entry point | M | phase0-surface D |
-| C10 | DIR's date format per machine | M (`$F30E`: 0 YMD, 1 MDY, 2 DMY) / open (the time column on MSX2: a clock?) | phase0-surface D |
-| C11 | device names (CON, PRN, LST, NUL, AUX) in COPY / TYPE | P / open | COPY matrix |
+| C10 | DIR's date format per machine | M (`$F30E`: 0 YMD, 1 MDY, 2 DMY; the time column and the one-line count follow the line width, not a clock: [DIR.md](command/DIR.md)) | cmd_width |
+| C11 | device names (CON, PRN, LST, NUL, AUX) in COPY / TYPE | M (PRN / LST wait for a printer, AUX at once, NUL as source writes no file: [COPY.md](command/COPY.md)) | `runs/cmd_more.txt` |
 | C12 | messages: one class per situation | open | the message catalogue, built from all of the above |
 
 ## Both, across machines
 
 | # | behaviour | state | where / how it closes |
 | --- | --- | --- | --- |
-| X1 | every row above on CF-3300, VG-8020 + HBD-F1, NMS 8250 (and the MSX2 set) | partly | each probe runs on all three |
+| X1 | every row above on CF-3300, VG-8020 + HBD-F1, NMS 8250 (and the MSX2 set) | M (every measured row on the CF-3300, VG-8020 + HBD-F1 and NMS 8250; the recorded answers hold all three) | each probe runs on all three |
 | X2 | zerobas's ROM: boots our MSXDOS.SYS | M: it fails on our first call out (bootwatch); in zerobas's inbox | zerobas's side |
 | X3 | VG-8020 + NMS 1200: does not boot this oracle disk in openMSX | M | a second oracle disk, if Joost has one |
-| X4 | programs that need more than the published surface | open | D-P0CORPUS |
+| X4 | programs that need more than the published surface | deferred (Joost 2026-12-03: decide later; criteria in spec-plan.md) | D-P0CORPUS |

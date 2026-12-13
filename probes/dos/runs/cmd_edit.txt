@@ -1,0 +1,53 @@
+# C8 template editing at the command line (MSX2 TH ch.3 2.1, tables 3.5-3.7): each case starts from the template
+# DIR T2.TXT; the key codes are the ones the MSX keys send (RIGHT 1Ch = ^\, SELECT 18h = ^X, DOWN 1Fh = ^_, DEL 7Fh,
+# CLS 0Ch = ^L, ESC 1Bh, ^U 15h, BS 08h, INS 12h = ^R, HOME 0Bh = ^K). Predictions per case, from the Handbook:
+F:T1.TXT="ONE\r\n\x1a"
+F:T2.TXT="TWO\r\n\x1a"
+# COPY1 x4, then typed text replaces template characters: DIR T1.TXT
+T:DIR T2.TXT
+K:\x1c\x1c\x1c\x1cT1.TXT\r
+P:
+# COPYALL: the whole template, DIR T2.TXT
+T:DIR T2.TXT
+K:\x1f\r
+P:
+# COPYUP to '.', then COPYALL: DIR T2.TXT (the '.' is a search key, not typed)
+T:DIR T2.TXT
+K:\x18.\x1f\r
+P:
+# COPY1 x4, SKIP1 (DEL), COPYALL: DIR 2.TXT (File not found)
+T:DIR T2.TXT
+K:\x1c\x1c\x1c\x1c\x7f\x1f\r
+P:
+# SKIPUP to '2', COPYALL: 2.TXT (Bad command)
+T:DIR T2.TXT
+K:\x0c2\x1f\r
+P:
+# typed XYZ, VOID (ESC), COPYALL: the template unchanged, DIR T2.TXT
+T:DIR T2.TXT
+K:XYZ\x1b\x1f\r
+P:
+# typed XYZ, VOID (^U), COPYALL: DIR T2.TXT
+T:DIR T2.TXT
+K:XYZ\x15\x1f\r
+P:
+# COPYALL, BS x5, typed T1.TXT: DIR T1.TXT
+T:DIR T2.TXT
+K:\x1f\x08\x08\x08\x08\x08\x08T1.TXT\r
+P:
+# COPY1 x4, INSERT A:, INSERT off, COPYALL: DIR A:T2.TXT
+T:DIR T2.TXT
+K:\x1c\x1c\x1c\x1c\x12A:\x12\x1f\r
+P:
+# typed DIR T1.TXT, NEWLINE (^K), VOID, COPYALL: DIR T1.TXT (the new template)
+T:DIR T2.TXT
+K:DIR T1.TXT\x0b\x1b\x1f\r
+P:
+# typed DIR, ^J (a line feed, input goes on), T1.TXT: DIR T1.TXT
+T:DIR T2.TXT
+K:DIR\x0a T1.TXT\r
+P:
+# COPYUP to a character not in the template (Z), then COPYALL: DIR T2.TXT
+T:DIR T2.TXT
+K:\x18Z\x1f\r
+P:
