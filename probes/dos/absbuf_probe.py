@@ -38,6 +38,7 @@ MACHINES = {
     "VG": ["-machine", "Philips_VG_8020", "-ext", "Philips_NMS_1200"],
     "HB": ["-machine", "Philips_VG_8020_HBDF1"],      # zerobas's machine file: the VG-8020 with a Sony HBD-F1
     "M2": ["-machine", "Philips_NMS_8250"],
+    "M5": ["-machine", "Philips_NMS_8255"],          # the NMS 8250's two-drive sibling
     # zerobas's disk ROM, pinned (probes/dos/zb_machine.py, cbios_machine.py): its own machine at a pushed tag, and
     # C-BIOS's release disk machine with the same disk ROM; ZB_MACHINE / CB_MACHINE name another build
     "ZB": ["-machine", os.environ.get("ZB_MACHINE", "ZBDOS_8e3c68c95")],

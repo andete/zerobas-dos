@@ -28,6 +28,7 @@ import probe_tmp  # noqa: E402
 import dos_capture as DC  # noqa: E402
 from absbuf_probe import MACHINES, DOS, OMSX, PASMO, screen_text  # noqa: E402
 from absbridge_probe import standin, replace_file  # noqa: E402
+from session_probe import TWO_DRIVES, empty_disk  # noqa: E402
 
 STEPS = ["$4030 BC=$0980 HL=$F1C9 (Microsoft's)", "$50A9 HL=$D606 DE=$DC80 (Microsoft's)",
          "$4462 FOPEN HL=$CE3C DE=$DC5B (our FCB, COMMAND.COM) IX=$F1AA", "$5604 HL=$DC5C DE=$F2B9 (Microsoft's)",
@@ -73,6 +74,11 @@ def run(key, sysfile, syms):
     img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
     replace_file(img, "MSXDOS.SYS", sysfile)        # on the copy: Microsoft's MSXDOS.SYS never runs
     open(dsk, "wb").write(img)
+    diskb = []
+    if key in TWO_DRIVES:                           # a second drive gets a disk of its own: ALLOC on B reads it
+        dskb = probe_tmp.tmp(f"startcall_{key}_b.dsk")
+        open(dskb, "wb").write(empty_disk())
+        diskb = ["-diskb", dskb]
     script = probe_tmp.tmp(f"startcall_{key}.tcl")
     ours = "[cap::word 0xC200] == 21587"           # "ST": our record is there
     open(script, "w").write("\n".join([
@@ -118,7 +124,7 @@ def run(key, sysfile, syms):
     if os.path.exists(out):
         os.unlink(out)
     proc = subprocess.Popen(omsx_preflight.guarded(
-        [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+        [OMSX] + MACHINES[key] + ["-diska", dsk] + diskb + ["-command", "set renderer none; set sound_driver null",
                                   "-script", script]),
         stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
     deadline = time.time() + 480

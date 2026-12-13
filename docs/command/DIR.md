@@ -32,6 +32,7 @@ Form `[P]`: `DIR [<file spec>] [/W] [/P]` (MSX2 Technical Handbook ch.3 2.2).
 | `DIR /P` | stops when the screen is full with "Strike a key when ready"; any key continues | `[M]` |
 | no match | `File not found` | `[M]` |
 | `DIR B:...` on a one-drive machine | "Insert diskette for drive B: / and strike a key when ready"; after a key the listing of the same disk; the next access to A: asks for A's disk the same way | `[M]` |
+| `DIR B:` on a two-drive machine (NMS 8255) | the listing of drive B's own disk, no prompt `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]` | `[M]` |
 | Ctrl-C during the listing | `^C`, back at the prompt | `[M]` |
 
 The listing's columns and the date's form are presentation (ruling 2026-12-02); the files, their order (directory

@@ -1,0 +1,47 @@
+# Two drives (the NMS 8255; on a one-drive machine the B: disk steps do nothing): drive B with a disk of its own.
+# Predictions: no "insert diskette" swaps; DIR / TYPE / COPY / REN / DEL on B: work on B's disk; with B> current and no
+# COMMAND.COM on B, the reload after CLOBBER asks "Insert DOS disk in default drive", and goes on once B holds a DOS
+# disk; B empty: "Not ready error reading drive B"; FORMAT B: formats drive B with no swap prompt.
+F:T1.TXT="HELLO\r\n\x1a"
+F:CLOBBER.COM=2100003911C0FF19110002B7ED52444D2100023600545D130BEDB0C9
+FB:B1.TXT="ON DRIVE B\r\n\x1a"
+T:DIR B:
+T:TYPE B:B1.TXT
+T:COPY T1.TXT B:
+T:DIR B:
+Q:B:
+Q:DIR
+Q:COPY B1.TXT A:
+Q:A:
+Q:DIR B1.TXT
+Q:REN B:T1.TXT T2.TXT
+Q:DEL B:B1.TXT
+Q:DIR B:
+Q:B:
+Q:A:CLOBBER
+S:
+K:x
+S:
+B:dos
+K:x
+S:
+Q:A:
+P:
+B:eject
+Q:DIR B:
+S:
+K:A
+P:
+B:blank
+Q:FORMAT
+K:B
+S:
+K:2
+U:ready
+W:1
+K:x
+U:complete
+P:
+T:DIR B:
+B:main
+T:DIR B:

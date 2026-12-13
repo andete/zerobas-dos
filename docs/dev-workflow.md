@@ -47,7 +47,9 @@ One file per item, as in zerobas: `todo/open/<id>.md`, a stub line in [TODO.md](
 | Primary MSX1 + its own disk ROM | `National_CF-3300` |
 | Second MSX1 disk reference | `Philips_VG_8020` with `-ext Philips_NMS_1200` |
 | zerobas's disk ROM | machines of our own at the tag in [pins/zerobas.pin](../pins/zerobas.pin): `ZBDOS_<commit>` ([zb_machine.py](../probes/dos/zb_machine.py), zerobas's machine) and `CBDOS_v0_34` ([cbios_machine.py](../probes/dos/cbios_machine.py), C-BIOS's release disk machine, the same disk ROM); never zerobas's live `C-BIOS_MSX1_EU_REPACK_DISK`, which its builds rewrite |
-| MSX2 | openMSX's MSX2 machines, as in zerobas (to be chosen in Phase 0) |
+| MSX1 reference (Sony disk interface) | `Philips_VG_8020_HBDF1` (zerobas's machine file: the VG-8020 with a Sony HBD-F1) |
+| MSX2 reference | `Philips_NMS_8250` (one drive, a clock chip) |
+| Two-drive reference (2026-12-13) | `Philips_NMS_8255`: the NMS 8250 with two drives; drive B holds a disk of its own in the probes (`TWO_DRIVES`) |
 
 ## Test strategy
 
@@ -60,7 +62,7 @@ have lasting value"):
   (names, sizes, dates, attributes, hashes -- never a byte of Microsoft's files). It is recorded once into
   `tests/recorded/<script>.json` (`session_probe.py --record`), keyed by the script's own lines, and re-recorded only
   on purpose, when the script changes. `--verify` runs live and reports AGREE or the first difference.
-  `probes/dos/runs/recorded.sh record|verify` does the whole set on the three reference machines. A machine with a
+  `probes/dos/runs/recorded.sh record|verify` does the whole set on the four reference machines (the NMS 8255 since 2026-12-13). A machine with a
   clock chip (the NMS 8250) gets a fixed time at power-on, 2026-12-01 10:00:00, written through the RP5C01's ports by
   the harness, so its answers repeat; first set: 19 scripts x 3 machines, every one AGREE on verify
   ([recorded_verify_20261213.out](../scratchpad/recorded_verify_20261213.out) for the CF-3300 and the VG-8020 + HBD-F1,

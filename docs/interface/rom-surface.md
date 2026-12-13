@@ -139,6 +139,11 @@ waits with CHGET, after KILBUF and GETDPB `$4016`) `[M [startcall_20261203.out](
 | drive A's DPB (the boot's IX) / drive B's (`$50A9`'s IX) | `$F195` / `$F1AA` | `$F196` / `$F1AB` | `$F197` / `$F1AC` |
 | cells written up to | `$F33F` | `$F33F` | `$F33F` |
 
+On the **NMS 8255** (the NMS 8250 with a second drive, a disk in each) every row is the NMS 8250's: `$4030` →
+`$DD09`, `$50A9` → `$F1AC` / `$F359`, drive B's FAT buffer `$DF96`, `$F357` = `$F1AC`, `$F359` = `0000`; ALLOC on B
+reads drive B's own disk with no prompt `[M [startcall_m5_20261213.out](../../scratchpad/startcall_m5_20261213.out)]`. So a one-drive machine already reserves everything for two logical
+drives; the second drive only removes the swap prompts.
+
 Each FAT buffer is 1,536 bytes (3 sectors) plus the byte below it. Above the DPBs the cells are the same addresses on all
 three; below them the layout moves with each ROM's DPB address `[M]`.
 

@@ -11,6 +11,10 @@ A script is a list of steps, one per argument after --steps (or a file with one 
   K:text      type the text as is, wait 0.3 s; \r is Enter, \xNN a control key (\x03 Ctrl-C, \x13 Ctrl-S)
   P:          wait for the A> prompt;   S:  wait for a still screen (2 s);   W:seconds  wait
   U:text      wait until the screen's last text line ends with `text` (a program's own marker), 60 s at most
+  B:eject / B:main / B:dos / B:blank   drive B on a two-drive machine (TWO_DRIVES): eject it, insert the session's
+              drive-B disk (an empty formatted 720 KB image of ours plus FB: files) again, a copy of the DOS disk, or an
+              all-zero image to FORMAT; no-ops on a one-drive machine, so one script runs on all references
+  FB:NAME.EXT=...   (before boot) a file of ours on the drive-B disk, as F: is for drive A
   X:stop      press CTRL+STOP for 0.2 s through the keyboard matrix (row 6 bit 1, row 7 bit 4; MSX TDB): the BIOS's
               break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
   D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy;
@@ -31,6 +35,7 @@ and exits 1 on any difference or missing entry. Microsoft's files appear only as
 import json
 import os
 import signal
+import struct
 import subprocess
 import sys
 import time
@@ -55,6 +60,27 @@ def tcl_text(s):
     return '"' + t.replace('"', '\\"').replace("[", "\\[").replace("$", "\\$") + '"'
 
 
+def add_files(img, files):
+    """F: / FB: files of ours onto an image copy: NAME.EXT[@attr]="text" (\\r \\n \\xNN escapes) or =hexbytes"""
+    ours = []
+    for f in files:
+        name, val = f.split("=", 1)
+        attr = None
+        if "@" in name:
+            name, a = name.split("@")
+            attr = int(a, 16)
+        n, e = name.split(".")
+        if val.startswith('"'):
+            data = val.strip('"').encode().decode("unicode_escape").encode("latin-1")
+        else:
+            data = bytes.fromhex(val)
+        fat12_add(img, n, e, data)
+        if attr is not None:
+            set_attr(img, name.upper(), attr)
+        ours.append(name.upper())
+    return ours
+
+
 def set_attr(img, name, attr):
     """the attribute byte of a root-directory entry of ours, on the image copy"""
     p = DC.bpb(img)
@@ -74,12 +100,24 @@ def set_attr(img, name, attr):
 # through the chip's own ports as a program would: block 0 with the timer stopped (mode register 0Dh = 0), the
 # digits of 2026-12-01 10:00:00 (registers 0-0Ch: seconds, minutes, hours, weekday, day, month, year - 1980; units
 # then tens), then the timer started (0Dh = 08h). openMSX advances it with emulated time from there.
-CLOCKED = {"M2"}
+CLOCKED = {"M2", "M5"}
+TWO_DRIVES = {"M5"}                                # the NMS 8255: drive B holds a disk of its own
+
+
+def empty_disk():
+    """an empty 720 KB FAT12 image of ours: the BPB (ECMA-107 / MSX2 TH ch.3), two FATs starting F9 FF FF, an empty
+    root; sector 0 holds no boot code (a jump to itself)"""
+    img = bytearray(737280)
+    img[0:3] = b"\xEB\xFE\x90"
+    struct.pack_into("<HBHBHHBHHH", img, 11, 512, 2, 1, 2, 112, 1440, 0xF9, 3, 9, 2)
+    for f in range(2):
+        img[512 + f * 3 * 512:512 + f * 3 * 512 + 3] = b"\xF9\xFF\xFF"
+    return img
 CLOCK_TCL = ("proc setclock {} { foreach {r v} {13 0  0 0 1 0  2 0 3 0  4 0 5 1  6 2  7 1 8 0  9 2 10 1  11 6 12 4  13 8} "
              "{ debug write ioports 0xB4 $r; debug write ioports 0xB5 $v } }\nafter time 0.1 setclock")
 
 
-def build(steps, out, dsk, clock=False):
+def build(steps, out, dsk, clock=False, dskb=None):
     """A Tcl state machine: each step acts, then waits -- T: / P: until the A> prompt, Q: / S: until the screen has not changed for 2 s
     (60 s at most), K: and D: 0.3 s, W: the given time -- then the screen is saved and the next step starts."""
     acts = []
@@ -93,6 +131,12 @@ def build(steps, out, dsk, clock=False):
             acts.append(("", "prompt"))
         elif kind == "K":
             acts.append(("type " + tcl_text(arg), "0.3"))
+        elif kind == "B":
+            if arg not in ("eject", "main", "dos", "blank"):
+                raise SystemExit(f"unknown drive-B step {st!r}")
+            cmd = "" if dskb is None else ("diskb eject" if arg == "eject" else f"diskb {{{dskb}}}" if arg == "main"
+                                           else f"diskb {{{dskb}.{arg}}}")
+            acts.append((cmd, "0.3"))
         elif kind == "D":
             if arg not in ("eject", "main", "fresh", "blank", "ro"):
                 raise SystemExit(f"unknown disk step {st!r}")
@@ -188,6 +232,8 @@ def first_difference(want, got):
     for n in sorted(set(wd) | set(gd)):
         if wd.get(n) != gd.get(n):
             return f"disk: {n}: recorded {wd.get(n)}, now {gd.get(n)}"
+    if want.get("diskb") != got.get("diskb"):
+        return "drive B's disk differs"
     if want.get("blank") != got.get("blank"):
         return "the formatted blank disk differs"
     return None
@@ -212,7 +258,8 @@ def main():
         del args[i:i + 2]
     script_lines = list(steps)                     # with the F: lines: the recorded answers' key
     files = [s[2:] for s in steps if s.startswith("F:")]
-    steps = [s for s in steps if not s.startswith("F:")]
+    bfiles = [s[3:] for s in steps if s.startswith("FB:")]
+    steps = [s for s in steps if not s.startswith("F:") and not s.startswith("FB:")]
     global ROWS
     if "--rows" in args:
         i = args.index("--rows")
@@ -232,23 +279,17 @@ def main():
         out = probe_tmp.tmp(f"session_{key}.txt")
         dsk = probe_tmp.tmp(f"session_{key}.dsk")
         img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
-        ours = []
-        for f in files:
-            name, val = f.split("=", 1)
-            attr = None
-            if "@" in name:
-                name, a = name.split("@")
-                attr = int(a, 16)
-            n, e = name.split(".")
-            if val.startswith('"'):          # F:NAME.EXT="text" with \r \n \xNN escapes
-                data = val.strip('"').encode().decode("unicode_escape").encode("latin-1")
-            else:
-                data = bytes.fromhex(val)
-            fat12_add(img, n, e, data)
-            if attr is not None:
-                set_attr(img, name.upper(), attr)
-            ours.append(name.upper())
+        ours = add_files(img, files)
         open(dsk, "wb").write(img)
+        two = key in TWO_DRIVES
+        dskb = probe_tmp.tmp(f"session_{key}_b.dsk") if two else None
+        oursb = []
+        if two:
+            imgb = empty_disk()
+            oursb = add_files(imgb, bfiles)
+            open(dskb, "wb").write(imgb)
+            open(dskb + ".dos", "wb").write(img)
+            open(dskb + ".blank", "wb").write(bytes(737280))
         open(dsk + ".fresh", "wb").write(img)
         open(dsk + ".blank", "wb").write(bytes(737280))
         if os.path.exists(dsk + ".ro"):
@@ -256,9 +297,9 @@ def main():
         open(dsk + ".ro", "wb").write(img)
         os.chmod(dsk + ".ro", 0o444)                  # read-only: openMSX write-protects it
         script = probe_tmp.tmp(f"session_{key}.tcl")
-        open(script, "w").write(build(steps, out, dsk, clock=key in CLOCKED))
+        open(script, "w").write(build(steps, out, dsk, clock=key in CLOCKED, dskb=dskb))
         p = subprocess.Popen(omsx_preflight.guarded(
-            [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+            [OMSX] + MACHINES[key] + ["-diska", dsk] + (["-diskb", dskb] if two else []) + ["-command", "set renderer none; set sound_driver null",
                                       "-script", script]),
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
         deadline = time.time() + 600
@@ -286,6 +327,14 @@ def main():
             extra = f" bytes={e['bytes'][:64]!r}" if "bytes" in e and e["size"] <= 64 else ""
             print(f"   {e['name']:12s} {e['size']:6d} date={e['date']:04X} time={e['time']:04X} attr={e['attr']:02X} "
                   f"sha={e['sha256'][:12]}{extra}")
+        dcb = None
+        if two:
+            dcb = DC.disk_contents(open(dskb, "rb").read(), own_files=tuple(oursb))
+            print("-- drive B's disk after:")
+            for e in dcb["entries"]:
+                extra = f" bytes={e['bytes'][:64]!r}" if "bytes" in e and e["size"] <= 64 else ""
+                print(f"   {e['name']:12s} {e['size']:6d} date={e['date']:04X} time={e['time']:04X} attr={e['attr']:02X} "
+                      f"sha={e['sha256'][:12]}{extra}")
         blank = open(dsk + ".blank", "rb").read()
         blank_entries = None
         if "D:blank" in steps:
@@ -296,6 +345,9 @@ def main():
                 blank_entries = {"bpb": {k: v for k, v in DC.bpb(blank).items() if not k.endswith("_off")}}
         if mode:
             got = answer(key, steps, out, dc, blank_entries)
+            if dcb is not None:
+                got["diskb"] = [{"name": e["name"], "size": e["size"], "date": e["date"], "time": e["time"],
+                                 "attr": e["attr"], "sha256": e["sha256"]} for e in dcb["entries"]]
             if mode == "record":
                 recorded["machines"][key] = got
                 print(f"-- recorded into {rfile}")

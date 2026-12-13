@@ -51,6 +51,11 @@ Every file's bytes were identical on the three machines `[M]`.
 So "date kept" is one source file to one target file; several source files into one fixed name concatenate and take
 today's date `[M]`.
 
+### Two drives `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]`
+
+On the NMS 8255 (two drives) `COPY T1.TXT B:` and `COPY B1.TXT A:` copy between the two disks, `1 file copied`, no
+prompt; REN and DEL with `B:` work on drive B's disk.
+
 ### Devices `[M [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]`
 
 | command | result |
@@ -62,4 +67,4 @@ today's date `[M]`.
 
 ## Open
 
-- Copying to another drive (`B:` on one drive), a full disk; why `COPY NUL T9.TXT` leaves no file `[A]`.
+- Copying to `B:` on a one-drive machine (the swap prompts), a full disk; why `COPY NUL T9.TXT` leaves no file `[A]`.

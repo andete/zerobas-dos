@@ -62,6 +62,11 @@ starting with the media byte and `FF FF` `[M]`:
 The layout is the disk ROM's (DSKFMT, MSX2 TH disk ROM entries `[P]`); COMMAND.COM asks the drive and hands over
 `[A: how]`. On the new disk `DIR` says `File not found` `[M]`.
 
+### Drive B on a two-drive machine `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]`
+
+On the NMS 8255, `FORMAT`, `B`, `2` and a key format the disk in drive B with no swap prompt (the same list as the NMS
+8250's); "Format complete" comes after about 65 s of emulated time; `DIR B:` on it says `File not found`.
+
 ### An unformatted disk
 
 `DIR` on the all-zero image (before any format) `[M]`:

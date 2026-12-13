@@ -1488,6 +1488,501 @@
      "timeout": false
     }
    ]
+  },
+  "M5": {
+   "disk": [
+    {
+     "attr": 32,
+     "date": 11268,
+     "name": "LIST.",
+     "sha256": "b22c2fc0aa4f1267efaf47d1145e46986add974e093de1a9035d9df072c20d4a",
+     "size": 1415,
+     "time": 24725
+    },
+    {
+     "attr": 32,
+     "date": 11427,
+     "name": "OPENMSX1.MBK",
+     "sha256": "dde049634f24ceef4aba24898848606a38549b7a10cf8468daba978c6b5bf158",
+     "size": 32824,
+     "time": 20823
+    },
+    {
+     "attr": 32,
+     "date": 11427,
+     "name": "OPENMSX1.MBM",
+     "sha256": "88a5fb553ae36bb577b3be7c3b37a7138adaf5241c8d297ad7151f9a2b542096",
+     "size": 450,
+     "time": 20823
+    },
+    {
+     "attr": 0,
+     "date": 11484,
+     "name": "AAA.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 41753
+    },
+    {
+     "attr": 32,
+     "date": 11598,
+     "name": "IDEFDISK.COM",
+     "sha256": "43ae25806a42d78604c823f11942bc83ab953933b6f17814bc33abde06e3be4f",
+     "size": 7340,
+     "time": 36709
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 40980
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 40996
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "DUMP-DEL.BIN",
+     "sha256": "93cc96a917b75c82fbaa2c4f76cf1bb26e656c42b225f5ff32b3b689f726041c",
+     "size": 16391,
+     "time": 43703
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "DUMP.BIN",
+     "sha256": "cd6c4527baf3f1cf8ca728ab95f834096ae55800d7979e99a1667239d5778a23",
+     "size": 16391,
+     "time": 43821
+    },
+    {
+     "attr": 0,
+     "date": 11617,
+     "name": "KANJI.BAS",
+     "sha256": "9289fd343ddef371c1b07fac61eb48f419f33e76afdc3f8d1e96960014831606",
+     "size": 252,
+     "time": 22180
+    },
+    {
+     "attr": 0,
+     "date": 11617,
+     "name": "KANJI2.BAS",
+     "sha256": "ec2c5234f8f2e0af2098c36aa397ea9d5fc22c5be83add314754a55a10925ce9",
+     "size": 252,
+     "time": 22193
+    },
+    {
+     "attr": 0,
+     "date": 11633,
+     "name": "B.BAS",
+     "sha256": "9289fd343ddef371c1b07fac61eb48f419f33e76afdc3f8d1e96960014831606",
+     "size": 252,
+     "time": 27897
+    },
+    {
+     "attr": 32,
+     "date": 11664,
+     "name": "BUNSDUMP.BAS",
+     "sha256": "0d7c6efcfeef534cbe764a5db01fddd28b61425878058cd49e47bae2eab14f9b",
+     "size": 226,
+     "time": 42520
+    },
+    {
+     "attr": 32,
+     "date": 11664,
+     "name": "BUNSDUMP.BIN",
+     "sha256": "bf605892a9155328f1a4cc444469410248871c70296b66f5b9a75ba923916c0b",
+     "size": 400,
+     "time": 42520
+    },
+    {
+     "attr": 0,
+     "date": 11664,
+     "name": "NAME.ASC",
+     "sha256": "a210846388cb222bb8b396ccab4f80611e2f040691a744f1824e8b6a1bf1de4c",
+     "size": 2554,
+     "time": 44753
+    },
+    {
+     "attr": 0,
+     "date": 11664,
+     "name": "BUNSDUMP.ASC",
+     "sha256": "cd3524176a735dc11132bdbe811ecf65353126fcba2e022b596d997604792bf2",
+     "size": 2701,
+     "time": 45341
+    },
+    {
+     "attr": 0,
+     "date": 11665,
+     "name": "MSXBUNSE.ROM",
+     "sha256": "1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d",
+     "size": 32768,
+     "time": 41275
+    },
+    {
+     "attr": 0,
+     "date": 11665,
+     "name": "MSXBUDIC.ROM",
+     "sha256": "effe55739e99b3ecb904c9de8c14ef112b41f19f7a5d3f8f1add5d06bfc49398",
+     "size": 131072,
+     "time": 41281
+    },
+    {
+     "attr": 0,
+     "date": 11897,
+     "name": "LINES.BAS",
+     "sha256": "fd381e04d312935e919aab31d9350ee798fe0c6d19cd05b776b1db64e26d26c7",
+     "size": 118,
+     "time": 46963
+    },
+    {
+     "attr": 0,
+     "date": 11897,
+     "name": "L.BAS",
+     "sha256": "c66891a15d4215316fe183fbac088c342e312ca64c036962e915d51f24e77f9b",
+     "size": 130,
+     "time": 48404
+    },
+    {
+     "attr": 0,
+     "date": 11914,
+     "name": "SPRITES1.BAS",
+     "sha256": "5264a02bb8092c8941f58afe6efcbdb70ab2ac33aa200c2a1dd95016c8ddfd56",
+     "size": 141,
+     "time": 38454
+    },
+    {
+     "attr": 0,
+     "date": 11914,
+     "name": "SPRITES2.BAS",
+     "sha256": "42ab2a67c73345258cd52d17c44af6865c6d06b429db72526576b8a716f3e0f3",
+     "size": 156,
+     "time": 38546
+    },
+    {
+     "attr": 32,
+     "date": 11916,
+     "name": "SCROLL.BAS",
+     "sha256": "84494a482b3f2cec5837b64f2ede731d95b953e848c3f118c843a419fde9c089",
+     "size": 146,
+     "time": 29244
+    },
+    {
+     "attr": 32,
+     "date": 11917,
+     "name": "SDR.COM",
+     "sha256": "880e8464766f184d810491bef745b223cb1b67dfe3a8071292b79570379aa472",
+     "size": 630,
+     "time": 44008
+    },
+    {
+     "attr": 0,
+     "date": 11918,
+     "name": "SDR.TXT",
+     "sha256": "a973ac7bcfbd3f65c16e47ac80fd09c204bb6f721b530b4c84a01f794032f654",
+     "size": 3000,
+     "time": 42807
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT1.ASM",
+     "sha256": "a122aad2f030027559934d26baa91cdbf29ca6d4d113048e8cded6bb00485449",
+     "size": 6476,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 10000,
+     "name": "SCORES.HIG",
+     "sha256": "e1b0ba5f486f5fdf6173f6ab681a1db5bd85814c6404952955a4dc8cfd241440",
+     "size": 540,
+     "time": 27803
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT1.COM",
+     "sha256": "7e19bd64d95895c48eb6833f0b3f3d219a63ba84314f8b3cd2413552f8d3c136",
+     "size": 674,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT2.ASM",
+     "sha256": "dcf0f558a15458b5d0ca3ea08221124543fdabcb4df5486db31fc9cf03761bde",
+     "size": 7012,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT2.COM",
+     "sha256": "a9f3d72ff6ffd508d157e93d1289ac020c459a22a7154cf642b4edd3fcf60fa0",
+     "size": 700,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT3.ASM",
+     "sha256": "384a5e416cc7b2f8f9428a76f5e608c2d932f1d06ccdad3f1cd903a416b962c8",
+     "size": 6751,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT3.COM",
+     "sha256": "f07b3ceb170dcaf05aea43d559b544ff356c3b5fc54d9a91c33aaf44df1f3b2c",
+     "size": 696,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT4.ASM",
+     "sha256": "278163e7a708f75223c2b590c250adb6fcaf61130a17dc584291e1df1dee56b5",
+     "size": 7379,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT4.COM",
+     "sha256": "7fe7605b1cd6c412b1272487ea183beffb0b29e3f4e083f0e4665e1a3cc136d6",
+     "size": 707,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 10000,
+     "name": "README.TXT",
+     "sha256": "706cb8f52e1933103a977bb8748ac6a59bc3fe0733de74de10c0ee0bfb9c7cd6",
+     "size": 687,
+     "time": 28715
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "TEST.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44871
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "MOD.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44875
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "MUS.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44874
+    },
+    {
+     "attr": 0,
+     "date": 11382,
+     "name": "SCR0.BAS",
+     "sha256": "6998a86884286cea1a5ac1d9bdc9441490d3a6b243928511d5e25f104e147c87",
+     "size": 51,
+     "time": 470
+    },
+    {
+     "attr": 0,
+     "date": 11385,
+     "name": "RYTHM.BAS",
+     "sha256": "545bacec5a3915e391bb6793108f79d60292f301a2a3a19d4157c259fe5803e5",
+     "size": 1799,
+     "time": 36975
+    },
+    {
+     "attr": 0,
+     "date": 11403,
+     "name": "SIMPLE.BAS",
+     "sha256": "17dbc0f2e76cfc17b14ca92292a2540a53d9c76c44b2678cb60729bea1b2146f",
+     "size": 104,
+     "time": 33339
+    }
+   ],
+   "diskb": [],
+   "machine": "Philips_NMS_8255",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Tue 12-01-2026",
+      "  Enter new date: ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Tue 12-01-2026",
+      "  Enter new date:",
+      "  A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Tue 12-01-2026",
+      "  Enter new date:",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 40",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date: ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date: ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>."
+     ],
+     "step": "T:MODE 36",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE",
+      "  Current date is Tue 12-01-2026",
+      "  Enter new date: ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE",
+      "  Current date is Tue 12-01-2026",
+      "  Enter new date:",
+      "  A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE",
+      "  Current date is Tue 12-01-2026",
+      "  Enter new date:",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE",
+      "  Current date is Tue 12-01-2026",
+      "  Enter new date:",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ]
   }
  },
  "script": [

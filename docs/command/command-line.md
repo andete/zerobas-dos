@@ -18,6 +18,7 @@ SPDX-License-Identifier: BSD-2-Clause
 | a .COM and a .BAT of the same name (`SAME`) | the .COM runs `[M [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]` | `[M]` |
 | a name that is neither an internal command nor a .COM / .BAT file | `Bad command or file name` | `[M]` |
 | `B:` | the prompt becomes `B>`; the first disk access on B: of a one-drive machine asks "Insert diskette for drive B: / and strike a key when ready" | `[M]` |
+| `B:` on a two-drive machine (NMS 8255) | `B>`; B: is its own drive: no "insert diskette" swaps; with drive B empty, "Not ready error reading drive B" / "Abort, Retry, Ignore?" `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]` | `[M]` |
 | `A:` again | prompt `A>`; the next access asks for A's disk the same way | `[M]` |
 | a drive prefix on a program's name (`A:ARGS`), a leading space | accepted | `[M]` |
 
