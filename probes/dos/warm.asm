@@ -19,6 +19,11 @@
 ;      the error, records "DERR", AF, BC, DE, HL, SP, port A8h and IFF2 at $A110 (an interface crossing into our code),
 ;      puts $F323 back and hands on, registers restored, through the word the original $F323 points to. If RDABS
 ;      returns: "R=" A
+;      G with a digit: 0 (or none) RDABS sector 0 (the session ejects the disk: "Not ready"); 1 RDABS sector 1440,
+;      past the end of a 720 KB disk (zerobas's D-DISKVE case); 2 RDABS sector 0 then WRABS it back (the session
+;      swaps in a write-protected copy: "Write protect"). The record also gets two class letters, P for the original
+;      $F323 pointer and H for the handler address it holds: K from ($0006) up (MSXDOS.SYS's memory), C in $C000 up to
+;      ($0006) (COMMAND.COM's resident area), T below $C000 -- a class, never a value
 ;   H  as G, but our routine does not hand on: it RETurns with the registers it was entered with -- or, with a digit
 ;      after the H (WARM H 1), with C := that digit (who prints the
 ;      prompt -- the ROM or MSXDOS.SYS's handler -- and called or jumped: a RET after a jump would crash)
@@ -262,7 +267,9 @@ ew:     push bc
         ld h,(hl)
         ld l,a
         ld a,h
+        push hl                     ; the BDOS call inside phex clobbers HL
         call phex
+        pop hl
         ld a,l
         call phex
         ld e,' '
@@ -282,6 +289,16 @@ ew:     push bc
         add a,'0'
         ld e,a
         call pch
+        ld de,s_pc
+        call prt
+        ld a,(EREC+16)
+        ld e,a
+        call pch
+        ld de,s_hc
+        call prt
+        ld a,(EREC+17)
+        ld e,a
+        call pch
         ld de,s_nl
         jp prt
 enone:  ld de,s_eno
@@ -299,6 +316,16 @@ merr:   ld hl,EREC
         ld (evec),hl
         ld hl,evec
 me0:    ld (0F323h),hl
+        ld hl,(esave)               ; the class letters (before anything changes)
+        call klass
+        ld (EREC+16),a
+        ld hl,(esave)
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        call klass
+        ld (EREC+17),a
         ld de,s_g
         call prt
         ld c,1
@@ -306,10 +333,30 @@ me0:    ld (0F323h),hl
         ld de,DMA2
         ld c,1Ah
         call 0005h
-        ld de,0                     ; sector 0
+        ld a,(mode)
+        cp 'G'
+        ld a,0
+        jr nz,mv0
+        ld a,(hval)
+mv0:    ld de,0                     ; sector 0
+        cp 1
+        jr nz,mv1
+        ld de,1440
+mv1:    push af
         ld hl,0100h                 ; H = 1 sector, L = drive A
         ld c,2Fh
         call 0005h
+        pop bc
+        ld c,a
+        ld a,b
+        cp 2
+        ld a,c
+        jr nz,mv2
+        ld de,0                     ; 2: write sector 0 back (fails on the protected copy)
+        ld hl,0100h
+        ld c,30h
+        call 0005h
+mv2:
         push af
         ld hl,(esave)
         ld (0F323h),hl
@@ -369,6 +416,20 @@ et4:    ld de,(EREC+8)
         ld hl,(EREC+10)
 ejp:    jp 0
 retop:  ret
+
+klass:  ld a,h                     ; HL -> A = 'K' / 'C' / 'T'
+        cp 0C0h
+        ld a,'T'
+        ret c
+        push de
+        ld de,(0006h)
+        or a
+        sbc hl,de
+        pop de
+        ld a,'C'
+        ret c
+        ld a,'K'
+        ret
 
 ttrp:   ld a,(TREC)
         cp 'T'
@@ -463,6 +524,8 @@ s_tno:  db "T none", 13, 10, "$"
 s_eno:  db "E none", 13, 10, "$"
 s_eaf:  db "E AF BC DE HL SP: $"
 s_g:    db "G?$"
+s_pc:   db " P=$"
+s_hc:   db " H=$"
 s_derr: db "DERR"
 s_z:    db "Z.", 13, 10, "$"
 s_nl:   db 13, 10, "$"

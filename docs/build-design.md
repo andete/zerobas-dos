@@ -77,12 +77,13 @@ SPDX-License-Identifier: BSD-2-Clause
   word holding its routine's address there was entered, `[blockers_20261214.out](../scratchpad/blockers_20261214.out)`). The handler is entered by a jump with SP =
   `$DBF8`, all four pages RAM, interrupts off: ours ends the program as the warm boot does. The printer echo comes from the disk ROM.
 - **Disk errors:** `$F323`-`$F324` is a pointer of the same form to our disk-error handler's word. The ROM **calls** the
-  handler (SP = `$DB42`, all pages RAM, interrupts off); **the handler prints** the error line and "Abort, Retry,
+  handler (SP = `$DBF2`, all pages RAM, interrupts off); **the handler prints** the error line and "Abort, Retry,
   Ignore?" (our wording, decision 7d), reads the key and **returns C = 0 (ignore), 1 (retry) or 2 (abort)**; the ROM
   does the rest (ignore: the function returns an error; retry: the access again; abort: the program ends, back at
-  the prompt). Measured for "Not ready" on a read (A = 00h, B = 01h, C = 31h, DE = `$0434`, HL = `$0333` at entry);
-  how the other errors and the drive / read-write are encoded is to measure before the message table is fixed
-  `[abort_20261214.out](../scratchpad/abort_20261214.out)`.
+  the prompt). **Its input: A = the drive, C = the error code with bit 0 set for a write** (02h "Not ready" read,
+  01h "Write protect" write), B = 1; DE / HL carry nothing. Measured here and, first, in zerobas's D-DISKVE
+  (2026-11-17), which also found Abort to be a warm boot `[diskve_20261214.out](../scratchpad/diskve_20261214.out),
+  [abort_20261214.out](../scratchpad/abort_20261214.out)`.
 
 ### 3.4 Warm boot
 
@@ -140,9 +141,9 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 
 ## 6. To measure early in M1 (small, but the code depends on them)
 
-- **The disk-error handler's input for other errors** (write protect, a write, drive B, a bad sector): which register
-  carries the error, the drive and read / write, so the handler can print the right line. (Measured 2026-12-14:
-  the `$F323` pointer, the call, who prints, and the return codes 0 / 1 / 2.)
+- **The disk-error codes beyond 01h / 02h** (CRC, seek, record not found, other) and drive B's A, for the handler's
+  message table. (Measured 2026-12-14, agreeing with zerobas's D-DISKVE: the `$F323` pointer, the call, A = drive,
+  C = code | write bit, who prints, the return codes 0 / 1 / 2.)
 - (Measured 2026-12-14, the warm-boot blockers: what the warm boot writes and keeps, the DMA and the drive for the next
   program, the start's writes to `$D613`-`$D658` and `$F323`-`$F326`, `$F325` as a pointer, the reload's size and
   COMMAND.COM's first-entry registers -- sections 3.2-3.5.)
