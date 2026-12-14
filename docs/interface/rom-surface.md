@@ -75,8 +75,20 @@ them from power-on on `[M [kcells_20261214.out](../../scratchpad/kcells_20261214
 **directly** (not by RET), `$535D` (DE = `$D612`, HL = `$D76D`; not in the entry table), STROUT `$F1C9` (DE = `$D951`;
 30 characters through `$53A8`) and CONIN `$5445`, where the run ends waiting for a key (timeout); the program did not
 get control back within it. The same on the three machines `[M [ctlc_path_20261214.out](../../scratchpad/ctlc_path_20261214.out)]`. What `$535D` does, and what the handler
-prints, is not measured `[A]`. `$F325` sits next to `$F323`, the disk-error handler pointer (DISKVE
-and BREAKV in the usual MSX naming `[A: source to confirm]`).
+prints, is not measured `[A]`. (`$F323` / `$F325` are DISKVE and BREAKV in the usual MSX naming `[A: source to
+confirm]`.)
+
+**A disk error: the handler at `$F323`.** `$F323`-`$F324` is a pointer of the same form: it holds the address of a
+word that holds the handler's address (a program putting its routine's address straight there got no prompt and its
+program ended; through a word of its own, its routine was entered). On a disk error the disk ROM **calls** the
+handler (a RET from it comes back) with SP = `$DB42`, every page RAM, interrupts off, and -- for "Not ready" on an
+absolute read of drive A, the one case tried -- A = 00h, F = 30h, B = 01h, C = 31h, DE = `$0434`, HL = `$0333`
+(which register carries the error, the drive and the read / write is not separated `[A]`). **The handler prints the
+message and the question, not the ROM**: with a handler of ours that returns at once, no "Not ready error" and no
+"Abort, Retry, Ignore?" appear. **What the handler returns in C decides**: 0 ignore (the program's RDABS gets A =
+FFh), 1 retry (the ROM repeats the access: A = 00h once the disk is back; while it is still out, the error comes
+again), 2 abort (the program ends, back at `A>`); C left at 31h ended it too (other values not tried `[A]`). The same
+on the three machines `[M [abort_20261214.out](../../scratchpad/abort_20261214.out)]`; with Microsoft's handler, I gave A = FFh as before.
 
 **Page 0 and the disk ROM's RAM code.** Microsoft's page-0 code calls into the disk ROM's RAM code at fixed offsets
 from `$4030`'s answer -- `+$A0` (with every interrupt, before the BIOS's `$0038`), `+$146` (before the ROM's inter-slot
@@ -276,9 +288,9 @@ nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and th
   interrupts off and IX = `$DC5B`, SETDTA returns A = DFh `[M]`.
 - The functions without a measured entry (00h, 03h-05h, 07h, 08h, 0Ah, 1Ch-20h, 25h, 29h) `[A]`.
 - IY through route 2; which registers survive `$F36B` with non-zero values; interrupts after a route-2 call `[A]`.
-- The disk-error handler `$F323`: whether it must be set before the first disk call, and the Abort, Retry and Ignore
-  paths `[A]`.
-- Ctrl-C: `$535D`; what Microsoft's handler prints `[A]`. Whether `$F323` is a pointer of the same form `[A]`.
+- The disk-error handler: the entry registers for other errors (write protect, a write, drive B), the return values
+  other than 0, 1, 2, 31h, and how Abort ends the program (through `$F325`'s handler or another way) `[A]`.
+- Ctrl-C: `$535D`; what Microsoft's handler prints `[A]`.
 - Function FFh's result to the caller `[A]`.
 - Which BASIC / FORMAT registers the ROM reads; FORMAT's return; `$50A9`, FOPEN and RDBLK in the CALL SYSTEM restart
   `[A]`.

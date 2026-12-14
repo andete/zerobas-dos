@@ -14,12 +14,22 @@
 ;      records "TRAP", SP, port A8h and IFF2 at $A100, puts the word back and jumps to it. If CONIN returns: "R=" A
 ;   J  as K, but $F325 points to a word of ours that holds our routine's address (an indirect pointer); our routine
 ;      then hands on through the word the original $F325 points to
-;   T  print the $A100 record ("T SP=.... A8=.. EI=.") or "T none"
+;   G  disk error: $F323 points to a word of ours holding OUR routine's address; print "G?", wait for a key (CONIN:
+;      the session ejects the disk first), then RDABS (2Fh) of drive A's sector 0 into $9000. Our routine, entered on
+;      the error, records "DERR", AF, BC, DE, HL, SP, port A8h and IFF2 at $A110 (an interface crossing into our code),
+;      puts $F323 back and hands on, registers restored, through the word the original $F323 points to. If RDABS
+;      returns: "R=" A
+;   H  as G, but our routine does not hand on: it RETurns with the registers it was entered with -- or, with a digit
+;      after the H (WARM H 1), with C := that digit (who prints the
+;      prompt -- the ROM or MSXDOS.SYS's handler -- and called or jumped: a RET after a jump would crash)
+;   E  as G, but OUR routine's address straight in $F323 (the direct form, a control); hands on to the original as is
+;   T  print the $A100 record ("T SP=.... A8=.. EI=.") or "T none", then the $A110 record ("E AF=... ") or "E none"
 ;   Z  print "Z.", fill $0800-$C3FF with A5h (COMMAND.COM's resident part included, so the check fails), end: the
 ;      reload test's set-up (fake.asm reads the bytes past its end)
 
 SAVE    equ 0A000h
 TREC    equ 0A100h
+EREC    equ 0A110h
 DMA2    equ 9000h
 
         org 0100h
@@ -30,6 +40,19 @@ skip:   ld a,(hl)
         cp ' '
         jr z,skip
         ld (mode),a
+        push hl
+hd:     ld a,(hl)                   ; an optional digit after the mode letter (H's C)
+        inc hl
+        cp ' '
+        jr z,hd
+        sub '0'
+        cp 10
+        jr nc,hd1
+        ld (hval),a
+        ld a,1
+        ld (hflag),a
+hd1:    pop hl
+        ld a,(mode)
         cp 'S'
         jp z,mset
         cp 'F'
@@ -42,6 +65,12 @@ skip:   ld a,(hl)
         jp z,mkey
         cp 'J'
         jp z,mkey
+        cp 'G'
+        jp z,merr
+        cp 'E'
+        jp z,merr
+        cp 'H'
+        jp z,merr
         cp 'T'
         jp z,mtrp
         cp 'Z'
@@ -215,7 +244,133 @@ ct1:    ld (TREC+7),a
         ex de,hl
 ct2:    jp (hl)
 
-mtrp:   ld a,(TREC)
+mtrp:   call ttrp
+        ld a,(EREC)
+        cp 'D'
+        jr nz,enone
+        ld a,(EREC+3)
+        cp 'R'
+        jr nz,enone
+        ld de,s_eaf
+        call prt
+        ld hl,EREC+4
+        ld b,5                      ; AF BC DE HL SP
+ew:     push bc
+        push hl
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        ld a,h
+        call phex
+        ld a,l
+        call phex
+        ld e,' '
+        call pch
+        pop hl
+        inc hl
+        inc hl
+        pop bc
+        djnz ew
+        ld de,s_ta8
+        call prt
+        ld a,(EREC+14)
+        call phex
+        ld de,s_tei
+        call prt
+        ld a,(EREC+15)
+        add a,'0'
+        ld e,a
+        call pch
+        ld de,s_nl
+        jp prt
+enone:  ld de,s_eno
+        jp prt
+
+; ---- G / E ----
+merr:   ld hl,EREC
+        ld (hl),0
+        ld hl,(0F323h)
+        ld (esave),hl
+        ld hl,etrap
+        ld a,(mode)
+        cp 'E'
+        jr z,me0
+        ld (evec),hl
+        ld hl,evec
+me0:    ld (0F323h),hl
+        ld de,s_g
+        call prt
+        ld c,1
+        call 0005h
+        ld de,DMA2
+        ld c,1Ah
+        call 0005h
+        ld de,0                     ; sector 0
+        ld hl,0100h                 ; H = 1 sector, L = drive A
+        ld c,2Fh
+        call 0005h
+        push af
+        ld hl,(esave)
+        ld (0F323h),hl
+        ld de,s_r
+        call prt
+        pop af
+        call phex
+        ld de,s_nl
+        jp prt
+
+etrap:  ld (EREC+12),sp
+        ld (EREC+10),hl
+        ld (EREC+8),de
+        ld (EREC+6),bc
+        push af
+        pop hl
+        ld (EREC+4),hl
+        ld a,i
+        ld a,0
+        jp po,et1
+        inc a
+et1:    ld (EREC+15),a
+        in a,(0A8h)
+        ld (EREC+14),a
+        ld hl,s_derr
+        ld de,EREC
+        ld bc,4
+        ldir
+        ld hl,(esave)
+        ld (0F323h),hl
+        ld a,(mode)
+        cp 'E'
+        jr z,et2
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+et2:    ld (ejp+1),hl
+        ld a,(mode)
+        cp 'H'
+        jr nz,et3
+        ld hl,retop                 ; H: the jump goes to a RET -- back to whoever entered us
+        ld (ejp+1),hl
+et3:    ld bc,(EREC+6)
+        ld a,(mode)
+        cp 'H'
+        jr nz,et4
+        ld a,(hflag)
+        or a
+        jr z,et4
+        ld a,(hval)
+        ld c,a
+et4:    ld de,(EREC+8)
+        ld hl,(EREC+4)
+        push hl
+        pop af
+        ld hl,(EREC+10)
+ejp:    jp 0
+retop:  ret
+
+ttrp:   ld a,(TREC)
         cp 'T'
         jr nz,tnone
         ld a,(TREC+3)
@@ -287,6 +442,10 @@ nib1:   ld e,a
 mode:   db 0
 sfa:    db 0
 ksave:  dw 0
+esave:  dw 0
+hflag:  db 0
+hval:   db 0
+evec:   dw 0
 kvec:   dw 0
 clob:   db 5Ah, 0A5h, 0C9h, 5Ah, 0A5h
 fcb:    db 0, "???????????"
@@ -301,6 +460,10 @@ s_tsp:  db "T SP=$"
 s_ta8:  db " A8=$"
 s_tei:  db " EI=$"
 s_tno:  db "T none", 13, 10, "$"
+s_eno:  db "E none", 13, 10, "$"
+s_eaf:  db "E AF BC DE HL SP: $"
+s_g:    db "G?$"
+s_derr: db "DERR"
 s_z:    db "Z.", 13, 10, "$"
 s_nl:   db 13, 10, "$"
 s_what: db "?", 13, 10, "$"

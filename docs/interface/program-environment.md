@@ -130,7 +130,7 @@ not compare it `[A]`.
 | Ctrl-C during COMMAND.COM's DIR | `^C`, the listing stops, back at the prompt | `[M]` |
 | Ctrl-S | output stops; a key resumes it (measured on COMMAND.COM's DIR with `x`, on the HBD-F1 and the NMS 8250 -- on the CF-3300 Ctrl-S came before the first line; the `x` does not appear at the next `A>`, so it is presumably swallowed `[A]`; a program's CONOUT not measured `[A]`) | `[P 4]` `[M]` |
 | Ctrl-P / Ctrl-N | printer echo on / off `[P 4]`. With no printer ready, Ctrl-P stops the output and Ctrl-N does not resume it: the session stays frozen; CTRL+STOP ends a printer wait ([COPY.md](../command/COPY.md)). `$F23B` = 01 written makes output wait for a printer ([shell.md](shell.md)) | `[M]` |
-| a read with no disk | "Not ready error reading drive A" / "Abort, Retry, Ignore?" | `[P 2.1]` `[M]` |
+| a read with no disk | "Not ready error reading drive A" / "Abort, Retry, Ignore?" -- printed by MSXDOS.SYS's disk-error handler, which the ROM calls through `$F323`; the answer goes back to the ROM as C = 0 / 1 / 2 ([rom-surface.md](rom-surface.md)) | `[P 2.1]` `[M]` `[M [abort_20261214.out](../../scratchpad/abort_20261214.out)]` |
 | R | retries: the same prompt while the disk is out; goes on once it is back | `[M]` |
 | I | ignores this sector; the next read gives the prompt again. In that run the keys typed next were taken as answers, and the end differs per machine (a listing, "File not found", "Bad command"): what follows I is not measured cleanly `[A]` | `[M]` |
 | A | ends the command: back at `A>` | `[M]` |

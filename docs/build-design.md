@@ -75,8 +75,14 @@ SPDX-License-Identifier: BSD-2-Clause
 - **Ctrl-C:** `$F325`-`$F326` holds **a pointer to a word that holds the handler's address** (measured: a program that
   put its own address straight into `$F325` crashed or misbehaved on all three machines; one that put the address of a
   word holding its routine's address there was entered, `[blockers_20261214.out](../scratchpad/blockers_20261214.out)`). The handler is entered by a jump with SP =
-  `$DBF8`, all four pages RAM, interrupts off: ours ends the program as the warm boot does. Abort / Retry / Ignore and
-  the printer echo come from the disk ROM; Abort presumably goes through `$F323` the same way (to measure, section 6).
+  `$DBF8`, all four pages RAM, interrupts off: ours ends the program as the warm boot does. The printer echo comes from the disk ROM.
+- **Disk errors:** `$F323`-`$F324` is a pointer of the same form to our disk-error handler's word. The ROM **calls** the
+  handler (SP = `$DB42`, all pages RAM, interrupts off); **the handler prints** the error line and "Abort, Retry,
+  Ignore?" (our wording, decision 7d), reads the key and **returns C = 0 (ignore), 1 (retry) or 2 (abort)**; the ROM
+  does the rest (ignore: the function returns an error; retry: the access again; abort: the program ends, back at
+  the prompt). Measured for "Not ready" on a read (A = 00h, B = 01h, C = 31h, DE = `$0434`, HL = `$0333` at entry);
+  how the other errors and the drive / read-write are encoded is to measure before the message table is fixed
+  `[abort_20261214.out](../scratchpad/abort_20261214.out)`.
 
 ### 3.4 Warm boot
 
@@ -134,7 +140,9 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 
 ## 6. To measure early in M1 (small, but the code depends on them)
 
-- **How Abort after a disk error reaches MSXDOS.SYS** (`$F323`, presumably a pointer like `$F325`).
+- **The disk-error handler's input for other errors** (write protect, a write, drive B, a bad sector): which register
+  carries the error, the drive and read / write, so the handler can print the right line. (Measured 2026-12-14:
+  the `$F323` pointer, the call, who prints, and the return codes 0 / 1 / 2.)
 - (Measured 2026-12-14, the warm-boot blockers: what the warm boot writes and keeps, the DMA and the drive for the next
   program, the start's writes to `$D613`-`$D658` and `$F323`-`$F326`, `$F325` as a pointer, the reload's size and
   COMMAND.COM's first-entry registers -- sections 3.2-3.5.)
