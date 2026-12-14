@@ -15,7 +15,17 @@
 
         include "regshell_v.inc"
 
+    ifdef RESAT
+RESADR  equ RESAT               ; regshell_v.inc may set RESAT (the block's address) and PADB (bytes of padding, even)
+    else
 RESADR  equ 0B000h
+    endif
+    ifndef PADB
+PADB    equ 0
+    endif
+    ifndef PADFILL
+PADFILL equ 0E5h               ; the padding's byte
+    endif
 
         org 0100h
 
@@ -86,6 +96,10 @@ resblk: ld e,'R'
         call 0005h
         jr $
         db "OURS!"              ; pads the block to an even length (14 bytes: the word sum steps by 2)
+        ds PADB, PADFILL
+    ifdef PADW
+        dw PADW                 ; one extra word: moves the sum without changing the length much
+    endif
 reslen  equ $ - resblk
 
         end start

@@ -141,6 +141,9 @@ proc tpacode {} {
 proc trk {} {
   set pc [reg pc]; set sp [reg sp]
   set k [klass $pc]
+  # the last 12 steps outside the TPA: class (0038 for page 0's interrupt entry), SP, IFF -- never a PC
+  if {$k ne "tpa"} { lappend ::hist [format "%%s/%%04X/%%d" [expr {$pc == 0x38 ? "INT" : $k}] $sp [expr {[reg iff] & 1}]]
+    if {[llength $::hist] > 12} { set ::hist [lrange $::hist end-11 end] } }
   if {$k ne $::prevk} {
     set ret [expr {$sp == $::prevsp + 2}]
     if {$::prevk eq "tpa"} {
@@ -151,13 +154,14 @@ proc trk {} {
         incr ::out($key) } } elseif {$k eq "tpa" && $ret && $::prevk eq "kernel" && $::retin} {
       # --ret-in: also the kernel's returns into the TPA, by address (an entry made by RET looks like a return)
       set key [format R%%04X $pc]
-      if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X from=%%s pSP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp $::prevk $::prevsp] }
+      if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X from=%%s pSP=%%04X last: %%s" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp $::prevk $::prevsp [join $::hist " "]] }
       incr ::in($key) } elseif {$k eq "tpa" && !$ret} {
       set key [format %%04X $pc]
-      if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X from=%%s pSP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp $::prevk $::prevsp] }
+      if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X from=%%s pSP=%%04X last: %%s" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp $::prevk $::prevsp [join $::hist " "]] }
       incr ::in($key) } }
   set ::prevk $k; set ::prevsp $sp
   return 0 }
+set ::hist {}
 set ::retin %(retin)s
 set ::kcells %(kcells)s
 set ::dfloor %(dfloor)s

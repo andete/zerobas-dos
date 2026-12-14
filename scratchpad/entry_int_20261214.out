@@ -1,0 +1,105 @@
+######## case a B000 14
+######## ALG 3 (      65 bytes)
+-- PHASE tiny
+   IN RB000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case e B000 0823 words, padding 00h
+######## ALG 3 (    4217 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x3 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case g B000 00FF words
+######## ALG 3 (     561 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case h B000 0100 words
+######## ALG 3 (     563 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x2 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 9 words
+######## ALG 3 (      69 bytes)
+-- PHASE tiny
+   IN RB000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 10 words
+######## ALG 3 (      71 bytes)
+-- PHASE tiny
+   IN RB000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 11 words
+######## ALG 3 (      73 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 12 words
+######## ALG 3 (      75 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 13 words
+######## ALG 3 (      77 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 14 words
+######## ALG 3 (      79 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x2 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 15 words
+######## ALG 3 (      81 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x3 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 16 words
+######## ALG 3 (      83 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 32 words
+######## ALG 3 (     115 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 64 words
+######## ALG 3 (     179 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x2 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
+######## case w B000 128 words
+######## ALG 3 (     307 bytes)
+-- PHASE tiny
+   IN B000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+-- PHASE dir
+   IN R8000 x1 AF=5244 BC=A702 DE=3552 HL=A752 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DBFE last: kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DBFE/1
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE from=kernel pSP=DBFC last: kernel/DBEE/0 kernel/DBEE/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF0/0 kernel/DBF2/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFC/1
