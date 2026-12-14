@@ -19,6 +19,9 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 --keep-blank PATH keeps the image a D:blank step's FORMAT wrote (e.g. to boot a stand-in from a disk a ROM formatted)
   X:stop      press CTRL+STOP for 0.2 s through the keyboard matrix (row 6 bit 1, row 7 bit 4; MSX TDB): the BIOS's
               break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
+  D:med=BB:FFFFFF  insert an empty 720 KB disk of ours (empty_disk) with the BPB's media byte BB and both FATs
+              starting with the bytes FFFFFF (hex) -- a disk the BDOS may refuse (no oracle bytes)
+  D:file=PATH  insert an image file of ours that a run script built (no oracle bytes)
   D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy;
               D:blank  an all-zero 720 KB image of ours (to FORMAT); its BPB and directory are printed afterwards
   F:NAME.EXT=hexbytes or F:NAME.EXT="text" (\r \n \xNN escapes)   (before boot) one more file of ours on the copy;
@@ -169,6 +172,10 @@ def build(steps, out, dsk, clock=False, dskb=None):
             cmd = "" if dskb is None else ("diskb eject" if arg == "eject" else f"diskb {{{dskb}}}" if arg == "main"
                                            else f"diskb {{{dskb}.{arg}}}")
             acts.append((cmd, "0.3"))
+        elif kind == "D" and arg.startswith("file="):
+            acts.append((f"diska {{{arg[5:]}}}", "0.3"))
+        elif kind == "D" and arg.startswith("med="):
+            acts.append((f"diska {{{dsk}.{arg.replace('=', '_').replace(':', '_')}}}", "0.3"))
         elif kind == "D":
             if arg not in ("eject", "main", "fresh", "blank", "ro"):
                 raise SystemExit(f"unknown disk step {st!r}")
@@ -340,6 +347,15 @@ def main():
             open(dskb + ".blank", "wb").write(bytes(737280))
         open(dsk + ".fresh", "wb").write(img)
         open(dsk + ".blank", "wb").write(bytes(737280))
+        for st in steps:
+            if st.startswith("D:med="):
+                bb, ff = st[6:].split(":")
+                m = empty_disk()
+                m[21] = int(bb, 16)
+                for f in range(2):
+                    o = 512 + f * 3 * 512
+                    m[o:o + len(ff) // 2] = bytes.fromhex(ff)
+                open(dsk + "." + st[2:].replace("=", "_").replace(":", "_"), "wb").write(m)
         if os.path.exists(dsk + ".ro"):
             os.chmod(dsk + ".ro", 0o644)
         open(dsk + ".ro", "wb").write(img)

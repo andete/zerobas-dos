@@ -90,6 +90,13 @@ SPDX-License-Identifier: BSD-2-Clause
   line, then `<text> reading|writing drive d`, a new line, `Abort, Retry, Ignore? `, the key echoed, a new line; return A = 2, R = 1,
   I = 0. Measured by calling Microsoft's handler with every code `[dvecall_20261214.out](../scratchpad/dvecall_20261214.out)`; the exact
   layout and the other keys are in [rom-surface.md](interface/rom-surface.md).
+- **The code is the disk ROM's, passed through.** A disk whose media byte the ROM refuses reaches the handler as 0Ah
+  (HBD-F1, NMS 8250: "Unsupported media type", no question) or 0Ch (CF-3300: "Disk error", asks), with **B = the
+  media byte** instead of 1. So the handler must key its line on C alone, treat B as data, and print "Disk error"
+  for any code it does not know: a real drive's CRC / seek / record-not-found codes (never seen on an emulated image)
+  and other disk ROMs' codes land there `[badmedia_20261214.out](../scratchpad/badmedia_20261214.out)`. A broken
+  cluster chain calls no handler: the file ends early (match the reference's record counts, decision 7e,
+  `[badfat_20261214.out](../scratchpad/badfat_20261214.out)`).
 
 ### 3.4 Warm boot
 
@@ -147,8 +154,11 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 
 ## 6. To measure early in M1 (small, but the code depends on them)
 
-- **The disk-error handler's edges**: which real failures reach it as 0Ah or FEh / FFh; codes 21h-FDh; keys other
-  than A / R / I. (Measured 2026-12-14, agreeing with zerobas's D-DISKVE: the `$F323` pointer, the call, A = drive,
+- **The disk-error handler's edges**: which failure gives FEh / FFh ("Bad FAT"); codes 21h-FDh; keys other than
+  A / R / I; the CRC / seek / record-not-found / write-fault paths on real hardware.
+- **Real hardware** (a first-class target, no hardware yet): everything the emulator cannot produce is listed in the
+  pages as `[A: real hardware]`; the disk-change timing (a swap within a second goes unnoticed) is a disk-ROM
+  matter, not ours, but a reason to test on real drives. (Measured 2026-12-14, agreeing with zerobas's D-DISKVE: the `$F323` pointer, the call, A = drive,
   C = code | write bit, who prints, the return codes 0 / 1 / 2, and the message table for every code.)
 - (Measured 2026-12-14, the warm-boot blockers: what the warm boot writes and keeps, the DMA and the drive for the next
   program, the start's writes to `$D613`-`$D658` and `$F323`-`$F326`, `$F325` as a pointer, the reload's size and

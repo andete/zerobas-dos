@@ -118,6 +118,31 @@ character, on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 `[M [dvecall_20
 reports as 0Ah or FEh / FFh is not measured, nor the codes between 21h and FDh, lower-case keys, or any key other
 than A / R / I `[A]`.
 
+**Where 0Ah comes from: a media byte the disk ROM refuses.** Empty 720 KB disks of ours, swapped in while a program
+waits, then a directory search (warm.asm G 3, the handler recorded and handed on), with one byte changed each:
+
+| first FAT byte (BPB says F9h) | CF-3300 | VG-8020 + HBD-F1 | NMS 8250 |
+|---|---|---|---|
+| F9h (control), F8h, FBh | no error | no error | no error |
+| 00h, F0h | C = **0Ch**, B = the byte: "Disk error reading", asks; asks again after Ignore | C = **0Ah**, B = the byte: "Unsupported media type", no question | as the HBD-F1 |
+| FCh | no error | C = 0Ah, B = FCh | C = 0Ah, B = FCh |
+| FAT bytes 1-2 not FFh FFh; the BPB's media byte 00h | no error | no error | no error |
+
+A = 00h (the drive) in every call. So the code is the disk ROM's (the published DSKIO 0Ch, "other error", on the
+CF-3300), **B carries the media byte** in these calls instead of 1, and the same bad disk prints a different line
+on different machines. Only the first FAT byte counts: MSX-DOS 1 takes the media from the FAT, not from the BPB `[M
+[badmedia_20261214.out](../../scratchpad/badmedia_20261214.out), [badmedia_A_20261214.out](../../scratchpad/badmedia_A_20261214.out)]`. (A swap within a second of the last access goes unnoticed on the CF-3300 and the NMS 8250, which then
+keep the old disk's FAT: the disk ROM's change check is timed. The runs wait 3 s after each swap.)
+
+**A broken cluster chain calls no handler.** A 4096-byte file of ours (four 1 KB clusters) read with RDSEQ: every
+broken chain just ends the file early, with A = 01h and no handler call, on all three machines alike -- records read:
+intact chain 20h; chain ending after two clusters 10h; into a free entry 11h; into cluster 1 18h; past the last
+cluster, or into the bad-cluster mark FF7h, 19h; starting at cluster 0, 00h; starting past the last cluster, 09h `[M
+[badfat_20261214.out](../../scratchpad/badfat_20261214.out)]`. The odd counts (a record or a cluster read after a broken link) are the reference's behaviour; what it
+reads there is not measured `[A]`.
+
+**FEh / FFh ("Bad FAT") were not produced** by any of these disks; which failure gives them is open `[A]`.
+
 **Page 0 and the disk ROM's RAM code.** Microsoft's page-0 code calls into the disk ROM's RAM code at fixed offsets
 from `$4030`'s answer -- `+$A0` (with every interrupt, before the BIOS's `$0038`), `+$146` (before the ROM's inter-slot
 calls such as `$4013` / `$4010`), `+$18D` (with the page-1 switches), and is returned to at `+$189` / `+$1FE` -- **the
@@ -316,8 +341,10 @@ nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and th
   interrupts off and IX = `$DC5B`, SETDTA returns A = DFh `[M]`.
 - The functions without a measured entry (00h, 03h-05h, 07h, 08h, 0Ah, 1Ch-20h, 25h, 29h) `[A]`.
 - IY through route 2; which registers survive `$F36B` with non-zero values; interrupts after a route-2 call `[A]`.
-- The disk-error handler: which real failures the ROM reports as 0Ah or FEh / FFh; the codes 21h-FDh; lower-case
-  and other keys at the question `[A]`.
+- The disk-error handler: which failure gives FEh / FFh ("Bad FAT"); the codes 21h-FDh; lower-case and other keys
+  at the question; what a broken chain's extra records read `[A]`. The CRC, seek, record-not-found and write-fault
+  codes cannot come from an emulated disk image: they are checked only by the handler's table here, and need real
+  hardware `[A: real hardware]`.
 - Ctrl-C: `$535D`; what Microsoft's handler prints `[A]`.
 - Function FFh's result to the caller `[A]`.
 - Which BASIC / FORMAT registers the ROM reads; FORMAT's return; `$50A9`, FOPEN and RDBLK in the CALL SYSTEM restart

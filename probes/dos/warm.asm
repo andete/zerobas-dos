@@ -21,7 +21,9 @@
 ;      returns: "R=" A
 ;      G with a digit: 0 (or none) RDABS sector 0 (the session ejects the disk: "Not ready"); 1 RDABS sector 1440,
 ;      past the end of a 720 KB disk (zerobas's D-DISKVE case); 2 RDABS sector 0 then WRABS it back (the session
-;      swaps in a write-protected copy: "Write protect"). The record also gets two class letters, P for the original
+;      swaps in a write-protected copy: "Write protect"); 3 SFIRST "????????.???" on drive A (the session swaps in a
+;      disk with a bad media byte / FAT: the BDOS logs it in); 4 FOPEN "BAD.TXT" on drive A, then RDSEQ up to 40 times (5 KB: past the 4 KB file)
+;      while A = 0 (the session swaps in a disk of ours whose file has a broken cluster chain); "N=" the records read (hex), "R=" the last A. The record also gets two class letters, P for the original
 ;      $F323 pointer and H for the handler address it holds: K from ($0006) up (MSXDOS.SYS's memory), C in $C000 up to
 ;      ($0006) (COMMAND.COM's resident area), T below $C000 -- a class, never a value
 ;   H  as G, but our routine does not hand on: it RETurns with the registers it was entered with -- or, with a digit
@@ -133,7 +135,7 @@ mg1:    inc hl
         call pch
         ld ix,0                     ; IX walks $0000-$0007, IY the saved copy
         ld iy,SAVE
-        ld b,8
+        ld b,40
 by:     ld a,(ix+0)
         ld e,'='
         cp (iy+0)
@@ -342,7 +344,39 @@ mv0:    ld de,0                     ; sector 0
         cp 1
         jr nz,mv1
         ld de,1440
-mv1:    push af
+mv1:    cp 4
+        jr nz,mv1a
+        ld de,bfcb                  ; 4: open BAD.TXT and read along its chain
+        ld c,0Fh
+        call 0005h
+        or a
+        jr nz,mv2
+        ld b,40
+mv4:    push bc
+        ld de,bfcb
+        ld c,14h
+        call 0005h
+        pop bc
+        or a
+        jr nz,mv4e
+        djnz mv4
+mv4e:   push af
+        ld a,40
+        sub b
+        ld (nrec),a
+        ld de,s_n
+        call prt
+        ld a,(nrec)
+        call phex
+        pop af
+        jr mv2
+mv1a:   cp 3
+        jr nz,mv1b
+        ld de,sfcb                  ; 3: a directory search makes the BDOS log in the disk
+        ld c,11h
+        call 0005h
+        jr mv2
+mv1b:   push af
         ld hl,0100h                 ; H = 1 sector, L = drive A
         ld c,2Fh
         call 0005h
@@ -523,6 +557,12 @@ s_tei:  db " EI=$"
 s_tno:  db "T none", 13, 10, "$"
 s_eno:  db "E none", 13, 10, "$"
 s_eaf:  db "E AF BC DE HL SP: $"
+s_n:    db "N=$"
+nrec:   db 0
+bfcb:   db 1, "BAD     TXT"
+        ds 24
+sfcb:   db 1, "???????????"
+        ds 24
 s_g:    db "G?$"
 s_pc:   db " P=$"
 s_hc:   db " H=$"

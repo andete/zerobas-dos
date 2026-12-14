@@ -1,0 +1,939 @@
+
+===== CF
+-- step 0: 'K:\\x08WARM G 3\\r'  (t=18.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WA.
+-- step 1: 'U:G?'  (t=21.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?.
+-- step 2: 'D:med=F9:F9FFFF'  (t=21.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?.
+-- step 3: 'W:3'  (t=24.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?.
+-- step 4: 'K:x'  (t=24.9 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?x.
+-- step 5: 'S:'  (t=28.4 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>.
+-- step 6: 'K:A'  (t=28.7 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 7: 'S:'  (t=31.0 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 8: 'D:main'  (t=31.3 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 9: 'S:'  (t=33.5 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 10: 'T:\\x08WARM T'  (t=37.3 s)
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>.
+-- step 11: 'K:\\x08WARM G 3\\r'  (t=37.6 s)
+   |  Enter new date:
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WAR.
+-- step 12: 'U:G?'  (t=40.6 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 13: 'D:med=F9:00FFFF'  (t=40.9 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 14: 'W:3'  (t=43.9 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 15: 'K:x'  (t=44.2 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x.
+-- step 16: 'S:'  (t=47.4 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 17: 'K:A'  (t=47.7 s)
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 18: 'S:'  (t=50.0 s)
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 19: 'D:main'  (t=50.3 s)
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 20: 'S:'  (t=52.5 s)
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 21: 'T:\\x08WARM T'  (t=56.8 s)
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>.
+-- step 22: 'K:\\x08WARM G 3\\r'  (t=57.1 s)
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WAR.
+-- step 23: 'U:G?'  (t=60.1 s)
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?.
+-- step 24: 'D:med=F9:F0FFFF'  (t=60.4 s)
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?.
+-- step 25: 'W:3'  (t=63.4 s)
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?.
+-- step 26: 'K:x'  (t=63.7 s)
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x.
+-- step 27: 'S:'  (t=66.9 s)
+   |  T none
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 28: 'K:A'  (t=67.2 s)
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 29: 'S:'  (t=69.5 s)
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 30: 'D:main'  (t=69.8 s)
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 31: 'S:'  (t=72.0 s)
+   |  E AF BC DE HL SP: 001B 000C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 32: 'T:\\x08WARM T'  (t=76.5 s)
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>.
+-- step 33: 'K:\\x08WARM G 3\\r'  (t=76.8 s)
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WA.
+-- step 34: 'U:G?'  (t=79.8 s)
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?.
+-- step 35: 'D:med=F9:FBFFFF'  (t=80.1 s)
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?.
+-- step 36: 'W:3'  (t=83.1 s)
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?.
+-- step 37: 'K:x'  (t=83.4 s)
+   |  Abort, Retry, Ignore? A
+   |  A>WARM T
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x.
+-- step 38: 'S:'  (t=86.9 s)
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>.
+-- step 39: 'K:A'  (t=87.2 s)
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 40: 'S:'  (t=89.5 s)
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 41: 'D:main'  (t=89.8 s)
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 42: 'S:'  (t=92.0 s)
+   |  T none
+   |  E AF BC DE HL SP: 00BB F00C 0
+   |  54C 042B DBEA  A8=FF EI=0 P=K
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 43: 'T:\\x08WARM T'  (t=96.0 s)
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>.
+-- step 44: 'K:\\x08WARM G 3\\r'  (t=96.3 s)
+   |   H=K
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WAR.
+-- step 45: 'U:G?'  (t=99.6 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 46: 'D:med=F9:F8FFFF'  (t=99.9 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 47: 'W:3'  (t=102.9 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 48: 'K:x'  (t=103.2 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x.
+-- step 49: 'S:'  (t=106.9 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>.
+-- step 50: 'K:A'  (t=107.2 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 51: 'S:'  (t=109.5 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 52: 'D:main'  (t=109.8 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 53: 'S:'  (t=112.0 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 54: 'T:\\x08WARM T'  (t=116.3 s)
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>.
+-- step 55: 'K:\\x08WARM G 3\\r'  (t=116.6 s)
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WAR.
+-- step 56: 'U:G?'  (t=119.6 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 57: 'D:med=F9:FCFFFF'  (t=119.9 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 58: 'W:3'  (t=122.9 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 59: 'K:x'  (t=123.2 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x.
+-- step 60: 'S:'  (t=126.7 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>.
+-- step 61: 'K:A'  (t=127.0 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 62: 'S:'  (t=129.2 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 63: 'D:main'  (t=129.5 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 64: 'S:'  (t=131.8 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 65: 'T:\\x08WARM T'  (t=136.0 s)
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>.
+-- step 66: 'K:\\x08WARM G 3\\r'  (t=136.3 s)
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WAR.
+-- step 67: 'U:G?'  (t=139.3 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 68: 'D:med=F9:F900FF'  (t=139.6 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 69: 'W:3'  (t=142.6 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 70: 'K:x'  (t=142.9 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x.
+-- step 71: 'S:'  (t=146.7 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>.
+-- step 72: 'K:A'  (t=147.0 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 73: 'S:'  (t=149.2 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 74: 'D:main'  (t=149.5 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 75: 'S:'  (t=151.8 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 76: 'T:\\x08WARM T'  (t=155.8 s)
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>.
+-- step 77: 'K:\\x08WARM G 3\\r'  (t=156.1 s)
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WA.
+-- step 78: 'U:G?'  (t=159.1 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 79: 'D:med=F9:F9FF00'  (t=159.4 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 80: 'W:3'  (t=162.4 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 81: 'K:x'  (t=162.7 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x.
+-- step 82: 'S:'  (t=166.4 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>.
+-- step 83: 'K:A'  (t=166.7 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 84: 'S:'  (t=169.0 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 85: 'D:main'  (t=169.3 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 86: 'S:'  (t=171.5 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 87: 'T:\\x08WARM T'  (t=175.5 s)
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>.
+-- step 88: 'K:\\x08WARM G 3\\r'  (t=175.8 s)
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WAR.
+-- step 89: 'U:G?'  (t=178.8 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 90: 'D:med=00:F9FFFF'  (t=179.1 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 91: 'W:3'  (t=182.1 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?.
+-- step 92: 'K:x'  (t=182.4 s)
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x.
+-- step 93: 'S:'  (t=186.2 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>.
+-- step 94: 'K:A'  (t=186.5 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 95: 'S:'  (t=188.7 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 96: 'D:main'  (t=189.0 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 97: 'S:'  (t=191.3 s)
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>A.
+-- step 98: 'T:\\x08WARM T'  (t=195.3 s)
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>.
+-- step 98: 'T:\\x08WARM T'  (t=196.0 s)
+   |  E none
+   |  A>WARM G 3
+   |  G?x
+   |  R=FF
+   |  A>WARM T
+   |  T none
+   |  E none
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM       1327 date=0000 time=0000 attr=20 sha=75e187556618
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
