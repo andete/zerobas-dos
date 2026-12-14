@@ -143,6 +143,26 @@ reads there is not measured `[A]`.
 
 **FEh / FFh ("Bad FAT") were not produced** by any of these disks; which failure gives them is open `[A]`.
 
+**Real-drive errors, through DMK images.** A `.dsk` image cannot fail a sector, but a DMK image holds the raw MFM
+tracks (sector headers, data, CRCs), and openMSX's WD2793 -- the controller all three machines have -- checks them
+as the chip does. [dmk.py](../../probes/dos/dmk.py) writes such an image of ours with one fault; the same 4096-byte
+file read with RDSEQ, the fault in its third 1 KB cluster (logical sector 16) or, for the wrong track, its fourth
+(track 1):
+
+| fault | CF-3300 | VG-8020 + HBD-F1 | NMS 8250 |
+|---|---|---|---|
+| none (control) | all 20h records, no error | same | same |
+| a bad data CRC | C = **04h**: "Disk error reading", asks | same | same |
+| no sector header (record not found) | C = **02h**: "**Not ready** error reading", asks | C = **08h**: "Disk error reading", asks | as the CF-3300 |
+| a bad header CRC | as "no header" | as "no header" | as "no header" |
+| every header on the track says track 5 | as "no header" | as "no header" | as "no header" |
+
+A = 00h, B = 01h in every call. After Ignore on the CRC error the read goes on to the end (20h records: the sector's
+bytes as they came). A sector that cannot be found reads as "Not ready" on two of the three machines: the code is
+the disk ROM's (above), and no case gave 06h (seek: the ROMs do not verify the track on a seek, or report it as
+these). `[M [dmkerr_20261214.out](../../scratchpad/dmkerr_20261214.out)]`. A write to a faulty sector is possible the same way, not yet run `[A]`; write fault has no WD2793 signal, and it
+and a drive that stops mid-transfer would need changes to openMSX `[A: real hardware]`.
+
 **Page 0 and the disk ROM's RAM code.** Microsoft's page-0 code calls into the disk ROM's RAM code at fixed offsets
 from `$4030`'s answer -- `+$A0` (with every interrupt, before the BIOS's `$0038`), `+$146` (before the ROM's inter-slot
 calls such as `$4013` / `$4010`), `+$18D` (with the page-1 switches), and is returned to at `+$189` / `+$1FE` -- **the
@@ -342,9 +362,10 @@ nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and th
 - The functions without a measured entry (00h, 03h-05h, 07h, 08h, 0Ah, 1Ch-20h, 25h, 29h) `[A]`.
 - IY through route 2; which registers survive `$F36B` with non-zero values; interrupts after a route-2 call `[A]`.
 - The disk-error handler: which failure gives FEh / FFh ("Bad FAT"); the codes 21h-FDh; lower-case and other keys
-  at the question; what a broken chain's extra records read `[A]`. The CRC, seek, record-not-found and write-fault
-  codes cannot come from an emulated disk image: they are checked only by the handler's table here, and need real
-  hardware `[A: real hardware]`.
+  at the question; what a broken chain's extra records read `[A]`. CRC and record-not-found errors are measured
+  through DMK images (above); errors on a write are possible
+  the same way but not run `[A]`; a seek error (06h) and write fault need real hardware or a changed openMSX `[A:
+  real hardware]`.
 - Ctrl-C: `$535D`; what Microsoft's handler prints `[A]`.
 - Function FFh's result to the caller `[A]`.
 - Which BASIC / FORMAT registers the ROM reads; FORMAT's return; `$50A9`, FOPEN and RDBLK in the CALL SYSTEM restart

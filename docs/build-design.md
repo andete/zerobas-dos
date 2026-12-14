@@ -96,7 +96,11 @@ SPDX-License-Identifier: BSD-2-Clause
   for any code it does not know: a real drive's CRC / seek / record-not-found codes (never seen on an emulated image)
   and other disk ROMs' codes land there `[badmedia_20261214.out](../scratchpad/badmedia_20261214.out)`. A broken
   cluster chain calls no handler: the file ends early (match the reference's record counts, decision 7e,
-  `[badfat_20261214.out](../scratchpad/badfat_20261214.out)`).
+  `[badfat_20261214.out](../scratchpad/badfat_20261214.out)`). Through DMK raw-track images (probes/dos/dmk.py):
+  a bad data CRC is 04h ("Disk error") on all three machines, and Ignore delivers the sector as read; a sector that
+  cannot be found is 02h ("Not ready") on the CF-3300 / NMS 8250 and 08h on the HBD-F1
+  `[dmkerr_20261214.out](../scratchpad/dmkerr_20261214.out)`. **DMK images are the test bed for the error paths:**
+  our MSXDOS.SYS runs the same cases and must print and return the same.
 
 ### 3.4 Warm boot
 
@@ -157,7 +161,7 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 - **The disk-error handler's edges**: which failure gives FEh / FFh ("Bad FAT"); codes 21h-FDh; keys other than
   A / R / I; the CRC / seek / record-not-found / write-fault paths on real hardware.
 - **Real hardware** (a first-class target, no hardware yet): everything the emulator cannot produce is listed in the
-  pages as `[A: real hardware]`; the disk-change timing (a swap within a second goes unnoticed) is a disk-ROM
+  pages as `[A: real hardware]` (left after the DMK runs: seek errors and write fault; errors on a write can still be run with DMK); the disk-change timing (a swap within a second goes unnoticed) is a disk-ROM
   matter, not ours, but a reason to test on real drives. (Measured 2026-12-14, agreeing with zerobas's D-DISKVE: the `$F323` pointer, the call, A = drive,
   C = code | write bit, who prints, the return codes 0 / 1 / 2, and the message table for every code.)
 - (Measured 2026-12-14, the warm-boot blockers: what the warm boot writes and keeps, the DMA and the drive for the next
