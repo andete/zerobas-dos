@@ -36,6 +36,8 @@ TCL = r"""
 set ::log [open {%(log)s} w]
 proc say {s} { puts $::log $s; flush $::log }
 set ::on 0; set ::prevk tpa; set ::prevsp 0; set ::frames {}
+set ::p0calls {}
+proc slots {} { set r {}; foreach p {0 1 2 3} { lappend r [string map {" " "-"} [get_selected_slot $p]] }; join $r , }
 proc ramp {p} { expr {[get_selected_slot $p] eq $::ram} }
 proc klass {a} {
   set p [expr {$a >> 14}]
@@ -69,8 +71,19 @@ proc trk {} {
     # the same into page 0: the target only when it is a published entry (the BIOS's restarts and slot routines, $0000,
     # $0005), else "other"
     if {$k eq "page0" && $::prevk in {rom diskrom-code diskrom-ram bios-ram}} {
-      if {$pc in {0 5 8 12 16 20 24 28 32 36 40 48 56}} { set t [format x%%04X $pc] } else { set t other }
+      if {$pc in {0 5 8 12 16 20 24 28 32 36 40 48 56}} { set t [format x%%04X $pc] } else {
+        # ruling 2026-12-14 (Joost: "Yes, record it"): the non-published page-0 address is named, with the registers
+        # and slots at the call and at its return -- never its bytes
+        set t [format o%%04X $pc]
+        if {$sp == $::prevsp - 2} {
+          lappend ::p0calls $sp
+          say [format "XO %%s %%04X in  AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X slots=%%s" $row $pc \
+            [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp [slots]] } }
       say "XP $row $::prevk [expr {$sp - $::prevsp}] $t" }
+    if {$::prevk eq "page0" && [llength $::p0calls] && $sp == [lindex $::p0calls end] + 2} {
+      set ::p0calls [lrange $::p0calls 0 end-1]
+      say [format "XO %%s %%04X out AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X slots=%%s" $row $pc \
+        [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp [slots]] }
     # a ROM calling out pushes a return address: remember that stack depth, so the matching return into the ROM can be
     # told from an entry into it made by RET (MSXDOS.SYS dispatching), which is recorded with its target
     if {$::prevk eq "rom" && $sp == $::prevsp - 2} { lappend ::frames $sp }
@@ -152,10 +165,14 @@ def main():
         lines = open(log).read().splitlines() if os.path.exists(log) else ["NO LOG"]
         per = collections.OrderedDict()
         xk = collections.Counter()
+        xo = []
         for l in lines:
             if l.startswith("XP "):
                 _, row, src, d, t = l.split()
                 xk[(int(row), src, {"-2": "call", "2": "return"}.get(d, f"sp{int(d):+d}") + " p0:" + t)] += 1
+                continue
+            if l.startswith("XO "):
+                xo.append(l)
                 continue
             if l.startswith("XD "):
                 _, row, src, d = l.split()
@@ -185,6 +202,10 @@ def main():
             for l in lines:
                 if l.split()[:2] in (["XK", "1"], ["XP", "1"], ["XD", "1"], ["RD", "1"], ["XK", "2"], ["XP", "2"]):
                     print("     " + l)
+        if xo:                       # the non-published page-0 call: distinct in/out records, with counts
+            print("   the non-published page-0 call (row, address, in / out, registers, slots):")
+            for l, n in collections.Counter(" ".join(x.split()[1:]) for x in xo).items():
+                print(f"     {l}  x{n}")
         print("   into MSXDOS.SYS's code, and into page 0 (p0: the published entry or other) (row, from, how: count):")
         for (row, src, how), n in sorted(xk.items()):
             f = funcs[row] if row < len(funcs) else None

@@ -134,6 +134,12 @@ trx:    ld a,0C3h
         ld hl,t5
         ld (0006h),hl
     endif
+    if P3B                          ; variant 9: our own routine at $003B, the page-0 address the disk ROM's RAM code
+        ld hl,p3bt                  ; calls to set a secondary slot register (bdosmap_split, ruling 2026-12-14),
+        ld de,003Bh                 ; written from its measured effect: A = A8h with page 3 on the slot, D = the
+        ld bc,p3be-p3bt             ; bits to set, E = their mask; returns L = the register before, A = the A8h
+        ldir                        ; value restored
+    endif
         ei
     if PAUSE                        ; variants 6 / 7: wait before the first sector call for the transplant harness
         ld a,1
@@ -283,6 +289,27 @@ done:   ld a,1
 fin:    jr fin
 
         include "p0svc.inc"
+
+; ---- variant 9: copied to $003B; position-independent ----
+p3bt:   push bc
+        ld b,a
+        in a,(0A8h)
+        ld c,a                      ; the A8h value to restore
+        ld a,b
+        out (0A8h),a
+        ld a,(0FFFFh)
+        cpl
+        ld l,a                      ; the secondary register before
+        ld a,e
+        cpl
+        and l
+        or d
+        ld (0FFFFh),a
+        ld a,c
+        out (0A8h),a
+        pop bc
+        ret
+p3be:
 
 bufs:   dw 0C400h, 2000h
 trents: dw 0000h, 0008h, 000Ch, 0010h, 0014h, 0018h, 0020h, 0028h, 002Ch, 0034h, 0FFFFh

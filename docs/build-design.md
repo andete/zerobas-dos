@@ -126,13 +126,13 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
   not read A at the FCB entries; the whole word of the checksum is compared and the
   start is entered by RET with HL = the start; BUFIN's template is the caller's buffer; COMMAND.COM uses one word below
   `$DC00`.)
-- **The page-0 address the disk ROM's RAM code calls** that is not a published entry ([rom-surface.md](interface/rom-surface.md)):
-  what our page 0 must hold there, if anything -- needs a ruling to name it.
+- (`$003B`, the page-0 address the disk ROM's RAM code calls, is reached only through Microsoft's own ENASLT: with
+  our own page-0 slot routines nothing is owed there -- [rom-surface.md](interface/rom-surface.md).)
 - **The CF-3300's absolute sectors** ([phase0-f37d.md](phase0-f37d.md) rule 18): with page 1 RAM under our stand-in
   `$F37D` hangs on them; the start calls (`$4030`, `$50A9`) do not remove it (2026-12-03), and the absolute-sector
-  path's crossings are the same as on the other machines (2026-12-14). Transplanting page 0 is refused by the capture
-  library (page 3 only), and naming the non-published page-0 address needs a ruling. Route 1 is what programs that
-  call `$F37D` themselves use.
+  path's crossings are the same as on the other machines, and a `$003B` routine of ours does not help (2026-12-14).
+  Untried: the rest of Microsoft's page 0 (a transplant the capture library refuses: page 3 only). Route 1 is what
+  programs that call `$F37D` themselves use; our kernel takes route 2.
 
 
 ## 7. Decisions (Joost, 2026-12-14)
