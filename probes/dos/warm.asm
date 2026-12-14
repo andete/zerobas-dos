@@ -1,0 +1,306 @@
+; Copyright (c) 2026 Joost Yervante Damad
+; SPDX-License-Identifier: BSD-2-Clause
+;
+; warm -- build-design blockers (2026-12-14): what the warm boot gives the next program, the Ctrl-C target word, and
+; the setup for the reload-size test. One program, a mode letter as its argument (WARM S, WARM C, ...):
+;   S  save a copy of $0000-$0007 (+ "WARM") at $A000, set the DMA to $9000, write OUR bytes 5Ah A5h into $0003-$0004
+;      and C9h 5Ah A5h into $0005-$0007, then end by RET (to the $0000 on its stack)
+;   F  the same, but end with function 00h, called through a copy of the $0005 jump taken before the change
+;   C  check: "M+" if the copy survived; per byte $0000-$0007 '=' as saved, 'x' still OUR byte, '?' neither (no value
+;      is printed); "D=" the current drive (19h); then SFIRST with the DMA left as found: 'A' if $0080-$009F changed,
+;      'B' if $9000-$901F changed (both filled with EEh first), and SFIRST's A
+;   D  select drive B (0Eh, E = 1), print "D.", end
+;   K  Ctrl-C: keep the word at $F325 (never printed), put OUR routine's address there, print "K?", CONIN; our routine
+;      records "TRAP", SP, port A8h and IFF2 at $A100, puts the word back and jumps to it. If CONIN returns: "R=" A
+;   J  as K, but $F325 points to a word of ours that holds our routine's address (an indirect pointer); our routine
+;      then hands on through the word the original $F325 points to
+;   T  print the $A100 record ("T SP=.... A8=.. EI=.") or "T none"
+;   Z  print "Z.", fill $0800-$C3FF with A5h (COMMAND.COM's resident part included, so the check fails), end: the
+;      reload test's set-up (fake.asm reads the bytes past its end)
+
+SAVE    equ 0A000h
+TREC    equ 0A100h
+DMA2    equ 9000h
+
+        org 0100h
+
+start:  ld hl,0081h
+skip:   ld a,(hl)
+        inc hl
+        cp ' '
+        jr z,skip
+        ld (mode),a
+        cp 'S'
+        jp z,mset
+        cp 'F'
+        jp z,mset
+        cp 'C'
+        jp z,mchk
+        cp 'D'
+        jp z,mdrv
+        cp 'K'
+        jp z,mkey
+        cp 'J'
+        jp z,mkey
+        cp 'T'
+        jp z,mtrp
+        cp 'Z'
+        jp z,mzap
+        ld de,s_what
+        jp prt
+
+; ---- S / F ----
+mset:   ld hl,0
+        ld de,SAVE
+        ld bc,8
+        ldir
+        ld hl,s_warm
+        ld bc,4
+        ldir
+        ld hl,(0006h)               ; the $0005 jump's target, for F's function 00h
+        ld (bjp+1),hl
+        ld de,s_set
+        call prt
+        ld hl,DMA2
+        call fill32
+        ld de,DMA2
+        ld c,1Ah
+        call 0005h
+        ld hl,clob
+        ld de,0003h
+        ld bc,5
+        ldir
+        ld a,(mode)
+        cp 'F'
+        ret nz
+        ld c,0
+bjp:    jp 0
+
+; ---- C ----
+mchk:   ld hl,SAVE+8
+        ld de,s_warm
+        ld b,4
+        ld c,'+'
+mg:     ld a,(de)
+        cp (hl)
+        jr z,mg1
+        ld c,'-'
+mg1:    inc hl
+        inc de
+        djnz mg
+        ld a,c
+        ld (sfa),a                  ; (pch destroys C)
+        ld e,'M'
+        call pch
+        ld a,(sfa)
+        ld e,a
+        call pch
+        ld e,' '
+        call pch
+        ld ix,0                     ; IX walks $0000-$0007, IY the saved copy
+        ld iy,SAVE
+        ld b,8
+by:     ld a,(ix+0)
+        ld e,'='
+        cp (iy+0)
+        jr z,by2
+        ld e,'?'
+        ld a,b                      ; bytes 3..7 (B = 5..1): compare with OUR byte
+        cp 6
+        jr nc,by2
+        push ix
+        pop hl
+        ld de,clob-3
+        add hl,de
+        ld a,(ix+0)
+        cp (hl)
+        ld e,'?'
+        jr nz,by2
+        ld e,'x'
+by2:    push bc
+        call pch
+        pop bc
+        inc ix
+        inc iy
+        djnz by
+        ld de,s_drv
+        call prt
+        ld c,19h
+        call 0005h
+        call phex
+        ld hl,0080h
+        call fill32
+        ld hl,DMA2
+        call fill32
+        ld de,fcb
+        ld c,11h
+        call 0005h
+        ld (sfa),a
+        ld e,' '
+        call pch
+        ld hl,0080h
+        call chg32
+        ld e,'A'
+        call nz,pch
+        ld hl,DMA2
+        call chg32
+        ld e,'B'
+        call nz,pch
+        ld e,' '
+        call pch
+        ld a,(sfa)
+        call phex
+        ld de,s_nl
+        jp prt
+
+; ---- D ----
+mdrv:   ld e,1
+        ld c,0Eh
+        call 0005h
+        ld de,s_d
+        jp prt
+
+; ---- K / T ----
+mkey:   ld hl,TREC
+        ld (hl),0
+        ld hl,(0F325h)
+        ld (ksave),hl
+        ld hl,ctrap
+        ld a,(mode)
+        cp 'J'
+        jr nz,mk0
+        ld (kvec),hl
+        ld hl,kvec
+mk0:    ld (0F325h),hl
+        ld de,s_k
+        call prt
+        ld c,1
+        call 0005h
+        push af
+        ld hl,(ksave)
+        ld (0F325h),hl
+        ld de,s_r
+        call prt
+        pop af
+        call phex
+        ld de,s_nl
+        jp prt
+
+ctrap:  ld (TREC+4),sp
+        push af
+        ld a,i                      ; P/V = IFF2
+        ld a,0
+        jp po,ct1
+        inc a
+ct1:    ld (TREC+7),a
+        in a,(0A8h)
+        ld (TREC+6),a
+        ld a,'T'
+        ld (TREC),a
+        ld a,'R'
+        ld (TREC+1),a
+        ld a,'A'
+        ld (TREC+2),a
+        ld a,'P'
+        ld (TREC+3),a
+        pop af
+        ld hl,(ksave)
+        ld (0F325h),hl
+        ld a,(mode)
+        cp 'J'
+        jr nz,ct2
+        ld e,(hl)                   ; J: the original word is a pointer too
+        inc hl
+        ld d,(hl)
+        ex de,hl
+ct2:    jp (hl)
+
+mtrp:   ld a,(TREC)
+        cp 'T'
+        jr nz,tnone
+        ld a,(TREC+3)
+        cp 'P'
+        jr nz,tnone
+        ld de,s_tsp
+        call prt
+        ld a,(TREC+5)
+        call phex
+        ld a,(TREC+4)
+        call phex
+        ld de,s_ta8
+        call prt
+        ld a,(TREC+6)
+        call phex
+        ld de,s_tei
+        call prt
+        ld a,(TREC+7)
+        add a,'0'
+        ld e,a
+        call pch
+        ld de,s_nl
+        jp prt
+tnone:  ld de,s_tno
+        jp prt
+
+; ---- Z ----
+mzap:   ld de,s_z
+        call prt
+        ld hl,0800h
+        ld (hl),0A5h
+        ld de,0801h
+        ld bc,0C400h-0801h
+        ldir
+        ret
+
+; ---- helpers ----
+fill32: ld b,32
+f32:    ld (hl),0EEh
+        inc hl
+        djnz f32
+        ret
+chg32:  ld b,32                     ; NZ if any of 32 bytes at HL is not EEh
+c32:    ld a,(hl)
+        cp 0EEh
+        ret nz
+        inc hl
+        djnz c32
+        ret                         ; Z
+pch:    ld c,2
+        jp 0005h
+prt:    ld c,9
+        jp 0005h
+phex:   push af
+        rrca
+        rrca
+        rrca
+        rrca
+        call nib
+        pop af
+nib:    and 0Fh
+        add a,'0'
+        cp '9'+1
+        jr c,nib1
+        add a,7
+nib1:   ld e,a
+        jp pch
+
+mode:   db 0
+sfa:    db 0
+ksave:  dw 0
+kvec:   dw 0
+clob:   db 5Ah, 0A5h, 0C9h, 5Ah, 0A5h
+fcb:    db 0, "???????????"
+        ds 25
+s_warm: db "WARM"
+s_set:  db "S.", 13, 10, "$"
+s_drv:  db " D=$"
+s_d:    db "D.", 13, 10, "$"
+s_k:    db "K?$"
+s_r:    db 13, 10, "R=$"
+s_tsp:  db "T SP=$"
+s_ta8:  db " A8=$"
+s_tei:  db " EI=$"
+s_tno:  db "T none", 13, 10, "$"
+s_z:    db "Z.", 13, 10, "$"
+s_nl:   db 13, 10, "$"
+s_what: db "?", 13, 10, "$"

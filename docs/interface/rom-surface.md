@@ -65,9 +65,13 @@ MSXDOS.SYS's code over the 42 rows (the 41 functions and row 255) is a return (S
 three machines, no call, no jump (class and stack direction only, no address) `[M [bdosmap_split_20261214.out](../../scratchpad/bdosmap_split_20261214.out)]`. So our MSXDOS.SYS
 owes the ROM no callback. **The one exception is Ctrl-C**: at a program's console input (CONIN with 03h in the keyboard
 buffer) the ROM reads the word at **`$F325`-`$F326`**, switches page 1 back to RAM through its RAM routines and page-0
-ENASLT, and **jumps** (no return address) into MSXDOS.SYS's code. Between reading `$F325` and the jump it reads
-nothing else of MSXDOS.SYS's memory (before it, only the stack, `$DBDC`-`$DBF9`), so the word is presumably the target
-itself -- the value was not varied, and who writes `$F325` and when was not traced `[A]`. MSXDOS.SYS's code then calls,
+ENASLT, and **jumps** (no return address) into MSXDOS.SYS's code. **`$F325` holds a pointer to a word that holds the
+handler's address**: a program that put its own routine's address straight into `$F325` was never entered (the
+CF-3300 hung, the HBD-F1's CONIN returned FAh, the NMS 8250 went back to `A>`); one that put there the address of a
+word holding its routine's address was entered on all three, by a jump, with SP = `$DBF8`, port A8h = FFh (RAM in
+every page) and interrupts off `[M [blockers_20261214.out](../../scratchpad/blockers_20261214.out)]`. (The second read happens in the disk ROM's RAM code, which the
+`$D000`-up ROM-read watch did not cover.) **MSXDOS.SYS writes `$F323`-`$F326` at its start**; nothing else writes
+them from power-on on `[M [kcells_20261214.out](../../scratchpad/kcells_20261214.out)]`. MSXDOS.SYS's code then calls,
 **directly** (not by RET), `$535D` (DE = `$D612`, HL = `$D76D`; not in the entry table), STROUT `$F1C9` (DE = `$D951`;
 30 characters through `$53A8`) and CONIN `$5445`, where the run ends waiting for a key (timeout); the program did not
 get control back within it. The same on the three machines `[M [ctlc_path_20261214.out](../../scratchpad/ctlc_path_20261214.out)]`. What `$535D` does, and what the handler
@@ -274,7 +278,7 @@ nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and th
 - IY through route 2; which registers survive `$F36B` with non-zero values; interrupts after a route-2 call `[A]`.
 - The disk-error handler `$F323`: whether it must be set before the first disk call, and the Abort, Retry and Ignore
   paths `[A]`.
-- Ctrl-C: the value at `$F325` (varied), who sets it and when; `$535D`; what the handler prints `[A]`.
+- Ctrl-C: `$535D`; what Microsoft's handler prints `[A]`. Whether `$F323` is a pointer of the same form `[A]`.
 - Function FFh's result to the caller `[A]`.
 - Which BASIC / FORMAT registers the ROM reads; FORMAT's return; `$50A9`, FOPEN and RDBLK in the CALL SYSTEM restart
   `[A]`.

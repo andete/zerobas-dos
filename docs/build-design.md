@@ -53,10 +53,14 @@ SPDX-License-Identifier: BSD-2-Clause
    differ) and are never used; keep BC (= HL = our length) ([boot-in.md](interface/boot-in.md)).
 2. Copy the resident part to `$D606`; check it ends below `$DC80` (build time) and below `$4030`'s floor (run time, a
    one-call sanity check).
-3. Page 1 to RAM; install page 0 (3.1); `$D61A` := 0 (cold start, COMMAND.COM's warm flag), `$D619` := 0.
+3. Page 1 to RAM; install page 0 (3.1); **write all of `$D613`-`$D658`** (Microsoft's start writes every byte there,
+   measured by address `[kcells_20261214.out](../scratchpad/kcells_20261214.out)`): `$D61A` := 0 (cold start, COMMAND.COM's warm flag), `$D619` := 0 (no batch),
+   the rest 0 (our choice; values not read); **set `$F323` and `$F325`** to pointers to our disk-error and Ctrl-C
+   handler words (Microsoft's start writes both words, and nothing else writes them from power-on on).
 4. Print the banner (version 1.03; our own second line).
 5. Load COMMAND.COM from the boot drive to `$0100` through the BDOS (FOPEN, RDBLK), then enter it at `$0100` with
-   BC = HL = its length; no COMMAND.COM: the reload prompt (3.5).
+   BC = HL = its length, SP = `$DC00` (Microsoft's first entry also has DE = 0, IX = drive A's DPB, IY = `$DC5B`,
+   AF = `$0100`: the same as a reload; we match them where it costs nothing); no COMMAND.COM: the reload prompt (3.5).
 
 ### 3.3 The BDOS (`$0005`, function in C)
 
@@ -68,20 +72,29 @@ SPDX-License-Identifier: BSD-2-Clause
 - **FCB functions** are entered with BC = 0; the ROM does not read A there (measured), so ours need not reproduce
   Microsoft's per-function A.
 - **Function 00h** and a program's `RET` to `$0000`: the warm boot (3.4).
-- **Ctrl-C:** the disk ROM jumps to the address in `$F325`-`$F326` with page 1 back to RAM (measured): the start sets
-  it to our warm boot. Abort / Retry / Ignore and the printer echo come from the disk ROM; Abort presumably goes
-  through the handler at `$F323` (to measure, section 6).
+- **Ctrl-C:** `$F325`-`$F326` holds **a pointer to a word that holds the handler's address** (measured: a program that
+  put its own address straight into `$F325` crashed or misbehaved on all three machines; one that put the address of a
+  word holding its routine's address there was entered, `[blockers_20261214.out](../scratchpad/blockers_20261214.out)`). The handler is entered by a jump with SP =
+  `$DBF8`, all four pages RAM, interrupts off: ours ends the program as the warm boot does. Abort / Retry / Ignore and
+  the printer echo come from the disk ROM; Abort presumably goes through `$F323` the same way (to measure, section 6).
 
 ### 3.4 Warm boot
 
-Reset SP; page 1 RAM; reinstall page 0's vectors; sum the words of the area `$D613` / `$D615` register; if the whole
+Reset SP; page 1 RAM; **rewrite `$0000`-`$0002` and `$0005`-`$0007`** -- the bytes Microsoft's warm boot writes
+every time (passing or failing check); it leaves `$0003`-`$0004`, `$D619`-`$D658` and `$F323`-`$F326` alone, and a
+program's own bytes in `$0003`-`$0004` survive into the next program `[kcells_20261214.out](../scratchpad/kcells_20261214.out), [blockers_20261214.out](../scratchpad/blockers_20261214.out)`; set the DMA to `$0080`
+(the next program finds it there after one that moved it: whether MSXDOS.SYS or COMMAND.COM resets it is not
+separated, so ours does); keep the current drive (after a program's SELDSK B the prompt is `B>` and the next program's
+CURDRV is 01). Read `$D613`-`$D618`, sum the words of the area they register; if the whole
 16-bit sum matches `$D617`, enter the registered start (by RET, as Microsoft's does) with HL = that start, DE = the
 sum, BC = 0 and SP = `$DC00`; if not, reload COMMAND.COM (3.5)
 and enter it at `$0100` with BC = HL = its length ([shell.md](interface/shell.md)).
 
 ### 3.5 Reload
 
-From the **default drive**; COMMAND.COM missing: our wording of RELOAD_DISK / RELOAD_KEY, a key, try again
+From the **default drive**; **the whole file, any size**: stand-ins of 3,000, 8,000 and 20,000 bytes (none a multiple
+of 128) were loaded whole, with BC = HL = the exact size in bytes and nothing written past the end, so our
+COMMAND.COM's size is free `[blockers_20261214.out](../scratchpad/blockers_20261214.out)`. COMMAND.COM missing: our wording of RELOAD_DISK / RELOAD_KEY, a key, try again
 ([shell.md](interface/shell.md), [messages.md](command/messages.md)).
 
 ### 3.6 The CP/M BIOS table
@@ -121,8 +134,11 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 
 ## 6. To measure early in M1 (small, but the code depends on them)
 
-- **How Abort after a disk error reaches MSXDOS.SYS** (`$F323`, presumably; Ctrl-C is measured: `$F325`).
-- (Measured 2026-12-14: the ROM never calls into MSXDOS.SYS's code, it jumps through `$F325` on Ctrl-C; the ROM does
+- **How Abort after a disk error reaches MSXDOS.SYS** (`$F323`, presumably a pointer like `$F325`).
+- (Measured 2026-12-14, the warm-boot blockers: what the warm boot writes and keeps, the DMA and the drive for the next
+  program, the start's writes to `$D613`-`$D658` and `$F323`-`$F326`, `$F325` as a pointer, the reload's size and
+  COMMAND.COM's first-entry registers -- sections 3.2-3.5.)
+- (Measured 2026-12-14: the ROM never calls into MSXDOS.SYS's code, it jumps through the pointer in `$F325` on Ctrl-C; the ROM does
   not read A at the FCB entries; the whole word of the checksum is compared and the
   start is entered by RET with HL = the start; BUFIN's template is the caller's buffer; COMMAND.COM uses one word below
   `$DC00`.)

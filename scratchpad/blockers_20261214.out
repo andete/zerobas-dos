@@ -1,0 +1,1304 @@
+######## warm
+
+===== CF
+-- step 0: 'T:WARM C'  (t=22.3 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>WARM C
+   |  M- ???????? D=00 A 00
+   |  A>.
+-- step 1: 'T:WARM S'  (t=25.3 s)
+   |  Enter new date:
+   |  A>WARM C
+   |  M- ???????? D=00 A 00
+   |  A>WARM S
+   |  S.
+   |  A>.
+-- step 2: 'T:WARM C'  (t=29.5 s)
+   |  M- ???????? D=00 A 00
+   |  A>WARM S
+   |  S.
+   |  A>WARM C
+   |  M+ ===xx=== D=00 A 00
+   |  A>.
+-- step 3: 'T:WARM F'  (t=32.5 s)
+   |  S.
+   |  A>WARM C
+   |  M+ ===xx=== D=00 A 00
+   |  A>WARM F
+   |  S.
+   |  A>.
+-- step 4: 'T:WARM C'  (t=36.5 s)
+   |  M+ ===xx=== D=00 A 00
+   |  A>WARM F
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>.
+-- step 5: 'K:WARM J\\r'  (t=36.8 s)
+   |  M+ ===xx=== D=00 A 00
+   |  A>WARM F
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM
+-- step 6: 'U:K?'  (t=39.1 s)
+   |  A>WARM F
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?.
+-- step 7: 'K:\\x03'  (t=39.4 s)
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>.
+-- step 8: 'P:'  (t=40.1 s)
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>.
+-- step 9: 'T:WARM T'  (t=43.9 s)
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>.
+-- step 10: 'K:WARM K\\r'  (t=44.2 s)
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM.
+-- step 11: 'U:K?'  (t=46.9 s)
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?.
+-- step 12: 'K:\\x03'  (t=47.2 s)
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?.
+-- step 13: 'P:' TIMEOUT  (t=107.5 s)
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?.
+-- step 14: 'T:WARM T' TIMEOUT  (t=167.7 s)
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?.
+-- step 14: 'T:WARM T' TIMEOUT  (t=228.0 s)
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== HB
+-- step 0: 'T:WARM C'  (t=20.8 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>WARM C
+   |  M- ???=???? D=00 A 00
+   |  A>.
+-- step 1: 'T:WARM S'  (t=23.0 s)
+   |  Enter new date:
+   |  A>WARM C
+   |  M- ???=???? D=00 A 00
+   |  A>WARM S
+   |  S.
+   |  A>.
+-- step 2: 'T:WARM C'  (t=26.0 s)
+   |  M- ???=???? D=00 A 00
+   |  A>WARM S
+   |  S.
+   |  A>WARM C
+   |  M+ ===xx=== D=00 A 00
+   |  A>.
+-- step 3: 'T:WARM F'  (t=28.3 s)
+   |  S.
+   |  A>WARM C
+   |  M+ ===xx=== D=00 A 00
+   |  A>WARM F
+   |  S.
+   |  A>.
+-- step 4: 'T:WARM C'  (t=31.5 s)
+   |  M+ ===xx=== D=00 A 00
+   |  A>WARM F
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>.
+-- step 5: 'K:WARM J\\r'  (t=31.8 s)
+   |  M+ ===xx=== D=00 A 00
+   |  A>WARM F
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WAR.
+-- step 6: 'U:K?'  (t=33.1 s)
+   |  A>WARM F
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?.
+-- step 7: 'K:\\x03'  (t=33.4 s)
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>.
+-- step 8: 'P:'  (t=34.1 s)
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>.
+-- step 9: 'T:WARM T'  (t=36.9 s)
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>.
+-- step 10: 'K:WARM K\\r'  (t=37.2 s)
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM.
+-- step 11: 'U:K?'  (t=38.7 s)
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?.
+-- step 12: 'K:\\x03'  (t=39.0 s)
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?.
+-- step 13: 'P:'  (t=41.0 s)
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?.
+   |  R=FA
+   |  A>.
+-- step 14: 'T:WARM T'  (t=43.7 s)
+   |  A>WARM K
+   |  K?.
+   |  R=FA
+   |  A>WARM T
+   |  T none
+   |  A>.
+-- step 14: 'T:WARM T'  (t=44.5 s)
+   |  A>WARM K
+   |  K?.
+   |  R=FA
+   |  A>WARM T
+   |  T none
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== M2
+-- step 0: 'T:WARM C'  (t=21.3 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>WARM C
+   |  M- ????=??? D=00 A 00
+   |  A>.
+-- step 1: 'T:WARM S'  (t=23.3 s)
+   |  A>
+   |  A>WARM C
+   |  M- ????=??? D=00 A 00
+   |  A>WARM S
+   |  S.
+   |  A>.
+-- step 2: 'T:WARM C'  (t=26.3 s)
+   |  M- ????=??? D=00 A 00
+   |  A>WARM S
+   |  S.
+   |  A>WARM C
+   |  M+ ===xx=== D=00 A 00
+   |  A>.
+-- step 3: 'T:WARM F'  (t=28.3 s)
+   |  S.
+   |  A>WARM C
+   |  M+ ===xx=== D=00 A 00
+   |  A>WARM F
+   |  S.
+   |  A>.
+-- step 4: 'T:WARM C'  (t=31.3 s)
+   |  M+ ===xx=== D=00 A 00
+   |  A>WARM F
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>.
+-- step 5: 'K:WARM J\\r'  (t=31.6 s)
+   |  M+ ===xx=== D=00 A 00
+   |  A>WARM F
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM.
+-- step 6: 'U:K?'  (t=32.8 s)
+   |  A>WARM F
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?.
+-- step 7: 'K:\\x03'  (t=33.1 s)
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>.
+-- step 8: 'P:'  (t=33.9 s)
+   |  S.
+   |  A>WARM C
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>.
+-- step 9: 'T:WARM T'  (t=37.1 s)
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>.
+-- step 10: 'K:WARM K\\r'  (t=37.4 s)
+   |  M+ ======== D=00 A 00
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM.
+-- step 11: 'U:K?'  (t=39.7 s)
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?.
+-- step 12: 'K:\\x03'  (t=40.0 s)
+   |  A>WARM J
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?.
+-- step 13: 'P:'  (t=42.7 s)
+   |  K?^C
+   |  A>WARM T
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?
+   |  A>.
+-- step 14: 'T:WARM T'  (t=46.0 s)
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?
+   |  A>WARM T
+   |  T none
+   |  A>.
+-- step 14: 'T:WARM T'  (t=46.7 s)
+   |  T SP=DBF8 A8=FF EI=0
+   |  A>WARM K
+   |  K?
+   |  A>WARM T
+   |  T none
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+######## reload 3000 (    3000 bytes)
+
+===== CF
+-- step 0: 'T:REN COMMAND.COM MSCMD.COM'  (t=23.3 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>.
+-- step 1: 'T:REN FAKE.COM COMMAND.COM'  (t=28.8 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>.
+-- step 2: 'K:WARM Z\\r'  (t=29.1 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM.
+-- step 3: 'U:!'  (t=34.1 s)
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=0BB8 DE=0000
+   |  HL=0BB8 IX=F195
+   |  IY=DC5B SP=DC00 END=ok PAST=0
+   |  000 !.
+-- step 3: 'U:!' TIMEOUT  (t=94.3 s)
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=0BB8 DE=0000
+   |  HL=0BB8 IX=F195
+   |  IY=DC5B SP=DC00 END=ok PAST=0
+   |  000 !.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   MSCMD.COM      6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   COMMAND.COM    3000 date=0000 time=0000 attr=20 sha=302a3fe1b580
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== HB
+-- step 0: 'T:REN COMMAND.COM MSCMD.COM'  (t=22.0 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>.
+-- step 1: 'T:REN FAKE.COM COMMAND.COM'  (t=26.5 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>.
+-- step 2: 'K:WARM Z\\r'  (t=26.8 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WAR.
+-- step 3: 'U:!'  (t=30.1 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=0BB8 DE=0000 HL=0BB8
+   |  IX=F196
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- step 3: 'U:!' TIMEOUT  (t=90.3 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=0BB8 DE=0000 HL=0BB8
+   |  IX=F196
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   MSCMD.COM      6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   COMMAND.COM    3000 date=0000 time=0000 attr=20 sha=302a3fe1b580
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== M2
+-- step 0: 'T:REN COMMAND.COM MSCMD.COM'  (t=22.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>.
+-- step 1: 'T:REN FAKE.COM COMMAND.COM'  (t=27.5 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>.
+-- step 2: 'K:WARM Z\\r'  (t=27.8 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM.
+-- step 3: 'U:!'  (t=31.6 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=0BB8 DE=0000 HL=0BB8
+   |  IX=F197
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- step 3: 'U:!' TIMEOUT  (t=91.8 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=0BB8 DE=0000 HL=0BB8
+   |  IX=F197
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   MSCMD.COM      6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   COMMAND.COM    3000 date=0000 time=0000 attr=20 sha=302a3fe1b580
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+######## reload 8000 (    8000 bytes)
+
+===== CF
+-- step 0: 'T:REN COMMAND.COM MSCMD.COM'  (t=23.3 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>.
+-- step 1: 'T:REN FAKE.COM COMMAND.COM'  (t=28.8 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>.
+-- step 2: 'K:WARM Z\\r'  (t=29.1 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM.
+-- step 3: 'U:!'  (t=34.3 s)
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=1F40 DE=0000
+   |  HL=1F40 IX=F195
+   |  IY=DC5B SP=DC00 END=ok PAST=0
+   |  000 !.
+-- step 3: 'U:!' TIMEOUT  (t=94.6 s)
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=1F40 DE=0000
+   |  HL=1F40 IX=F195
+   |  IY=DC5B SP=DC00 END=ok PAST=0
+   |  000 !.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   MSCMD.COM      6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   COMMAND.COM    8000 date=0000 time=0000 attr=20 sha=0153b80ad174
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== HB
+-- step 0: 'T:REN COMMAND.COM MSCMD.COM'  (t=22.0 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>.
+-- step 1: 'T:REN FAKE.COM COMMAND.COM'  (t=26.5 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>.
+-- step 2: 'K:WARM Z\\r'  (t=26.8 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WAR.
+-- step 3: 'U:!'  (t=30.6 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=1F40 DE=0000 HL=1F40
+   |  IX=F196
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- step 3: 'U:!' TIMEOUT  (t=90.8 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=1F40 DE=0000 HL=1F40
+   |  IX=F196
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   MSCMD.COM      6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   COMMAND.COM    8000 date=0000 time=0000 attr=20 sha=0153b80ad174
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== M2
+-- step 0: 'T:REN COMMAND.COM MSCMD.COM'  (t=22.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>.
+-- step 1: 'T:REN FAKE.COM COMMAND.COM'  (t=27.5 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>.
+-- step 2: 'K:WARM Z\\r'  (t=27.8 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM.
+-- step 3: 'U:!'  (t=31.8 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=1F40 DE=0000 HL=1F40
+   |  IX=F197
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- step 3: 'U:!' TIMEOUT  (t=92.1 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=1F40 DE=0000 HL=1F40
+   |  IX=F197
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   MSCMD.COM      6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   COMMAND.COM    8000 date=0000 time=0000 attr=20 sha=0153b80ad174
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+######## reload 20000 (   20000 bytes)
+
+===== CF
+-- step 0: 'T:REN COMMAND.COM MSCMD.COM'  (t=23.3 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>.
+-- step 1: 'T:REN FAKE.COM COMMAND.COM'  (t=28.8 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>.
+-- step 2: 'K:WARM Z\\r'  (t=29.1 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM.
+-- step 3: 'U:!'  (t=35.1 s)
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=4E20 DE=0000
+   |  HL=4E20 IX=F195
+   |  IY=DC5B SP=DC00 END=ok PAST=0
+   |  000 !.
+-- step 3: 'U:!' TIMEOUT  (t=95.3 s)
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=4E20 DE=0000
+   |  HL=4E20 IX=F195
+   |  IY=DC5B SP=DC00 END=ok PAST=0
+   |  000 !.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   MSCMD.COM      6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   COMMAND.COM   20000 date=0000 time=0000 attr=20 sha=ade6010630c1
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== HB
+-- step 0: 'T:REN COMMAND.COM MSCMD.COM'  (t=22.0 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>.
+-- step 1: 'T:REN FAKE.COM COMMAND.COM'  (t=26.5 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>.
+-- step 2: 'K:WARM Z\\r'  (t=26.8 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WAR.
+-- step 3: 'U:!'  (t=32.8 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=4E20 DE=0000 HL=4E20
+   |  IX=F196
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- step 3: 'U:!' TIMEOUT  (t=93.1 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=4E20 DE=0000 HL=4E20
+   |  IX=F196
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   MSCMD.COM      6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   COMMAND.COM   20000 date=0000 time=0000 attr=20 sha=ade6010630c1
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== M2
+-- step 0: 'T:REN COMMAND.COM MSCMD.COM'  (t=22.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>.
+-- step 1: 'T:REN FAKE.COM COMMAND.COM'  (t=27.5 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>.
+-- step 2: 'K:WARM Z\\r'  (t=27.8 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>REN COMMAND.COM MSCMD.COM
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM.
+-- step 3: 'U:!'  (t=33.1 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=4E20 DE=0000 HL=4E20
+   |  IX=F197
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- step 3: 'U:!' TIMEOUT  (t=93.3 s)
+   |  A>REN FAKE.COM COMMAND.COM
+   |  A>WARM Z
+   |  Z.
+   |  FAKE AF=0100 BC=4E20 DE=0000 HL=4E20
+   |  IX=F197
+   |  IY=DC5B SP=DC00 END=ok PAST=0000 !.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   MSCMD.COM      6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   COMMAND.COM   20000 date=0000 time=0000 attr=20 sha=ade6010630c1
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+######## drive
+
+===== M5
+-- step 0: 'T:WARM C'  (t=21.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>WARM C
+   |  M- ????=??? D=00 A 00
+   |  A>.
+-- step 1: 'Q:WARM D'  (t=24.8 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>WARM C
+   |  M- ????=??? D=00 A 00
+   |  A>WARM D
+   |  D.
+   |  B>.
+-- step 2: 'Q:A:WARM C'  (t=30.0 s)
+   |  A>
+   |  A>WARM C
+   |  M- ????=??? D=00 A 00
+   |  A>WARM D
+   |  D.
+   |  B>A:WARM C
+   |  M- ????=??? D=01  FF
+   |  B>.
+-- step 3: 'Q:A:'  (t=32.3 s)
+   |  A>WARM C
+   |  M- ????=??? D=00 A 00
+   |  A>WARM D
+   |  D.
+   |  B>A:WARM C
+   |  M- ????=??? D=01  FF
+   |  B>A:
+   |  A>.
+-- step 4: 'T:WARM C'  (t=35.8 s)
+   |  A>WARM D
+   |  D.
+   |  B>A:WARM C
+   |  M- ????=??? D=01  FF
+   |  B>A:
+   |  A>WARM C
+   |  M- ????=??? D=00 A 00
+   |  A>.
+-- step 4: 'T:WARM C'  (t=36.5 s)
+   |  A>WARM D
+   |  D.
+   |  B>A:WARM C
+   |  M- ????=??? D=01  FF
+   |  B>A:
+   |  A>WARM C
+   |  M- ????=??? D=00 A 00
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   WARM.COM        692 date=0000 time=0000 attr=20 sha=e877ba0c38cd
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+-- drive B's disk after:

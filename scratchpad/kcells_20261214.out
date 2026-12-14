@@ -1,0 +1,402 @@
+
+===== CF (wall 169 s)
+   ENTRY1 AF=0142 BC=0980 DE=0000 HL=0980 IX=F195 IY=C0AB SP=F51F
+   ENTRY2 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+-- PHASE msxstart
+   |
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   TRD -
+   TWR -
+   KRD -
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007 $D613-$D658 $F323-$F326
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos
+   OPEN 11.288102538171751 ram=3 0 tpatop=D606
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   OUT 0038-interrupt x7 
+   BDOS 02 x12
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+   TRD $0007 $0081 $D61A $F30E $F338 $F3B0
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+   KCRD $D62F-$D64E
+   KCWR $D62F-$D64E
+   FW 
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+   TRD $D619
+   TWR -
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x18 
+   BDOS 02 x1257
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D50B-$D52A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   OUT 0038-interrupt x29 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x9 
+   BDOS 02 x1257
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A
+   KCRD -
+   KCWR -
+   FW 
+
+===== HB (wall 171 s)
+   ENTRY1 AF=0142 BC=0980 DE=0000 HL=0980 IX=F196 IY=C0AB SP=F51F
+   ENTRY2 AF=0100 BC=1980 DE=0000 HL=1980 IX=F196 IY=DC5B SP=DC00
+-- PHASE msxstart
+   |
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   TRD -
+   TWR -
+   KRD -
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007 $D613-$D658 $F323-$F326
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos
+   OPEN 11.864841201884596 ram=3 X tpatop=D606
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun  1-01-1984
+   |  Enter new date: .
+   OUT 0038-interrupt x5 
+   BDOS 02 x14
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+   TRD $0007 $0081 $D61A $F30E $F338
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D519-$D52A
+   KCRD $D62F-$D64E
+   KCWR $D62F-$D64E
+   FW 
+-- PHASE date
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |
+   |  A>.
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+   TRD $D619
+   TWR -
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AB IY=DA40 SP=DC00
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE dir
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x12 
+   BDOS 02 x1625
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE clobber
+   |        43 files   373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   OUT 0038-interrupt x24 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F196 IY=DC5B SP=DC00
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE after
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x17 
+   BDOS 02 x1625
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A
+   KCRD -
+   KCWR -
+   FW 
+
+===== M2 (wall 148 s)
+   ENTRY1 AF=0142 BC=0980 DE=0000 HL=0980 IX=F197 IY=C0AB SP=F51F
+   ENTRY2 AF=0100 BC=1980 DE=0000 HL=1980 IX=F197 IY=DC5B SP=DC00
+-- PHASE msxstart
+   |
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   TRD -
+   TWR -
+   KRD -
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007 $D613-$D658 $F323-$F326
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos
+   OPEN 11.132527737463839 ram=3 2 tpatop=D606
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+   OUT 0038-interrupt x5 
+   BDOS 02 x4
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 19 x1
+   TRD $0007 $D619-$D61A $F338
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+   KRD $C284-$C29E $D356-$D3D7 $D519-$D52A
+   KCRD $D62F-$D64E
+   KCWR $D62F-$D64E
+   FW 
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+   BDOS 02 x3
+   BDOS 0A x1
+   BDOS 19 x1
+   TRD $D619
+   TWR -
+   KRD $D356-$D3D7 $D51F-$D520 $D527-$D52A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   |  A>
+   |  A>TINY
+   |  T
+   |  A>.
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AC IY=DA40 SP=DC00
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE dir
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x13 
+   BDOS 02 x1625
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D509-$D52A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE clobber
+   |        43 files   373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   OUT 0038-interrupt x26 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F197 IY=DC5B SP=DC00
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE after
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x10 
+   BDOS 02 x1624
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D509-$D52A
+   KCRD -
+   KCWR -
+   FW 

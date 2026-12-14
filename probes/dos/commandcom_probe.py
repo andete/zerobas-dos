@@ -19,6 +19,13 @@ Per phase it records:
   IN    each move from outside into the TPA that is not a return: the target (where MSXDOS.SYS enters COMMAND.COM);
   TRD / TWR  addresses outside the TPA (page 0, from TPA top up) that TPA code reads / writes;
   KRD   TPA addresses that code outside the TPA reads (where MSXDOS.SYS looks, e.g. its checksum).
+--kcells (build-design blockers, 2026-12-14) adds, from MSXDOS.SYS's own entry (the first arrival at $0100) on:
+  KCRD / KCWR  addresses in $0000-$0007, $D613-$D658, $F323-$F326 that MSXDOS.SYS's own code reads / writes (code on
+        a RAM page below the disk ROM's RAM code, bdosmap's DFLOOR: before COMMAND.COM starts any such code, after it
+        only from TPA top up) -- addresses only, as the 2026-12-03 ruling allows; never a value, never a PC;
+  FW    writes to $F323-$F326 by anyone from power-on, as address + the writer's class;
+  ENTRY1 / ENTRY2  the registers at MSXDOS.SYS's entry and at COMMAND.COM's first entry (interface crossings).
+  The extra phase "msxstart" runs from MSXDOS.SYS's entry to COMMAND.COM's.
 
     python3 -u probes/dos/commandcom_probe.py [CF HB M2]
 """
@@ -37,6 +44,7 @@ import probe_tmp  # noqa: E402
 import dos_capture as DC  # noqa: E402
 from disk_probe_bdos import fat12_add  # noqa: E402
 from absbuf_probe import MACHINES, DOS, OMSX  # noqa: E402
+from bdosmap_probe import DFLOOR  # noqa: E402
 
 # TINY.COM: ld e,'T' / ld c,2 / call 5 / ret
 TINY = bytes.fromhex("1E540E02CD0500C9")
@@ -61,7 +69,20 @@ proc klass {a} {
   if {$a < 0xF3AE} { return bios-ram }
   if {$a >= 0xFD9A && $a < 0xFFCA} { return hooks }
   return workarea }
+proc kcode {} {
+  set pc [reg pc]
+  if {![ramp [expr {$pc >> 14}]] || $pc >= $::dfloor} { return 0 }
+  if {$::phase eq "msxstart"} { return 1 }
+  expr {$pc >= $::top} }
+proc wclass {} {
+  set pc [reg pc]
+  if {![info exists ::ram]} { return boot }
+  if {![ramp [expr {$pc >> 14}]]} { return rom }
+  if {$pc < $::dfloor} { if {[kcode]} { return msxdos } else { return tpa } }
+  if {$pc < 0xF380} { return diskrom-ram }
+  return bios-ram }
 proc reset_phase {} {
+  array unset ::kcrd; array unset ::kcwr; array unset ::fw; array set ::kcrd {}; array set ::kcwr {}; array set ::fw {}
   array unset ::out; array unset ::outr; array unset ::bdos; array unset ::rets; array unset ::in
   array unset ::trd; array unset ::twr; array unset ::krd; array unset ::inr; array set ::inr {}
   array set ::out {}; array set ::outr {}; array set ::bdos {}; array set ::rets {}; array set ::in {}
@@ -78,10 +99,22 @@ proc flush_phase {} {
   foreach k [lsort [array names ::rets]] { say "RET $k x$::rets($k)" }
   foreach k [lsort [array names ::in]] { say "IN $k x$::in($k) $::inr($k)" }
   foreach {n a} {TRD trd TWR twr KRD krd} { say "$n [lsort -integer [array names ::$a]]" }
+  if {$::kcells} {
+    foreach {n a} {KCRD kcrd KCWR kcwr} { say "$n [lsort -integer [array names ::$a]]" }
+    say "FW [lsort [array names ::fw]]" }
   reset_phase }
+proc regs {} { format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] [reg sp] }
 proc at0100 {} {
   if {![expr {[get_selected_slot 0] eq [get_selected_slot 3]}]} { return }
   incr ::hits
+  if {$::kcells && $::hits == 1} {
+    set ::ram [get_selected_slot 3]; set ::top 0xD606; set ::phase msxstart; reset_phase
+    say "ENTRY1 [regs]"
+    foreach r {{0x0000 0x0007} {0xD613 0xD658} {0xF323 0xF326}} {
+      debug set_watchpoint read_mem $r {[kcode]} {set ::kcrd($::wp_last_address) 1}
+      debug set_watchpoint write_mem $r {[kcode]} {set ::kcwr($::wp_last_address) 1} }
+    return }
+  if {$::kcells && $::hits == 2 && !$::open} { say "ENTRY2 [regs]"; flush_phase }
   if {$::hits != 2 || $::open} { return }
   set ::open 1; set ::ram [get_selected_slot 3]; set ::top [cap::word 6]
   say "OPEN [machine_info time] ram=$::ram tpatop=[format %%04X $::top]"
@@ -126,6 +159,10 @@ proc trk {} {
   set ::prevk $k; set ::prevsp $sp
   return 0 }
 set ::retin %(retin)s
+set ::kcells %(kcells)s
+set ::dfloor %(dfloor)s
+array set ::fw {}
+if {$::kcells} { debug set_watchpoint write_mem {0xF323 0xF326} {} {set ::fw([format %%04X-%%s $::wp_last_address [wclass]]) 1} }
 set ::pokes {%(pokes)s}
 array set ::cmd {%(cmds)s}
 debug set_bp 0x0100 {} at0100
@@ -148,6 +185,10 @@ def ranges(nums):
 def main():
     args = sys.argv[1:]
     retin = 0
+    kcells = 0
+    if "--kcells" in args:           # MSXDOS.SYS's own reads / writes of the shared cells, by address
+        args.remove("--kcells")
+        kcells = 1
     if "--ret-in" in args:           # also log the kernel's returns into the TPA, by address
         args.remove("--ret-in")
         retin = 1
@@ -183,7 +224,7 @@ def main():
             fat12_add(img, n, e, data)
         open(dsk, "wb").write(img)
         script = probe_tmp.tmp(f"cc_{key}.tcl")
-        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "pokes": " ".join(pokes),
+        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "kcells": kcells, "dfloor": DFLOOR.get(key, "0xF100"), "pokes": " ".join(pokes),
                                                                             "cmds": " ".join("%s {%s}" % kv for kv in cmds.items())})
         t0 = time.time()
         proc = subprocess.Popen(omsx_preflight.guarded(
@@ -201,7 +242,7 @@ def main():
             continue
         for line in open(log).read().splitlines():
             tag = line.split(" ", 1)[0]
-            if tag in ("TRD", "TWR", "KRD"):
+            if tag in ("TRD", "TWR", "KRD", "KCRD", "KCWR"):
                 print(f"   {tag} {ranges(line.split()[1:])}")
             elif tag == "SCREEN":
                 w, hx = DC._tcl_split(line.split(" ", 1)[1])

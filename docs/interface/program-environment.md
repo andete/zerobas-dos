@@ -34,11 +34,17 @@ function 00h; both return to COMMAND.COM (function 00h published `[P]`, no run l
 | `$0005` | the BDOS entry, function in C | `[P 4]` |
 | `($0006)` | the TPA's end; MSXDOS.SYS lies above it. `$D606` on all three machines | `[P 1.3]` `[M]` |
 | `$005C`, `$006C` | the first two parameters as FCBs (drive, name, extension) | `[P 2.4]` `[M]` |
-| `$0080` | the command tail `[M]`; the default DMA `[P 2.4]` (not measured: no probe read a record without SETDTA `[A]`) | |
+| `$0080` | the command tail `[M]`; the default DMA `[P 2.4]` `[M]` (a program's SFIRST with no SETDTA writes there, also after a program that moved it: [blockers_20261214.out](../../scratchpad/blockers_20261214.out)) | |
 | `$0100` | load and call address | `[P 2.4]` `[M]` |
 | registers at entry | AF = `$0044`, BC = `$581A`, DE = `$0080`, HL = `$0000`, IX = `$F195` / `$F196` / `$F197` (drive A's DPB address on each ROM, as ALLOC returns it: [rom-surface.md](rom-surface.md)), IY = `$DA40`; the same when the program runs from a batch file (HBD-F1, NMS 8250). One program (ARGS.COM) run from `A>`: other sizes, a run from `B>` or after `DIR B:` (drive A's DPB, or the current drive's?) not tried `[A]` | `[M]` |
 | SP | `$D529`, with `$0000` on top: a RET goes to the warm boot. (Fixed, or `($0006)` - `$DD`: every machine has `($0006)` = `$D606`, not separated `[A]`) | `[M]` |
 | interrupts, slots | on; port A8h = FFh (slot 3 in all four pages). The secondary-slot column (pg0 reads `$FFFF` without checking EXPTBL) reads 00 (CF-3300: all in 3-0) and AAh (NMS 8250: all in 3-2), where slot 3 is expanded; on the HBD-F1 slot 3 is **not expanded** (bootin's EXPTBL check), so its 0Fh is RAM contents, not a slot register | `[M]` `[M [bootin_now_20261214.out](../../scratchpad/bootin_now_20261214.out)]` |
+
+**After a previous program** (it moved the DMA to `$9000`, wrote its own bytes into `$0003`-`$0007`, and ended by RET
+or by function 00h): `$0005`-`$0007` and `$0000`-`$0002` are back as before, **`$0003`-`$0004` still hold its bytes**,
+the DMA is `$0080` again, the current drive is 00. After a program's SELDSK B the prompt is `B>` and the next
+program's CURDRV is 01 (NMS 8255): the drive is kept. The same on the three machines `[M
+[blockers_20261214.out](../../scratchpad/blockers_20261214.out)]`.
 
 Only the stack's top word and `($0006)` are things a program should rely on. The other registers are what Microsoft's
 pair leaves: recorded so our pair can match them where it costs nothing, and not compared by the acceptance test
@@ -147,7 +153,7 @@ not compare it `[A]`.
   program's I/O; an ordinary key typed during CONOUT (swallowed or kept) `[A]`.
 - Disk errors on drive B, other than "Not ready" / "Write protect", and in functions other than RDABS / FOPEN; lower-case
   a / r / i answers `[A]`.
-- What the warm boot resets for the next program (DMA `$0080`, Ctrl-P echo off); the default DMA itself `[A]`.
+- Ctrl-P echo after a program that switched it on `[A]`.
 - SP fixed or `($0006)` - `$DD`; a .COM larger than the TPA `[A]`.
 - FCB bytes +12..+35 after the parse; SFIRST / SNEXT / WRRND / WRZER copy-back; successful RDSEQ / RDRND; multi-record
   RDBLK / WRBLK; error returns `[A]`.
