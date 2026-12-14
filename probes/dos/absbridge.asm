@@ -312,7 +312,11 @@ p3bt:   push bc
 p3be:
 
 bufs:   dw 0C400h, 2000h
-trents: dw 0000h, 0008h, 000Ch, 0010h, 0014h, 0018h, 0020h, 0028h, 002Ch, 0034h, 0FFFFh
+trents: dw 0000h, 0008h, 000Ch, 0010h, 0014h, 0018h, 0020h, 0028h, 002Ch, 0034h
+    if P0X                          ; variant 10: also the two page-0 addresses the disk ROM's RAM code calls under
+        dw 003Bh, 004Bh             ;  Microsoft's page 0 (bdosmap_split, ruling 2026-12-14)
+    endif
+        dw 0FFFFh
 trapc:  db 0
 magic:  db "ABBR"
 rowi:   db 0
