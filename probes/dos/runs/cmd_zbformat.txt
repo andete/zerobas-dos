@@ -1,0 +1,14 @@
+# zerobas's FORMAT (Microsoft's COMMAND.COM jumps to the disk ROM's $4025, here zerobas's) onto a blank 720 KB image of
+# ours, choice 4 (2 sides, double track); run with --keep-blank to keep the image for the boot-in probe (--base)
+Q:FORMAT
+S:
+K:A
+S:
+K:4
+U:ready
+D:blank
+W:1
+K:x
+U:complete
+P:
+T:DIR

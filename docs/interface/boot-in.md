@@ -56,6 +56,19 @@ The same on the three machines, where a value differs the machine is named `[M b
 A MSXDOS.SYS may therefore be larger than Microsoft's `[M]` (the limit is open `[A]`), may use RDSLT and `$F37D`, but not `$0005`,
 from its first instruction `[M]`, and must not assume page 1 is RAM `[M]`.
 
+### From a disk zerobas formatted
+
+zerobas's FORMAT (Microsoft's FORMAT under MSX-DOS on the pinned zerobas machine: COMMAND.COM jumps to the disk ROM's
+`$4025`, here zerobas's) writes a 720 KB disk with choice 4 (1440 sectors, media F9h) `[M [zbformat_20261214.out](../../scratchpad/zbformat_20261214.out)]`. With our stand-in as
+its MSXDOS.SYS, **zerobas's boot sector starts it on all four references and on zerobas**, at `$0100`, the whole
+file loaded, BC = HL = its length, DE = 0, AF = `$0142`, interrupts off, page 1 the disk ROM; RDSLT and `$F37D`
+answer, `$0005` holds zeros -- **but SP = `$C1FE`, IX = `$7A71` / `$7A72` / `$7A73` (not a DPB) and IY = `$C04C`**
+on the references (zerobas's own machine: SP = `$F072`, IX = `$F195`, DE = 1, F = 44h) `[M [zbformat_bootin_20261214.out](../../scratchpad/zbformat_bootin_20261214.out)]`.
+
+**So an MSXDOS.SYS may rely on** the entry at `$0100`, BC = HL = its length and page 1 showing the disk ROM, **and
+not on SP, IX or IY**, which depend on the boot sector: it sets its own stack first and finds the DPBs itself (ALLOC,
+or `$50A9` for drive B) `[M]`.
+
 ### The machines where it does not start
 
 - **VG-8020 + NMS 1200**: under openMSX the oracle disk never reaches MSXDOS.SYS (page 0 becomes RAM, `$0006` stays
@@ -74,7 +87,7 @@ from its first instruction `[M]`, and must not assume page 1 is RAM `[M]`.
 - The largest MSXDOS.SYS the boot sector loads; whether it ever reads past `$C000` `[A]`.
 - Which of the start's settings the CF-3300's ROM needs before `$F37D` works from a full-RAM page 0
   ([rom-surface.md](rom-surface.md)) `[A]`.
-- Whether zerobas FORMAT's boot sector gives the same entry state (the swap matrix in
+- (Settled: zerobas FORMAT's boot sector starts it too, with SP / IX / IY of its own -- above.) Whether it starts Microsoft's MSXDOS.SYS (the swap matrix in
   [spec-plan.md](../spec-plan.md)) `[A]`.
 
 ## Related
