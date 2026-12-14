@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # zerobas-dos — build design
 
-> **State:** DRAFT 1 (2026-12-14), for Joost's review. The specification is the pages in [interface/](interface/README.md)
+> **State:** DRAFT 1 (2026-12-14); the decisions in section 7 are Joost's (2026-12-14). The specification is the pages in [interface/](interface/README.md)
 > and [command/](command/README.md); this document turns their measurements into decisions for the code, names the
 > milestones, and ends with the choices that are Joost's. Every fact here is cited on those pages; nothing comes from
 > Microsoft's code, which we have never read.
@@ -40,7 +40,7 @@ SPDX-License-Identifier: BSD-2-Clause
 | --- | --- | --- |
 | `$0000`-`$00FF` | page 0: `JP` warm boot at `$0000`; `JP $D606` at `$0005`; the slot routines at the published addresses (RDSLT `$000C`, WRSLT `$0014`, CALSLT `$001C`, ENASLT `$0024`, CALLF `$0030`) and `$0038` handing interrupts to the BIOS; the FCBs / DMA area untouched | [program-environment.md](interface/program-environment.md); the ROM's `$F368` / `$F36B` call page-0 ENASLT, its file functions CALSLT ([rom-surface.md](interface/rom-surface.md)) |
 | `$0100`- | the TPA | |
-| `$D606` | the BDOS entry: a jump table starting with the `$0005` target | `($0006)` = `$D606`; a corpus program walks a table of 3-byte entries from here (decision 7a) |
+| `$D606` | the BDOS entry: a jump table of 3-byte entries starting with the `$0005` target | `($0006)` = `$D606`; a corpus program walks such a table from here (decision 7a: kept) |
 | `$D613`-`$D658` | **fixed cells for COMMAND.COM**: checksum start / length in words / sum (`$D613`-`$D618`), batch running (`$D619`), warm flag (`$D61A`), the batch block with its FCB at `$D62F` | [shell.md](interface/shell.md): Microsoft's COMMAND.COM writes and reads exactly these |
 | the rest of `$D659`-`$DAFF` | the dispatcher, the FCB copy buffer (37 bytes), our variables, the warm-boot / reload code | ours to place |
 | `$DB00`-`$DBFF` | **left free**: COMMAND.COM's stack (entered with SP = `$DC00`) | [shell.md](interface/shell.md); its depth is to be measured (section 6) |
@@ -82,7 +82,7 @@ From the **default drive**; COMMAND.COM missing: our wording of RELOAD_DISK / RE
 
 ### 3.6 The CP/M BIOS table
 
-The `JP` at `$0000` is required; a table behind it is deferred with the corpus question (decision 7b).
+The `JP` at `$0000` is required; no table behind it until a program needs one (decision 7b).
 
 ## 4. COMMAND.COM
 
@@ -122,14 +122,15 @@ The `JP` at `$0000` is required; a table behind it is deferred with the corpus q
 - **The template buffer:** that BDOS 0Ah keeps the previous line when given the same buffer.
 - **Whether the disk ROM calls MSXDOS.SYS back** through anything we install (hooks, the RAM routines `$4030` reports).
 
-## 7. Decisions for Joost
+## 7. Decisions (Joost, 2026-12-14)
 
-a. **The corpus addresses.** A jump table at `$D606` costs almost nothing and keeps the memory manager's walk
-   working -- keep it? `$D700`-`$D702` would pin three bytes of our kernel's layout -- reserve them, or decide after
-   M4? (`$F347`-`$F348` are the disk ROM's cells: nothing for us.)
-b. **The CP/M BIOS table** behind `$0000`: none until a program needs it (the deferral), or a minimal table now?
-c. **Milestone order:** M1 before M2 (kernel first), as proposed?
-d. **Our wording:** close to Microsoft's (the comparator then needs almost no table) or our own throughout? Either is
-   allowed by the rulings; the copyright line is ours in both.
-e. **The oddities**, effects that look like accidents: `COPY NUL T9.TXT` reports a copy but writes no file; the NMS
-   8250 reads `DATE 3/3/85` as 3 January. Match them (effects are exact) or document them as not reproduced?
+a. **The corpus addresses:** a jump table of 3-byte entries at `$D606` (the BDOS entry first) -- kept, it costs
+   nothing; `$D700`-`$D702` get no fixed meaning now and are decided after the corpus test (M4). `$F347`-`$F348` are
+   the disk ROM's cells: nothing for us.
+b. **The CP/M BIOS table:** none until a program needs it -- only the required `JP` at `$0000` to the warm boot.
+c. **Milestone order:** the kernel first, M1 (our MSXDOS.SYS with Microsoft's COMMAND.COM) before M2.
+d. **Wording:** close to Microsoft's functional texts ("File not found", "Abort, Retry, Ignore?", ...), so users see
+   what they know and the comparator needs almost no wording table; the banner's copyright line is ours.
+e. **The oddities:** effects every reference shows are matched (`COPY NUL T9.TXT` reports a copy and writes no file);
+   a quirk of one machine is documented as not reproduced, by criterion 2 of the kernel-dependency ruling (the NMS
+   8250's `DATE 3/3/85` as 3 January: our files take 3 March, as the other references do).
