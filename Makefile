@@ -1,14 +1,26 @@
 # Copyright (c) 2026 Joost Yervante Damad
 # SPDX-License-Identifier: BSD-2-Clause
 #
-# zerobas-dos. Nothing is built yet (specification phase); `make check` runs the static checks.
+# zerobas-dos. `make dos` assembles build/MSXDOS.SYS and build/COMMAND.COM (docs/build-design.md section 2);
+# `make check` runs the static checks.
 
 PYTHON ?= python3
 PASMO ?= pasmo
 
-.PHONY: all check temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test capture-live transplant-selftest
+.PHONY: all dos check temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test capture-live transplant-selftest
 
-all: check
+all: check dos
+
+# our two files, from src/msxdos/*.asm and src/command/*.asm (the first file of each includes the rest)
+dos: build/MSXDOS.SYS build/COMMAND.COM
+
+build/MSXDOS.SYS: src/msxdos/*.asm src/inc/*.inc
+	@mkdir -p build
+	cd src/msxdos && $(PASMO) msxdos.asm ../../$@ ../../build/msxdos.sym
+
+build/COMMAND.COM: src/command/*.asm src/inc/*.inc
+	@mkdir -p build
+	cd src/command && $(PASMO) command.asm ../../$@ ../../build/command.sym
 
 check: temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test
 

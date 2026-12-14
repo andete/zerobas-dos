@@ -151,7 +151,7 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 
 | | milestone | scored by |
 | --- | --- | --- |
-| M0 | the tooling: `--subject DIR` in the session probe; `make dos` assembling empty stubs; a CI job that builds them | `make check`, CI |
+| M0 | the tooling: `--subject DIR` in the session probe; `make dos` assembling empty stubs; a CI job that builds them | `make check`, CI; **done 2026-12-14**: both halves of the swap run on the CF-3300 ([subject_smoke_20261214.out](../scratchpad/subject_smoke_20261214.out); open: the COMMAND.COM stub is started again about every 10 s under Microsoft's MSXDOS.SYS) |
 | M1 | **our MSXDOS.SYS running Microsoft's COMMAND.COM** (one half of the swap matrix; tests the kernel alone) | every recorded script on the four references, through the comparator |
 | M2 | **our COMMAND.COM on Microsoft's MSXDOS.SYS** (the other half) | the same |
 | M3 | both ours; a recorded set of Microsoft's answers on C-BIOS 0.34's disk machine (recorded locally, where the files may run), so CI replays our files there | the comparator, locally and in CI |

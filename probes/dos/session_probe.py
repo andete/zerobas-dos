@@ -16,6 +16,8 @@ A script is a list of steps, one per argument after --steps (or a file with one 
               all-zero image to FORMAT; no-ops on a one-drive machine, so one script runs on all references
   FB:NAME.EXT=...   (before boot) a file of ours on the drive-B disk, as F: is for drive A
 --base PATH boots from a copy of another image with Microsoft's MSXDOS.SYS / COMMAND.COM copied onto it
+--subject DIR puts the MSXDOS.SYS and / or COMMAND.COM found in DIR (ours, e.g. build/) on the disk copy in place of
+              Microsoft's (deleted, then added as new files); the one not in DIR stays Microsoft's (the swap matrix)
 --keep-blank PATH keeps the image a D:blank step's FORMAT wrote (e.g. to boot a stand-in from a disk a ROM formatted)
   X:stop      press CTRL+STOP for 0.2 s through the keyboard matrix (row 6 bit 1, row 7 bit 4; MSX TDB): the BIOS's
               break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
@@ -53,6 +55,7 @@ import omsx_preflight  # noqa: E402
 import probe_tmp  # noqa: E402
 import dos_capture as DC  # noqa: E402
 from disk_probe_bdos import fat12_add  # noqa: E402
+from bootin_probe import delete_file  # noqa: E402
 from absbuf_probe import MACHINES, DOS, OMSX, screen_text  # noqa: E402
 
 
@@ -288,6 +291,11 @@ def main():
         i = args.index("--base")
         base = args[i + 1]
         del args[i:i + 2]
+    subject = None
+    if "--subject" in args:                        # our MSXDOS.SYS / COMMAND.COM in place of Microsoft's
+        i = args.index("--subject")
+        subject = args[i + 1]
+        del args[i:i + 2]
     if "--keep-blank" in args:                     # copy the image a D:blank / FORMAT step wrote to PATH (one machine)
         i = args.index("--keep-blank")
         keep_blank = args[i + 1]
@@ -334,6 +342,13 @@ def main():
             for name in ("MSXDOS.SYS", "COMMAND.COM"):
                 DC.copy_file(oracle, img, name)
         ours = add_files(img, files)
+        if subject:
+            for name in ("MSXDOS.SYS", "COMMAND.COM"):
+                f = os.path.join(subject, name)
+                if os.path.exists(f):
+                    delete_file(img, name)
+                    fat12_add(img, *name.split("."), open(f, "rb").read())
+                    ours.append(name)                  # ours: its bytes may be shown
         guard_contents(steps, ours)
         open(dsk, "wb").write(img)
         two = key in TWO_DRIVES
