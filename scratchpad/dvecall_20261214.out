@@ -1,0 +1,3431 @@
+
+===== CF
+-- step 0: 'K:\\x08DVE 00 0\\r'  (t=18.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DV.
+-- step 1: 'U:Ignore?'  (t=21.3 s)
+   |  Enter new date:
+   |  A>DVE 00 0
+   |  V 00 0:
+   |  Write protect error reading d
+   |  rive A
+   |  Abort, Retry, Ignore?
+-- step 2: 'K:I'  (t=21.6 s)
+   |  V 00 0:
+   |  Write protect error reading d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 3: 'S:'  (t=23.9 s)
+   |  V 00 0:
+   |  Write protect error reading d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 4: 'K:\\x08DVE 01 0\\r'  (t=24.2 s)
+   |  V 00 0:
+   |  Write protect error reading d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE
+-- step 5: 'U:Ignore?'  (t=27.4 s)
+   |   C=00 A=49
+   |  A>DVE 01 0
+   |  V 01 0:
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+-- step 6: 'K:I'  (t=27.7 s)
+   |  V 01 0:
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 7: 'S:'  (t=30.0 s)
+   |  V 01 0:
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 8: 'K:\\x08DVE 02 0\\r'  (t=30.3 s)
+   |  V 01 0:
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 9: 'U:Ignore?'  (t=34.0 s)
+   |   C=00 A=49
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 10: 'K:I'  (t=34.3 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 11: 'S:'  (t=36.6 s)
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 12: 'K:\\x08DVE 03 0\\r'  (t=36.9 s)
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 13: 'U:Ignore?'  (t=40.4 s)
+   |   C=00 A=49
+   |  A>DVE 03 0
+   |  V 03 0:
+   |  Not ready error writing drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 14: 'K:I'  (t=40.7 s)
+   |  V 03 0:
+   |  Not ready error writing drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 15: 'S:'  (t=42.9 s)
+   |  V 03 0:
+   |  Not ready error writing drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 16: 'K:\\x08DVE 04 0\\r'  (t=43.2 s)
+   |  V 03 0:
+   |  Not ready error writing drive
+   |   A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 17: 'U:Ignore?'  (t=46.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore?
+-- step 18: 'K:I'  (t=47.0 s)
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 19: 'S:'  (t=49.3 s)
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 20: 'K:\\x08DVE 05 0\\r'  (t=49.6 s)
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 21: 'U:Ignore?'  (t=53.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 22: 'K:I'  (t=53.4 s)
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 23: 'S:'  (t=55.6 s)
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 24: 'K:\\x08DVE 06 0\\r'  (t=55.9 s)
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 25: 'U:Ignore?'  (t=59.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 26: 'K:I'  (t=60.0 s)
+   |   C=00 A=49
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 27: 'S:'  (t=62.2 s)
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 28: 'K:\\x08DVE 07 0\\r'  (t=62.5 s)
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 29: 'U:Ignore?'  (t=66.0 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 30: 'K:I'  (t=66.3 s)
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 31: 'S:'  (t=68.6 s)
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 32: 'K:\\x08DVE 08 0\\r'  (t=68.9 s)
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 33: 'U:Ignore?'  (t=72.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 34: 'K:I'  (t=72.7 s)
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 35: 'S:'  (t=74.9 s)
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 36: 'K:\\x08DVE 09 0\\r'  (t=75.2 s)
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 37: 'U:Ignore?'  (t=78.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 38: 'K:I'  (t=79.0 s)
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 39: 'S:'  (t=81.3 s)
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 40: 'K:\\x08DVE 0A 0\\r'  (t=81.6 s)
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 41: 'U:Ignore?' TIMEOUT  (t=141.8 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error
+   |  reading drive A
+   |   C=02 A=0A
+   |  A>.
+-- step 42: 'K:I'  (t=142.1 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error
+   |  reading drive A
+   |   C=02 A=0A
+   |  A>I.
+-- step 43: 'S:'  (t=144.4 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error
+   |  reading drive A
+   |   C=02 A=0A
+   |  A>I.
+-- step 44: 'K:\\x08DVE 0B 0\\r'  (t=144.7 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error
+   |  reading drive A
+   |   C=02 A=0A
+   |  A>DVE.
+-- step 45: 'U:Ignore?'  (t=148.2 s)
+   |  reading drive A
+   |   C=02 A=0A
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 46: 'K:I'  (t=148.5 s)
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 47: 'S:'  (t=150.7 s)
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 48: 'K:\\x08DVE 0C 0\\r'  (t=151.0 s)
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 49: 'U:Ignore?'  (t=154.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 50: 'K:I'  (t=154.8 s)
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 51: 'S:'  (t=157.1 s)
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 52: 'K:\\x08DVE 0D 0\\r'  (t=157.4 s)
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 53: 'U:Ignore?'  (t=160.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 54: 'K:I'  (t=161.2 s)
+   |   C=00 A=49
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 55: 'S:'  (t=163.4 s)
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 56: 'K:\\x08DVE 0E 0\\r'  (t=163.7 s)
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 57: 'U:Ignore?'  (t=167.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 58: 'K:I'  (t=167.8 s)
+   |   C=00 A=49
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 59: 'S:'  (t=170.0 s)
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 60: 'K:\\x08DVE 0F 0\\r'  (t=170.3 s)
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 61: 'U:Ignore?'  (t=173.8 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 62: 'K:I'  (t=174.1 s)
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A.
+-- step 63: 'S:'  (t=176.4 s)
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 64: 'K:\\x08DVE 10 0\\r'  (t=176.7 s)
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 65: 'U:Ignore?'  (t=180.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 66: 'K:I'  (t=180.7 s)
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 67: 'S:'  (t=183.0 s)
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 68: 'K:\\x08DVE 11 0\\r'  (t=183.3 s)
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 69: 'U:Ignore?'  (t=186.8 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 70: 'K:I'  (t=187.1 s)
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 71: 'S:'  (t=189.3 s)
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 72: 'K:\\x08DVE 12 0\\r'  (t=189.6 s)
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 73: 'U:Ignore?'  (t=193.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 74: 'K:I'  (t=193.4 s)
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 75: 'S:'  (t=195.7 s)
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 76: 'K:\\x08DVE 13 0\\r'  (t=196.0 s)
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 77: 'U:Ignore?'  (t=199.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 78: 'K:I'  (t=199.8 s)
+   |   C=00 A=49
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 79: 'S:'  (t=202.0 s)
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 80: 'K:\\x08DVE 14 0\\r'  (t=202.3 s)
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 81: 'U:Ignore?'  (t=206.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 82: 'K:I'  (t=206.4 s)
+   |   C=00 A=49
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 83: 'S:'  (t=208.6 s)
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 84: 'K:\\x08DVE 15 0\\r'  (t=208.9 s)
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 85: 'U:Ignore?'  (t=212.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 86: 'K:I'  (t=212.7 s)
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A.
+-- step 87: 'S:'  (t=215.0 s)
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 88: 'K:\\x08DVE 16 0\\r'  (t=215.3 s)
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 89: 'U:Ignore?'  (t=219.0 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 90: 'K:I'  (t=219.3 s)
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49       ore? I
+   |   C=00 A=49
+-- step 91: 'S:'  (t=221.6 s)
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 92: 'K:\\x08DVE 17 0\\r'  (t=221.9 s)
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 93: 'U:Ignore?'  (t=225.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 94: 'K:I'  (t=225.7 s)
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 95: 'S:'  (t=227.9 s)
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 96: 'K:\\x08DVE 18 0\\r'  (t=228.2 s)
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 97: 'U:Ignore?'  (t=231.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 98: 'K:I'  (t=232.0 s)
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 99: 'S:'  (t=234.3 s)
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 100: 'K:\\x08DVE 19 0\\r'  (t=234.6 s)
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 101: 'U:Ignore?'  (t=238.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 102: 'K:I'  (t=238.4 s)
+   |   C=00 A=49
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 103: 'S:'  (t=240.6 s)
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 104: 'K:\\x08DVE 1A 0\\r'  (t=240.9 s)
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 105: 'U:Ignore?'  (t=244.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 106: 'K:I'  (t=244.7 s)
+   |   C=00 A=49
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 107: 'S:'  (t=247.0 s)
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 108: 'K:\\x08DVE 1B 0\\r'  (t=247.3 s)
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 109: 'U:Ignore?'  (t=250.8 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 110: 'K:I'  (t=251.1 s)
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>
+-- step 111: 'S:'  (t=253.3 s)
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 112: 'K:\\x08DVE 1C 0\\r'  (t=253.6 s)
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 113: 'U:Ignore?'  (t=257.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 114: 'K:I'  (t=257.7 s)
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |   C=00 A=49
+-- step 115: 'S:'  (t=259.9 s)
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 116: 'K:\\x08DVE 1D 0\\r'  (t=260.2 s)
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 117: 'U:Ignore?'  (t=263.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 118: 'K:I'  (t=264.0 s)
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 119: 'S:'  (t=266.3 s)
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 120: 'K:\\x08DVE 1E 0\\r'  (t=266.6 s)
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 121: 'U:Ignore?'  (t=270.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 122: 'K:I'  (t=270.4 s)
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 123: 'S:'  (t=272.6 s)
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 124: 'K:\\x08DVE 1F 0\\r'  (t=272.9 s)
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 125: 'U:Ignore?'  (t=276.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 126: 'K:I'  (t=276.7 s)
+   |  A>DVE 1F 0
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 127: 'S:'  (t=279.0 s)
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 128: 'K:\\x08DVE 20 0\\r'  (t=279.3 s)
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 129: 'U:Ignore?'  (t=283.0 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 130: 'K:I'  (t=283.3 s)
+   |   C=00 A=49
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 131: 'S:'  (t=285.6 s)
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 132: 'K:\\x08DVE FE 0\\r'  (t=285.9 s)
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 133: 'U:Ignore?' TIMEOUT  (t=346.1 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>.
+-- step 134: 'K:I'  (t=346.4 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 135: 'S:'  (t=348.7 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 136: 'K:\\x08DVE FF 0\\r'  (t=349.0 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>DV.
+-- step 137: 'U:Ignore?' TIMEOUT  (t=409.2 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>.
+-- step 138: 'K:I'  (t=409.5 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 139: 'S:'  (t=411.8 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 140: 'K:\\x08DVE 02 1\\r'  (t=412.1 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>DVE.
+-- step 141: 'U:Ignore?'  (t=415.6 s)
+   |   C=02 A=24
+   |  A>DVE 02 1
+   |  V 02 1:
+   |  Not ready error reading drive
+   |   B
+   |  Abort, Retry, Ignore? .
+-- step 142: 'K:I'  (t=415.9 s)
+   |  A>DVE 02 1
+   |  V 02 1:
+   |  Not ready error reading drive
+   |   B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 143: 'S:'  (t=418.1 s)
+   |  V 02 1:
+   |  Not ready error reading drive
+   |   B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 144: 'K:\\x08DVE 05 1\\r'  (t=418.4 s)
+   |  V 02 1:
+   |  Not ready error reading drive
+   |   B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 145: 'U:Ignore?'  (t=421.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? .
+-- step 146: 'K:I'  (t=422.2 s)
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 147: 'S:'  (t=424.5 s)
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 148: 'K:\\x08DVE 02 0\\r'  (t=424.8 s)
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 149: 'U:Ignore?'  (t=428.3 s)
+   |   C=00 A=49
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 150: 'K:R'  (t=428.6 s)
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |   A
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+-- step 151: 'S:'  (t=430.8 s)
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+   |  A>.
+-- step 152: 'K:\\x08DVE 02 0\\r'  (t=431.1 s)
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+   |  A>DV.
+-- step 153: 'U:Ignore?'  (t=434.9 s)
+   |   C=01 A=52
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? .
+-- step 154: 'K:A'  (t=435.2 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |   C=02 A=41
+-- step 155: 'S:'  (t=437.4 s)
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |   C=02 A=41
+   |  A>.
+-- step 155: 'S:'  (t=438.2 s)
+   |  V 02 0:
+   |  Not ready error reading drive
+   |   A
+   |  Abort, Retry, Ignore? A
+   |   C=02 A=41
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   DVE.COM         197 date=0000 time=0000 attr=20 sha=718da8990942
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== HB
+-- step 0: 'K:\\x08DVE 00 0\\r'  (t=18.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DVE.
+-- step 1: 'U:Ignore?'  (t=20.3 s)
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>DVE 00 0
+   |  V 00 0:
+   |  Write protect error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 2: 'K:I'  (t=20.6 s)
+   |  A>DVE 00 0
+   |  V 00 0:
+   |  Write protect error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 3: 'S:'  (t=22.9 s)
+   |  A>DVE 00 0
+   |  V 00 0:
+   |  Write protect error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 4: 'K:\\x08DVE 01 0\\r'  (t=23.2 s)
+   |  A>DVE 00 0
+   |  V 00 0:
+   |  Write protect error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 5: 'U:Ignore?'  (t=24.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 01 0
+   |  V 01 0:
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 6: 'K:I'  (t=25.2 s)
+   |  A>DVE 01 0
+   |  V 01 0:
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 7: 'S:'  (t=27.5 s)
+   |  A>DVE 01 0
+   |  V 01 0:
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 8: 'K:\\x08DVE 02 0\\r'  (t=27.8 s)
+   |  A>DVE 01 0
+   |  V 01 0:
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 9: 'U:Ignore?'  (t=29.3 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 10: 'K:I'  (t=29.6 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 11: 'S:'  (t=31.8 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 12: 'K:\\x08DVE 03 0\\r'  (t=32.1 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 13: 'U:Ignore?'  (t=33.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 03 0
+   |  V 03 0:
+   |  Not ready error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 14: 'K:I'  (t=34.2 s)
+   |   C=00 A=49
+   |  A>DVE 03 0
+   |  V 03 0:
+   |  Not ready error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 15: 'S:'  (t=36.4 s)
+   |  A>DVE 03 0
+   |  V 03 0:
+   |  Not ready error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 16: 'K:\\x08DVE 04 0\\r'  (t=36.7 s)
+   |  A>DVE 03 0
+   |  V 03 0:
+   |  Not ready error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 17: 'U:Ignore?'  (t=38.2 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 18: 'K:I'  (t=38.5 s)
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 19: 'S:'  (t=40.8 s)
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 20: 'K:\\x08DVE 05 0\\r'  (t=41.1 s)
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 21: 'U:Ignore?'  (t=42.8 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 22: 'K:I'  (t=43.1 s)
+   |ive A              Abort, Retry,
+   | Ignore? I                  C=00
+   | A=49
+   |           A>DVE 05 0
+   |                   V 05 0:
+   |                           Disk
+-- step 23: 'S:'  (t=45.4 s)
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 24: 'K:\\x08DVE 06 0\\r'  (t=45.7 s)
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 25: 'U:Ignore?'  (t=47.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 26: 'K:I'  (t=47.7 s)
+   |   C=00 A=49
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 27: 'S:'  (t=50.0 s)
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 28: 'K:\\x08DVE 07 0\\r'  (t=50.3 s)
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 29: 'U:Ignore?'  (t=52.0 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 30: 'K:I'  (t=52.3 s)
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 31: 'S:'  (t=54.6 s)
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 32: 'K:\\x08DVE 08 0\\r'  (t=54.9 s)
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 33: 'U:Ignore?'  (t=56.6 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 34: 'K:I'  (t=56.9 s)
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 35: 'S:'  (t=59.2 s)
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 36: 'K:\\x08DVE 09 0\\r'  (t=59.5 s)
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 37: 'U:Ignore?'  (t=61.2 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 38: 'K:I'  (t=61.5 s)
+   |   C=00 A=49
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 39: 'S:'  (t=63.8 s)
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 40: 'K:\\x08DVE 0A 0\\r'  (t=64.1 s)
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 41: 'U:Ignore?' TIMEOUT  (t=124.3 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error reading
+   |  drive A
+   |   C=02 A=0A
+   |  A>.
+-- step 42: 'K:I'  (t=124.6 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error reading
+   |  drive A
+   |   C=02 A=0A
+   |  A>I.
+-- step 43: 'S:'  (t=126.9 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error reading
+   |  drive A
+   |   C=02 A=0A
+   |  A>I.
+-- step 44: 'K:\\x08DVE 0B 0\\r'  (t=127.2 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error reading
+   |  drive A
+   |   C=02 A=0A
+   |  A>DVE.
+-- step 45: 'U:Ignore?'  (t=128.9 s)
+   |  drive A
+   |   C=02 A=0A
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 46: 'K:I'  (t=129.2 s)
+   |   C=02 A=0A
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 47: 'S:'  (t=131.5 s)
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 48: 'K:\\x08DVE 0C 0\\r'  (t=131.8 s)
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 49: 'U:Ignore?'  (t=133.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 50: 'K:I'  (t=133.8 s)
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 51: 'S:'  (t=136.1 s)
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 52: 'K:\\x08DVE 0D 0\\r'  (t=136.4 s)
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 53: 'U:Ignore?'  (t=138.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 54: 'K:I'  (t=138.4 s)
+   |   C=00 A=49
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 55: 'S:'  (t=140.7 s)
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 56: 'K:\\x08DVE 0E 0\\r'  (t=141.0 s)
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 57: 'U:Ignore?'  (t=142.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 58: 'K:I'  (t=143.0 s)
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A
+-- step 59: 'S:'  (t=145.3 s)
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 60: 'K:\\x08DVE 0F 0\\r'  (t=145.6 s)
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 61: 'U:Ignore?'  (t=147.3 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 62: 'K:I'  (t=147.6 s)
+   |   C=00 A=49
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 63: 'S:'  (t=149.9 s)
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 64: 'K:\\x08DVE 10 0\\r'  (t=150.2 s)
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 65: 'U:Ignore?'  (t=151.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 66: 'K:I'  (t=152.2 s)
+   |   C=00 A=49
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 67: 'S:'  (t=154.5 s)
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 68: 'K:\\x08DVE 11 0\\r'  (t=154.8 s)
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 69: 'U:Ignore?'  (t=156.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 70: 'K:I'  (t=156.8 s)
+   |   C=00 A=49
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 71: 'S:'  (t=159.1 s)
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 72: 'K:\\x08DVE 12 0\\r'  (t=159.4 s)
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 73: 'U:Ignore?'  (t=161.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 74: 'K:I'  (t=161.4 s)
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  .
+-- step 75: 'S:'  (t=163.7 s)
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 76: 'K:\\x08DVE 13 0\\r'  (t=164.0 s)
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 77: 'U:Ignore?'  (t=165.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 78: 'K:I'  (t=166.0 s)
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 79: 'S:'  (t=168.3 s)
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 80: 'K:\\x08DVE 14 0\\r'  (t=168.6 s)
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 81: 'U:Ignore?'  (t=170.3 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 82: 'K:I'  (t=170.6 s)
+   |   C=00 A=49
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 83: 'S:'  (t=172.9 s)
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 84: 'K:\\x08DVE 15 0\\r'  (t=173.2 s)
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 85: 'U:Ignore?'  (t=174.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 86: 'K:I'  (t=175.2 s)
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A
+-- step 87: 'S:'  (t=177.5 s)
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 88: 'K:\\x08DVE 16 0\\r'  (t=177.8 s)
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 89: 'U:Ignore?'  (t=179.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 90: 'K:I'  (t=179.8 s)
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  .
+-- step 91: 'S:'  (t=182.1 s)
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 92: 'K:\\x08DVE 17 0\\r'  (t=182.4 s)
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 93: 'U:Ignore?'  (t=184.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 94: 'K:I'  (t=184.4 s)
+   |   C=00 A=49
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 95: 'S:'  (t=186.7 s)
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 96: 'K:\\x08DVE 18 0\\r'  (t=187.0 s)
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 97: 'U:Ignore?'  (t=188.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 98: 'K:I'  (t=189.0 s)
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 99: 'S:'  (t=191.3 s)
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 100: 'K:\\x08DVE 19 0\\r'  (t=191.6 s)
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 101: 'U:Ignore?'  (t=193.3 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 102: 'K:I'  (t=193.6 s)
+   |   C=00 A=49
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 103: 'S:'  (t=195.9 s)
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 104: 'K:\\x08DVE 1A 0\\r'  (t=196.2 s)
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 105: 'U:Ignore?'  (t=197.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 106: 'K:I'  (t=198.2 s)
+   |   C=00 A=49
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 107: 'S:'  (t=200.5 s)
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 108: 'K:\\x08DVE 1B 0\\r'  (t=200.8 s)
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 109: 'U:Ignore?'  (t=202.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 110: 'K:I'  (t=202.8 s)
+   |   C=00 A=49
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 111: 'S:'  (t=205.1 s)
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 112: 'K:\\x08DVE 1C 0\\r'  (t=205.4 s)
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 113: 'U:Ignore?'  (t=207.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 114: 'K:I'  (t=207.4 s)
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 115: 'S:'  (t=209.7 s)
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 116: 'K:\\x08DVE 1D 0\\r'  (t=210.0 s)
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 117: 'U:Ignore?'  (t=211.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 118: 'K:I'  (t=212.0 s)
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A
+-- step 119: 'S:'  (t=214.3 s)
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 120: 'K:\\x08DVE 1E 0\\r'  (t=214.6 s)
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 121: 'U:Ignore?'  (t=216.3 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 122: 'K:I'  (t=216.6 s)
+   |   C=00 A=49
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 123: 'S:'  (t=218.9 s)
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 124: 'K:\\x08DVE 1F 0\\r'  (t=219.2 s)
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 125: 'U:Ignore?'  (t=220.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 126: 'K:I'  (t=221.2 s)
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 127: 'S:'  (t=223.5 s)
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 128: 'K:\\x08DVE 20 0\\r'  (t=223.8 s)
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 129: 'U:Ignore?'  (t=225.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 130: 'K:I'  (t=225.8 s)
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 131: 'S:'  (t=228.1 s)
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 132: 'K:\\x08DVE FE 0\\r'  (t=228.4 s)
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 133: 'U:Ignore?' TIMEOUT  (t=288.6 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>.
+-- step 134: 'K:I'  (t=288.9 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 135: 'S:'  (t=291.2 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 136: 'K:\\x08DVE FF 0\\r'  (t=291.5 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>DV.
+-- step 137: 'U:Ignore?' TIMEOUT  (t=351.7 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>.
+-- step 138: 'K:I'  (t=352.0 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 139: 'S:'  (t=354.3 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 140: 'K:\\x08DVE 02 1\\r'  (t=354.6 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>DV.
+-- step 141: 'U:Ignore?'  (t=356.3 s)
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>DVE 02 1
+   |  V 02 1:
+   |  Not ready error reading drive B
+   |  Abort, Retry, Ignore? .
+-- step 142: 'K:I'  (t=356.6 s)
+   |   C=02 A=24
+   |  A>DVE 02 1
+   |  V 02 1:
+   |  Not ready error reading drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 143: 'S:'  (t=358.9 s)
+   |  A>DVE 02 1
+   |  V 02 1:
+   |  Not ready error reading drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 144: 'K:\\x08DVE 05 1\\r'  (t=359.2 s)
+   |  A>DVE 02 1
+   |  V 02 1:
+   |  Not ready error reading drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DV.
+-- step 145: 'U:Ignore?'  (t=360.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? .
+-- step 146: 'K:I'  (t=361.2 s)
+   |   C=00 A=49
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+-- step 147: 'S:'  (t=363.5 s)
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 148: 'K:\\x08DVE 02 0\\r'  (t=363.8 s)
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 149: 'U:Ignore?'  (t=365.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 150: 'K:R'  (t=365.8 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+   |  A>.
+-- step 151: 'S:'  (t=368.1 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+   |  A>.
+-- step 152: 'K:\\x08DVE 02 0\\r'  (t=368.4 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+   |  A>DVE.
+-- step 153: 'U:Ignore?'  (t=370.1 s)
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 154: 'K:A'  (t=370.4 s)
+   |   C=01 A=52
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |   C=02 A=41
+-- step 155: 'S:'  (t=374.9 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |   C=02 A=41
+   |  A>.
+-- step 155: 'S:'  (t=375.7 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |   C=02 A=41
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   DVE.COM         197 date=0000 time=0000 attr=20 sha=718da8990942
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c
+
+===== M2
+-- step 0: 'K:\\x08DVE 00 0\\r'  (t=18.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DVE.
+-- step 1: 'U:Ignore?'  (t=20.6 s)
+   |  COMMAND version 1.08
+   |  A>
+   |  A>DVE 00 0
+   |  V 00 0:
+   |  Write protect error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 2: 'K:I'  (t=20.9 s)
+   |  A>DVE 00 0
+   |  V 00 0:
+   |  Write protect error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 3: 'S:'  (t=23.1 s)
+   |  A>DVE 00 0
+   |  V 00 0:
+   |  Write protect error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 4: 'K:\\x08DVE 01 0\\r'  (t=23.4 s)
+   |  A>DVE 00 0
+   |  V 00 0:
+   |  Write protect error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 5: 'U:Ignore?'  (t=25.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 01 0
+   |  V 01 0:
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 6: 'K:I'  (t=26.2 s)
+   |  A>DVE 01 0
+   |  V 01 0:
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 7: 'S:'  (t=28.5 s)
+   |  A>DVE 01 0
+   |  V 01 0:
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 8: 'K:\\x08DVE 02 0\\r'  (t=28.8 s)
+   |  A>DVE 01 0
+   |  V 01 0:
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 9: 'U:Ignore?'  (t=31.0 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 10: 'K:I'  (t=31.3 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 11: 'S:'  (t=33.6 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 12: 'K:\\x08DVE 03 0\\r'  (t=33.9 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 13: 'U:Ignore?'  (t=36.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 03 0
+   |  V 03 0:
+   |  Not ready error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 14: 'K:I'  (t=36.7 s)
+   |  A>DVE 03 0
+   |  V 03 0:
+   |  Not ready error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 15: 'S:'  (t=38.9 s)
+   |  A>DVE 03 0
+   |  V 03 0:
+   |  Not ready error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 16: 'K:\\x08DVE 04 0\\r'  (t=39.2 s)
+   |  A>DVE 03 0
+   |  V 03 0:
+   |  Not ready error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 17: 'U:Ignore?'  (t=41.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 18: 'K:I'  (t=42.0 s)
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 19: 'S:'  (t=44.3 s)
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 20: 'K:\\x08DVE 05 0\\r'  (t=44.6 s)
+   |  A>DVE 04 0
+   |  V 04 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 21: 'U:Ignore?'  (t=47.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 22: 'K:I'  (t=47.4 s)
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 23: 'S:'  (t=49.6 s)
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 24: 'K:\\x08DVE 06 0\\r'  (t=49.9 s)
+   |  A>DVE 05 0
+   |  V 05 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 25: 'U:Ignore?'  (t=52.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 26: 'K:I'  (t=52.7 s)
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 27: 'S:'  (t=55.0 s)
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 28: 'K:\\x08DVE 07 0\\r'  (t=55.3 s)
+   |  A>DVE 06 0
+   |  V 06 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 29: 'U:Ignore?'  (t=57.8 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 30: 'K:I'  (t=58.1 s)
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 31: 'S:'  (t=60.3 s)
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 32: 'K:\\x08DVE 08 0\\r'  (t=60.6 s)
+   |  A>DVE 07 0
+   |  V 07 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 33: 'U:Ignore?'  (t=63.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 34: 'K:I'  (t=63.4 s)
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 35: 'S:'  (t=65.7 s)
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 36: 'K:\\x08DVE 09 0\\r'  (t=66.0 s)
+   |  A>DVE 08 0
+   |  V 08 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 37: 'U:Ignore?'  (t=68.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 38: 'K:I'  (t=68.8 s)
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 39: 'S:'  (t=71.0 s)
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 40: 'K:\\x08DVE 0A 0\\r'  (t=71.3 s)
+   |  A>DVE 09 0
+   |  V 09 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 41: 'U:Ignore?' TIMEOUT  (t=131.6 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error reading
+   |  drive A
+   |   C=02 A=0A
+   |  A>.
+-- step 42: 'K:I'  (t=131.9 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error reading
+   |  drive A
+   |   C=02 A=0A
+   |  A>I.
+-- step 43: 'S:'  (t=134.1 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error reading
+   |  drive A
+   |   C=02 A=0A
+   |  A>I.
+-- step 44: 'K:\\x08DVE 0B 0\\r'  (t=134.4 s)
+   |  A>DVE 0A 0
+   |  V 0A 0:
+   |  Unsupported media type error reading
+   |  drive A
+   |   C=02 A=0A
+   |  A>DVE.
+-- step 45: 'U:Ignore?'  (t=136.9 s)
+   |  drive A
+   |   C=02 A=0A
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 46: 'K:I'  (t=137.2 s)
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 47: 'S:'  (t=139.5 s)
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 48: 'K:\\x08DVE 0C 0\\r'  (t=139.8 s)
+   |  A>DVE 0B 0
+   |  V 0B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 49: 'U:Ignore?'  (t=142.3 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 50: 'K:I'  (t=142.6 s)
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 51: 'S:'  (t=144.8 s)
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 52: 'K:\\x08DVE 0D 0\\r'  (t=145.1 s)
+   |  A>DVE 0C 0
+   |  V 0C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 53: 'U:Ignore?'  (t=147.6 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 54: 'K:I'  (t=147.9 s)
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 55: 'S:'  (t=150.2 s)
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 56: 'K:\\x08DVE 0E 0\\r'  (t=150.5 s)
+   |  A>DVE 0D 0
+   |  V 0D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 57: 'U:Ignore?'  (t=153.2 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 58: 'K:I'  (t=153.5 s)
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 59: 'S:'  (t=155.8 s)
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 60: 'K:\\x08DVE 0F 0\\r'  (t=156.1 s)
+   |  A>DVE 0E 0
+   |  V 0E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 61: 'U:Ignore?'  (t=158.8 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 62: 'K:I'  (t=159.1 s)
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 63: 'S:'  (t=161.4 s)
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 64: 'K:\\x08DVE 10 0\\r'  (t=161.7 s)
+   |  A>DVE 0F 0
+   |  V 0F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 65: 'U:Ignore?'  (t=164.2 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 66: 'K:I'  (t=164.5 s)
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 67: 'S:'  (t=166.7 s)
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 68: 'K:\\x08DVE 11 0\\r'  (t=167.0 s)
+   |  A>DVE 10 0
+   |  V 10 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 69: 'U:Ignore?'  (t=169.5 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 70: 'K:I'  (t=169.8 s)
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 71: 'S:'  (t=172.1 s)
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 72: 'K:\\x08DVE 12 0\\r'  (t=172.4 s)
+   |  A>DVE 11 0
+   |  V 11 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 73: 'U:Ignore?'  (t=174.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 74: 'K:I'  (t=175.2 s)
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 75: 'S:'  (t=177.4 s)
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 76: 'K:\\x08DVE 13 0\\r'  (t=177.7 s)
+   |  A>DVE 12 0
+   |  V 12 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 77: 'U:Ignore?'  (t=180.2 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 78: 'K:I'  (t=180.5 s)
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 79: 'S:'  (t=182.8 s)
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 80: 'K:\\x08DVE 14 0\\r'  (t=183.1 s)
+   |  A>DVE 13 0
+   |  V 13 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 81: 'U:Ignore?'  (t=185.6 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 82: 'K:I'  (t=185.9 s)
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 83: 'S:'  (t=188.1 s)
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 84: 'K:\\x08DVE 15 0\\r'  (t=188.4 s)
+   |  A>DVE 14 0
+   |  V 14 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 85: 'U:Ignore?'  (t=190.9 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 86: 'K:I'  (t=191.2 s)
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 87: 'S:'  (t=193.5 s)
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 88: 'K:\\x08DVE 16 0\\r'  (t=193.8 s)
+   |  A>DVE 15 0
+   |  V 15 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 89: 'U:Ignore?'  (t=196.3 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 90: 'K:I'  (t=196.6 s)
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 91: 'S:'  (t=198.8 s)
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 92: 'K:\\x08DVE 17 0\\r'  (t=199.1 s)
+   |  A>DVE 16 0
+   |  V 16 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 93: 'U:Ignore?'  (t=201.6 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 94: 'K:I'  (t=201.9 s)
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 95: 'S:'  (t=204.2 s)
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 96: 'K:\\x08DVE 18 0\\r'  (t=204.5 s)
+   |  A>DVE 17 0
+   |  V 17 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 97: 'U:Ignore?'  (t=207.0 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 98: 'K:I'  (t=207.3 s)
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 99: 'S:'  (t=209.5 s)
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 100: 'K:\\x08DVE 19 0\\r'  (t=209.8 s)
+   |  A>DVE 18 0
+   |  V 18 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 101: 'U:Ignore?'  (t=212.3 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore?
+-- step 102: 'K:I'  (t=212.6 s)
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 103: 'S:'  (t=214.9 s)
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 104: 'K:\\x08DVE 1A 0\\r'  (t=215.2 s)
+   |  A>DVE 19 0
+   |  V 19 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 105: 'U:Ignore?'  (t=217.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 106: 'K:I'  (t=218.0 s)
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 107: 'S:'  (t=220.2 s)
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 108: 'K:\\x08DVE 1B 0\\r'  (t=220.5 s)
+   |  A>DVE 1A 0
+   |  V 1A 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 109: 'U:Ignore?'  (t=223.0 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 110: 'K:I'  (t=223.3 s)
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 111: 'S:'  (t=225.6 s)
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 112: 'K:\\x08DVE 1C 0\\r'  (t=225.9 s)
+   |  A>DVE 1B 0
+   |  V 1B 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 113: 'U:Ignore?'  (t=228.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 114: 'K:I'  (t=228.7 s)
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 115: 'S:'  (t=230.9 s)
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 116: 'K:\\x08DVE 1D 0\\r'  (t=231.2 s)
+   |  A>DVE 1C 0
+   |  V 1C 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 117: 'U:Ignore?'  (t=233.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 118: 'K:I'  (t=234.0 s)
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 119: 'S:'  (t=236.3 s)
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 120: 'K:\\x08DVE 1E 0\\r'  (t=236.6 s)
+   |  A>DVE 1D 0
+   |  V 1D 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 121: 'U:Ignore?'  (t=239.1 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 122: 'K:I'  (t=239.4 s)
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 123: 'S:'  (t=241.6 s)
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 124: 'K:\\x08DVE 1F 0\\r'  (t=241.9 s)
+   |  A>DVE 1E 0
+   |  V 1E 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 125: 'U:Ignore?'  (t=244.4 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 126: 'K:I'  (t=244.7 s)
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 127: 'S:'  (t=247.0 s)
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 128: 'K:\\x08DVE 20 0\\r'  (t=247.3 s)
+   |  A>DVE 1F 0
+   |  V 1F 0:
+   |  Disk error writing drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 129: 'U:Ignore?'  (t=249.8 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 130: 'K:I'  (t=250.1 s)
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 131: 'S:'  (t=252.3 s)
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 132: 'K:\\x08DVE FE 0\\r'  (t=252.6 s)
+   |  A>DVE 20 0
+   |  V 20 0:
+   |  Disk error reading drive A
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 133: 'U:Ignore?' TIMEOUT  (t=312.9 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>.
+-- step 134: 'K:I'  (t=313.2 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 135: 'S:'  (t=315.4 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 136: 'K:\\x08DVE FF 0\\r'  (t=315.7 s)
+   |   C=00 A=49
+   |  A>DVE FE 0
+   |  V FE 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>DVE.
+-- step 137: 'U:Ignore?' TIMEOUT  (t=376.0 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>.
+-- step 138: 'K:I'  (t=376.3 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 139: 'S:'  (t=378.5 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>I.
+-- step 140: 'K:\\x08DVE 02 1\\r'  (t=378.8 s)
+   |   C=02 A=24
+   |  A>DVE FF 0
+   |  V FF 0:
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>DVE.
+-- step 141: 'U:Ignore?'  (t=381.3 s)
+   |  Bad FAT, drive A
+   |   C=02 A=24
+   |  A>DVE 02 1
+   |  V 02 1:
+   |  Not ready error reading drive B
+   |  Abort, Retry, Ignore?.
+-- step 142: 'K:I'  (t=381.6 s)
+   |  A>DVE 02 1
+   |  V 02 1:
+   |  Not ready error reading drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 143: 'S:'  (t=383.9 s)
+   |  A>DVE 02 1
+   |  V 02 1:
+   |  Not ready error reading drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 144: 'K:\\x08DVE 05 1\\r'  (t=384.2 s)
+   |  A>DVE 02 1
+   |  V 02 1:
+   |  Not ready error reading drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 145: 'U:Ignore?'  (t=386.7 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? .
+-- step 146: 'K:I'  (t=387.0 s)
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 147: 'S:'  (t=389.2 s)
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>.
+-- step 148: 'K:\\x08DVE 02 0\\r'  (t=389.5 s)
+   |  A>DVE 05 1
+   |  V 05 1:
+   |  Disk error writing drive B
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE.
+-- step 149: 'U:Ignore?'  (t=392.0 s)
+   |  Abort, Retry, Ignore? I
+   |   C=00 A=49
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 150: 'K:R'  (t=392.3 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+   |  A>.
+-- step 151: 'S:'  (t=394.6 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+   |  A>.
+-- step 152: 'K:\\x08DVE 02 0\\r'  (t=394.9 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+   |  A>DVE.
+-- step 153: 'U:Ignore?'  (t=397.4 s)
+   |  Abort, Retry, Ignore? R
+   |   C=01 A=52
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? .
+-- step 154: 'K:A'  (t=397.7 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |   C=02 A=41
+   |  A>.
+-- step 155: 'S:'  (t=399.9 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |   C=02 A=41
+   |  A>.
+-- step 155: 'S:'  (t=400.7 s)
+   |  A>DVE 02 0
+   |  V 02 0:
+   |  Not ready error reading drive A
+   |  Abort, Retry, Ignore? A
+   |   C=02 A=41
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     2432 date=2D50 time=A024 attr=20 sha=f65e3ac22f0c
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   DVE.COM         197 date=0000 time=0000 attr=20 sha=718da8990942
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c

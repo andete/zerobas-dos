@@ -95,6 +95,29 @@ which measured the register encoding first and found Abort to be a warm boot, no
 the handler COMMAND.COM's, where our class reading puts it in MSXDOS.SYS's memory. (Corrected 2026-12-14: an earlier
 reading of this page, C = 31h, SP = `$DB42`, was a print bug in our probe that garbled every low byte.)
 
+**The handler's message table.** An emulated disk gives only codes 01h and 02h, so a program of ours called the
+handler itself, the way the ROM does (through the pointer, A = the drive, B = 1, C = the code, interrupts off), with
+every C from 00h to 20h, FEh and FFh, and drive B. Its address was never printed and its bytes never read. It
+prints, for drive *d* (A = 0 gives A, 1 gives B), "reading" for an even C and "writing" for an odd one:
+
+| C | printed | asks? | returns |
+|---|---|---|---|
+| 00h / 01h | `Write protect error reading` / `writing drive d` | yes | the key's C |
+| 02h / 03h | `Not ready error reading` / `writing drive d` | yes | the key's C |
+| 04h-09h, 0Bh-20h | `Disk error reading` / `writing drive d` | yes | the key's C |
+| 0Ah | `Unsupported media type error reading drive d` | **no** | C = 2 (abort) at once |
+| FEh, FFh | `Bad FAT, drive d` | **no** | C = 2 (abort) at once |
+
+The handler starts a new line first (our program's text before the call had none) and ends with a new line, after
+the echoed key or after a line that does not ask. Each asking line is followed by `Abort, Retry, Ignore? ` on a new
+line; the key is echoed and the handler returns
+C = 2 for A, 1 for R, 0 for I (A holds the key itself, or for the two lines that do not ask a leftover; not
+contract). So the published DSKIO codes 04h (CRC), 06h (seek), 08h (record not found) and the rest all print "Disk
+error" here; only write protect, not ready, 0Ah and the Bad FAT codes have their own lines. The same, character for
+character, on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 `[M [dvecall_20261214.out](../../scratchpad/dvecall_20261214.out)]`. Which real failures the ROM
+reports as 0Ah or FEh / FFh is not measured, nor the codes between 21h and FDh, lower-case keys, or any key other
+than A / R / I `[A]`.
+
 **Page 0 and the disk ROM's RAM code.** Microsoft's page-0 code calls into the disk ROM's RAM code at fixed offsets
 from `$4030`'s answer -- `+$A0` (with every interrupt, before the BIOS's `$0038`), `+$146` (before the ROM's inter-slot
 calls such as `$4013` / `$4010`), `+$18D` (with the page-1 switches), and is returned to at `+$189` / `+$1FE` -- **the
@@ -293,8 +316,8 @@ nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and th
   interrupts off and IX = `$DC5B`, SETDTA returns A = DFh `[M]`.
 - The functions without a measured entry (00h, 03h-05h, 07h, 08h, 0Ah, 1Ch-20h, 25h, 29h) `[A]`.
 - IY through route 2; which registers survive `$F36B` with non-zero values; interrupts after a route-2 call `[A]`.
-- The disk-error handler: the codes of the other errors (CRC, seek, record not found, a bad sector) and drive B's A;
-  return values other than 0, 1, 2 and 02h `[A]`.
+- The disk-error handler: which real failures the ROM reports as 0Ah or FEh / FFh; the codes 21h-FDh; lower-case
+  and other keys at the question `[A]`.
 - Ctrl-C: `$535D`; what Microsoft's handler prints `[A]`.
 - Function FFh's result to the caller `[A]`.
 - Which BASIC / FORMAT registers the ROM reads; FORMAT's return; `$50A9`, FOPEN and RDBLK in the CALL SYSTEM restart

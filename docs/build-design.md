@@ -84,6 +84,12 @@ SPDX-License-Identifier: BSD-2-Clause
   01h "Write protect" write), B = 1; DE / HL carry nothing. Measured here and, first, in zerobas's D-DISKVE
   (2026-11-17), which also found Abort to be a warm boot `[diskve_20261214.out](../scratchpad/diskve_20261214.out),
   [abort_20261214.out](../scratchpad/abort_20261214.out)`.
+- **The handler's messages**, by C (the drive letter from A; "reading" for an even C, "writing" for an odd one):
+  00h/01h `Write protect error`, 02h/03h `Not ready error`, 0Ah `Unsupported media type error` (no question:
+  return C = 2), FEh/FFh `Bad FAT, drive d` (no question: return C = 2), every other code `Disk error`. Output: a new
+  line, then `<text> reading|writing drive d`, a new line, `Abort, Retry, Ignore? `, the key echoed, a new line; return A = 2, R = 1,
+  I = 0. Measured by calling Microsoft's handler with every code `[dvecall_20261214.out](../scratchpad/dvecall_20261214.out)`; the exact
+  layout and the other keys are in [rom-surface.md](interface/rom-surface.md).
 
 ### 3.4 Warm boot
 
@@ -141,9 +147,9 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 
 ## 6. To measure early in M1 (small, but the code depends on them)
 
-- **The disk-error codes beyond 01h / 02h** (CRC, seek, record not found, other) and drive B's A, for the handler's
-  message table. (Measured 2026-12-14, agreeing with zerobas's D-DISKVE: the `$F323` pointer, the call, A = drive,
-  C = code | write bit, who prints, the return codes 0 / 1 / 2.)
+- **The disk-error handler's edges**: which real failures reach it as 0Ah or FEh / FFh; codes 21h-FDh; keys other
+  than A / R / I. (Measured 2026-12-14, agreeing with zerobas's D-DISKVE: the `$F323` pointer, the call, A = drive,
+  C = code | write bit, who prints, the return codes 0 / 1 / 2, and the message table for every code.)
 - (Measured 2026-12-14, the warm-boot blockers: what the warm boot writes and keeps, the DMA and the drive for the next
   program, the start's writes to `$D613`-`$D658` and `$F323`-`$F326`, `$F325` as a pointer, the reload's size and
   COMMAND.COM's first-entry registers -- sections 3.2-3.5.)
