@@ -1,0 +1,135 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# zerobas-dos — build design
+
+> **State:** DRAFT 1 (2026-12-14), for Joost's review. The specification is the pages in [interface/](interface/README.md)
+> and [command/](command/README.md); this document turns their measurements into decisions for the code, names the
+> milestones, and ends with the choices that are Joost's. Every fact here is cited on those pages; nothing comes from
+> Microsoft's code, which we have never read.
+
+## 1. What binds the design
+
+- **The rulings** ([spec-plan.md](spec-plan.md)): input and effects exact, information exact in content, presentation
+  free; MSX-DOS 1.03 / COMMAND 1.08 reported by function 0Ch and the banners; MSX1 and MSX2; **the swap matrix** --
+  our MSXDOS.SYS must run Microsoft's COMMAND.COM and our COMMAND.COM must run on Microsoft's MSXDOS.SYS; **`$0006` never
+  lower than the reference's** (`$D606` on every machine measured), so our resident part fits in `$D606`-`$DC80`
+  (`$067A` bytes); contract B: the de-facto disk-ROM entries Microsoft's MSXDOS.SYS itself calls.
+- **The clean room:** no Microsoft byte in the sources, the build or the disks we ship; our own wording, our own
+  banner text (the version numbers are information, the copyright line is not to be copied).
+- **The test:** the recorded reference answers and the comparator ([dev-workflow.md](dev-workflow.md), "Test
+  strategy"); every milestone is scored on the four references, then in CI on C-BIOS 0.34's disk machine.
+
+## 2. Sources and build
+
+- **Toolchain:** pasmo (as zerobas), Python for the tools; no other assembler or linker.
+- **Layout:** `src/msxdos/*.asm` → `build/MSXDOS.SYS`; `src/command/*.asm` → `build/COMMAND.COM`; a `make dos` target;
+  `make check` keeps its static checks. Shared equates (the cell addresses, the de-facto entries, published BIOS and
+  work-area cells) in `src/inc/`, each with the page that measured it in a comment.
+- **Disks:** [make_dos_boot_disk.py](../tools/make_dos_boot_disk.py) already builds a boot disk around supplied DOS
+  files; the session probe gains `--subject DIR`, which puts our MSXDOS.SYS / COMMAND.COM on the session's disk copy in
+  place of Microsoft's (the comparator excepts those two files from the effects).
+
+## 3. MSXDOS.SYS
+
+### 3.1 Memory
+
+| range | what | why |
+| --- | --- | --- |
+| `$0000`-`$00FF` | page 0: `JP` warm boot at `$0000`; `JP $D606` at `$0005`; the slot routines at the published addresses (RDSLT `$000C`, WRSLT `$0014`, CALSLT `$001C`, ENASLT `$0024`, CALLF `$0030`) and `$0038` handing interrupts to the BIOS; the FCBs / DMA area untouched | [program-environment.md](interface/program-environment.md); the ROM's `$F368` / `$F36B` call page-0 ENASLT, its file functions CALSLT ([rom-surface.md](interface/rom-surface.md)) |
+| `$0100`- | the TPA | |
+| `$D606` | the BDOS entry: a jump table starting with the `$0005` target | `($0006)` = `$D606`; a corpus program walks a table of 3-byte entries from here (decision 7a) |
+| `$D613`-`$D658` | **fixed cells for COMMAND.COM**: checksum start / length in words / sum (`$D613`-`$D618`), batch running (`$D619`), warm flag (`$D61A`), the batch block with its FCB at `$D62F` | [shell.md](interface/shell.md): Microsoft's COMMAND.COM writes and reads exactly these |
+| the rest of `$D659`-`$DAFF` | the dispatcher, the FCB copy buffer (37 bytes), our variables, the warm-boot / reload code | ours to place |
+| `$DB00`-`$DBFF` | **left free**: COMMAND.COM's stack (entered with SP = `$DC00`) | [shell.md](interface/shell.md); its depth is to be measured (section 6) |
+| `$DC00`-`$DC7F` | spare, still inside the budget | |
+| `$DC80` up | not ours: below the disk ROM's floor (`$4030` returns `$DD08`-`$DD0E`) is slack, then the disk ROM's RAM | [rom-surface.md](interface/rom-surface.md) |
+
+### 3.2 Start (entered at `$0100` by any boot sector)
+
+1. `DI`; **set our own stack at once** -- SP, IX and IY depend on the boot sector (Microsoft's and zerobas FORMAT's
+   differ) and are never used; keep BC (= HL = our length) ([boot-in.md](interface/boot-in.md)).
+2. Copy the resident part to `$D606`; check it ends below `$DC80` (build time) and below `$4030`'s floor (run time, a
+   one-call sanity check).
+3. Page 1 to RAM; install page 0 (3.1); `$D61A` := 0 (cold start, COMMAND.COM's warm flag), `$D619` := 0.
+4. Print the banner (version 1.03; our own second line).
+5. Load COMMAND.COM from the boot drive to `$0100` through the BDOS (FOPEN, RDBLK), then enter it at `$0100` with
+   BC = HL = its length; no COMMAND.COM: the reload prompt (3.5).
+
+### 3.3 The BDOS (`$0005`, function in C)
+
+- **Dispatch by the de-facto entries** ([rom-surface.md](interface/rom-surface.md)): `CALL $F368` (page 1 to the disk
+  ROM), enter the function's entry by `RET` with the caller's registers, then `CALL $F36B` (page 1 back to RAM).
+- **FCB functions:** copy the caller's 37-byte FCB to our buffer, hand the ROM the copy, copy all 37 bytes back
+  afterwards (measured: the copy goes back whole, [program-environment.md](interface/program-environment.md)).
+- **FDEL (13h)** through `$F37D` with C = 13h: its de-facto entry was never seen, and `$F37D` answers as `$0005`.
+- **Function 00h** and a program's `RET` to `$0000`: the warm boot (3.4).
+- Ctrl-C, Abort / Retry / Ignore and the printer echo come from the disk ROM's routines; the program ends through the
+  warm boot (the path is to be confirmed early, section 6).
+
+### 3.4 Warm boot
+
+Reset SP; page 1 RAM; reinstall page 0's vectors; sum the words of the area `$D613` / `$D615` register; if the sum
+matches `$D617`, jump to the registered start with HL = that start and SP = `$DC00`; if not, reload COMMAND.COM (3.5)
+and enter it at `$0100` with BC = HL = its length ([shell.md](interface/shell.md)).
+
+### 3.5 Reload
+
+From the **default drive**; COMMAND.COM missing: our wording of RELOAD_DISK / RELOAD_KEY, a key, try again
+([shell.md](interface/shell.md), [messages.md](command/messages.md)).
+
+### 3.6 The CP/M BIOS table
+
+The `JP` at `$0000` is required; a table behind it is deferred with the corpus question (decision 7b).
+
+## 4. COMMAND.COM
+
+- **Resident and transient.** A small resident part at the top of the TPA (below `$D606`) that registers itself in
+  `$D613`-`$D618` and is re-entered there after a program; the rest transient, reloaded when a program destroyed it.
+  The registered start is ours to choose (Microsoft's MSXDOS.SYS re-enters wherever it is told).
+- **Line input** through BDOS 0Ah, as Microsoft's COMMAND.COM does: the template editing measured at the prompt is the
+  disk ROM's line input working on the previous line in the same buffer (to be confirmed, section 6), so COMMAND.COM
+  keeps one input buffer.
+- **The parser** ([program-environment.md](interface/program-environment.md)): the FCBs at `$005C` / `$006C` and the
+  tail at `$0080` by the measured rules (separators, `/` switches, `"`, drive bytes, upper-casing, 8.3 cuts).
+- **Internal commands**, one module each, from their pages ([command/](command/README.md)). The screen-dependent parts
+  read LINLEN (`$F3B0`) and the date format (`$F30E`): DIR's count on one line from width 34, the time column from
+  36; DATE's year with four digits from width 30. **FORMAT** hands over: `CALL $F368`, `JP $4025` with HL = `$0100`.
+  **BASIC** hands over: `CALL $F368`, `JP $4022` with HL = the file name ([BASIC.md](command/BASIC.md)).
+- **Batch files** ([batch.md](command/batch.md)): the state in `$D619` and the block at `$D61B`-`$D658` (its layout is
+  ours when both files are ours; with Microsoft's MSXDOS.SYS it only has to stay in that block).
+- **Cold start:** with `$D61A` = 0 -- our banner (version 1.08), then AUTOEXEC.BAT, or the date prompt unless `$F338`
+  (the clock flag) is set; then `$D61A` non-zero.
+- **Messages:** our own wording, mapped onto the catalogue's classes in a table the comparator reads
+  ([messages.md](command/messages.md)).
+
+## 5. Milestones
+
+| | milestone | scored by |
+| --- | --- | --- |
+| M0 | the tooling: `--subject DIR` in the session probe; `make dos` assembling empty stubs; a CI job that builds them | `make check`, CI |
+| M1 | **our MSXDOS.SYS running Microsoft's COMMAND.COM** (one half of the swap matrix; tests the kernel alone) | every recorded script on the four references, through the comparator |
+| M2 | **our COMMAND.COM on Microsoft's MSXDOS.SYS** (the other half) | the same |
+| M3 | both ours; a recorded set of Microsoft's answers on C-BIOS 0.34's disk machine (recorded locally, where the files may run), so CI replays our files there | the comparator, locally and in CI |
+| M4 | the corpus differential test: programs under ours and under Microsoft's, divergences judged by the three criteria | D-P0CORPUS |
+
+## 6. To measure early in M1 (small, but the code depends on them)
+
+- **How a program's end reaches MSXDOS.SYS** after Ctrl-C or Abort (which vector the disk ROM jumps through).
+- **COMMAND.COM's stack depth** below `$DC00` (how much of `$DB00`-`$DBFF` it uses).
+- **The template buffer:** that BDOS 0Ah keeps the previous line when given the same buffer.
+- **Whether the disk ROM calls MSXDOS.SYS back** through anything we install (hooks, the RAM routines `$4030` reports).
+
+## 7. Decisions for Joost
+
+a. **The corpus addresses.** A jump table at `$D606` costs almost nothing and keeps the memory manager's walk
+   working -- keep it? `$D700`-`$D702` would pin three bytes of our kernel's layout -- reserve them, or decide after
+   M4? (`$F347`-`$F348` are the disk ROM's cells: nothing for us.)
+b. **The CP/M BIOS table** behind `$0000`: none until a program needs it (the deferral), or a minimal table now?
+c. **Milestone order:** M1 before M2 (kernel first), as proposed?
+d. **Our wording:** close to Microsoft's (the comparator then needs almost no table) or our own throughout? Either is
+   allowed by the rulings; the copyright line is ours in both.
+e. **The oddities**, effects that look like accidents: `COPY NUL T9.TXT` reports a copy but writes no file; the NMS
+   8250 reads `DATE 3/3/85` as 3 January. Match them (effects are exact) or document them as not reproduced?

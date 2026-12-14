@@ -16,7 +16,8 @@ pickup list is [TODO.md](TODO.md). The documentation is a deliverable of its own
 [docs/command/](docs/command/README.md), the interfaces (boot-in, the ROM surface, the program environment, the shell,
 with an address map) in [docs/interface/](docs/interface/README.md); the lab notes behind them are
 [docs/phase0-surface.md](docs/phase0-surface.md) and [docs/phase0-f37d.md](docs/phase0-f37d.md); what is still open is in
-[docs/spec-completeness.md](docs/spec-completeness.md).
+[docs/spec-completeness.md](docs/spec-completeness.md). How the code will be built: [docs/build-design.md](docs/build-design.md)
+(DRAFT).
 
 ## The clean-room rule
 
