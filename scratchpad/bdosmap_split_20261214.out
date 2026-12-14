@@ -1,0 +1,1685 @@
+
+===== CF
+   OPEN 14.81379560810103 tpatop=D606
+   DONE
+   row  0 0C VERSION kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$41EF(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=EF0C DE=0000 HL=0000 IX=01F7 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=01F7 IY=DA40
+          kernel-by-RET->$41EF: AF=0044 BC=EF0C DE=0000 HL=0000 IX=01F7 IY=DA40
+   row  1 19 CURDRV  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$50C4(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=C419 DE=0000 HL=0000 IX=0201 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0201 IY=DA40
+          kernel-by-RET->$50C4: AF=0044 BC=C419 DE=0000 HL=0000 IX=0201 IY=DA40
+   row  2 18 LOGIN   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$504E(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=4E18 DE=0000 HL=0000 IX=020B IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=020B IY=DA40
+          kernel-by-RET->$504E: AF=0044 BC=4E18 DE=0000 HL=0000 IX=020B IY=DA40
+   row  3 0E SELDSK  kernel->$F368(3-0)x1  page0->$DDAE(3-0)x1  page0->$DE54(3-0)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$50D5(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=D50E DE=0000 HL=0000 IX=0215 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0215 IY=DA40
+          kernel-by-RET->$50D5: AF=0044 BC=D50E DE=0000 HL=0000 IX=0215 IY=DA40
+   row  4 1A SETDTA  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5058(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=021F IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=021F IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=021F IY=DA40
+   row  5 2A GDATE   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$553C(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=3C2A DE=0000 HL=0000 IX=0229 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0229 IY=DA40
+          kernel-by-RET->$553C: AF=0044 BC=3C2A DE=0000 HL=0000 IX=0229 IY=DA40
+   row  6 2C GTIME   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$55DB(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=DB2C DE=0000 HL=0000 IX=0233 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0233 IY=DA40
+          kernel-by-RET->$55DB: AF=0044 BC=DB2C DE=0000 HL=0000 IX=0233 IY=DA40
+   row  7 2E VERIFY  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$55FF(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=FF2E DE=0000 HL=0000 IX=023D IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=023D IY=DA40
+          kernel-by-RET->$55FF: AF=0044 BC=FF2E DE=0000 HL=0000 IX=023D IY=DA40
+   row  8 0B CONST   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$543C(3-1)x1  page0->$DE54(3-0)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=3C0B DE=0000 HL=0000 IX=0247 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0247 IY=DA40
+          kernel-by-RET->$543C: AF=0044 BC=3C0B DE=0000 HL=0000 IX=0247 IY=DA40
+   row  9 02 CONOUT  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$53A7(3-1)x1  page0->$DE54(3-0)x3  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  bios-ram->$00A2(0-X)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=A702 DE=004D HL=0000 IX=0251 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0251 IY=DA40
+          kernel-by-RET->$53A7: AF=0044 BC=A702 DE=004D HL=0000 IX=0251 IY=DA40
+   row 10 09 STROUT  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x10  page0-by-RET->$DF0C(3-0)x10  kernel-by-RET->$F1C9(3-0)x1  diskrom-ram->$53A8(3-1)x3  page0->$DE54(3-0)x9  bios-ram->$00B7(0-X)x3  bios-ram->$009C(0-X)x3  bios-ram->$00A2(0-X)x3  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=C909 DE=01F0 HL=0000 IX=025B IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=025B IY=DA40
+          kernel-by-RET->$F1C9: AF=0044 BC=C909 DE=01F0 HL=0000 IX=025B IY=DA40
+   row 11 06 DIRIO   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5454(3-1)x1  page0->$DE54(3-0)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=5406 DE=00FF HL=0000 IX=0265 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0265 IY=DA40
+          kernel-by-RET->$5454: AF=0044 BC=5406 DE=00FF HL=0000 IX=0265 IY=DA40
+   row 12 1B ALLOC   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x3  kernel-by-RET->$505D(3-1)x1  page0->$DE54(3-0)x6  bios-ram->$4013(3-1)x1  page0-by-RET->$DE97(3-0)x1  page0->$DDAE(3-0)x5  bios-ram->$0038(0-X)x5  hooks->$0030(0-X)x5  bios-ram->$782B(3-1)x5  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=5D1B DE=0000 HL=0000 IX=026F IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=026F IY=DA40
+          kernel-by-RET->$505D: AF=0044 BC=5D1B DE=0000 HL=0000 IX=026F IY=DA40
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 13 11 SFIRST  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x4  page0-by-RET->$DF0C(3-0)x8  kernel-by-RET->$4FB8(3-1)x1  diskrom-ram->$5604(3-1)x1  page0->$DE54(3-0)x34  bios-ram->$4013(3-1)x1  page0-by-RET->$DE97(3-0)x4  bios-ram->$4010(3-1)x3  page0->$DDAE(3-0)x30  bios-ram->$0038(0-X)x30  hooks->$0030(0-X)x30  bios-ram->$782B(3-1)x30  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0279 IY=E595
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0279 IY=E595
+          kernel-by-RET->$4FB8: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0279 IY=E595
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 14 12 SNEXT   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x4  kernel-by-RET->$5006(3-1)x1  diskrom-ram->$5604(3-1)x1  page0->$DE54(3-0)x5  bios-ram->$4010(3-1)x2  page0->$DDAE(3-0)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$782B(3-1)x3  page0-by-RET->$DE97(3-0)x2  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0283 IY=ED15
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0283 IY=ED15
+          kernel-by-RET->$5006: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0283 IY=ED15
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 15 0F FOPEN   page0->$DDAE(3-0)x4  page0->$DE54(3-0)x8  bios-ram->$0038(0-X)x4  hooks->$0030(0-X)x4  bios-ram->$782B(3-1)x4  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x6  kernel-by-RET->$4462(3-1)x1  diskrom-ram->$5604(3-1)x1  bios-ram->$4013(3-1)x1  page0-by-RET->$DE97(3-0)x4  bios-ram->$4010(3-1)x3  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=028D IY=ED15
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=028D IY=ED15
+          kernel-by-RET->$4462: AF=2100 BC=0000 DE=DA40 HL=0000 IX=028D IY=ED15
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 16 14 RDSEQ   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x4  page0-by-RET->$DF0C(3-0)x5  kernel-by-RET->$4775(3-1)x1  page0->$DE54(3-0)x30  bios-ram->$4010(3-1)x1  page0->$DDAE(3-0)x29  bios-ram->$0038(0-X)x29  hooks->$0030(0-X)x29  bios-ram->$782B(3-1)x29  page0-by-RET->$DE97(3-0)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2220 BC=0000 DE=DA40 HL=0000 IX=0297 IY=ED15
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0297 IY=ED15
+          kernel-by-RET->$4775: AF=2220 BC=0000 DE=DA40 HL=0000 IX=0297 IY=ED15
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 17 23 FSIZE   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x6  kernel-by-RET->$501E(3-1)x1  diskrom-ram->$5604(3-1)x1  page0->$DE54(3-0)x35  bios-ram->$4013(3-1)x1  page0-by-RET->$DE97(3-0)x4  bios-ram->$4010(3-1)x3  page0->$DDAE(3-0)x31  bios-ram->$0038(0-X)x31  hooks->$0030(0-X)x32  bios-ram->$782B(3-1)x32  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02A1 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=02A1 IY=DA40
+          kernel-by-RET->$501E: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02A1 IY=DA40
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 18 24 SETRND  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$50C8(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02AB IY=ED15
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=02AB IY=ED15
+          kernel-by-RET->$50C8: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02AB IY=ED15
+   row 19 21 RDRND   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x4  page0-by-RET->$DF0C(3-0)x4  kernel-by-RET->$4788(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02B5 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=02B5 IY=DA40
+          kernel-by-RET->$4788: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02B5 IY=DA40
+   row 20 1A SETDTA  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5058(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=581A DE=B100 HL=0000 IX=02BF IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=02BF IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=B100 HL=0000 IX=02BF IY=DA40
+   row 21 27 RDBLK   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x4  page0-by-RET->$DF0C(3-0)x4  kernel-by-RET->$47B2(3-1)x1  page0->$DDAE(3-0)x1  page0->$DE54(3-0)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2620 BC=0000 DE=DA40 HL=0003 IX=02C9 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=02C9 IY=DA40
+          kernel-by-RET->$47B2: AF=2620 BC=0000 DE=DA40 HL=0003 IX=02C9 IY=DA40
+   row 22 1A SETDTA  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5058(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=02D3 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=02D3 IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=02D3 IY=DA40
+   row 23 10 FCLOSE  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$456F(3-1)x1  diskrom-ram->$5604(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02DD IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=02DD IY=DA40
+          kernel-by-RET->$456F: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02DD IY=DA40
+   row 24 16 FMAKE   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x10  kernel-by-RET->$461D(3-1)x1  diskrom-ram->$5604(3-1)x1  page0->$DE54(3-0)x17  bios-ram->$4013(3-1)x1  page0-by-RET->$DE97(3-0)x8  bios-ram->$4010(3-1)x7  page0->$DDAE(3-0)x9  bios-ram->$0038(0-X)x9  hooks->$0030(0-X)x9  bios-ram->$782B(3-1)x9  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02E7 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=02E7 IY=DA40
+          kernel-by-RET->$461D: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02E7 IY=DA40
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 25 15 WRSEQ   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x4  page0-by-RET->$DF0C(3-0)x4  kernel-by-RET->$477D(3-1)x1  page0->$DDAE(3-0)x3  page0->$DE54(3-0)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$782B(3-1)x3  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2220 BC=0000 DE=DA40 HL=0000 IX=02F1 IY=ED55
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=02F1 IY=ED55
+          kernel-by-RET->$477D: AF=2220 BC=0000 DE=DA40 HL=0000 IX=02F1 IY=ED55
+   row 26 1A SETDTA  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5058(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=581A DE=B100 HL=0000 IX=02FB IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=02FB IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=B100 HL=0000 IX=02FB IY=DA40
+   row 27 26 WRBLK   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x4  page0-by-RET->$DF0C(3-0)x4  kernel-by-RET->$47BE(3-1)x1  page0->$DDAE(3-0)x1  page0->$DE54(3-0)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2620 BC=0000 DE=DA40 HL=0002 IX=0305 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0305 IY=DA40
+          kernel-by-RET->$47BE: AF=2620 BC=0000 DE=DA40 HL=0002 IX=0305 IY=DA40
+   row 28 1A SETDTA  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5058(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=030F IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=030F IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=030F IY=DA40
+   row 29 22 WRRND   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x4  page0-by-RET->$DF0C(3-0)x5  kernel-by-RET->$4793(3-1)x1  page0->$DE54(3-0)x32  bios-ram->$4010(3-1)x1  page0->$DDAE(3-0)x31  bios-ram->$0038(0-X)x31  hooks->$0030(0-X)x31  bios-ram->$782B(3-1)x31  page0-by-RET->$DE97(3-0)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0319 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0319 IY=DA40
+          kernel-by-RET->$4793: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0319 IY=DA40
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 30 28 WRZER   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x6  page0-by-RET->$DF0C(3-0)x6  kernel-by-RET->$47D1(3-1)x1  kernel->$F36B(3-0)x1  page0->$DDAE(3-0)x1  page0->$DE54(3-0)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0323 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0323 IY=DA40
+          kernel-by-RET->$47D1: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0323 IY=DA40
+   row 31 10 FCLOSE  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x7  kernel-by-RET->$456F(3-1)x1  diskrom-ram->$5604(3-1)x1  page0->$DE54(3-0)x45  bios-ram->$4010(3-1)x5  page0->$DDAE(3-0)x40  bios-ram->$0038(0-X)x40  hooks->$0030(0-X)x41  bios-ram->$782B(3-1)x41  page0-by-RET->$DE97(3-0)x5  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=032D IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=032D IY=DA40
+          kernel-by-RET->$456F: AF=2100 BC=0000 DE=DA40 HL=0000 IX=032D IY=DA40
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 32 17 FREN    kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x15  kernel-by-RET->$4392(3-1)x1  diskrom-ram->$5604(3-1)x2  page0->$DE54(3-0)x32  bios-ram->$4013(3-1)x1  page0-by-RET->$DE97(3-0)x13  bios-ram->$4010(3-1)x12  page0->$DDAE(3-0)x19  bios-ram->$0038(0-X)x19  hooks->$0030(0-X)x19  bios-ram->$782B(3-1)x19  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=0337 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0337 IY=DA40
+          kernel-by-RET->$4392: AF=2100 BC=0000 DE=DA40 HL=0000 IX=0337 IY=DA40
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 33 13 FDEL    kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x11  diskrom-ram->$5604(3-1)x1  page0->$DE54(3-0)x23  bios-ram->$4013(3-1)x1  page0-by-RET->$DE97(3-0)x9  bios-ram->$4010(3-1)x8  page0->$DDAE(3-0)x14  bios-ram->$0038(0-X)x14  hooks->$0030(0-X)x14  bios-ram->$782B(3-1)x14  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=0341 IY=ED60
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0341 IY=ED60
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 34 1A SETDTA  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5058(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=581A DE=B100 HL=0000 IX=034B IY=ED55
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=034B IY=ED55
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=B100 HL=0000 IX=034B IY=ED55
+   row 35 2F RDABS   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x3  kernel-by-RET->$46BA(3-1)x1  page0->$DE54(3-0)x2  bios-ram->$4010(3-1)x1  page0->$DDAE(3-0)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1  page0-by-RET->$DE97(3-0)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=BA2F DE=0001 HL=0100 IX=0355 IY=ED55
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0355 IY=ED55
+          kernel-by-RET->$46BA: AF=0044 BC=BA2F DE=0001 HL=0100 IX=0355 IY=ED55
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 36 30 WRABS   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x3  kernel-by-RET->$4720(3-1)x1  page0->$DE54(3-0)x2  bios-ram->$4010(3-1)x1  page0->$DDAE(3-0)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1  page0-by-RET->$DE97(3-0)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=2030 DE=0001 HL=0100 IX=035F IY=ED55
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=035F IY=ED55
+          kernel-by-RET->$4720: AF=0044 BC=2030 DE=0001 HL=0100 IX=035F IY=ED55
+          page0-by-RET->$DE97: AF=FFAC BC=FFC0 DE=F304 HL=FCC8 IX=F1BF IY=0314
+   row 37 1A SETDTA  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5058(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=0369 IY=ED55
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0369 IY=ED55
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=0369 IY=ED55
+   row 38 2B SDATE   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5552(3-1)x1  page0->$DDAE(3-0)x1  page0->$DE54(3-0)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$782B(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=522B DE=0C1F HL=07CF IX=0373 IY=ED55
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0373 IY=ED55
+          kernel-by-RET->$5552: AF=0044 BC=522B DE=0C1F HL=07CF IX=0373 IY=ED55
+   row 39 2D STIME   kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$55E6(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=E62D DE=3800 HL=0C22 IX=037D IY=ED55
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=037D IY=ED55
+          kernel-by-RET->$55E6: AF=0044 BC=E62D DE=3800 HL=0C22 IX=037D IY=ED55
+   row 40 0D DSKRST  kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$509F(3-1)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=9F0D DE=0000 HL=0000 IX=0387 IY=ED55
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=0387 IY=ED55
+          kernel-by-RET->$509F: AF=0044 BC=9F0D DE=0000 HL=0000 IX=0387 IY=ED55
+   row 255 ?          kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel->$50A9(3-1)x1  page0->$DDAE(3-0)x3  page0->$DE54(3-0)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$782B(3-1)x3  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=FF6A BC=9F0D DE=000A HL=0391 IX=F1AA IY=ED55
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=F1AA IY=ED55
+          kernel->$50A9: AF=C36A BC=9F0D DE=000A HL=D606 IX=F1AA IY=ED55
+   into MSXDOS.SYS's code, and into page 0 (p0: the published entry or other) (row, from, how: count):
+     row   0 0C VERSION from diskrom-code call p0:other    x2
+     row   0 0C VERSION from diskrom-code call p0:x0024    x2
+     row   0 0C VERSION from diskrom-code return           x2
+     row   0 0C VERSION from diskrom-ram  sp+0 ->ramcode   x2
+     row   0 0C VERSION from rom          return           x1
+     row   1 19 CURDRV  from diskrom-code call p0:other    x2
+     row   1 19 CURDRV  from diskrom-code call p0:x0024    x2
+     row   1 19 CURDRV  from diskrom-code return           x2
+     row   1 19 CURDRV  from diskrom-ram  sp+0 ->ramcode   x2
+     row   1 19 CURDRV  from rom          return           x1
+     row   2 18 LOGIN   from diskrom-code call p0:other    x2
+     row   2 18 LOGIN   from diskrom-code call p0:x0024    x2
+     row   2 18 LOGIN   from diskrom-code return           x2
+     row   2 18 LOGIN   from diskrom-ram  sp+0 ->ramcode   x2
+     row   2 18 LOGIN   from rom          return           x1
+     row   3 0E SELDSK  from bios-ram     return ->ramcode x1
+     row   3 0E SELDSK  from diskrom-code call p0:other    x2
+     row   3 0E SELDSK  from diskrom-code call p0:x001C    x1
+     row   3 0E SELDSK  from diskrom-code call p0:x0024    x2
+     row   3 0E SELDSK  from diskrom-code call p0:x0038    x1
+     row   3 0E SELDSK  from diskrom-code return           x2
+     row   3 0E SELDSK  from diskrom-ram  sp+0 ->ramcode   x2
+     row   3 0E SELDSK  from rom          return           x1
+     row   4 1A SETDTA  from diskrom-code call p0:other    x2
+     row   4 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row   4 1A SETDTA  from diskrom-code return           x2
+     row   4 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row   4 1A SETDTA  from rom          return           x1
+     row   5 2A GDATE   from diskrom-code call p0:other    x2
+     row   5 2A GDATE   from diskrom-code call p0:x0024    x2
+     row   5 2A GDATE   from diskrom-code return           x2
+     row   5 2A GDATE   from diskrom-ram  sp+0 ->ramcode   x2
+     row   5 2A GDATE   from rom          return           x1
+     row   6 2C GTIME   from diskrom-code call p0:other    x2
+     row   6 2C GTIME   from diskrom-code call p0:x0024    x2
+     row   6 2C GTIME   from diskrom-code return           x2
+     row   6 2C GTIME   from diskrom-ram  sp+0 ->ramcode   x2
+     row   6 2C GTIME   from rom          return           x1
+     row   7 2E VERIFY  from diskrom-code call p0:other    x2
+     row   7 2E VERIFY  from diskrom-code call p0:x0024    x2
+     row   7 2E VERIFY  from diskrom-code return           x2
+     row   7 2E VERIFY  from diskrom-ram  sp+0 ->ramcode   x2
+     row   7 2E VERIFY  from rom          return           x1
+     row   8 0B CONST   from diskrom-code call p0:other    x2
+     row   8 0B CONST   from diskrom-code call p0:x0024    x2
+     row   8 0B CONST   from diskrom-code return           x2
+     row   8 0B CONST   from diskrom-ram  sp+0 ->ramcode   x2
+     row   8 0B CONST   from rom          call p0:x001C    x2
+     row   8 0B CONST   from rom          return           x1
+     row   9 02 CONOUT  from diskrom-code call p0:other    x2
+     row   9 02 CONOUT  from diskrom-code call p0:x0024    x2
+     row   9 02 CONOUT  from diskrom-code return           x2
+     row   9 02 CONOUT  from diskrom-ram  sp+0 ->ramcode   x2
+     row   9 02 CONOUT  from rom          call p0:x001C    x3
+     row   9 02 CONOUT  from rom          return           x1
+     row  10 09 STROUT  from diskrom-code call p0:other    x10
+     row  10 09 STROUT  from diskrom-code call p0:x0024    x10
+     row  10 09 STROUT  from diskrom-code return           x2
+     row  10 09 STROUT  from diskrom-ram  return           x1
+     row  10 09 STROUT  from diskrom-ram  sp+0 ->ramcode   x10
+     row  10 09 STROUT  from rom          call p0:x001C    x9
+     row  11 06 DIRIO   from diskrom-code call p0:other    x2
+     row  11 06 DIRIO   from diskrom-code call p0:x0024    x2
+     row  11 06 DIRIO   from diskrom-code return           x2
+     row  11 06 DIRIO   from diskrom-ram  sp+0 ->ramcode   x2
+     row  11 06 DIRIO   from rom          call p0:x001C    x2
+     row  11 06 DIRIO   from rom          return           x1
+     row  12 1B ALLOC   from bios-ram     return ->ramcode x6
+     row  12 1B ALLOC   from diskrom-code call p0:other    x4
+     row  12 1B ALLOC   from diskrom-code call p0:x001C    x5
+     row  12 1B ALLOC   from diskrom-code call p0:x0024    x2
+     row  12 1B ALLOC   from diskrom-code return           x2
+     row  12 1B ALLOC   from diskrom-ram  sp+0 ->ramcode   x2
+     row  12 1B ALLOC   from rom          call p0:x001C    x1
+     row  12 1B ALLOC   from rom          call p0:x0038    x4
+     row  12 1B ALLOC   from rom          return           x1
+     row  12 1B ALLOC   from rom          sp+0 p0:x0038    x1
+     row  13 11 SFIRST  from bios-ram     return ->ramcode x34
+     row  13 11 SFIRST  from diskrom-code call p0:other    x12
+     row  13 11 SFIRST  from diskrom-code call p0:x001C    x30
+     row  13 11 SFIRST  from diskrom-code call p0:x0024    x4
+     row  13 11 SFIRST  from diskrom-code return           x2
+     row  13 11 SFIRST  from diskrom-ram  sp+0 ->ramcode   x4
+     row  13 11 SFIRST  from rom          call p0:x001C    x4
+     row  13 11 SFIRST  from rom          call p0:x0038    x26
+     row  13 11 SFIRST  from rom          return           x1
+     row  13 11 SFIRST  from rom          sp-4 p0:x0038    x4
+     row  14 12 SNEXT   from bios-ram     return ->ramcode x5
+     row  14 12 SNEXT   from diskrom-code call p0:other    x6
+     row  14 12 SNEXT   from diskrom-code call p0:x001C    x3
+     row  14 12 SNEXT   from diskrom-code call p0:x0024    x2
+     row  14 12 SNEXT   from diskrom-code return           x2
+     row  14 12 SNEXT   from diskrom-ram  sp+0 ->ramcode   x2
+     row  14 12 SNEXT   from rom          call p0:x001C    x2
+     row  14 12 SNEXT   from rom          return           x1
+     row  14 12 SNEXT   from rom          sp-4 p0:x0038    x3
+     row  15 0F FOPEN   from bios-ram     return ->ramcode x8
+     row  15 0F FOPEN   from diskrom-code call p0:other    x10
+     row  15 0F FOPEN   from diskrom-code call p0:x001C    x4
+     row  15 0F FOPEN   from diskrom-code call p0:x0024    x2
+     row  15 0F FOPEN   from diskrom-code return           x3
+     row  15 0F FOPEN   from diskrom-ram  sp+0 ->ramcode   x2
+     row  15 0F FOPEN   from rom          call p0:x001C    x4
+     row  15 0F FOPEN   from rom          return           x1
+     row  15 0F FOPEN   from rom          sp-4 p0:x0038    x3
+     row  16 14 RDSEQ   from bios-ram     return ->ramcode x30
+     row  16 14 RDSEQ   from diskrom-code call p0:other    x6
+     row  16 14 RDSEQ   from diskrom-code call p0:x001C    x29
+     row  16 14 RDSEQ   from diskrom-code call p0:x0024    x4
+     row  16 14 RDSEQ   from diskrom-code return           x2
+     row  16 14 RDSEQ   from diskrom-ram  sp+0 ->ramcode   x4
+     row  16 14 RDSEQ   from rom          call p0:x001C    x1
+     row  16 14 RDSEQ   from rom          call p0:x0038    x28
+     row  16 14 RDSEQ   from rom          return           x1
+     row  16 14 RDSEQ   from rom          sp-4 p0:x0038    x1
+     row  17 23 FSIZE   from bios-ram     return ->ramcode x35
+     row  17 23 FSIZE   from diskrom-code call p0:other    x10
+     row  17 23 FSIZE   from diskrom-code call p0:x001C    x31
+     row  17 23 FSIZE   from diskrom-code call p0:x0024    x2
+     row  17 23 FSIZE   from diskrom-code return           x2
+     row  17 23 FSIZE   from diskrom-ram  sp+0 ->ramcode   x2
+     row  17 23 FSIZE   from rom          call p0:x001C    x4
+     row  17 23 FSIZE   from rom          call p0:x0038    x28
+     row  17 23 FSIZE   from rom          return           x1
+     row  17 23 FSIZE   from rom          sp-4 p0:x0038    x3
+     row  18 24 SETRND  from diskrom-code call p0:other    x2
+     row  18 24 SETRND  from diskrom-code call p0:x0024    x2
+     row  18 24 SETRND  from diskrom-code return           x2
+     row  18 24 SETRND  from diskrom-ram  sp+0 ->ramcode   x2
+     row  18 24 SETRND  from rom          return           x1
+     row  19 21 RDRND   from diskrom-code call p0:other    x4
+     row  19 21 RDRND   from diskrom-code call p0:x0024    x4
+     row  19 21 RDRND   from diskrom-code return           x2
+     row  19 21 RDRND   from diskrom-ram  sp+0 ->ramcode   x4
+     row  19 21 RDRND   from rom          return           x1
+     row  20 1A SETDTA  from diskrom-code call p0:other    x2
+     row  20 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  20 1A SETDTA  from diskrom-code return           x2
+     row  20 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  20 1A SETDTA  from rom          return           x1
+     row  21 27 RDBLK   from bios-ram     return ->ramcode x1
+     row  21 27 RDBLK   from diskrom-code call p0:other    x4
+     row  21 27 RDBLK   from diskrom-code call p0:x001C    x1
+     row  21 27 RDBLK   from diskrom-code call p0:x0024    x4
+     row  21 27 RDBLK   from diskrom-code return           x2
+     row  21 27 RDBLK   from diskrom-ram  sp+0 ->ramcode   x4
+     row  21 27 RDBLK   from rom          call p0:x0038    x1
+     row  21 27 RDBLK   from rom          return           x1
+     row  22 1A SETDTA  from diskrom-code call p0:other    x2
+     row  22 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  22 1A SETDTA  from diskrom-code return           x2
+     row  22 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  22 1A SETDTA  from rom          return           x1
+     row  23 10 FCLOSE  from diskrom-code call p0:other    x2
+     row  23 10 FCLOSE  from diskrom-code call p0:x0024    x2
+     row  23 10 FCLOSE  from diskrom-code return           x2
+     row  23 10 FCLOSE  from diskrom-ram  sp+0 ->ramcode   x2
+     row  23 10 FCLOSE  from rom          return           x1
+     row  24 16 FMAKE   from bios-ram     return ->ramcode x17
+     row  24 16 FMAKE   from diskrom-code call p0:other    x18
+     row  24 16 FMAKE   from diskrom-code call p0:x001C    x9
+     row  24 16 FMAKE   from diskrom-code call p0:x0024    x2
+     row  24 16 FMAKE   from diskrom-code return           x2
+     row  24 16 FMAKE   from diskrom-ram  sp+0 ->ramcode   x2
+     row  24 16 FMAKE   from rom          call p0:x001C    x8
+     row  24 16 FMAKE   from rom          return           x1
+     row  24 16 FMAKE   from rom          sp-4 p0:x0038    x9
+     row  25 15 WRSEQ   from bios-ram     return ->ramcode x3
+     row  25 15 WRSEQ   from diskrom-code call p0:other    x4
+     row  25 15 WRSEQ   from diskrom-code call p0:x001C    x3
+     row  25 15 WRSEQ   from diskrom-code call p0:x0024    x4
+     row  25 15 WRSEQ   from diskrom-code return           x2
+     row  25 15 WRSEQ   from diskrom-ram  sp+0 ->ramcode   x4
+     row  25 15 WRSEQ   from rom          call p0:x0038    x2
+     row  25 15 WRSEQ   from rom          return           x1
+     row  25 15 WRSEQ   from rom          sp+0 p0:x0038    x1
+     row  26 1A SETDTA  from diskrom-code call p0:other    x2
+     row  26 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  26 1A SETDTA  from diskrom-code return           x2
+     row  26 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  26 1A SETDTA  from rom          return           x1
+     row  27 26 WRBLK   from bios-ram     return ->ramcode x1
+     row  27 26 WRBLK   from diskrom-code call p0:other    x4
+     row  27 26 WRBLK   from diskrom-code call p0:x001C    x1
+     row  27 26 WRBLK   from diskrom-code call p0:x0024    x4
+     row  27 26 WRBLK   from diskrom-code return           x2
+     row  27 26 WRBLK   from diskrom-ram  sp+0 ->ramcode   x4
+     row  27 26 WRBLK   from rom          call p0:x0038    x1
+     row  27 26 WRBLK   from rom          return           x1
+     row  28 1A SETDTA  from diskrom-code call p0:other    x2
+     row  28 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  28 1A SETDTA  from diskrom-code return           x2
+     row  28 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  28 1A SETDTA  from rom          return           x1
+     row  29 22 WRRND   from bios-ram     return ->ramcode x32
+     row  29 22 WRRND   from diskrom-code call p0:other    x6
+     row  29 22 WRRND   from diskrom-code call p0:x001C    x31
+     row  29 22 WRRND   from diskrom-code call p0:x0024    x4
+     row  29 22 WRRND   from diskrom-code return           x2
+     row  29 22 WRRND   from diskrom-ram  sp+0 ->ramcode   x4
+     row  29 22 WRRND   from rom          call p0:x001C    x1
+     row  29 22 WRRND   from rom          call p0:x0038    x30
+     row  29 22 WRRND   from rom          return           x1
+     row  29 22 WRRND   from rom          sp-4 p0:x0038    x1
+     row  30 28 WRZER   from bios-ram     return ->ramcode x1
+     row  30 28 WRZER   from diskrom-code call p0:other    x6
+     row  30 28 WRZER   from diskrom-code call p0:x001C    x1
+     row  30 28 WRZER   from diskrom-code call p0:x0024    x6
+     row  30 28 WRZER   from diskrom-code return           x3
+     row  30 28 WRZER   from diskrom-ram  sp+0 ->ramcode   x6
+     row  30 28 WRZER   from rom          return           x1
+     row  31 10 FCLOSE  from bios-ram     return ->ramcode x45
+     row  31 10 FCLOSE  from diskrom-code call p0:other    x12
+     row  31 10 FCLOSE  from diskrom-code call p0:x001C    x40
+     row  31 10 FCLOSE  from diskrom-code call p0:x0024    x2
+     row  31 10 FCLOSE  from diskrom-code return           x2
+     row  31 10 FCLOSE  from diskrom-ram  sp+0 ->ramcode   x2
+     row  31 10 FCLOSE  from rom          call p0:x001C    x5
+     row  31 10 FCLOSE  from rom          call p0:x0038    x29
+     row  31 10 FCLOSE  from rom          return           x1
+     row  31 10 FCLOSE  from rom          sp+0 p0:x0038    x1
+     row  31 10 FCLOSE  from rom          sp-4 p0:x0038    x10
+     row  32 17 FREN    from bios-ram     return ->ramcode x32
+     row  32 17 FREN    from diskrom-code call p0:other    x28
+     row  32 17 FREN    from diskrom-code call p0:x001C    x19
+     row  32 17 FREN    from diskrom-code call p0:x0024    x2
+     row  32 17 FREN    from diskrom-code return           x2
+     row  32 17 FREN    from diskrom-ram  sp+0 ->ramcode   x2
+     row  32 17 FREN    from rom          call p0:x001C    x13
+     row  32 17 FREN    from rom          call p0:x0038    x5
+     row  32 17 FREN    from rom          return           x1
+     row  32 17 FREN    from rom          sp+0 p0:x0038    x1
+     row  32 17 FREN    from rom          sp-4 p0:x0038    x13
+     row  33 13 FDEL    from bios-ram     return ->ramcode x23
+     row  33 13 FDEL    from diskrom-code call p0:other    x20
+     row  33 13 FDEL    from diskrom-code call p0:x001C    x14
+     row  33 13 FDEL    from diskrom-code call p0:x0024    x2
+     row  33 13 FDEL    from diskrom-code return           x2
+     row  33 13 FDEL    from diskrom-ram  sp+0 ->ramcode   x2
+     row  33 13 FDEL    from rom          call p0:x001C    x9
+     row  33 13 FDEL    from rom          call p0:x0038    x2
+     row  33 13 FDEL    from rom          return           x1
+     row  33 13 FDEL    from rom          sp-4 p0:x0038    x12
+     row  34 1A SETDTA  from diskrom-code call p0:other    x2
+     row  34 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  34 1A SETDTA  from diskrom-code return           x2
+     row  34 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  34 1A SETDTA  from rom          return           x1
+     row  35 2F RDABS   from bios-ram     return ->ramcode x2
+     row  35 2F RDABS   from diskrom-code call p0:other    x4
+     row  35 2F RDABS   from diskrom-code call p0:x001C    x1
+     row  35 2F RDABS   from diskrom-code call p0:x0024    x2
+     row  35 2F RDABS   from diskrom-code return           x2
+     row  35 2F RDABS   from diskrom-ram  sp+0 ->ramcode   x2
+     row  35 2F RDABS   from rom          call p0:x001C    x1
+     row  35 2F RDABS   from rom          return           x1
+     row  35 2F RDABS   from rom          sp-4 p0:x0038    x1
+     row  36 30 WRABS   from bios-ram     return ->ramcode x2
+     row  36 30 WRABS   from diskrom-code call p0:other    x4
+     row  36 30 WRABS   from diskrom-code call p0:x001C    x1
+     row  36 30 WRABS   from diskrom-code call p0:x0024    x2
+     row  36 30 WRABS   from diskrom-code return           x2
+     row  36 30 WRABS   from diskrom-ram  sp+0 ->ramcode   x2
+     row  36 30 WRABS   from rom          call p0:x001C    x1
+     row  36 30 WRABS   from rom          return           x1
+     row  36 30 WRABS   from rom          sp-4 p0:x0038    x1
+     row  37 1A SETDTA  from diskrom-code call p0:other    x2
+     row  37 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  37 1A SETDTA  from diskrom-code return           x2
+     row  37 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  37 1A SETDTA  from rom          return           x1
+     row  38 2B SDATE   from bios-ram     return ->ramcode x1
+     row  38 2B SDATE   from diskrom-code call p0:other    x2
+     row  38 2B SDATE   from diskrom-code call p0:x001C    x1
+     row  38 2B SDATE   from diskrom-code call p0:x0024    x2
+     row  38 2B SDATE   from diskrom-code return           x2
+     row  38 2B SDATE   from diskrom-ram  sp+0 ->ramcode   x2
+     row  38 2B SDATE   from rom          call p0:x0038    x1
+     row  38 2B SDATE   from rom          return           x1
+     row  39 2D STIME   from diskrom-code call p0:other    x2
+     row  39 2D STIME   from diskrom-code call p0:x0024    x2
+     row  39 2D STIME   from diskrom-code return           x2
+     row  39 2D STIME   from diskrom-ram  sp+0 ->ramcode   x2
+     row  39 2D STIME   from rom          return           x1
+     row  40 0D DSKRST  from diskrom-code call p0:other    x2
+     row  40 0D DSKRST  from diskrom-code call p0:x0024    x2
+     row  40 0D DSKRST  from diskrom-code return           x2
+     row  40 0D DSKRST  from diskrom-ram  sp+0 ->ramcode   x2
+     row  40 0D DSKRST  from rom          return           x1
+     row 255 ?          from bios-ram     return ->ramcode x3
+     row 255 ?          from diskrom-code call p0:other    x2
+     row 255 ?          from diskrom-code call p0:x001C    x3
+     row 255 ?          from diskrom-code call p0:x0024    x2
+     row 255 ?          from diskrom-code return           x5
+     row 255 ?          from diskrom-ram  sp+0 ->ramcode   x2
+     row 255 ?          from rom          return           x1
+
+===== HB
+   OPEN 14.59262112922173 tpatop=D606
+   DONE
+   row  0 0C VERSION kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$41EF(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=EF0C DE=0000 HL=0000 IX=01F7 IY=DA40
+          page0->$DE95: AF=8144 BC=EF0C DE=0000 HL=4000 IX=01F7 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=01F7 IY=DA40
+          kernel-by-RET->$41EF: AF=0044 BC=EF0C DE=0000 HL=0000 IX=01F7 IY=DA40
+          kernel->$F36B: AF=2244 BC=000C DE=0000 HL=0000 IX=01F7 IY=DA40
+   row  1 19 CURDRV  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$50C4(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=C419 DE=0000 HL=0000 IX=0201 IY=DA40
+          page0->$DE95: AF=8144 BC=C419 DE=0000 HL=4000 IX=0201 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0201 IY=DA40
+          kernel-by-RET->$50C4: AF=0044 BC=C419 DE=0000 HL=0000 IX=0201 IY=DA40
+          kernel->$F36B: AF=0044 BC=C419 DE=0000 HL=0000 IX=0201 IY=DA40
+   row  2 18 LOGIN   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$504E(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=4E18 DE=0000 HL=0000 IX=020B IY=DA40
+          page0->$DE95: AF=8144 BC=4E18 DE=0000 HL=4000 IX=020B IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=020B IY=DA40
+          kernel-by-RET->$504E: AF=0044 BC=4E18 DE=0000 HL=0000 IX=020B IY=DA40
+          kernel->$F36B: AF=0344 BC=0018 DE=0000 HL=0000 IX=020B IY=DA40
+   row  3 0E SELDSK  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$50D5(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=D50E DE=0000 HL=0000 IX=0215 IY=DA40
+          page0->$DE95: AF=8144 BC=D50E DE=0000 HL=4000 IX=0215 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0215 IY=DA40
+          kernel-by-RET->$50D5: AF=0044 BC=D50E DE=0000 HL=0000 IX=0215 IY=DA40
+          kernel->$F36B: AF=0202 BC=D50E DE=0000 HL=F247 IX=0215 IY=DA40
+   row  4 1A SETDTA  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=021F IY=DA40
+          page0->$DE95: AF=8144 BC=581A DE=0080 HL=4000 IX=021F IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=021F IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=021F IY=DA40
+          kernel->$F36B: AF=0044 BC=581A DE=0080 HL=0000 IX=021F IY=DA40
+   row  5 2A GDATE   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$553C(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=3C2A DE=0000 HL=0000 IX=0229 IY=DA40
+          page0->$DE95: AF=8144 BC=3C2A DE=0000 HL=4000 IX=0229 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0229 IY=DA40
+          kernel-by-RET->$553C: AF=0044 BC=3C2A DE=0000 HL=0000 IX=0229 IY=DA40
+          kernel->$F36B: AF=0044 BC=0000 DE=0101 HL=07C0 IX=0229 IY=DA40
+   row  6 2C GTIME   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$55DB(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=DB2C DE=0000 HL=0000 IX=0233 IY=DA40
+          page0->$DE95: AF=8144 BC=DB2C DE=0000 HL=4000 IX=0233 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0233 IY=DA40
+          kernel-by-RET->$55DB: AF=0044 BC=DB2C DE=0000 HL=0000 IX=0233 IY=DA40
+          kernel->$F36B: AF=0044 BC=0000 DE=0000 HL=0000 IX=0233 IY=DA40
+   row  7 2E VERIFY  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$55FF(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=FF2E DE=0000 HL=0000 IX=023D IY=DA40
+          page0->$DE95: AF=8144 BC=FF2E DE=0000 HL=4000 IX=023D IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=023D IY=DA40
+          kernel-by-RET->$55FF: AF=0044 BC=FF2E DE=0000 HL=0000 IX=023D IY=DA40
+          kernel->$F36B: AF=0044 BC=FF2E DE=0000 HL=0000 IX=023D IY=DA40
+   row  8 0B CONST   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$543C(1-0)x1  page0->$DE4E(3-X)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=3C0B DE=0000 HL=0000 IX=0247 IY=DA40
+          page0->$DE95: AF=8144 BC=3C0B DE=0000 HL=4000 IX=0247 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0247 IY=DA40
+          kernel-by-RET->$543C: AF=0044 BC=3C0B DE=0000 HL=0000 IX=0247 IY=DA40
+          page0->$DE4E: AF=0044 BC=3C0B DE=0000 HL=0000 IX=00B7 IY=0000
+          kernel->$F36B: AF=0042 BC=3C0B DE=0000 HL=0000 IX=0247 IY=DA40
+   row  9 02 CONOUT  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$53A7(1-0)x1  page0->$DE4E(3-X)x3  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  bios-ram->$00A2(0-X)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=A702 DE=004D HL=0000 IX=0251 IY=DA40
+          page0->$DE95: AF=8144 BC=A702 DE=004D HL=4000 IX=0251 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0251 IY=DA40
+          kernel-by-RET->$53A7: AF=0044 BC=A702 DE=004D HL=0000 IX=0251 IY=DA40
+          page0->$DE4E: AF=4D00 BC=4D02 DE=004D HL=0000 IX=00B7 IY=0000
+          kernel->$F36B: AF=4D44 BC=A702 DE=004D HL=0000 IX=0251 IY=DA40
+   row 10 09 STROUT  kernel->$F368(3-X)x1  page0->$DE95(3-X)x10  page0-by-RET->$DF06(3-X)x5  kernel-by-RET->$F1C9(3-X)x1  diskrom-ram->$53A8(1-0)x3  page0->$DE4E(3-X)x9  bios-ram->$00B7(0-X)x3  bios-ram->$009C(0-X)x3  bios-ram->$00A2(0-X)x3  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=C909 DE=01F0 HL=0000 IX=025B IY=DA40
+          page0->$DE95: AF=8144 BC=C909 DE=01F0 HL=4000 IX=025B IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=025B IY=DA40
+          kernel-by-RET->$F1C9: AF=0044 BC=C909 DE=01F0 HL=0000 IX=025B IY=DA40
+          page0->$DE4E: AF=4D00 BC=4D09 DE=01F1 HL=0000 IX=00B7 IY=0000
+          kernel->$F36B: AF=2462 BC=C909 DE=01F4 HL=0000 IX=025B IY=DA40
+   row 11 06 DIRIO   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5454(1-0)x1  page0->$DE4E(3-X)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=5406 DE=00FF HL=0000 IX=0265 IY=DA40
+          page0->$DE95: AF=8144 BC=5406 DE=00FF HL=4000 IX=0265 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0265 IY=DA40
+          kernel-by-RET->$5454: AF=0044 BC=5406 DE=00FF HL=0000 IX=0265 IY=DA40
+          page0->$DE4E: AF=FF6A BC=5406 DE=00FF HL=0000 IX=00B7 IY=0000
+          kernel->$F36B: AF=0044 BC=5406 DE=00FF HL=0000 IX=0265 IY=DA40
+   row 12 1B ALLOC   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x2  kernel-by-RET->$505D(1-0)x1  page0->$DE4E(3-X)x5  bios-ram->$4013(1-0)x1  page0-by-RET->$DE91(3-X)x1  page0->$DDA8(3-X)x4  bios-ram->$0038(0-X)x4  hooks->$0030(0-X)x4  bios-ram->$78B7(1-0)x4  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=5D1B DE=0000 HL=0000 IX=026F IY=DA40
+          page0->$DE95: AF=8144 BC=5D1B DE=0000 HL=4000 IX=026F IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=026F IY=DA40
+          kernel-by-RET->$505D: AF=0044 BC=5D1B DE=0000 HL=0000 IX=026F IY=DA40
+          page0->$DE4E: AF=0051 BC=00F9 DE=0000 HL=F196 IX=4013 IY=8122
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          page0->$DDA8: AF=FFAC BC=0000 DE=E596 HL=007B IX=F196 IY=E596
+          kernel->$F36B: AF=0200 BC=0200 DE=02C9 HL=016C IX=F196 IY=E596
+   row 13 11 SFIRST  kernel->$F368(3-X)x1  page0->$DE95(3-X)x4  page0-by-RET->$DF06(3-X)x6  kernel-by-RET->$4FB8(1-0)x1  diskrom-ram->$5604(1-0)x1  page0->$DE4E(3-X)x21  bios-ram->$4013(1-0)x1  page0-by-RET->$DE91(3-X)x4  bios-ram->$4010(1-0)x3  page0->$DDA8(3-X)x17  bios-ram->$0038(0-X)x17  hooks->$0030(0-X)x17  bios-ram->$78B7(1-0)x17  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0279 IY=E596
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=0279 IY=E596
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0279 IY=E596
+          kernel-by-RET->$4FB8: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0279 IY=E596
+          page0->$DE4E: AF=0051 BC=00F9 DE=F2BA HL=F196 IX=4013 IY=8122
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          page0->$DDA8: AF=0101 BC=0100 DE=4000 HL=0000 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0044 BC=2004 DE=000C HL=008F IX=F196 IY=ED16
+   row 14 12 SNEXT   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x3  kernel-by-RET->$5006(1-0)x1  diskrom-ram->$5604(1-0)x1  page0->$DE4E(3-X)x5  bios-ram->$4010(1-0)x2  page0->$DDA8(3-X)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$78B7(1-0)x3  page0-by-RET->$DE91(3-X)x2  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0283 IY=ED16
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=0283 IY=ED16
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0283 IY=ED16
+          kernel-by-RET->$5006: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0283 IY=ED16
+          page0->$DE4E: AF=0054 BC=01F9 DE=000A HL=EB96 IX=4010 IY=8122
+          page0->$DDA8: AF=0054 BC=01F9 DE=0000 HL=0000 IX=F1C0 IY=0110
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          kernel->$F36B: AF=FF45 BC=0004 DE=0020 HL=EBB6 IX=F196 IY=ED16
+   row 15 0F FOPEN   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x5  kernel-by-RET->$4462(1-0)x1  diskrom-ram->$5604(1-0)x1  page0->$DE4E(3-X)x7  bios-ram->$4013(1-0)x1  page0-by-RET->$DE91(3-X)x4  bios-ram->$4010(1-0)x3  page0->$DDA8(3-X)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x5  bios-ram->$78B7(1-0)x5  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=028D IY=ED16
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=028D IY=ED16
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=028D IY=ED16
+          kernel-by-RET->$4462: AF=2100 BC=0000 DE=DA40 HL=0000 IX=028D IY=ED16
+          page0->$DE4E: AF=0051 BC=00F9 DE=F2BA HL=F196 IX=4013 IY=8122
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          page0->$DDA8: AF=0042 BC=0000 DE=400A HL=EB96 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0044 BC=FFFA DE=DA5F HL=ED2E IX=F196 IY=ED16
+   row 16 14 RDSEQ   kernel->$F368(3-X)x1  page0->$DE95(3-X)x4  page0-by-RET->$DF06(3-X)x3  kernel-by-RET->$4775(1-0)x1  page0->$DE4E(3-X)x15  bios-ram->$4010(1-0)x1  page0->$DDA8(3-X)x14  bios-ram->$0038(0-X)x14  hooks->$0030(0-X)x14  bios-ram->$78B7(1-0)x14  page0-by-RET->$DE91(3-X)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2220 BC=0000 DE=DA40 HL=0000 IX=0297 IY=ED16
+          page0->$DE95: AF=8120 BC=0000 DE=DA40 HL=4000 IX=0297 IY=ED16
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0297 IY=ED16
+          kernel-by-RET->$4775: AF=2220 BC=0000 DE=DA40 HL=0000 IX=0297 IY=ED16
+          page0->$DE4E: AF=0054 BC=01F9 DE=02AC HL=ED96 IX=4010 IY=8122
+          page0->$DDA8: AF=8081 BC=0126 DE=4000 HL=0026 IX=F1C0 IY=0110
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0044 BC=0001 DE=0000 HL=0002 IX=F196 IY=DA40
+   row 17 23 FSIZE   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x5  kernel-by-RET->$501E(1-0)x1  diskrom-ram->$5604(1-0)x1  page0->$DDA8(3-X)x16  page0->$DE4E(3-X)x20  bios-ram->$0038(0-X)x16  hooks->$0030(0-X)x16  bios-ram->$78B7(1-0)x16  bios-ram->$4013(1-0)x1  page0-by-RET->$DE91(3-X)x4  bios-ram->$4010(1-0)x3  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02A1 IY=DA40
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=02A1 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=02A1 IY=DA40
+          kernel-by-RET->$501E: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02A1 IY=DA40
+          page0->$DDA8: AF=4410 BC=0301 DE=F2C1 HL=DA49 IX=02A1 IY=DA40
+          page0->$DE4E: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=0038 IY=0000
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0044 BC=0004 DE=DA00 HL=ED16 IX=DA40 IY=ED16
+   row 18 24 SETRND  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$50C8(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02AB IY=ED16
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=02AB IY=ED16
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=02AB IY=ED16
+          kernel-by-RET->$50C8: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02AB IY=ED16
+          kernel->$F36B: AF=2500 BC=0001 DE=0000 HL=0001 IX=02AB IY=DA40
+   row 19 21 RDRND   kernel->$F368(3-X)x1  page0->$DE95(3-X)x4  page0-by-RET->$DF06(3-X)x2  page0->$DDA8(3-X)x1  page0->$DE4E(3-X)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02B5 IY=DA40
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=02B5 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=02B5 IY=DA40
+          page0->$DDA8: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02B5 IY=DA40
+          page0->$DE4E: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=0038 IY=0000
+          kernel->$F36B: AF=0044 BC=0001 DE=0000 HL=0002 IX=F196 IY=DA40
+   row 20 1A SETDTA  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=581A DE=B100 HL=0000 IX=02BF IY=DA40
+          page0->$DE95: AF=8144 BC=581A DE=B100 HL=4000 IX=02BF IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=02BF IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=B100 HL=0000 IX=02BF IY=DA40
+          kernel->$F36B: AF=0044 BC=581A DE=B100 HL=0000 IX=02BF IY=DA40
+   row 21 27 RDBLK   kernel->$F368(3-X)x1  page0->$DE95(3-X)x4  page0-by-RET->$DF06(3-X)x2  kernel-by-RET->$47B2(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2620 BC=0000 DE=DA40 HL=0003 IX=02C9 IY=DA40
+          page0->$DE95: AF=8120 BC=0000 DE=DA40 HL=4003 IX=02C9 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=02C9 IY=DA40
+          kernel-by-RET->$47B2: AF=2620 BC=0000 DE=DA40 HL=0003 IX=02C9 IY=DA40
+          kernel->$F36B: AF=0042 BC=0003 DE=0000 HL=0003 IX=F196 IY=DA40
+   row 22 1A SETDTA  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=02D3 IY=DA40
+          page0->$DE95: AF=8144 BC=581A DE=0080 HL=4000 IX=02D3 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=02D3 IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=02D3 IY=DA40
+          kernel->$F36B: AF=0044 BC=581A DE=0080 HL=0000 IX=02D3 IY=DA40
+   row 23 10 FCLOSE  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$456F(1-0)x1  diskrom-ram->$5604(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02DD IY=DA40
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=02DD IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=02DD IY=DA40
+          kernel-by-RET->$456F: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02DD IY=DA40
+          kernel->$F36B: AF=0010 BC=0300 DE=F2C4 HL=DA4C IX=02DD IY=DA40
+   row 24 16 FMAKE   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x9  kernel-by-RET->$461D(1-0)x1  diskrom-ram->$5604(1-0)x1  page0->$DDA8(3-X)x12  page0->$DE4E(3-X)x20  bios-ram->$0038(0-X)x12  hooks->$0030(0-X)x13  bios-ram->$78B7(1-0)x13  bios-ram->$4013(1-0)x1  page0-by-RET->$DE91(3-X)x8  bios-ram->$4010(1-0)x7  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02E7 IY=DA40
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=02E7 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=02E7 IY=DA40
+          kernel-by-RET->$461D: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02E7 IY=DA40
+          page0->$DDA8: AF=4C06 BC=0001 DE=F2BE HL=5680 IX=02E7 IY=DA40
+          page0->$DE4E: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=0038 IY=0000
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0044 BC=FFFA DE=DA5F HL=ED6E IX=F196 IY=ED56
+   row 25 15 WRSEQ   kernel->$F368(3-X)x1  page0->$DE95(3-X)x4  page0-by-RET->$DF06(3-X)x2  kernel-by-RET->$477D(1-0)x1  page0->$DDA8(3-X)x2  page0->$DE4E(3-X)x2  bios-ram->$0038(0-X)x2  hooks->$0030(0-X)x2  bios-ram->$78B7(1-0)x2  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2220 BC=0000 DE=DA40 HL=0000 IX=02F1 IY=ED56
+          page0->$DE95: AF=8120 BC=0000 DE=DA40 HL=4000 IX=02F1 IY=ED56
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=02F1 IY=ED56
+          kernel-by-RET->$477D: AF=2220 BC=0000 DE=DA40 HL=0000 IX=02F1 IY=ED56
+          page0->$DDA8: AF=0002 BC=0001 DE=0062 HL=0267 IX=F196 IY=DA40
+          page0->$DE4E: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=0038 IY=0000
+          kernel->$F36B: AF=0044 BC=0001 DE=0000 HL=0002 IX=F196 IY=DA40
+   row 26 1A SETDTA  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=581A DE=B100 HL=0000 IX=02FB IY=DA40
+          page0->$DE95: AF=8144 BC=581A DE=B100 HL=4000 IX=02FB IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=02FB IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=B100 HL=0000 IX=02FB IY=DA40
+          kernel->$F36B: AF=0044 BC=581A DE=B100 HL=0000 IX=02FB IY=DA40
+   row 27 26 WRBLK   kernel->$F368(3-X)x1  page0->$DE95(3-X)x4  page0-by-RET->$DF06(3-X)x2  kernel-by-RET->$47BE(1-0)x1  page0->$DDA8(3-X)x1  page0->$DE4E(3-X)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2620 BC=0000 DE=DA40 HL=0002 IX=0305 IY=DA40
+          page0->$DE95: AF=8120 BC=0000 DE=DA40 HL=4002 IX=0305 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0305 IY=DA40
+          kernel-by-RET->$47BE: AF=2620 BC=0000 DE=DA40 HL=0002 IX=0305 IY=DA40
+          page0->$DDA8: AF=00BB BC=1000 DE=0200 HL=FE00 IX=F196 IY=DA40
+          page0->$DE4E: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=0038 IY=0000
+          kernel->$F36B: AF=0042 BC=0002 DE=0000 HL=0002 IX=F196 IY=DA40
+   row 28 1A SETDTA  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=030F IY=DA40
+          page0->$DE95: AF=8144 BC=581A DE=0080 HL=4000 IX=030F IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=030F IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=030F IY=DA40
+          kernel->$F36B: AF=0044 BC=581A DE=0080 HL=0000 IX=030F IY=DA40
+   row 29 22 WRRND   kernel->$F368(3-X)x1  page0->$DE95(3-X)x4  page0-by-RET->$DF06(3-X)x3  kernel-by-RET->$4793(1-0)x1  page0->$DE4E(3-X)x14  bios-ram->$4010(1-0)x1  page0->$DDA8(3-X)x13  bios-ram->$0038(0-X)x13  hooks->$0030(0-X)x13  bios-ram->$78B7(1-0)x13  page0-by-RET->$DE91(3-X)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0319 IY=DA40
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=0319 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0319 IY=DA40
+          kernel-by-RET->$4793: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0319 IY=DA40
+          page0->$DE4E: AF=0081 BC=01F9 DE=02B0 HL=ED96 IX=4010 IY=8122
+          page0->$DDA8: AF=0181 BC=0126 DE=4000 HL=0026 IX=F1C0 IY=0110
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0044 BC=0001 DE=0000 HL=000A IX=F196 IY=DA40
+   row 30 28 WRZER   kernel->$F368(3-X)x1  page0->$DE95(3-X)x6  page0-by-RET->$DF06(3-X)x3  kernel-by-RET->$47D1(1-0)x1  kernel->$F36B(3-X)x1  page0->$DDA8(3-X)x1  page0->$DE4E(3-X)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0323 IY=DA40
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=0323 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0323 IY=DA40
+          kernel-by-RET->$47D1: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0323 IY=DA40
+          kernel->$F36B: AF=0044 BC=0007 DE=0000 HL=0080 IX=F196 IY=DA40
+          page0->$DDA8: AF=2444 BC=0007 DE=0000 HL=0080 IX=F196 IY=DA40
+          page0->$DE4E: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=0038 IY=0000
+   row 31 10 FCLOSE  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x6  kernel-by-RET->$456F(1-0)x1  diskrom-ram->$5604(1-0)x1  page0->$DE4E(3-X)x22  bios-ram->$4010(1-0)x5  page0->$DDA8(3-X)x17  bios-ram->$0038(0-X)x17  hooks->$0030(0-X)x17  bios-ram->$78B7(1-0)x17  page0-by-RET->$DE91(3-X)x5  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=032D IY=DA40
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=032D IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=032D IY=DA40
+          kernel-by-RET->$456F: AF=2100 BC=0000 DE=DA40 HL=0000 IX=032D IY=DA40
+          page0->$DE4E: AF=0081 BC=01F9 DE=02B1 HL=ED96 IX=4010 IY=8122
+          page0->$DDA8: AF=0042 BC=0026 DE=400A HL=ED96 IX=F1C0 IY=0110
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0042 BC=0301 DE=0007 HL=E596 IX=F196 IY=DA40
+   row 32 17 FREN    kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x14  kernel-by-RET->$4392(1-0)x1  diskrom-ram->$5604(1-0)x2  page0->$DE4E(3-X)x25  bios-ram->$4013(1-0)x1  page0-by-RET->$DE91(3-X)x13  bios-ram->$4010(1-0)x12  page0->$DDA8(3-X)x12  bios-ram->$0038(0-X)x12  hooks->$0030(0-X)x12  bios-ram->$78B7(1-0)x12  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=0337 IY=DA40
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=0337 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0337 IY=DA40
+          kernel-by-RET->$4392: AF=2100 BC=0000 DE=DA40 HL=0000 IX=0337 IY=DA40
+          page0->$DE4E: AF=0051 BC=00F9 DE=F2BA HL=F196 IX=4013 IY=8122
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          page0->$DDA8: AF=0042 BC=0000 DE=400A HL=EB96 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0044 BC=0004 DE=0020 HL=EBB6 IX=F196 IY=ED61
+   row 33 13 FDEL    kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x10  diskrom-ram->$5604(1-0)x1  page0->$DE4E(3-X)x20  bios-ram->$4013(1-0)x1  page0-by-RET->$DE91(3-X)x9  bios-ram->$4010(1-0)x8  page0->$DDA8(3-X)x11  bios-ram->$0038(0-X)x11  hooks->$0030(0-X)x11  bios-ram->$78B7(1-0)x11  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=0341 IY=ED61
+          page0->$DE95: AF=8100 BC=0000 DE=DA40 HL=4000 IX=0341 IY=ED61
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0341 IY=ED61
+          page0->$DE4E: AF=0051 BC=00F9 DE=F2BA HL=F196 IX=4013 IY=8122
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          page0->$DDA8: AF=0042 BC=0000 DE=400A HL=EB96 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0042 BC=0304 DE=0007 HL=E596 IX=F196 IY=ED56
+   row 34 1A SETDTA  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=581A DE=B100 HL=0000 IX=034B IY=ED56
+          page0->$DE95: AF=8144 BC=581A DE=B100 HL=4000 IX=034B IY=ED56
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=034B IY=ED56
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=B100 HL=0000 IX=034B IY=ED56
+          kernel->$F36B: AF=0044 BC=581A DE=B100 HL=0000 IX=034B IY=ED56
+   row 35 2F RDABS   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x2  kernel-by-RET->$46BA(1-0)x1  page0->$DE4E(3-X)x2  bios-ram->$4010(1-0)x1  page0->$DDA8(3-X)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  page0-by-RET->$DE91(3-X)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=BA2F DE=0001 HL=0100 IX=0355 IY=ED56
+          page0->$DE95: AF=8144 BC=BA2F DE=0001 HL=4000 IX=0355 IY=ED56
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0355 IY=ED56
+          kernel-by-RET->$46BA: AF=0044 BC=BA2F DE=0001 HL=0100 IX=0355 IY=ED56
+          page0->$DE4E: AF=0054 BC=01F9 DE=0001 HL=B100 IX=4010 IY=8122
+          page0->$DDA8: AF=0042 BC=0000 DE=400A HL=B100 IX=F1C0 IY=0110
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0042 BC=0001 DE=0001 HL=B100 IX=F196 IY=ED56
+   row 36 30 WRABS   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x2  kernel-by-RET->$4720(1-0)x1  page0->$DE4E(3-X)x2  bios-ram->$4010(1-0)x1  page0->$DDA8(3-X)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  page0-by-RET->$DE91(3-X)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=2030 DE=0001 HL=0100 IX=035F IY=ED56
+          page0->$DE95: AF=8144 BC=2030 DE=0001 HL=4000 IX=035F IY=ED56
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=035F IY=ED56
+          kernel-by-RET->$4720: AF=0044 BC=2030 DE=0001 HL=0100 IX=035F IY=ED56
+          page0->$DE4E: AF=0001 BC=01F9 DE=0001 HL=B100 IX=4010 IY=8122
+          page0->$DDA8: AF=0042 BC=0000 DE=400A HL=B100 IX=F1C0 IY=0110
+          page0-by-RET->$DE91: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=F1C0 IY=0110
+          kernel->$F36B: AF=0042 BC=0001 DE=0001 HL=B100 IX=F196 IY=ED56
+   row 37 1A SETDTA  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5058(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=0369 IY=ED56
+          page0->$DE95: AF=8144 BC=581A DE=0080 HL=4000 IX=0369 IY=ED56
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0369 IY=ED56
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=0369 IY=ED56
+          kernel->$F36B: AF=0044 BC=581A DE=0080 HL=0000 IX=0369 IY=ED56
+   row 38 2B SDATE   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5552(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=522B DE=0C1F HL=07CF IX=0373 IY=ED56
+          page0->$DE95: AF=8144 BC=522B DE=0C1F HL=40CF IX=0373 IY=ED56
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0373 IY=ED56
+          kernel-by-RET->$5552: AF=0044 BC=522B DE=0C1F HL=07CF IX=0373 IY=ED56
+          kernel->$F36B: AF=0044 BC=0413 DE=0007 HL=0005 IX=0373 IY=ED56
+   row 39 2D STIME   kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$55E6(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=E62D DE=3800 HL=0C22 IX=037D IY=ED56
+          page0->$DE95: AF=8144 BC=E62D DE=3800 HL=4022 IX=037D IY=ED56
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=037D IY=ED56
+          kernel-by-RET->$55E6: AF=0044 BC=E62D DE=3800 HL=0C22 IX=037D IY=ED56
+          kernel->$F36B: AF=0044 BC=0C22 DE=3800 HL=0C22 IX=037D IY=ED56
+   row 40 0D DSKRST  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$509F(1-0)x1  page0->$DDA8(3-X)x1  page0->$DE4E(3-X)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=9F0D DE=0000 HL=0000 IX=0387 IY=ED56
+          page0->$DE95: AF=8144 BC=9F0D DE=0000 HL=4000 IX=0387 IY=ED56
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=0387 IY=ED56
+          kernel-by-RET->$509F: AF=0044 BC=9F0D DE=0000 HL=0000 IX=0387 IY=ED56
+          page0->$DDA8: AF=0242 BC=9F0D DE=F196 HL=F396 IX=F196 IY=ED56
+          page0->$DE4E: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=0038 IY=0000
+          kernel->$F36B: AF=0042 BC=9F0D DE=F1AB HL=F359 IX=F1AB IY=ED56
+   row 255 ?          kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel->$50A9(1-0)x1  page0->$DDA8(3-X)x2  page0->$DE4E(3-X)x2  bios-ram->$0038(0-X)x2  hooks->$0030(0-X)x2  bios-ram->$78B7(1-0)x2  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=FF6A BC=9F0D DE=000A HL=0391 IX=F1AB IY=ED56
+          page0->$DE95: AF=816A BC=9F0D DE=000A HL=4091 IX=F1AB IY=ED56
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F1AB IY=ED56
+          kernel->$50A9: AF=C36A BC=9F0D DE=000A HL=D606 IX=F1AB IY=ED56
+          page0->$DDA8: AF=D224 BC=0535 DE=4E3B HL=C8DD IX=F1AB IY=ED56
+          page0->$DE4E: AF=F724 BC=F740 DE=F3F0 HL=FCC6 IX=0038 IY=0000
+          kernel->$F36B: AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AB IY=ED56
+   into MSXDOS.SYS's code, and into page 0 (p0: the published entry or other) (row, from, how: count):
+     row   0 0C VERSION from diskrom-code call p0:other    x1
+     row   0 0C VERSION from diskrom-code call p0:x0024    x2
+     row   0 0C VERSION from diskrom-code return           x2
+     row   0 0C VERSION from diskrom-ram  sp+0 ->ramcode   x2
+     row   0 0C VERSION from rom          return           x1
+     row   1 19 CURDRV  from diskrom-code call p0:other    x1
+     row   1 19 CURDRV  from diskrom-code call p0:x0024    x2
+     row   1 19 CURDRV  from diskrom-code return           x2
+     row   1 19 CURDRV  from diskrom-ram  sp+0 ->ramcode   x2
+     row   1 19 CURDRV  from rom          return           x1
+     row   2 18 LOGIN   from diskrom-code call p0:other    x1
+     row   2 18 LOGIN   from diskrom-code call p0:x0024    x2
+     row   2 18 LOGIN   from diskrom-code return           x2
+     row   2 18 LOGIN   from diskrom-ram  sp+0 ->ramcode   x2
+     row   2 18 LOGIN   from rom          return           x1
+     row   3 0E SELDSK  from diskrom-code call p0:other    x1
+     row   3 0E SELDSK  from diskrom-code call p0:x0024    x2
+     row   3 0E SELDSK  from diskrom-code return           x2
+     row   3 0E SELDSK  from diskrom-ram  sp+0 ->ramcode   x2
+     row   3 0E SELDSK  from rom          return           x1
+     row   4 1A SETDTA  from diskrom-code call p0:other    x1
+     row   4 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row   4 1A SETDTA  from diskrom-code return           x2
+     row   4 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row   4 1A SETDTA  from rom          return           x1
+     row   5 2A GDATE   from diskrom-code call p0:other    x1
+     row   5 2A GDATE   from diskrom-code call p0:x0024    x2
+     row   5 2A GDATE   from diskrom-code return           x2
+     row   5 2A GDATE   from diskrom-ram  sp+0 ->ramcode   x2
+     row   5 2A GDATE   from rom          return           x1
+     row   6 2C GTIME   from diskrom-code call p0:other    x1
+     row   6 2C GTIME   from diskrom-code call p0:x0024    x2
+     row   6 2C GTIME   from diskrom-code return           x2
+     row   6 2C GTIME   from diskrom-ram  sp+0 ->ramcode   x2
+     row   6 2C GTIME   from rom          return           x1
+     row   7 2E VERIFY  from diskrom-code call p0:other    x1
+     row   7 2E VERIFY  from diskrom-code call p0:x0024    x2
+     row   7 2E VERIFY  from diskrom-code return           x2
+     row   7 2E VERIFY  from diskrom-ram  sp+0 ->ramcode   x2
+     row   7 2E VERIFY  from rom          return           x1
+     row   8 0B CONST   from diskrom-code call p0:other    x1
+     row   8 0B CONST   from diskrom-code call p0:x0024    x2
+     row   8 0B CONST   from diskrom-code return           x2
+     row   8 0B CONST   from diskrom-ram  sp+0 ->ramcode   x2
+     row   8 0B CONST   from rom          call p0:x001C    x2
+     row   8 0B CONST   from rom          return           x1
+     row   9 02 CONOUT  from diskrom-code call p0:other    x1
+     row   9 02 CONOUT  from diskrom-code call p0:x0024    x2
+     row   9 02 CONOUT  from diskrom-code return           x2
+     row   9 02 CONOUT  from diskrom-ram  sp+0 ->ramcode   x2
+     row   9 02 CONOUT  from rom          call p0:x001C    x3
+     row   9 02 CONOUT  from rom          return           x1
+     row  10 09 STROUT  from diskrom-code call p0:other    x5
+     row  10 09 STROUT  from diskrom-code call p0:x0024    x10
+     row  10 09 STROUT  from diskrom-code return           x2
+     row  10 09 STROUT  from diskrom-ram  return           x1
+     row  10 09 STROUT  from diskrom-ram  sp+0 ->ramcode   x10
+     row  10 09 STROUT  from rom          call p0:x001C    x9
+     row  11 06 DIRIO   from diskrom-code call p0:other    x1
+     row  11 06 DIRIO   from diskrom-code call p0:x0024    x2
+     row  11 06 DIRIO   from diskrom-code return           x2
+     row  11 06 DIRIO   from diskrom-ram  sp+0 ->ramcode   x2
+     row  11 06 DIRIO   from rom          call p0:x001C    x2
+     row  11 06 DIRIO   from rom          return           x1
+     row  12 1B ALLOC   from bios-ram     return ->ramcode x5
+     row  12 1B ALLOC   from diskrom-code call p0:other    x3
+     row  12 1B ALLOC   from diskrom-code call p0:x001C    x4
+     row  12 1B ALLOC   from diskrom-code call p0:x0024    x2
+     row  12 1B ALLOC   from diskrom-code return           x2
+     row  12 1B ALLOC   from diskrom-ram  sp+0 ->ramcode   x2
+     row  12 1B ALLOC   from rom          call p0:x001C    x1
+     row  12 1B ALLOC   from rom          call p0:x0038    x3
+     row  12 1B ALLOC   from rom          return           x1
+     row  12 1B ALLOC   from rom          sp+0 p0:x0038    x1
+     row  13 11 SFIRST  from bios-ram     return ->ramcode x21
+     row  13 11 SFIRST  from diskrom-code call p0:other    x10
+     row  13 11 SFIRST  from diskrom-code call p0:x001C    x17
+     row  13 11 SFIRST  from diskrom-code call p0:x0024    x4
+     row  13 11 SFIRST  from diskrom-code return           x2
+     row  13 11 SFIRST  from diskrom-ram  sp+0 ->ramcode   x4
+     row  13 11 SFIRST  from rom          call p0:x001C    x4
+     row  13 11 SFIRST  from rom          call p0:x0038    x14
+     row  13 11 SFIRST  from rom          return           x1
+     row  13 11 SFIRST  from rom          sp-4 p0:x0038    x3
+     row  14 12 SNEXT   from bios-ram     return ->ramcode x5
+     row  14 12 SNEXT   from diskrom-code call p0:other    x5
+     row  14 12 SNEXT   from diskrom-code call p0:x001C    x3
+     row  14 12 SNEXT   from diskrom-code call p0:x0024    x2
+     row  14 12 SNEXT   from diskrom-code return           x2
+     row  14 12 SNEXT   from diskrom-ram  sp+0 ->ramcode   x2
+     row  14 12 SNEXT   from rom          call p0:x001C    x2
+     row  14 12 SNEXT   from rom          return           x1
+     row  14 12 SNEXT   from rom          sp-4 p0:x0038    x3
+     row  15 0F FOPEN   from bios-ram     return ->ramcode x7
+     row  15 0F FOPEN   from diskrom-code call p0:other    x9
+     row  15 0F FOPEN   from diskrom-code call p0:x001C    x3
+     row  15 0F FOPEN   from diskrom-code call p0:x0024    x2
+     row  15 0F FOPEN   from diskrom-code return           x2
+     row  15 0F FOPEN   from diskrom-ram  sp+0 ->ramcode   x2
+     row  15 0F FOPEN   from rom          call p0:x001C    x4
+     row  15 0F FOPEN   from rom          return           x1
+     row  15 0F FOPEN   from rom          sp-4 p0:x0038    x3
+     row  16 14 RDSEQ   from bios-ram     return ->ramcode x15
+     row  16 14 RDSEQ   from diskrom-code call p0:other    x4
+     row  16 14 RDSEQ   from diskrom-code call p0:x001C    x14
+     row  16 14 RDSEQ   from diskrom-code call p0:x0024    x4
+     row  16 14 RDSEQ   from diskrom-code return           x2
+     row  16 14 RDSEQ   from diskrom-ram  sp+0 ->ramcode   x4
+     row  16 14 RDSEQ   from rom          call p0:x001C    x1
+     row  16 14 RDSEQ   from rom          call p0:x0038    x13
+     row  16 14 RDSEQ   from rom          return           x1
+     row  16 14 RDSEQ   from rom          sp-4 p0:x0038    x1
+     row  17 23 FSIZE   from bios-ram     return ->ramcode x20
+     row  17 23 FSIZE   from diskrom-code call p0:other    x9
+     row  17 23 FSIZE   from diskrom-code call p0:x001C    x16
+     row  17 23 FSIZE   from diskrom-code call p0:x0024    x2
+     row  17 23 FSIZE   from diskrom-code return           x2
+     row  17 23 FSIZE   from diskrom-ram  sp+0 ->ramcode   x2
+     row  17 23 FSIZE   from rom          call p0:x001C    x4
+     row  17 23 FSIZE   from rom          call p0:x0038    x13
+     row  17 23 FSIZE   from rom          return           x1
+     row  17 23 FSIZE   from rom          sp-4 p0:x0038    x3
+     row  18 24 SETRND  from diskrom-code call p0:other    x1
+     row  18 24 SETRND  from diskrom-code call p0:x0024    x2
+     row  18 24 SETRND  from diskrom-code return           x2
+     row  18 24 SETRND  from diskrom-ram  sp+0 ->ramcode   x2
+     row  18 24 SETRND  from rom          return           x1
+     row  19 21 RDRND   from bios-ram     return ->ramcode x1
+     row  19 21 RDRND   from diskrom-code call p0:other    x2
+     row  19 21 RDRND   from diskrom-code call p0:x001C    x1
+     row  19 21 RDRND   from diskrom-code call p0:x0024    x4
+     row  19 21 RDRND   from diskrom-code return           x2
+     row  19 21 RDRND   from diskrom-ram  sp+0 ->ramcode   x4
+     row  19 21 RDRND   from rom          return           x1
+     row  20 1A SETDTA  from diskrom-code call p0:other    x1
+     row  20 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  20 1A SETDTA  from diskrom-code return           x2
+     row  20 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  20 1A SETDTA  from rom          return           x1
+     row  21 27 RDBLK   from diskrom-code call p0:other    x2
+     row  21 27 RDBLK   from diskrom-code call p0:x0024    x4
+     row  21 27 RDBLK   from diskrom-code return           x2
+     row  21 27 RDBLK   from diskrom-ram  sp+0 ->ramcode   x4
+     row  21 27 RDBLK   from rom          return           x1
+     row  22 1A SETDTA  from diskrom-code call p0:other    x1
+     row  22 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  22 1A SETDTA  from diskrom-code return           x2
+     row  22 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  22 1A SETDTA  from rom          return           x1
+     row  23 10 FCLOSE  from diskrom-code call p0:other    x1
+     row  23 10 FCLOSE  from diskrom-code call p0:x0024    x2
+     row  23 10 FCLOSE  from diskrom-code return           x2
+     row  23 10 FCLOSE  from diskrom-ram  sp+0 ->ramcode   x2
+     row  23 10 FCLOSE  from rom          return           x1
+     row  24 16 FMAKE   from bios-ram     return ->ramcode x20
+     row  24 16 FMAKE   from diskrom-code call p0:other    x17
+     row  24 16 FMAKE   from diskrom-code call p0:x001C    x12
+     row  24 16 FMAKE   from diskrom-code call p0:x0024    x2
+     row  24 16 FMAKE   from diskrom-code return           x3
+     row  24 16 FMAKE   from diskrom-ram  sp+0 ->ramcode   x2
+     row  24 16 FMAKE   from rom          call p0:x001C    x8
+     row  24 16 FMAKE   from rom          call p0:x0038    x2
+     row  24 16 FMAKE   from rom          return           x1
+     row  24 16 FMAKE   from rom          sp+0 p0:x0038    x1
+     row  24 16 FMAKE   from rom          sp-4 p0:x0038    x8
+     row  25 15 WRSEQ   from bios-ram     return ->ramcode x2
+     row  25 15 WRSEQ   from diskrom-code call p0:other    x2
+     row  25 15 WRSEQ   from diskrom-code call p0:x001C    x2
+     row  25 15 WRSEQ   from diskrom-code call p0:x0024    x4
+     row  25 15 WRSEQ   from diskrom-code return           x2
+     row  25 15 WRSEQ   from diskrom-ram  sp+0 ->ramcode   x4
+     row  25 15 WRSEQ   from rom          call p0:x0038    x2
+     row  25 15 WRSEQ   from rom          return           x1
+     row  26 1A SETDTA  from diskrom-code call p0:other    x1
+     row  26 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  26 1A SETDTA  from diskrom-code return           x2
+     row  26 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  26 1A SETDTA  from rom          return           x1
+     row  27 26 WRBLK   from bios-ram     return ->ramcode x1
+     row  27 26 WRBLK   from diskrom-code call p0:other    x2
+     row  27 26 WRBLK   from diskrom-code call p0:x001C    x1
+     row  27 26 WRBLK   from diskrom-code call p0:x0024    x4
+     row  27 26 WRBLK   from diskrom-code return           x2
+     row  27 26 WRBLK   from diskrom-ram  sp+0 ->ramcode   x4
+     row  27 26 WRBLK   from rom          call p0:x0038    x1
+     row  27 26 WRBLK   from rom          return           x1
+     row  28 1A SETDTA  from diskrom-code call p0:other    x1
+     row  28 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  28 1A SETDTA  from diskrom-code return           x2
+     row  28 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  28 1A SETDTA  from rom          return           x1
+     row  29 22 WRRND   from bios-ram     return ->ramcode x14
+     row  29 22 WRRND   from diskrom-code call p0:other    x4
+     row  29 22 WRRND   from diskrom-code call p0:x001C    x13
+     row  29 22 WRRND   from diskrom-code call p0:x0024    x4
+     row  29 22 WRRND   from diskrom-code return           x2
+     row  29 22 WRRND   from diskrom-ram  sp+0 ->ramcode   x4
+     row  29 22 WRRND   from rom          call p0:x001C    x1
+     row  29 22 WRRND   from rom          call p0:x0038    x12
+     row  29 22 WRRND   from rom          return           x1
+     row  29 22 WRRND   from rom          sp-4 p0:x0038    x1
+     row  30 28 WRZER   from bios-ram     return ->ramcode x1
+     row  30 28 WRZER   from diskrom-code call p0:other    x3
+     row  30 28 WRZER   from diskrom-code call p0:x001C    x1
+     row  30 28 WRZER   from diskrom-code call p0:x0024    x6
+     row  30 28 WRZER   from diskrom-code return           x3
+     row  30 28 WRZER   from diskrom-ram  sp+0 ->ramcode   x6
+     row  30 28 WRZER   from rom          return           x1
+     row  31 10 FCLOSE  from bios-ram     return ->ramcode x22
+     row  31 10 FCLOSE  from diskrom-code call p0:other    x11
+     row  31 10 FCLOSE  from diskrom-code call p0:x001C    x17
+     row  31 10 FCLOSE  from diskrom-code call p0:x0024    x2
+     row  31 10 FCLOSE  from diskrom-code return           x2
+     row  31 10 FCLOSE  from diskrom-ram  sp+0 ->ramcode   x2
+     row  31 10 FCLOSE  from rom          call p0:x001C    x5
+     row  31 10 FCLOSE  from rom          call p0:x0038    x12
+     row  31 10 FCLOSE  from rom          return           x1
+     row  31 10 FCLOSE  from rom          sp-4 p0:x0038    x5
+     row  32 17 FREN    from bios-ram     return ->ramcode x25
+     row  32 17 FREN    from diskrom-code call p0:other    x27
+     row  32 17 FREN    from diskrom-code call p0:x001C    x12
+     row  32 17 FREN    from diskrom-code call p0:x0024    x2
+     row  32 17 FREN    from diskrom-code return           x2
+     row  32 17 FREN    from diskrom-ram  sp+0 ->ramcode   x2
+     row  32 17 FREN    from rom          call p0:x001C    x13
+     row  32 17 FREN    from rom          return           x1
+     row  32 17 FREN    from rom          sp-4 p0:x0038    x12
+     row  33 13 FDEL    from bios-ram     return ->ramcode x20
+     row  33 13 FDEL    from diskrom-code call p0:other    x19
+     row  33 13 FDEL    from diskrom-code call p0:x001C    x11
+     row  33 13 FDEL    from diskrom-code call p0:x0024    x2
+     row  33 13 FDEL    from diskrom-code return           x3
+     row  33 13 FDEL    from diskrom-ram  sp+0 ->ramcode   x2
+     row  33 13 FDEL    from rom          call p0:x001C    x9
+     row  33 13 FDEL    from rom          call p0:x0038    x1
+     row  33 13 FDEL    from rom          return           x1
+     row  33 13 FDEL    from rom          sp-4 p0:x0038    x9
+     row  34 1A SETDTA  from diskrom-code call p0:other    x1
+     row  34 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  34 1A SETDTA  from diskrom-code return           x2
+     row  34 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  34 1A SETDTA  from rom          return           x1
+     row  35 2F RDABS   from bios-ram     return ->ramcode x2
+     row  35 2F RDABS   from diskrom-code call p0:other    x3
+     row  35 2F RDABS   from diskrom-code call p0:x001C    x1
+     row  35 2F RDABS   from diskrom-code call p0:x0024    x2
+     row  35 2F RDABS   from diskrom-code return           x2
+     row  35 2F RDABS   from diskrom-ram  sp+0 ->ramcode   x2
+     row  35 2F RDABS   from rom          call p0:x001C    x1
+     row  35 2F RDABS   from rom          return           x1
+     row  35 2F RDABS   from rom          sp-4 p0:x0038    x1
+     row  36 30 WRABS   from bios-ram     return ->ramcode x2
+     row  36 30 WRABS   from diskrom-code call p0:other    x3
+     row  36 30 WRABS   from diskrom-code call p0:x001C    x1
+     row  36 30 WRABS   from diskrom-code call p0:x0024    x2
+     row  36 30 WRABS   from diskrom-code return           x2
+     row  36 30 WRABS   from diskrom-ram  sp+0 ->ramcode   x2
+     row  36 30 WRABS   from rom          call p0:x001C    x1
+     row  36 30 WRABS   from rom          return           x1
+     row  36 30 WRABS   from rom          sp-4 p0:x0038    x1
+     row  37 1A SETDTA  from diskrom-code call p0:other    x1
+     row  37 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  37 1A SETDTA  from diskrom-code return           x2
+     row  37 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  37 1A SETDTA  from rom          return           x1
+     row  38 2B SDATE   from diskrom-code call p0:other    x1
+     row  38 2B SDATE   from diskrom-code call p0:x0024    x2
+     row  38 2B SDATE   from diskrom-code return           x2
+     row  38 2B SDATE   from diskrom-ram  sp+0 ->ramcode   x2
+     row  38 2B SDATE   from rom          return           x1
+     row  39 2D STIME   from diskrom-code call p0:other    x1
+     row  39 2D STIME   from diskrom-code call p0:x0024    x2
+     row  39 2D STIME   from diskrom-code return           x2
+     row  39 2D STIME   from diskrom-ram  sp+0 ->ramcode   x2
+     row  39 2D STIME   from rom          return           x1
+     row  40 0D DSKRST  from bios-ram     return ->ramcode x1
+     row  40 0D DSKRST  from diskrom-code call p0:other    x1
+     row  40 0D DSKRST  from diskrom-code call p0:x001C    x1
+     row  40 0D DSKRST  from diskrom-code call p0:x0024    x2
+     row  40 0D DSKRST  from diskrom-code return           x2
+     row  40 0D DSKRST  from diskrom-ram  sp+0 ->ramcode   x2
+     row  40 0D DSKRST  from rom          call p0:x0038    x1
+     row  40 0D DSKRST  from rom          return           x1
+     row 255 ?          from bios-ram     return ->ramcode x2
+     row 255 ?          from diskrom-code call p0:other    x1
+     row 255 ?          from diskrom-code call p0:x001C    x2
+     row 255 ?          from diskrom-code call p0:x0024    x2
+     row 255 ?          from diskrom-code return           x4
+     row 255 ?          from diskrom-ram  sp+0 ->ramcode   x2
+     row 255 ?          from rom          return           x1
+
+===== M2
+   OPEN 14.058314953436819 tpatop=D606
+   DONE
+   row  0 0C VERSION kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$41EF(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=EF0C DE=0000 HL=0000 IX=01F7 IY=DA40
+          page0->$DE96: AF=8F44 BC=EF0C DE=0000 HL=4000 IX=01F7 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=01F7 IY=DA40
+          kernel-by-RET->$41EF: AF=0044 BC=EF0C DE=0000 HL=0000 IX=01F7 IY=DA40
+          kernel->$F36B: AF=2244 BC=000C DE=0000 HL=0000 IX=01F7 IY=DA40
+   row  1 19 CURDRV  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$50C4(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=C419 DE=0000 HL=0000 IX=0201 IY=DA40
+          page0->$DE96: AF=8F44 BC=C419 DE=0000 HL=4000 IX=0201 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0201 IY=DA40
+          kernel-by-RET->$50C4: AF=0044 BC=C419 DE=0000 HL=0000 IX=0201 IY=DA40
+          kernel->$F36B: AF=0044 BC=C419 DE=0000 HL=0000 IX=0201 IY=DA40
+   row  2 18 LOGIN   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$504E(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=4E18 DE=0000 HL=0000 IX=020B IY=DA40
+          page0->$DE96: AF=8F44 BC=4E18 DE=0000 HL=4000 IX=020B IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=020B IY=DA40
+          kernel-by-RET->$504E: AF=0044 BC=4E18 DE=0000 HL=0000 IX=020B IY=DA40
+          kernel->$F36B: AF=0344 BC=0018 DE=0000 HL=0000 IX=020B IY=DA40
+   row  3 0E SELDSK  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$50D5(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=D50E DE=0000 HL=0000 IX=0215 IY=DA40
+          page0->$DE96: AF=8F44 BC=D50E DE=0000 HL=4000 IX=0215 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0215 IY=DA40
+          kernel-by-RET->$50D5: AF=0044 BC=D50E DE=0000 HL=0000 IX=0215 IY=DA40
+          kernel->$F36B: AF=0202 BC=D50E DE=0000 HL=F247 IX=0215 IY=DA40
+   row  4 1A SETDTA  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=021F IY=DA40
+          page0->$DE96: AF=8F44 BC=581A DE=0080 HL=4000 IX=021F IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=021F IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=021F IY=DA40
+          kernel->$F36B: AF=0044 BC=581A DE=0080 HL=0000 IX=021F IY=DA40
+   row  5 2A GDATE   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$553C(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=3C2A DE=0000 HL=0000 IX=0229 IY=DA40
+          page0->$DE96: AF=8F44 BC=3C2A DE=0000 HL=4000 IX=0229 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0229 IY=DA40
+          kernel-by-RET->$553C: AF=0044 BC=3C2A DE=0000 HL=0000 IX=0229 IY=DA40
+          kernel->$F36B: AF=0144 BC=072D DE=0C0E HL=07EA IX=0229 IY=DA40
+   row  6 2C GTIME   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$55DB(3-3)x1  page0->$DDA9(3-2)x1  page0->$DE4F(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=DB2C DE=0000 HL=0000 IX=0233 IY=DA40
+          page0->$DE96: AF=8F44 BC=DB2C DE=0000 HL=4000 IX=0233 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0233 IY=DA40
+          kernel-by-RET->$55DB: AF=0044 BC=DB2C DE=0000 HL=0000 IX=0233 IY=DA40
+          page0->$DDA9: AF=1780 BC=0EF8 DE=0007 HL=0001 IX=0233 IY=DA40
+          page0->$DE4F: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=0038 IY=0000
+          kernel->$F36B: AF=0044 BC=072D DE=3700 HL=072D IX=0233 IY=DA40
+   row  7 2E VERIFY  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$55FF(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=FF2E DE=0000 HL=0000 IX=023D IY=DA40
+          page0->$DE96: AF=8F44 BC=FF2E DE=0000 HL=4000 IX=023D IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=023D IY=DA40
+          kernel-by-RET->$55FF: AF=0044 BC=FF2E DE=0000 HL=0000 IX=023D IY=DA40
+          kernel->$F36B: AF=0044 BC=FF2E DE=0000 HL=0000 IX=023D IY=DA40
+   row  8 0B CONST   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$543C(3-3)x1  page0->$DE4F(3-2)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=3C0B DE=0000 HL=0000 IX=0247 IY=DA40
+          page0->$DE96: AF=8F44 BC=3C0B DE=0000 HL=4000 IX=0247 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0247 IY=DA40
+          kernel-by-RET->$543C: AF=0044 BC=3C0B DE=0000 HL=0000 IX=0247 IY=DA40
+          page0->$DE4F: AF=0044 BC=3C0B DE=0000 HL=0000 IX=00B7 IY=0000
+          kernel->$F36B: AF=0042 BC=3C0B DE=0000 HL=0000 IX=0247 IY=DA40
+   row  9 02 CONOUT  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$53A7(3-3)x1  page0->$DE4F(3-2)x3  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  bios-ram->$00A2(0-X)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=A702 DE=004D HL=0000 IX=0251 IY=DA40
+          page0->$DE96: AF=8F44 BC=A702 DE=004D HL=4000 IX=0251 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0251 IY=DA40
+          kernel-by-RET->$53A7: AF=0044 BC=A702 DE=004D HL=0000 IX=0251 IY=DA40
+          page0->$DE4F: AF=4D00 BC=4D02 DE=004D HL=0000 IX=00B7 IY=0000
+          kernel->$F36B: AF=4D44 BC=A702 DE=004D HL=0000 IX=0251 IY=DA40
+   row 10 09 STROUT  kernel->$F368(3-2)x1  page0->$DE96(3-2)x10  page0-by-RET->$DF07(3-2)x10  kernel-by-RET->$F1C9(3-2)x1  diskrom-ram->$53A8(3-3)x3  page0->$DE4F(3-2)x10  bios-ram->$00B7(0-X)x3  bios-ram->$009C(0-X)x3  bios-ram->$00A2(0-X)x3  kernel->$F36B(3-2)x1  page0->$DDA9(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1
+          kernel->$F368: AF=0044 BC=C909 DE=01F0 HL=0000 IX=025B IY=DA40
+          page0->$DE96: AF=8F44 BC=C909 DE=01F0 HL=4000 IX=025B IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=025B IY=DA40
+          kernel-by-RET->$F1C9: AF=0044 BC=C909 DE=01F0 HL=0000 IX=025B IY=DA40
+          page0->$DE4F: AF=4D00 BC=4D09 DE=01F1 HL=0000 IX=00B7 IY=0000
+          kernel->$F36B: AF=2462 BC=C909 DE=01F4 HL=0000 IX=025B IY=DA40
+          page0->$DDA9: AF=0062 BC=C909 DE=01F4 HL=0000 IX=025B IY=DA40
+   row 11 06 DIRIO   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5454(3-3)x1  page0->$DE4F(3-2)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=5406 DE=00FF HL=0000 IX=0265 IY=DA40
+          page0->$DE96: AF=8F44 BC=5406 DE=00FF HL=4000 IX=0265 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0265 IY=DA40
+          kernel-by-RET->$5454: AF=0044 BC=5406 DE=00FF HL=0000 IX=0265 IY=DA40
+          page0->$DE4F: AF=FF6A BC=5406 DE=00FF HL=0000 IX=00B7 IY=0000
+          kernel->$F36B: AF=0044 BC=5406 DE=00FF HL=0000 IX=0265 IY=DA40
+   row 12 1B ALLOC   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x3  kernel-by-RET->$505D(3-3)x1  page0->$DE4F(3-2)x5  bios-ram->$4013(3-3)x1  page0-by-RET->$DE92(3-2)x1  page0->$DDA9(3-2)x4  bios-ram->$0038(0-X)x4  hooks->$0030(0-X)x4  bios-ram->$7900(3-3)x4  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=5D1B DE=0000 HL=0000 IX=026F IY=DA40
+          page0->$DE96: AF=8F44 BC=5D1B DE=0000 HL=4000 IX=026F IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=026F IY=DA40
+          kernel-by-RET->$505D: AF=0044 BC=5D1B DE=0000 HL=0000 IX=026F IY=DA40
+          page0->$DE4F: AF=0051 BC=00F9 DE=0000 HL=F197 IX=4013 IY=8F22
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          page0->$DDA9: AF=4300 BC=0000 DE=E597 HL=0088 IX=F197 IY=E597
+          kernel->$F36B: AF=0200 BC=0200 DE=02C9 HL=016C IX=F197 IY=E597
+   row 13 11 SFIRST  kernel->$F368(3-2)x1  page0->$DE96(3-2)x4  page0-by-RET->$DF07(3-2)x8  kernel-by-RET->$4FB8(3-3)x1  diskrom-ram->$5604(3-3)x1  page0->$DE4F(3-2)x22  bios-ram->$4013(3-3)x1  page0-by-RET->$DE92(3-2)x4  bios-ram->$4010(3-3)x3  page0->$DDA9(3-2)x18  bios-ram->$0038(0-X)x18  hooks->$0030(0-X)x18  bios-ram->$7900(3-3)x18  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0279 IY=E597
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=0279 IY=E597
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0279 IY=E597
+          kernel-by-RET->$4FB8: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0279 IY=E597
+          page0->$DE4F: AF=0051 BC=00F9 DE=F2BA HL=F197 IX=4013 IY=8F22
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          page0->$DDA9: AF=8001 BC=0100 DE=4009 HL=0000 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0044 BC=2004 DE=000C HL=008F IX=F197 IY=ED17
+   row 14 12 SNEXT   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x4  kernel-by-RET->$5006(3-3)x1  diskrom-ram->$5604(3-3)x1  page0->$DE4F(3-2)x4  bios-ram->$4010(3-3)x2  page0->$DDA9(3-2)x2  bios-ram->$0038(0-X)x2  hooks->$0030(0-X)x3  bios-ram->$7900(3-3)x3  page0-by-RET->$DE92(3-2)x2  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0283 IY=ED17
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=0283 IY=ED17
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0283 IY=ED17
+          kernel-by-RET->$5006: AF=1000 BC=0000 DE=DA40 HL=0000 IX=0283 IY=ED17
+          page0->$DE4F: AF=0054 BC=01F9 DE=000A HL=EB97 IX=4010 IY=8F22
+          page0->$DDA9: AF=0042 BC=0000 DE=410A HL=EB97 IX=F1C1 IY=0314
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          kernel->$F36B: AF=FF45 BC=0004 DE=0020 HL=EBB7 IX=F197 IY=ED17
+   row 15 0F FOPEN   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x6  kernel-by-RET->$4462(3-3)x1  diskrom-ram->$5604(3-3)x1  page0->$DE4F(3-2)x7  bios-ram->$4013(3-3)x1  page0-by-RET->$DE92(3-2)x4  bios-ram->$4010(3-3)x3  page0->$DDA9(3-2)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x4  bios-ram->$7900(3-3)x4  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=028D IY=ED17
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=028D IY=ED17
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=028D IY=ED17
+          kernel-by-RET->$4462: AF=2100 BC=0000 DE=DA40 HL=0000 IX=028D IY=ED17
+          page0->$DE4F: AF=0051 BC=00F9 DE=F2BA HL=F197 IX=4013 IY=8F22
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          page0->$DDA9: AF=0042 BC=0000 DE=400A HL=EB97 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0044 BC=FFFA DE=DA5F HL=ED2F IX=F197 IY=ED17
+   row 16 14 RDSEQ   kernel->$F368(3-2)x1  page0->$DE96(3-2)x4  page0-by-RET->$DF07(3-2)x5  kernel-by-RET->$4775(3-3)x1  page0->$DE4F(3-2)x16  bios-ram->$4010(3-3)x1  page0->$DDA9(3-2)x15  bios-ram->$0038(0-X)x15  hooks->$0030(0-X)x15  bios-ram->$7900(3-3)x15  page0-by-RET->$DE92(3-2)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2220 BC=0000 DE=DA40 HL=0000 IX=0297 IY=ED17
+          page0->$DE96: AF=8F20 BC=0000 DE=DA40 HL=4000 IX=0297 IY=ED17
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0297 IY=ED17
+          kernel-by-RET->$4775: AF=2220 BC=0000 DE=DA40 HL=0000 IX=0297 IY=ED17
+          page0->$DE4F: AF=0054 BC=01F9 DE=02AC HL=ED97 IX=4010 IY=8F22
+          page0->$DDA9: AF=0181 BC=0126 DE=4009 HL=0026 IX=F1C1 IY=0314
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0044 BC=0001 DE=0000 HL=0002 IX=F197 IY=DA40
+   row 17 23 FSIZE   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x6  kernel-by-RET->$501E(3-3)x1  diskrom-ram->$5604(3-3)x1  page0->$DE4F(3-2)x21  bios-ram->$4013(3-3)x1  page0-by-RET->$DE92(3-2)x4  bios-ram->$4010(3-3)x3  page0->$DDA9(3-2)x17  bios-ram->$0038(0-X)x17  hooks->$0030(0-X)x17  bios-ram->$7900(3-3)x17  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02A1 IY=DA40
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=02A1 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=02A1 IY=DA40
+          kernel-by-RET->$501E: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02A1 IY=DA40
+          page0->$DE4F: AF=0051 BC=00F9 DE=F2BA HL=F197 IX=4013 IY=8F22
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          page0->$DDA9: AF=0101 BC=0100 DE=4009 HL=0000 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0044 BC=0004 DE=DA00 HL=ED17 IX=DA40 IY=ED17
+   row 18 24 SETRND  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$50C8(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02AB IY=ED17
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=02AB IY=ED17
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=02AB IY=ED17
+          kernel-by-RET->$50C8: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02AB IY=ED17
+          kernel->$F36B: AF=2500 BC=0001 DE=0000 HL=0001 IX=02AB IY=DA40
+   row 19 21 RDRND   kernel->$F368(3-2)x1  page0->$DE96(3-2)x4  page0-by-RET->$DF07(3-2)x4  kernel-by-RET->$4788(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02B5 IY=DA40
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=02B5 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=02B5 IY=DA40
+          kernel-by-RET->$4788: AF=2500 BC=0000 DE=DA40 HL=0000 IX=02B5 IY=DA40
+          kernel->$F36B: AF=0044 BC=0001 DE=0000 HL=0002 IX=F197 IY=DA40
+   row 20 1A SETDTA  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=581A DE=B100 HL=0000 IX=02BF IY=DA40
+          page0->$DE96: AF=8F44 BC=581A DE=B100 HL=4000 IX=02BF IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=02BF IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=B100 HL=0000 IX=02BF IY=DA40
+          kernel->$F36B: AF=0044 BC=581A DE=B100 HL=0000 IX=02BF IY=DA40
+   row 21 27 RDBLK   kernel->$F368(3-2)x1  page0->$DE96(3-2)x4  page0-by-RET->$DF07(3-2)x4  kernel-by-RET->$47B2(3-3)x1  page0->$DDA9(3-2)x1  page0->$DE4F(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2620 BC=0000 DE=DA40 HL=0003 IX=02C9 IY=DA40
+          page0->$DE96: AF=8F20 BC=0000 DE=DA40 HL=4003 IX=02C9 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=02C9 IY=DA40
+          kernel-by-RET->$47B2: AF=2620 BC=0000 DE=DA40 HL=0003 IX=02C9 IY=DA40
+          page0->$DDA9: AF=01BB BC=1080 DE=0200 HL=FE00 IX=F197 IY=DA40
+          page0->$DE4F: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=0038 IY=0000
+          kernel->$F36B: AF=0042 BC=0003 DE=0000 HL=0003 IX=F197 IY=DA40
+   row 22 1A SETDTA  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=02D3 IY=DA40
+          page0->$DE96: AF=8F44 BC=581A DE=0080 HL=4000 IX=02D3 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=02D3 IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=02D3 IY=DA40
+          kernel->$F36B: AF=0044 BC=581A DE=0080 HL=0000 IX=02D3 IY=DA40
+   row 23 10 FCLOSE  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$456F(3-3)x1  diskrom-ram->$5604(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02DD IY=DA40
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=02DD IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=02DD IY=DA40
+          kernel-by-RET->$456F: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02DD IY=DA40
+          kernel->$F36B: AF=0010 BC=0300 DE=F2C4 HL=DA4C IX=02DD IY=DA40
+   row 24 16 FMAKE   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x10  kernel-by-RET->$461D(3-3)x1  diskrom-ram->$5604(3-3)x1  page0->$DE4F(3-2)x15  bios-ram->$4013(3-3)x1  page0-by-RET->$DE92(3-2)x8  bios-ram->$4010(3-3)x7  page0->$DDA9(3-2)x7  bios-ram->$0038(0-X)x7  hooks->$0030(0-X)x7  bios-ram->$7900(3-3)x7  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02E7 IY=DA40
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=02E7 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=02E7 IY=DA40
+          kernel-by-RET->$461D: AF=2100 BC=0000 DE=DA40 HL=0000 IX=02E7 IY=DA40
+          page0->$DE4F: AF=0051 BC=00F9 DE=F2BA HL=F197 IX=4013 IY=8F22
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          page0->$DDA9: AF=0042 BC=0000 DE=400A HL=EB97 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0044 BC=FFFA DE=DA5F HL=ED6F IX=F197 IY=ED57
+   row 25 15 WRSEQ   kernel->$F368(3-2)x1  page0->$DE96(3-2)x4  page0-by-RET->$DF07(3-2)x4  kernel-by-RET->$477D(3-3)x1  page0->$DDA9(3-2)x3  page0->$DE4F(3-2)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$7900(3-3)x3  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2220 BC=0000 DE=DA40 HL=0000 IX=02F1 IY=ED57
+          page0->$DE96: AF=8F20 BC=0000 DE=DA40 HL=4000 IX=02F1 IY=ED57
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=02F1 IY=ED57
+          kernel-by-RET->$477D: AF=2220 BC=0000 DE=DA40 HL=0000 IX=02F1 IY=ED57
+          page0->$DDA9: AF=F044 BC=0001 DE=E597 HL=00C3 IX=F197 IY=DA40
+          page0->$DE4F: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=0038 IY=0000
+          kernel->$F36B: AF=0044 BC=0001 DE=0000 HL=0002 IX=F197 IY=DA40
+   row 26 1A SETDTA  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=581A DE=B100 HL=0000 IX=02FB IY=DA40
+          page0->$DE96: AF=8F44 BC=581A DE=B100 HL=4000 IX=02FB IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=02FB IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=B100 HL=0000 IX=02FB IY=DA40
+          kernel->$F36B: AF=0044 BC=581A DE=B100 HL=0000 IX=02FB IY=DA40
+   row 27 26 WRBLK   kernel->$F368(3-2)x1  page0->$DE96(3-2)x4  page0-by-RET->$DF07(3-2)x4  kernel-by-RET->$47BE(3-3)x1  kernel->$F36B(3-2)x1  page0->$DDA9(3-2)x1  page0->$DE4F(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1
+          kernel->$F368: AF=2620 BC=0000 DE=DA40 HL=0002 IX=0305 IY=DA40
+          page0->$DE96: AF=8F20 BC=0000 DE=DA40 HL=4002 IX=0305 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0305 IY=DA40
+          kernel-by-RET->$47BE: AF=2620 BC=0000 DE=DA40 HL=0002 IX=0305 IY=DA40
+          kernel->$F36B: AF=0042 BC=0002 DE=0000 HL=0002 IX=F197 IY=DA40
+          page0->$DDA9: AF=2542 BC=0002 DE=0000 HL=0002 IX=F197 IY=DA40
+          page0->$DE4F: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=0038 IY=0000
+   row 28 1A SETDTA  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=030F IY=DA40
+          page0->$DE96: AF=8F44 BC=581A DE=0080 HL=4000 IX=030F IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=030F IY=DA40
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=030F IY=DA40
+          kernel->$F36B: AF=0044 BC=581A DE=0080 HL=0000 IX=030F IY=DA40
+   row 29 22 WRRND   kernel->$F368(3-2)x1  page0->$DE96(3-2)x4  page0-by-RET->$DF07(3-2)x5  kernel-by-RET->$4793(3-3)x1  page0->$DE4F(3-2)x16  bios-ram->$4010(3-3)x1  page0->$DDA9(3-2)x15  bios-ram->$0038(0-X)x15  hooks->$0030(0-X)x15  bios-ram->$7900(3-3)x15  page0-by-RET->$DE92(3-2)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0319 IY=DA40
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=0319 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0319 IY=DA40
+          kernel-by-RET->$4793: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0319 IY=DA40
+          page0->$DE4F: AF=0081 BC=01F9 DE=02B0 HL=ED97 IX=4010 IY=8F22
+          page0->$DDA9: AF=8081 BC=0126 DE=4009 HL=0026 IX=F1C1 IY=0314
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0044 BC=0001 DE=0000 HL=000A IX=F197 IY=DA40
+   row 30 28 WRZER   kernel->$F368(3-2)x1  page0->$DE96(3-2)x6  page0-by-RET->$DF07(3-2)x6  kernel-by-RET->$47D1(3-3)x1  page0->$DDA9(3-2)x1  page0->$DE4F(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0323 IY=DA40
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=0323 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0323 IY=DA40
+          kernel-by-RET->$47D1: AF=2500 BC=0000 DE=DA40 HL=0000 IX=0323 IY=DA40
+          page0->$DDA9: AF=0044 BC=0080 DE=0200 HL=0180 IX=F197 IY=DA40
+          page0->$DE4F: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=0038 IY=0000
+          kernel->$F36B: AF=0044 BC=0007 DE=0000 HL=0080 IX=F197 IY=DA40
+   row 31 10 FCLOSE  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x7  kernel-by-RET->$456F(3-3)x1  diskrom-ram->$5604(3-3)x1  page0->$DDA9(3-2)x20  page0->$DE4F(3-2)x25  bios-ram->$0038(0-X)x20  hooks->$0030(0-X)x21  bios-ram->$7900(3-3)x21  bios-ram->$4010(3-3)x5  page0-by-RET->$DE92(3-2)x5  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=032D IY=DA40
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=032D IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=032D IY=DA40
+          kernel-by-RET->$456F: AF=2100 BC=0000 DE=DA40 HL=0000 IX=032D IY=DA40
+          page0->$DDA9: AF=4D2E BC=0008 DE=F2C2 HL=5679 IX=032D IY=DA40
+          page0->$DE4F: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=0038 IY=0000
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0042 BC=0301 DE=0007 HL=E597 IX=F197 IY=DA40
+   row 32 17 FREN    kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x15  kernel-by-RET->$4392(3-3)x1  diskrom-ram->$5604(3-3)x2  page0->$DE4F(3-2)x29  bios-ram->$4013(3-3)x1  page0-by-RET->$DE92(3-2)x13  bios-ram->$4010(3-3)x12  page0->$DDA9(3-2)x16  bios-ram->$0038(0-X)x16  hooks->$0030(0-X)x19  bios-ram->$7900(3-3)x19  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=0337 IY=DA40
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=0337 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0337 IY=DA40
+          kernel-by-RET->$4392: AF=2100 BC=0000 DE=DA40 HL=0000 IX=0337 IY=DA40
+          page0->$DE4F: AF=0051 BC=00F9 DE=F2BA HL=F197 IX=4013 IY=8F22
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          page0->$DDA9: AF=0042 BC=0000 DE=400A HL=EB97 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0044 BC=0004 DE=0020 HL=EBB7 IX=F197 IY=ED62
+   row 33 13 FDEL    kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x11  diskrom-ram->$5604(3-3)x1  page0->$DE4F(3-2)x17  bios-ram->$4013(3-3)x1  page0-by-RET->$DE92(3-2)x9  bios-ram->$4010(3-3)x8  page0->$DDA9(3-2)x8  bios-ram->$0038(0-X)x8  hooks->$0030(0-X)x9  bios-ram->$7900(3-3)x9  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=2100 BC=0000 DE=DA40 HL=0000 IX=0341 IY=ED62
+          page0->$DE96: AF=8F00 BC=0000 DE=DA40 HL=4000 IX=0341 IY=ED62
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0341 IY=ED62
+          page0->$DE4F: AF=0051 BC=00F9 DE=F2BA HL=F197 IX=4013 IY=8F22
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          page0->$DDA9: AF=0042 BC=0000 DE=400A HL=EB97 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0042 BC=0304 DE=0007 HL=E597 IX=F197 IY=ED57
+   row 34 1A SETDTA  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=581A DE=B100 HL=0000 IX=034B IY=ED57
+          page0->$DE96: AF=8F44 BC=581A DE=B100 HL=4000 IX=034B IY=ED57
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=034B IY=ED57
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=B100 HL=0000 IX=034B IY=ED57
+          kernel->$F36B: AF=0044 BC=581A DE=B100 HL=0000 IX=034B IY=ED57
+   row 35 2F RDABS   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x3  kernel-by-RET->$46BA(3-3)x1  page0->$DE4F(3-2)x2  bios-ram->$4010(3-3)x1  page0->$DDA9(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1  page0-by-RET->$DE92(3-2)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=BA2F DE=0001 HL=0100 IX=0355 IY=ED57
+          page0->$DE96: AF=8F44 BC=BA2F DE=0001 HL=4000 IX=0355 IY=ED57
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0355 IY=ED57
+          kernel-by-RET->$46BA: AF=0044 BC=BA2F DE=0001 HL=0100 IX=0355 IY=ED57
+          page0->$DE4F: AF=0054 BC=01F9 DE=0001 HL=B100 IX=4010 IY=8F22
+          page0->$DDA9: AF=0042 BC=0000 DE=400A HL=B100 IX=F1C1 IY=0314
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0042 BC=0001 DE=0001 HL=B100 IX=F197 IY=ED57
+   row 36 30 WRABS   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x3  kernel-by-RET->$4720(3-3)x1  page0->$DE4F(3-2)x2  bios-ram->$4010(3-3)x1  page0->$DDA9(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$7900(3-3)x1  page0-by-RET->$DE92(3-2)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=2030 DE=0001 HL=0100 IX=035F IY=ED57
+          page0->$DE96: AF=8F44 BC=2030 DE=0001 HL=4000 IX=035F IY=ED57
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=035F IY=ED57
+          kernel-by-RET->$4720: AF=0044 BC=2030 DE=0001 HL=0100 IX=035F IY=ED57
+          page0->$DE4F: AF=0001 BC=01F9 DE=0001 HL=B100 IX=4010 IY=8F22
+          page0->$DDA9: AF=0042 BC=0000 DE=400A HL=B100 IX=F1C1 IY=0314
+          page0-by-RET->$DE92: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=F1C1 IY=0314
+          kernel->$F36B: AF=0042 BC=0001 DE=0001 HL=B100 IX=F197 IY=ED57
+   row 37 1A SETDTA  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5058(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=581A DE=0080 HL=0000 IX=0369 IY=ED57
+          page0->$DE96: AF=8F44 BC=581A DE=0080 HL=4000 IX=0369 IY=ED57
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0369 IY=ED57
+          kernel-by-RET->$5058: AF=0044 BC=581A DE=0080 HL=0000 IX=0369 IY=ED57
+          kernel->$F36B: AF=0044 BC=581A DE=0080 HL=0000 IX=0369 IY=ED57
+   row 38 2B SDATE   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5552(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=522B DE=0C1F HL=07CF IX=0373 IY=ED57
+          page0->$DE96: AF=8F44 BC=522B DE=0C1F HL=40CF IX=0373 IY=ED57
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0373 IY=ED57
+          kernel-by-RET->$5552: AF=0044 BC=522B DE=0C1F HL=07CF IX=0373 IY=ED57
+          kernel->$F36B: AF=0044 BC=0413 DE=0007 HL=0005 IX=0373 IY=ED57
+   row 39 2D STIME   kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$55E6(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=E62D DE=3800 HL=0C22 IX=037D IY=ED57
+          page0->$DE96: AF=8F44 BC=E62D DE=3800 HL=4022 IX=037D IY=ED57
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=037D IY=ED57
+          kernel-by-RET->$55E6: AF=0044 BC=E62D DE=3800 HL=0C22 IX=037D IY=ED57
+          kernel->$F36B: AF=0044 BC=0C22 DE=3806 HL=0C00 IX=037D IY=ED57
+   row 40 0D DSKRST  kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$509F(3-3)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=9F0D DE=0000 HL=0000 IX=0387 IY=ED57
+          page0->$DE96: AF=8F44 BC=9F0D DE=0000 HL=4000 IX=0387 IY=ED57
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=0387 IY=ED57
+          kernel-by-RET->$509F: AF=0044 BC=9F0D DE=0000 HL=0000 IX=0387 IY=ED57
+          kernel->$F36B: AF=0042 BC=9F0D DE=F1AC HL=F359 IX=F1AC IY=ED57
+   row 255 ?          kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel->$50A9(3-3)x1  page0->$DDA9(3-2)x3  page0->$DE4F(3-2)x3  bios-ram->$0038(0-X)x3  hooks->$0030(0-X)x3  bios-ram->$7900(3-3)x3  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=FF6A BC=9F0D DE=000A HL=0391 IX=F1AC IY=ED57
+          page0->$DE96: AF=8F6A BC=9F0D DE=000A HL=4091 IX=F1AC IY=ED57
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=F1AC IY=ED57
+          kernel->$50A9: AF=C36A BC=9F0D DE=000A HL=D606 IX=F1AC IY=ED57
+          page0->$DDA9: AF=1108 BC=074D DE=2B75 HL=C4AD IX=F1AC IY=ED57
+          page0->$DE4F: AF=FFAC BC=FFC0 DE=F3AE HL=FCC8 IX=0038 IY=0000
+          kernel->$F36B: AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AC IY=ED57
+   into MSXDOS.SYS's code, and into page 0 (p0: the published entry or other) (row, from, how: count):
+     row   0 0C VERSION from diskrom-code call p0:other    x2
+     row   0 0C VERSION from diskrom-code call p0:x0024    x2
+     row   0 0C VERSION from diskrom-code return           x2
+     row   0 0C VERSION from diskrom-ram  sp+0 ->ramcode   x2
+     row   0 0C VERSION from rom          return           x1
+     row   1 19 CURDRV  from diskrom-code call p0:other    x2
+     row   1 19 CURDRV  from diskrom-code call p0:x0024    x2
+     row   1 19 CURDRV  from diskrom-code return           x2
+     row   1 19 CURDRV  from diskrom-ram  sp+0 ->ramcode   x2
+     row   1 19 CURDRV  from rom          return           x1
+     row   2 18 LOGIN   from diskrom-code call p0:other    x2
+     row   2 18 LOGIN   from diskrom-code call p0:x0024    x2
+     row   2 18 LOGIN   from diskrom-code return           x2
+     row   2 18 LOGIN   from diskrom-ram  sp+0 ->ramcode   x2
+     row   2 18 LOGIN   from rom          return           x1
+     row   3 0E SELDSK  from diskrom-code call p0:other    x2
+     row   3 0E SELDSK  from diskrom-code call p0:x0024    x2
+     row   3 0E SELDSK  from diskrom-code return           x2
+     row   3 0E SELDSK  from diskrom-ram  sp+0 ->ramcode   x2
+     row   3 0E SELDSK  from rom          return           x1
+     row   4 1A SETDTA  from diskrom-code call p0:other    x2
+     row   4 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row   4 1A SETDTA  from diskrom-code return           x2
+     row   4 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row   4 1A SETDTA  from rom          return           x1
+     row   5 2A GDATE   from diskrom-code call p0:other    x2
+     row   5 2A GDATE   from diskrom-code call p0:x0024    x2
+     row   5 2A GDATE   from diskrom-code return           x2
+     row   5 2A GDATE   from diskrom-ram  sp+0 ->ramcode   x2
+     row   5 2A GDATE   from rom          return           x1
+     row   6 2C GTIME   from bios-ram     return ->ramcode x1
+     row   6 2C GTIME   from diskrom-code call p0:other    x2
+     row   6 2C GTIME   from diskrom-code call p0:x001C    x1
+     row   6 2C GTIME   from diskrom-code call p0:x0024    x2
+     row   6 2C GTIME   from diskrom-code return           x2
+     row   6 2C GTIME   from diskrom-ram  sp+0 ->ramcode   x2
+     row   6 2C GTIME   from rom          call p0:x0038    x1
+     row   6 2C GTIME   from rom          return           x1
+     row   7 2E VERIFY  from diskrom-code call p0:other    x2
+     row   7 2E VERIFY  from diskrom-code call p0:x0024    x2
+     row   7 2E VERIFY  from diskrom-code return           x2
+     row   7 2E VERIFY  from diskrom-ram  sp+0 ->ramcode   x2
+     row   7 2E VERIFY  from rom          return           x1
+     row   8 0B CONST   from diskrom-code call p0:other    x2
+     row   8 0B CONST   from diskrom-code call p0:x0024    x2
+     row   8 0B CONST   from diskrom-code return           x2
+     row   8 0B CONST   from diskrom-ram  sp+0 ->ramcode   x2
+     row   8 0B CONST   from rom          call p0:x001C    x2
+     row   8 0B CONST   from rom          return           x1
+     row   9 02 CONOUT  from diskrom-code call p0:other    x2
+     row   9 02 CONOUT  from diskrom-code call p0:x0024    x2
+     row   9 02 CONOUT  from diskrom-code return           x2
+     row   9 02 CONOUT  from diskrom-ram  sp+0 ->ramcode   x2
+     row   9 02 CONOUT  from rom          call p0:x001C    x3
+     row   9 02 CONOUT  from rom          return           x1
+     row  10 09 STROUT  from bios-ram     return ->ramcode x1
+     row  10 09 STROUT  from diskrom-code call p0:other    x10
+     row  10 09 STROUT  from diskrom-code call p0:x001C    x1
+     row  10 09 STROUT  from diskrom-code call p0:x0024    x10
+     row  10 09 STROUT  from diskrom-code return           x3
+     row  10 09 STROUT  from diskrom-ram  return           x1
+     row  10 09 STROUT  from diskrom-ram  sp+0 ->ramcode   x10
+     row  10 09 STROUT  from rom          call p0:x001C    x9
+     row  11 06 DIRIO   from diskrom-code call p0:other    x2
+     row  11 06 DIRIO   from diskrom-code call p0:x0024    x2
+     row  11 06 DIRIO   from diskrom-code return           x2
+     row  11 06 DIRIO   from diskrom-ram  sp+0 ->ramcode   x2
+     row  11 06 DIRIO   from rom          call p0:x001C    x2
+     row  11 06 DIRIO   from rom          return           x1
+     row  12 1B ALLOC   from bios-ram     return ->ramcode x5
+     row  12 1B ALLOC   from diskrom-code call p0:other    x4
+     row  12 1B ALLOC   from diskrom-code call p0:x001C    x4
+     row  12 1B ALLOC   from diskrom-code call p0:x0024    x2
+     row  12 1B ALLOC   from diskrom-code return           x2
+     row  12 1B ALLOC   from diskrom-ram  sp+0 ->ramcode   x2
+     row  12 1B ALLOC   from diskrom-ram  sp+0 p0:x0038    x1
+     row  12 1B ALLOC   from rom          call p0:x001C    x1
+     row  12 1B ALLOC   from rom          call p0:x0038    x2
+     row  12 1B ALLOC   from rom          return           x1
+     row  12 1B ALLOC   from rom          sp+0 p0:x0038    x1
+     row  13 11 SFIRST  from bios-ram     return ->ramcode x22
+     row  13 11 SFIRST  from diskrom-code call p0:other    x12
+     row  13 11 SFIRST  from diskrom-code call p0:x001C    x18
+     row  13 11 SFIRST  from diskrom-code call p0:x0024    x4
+     row  13 11 SFIRST  from diskrom-code return           x2
+     row  13 11 SFIRST  from diskrom-ram  sp+0 ->ramcode   x4
+     row  13 11 SFIRST  from rom          call p0:x001C    x4
+     row  13 11 SFIRST  from rom          call p0:x0038    x15
+     row  13 11 SFIRST  from rom          return           x1
+     row  13 11 SFIRST  from rom          sp-4 p0:x0038    x3
+     row  14 12 SNEXT   from bios-ram     return ->ramcode x4
+     row  14 12 SNEXT   from diskrom-code call p0:other    x6
+     row  14 12 SNEXT   from diskrom-code call p0:x001C    x2
+     row  14 12 SNEXT   from diskrom-code call p0:x0024    x2
+     row  14 12 SNEXT   from diskrom-code return           x2
+     row  14 12 SNEXT   from diskrom-ram  sp+0 ->ramcode   x2
+     row  14 12 SNEXT   from rom          call p0:x001C    x2
+     row  14 12 SNEXT   from rom          return           x1
+     row  14 12 SNEXT   from rom          sp-4 p0:x0038    x2
+     row  15 0F FOPEN   from bios-ram     return ->ramcode x7
+     row  15 0F FOPEN   from diskrom-code call p0:other    x10
+     row  15 0F FOPEN   from diskrom-code call p0:x001C    x3
+     row  15 0F FOPEN   from diskrom-code call p0:x0024    x2
+     row  15 0F FOPEN   from diskrom-code return           x2
+     row  15 0F FOPEN   from diskrom-ram  sp+0 ->ramcode   x2
+     row  15 0F FOPEN   from rom          call p0:x001C    x4
+     row  15 0F FOPEN   from rom          return           x1
+     row  15 0F FOPEN   from rom          sp-4 p0:x0038    x3
+     row  16 14 RDSEQ   from bios-ram     return ->ramcode x16
+     row  16 14 RDSEQ   from diskrom-code call p0:other    x6
+     row  16 14 RDSEQ   from diskrom-code call p0:x001C    x15
+     row  16 14 RDSEQ   from diskrom-code call p0:x0024    x4
+     row  16 14 RDSEQ   from diskrom-code return           x2
+     row  16 14 RDSEQ   from diskrom-ram  sp+0 ->ramcode   x4
+     row  16 14 RDSEQ   from rom          call p0:x001C    x1
+     row  16 14 RDSEQ   from rom          call p0:x0038    x14
+     row  16 14 RDSEQ   from rom          return           x1
+     row  16 14 RDSEQ   from rom          sp-4 p0:x0038    x1
+     row  17 23 FSIZE   from bios-ram     return ->ramcode x21
+     row  17 23 FSIZE   from diskrom-code call p0:other    x10
+     row  17 23 FSIZE   from diskrom-code call p0:x001C    x17
+     row  17 23 FSIZE   from diskrom-code call p0:x0024    x2
+     row  17 23 FSIZE   from diskrom-code return           x2
+     row  17 23 FSIZE   from diskrom-ram  sp+0 ->ramcode   x2
+     row  17 23 FSIZE   from rom          call p0:x001C    x4
+     row  17 23 FSIZE   from rom          call p0:x0038    x14
+     row  17 23 FSIZE   from rom          return           x1
+     row  17 23 FSIZE   from rom          sp-4 p0:x0038    x3
+     row  18 24 SETRND  from diskrom-code call p0:other    x2
+     row  18 24 SETRND  from diskrom-code call p0:x0024    x2
+     row  18 24 SETRND  from diskrom-code return           x2
+     row  18 24 SETRND  from diskrom-ram  sp+0 ->ramcode   x2
+     row  18 24 SETRND  from rom          return           x1
+     row  19 21 RDRND   from diskrom-code call p0:other    x4
+     row  19 21 RDRND   from diskrom-code call p0:x0024    x4
+     row  19 21 RDRND   from diskrom-code return           x2
+     row  19 21 RDRND   from diskrom-ram  sp+0 ->ramcode   x4
+     row  19 21 RDRND   from rom          return           x1
+     row  20 1A SETDTA  from diskrom-code call p0:other    x2
+     row  20 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  20 1A SETDTA  from diskrom-code return           x2
+     row  20 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  20 1A SETDTA  from rom          return           x1
+     row  21 27 RDBLK   from bios-ram     return ->ramcode x1
+     row  21 27 RDBLK   from diskrom-code call p0:other    x4
+     row  21 27 RDBLK   from diskrom-code call p0:x001C    x1
+     row  21 27 RDBLK   from diskrom-code call p0:x0024    x4
+     row  21 27 RDBLK   from diskrom-code return           x2
+     row  21 27 RDBLK   from diskrom-ram  sp+0 ->ramcode   x4
+     row  21 27 RDBLK   from rom          call p0:x0038    x1
+     row  21 27 RDBLK   from rom          return           x1
+     row  22 1A SETDTA  from diskrom-code call p0:other    x2
+     row  22 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  22 1A SETDTA  from diskrom-code return           x2
+     row  22 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  22 1A SETDTA  from rom          return           x1
+     row  23 10 FCLOSE  from diskrom-code call p0:other    x2
+     row  23 10 FCLOSE  from diskrom-code call p0:x0024    x2
+     row  23 10 FCLOSE  from diskrom-code return           x2
+     row  23 10 FCLOSE  from diskrom-ram  sp+0 ->ramcode   x2
+     row  23 10 FCLOSE  from rom          return           x1
+     row  24 16 FMAKE   from bios-ram     return ->ramcode x15
+     row  24 16 FMAKE   from diskrom-code call p0:other    x18
+     row  24 16 FMAKE   from diskrom-code call p0:x001C    x7
+     row  24 16 FMAKE   from diskrom-code call p0:x0024    x2
+     row  24 16 FMAKE   from diskrom-code return           x2
+     row  24 16 FMAKE   from diskrom-ram  sp+0 ->ramcode   x2
+     row  24 16 FMAKE   from rom          call p0:x001C    x8
+     row  24 16 FMAKE   from rom          return           x1
+     row  24 16 FMAKE   from rom          sp-4 p0:x0038    x7
+     row  25 15 WRSEQ   from bios-ram     return ->ramcode x3
+     row  25 15 WRSEQ   from diskrom-code call p0:other    x4
+     row  25 15 WRSEQ   from diskrom-code call p0:x001C    x3
+     row  25 15 WRSEQ   from diskrom-code call p0:x0024    x4
+     row  25 15 WRSEQ   from diskrom-code return           x2
+     row  25 15 WRSEQ   from diskrom-ram  sp+0 ->ramcode   x4
+     row  25 15 WRSEQ   from rom          call p0:x0038    x3
+     row  25 15 WRSEQ   from rom          return           x1
+     row  26 1A SETDTA  from diskrom-code call p0:other    x2
+     row  26 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  26 1A SETDTA  from diskrom-code return           x2
+     row  26 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  26 1A SETDTA  from rom          return           x1
+     row  27 26 WRBLK   from bios-ram     return ->ramcode x1
+     row  27 26 WRBLK   from diskrom-code call p0:other    x4
+     row  27 26 WRBLK   from diskrom-code call p0:x001C    x1
+     row  27 26 WRBLK   from diskrom-code call p0:x0024    x4
+     row  27 26 WRBLK   from diskrom-code return           x3
+     row  27 26 WRBLK   from diskrom-ram  sp+0 ->ramcode   x4
+     row  27 26 WRBLK   from rom          return           x1
+     row  28 1A SETDTA  from diskrom-code call p0:other    x2
+     row  28 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  28 1A SETDTA  from diskrom-code return           x2
+     row  28 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  28 1A SETDTA  from rom          return           x1
+     row  29 22 WRRND   from bios-ram     return ->ramcode x16
+     row  29 22 WRRND   from diskrom-code call p0:other    x6
+     row  29 22 WRRND   from diskrom-code call p0:x001C    x15
+     row  29 22 WRRND   from diskrom-code call p0:x0024    x4
+     row  29 22 WRRND   from diskrom-code return           x2
+     row  29 22 WRRND   from diskrom-ram  sp+0 ->ramcode   x4
+     row  29 22 WRRND   from rom          call p0:x001C    x1
+     row  29 22 WRRND   from rom          call p0:x0038    x14
+     row  29 22 WRRND   from rom          return           x1
+     row  29 22 WRRND   from rom          sp-4 p0:x0038    x1
+     row  30 28 WRZER   from bios-ram     return ->ramcode x1
+     row  30 28 WRZER   from diskrom-code call p0:other    x6
+     row  30 28 WRZER   from diskrom-code call p0:x001C    x1
+     row  30 28 WRZER   from diskrom-code call p0:x0024    x6
+     row  30 28 WRZER   from diskrom-code return           x2
+     row  30 28 WRZER   from diskrom-ram  sp+0 ->ramcode   x6
+     row  30 28 WRZER   from rom          return           x1
+     row  30 28 WRZER   from rom          sp-4 p0:x0038    x1
+     row  31 10 FCLOSE  from bios-ram     return ->ramcode x25
+     row  31 10 FCLOSE  from diskrom-code call p0:other    x12
+     row  31 10 FCLOSE  from diskrom-code call p0:x001C    x20
+     row  31 10 FCLOSE  from diskrom-code call p0:x0024    x2
+     row  31 10 FCLOSE  from diskrom-code return           x2
+     row  31 10 FCLOSE  from diskrom-ram  sp+0 ->ramcode   x2
+     row  31 10 FCLOSE  from rom          call p0:x001C    x5
+     row  31 10 FCLOSE  from rom          call p0:x0038    x15
+     row  31 10 FCLOSE  from rom          return           x1
+     row  31 10 FCLOSE  from rom          sp-4 p0:x0038    x5
+     row  32 17 FREN    from bios-ram     return ->ramcode x29
+     row  32 17 FREN    from diskrom-code call p0:other    x28
+     row  32 17 FREN    from diskrom-code call p0:x001C    x16
+     row  32 17 FREN    from diskrom-code call p0:x0024    x2
+     row  32 17 FREN    from diskrom-code return           x2
+     row  32 17 FREN    from diskrom-ram  sp+0 ->ramcode   x2
+     row  32 17 FREN    from rom          call p0:x001C    x13
+     row  32 17 FREN    from rom          call p0:x0038    x4
+     row  32 17 FREN    from rom          return           x1
+     row  32 17 FREN    from rom          sp-4 p0:x0038    x12
+     row  33 13 FDEL    from bios-ram     return ->ramcode x17
+     row  33 13 FDEL    from diskrom-code call p0:other    x20
+     row  33 13 FDEL    from diskrom-code call p0:x001C    x8
+     row  33 13 FDEL    from diskrom-code call p0:x0024    x2
+     row  33 13 FDEL    from diskrom-code return           x2
+     row  33 13 FDEL    from diskrom-ram  sp+0 ->ramcode   x2
+     row  33 13 FDEL    from rom          call p0:x001C    x9
+     row  33 13 FDEL    from rom          return           x1
+     row  33 13 FDEL    from rom          sp-4 p0:x0038    x8
+     row  34 1A SETDTA  from diskrom-code call p0:other    x2
+     row  34 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  34 1A SETDTA  from diskrom-code return           x2
+     row  34 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  34 1A SETDTA  from rom          return           x1
+     row  35 2F RDABS   from bios-ram     return ->ramcode x2
+     row  35 2F RDABS   from diskrom-code call p0:other    x4
+     row  35 2F RDABS   from diskrom-code call p0:x001C    x1
+     row  35 2F RDABS   from diskrom-code call p0:x0024    x2
+     row  35 2F RDABS   from diskrom-code return           x2
+     row  35 2F RDABS   from diskrom-ram  sp+0 ->ramcode   x2
+     row  35 2F RDABS   from rom          call p0:x001C    x1
+     row  35 2F RDABS   from rom          return           x1
+     row  35 2F RDABS   from rom          sp-4 p0:x0038    x1
+     row  36 30 WRABS   from bios-ram     return ->ramcode x2
+     row  36 30 WRABS   from diskrom-code call p0:other    x4
+     row  36 30 WRABS   from diskrom-code call p0:x001C    x1
+     row  36 30 WRABS   from diskrom-code call p0:x0024    x2
+     row  36 30 WRABS   from diskrom-code return           x2
+     row  36 30 WRABS   from diskrom-ram  sp+0 ->ramcode   x2
+     row  36 30 WRABS   from rom          call p0:x001C    x1
+     row  36 30 WRABS   from rom          return           x1
+     row  36 30 WRABS   from rom          sp-4 p0:x0038    x1
+     row  37 1A SETDTA  from diskrom-code call p0:other    x2
+     row  37 1A SETDTA  from diskrom-code call p0:x0024    x2
+     row  37 1A SETDTA  from diskrom-code return           x2
+     row  37 1A SETDTA  from diskrom-ram  sp+0 ->ramcode   x2
+     row  37 1A SETDTA  from rom          return           x1
+     row  38 2B SDATE   from diskrom-code call p0:other    x2
+     row  38 2B SDATE   from diskrom-code call p0:x0024    x2
+     row  38 2B SDATE   from diskrom-code return           x2
+     row  38 2B SDATE   from diskrom-ram  sp+0 ->ramcode   x2
+     row  38 2B SDATE   from rom          return           x1
+     row  39 2D STIME   from diskrom-code call p0:other    x2
+     row  39 2D STIME   from diskrom-code call p0:x0024    x2
+     row  39 2D STIME   from diskrom-code return           x2
+     row  39 2D STIME   from diskrom-ram  sp+0 ->ramcode   x2
+     row  39 2D STIME   from rom          return           x1
+     row  40 0D DSKRST  from diskrom-code call p0:other    x2
+     row  40 0D DSKRST  from diskrom-code call p0:x0024    x2
+     row  40 0D DSKRST  from diskrom-code return           x2
+     row  40 0D DSKRST  from diskrom-ram  sp+0 ->ramcode   x2
+     row  40 0D DSKRST  from rom          return           x1
+     row 255 ?          from bios-ram     return ->ramcode x3
+     row 255 ?          from diskrom-code call p0:other    x2
+     row 255 ?          from diskrom-code call p0:x001C    x3
+     row 255 ?          from diskrom-code call p0:x0024    x2
+     row 255 ?          from diskrom-code return           x5
+     row 255 ?          from diskrom-ram  sp+0 ->ramcode   x2
+     row 255 ?          from rom          return           x1

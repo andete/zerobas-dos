@@ -1,0 +1,48 @@
+######## ALG 3 (      65 bytes)
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>REG
+   |  R.
+   RET page0 x1
+   IN RB000 x1 AF=0042 BC=0000 DE=359F HL=B000 IX=F1AA IY=DA40 SP=DC00
+   KRD $B000-$B00D $D33D-$D341 $D356 $D3DE-$D3EC $D403-$D427 $D51F-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   |.........p.....h.........p..p..p
+   |..      .......p.....PP ........
+   |...P P......p   .... @...p@@@@@p
+   |..P p p .p.....p. P.............
+   IN 0101 x33 AF=0044 BC=AFC0 DE=3652 HL=A752 IX=F1AA IY=0210 SP=0038
+   IN AFAE x1 AF=BFA8 BC=0100 DE=3652 HL=A752 IX=F1AA IY=0210 SP=003A
+   IN RB000 x1 AF=CAA8 BC=A802 DE=3652 HL=6052 IX=F1AA IY=DA40 SP=DBFE
+   KRD -
+######## ALG 6 (      66 bytes)
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>REG
+   |  .
+   RET page0 x1
+   KRD $B000-$B00D $D33D-$D341 $D356 $D3DE-$D3EC $D403-$D427 $D51F-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        44 files
+   |    372736 bytes free
+   |  A>.
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A
+######## ALG 7 (      66 bytes)
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>REG
+   |  .
+   RET page0 x1
+   KRD $B000-$B00D $D33D-$D341 $D356 $D3DE-$D3EC $D403-$D427 $D51F-$D520 $D523-$D524 $D527-$D52A
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        44 files
+   |    372736 bytes free
+   |  A>.
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D507-$D52A

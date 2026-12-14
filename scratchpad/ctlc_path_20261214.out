@@ -1,0 +1,440 @@
+
+===== CF
+   OPEN 14.592187554563498 tpatop=D606
+   TIMEOUT
+   row  1 ?          kernel->$F368(3-0)x2  page0->$DE9B(3-0)x65  page0-by-RET->$DF0C(3-0)x65  kernel-by-RET->$5445(3-1)x1  page0->$DE54(3-0)x102  bios-ram->$009F(0-X)x2  kernel->$535D(3-1)x1  bios-ram->$00B7(0-X)x32  bios-ram->$009C(0-X)x32  bios-ram->$00A2(0-X)x32  kernel->$F1C9(3-0)x1  diskrom-ram->$53A8(3-1)x30  hooks->$0030(0-X)x6316  bios-ram->$782B(3-1)x6316  page0->$DDAE(3-0)x4  bios-ram->$0038(0-X)x4  kernel->$5445(3-1)x1
+          kernel->$F368: AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F195 IY=DA40
+          page0-by-RET->$DF0C: AF=FF00 BC=FFC0 DE=040C HL=F300 IX=F195 IY=DA40
+          kernel-by-RET->$5445: AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F195 IY=DA40
+          kernel->$535D: AF=0344 BC=4501 DE=D612 HL=D76D IX=F195 IY=DA40
+          kernel->$5445: AF=2462 BC=4501 DE=D970 HL=D76D IX=F195 IY=DA40
+   in order (row 1 and on):
+     XD 1 diskrom-ram 0
+     XP 1 diskrom-code -2 x0024
+     XP 1 diskrom-code -2 other
+     XK 1 diskrom-code 2
+     RD 1 F336
+     RD 1 F337
+     RD 1 DBF6
+     RD 1 DBF7
+     RD 1 FCC0
+     RD 1 FCC1
+     XP 1 rom -2 x001C
+     RD 1 FCAF
+     RD 1 DBDC
+     RD 1 DBDD
+     RD 1 FBCD
+     RD 1 FBEB
+     RD 1 F3DE
+     RD 1 F3FA
+     RD 1 F3FB
+     RD 1 F3F8
+     RD 1 DBDC
+     RD 1 DBDD
+     RD 1 DBDE
+     RD 1 DBDF
+     RD 1 DBE0
+     RD 1 DBE1
+     RD 1 DBE2
+     RD 1 DBE3
+     RD 1 DBE4
+     RD 1 DBE5
+     RD 1 FC9B
+     RD 1 F3FA
+     RD 1 F3FB
+     RD 1 FBF0
+     RD 1 DBE4
+     RD 1 DBE5
+     RD 1 DBE6
+     RD 1 DBE7
+     RD 1 DBE8
+     RD 1 DBE9
+     RD 1 DBEA
+     RD 1 DBEB
+     RD 1 DBEC
+     RD 1 DBED
+     RD 1 DBF2
+     RD 1 DBF3
+     RD 1 DBF4
+     RD 1 DBF5
+     RD 1 DBF6
+     RD 1 DBF7
+     RD 1 DBF8
+     RD 1 DBF9
+     RD 1 F325
+     RD 1 F326
+     XD 1 diskrom-ram 0
+     XP 1 diskrom-code -2 x0024
+     XP 1 diskrom-code -2 other
+     XK 1 diskrom-ram 0
+     XD 1 diskrom-ram 0
+     XP 1 diskrom-code -2 x0024
+     XP 1 diskrom-code -2 other
+     XK 1 diskrom-code 2
+     RD 1 F237
+     RD 1 DBF8
+     RD 1 DBF9
+     RD 1 FCC0
+     RD 1 FCC1
+     XP 1 rom -2 x001C
+     RD 1 DBE8
+     RD 1 DBE9
+     RD 1 DBEE
+     RD 1 DBEF
+     RD 1 DBF0
+     RD 1 DBF1
+     RD 1 DBF2
+     RD 1 DBF3
+     RD 1 F336
+     RD 1 F337
+     RD 1 FCC0
+     RD 1 FCC1
+     XP 1 rom -2 x001C
+     RD 1 FCAF
+     RD 1 DBE0
+     RD 1 DBE1
+     RD 1 FBCD
+     RD 1 FBEB
+     RD 1 F3DE
+     RD 1 F3FA
+     RD 1 F3FB
+     RD 1 F3F8
+     RD 1 DBE0
+     RD 1 DBE1
+     RD 1 DBE2
+     RD 1 DBE3
+     RD 1 DBE4
+     RD 1 DBE5
+     RD 1 DBE6
+     RD 1 DBE7
+     RD 1 DBE8
+     RD 1 DBE9
+     RD 1 DBEE
+     RD 1 DBEF
+     RD 1 DBF0
+     RD 1 DBF1
+     RD 1 DBF2
+     RD 1 DBF3
+     RD 1 DBF4
+     RD 1 DBF5
+     RD 1 DBF6
+     RD 1 DBF7
+     RD 1 FCC0
+     RD 1 FCC1
+     XP 1 rom -2 x001C
+     RD 1 FCAF
+     RD 1 DBE0
+     RD 1 DBE1
+     RD 1 FCA9
+     RD 1 FCAF
+     RD 1 DBDE
+     RD 1 DBDF
+     ... (cut: the list goes on until the timeout)
+   into MSXDOS.SYS's code, and into page 0 (p0: the published entry or other) (row, from, how: count):
+     row   1 ?          from bios-ram     return ->ramcode x4
+     row   1 ?          from diskrom-code call p0:other    x65
+     row   1 ?          from diskrom-code call p0:x001C    x4
+     row   1 ?          from diskrom-code call p0:x0024    x65
+     row   1 ?          from diskrom-code return           x2
+     row   1 ?          from diskrom-ram  return           x1
+     row   1 ?          from diskrom-ram  sp+0             x1
+     row   1 ?          from diskrom-ram  sp+0 ->ramcode   x65
+     row   1 ?          from rom          call p0:x001C    x98
+     row   1 ?          from rom          return           x1
+     row   1 ?          from rom          sp+0 p0:x0038    x4
+
+===== HB
+   OPEN 14.568722840472741 tpatop=D606
+   TIMEOUT
+   row  1 ?          kernel->$F368(3-X)x2  page0->$DE95(3-X)x65  page0-by-RET->$DF06(3-X)x33  kernel-by-RET->$5445(1-0)x1  page0->$DE4E(3-X)x100  bios-ram->$009F(0-X)x2  kernel->$535D(1-0)x1  bios-ram->$00B7(0-X)x32  page0->$DDA8(3-X)x2  bios-ram->$0038(0-X)x2  hooks->$0030(0-X)x5289  bios-ram->$78B7(1-0)x5289  bios-ram->$009C(0-X)x32  bios-ram->$00A2(0-X)x32  kernel->$F1C9(3-X)x1  diskrom-ram->$53A8(1-0)x30  kernel->$5445(1-0)x1
+          kernel->$F368: AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F196 IY=DA40
+          page0->$DE95: AF=8144 BC=4501 DE=0080 HL=40F1 IX=F196 IY=DA40
+          page0-by-RET->$DF06: AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F196 IY=DA40
+          kernel-by-RET->$5445: AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F196 IY=DA40
+          page0->$DE4E: AF=0042 BC=4501 DE=0080 HL=FBF1 IX=009F IY=0000
+          kernel->$535D: AF=0344 BC=4501 DE=D612 HL=D76D IX=F196 IY=DA40
+          page0->$DDA8: AF=1010 BC=5E01 DE=D612 HL=D76D IX=00B7 IY=DA40
+          kernel->$F1C9: AF=0100 BC=4501 DE=D951 HL=D76D IX=F196 IY=DA40
+          kernel->$5445: AF=2462 BC=4501 DE=D970 HL=D76D IX=F196 IY=DA40
+   in order (row 1 and on):
+     XD 1 diskrom-ram 0
+     XP 1 diskrom-code -2 x0024
+     XP 1 diskrom-code -2 other
+     XK 1 diskrom-code 2
+     RD 1 F336
+     RD 1 F337
+     RD 1 DBF6
+     RD 1 DBF7
+     RD 1 FCC0
+     RD 1 FCC1
+     XP 1 rom -2 x001C
+     RD 1 FCAF
+     RD 1 DBDC
+     RD 1 DBDD
+     RD 1 FBCD
+     RD 1 FBEB
+     RD 1 F3DE
+     RD 1 F3FA
+     RD 1 F3FB
+     RD 1 F3F8
+     RD 1 DBDC
+     RD 1 DBDD
+     RD 1 DBDE
+     RD 1 DBDF
+     RD 1 DBE0
+     RD 1 DBE1
+     RD 1 DBE2
+     RD 1 DBE3
+     RD 1 DBE4
+     RD 1 DBE5
+     RD 1 FC9B
+     RD 1 F3FA
+     RD 1 F3FB
+     RD 1 FBF0
+     RD 1 DBE4
+     RD 1 DBE5
+     RD 1 DBE6
+     RD 1 DBE7
+     RD 1 DBE8
+     RD 1 DBE9
+     RD 1 DBEA
+     RD 1 DBEB
+     RD 1 DBEC
+     RD 1 DBED
+     RD 1 DBF2
+     RD 1 DBF3
+     RD 1 DBF4
+     RD 1 DBF5
+     RD 1 DBF6
+     RD 1 DBF7
+     RD 1 DBF8
+     RD 1 DBF9
+     RD 1 F325
+     RD 1 F326
+     XD 1 diskrom-ram 0
+     XP 1 diskrom-code -2 x0024
+     XK 1 diskrom-ram 0
+     XD 1 diskrom-ram 0
+     XP 1 diskrom-code -2 x0024
+     XP 1 diskrom-code -2 other
+     XK 1 diskrom-code 2
+     RD 1 F237
+     RD 1 DBF8
+     RD 1 DBF9
+     RD 1 FCC0
+     RD 1 FCC1
+     XP 1 rom -2 x001C
+     RD 1 DBE8
+     RD 1 DBE9
+     RD 1 DBEE
+     RD 1 DBEF
+     XP 1 rom 0 x0038
+     XP 1 diskrom-code -2 x001C
+     RD 1 DD8A
+     RD 1 DD8B
+     RD 1 FDA0
+     RD 1 DD84
+     RD 1 DD85
+     RD 1 FDA1
+     RD 1 FDA2
+     RD 1 DD84
+     RD 1 DD85
+     RD 1 DD86
+     RD 1 DD87
+     RD 1 DD88
+     RD 1 DD89
+     RD 1 DD8A
+     RD 1 DD8B
+     RD 1 DD88
+     RD 1 DD89
+     RD 1 DD88
+     RD 1 DD89
+     RD 1 DD86
+     RD 1 DD87
+     RD 1 DD86
+     RD 1 DD87
+     RD 1 DD88
+     RD 1 DD89
+     RD 1 DD86
+     RD 1 DD87
+     RD 1 DD86
+     RD 1 DD87
+     RD 1 DD88
+     RD 1 DD89
+     RD 1 DD88
+     RD 1 DD89
+     RD 1 DD80
+     RD 1 DD81
+     RD 1 DD80
+     RD 1 DD81
+     RD 1 DD7E
+     RD 1 DD7F
+     RD 1 DD7E
+     RD 1 DD7F
+     RD 1 DD80
+     RD 1 DD81
+     RD 1 DD78
+     RD 1 DD79
+     RD 1 FCC2
+     RD 1 FCC6
+     ... (cut: the list goes on until the timeout)
+   into MSXDOS.SYS's code, and into page 0 (p0: the published entry or other) (row, from, how: count):
+     row   1 ?          from bios-ram     return ->ramcode x2
+     row   1 ?          from diskrom-code call p0:other    x33
+     row   1 ?          from diskrom-code call p0:x001C    x2
+     row   1 ?          from diskrom-code call p0:x0024    x65
+     row   1 ?          from diskrom-code return           x2
+     row   1 ?          from diskrom-ram  return           x1
+     row   1 ?          from diskrom-ram  sp+0             x1
+     row   1 ?          from diskrom-ram  sp+0 ->ramcode   x65
+     row   1 ?          from rom          call p0:x001C    x98
+     row   1 ?          from rom          return           x1
+     row   1 ?          from rom          sp+0 p0:x0038    x2
+
+===== M2
+   OPEN 13.837043534862671 tpatop=D606
+   TIMEOUT
+   row  1 ?          kernel->$F368(3-2)x2  page0->$DE96(3-2)x65  page0-by-RET->$DF07(3-2)x65  kernel-by-RET->$5445(3-3)x1  page0->$DE4F(3-2)x99  bios-ram->$009F(0-X)x2  kernel->$535D(3-3)x1  bios-ram->$00B7(0-X)x32  bios-ram->$009C(0-X)x32  bios-ram->$00A2(0-X)x32  kernel->$F1C9(3-2)x1  diskrom-ram->$53A8(3-3)x30  page0->$DDA9(3-2)x1  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x5325  bios-ram->$7900(3-3)x5325  kernel->$5445(3-3)x1
+          kernel->$F368: AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F197 IY=DA40
+          page0->$DE96: AF=8F44 BC=4501 DE=0080 HL=40F1 IX=F197 IY=DA40
+          page0-by-RET->$DF07: AF=FFA8 BC=FFC0 DE=0C0C HL=F3AA IX=F197 IY=DA40
+          kernel-by-RET->$5445: AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F197 IY=DA40
+          page0->$DE4F: AF=0042 BC=4501 DE=0080 HL=FBF1 IX=009F IY=0000
+          kernel->$535D: AF=0344 BC=4501 DE=D612 HL=D76D IX=F197 IY=DA40
+          kernel->$F1C9: AF=0100 BC=4501 DE=D951 HL=D76D IX=F197 IY=DA40
+          page0->$DDA9: AF=1010 BC=5401 DE=D954 HL=D76D IX=00B7 IY=DA40
+          kernel->$5445: AF=2462 BC=4501 DE=D970 HL=D76D IX=F197 IY=DA40
+   in order (row 1 and on):
+     XD 1 diskrom-ram 0
+     XP 1 diskrom-code -2 x0024
+     XP 1 diskrom-code -2 other
+     XK 1 diskrom-code 2
+     RD 1 F336
+     RD 1 F337
+     RD 1 DBF6
+     RD 1 DBF7
+     RD 1 FCC0
+     RD 1 FCC1
+     XP 1 rom -2 x001C
+     RD 1 FCAF
+     RD 1 DBDC
+     RD 1 DBDD
+     RD 1 FBCD
+     RD 1 FBEB
+     RD 1 F3DE
+     RD 1 F3FA
+     RD 1 F3FB
+     RD 1 F3F8
+     RD 1 DBDC
+     RD 1 DBDD
+     RD 1 DBDE
+     RD 1 DBDF
+     RD 1 DBE0
+     RD 1 DBE1
+     RD 1 DBE2
+     RD 1 DBE3
+     RD 1 DBE4
+     RD 1 DBE5
+     RD 1 FC9B
+     RD 1 F3FA
+     RD 1 F3FB
+     RD 1 FBF0
+     RD 1 DBE4
+     RD 1 DBE5
+     RD 1 DBE6
+     RD 1 DBE7
+     RD 1 DBE8
+     RD 1 DBE9
+     RD 1 DBEA
+     RD 1 DBEB
+     RD 1 DBEC
+     RD 1 DBED
+     RD 1 DBF2
+     RD 1 DBF3
+     RD 1 DBF4
+     RD 1 DBF5
+     RD 1 DBF6
+     RD 1 DBF7
+     RD 1 DBF8
+     RD 1 DBF9
+     RD 1 F325
+     RD 1 F326
+     XD 1 diskrom-ram 0
+     XP 1 diskrom-code -2 x0024
+     XP 1 diskrom-code -2 other
+     XK 1 diskrom-ram 0
+     XD 1 diskrom-ram 0
+     XP 1 diskrom-code -2 x0024
+     XP 1 diskrom-code -2 other
+     XK 1 diskrom-code 2
+     RD 1 F237
+     RD 1 DBF8
+     RD 1 DBF9
+     RD 1 FCC0
+     RD 1 FCC1
+     XP 1 rom -2 x001C
+     RD 1 DBE8
+     RD 1 DBE9
+     RD 1 DBEE
+     RD 1 DBEF
+     RD 1 DBF0
+     RD 1 DBF1
+     RD 1 DBF2
+     RD 1 DBF3
+     RD 1 F336
+     RD 1 F337
+     RD 1 FCC0
+     RD 1 FCC1
+     XP 1 rom -2 x001C
+     RD 1 FCAF
+     RD 1 DBE0
+     RD 1 DBE1
+     RD 1 FBCD
+     RD 1 FBEB
+     RD 1 F3DE
+     RD 1 F3FA
+     RD 1 F3FB
+     RD 1 F3F8
+     RD 1 DBE0
+     RD 1 DBE1
+     RD 1 DBE2
+     RD 1 DBE3
+     RD 1 DBE4
+     RD 1 DBE5
+     RD 1 DBE6
+     RD 1 DBE7
+     RD 1 DBE8
+     RD 1 DBE9
+     RD 1 DBEE
+     RD 1 DBEF
+     RD 1 DBF0
+     RD 1 DBF1
+     RD 1 DBF2
+     RD 1 DBF3
+     RD 1 DBF4
+     RD 1 DBF5
+     RD 1 DBF6
+     RD 1 DBF7
+     RD 1 FCC0
+     RD 1 FCC1
+     XP 1 rom -2 x001C
+     RD 1 FCAF
+     RD 1 DBE0
+     RD 1 DBE1
+     RD 1 FCA9
+     RD 1 FCAF
+     RD 1 DBDE
+     RD 1 DBDF
+     ... (cut: the list goes on until the timeout)
+   into MSXDOS.SYS's code, and into page 0 (p0: the published entry or other) (row, from, how: count):
+     row   1 ?          from bios-ram     return ->ramcode x1
+     row   1 ?          from diskrom-code call p0:other    x65
+     row   1 ?          from diskrom-code call p0:x001C    x1
+     row   1 ?          from diskrom-code call p0:x0024    x65
+     row   1 ?          from diskrom-code return           x2
+     row   1 ?          from diskrom-ram  return           x1
+     row   1 ?          from diskrom-ram  sp+0             x1
+     row   1 ?          from diskrom-ram  sp+0 ->ramcode   x65
+     row   1 ?          from rom          call p0:x001C    x98
+     row   1 ?          from rom          return           x1
+     row   1 ?          from rom          sp+0 p0:x0038    x1

@@ -42,8 +42,8 @@ SPDX-License-Identifier: BSD-2-Clause
 | `$0100`- | the TPA | |
 | `$D606` | the BDOS entry: a jump table of 3-byte entries starting with the `$0005` target | `($0006)` = `$D606`; a corpus program walks such a table from here (decision 7a: kept) |
 | `$D613`-`$D658` | **fixed cells for COMMAND.COM**: checksum start / length in words / sum (`$D613`-`$D618`), batch running (`$D619`), warm flag (`$D61A`), the batch block with its FCB at `$D62F` | [shell.md](interface/shell.md): Microsoft's COMMAND.COM writes and reads exactly these |
-| the rest of `$D659`-`$DAFF` | the dispatcher, the FCB copy buffer (37 bytes), our variables, the warm-boot / reload code | ours to place |
-| `$DB00`-`$DBFF` | **left free**: presumably COMMAND.COM's stack (entered with SP = `$DC00`; `$DBFE` written at its `$0100` entries, no meaning measured) | [shell.md](interface/shell.md); its depth is to be measured (section 6) |
+| the rest of `$D659`-`$DBFD` | the dispatcher, the FCB copy buffer (37 bytes), our variables, the warm-boot / reload code | ours to place |
+| `$DBFE`-`$DBFF` | **left free**: the one word of COMMAND.COM's stack below the `$DC00` it is entered with (all it writes above the TPA) | [shell.md](interface/shell.md) |
 | `$DC00`-`$DC7F` | spare, still inside the budget | |
 | `$DC80` up | not ours: below the disk ROM's floor (`$4030` returns `$DD08`-`$DD0E`) is slack, then the disk ROM's RAM. `$DC80` is the DE Microsoft's code passes to `$50A9`, presumably its own end; the hard limit is `$4030`'s HL | [rom-surface.md](interface/rom-surface.md) |
 
@@ -65,14 +65,18 @@ SPDX-License-Identifier: BSD-2-Clause
 - **FCB functions:** copy the caller's 37-byte FCB to our buffer, hand the ROM the copy, copy all 37 bytes back
   afterwards (measured: the copy goes back whole, [program-environment.md](interface/program-environment.md)).
 - **FDEL (13h)** through `$F37D` with C = 13h: its de-facto entry was never seen, and `$F37D` answers as `$0005`.
+- **FCB functions** are entered with BC = 0; the ROM does not read A there (measured), so ours need not reproduce
+  Microsoft's per-function A.
 - **Function 00h** and a program's `RET` to `$0000`: the warm boot (3.4).
-- Ctrl-C, Abort / Retry / Ignore and the printer echo come from the disk ROM's routines; the program ends through the
-  warm boot (the path is to be confirmed early, section 6).
+- **Ctrl-C:** the disk ROM jumps to the address in `$F325`-`$F326` with page 1 back to RAM (measured): the start sets
+  it to our warm boot. Abort / Retry / Ignore and the printer echo come from the disk ROM; Abort presumably goes
+  through the handler at `$F323` (to measure, section 6).
 
 ### 3.4 Warm boot
 
-Reset SP; page 1 RAM; reinstall page 0's vectors; sum the words of the area `$D613` / `$D615` register; if the sum
-matches `$D617`, jump to the registered start with HL = that start and SP = `$DC00`; if not, reload COMMAND.COM (3.5)
+Reset SP; page 1 RAM; reinstall page 0's vectors; sum the words of the area `$D613` / `$D615` register; if the whole
+16-bit sum matches `$D617`, enter the registered start (by RET, as Microsoft's does) with HL = that start, DE = the
+sum, BC = 0 and SP = `$DC00`; if not, reload COMMAND.COM (3.5)
 and enter it at `$0100` with BC = HL = its length ([shell.md](interface/shell.md)).
 
 ### 3.5 Reload
@@ -89,9 +93,9 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 - **Resident and transient.** A small resident part at the top of the TPA (below `$D606`) that registers itself in
   `$D613`-`$D618` and is re-entered there after a program; the rest transient, reloaded when a program destroyed it.
   The registered start is ours to choose (Microsoft's MSXDOS.SYS re-enters wherever it is told).
-- **Line input** through BDOS 0Ah, as Microsoft's COMMAND.COM does: the template editing measured at the prompt is the
-  disk ROM's line input working on the previous line in the same buffer (to be confirmed, section 6), so COMMAND.COM
-  keeps one input buffer.
+- **Line input** through BDOS 0Ah, as Microsoft's COMMAND.COM does: BUFIN's template is the caller's own buffer
+  (measured, [program-environment.md](interface/program-environment.md)), so COMMAND.COM keeps one input buffer and
+  gets the template editing for free. (0Ah's de-facto entry is not measured yet: bdosmap does not run it.)
 - **The parser** ([program-environment.md](interface/program-environment.md)): the FCBs at `$005C` / `$006C` and the
   tail at `$0080` by the measured rules (separators, `/` switches, `"`, drive bytes, upper-casing, 8.3 cuts).
 - **Internal commands**, one module each, from their pages ([command/](command/README.md)). The screen-dependent parts
@@ -117,18 +121,19 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 
 ## 6. To measure early in M1 (small, but the code depends on them)
 
-- **How a program's end reaches MSXDOS.SYS** after Ctrl-C or Abort (which vector the disk ROM jumps through).
-- **COMMAND.COM's stack depth** below `$DC00` (how much of `$DB00`-`$DBFF` it uses).
-- **The template buffer:** that BDOS 0Ah keeps the previous line when given the same buffer.
-- **Whether the disk ROM calls MSXDOS.SYS back**: bdosmap shows the ROM running RAM code below `$F100` and returning
-  (ALLOC, FMAKE, WRSEQ, RDSEQ); split its "kernel" class at `$4030`'s HL to see whether that code is ours to provide.
-- **A at the FCB entries:** Microsoft's MSXDOS.SYS enters them with BC = 0 and a per-function A (10h, 21h, ...); what
-  the ROM does with it.
+- **How Abort after a disk error reaches MSXDOS.SYS** (`$F323`, presumably; Ctrl-C is measured: `$F325`).
+- (Measured 2026-12-14: the ROM never calls into MSXDOS.SYS's code, it jumps through `$F325` on Ctrl-C; the ROM does
+  not read A at the FCB entries; the whole word of the checksum is compared and the
+  start is entered by RET with HL = the start; BUFIN's template is the caller's buffer; COMMAND.COM uses one word below
+  `$DC00`.)
+- **The page-0 address the disk ROM's RAM code calls** that is not a published entry ([rom-surface.md](interface/rom-surface.md)):
+  what our page 0 must hold there, if anything -- needs a ruling to name it.
 - **The CF-3300's absolute sectors** ([phase0-f37d.md](phase0-f37d.md) rule 18): with page 1 RAM under our stand-in
-  `$F37D` hangs on them; whether making the start calls (`$4030`, `$50A9`) removes it. Route 1 is what programs that
+  `$F37D` hangs on them; the start calls (`$4030`, `$50A9`) do not remove it (2026-12-03), and the absolute-sector
+  path's crossings are the same as on the other machines (2026-12-14). Transplanting page 0 is refused by the capture
+  library (page 3 only), and naming the non-published page-0 address needs a ruling. Route 1 is what programs that
   call `$F37D` themselves use.
-- **Which bytes of the checksum are compared**, and whether HL on a passing check is the registered start (a block at
-  another start, with a register log).
+
 
 ## 7. Decisions (Joost, 2026-12-14)
 

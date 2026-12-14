@@ -10,6 +10,8 @@
 ; where it re-enters shows: the routine at $B000 prints "R" and spins; any other entry is recorded by the tracer.
 ;   ALG 1: 16-bit sum of the bytes   2: 8-bit sum (high byte 0)   3: 16-bit sum of little-endian words
 ;   ALG 4: XOR of the bytes (high byte 0)   5: the 16-bit sum, negated
+;   ALG 6: the word sum + 1 (only the low byte wrong)   7: the word sum + 100h (only the high byte wrong) -- which
+;   bytes of the sum MSXDOS.SYS compares (review pass 1, 2026-12-14)
 
         include "regshell_v.inc"
 
@@ -24,7 +26,7 @@ start:  ld hl,resblk
         ld hl,RESADR
         ld bc,reslen
         ld de,0
-    if ALG EQ 3
+    if ALG EQ 3 OR ALG EQ 6 OR ALG EQ 7
 wsum:   ld a,(hl)
         add a,e
         ld e,a
@@ -56,6 +58,12 @@ bsum1:  inc hl
         ld a,b
         or c
         jr nz,bsum
+    endif
+    if ALG EQ 6
+        inc de
+    endif
+    if ALG EQ 7
+        inc d
     endif
     if ALG EQ 5
         xor a

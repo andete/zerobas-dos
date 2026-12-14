@@ -84,6 +84,7 @@ the disk ROM. Under MSX-DOS:
 | --- | --- | --- |
 | VERSION (0Ch) | HL = `$0022` (A = 22h, BC = `$000C`; DE = 0 through `$0005`, `$0300` through `$F37D`) | `[P 4]` `[M [cmd_progenv1_20261203.out](../../scratchpad/cmd_progenv1_20261203.out)]` |
 | function 00h | the warm boot: back at `A>` with no banner | `[P 4]` (no run linked `[A]`) |
+| BUFIN (0Ah) | **the template is the caller's own buffer**: called again with the same buffer, COPYALL gives the line typed into it before; a fresh buffer (count 0) gives nothing, also on the first call after COMMAND.COM read `BUFTPL`; COMMAND.COM's template is unchanged afterwards. Whether the length comes from the count byte or the CR is not separated `[A]` | `[M [buftpl_20261214.out](../../scratchpad/buftpl_20261214.out)]` |
 | FCB functions | the ROM works on a copy of the FCB at `$DA40` ([rom-surface.md](rom-surface.md)); **afterwards the caller's FCB is byte for byte what the ROM leaves when it works on the caller's FCB itself** (through `$F37D`), for FOPEN, RDSEQ, SETRND, RDRND, FSIZE, RDBLK, FCLOSE, FMAKE, WRSEQ, WRBLK, FREN, FDEL, in the patterned bytes +13..+36 (+0..+12 and +37 on were not patterned `[A]`). So the copy goes back whole, presumably 37 bytes; a copy-back of only the changed bytes would give the same results `[A]`. SFIRST, SNEXT, WRRND and WRZER not measured `[A]` | `[M [fcbcopy_20261203.out](../../scratchpad/fcbcopy_20261203.out)]` |
 | absolute sectors (2Fh / 30h) | work with the buffer in any page | `[M phase0-f37d rule 7]` |
 
@@ -112,7 +113,7 @@ not compare it `[A]`.
 | situation | what happens | |
 | --- | --- | --- |
 | Ctrl-C at console input | ends the program (system reset) | `[P 4, function 0Ah]` |
-| Ctrl-C at a program's CONIN (01h), BUFIN (0Ah) or input 08h | `^C`, the program ends, back at `A>` | `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out)]` |
+| Ctrl-C at a program's CONIN (01h), BUFIN (0Ah) or input 08h | `^C`, the program ends, back at `A>`. The way back: the disk ROM jumps to the address in `$F325`-`$F326`, which MSXDOS.SYS set ([rom-surface.md](rom-surface.md)) | `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out), [ctlc_path_20261214.out](../../scratchpad/ctlc_path_20261214.out)]` |
 | Ctrl-C at DIRIO (06h, E = FFh) or raw input 07h | returned as 03h; the program goes on | `[M]` |
 | Ctrl-C typed while a program prints with CONOUT (02h) | output stops at once with `^C`; the program ends | `[M]` |
 | Ctrl-C during COMMAND.COM's DIR | `^C`, the listing stops, back at the prompt | `[M]` |

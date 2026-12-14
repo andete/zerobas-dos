@@ -41,7 +41,7 @@ traced (the date prompt, TINY, DIR, CLOBBER, REM, a batch file, BASIC, FORMAT) `
 | --- | --- | --- | --- |
 | `$D613`-`$D614` | start of the checked area; also **where MSXDOS.SYS re-enters** after a passing check (`$C300` for COMMAND.COM 1.08) | `$C400` written: MSXDOS.SYS sums `$C400`-`$D445` instead and, mismatching, reloads | `[M cells]` |
 | `$D615`-`$D616` | length **in words** (`$0823` for 1.08: `$C300`-`$D345`) | a block of ours registered with 7 → 14 bytes read (`$B000`-`$B00D`); `$C400` written: the whole watched TPA is read (wrapping; reads above the top are not watched). **Length 0** (start 0, sum 0, cells X2): the whole TPA is read and COMMAND.COM reloaded -- 0 is not an empty area that passes | `[M regshell_words, cells]` |
-| `$D617`-`$D618` | the **16-bit sum of the little-endian words** | the right sum over our own block (`$359F`): our block runs; a byte sum and three other candidates: rejected (the reload at `$0100` logged for the byte sum; for the others only that our block did not run). Every rejected value differs from `$359F` in both bytes, so "the whole word compared" and "one byte compared" are not separated (`$35A0` / `$369F` would) `[A]` | `[M regshell_words, regshell_words2]` |
+| `$D617`-`$D618` | the **16-bit sum of the little-endian words** | the right sum over our own block (`$359F`): our block runs; a byte sum and three other candidates: rejected (the reload at `$0100` logged for the byte sum; for the others only that our block did not run). **The whole word is compared**: `$35A0` (low byte off) and `$369F` (high byte off) both reload `[M [reg_bytes_20261214.out](../../scratchpad/reg_bytes_20261214.out)]` | `[M regshell_words, regshell_words2]` |
 
 COMMAND.COM writes these three words at its start and again after every reload `[M commandcom]`.
 
@@ -51,7 +51,7 @@ COMMAND.COM writes these three words at its start and again after every reload `
 | --- | --- | --- |
 | a program ends: RET (to the `$0000` left on its stack) or function 00h | control reaches MSXDOS.SYS's warm boot | `[P 1.3]` `[M]` |
 | the check | MSXDOS.SYS sums the registered area (for 1.08 it reads `$C300`-`$D345`) | `[P 1.3]` `[M]` |
-| passing | MSXDOS.SYS enters the registered start with HL = that start, SP = `$DC00` (registers logged for `$C300`; our block at `$B000` ran, without a register log, so "HL = the start" against "HL = `$C300`" is not separated) `[A]` | `[M commandcom, cells3, regshell]` |
+| passing | MSXDOS.SYS enters the registered start **by RET**, with HL = that start, SP = `$DC00` (our block at `$B000`: HL = `$B000`, DE = the sum `$359F`, BC = 0; COMMAND.COM at `$C300`: HL = `$C300`) | `[M commandcom, cells3, [reg_bytes_20261214.out](../../scratchpad/reg_bytes_20261214.out)]` |
 | failing | COMMAND.COM is loaded again and entered at `$0100` with **BC = HL = its length** (`$1980`, 6,528 bytes, a whole number of 128-byte records: "the file's size" and "the bytes read" are not separated `[A]`), SP = `$DC00` | `[M regshell_words2, cells3, cells4]` |
 | other exits | Ctrl-C, Ctrl-STOP, Abort on a disk error, a direct `JP $0000`: not traced; function 00h measured only with COMMAND.COM intact | `[A]` |
 | which drive the reload reads | **the default drive**. With two drives (NMS 8255) and `B>` current, `A:CLOBBER` is followed by "Insert DOS disk in default drive" while B's disk has no COMMAND.COM; once a DOS disk is in B, a key reloads it and `B>` returns `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]`. On a one-drive machine: with `B>` current on a one-drive machine, `A:CLOBBER` (run from A:) is followed by "Insert diskette for drive B:", then the reload and `B>`; `A:TINY`, which leaves COMMAND.COM intact, asks for no disk | `[M [cmd_reload_drive_20261203.out](../../scratchpad/cmd_reload_drive_20261203.out)]` |
@@ -68,7 +68,7 @@ The Handbook's prompt reads "INSERT A DISKETTE"; the wording is free, the keys a
 | `$D61A` | **COMMAND.COM's warm flag**: written non-zero at its first start; when MSXDOS.SYS reloads it (entry at `$0100`) and the cell reads 00h, COMMAND.COM starts as at power-on -- banner, date prompt -- instead of going straight to the prompt. 00h written before TINY: TINY and DIR re-enter normally, the reload after CLOBBER shows "COMMAND version 1.08" and the date prompt; 01h / FFh: no change. Measured on the CF-3300 (no clock) only | read at COMMAND.COM's start and at a reload | `[M [cells4_20261203.out](../../scratchpad/cells4_20261203.out)]` |
 | `$D61B`-`$D658` | the running batch file's state; all of it written when a batch starts; `$D62F`-`$D63B` also written at COMMAND.COM's cold start; `$D63D`-`$D63E` rewritten on every batch line (unnamed) | | `[M cells3]` |
 | `$D62F`-`$D63B` | **the running batch file's FCB**: drive byte 00 + `TEST    BAT` + 00 written there with `$D619` = FFh, then `REM`: a line of TEST.BAT runs (at the position `$D63D`-`$D63E` held). It is not the reload's file name. Another drive byte not tried `[A]` | | `[M cells3]` |
-| `$DBFE`-`$DBFF` | written at COMMAND.COM's entries at `$0100`, not at a warm entry; presumably its stack (it is entered with SP = `$DC00`); no marker was written there, so no meaning is measured `[A]` | | `[M cells3]` |
+| `$DBFE`-`$DBFF` | the only bytes above the TPA COMMAND.COM's own code writes (in every traced phase: start, date, programs, DIR, reload, batch): one word below the `$DC00` it is entered with -- COMMAND.COM needs no more of MSXDOS.SYS's memory for its stack | | `[M cells3, commandcom]` |
 
 Disk-ROM work-area cells COMMAND.COM uses `[M commandcom, cells3]`:
 
@@ -106,8 +106,7 @@ DIR's layout follows the screen width ([DIR.md](../command/DIR.md)), likely read
 - The batch block's layout beyond the FCB; `$D61A` = 00h during a batch file (that run's keys were mistimed) `[A]`.
 - Who sets `$F338` (the disk ROM at its start, from the clock's presence?) and `$D61A` = 00h at power-on (MSXDOS.SYS,
   so our MSXDOS.SYS must clear it) `[A]`; whether AUTOEXEC.BAT also follows `$D61A` `[A]`.
-- Which byte(s) of the sum are compared; HL on a passing check at another start; BC = HL on a reload of a file whose size
-  is not a multiple of 128 `[A]`.
+- BC = HL on a reload of a file whose size is not a multiple of 128 `[A]`.
 - The warm path from Ctrl-C, Ctrl-STOP, Abort and function 00h with a failing check `[A]`.
 - A reload in the middle of a batch file; leaving the "Insert disk with batch file" loop `[A]`.
 - `$D61A` = 00h on a machine with a clock; `$D619` values other than FFh `[A]`.

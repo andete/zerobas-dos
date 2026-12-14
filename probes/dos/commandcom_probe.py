@@ -115,12 +115,17 @@ proc trk {} {
         incr ::out(0038-interrupt) ; set ::outr(0038-interrupt) "" } else {
         set key [format "%%04X-%%s" $pc $k]
         if {![info exists ::out($key)]} { set ::out($key) 0; set ::outr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp] }
-        incr ::out($key) } } elseif {$k eq "tpa" && !$ret} {
+        incr ::out($key) } } elseif {$k eq "tpa" && $ret && $::prevk eq "kernel" && $::retin} {
+      # --ret-in: also the kernel's returns into the TPA, by address (an entry made by RET looks like a return)
+      set key [format R%%04X $pc]
+      if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp] }
+      incr ::in($key) } elseif {$k eq "tpa" && !$ret} {
       set key [format %%04X $pc]
       if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp] }
       incr ::in($key) } }
   set ::prevk $k; set ::prevsp $sp
   return 0 }
+set ::retin %(retin)s
 set ::pokes {%(pokes)s}
 array set ::cmd {%(cmds)s}
 debug set_bp 0x0100 {} at0100
@@ -142,6 +147,10 @@ def ranges(nums):
 
 def main():
     args = sys.argv[1:]
+    retin = 0
+    if "--ret-in" in args:           # also log the kernel's returns into the TPA, by address
+        args.remove("--ret-in")
+        retin = 1
     pokes = []
     while "--poke" in args:          # --poke phase:ADDR=hexbytes (our bytes, written at that phase's start)
         i = args.index("--poke")
@@ -174,7 +183,7 @@ def main():
             fat12_add(img, n, e, data)
         open(dsk, "wb").write(img)
         script = probe_tmp.tmp(f"cc_{key}.tcl")
-        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "pokes": " ".join(pokes),
+        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "pokes": " ".join(pokes),
                                                                             "cmds": " ".join("%s {%s}" % kv for kv in cmds.items())})
         t0 = time.time()
         proc = subprocess.Popen(omsx_preflight.guarded(

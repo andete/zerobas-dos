@@ -42,7 +42,8 @@ proc klass {a} {
   if {$p < 3 && ![ramp $p]} { return rom }
   if {$a < 0x100} { return page0 }
   if {$a < $::top} { return tpa }
-  if {$a < 0xF100} { return kernel }
+  if {$a < $::dfloor} { return kernel }
+  if {$a < 0xF100} { return diskrom-code }
   if {$a < 0xF380} { return diskrom-ram }
   if {$a < 0xF3AE} { return bios-ram }
   if {$a >= 0xFD9A && $a < 0xFFCA} { return hooks }
@@ -58,10 +59,22 @@ proc trk {} {
   set k [klass $pc]
   if {$k ne $::prevk} {
     set row [cap::byte 0xB000]
+    # review pass 1: does the ROM (or its RAM code) ever move into MSXDOS.SYS's code? class and stack direction only --
+    # never the address, which would be a PC inside Microsoft's code
+    if {$k eq "kernel" && $::prevk in {rom diskrom-code diskrom-ram bios-ram}} {
+      say "XK $row $::prevk [expr {$sp - $::prevsp}]" }
+    # and the ROM entering its own RAM code directly (not through page 0): a count, no address (the ROM's internals)
+    if {$k eq "diskrom-code" && $::prevk in {rom diskrom-ram bios-ram}} {
+      say "XD $row $::prevk [expr {$sp - $::prevsp}]" }
+    # the same into page 0: the target only when it is a published entry (the BIOS's restarts and slot routines, $0000,
+    # $0005), else "other"
+    if {$k eq "page0" && $::prevk in {rom diskrom-code diskrom-ram bios-ram}} {
+      if {$pc in {0 5 8 12 16 20 24 28 32 36 40 48 56}} { set t [format x%%04X $pc] } else { set t other }
+      say "XP $row $::prevk [expr {$sp - $::prevsp}] $t" }
     # a ROM calling out pushes a return address: remember that stack depth, so the matching return into the ROM can be
     # told from an entry into it made by RET (MSXDOS.SYS dispatching), which is recorded with its target
     if {$::prevk eq "rom" && $sp == $::prevsp - 2} { lappend ::frames $sp }
-    if {$k in {rom diskrom-ram bios-ram} && $sp == $::prevsp + 2 && ($k eq "rom" || $::prevk in {kernel page0})} {
+    if {$k in {rom diskrom-ram bios-ram diskrom-code} && $sp == $::prevsp + 2 && ($k eq "rom" || $::prevk in {kernel page0})} {
       set i [lsearch -exact $::frames [expr {$sp - 2}]]
       if {$i >= 0} { set ::frames [lreplace $::frames $i end] } elseif {$::prevk in {kernel page0}} {
         say [format "CALL %%s %%s-by-RET %%04X %%s AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X" $row $::prevk $pc \
@@ -70,14 +83,26 @@ proc trk {} {
     # recorded: a call into a ROM from RAM code outside the TPA; and (ruling 2026-12-03, "that hop only") a call from
     # MSXDOS.SYS's code (kernel, page 0) into the ROMs' RAM-resident routines. Never a move into MSXDOS.SYS's own code.
     if {$sp != $::prevsp + 2 && (($k eq "rom" && $::prevk ne "tpa") ||
-                                 ($k in {diskrom-ram bios-ram} && $::prevk in {kernel page0}))} {
+                                 ($k in {diskrom-ram bios-ram diskrom-code} && $::prevk in {kernel page0}))} {
       say [format "CALL %%s %%s %%04X %%s AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X" $row $::prevk $pc \
         [string map {" " "-"} [get_selected_slot [expr {$pc >> 14}]]] [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy]] } }
   set ::prevk $k; set ::prevsp $sp
   return 0 }
+set ::dfloor %(dfloor)s
+proc romrd {} {
+  set pc [reg pc]
+  if {!$::on || [klass $pc] ne "rom"} { return }
+  set a $::wp_last_address
+  if {$a >= 0xF100 || ($a >= $::top && $a < 0xF100)} { say "RD [cap::byte 0xB000] [format %%04X $a]" } }
+if {%(reads)s} { debug set_watchpoint read_mem {0xD000 0xFFFF} {} romrd }
 debug set_bp 0x0100 {} at0100
 after time 120 { say "TIMEOUT"; exit }
 """
+
+
+# the bottom of the disk ROM's RAM under DOS: $4030's answer per machine (rom-surface.md). Below it, from ($0006) up,
+# is MSXDOS.SYS ("kernel"); from it to $F0FF the disk ROM's own RAM code ("diskrom-code").
+DFLOOR = {"CF": "0xDD0E", "HB": "0xDD08", "M2": "0xDD09", "M5": "0xDD09"}
 
 
 def table_functions():
@@ -88,13 +113,19 @@ def table_functions():
 
 
 def main():
-    keys = sys.argv[1:] or ["CF"]
+    args = sys.argv[1:]
+    src = "bdosmap.asm"
+    if "--com" in args:              # another exerciser of ours using the same ROW cell (ctlc.asm)
+        i = args.index("--com")
+        src = args[i + 1]
+        del args[i:i + 2]
+    keys = args or ["CF"]
     com_path = probe_tmp.tmp("BDOSMAP.COM")
-    p = subprocess.run([PASMO, "bdosmap.asm", com_path], cwd=HERE, capture_output=True, text=True, timeout=60)
+    p = subprocess.run([PASMO, src, com_path], cwd=HERE, capture_output=True, text=True, timeout=60)
     if p.returncode:
         raise SystemExit(p.stderr)
     com = open(com_path, "rb").read()
-    funcs = table_functions()
+    funcs = table_functions() if src == "bdosmap.asm" else []
     for key in keys:
         log = probe_tmp.tmp(f"bdosmap_{key}.log")
         dsk = probe_tmp.tmp(f"bdosmap_{key}.dsk")
@@ -106,7 +137,8 @@ def main():
         script = probe_tmp.tmp(f"bdosmap_{key}.tcl")
         open(script, "w").write("set throttle off\n" + DC.tcl_prelude(own=[(0x0100, 0x0103, "BDOSMAP's first bytes"),
                                                                            (0xB000, 0xB001, "BDOSMAP's row cell")])
-                                + TCL % {"log": log, "first": com[:3].hex()})
+                                + TCL % {"log": log, "first": com[:3].hex(), "dfloor": DFLOOR.get(key, "0xF100"),
+                                                        "reads": int(src != "bdosmap.asm")})
         proc = subprocess.Popen(omsx_preflight.guarded(
             [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
                                       "-script", script]),
@@ -119,7 +151,20 @@ def main():
         print(f"\n===== {key}")
         lines = open(log).read().splitlines() if os.path.exists(log) else ["NO LOG"]
         per = collections.OrderedDict()
+        xk = collections.Counter()
         for l in lines:
+            if l.startswith("XP "):
+                _, row, src, d, t = l.split()
+                xk[(int(row), src, {"-2": "call", "2": "return"}.get(d, f"sp{int(d):+d}") + " p0:" + t)] += 1
+                continue
+            if l.startswith("XD "):
+                _, row, src, d = l.split()
+                xk[(int(row), src, {"-2": "call", "2": "return"}.get(d, f"sp{int(d):+d}") + " ->ramcode")] += 1
+                continue
+            if l.startswith("XK "):
+                _, row, src, d = l.split()
+                xk[(int(row), src, {"-2": "call", "2": "return"}.get(d, f"sp{int(d):+d}"))] += 1
+                continue
             if not l.startswith("CALL "):
                 print(f"   {l}")
                 continue
@@ -135,6 +180,16 @@ def main():
             for (s, t, sl), (n, regs) in seen.items():
                 if s.endswith("-by-RET") or (s in ("kernel", "page0") and (sl != "3-0" or t == "F368")):
                     print(f"          {s}->${t}: {regs}")
+        if src != "bdosmap.asm":    # the exerciser's rows in order: moves into page 0 / MSXDOS.SYS, and ROM reads
+            print("   in order (row 1 and on):")
+            for l in lines:
+                if l.split()[:2] in (["XK", "1"], ["XP", "1"], ["XD", "1"], ["RD", "1"], ["XK", "2"], ["XP", "2"]):
+                    print("     " + l)
+        print("   into MSXDOS.SYS's code, and into page 0 (p0: the published entry or other) (row, from, how: count):")
+        for (row, src, how), n in sorted(xk.items()):
+            f = funcs[row] if row < len(funcs) else None
+            name = f"{f:02X} {FUNC.get(f, '?')}" if f is not None else "?"
+            print(f"     row {row:3d} {name:10s} from {src:12s} {how:16s} x{n}")
     return 0
 
 
