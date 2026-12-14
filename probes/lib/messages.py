@@ -41,7 +41,7 @@ CLASSES = [
     ("DIR_FREE", "COMMAND.COM", r"(?P<free>\d+) bytes fr?e?e?", "", "DIR's free bytes on their own line (width 33 or less)"),
     ("RENAME_ERROR", "COMMAND.COM", r"Rename error", "", "REN: the new name exists or the file is missing"),
     ("INVALID_PARAMETER", "COMMAND.COM", r"Invalid parameter", "", "MODE outside 1-40, or no number"),
-    ("BAD_PARAMETER", "COMMAND.COM", r"Bad parameter", "", "FORMAT: a choice not in the ROM's list"),
+    ("BAD_PARAMETER", "the disk ROM (FORMAT, $4025)", r"Bad parameter", "", "FORMAT: a choice not in the ROM's list"),
     ("DEL_ALL", "COMMAND.COM", r"Are you sure \(Y/N\)\?(?P<key>.*)", "Y deletes, N keeps, other keys ask again",
      "DEL *.*"),
     ("PAUSE", "COMMAND.COM", r"Strike a key when ready(?P<key>.*)", "any key; Ctrl-C in a batch: BATCH_TERMINATE",
@@ -49,10 +49,10 @@ CLASSES = [
     ("BATCH_TERMINATE", "COMMAND.COM", r"Terminate batch file \(Y/N\)\?(?P<key>.*)", "Y ends, N goes on, other keys ask "
      "again", "Ctrl-C inside a batch file"),
     ("BREAK", "COMMAND.COM / the BDOS", r"(?P<before>.*?)\^C", "", "Ctrl-C (or CTRL+STOP) taken: the command ends"),
-    ("FORMAT_DRIVE", "COMMAND.COM", r"Drive name\? \(A,B\)(?P<key>.*)", "A or B; other letters ask again; Ctrl-C: "
+    ("FORMAT_DRIVE", "the disk ROM (FORMAT, $4025)", r"Drive name\? \(A,B\)(?P<key>.*)", "A or B; other letters ask again; Ctrl-C: "
      "FORMAT_ABORTED", "FORMAT's first question"),
-    ("FORMAT_DONE", "COMMAND.COM", r"Format complete", "", "FORMAT finished"),
-    ("FORMAT_ABORTED", "COMMAND.COM", r"Aborted", "", "Ctrl-C at one of FORMAT's questions"),
+    ("FORMAT_DONE", "the disk ROM (FORMAT, $4025)", r"Format complete", "", "FORMAT finished"),
+    ("FORMAT_ABORTED", "the disk ROM (FORMAT, $4025)", r"Aborted", "", "Ctrl-C at one of FORMAT's questions"),
     ("FORMAT_CHOICE_ITEM", "the disk ROM", r"\d - .+", "", "the disk ROM's own list of formats (its CHOICE): per ROM"),
     ("FORMAT_CHOICE_PROMPT", "the disk ROM", r"\?(?P<key> ?\d?)", "a digit; Ctrl-C: FORMAT_ABORTED",
      "the list's prompt"),

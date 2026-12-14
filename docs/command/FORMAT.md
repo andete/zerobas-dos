@@ -24,6 +24,12 @@ for a key, formats the disk in that drive and says "Format complete". Ctrl-C at 
 
 Form `[P]`: `FORMAT` (MSX2 Technical Handbook ch.3 2.2).
 
+### Who runs it
+
+COMMAND.COM hands the whole command to the disk ROM: it calls `$F368` (page 1 to the disk ROM) and jumps to **`$4025`**
+in the disk ROM, with HL = `$0100`, and does nothing more; the question, the list, the key, the formatting and the
+messages that follow are the disk ROM's. The same on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 `[M [handover_20261214.out](../../scratchpad/handover_20261214.out)]`.
+
 ### The dialogue
 
 | step | what happens | |
@@ -80,7 +86,7 @@ On the NMS 8255, `FORMAT`, `B`, `2` and a key format the disk in drive B with no
 
 - The CF-3300's choice 4 under openMSX with a 720 KB image: the emulated drive, or the ROM `[A]`.
 - `B` on a one-drive machine (the "insert diskette for drive B" path), a write-protected disk `[A]`.
-- How COMMAND.COM hands the drive to the ROM, and whether the list and the "?" prompt come from the ROM's CHOICE entry
+- (Settled: COMMAND.COM jumps to the disk ROM's `$4025`; the whole dialogue is the ROM's.) Which ROM routines `$4025` uses (CHOICE / DSKFMT, as zerobas measured for `CALL FORMAT`)
   (zerobas measured `CALL FORMAT` driving CHOICE and DSKFMT on the CF-3300) `[A]`.
 
 ## Related

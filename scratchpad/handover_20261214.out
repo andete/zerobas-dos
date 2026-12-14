@@ -1,0 +1,360 @@
+######## BASIC (CF)
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   OUT 0038-interrupt x7 
+   BDOS 02 x12
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+-- PHASE tiny
+   |
+   |
+   |
+   |  color auto  goto  list  run
+   OUT 4022-rom x1 AF=0062 BC=C909 DE=D347 HL=D06E IX=F45E IY=DC5B SP=D529
+   OUT F368-diskrom-ram x1 AF=0062 BC=C909 DE=D347 HL=D06E IX=F45E IY=DC5B SP=D527
+   BDOS 02 x1
+   BDOS 09 x1
+-- PHASE dir
+   |  Ok
+   |  CALL SYSTEM
+   |
+   |  A>.
+   OUT 0038-interrupt x6 
+   OUT 4030-rom x1 AF=0142 BC=0980 DE=0000 HL=F1C9 IX=F195 IY=C0AB SP=8FFE
+   OUT D7B0-kernel x1 AF=F340 BC=0000 DE=DC80 HL=F340 IX=F195 IY=C0AB SP=9000
+   OUT F37D-diskrom-ram x3 AF=F301 BC=000F DE=C0AB HL=F324 IX=7A71 IY=0314 SP=F51D
+   BDOS 02 x4
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+   IN C01E x1 AF=F301 BC=00A0 DE=F368 HL=F323 IX=7A71 IY=0314 SP=DB81
+-- PHASE clobber
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x20 
+   BDOS 02 x1257
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x15 
+   BDOS 02 x1257
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+######## FORMAT (CF)
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   OUT 0038-interrupt x7 
+   BDOS 02 x12
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+   OUT 4025-rom x1 AF=0062 BC=C200 DE=D347 HL=0100 IX=F45F IY=DC5B SP=D527
+   OUT F368-diskrom-ram x1 AF=0062 BC=C200 DE=D347 HL=0100 IX=F45F IY=DC5B SP=D527
+   BDOS 02 x1
+   BDOS 09 x1
+-- PHASE dir
+   |  3 - 1 side, double track
+   |  4 - 2 sides,double track
+   |
+   |  ? .
+-- PHASE clobber
+   |  4 - 2 sides,double track
+   |
+   |  ? 1
+   |  Strike a key when ready
+-- PHASE after
+   |  4 - 2 sides,double track
+   |
+   |  ? 1
+   |  Strike a key when ready
+######## BASIC (HB)
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun  1-01-1984
+   |  Enter new date: .
+   OUT 0038-interrupt x5 
+   BDOS 02 x14
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+-- PHASE date
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |
+   |  A>.
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+-- PHASE tiny
+   |
+   |
+   |
+   |  color  auto   goto   list   run
+   OUT 4022-rom x1 AF=0062 BC=C909 DE=D347 HL=D06E IX=F45E IY=DC5B SP=D529
+   OUT F368-diskrom-ram x1 AF=0062 BC=C909 DE=D347 HL=D06E IX=F45E IY=DC5B SP=D527
+   BDOS 02 x1
+   BDOS 09 x1
+-- PHASE dir
+   |  Ok
+   |  CALL SYSTEM
+   |
+   |  A>.
+   OUT 0038-interrupt x5 
+   OUT 4030-rom x1 AF=0142 BC=0980 DE=0000 HL=F1C9 IX=F196 IY=C0AB SP=8FFE
+   OUT D7B0-kernel x1 AF=F340 BC=0000 DE=DC80 HL=F340 IX=F196 IY=C0AB SP=9000
+   OUT F37D-diskrom-ram x3 AF=F301 BC=000F DE=C0AB HL=F324 IX=7A72 IY=0110 SP=F51D
+   BDOS 02 x4
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F196 IY=DC5B SP=DC00
+   IN C01E x1 AF=F301 BC=00A0 DE=F368 HL=F323 IX=7A72 IY=0110 SP=DB82
+-- PHASE clobber
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x13 
+   BDOS 02 x1624
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+-- PHASE after
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x12 
+   BDOS 02 x1625
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+######## FORMAT (HB)
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun  1-01-1984
+   |  Enter new date: .
+   OUT 0038-interrupt x5 
+   BDOS 02 x14
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+-- PHASE date
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |
+   |  A>.
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+-- PHASE tiny
+   |  Enter new date:
+   |
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+   OUT 4025-rom x1 AF=0062 BC=C200 DE=D347 HL=0100 IX=F45F IY=DC5B SP=D527
+   OUT F368-diskrom-ram x1 AF=0062 BC=C200 DE=D347 HL=0100 IX=F45F IY=DC5B SP=D527
+   BDOS 02 x1
+   BDOS 09 x1
+-- PHASE dir
+   |  1 - Single sided, 9 sectors
+   |  2 - Double sided, 9 sectors
+   |
+   |  ? .
+-- PHASE clobber
+   |  2 - Double sided, 9 sectors
+   |
+   |  ? 1
+   |  Strike a key when ready
+-- PHASE after
+   |  2 - Double sided, 9 sectors
+   |
+   |  ? 1
+   |  Strike a key when ready
+######## BASIC (M2)
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+   OUT 0038-interrupt x5 
+   BDOS 02 x4
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 19 x1
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+   BDOS 02 x3
+   BDOS 0A x1
+   BDOS 19 x1
+-- PHASE tiny
+   |
+   |
+   |
+   |  color  auto   goto   list   run
+   OUT 4022-rom x1 AF=0062 BC=C909 DE=D347 HL=D06E IX=F45E IY=DC5B SP=D529
+   OUT F368-diskrom-ram x1 AF=0062 BC=C909 DE=D347 HL=D06E IX=F45E IY=DC5B SP=D527
+   BDOS 02 x1
+   BDOS 09 x1
+-- PHASE dir
+   |  Ok
+   |  CALL SYSTEM
+   |
+   |  A>.
+   OUT 0038-interrupt x6 
+   OUT 4030-rom x1 AF=0142 BC=0980 DE=0000 HL=F1C9 IX=F197 IY=C0AB SP=8FFE
+   OUT D7B0-kernel x1 AF=F340 BC=0000 DE=DC80 HL=F340 IX=F197 IY=C0AB SP=9000
+   OUT F37D-diskrom-ram x3 AF=F301 BC=000F DE=C0AB HL=F324 IX=7A73 IY=0314 SP=F51D
+   BDOS 02 x4
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F197 IY=DC5B SP=DC00
+   IN C01E x1 AF=F301 BC=00A0 DE=F368 HL=F323 IX=7A73 IY=0314 SP=DB83
+-- PHASE clobber
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x16 
+   BDOS 02 x1624
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+-- PHASE after
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   OUT 0038-interrupt x9 
+   BDOS 02 x1625
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x52
+   BDOS 19 x1
+   BDOS 1A x53
+   BDOS 1B x1
+######## FORMAT (M2)
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+   OUT 0038-interrupt x5 
+   BDOS 02 x4
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 19 x1
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+   BDOS 02 x3
+   BDOS 0A x1
+   BDOS 19 x1
+-- PHASE tiny
+   |
+   |  A>
+   |  A>FORMAT
+   |  Drive name? (A,B) .
+   OUT 4025-rom x1 AF=0062 BC=C200 DE=D347 HL=0100 IX=F45F IY=DC5B SP=D527
+   OUT F368-diskrom-ram x1 AF=0062 BC=C200 DE=D347 HL=0100 IX=F45F IY=DC5B SP=D527
+   BDOS 02 x1
+   BDOS 09 x1
+-- PHASE dir
+   |  Drive name? (A,B) A
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? .
+-- PHASE clobber
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready
+-- PHASE after
+   |  1 - Single Side
+   |  2 - Double Side
+   |  ? 1
+   |  Strike a key when ready

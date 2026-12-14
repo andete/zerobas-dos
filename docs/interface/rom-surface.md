@@ -105,6 +105,22 @@ registers `[M msxstart]`:
 The BIOS's `$0038` / `$0030` are reached by interrupts in between; they lead to each ROM's own timer routine, whose
 address differs per ROM and which Microsoft's code does not call `[M]`.
 
+### Route 2: the calls COMMAND.COM makes for BASIC and FORMAT
+
+COMMAND.COM's own code makes no ROM call except for two commands, the same on the three machines `[M [handover_20261214.out](../../scratchpad/handover_20261214.out)]`:
+
+| command | the call | registers |
+| --- | --- | --- |
+| BASIC | `$F368`, then a jump to **`$4022`** in the disk ROM | HL = `$D06E`, SP = `$D529` |
+| FORMAT | `$F368`, then a jump to **`$4025`** in the disk ROM, which runs the whole dialogue | HL = `$0100` |
+
+BASIC's `CALL SYSTEM` comes back by reloading MSXDOS.SYS, whose start then calls `$4030` first, as at power-on.
+
+**On the sources of the entry names.** DSKIO (`$4010`), DSKCHG (`$4013`), GETDPB (`$4016`), CHOICE (`$4019`) and DSKFMT
+(`$401C`) are named here, as in zerobas, after "MSX2 TH, disk ROM interface"; the public English translation of the
+Handbook (chapters 2-5, appendices 1-6, checked 2026-12-14) does not contain that table, so the source is to be
+confirmed `[A]`. `$4022`, `$4025`, `$402D` and `$4030` appear in no source we have: their behaviour is measured only.
+
 ### Route 2: what each start call does, measured by calling it
 
 Our stand-in MSXDOS.SYS ([startcall.asm](../../probes/dos/startcall.asm) + [startcall_probe.py](../../probes/dos/startcall_probe.py),

@@ -15,6 +15,7 @@ A script is a list of steps, one per argument after --steps (or a file with one 
               drive-B disk (an empty formatted 720 KB image of ours plus FB: files) again, a copy of the DOS disk, or an
               all-zero image to FORMAT; no-ops on a one-drive machine, so one script runs on all references
   FB:NAME.EXT=...   (before boot) a file of ours on the drive-B disk, as F: is for drive A
+--keep-blank PATH keeps the image a D:blank step's FORMAT wrote (e.g. to boot a stand-in from a disk a ROM formatted)
   X:stop      press CTRL+STOP for 0.2 s through the keyboard matrix (row 6 bit 1, row 7 bit 4; MSX TDB): the BIOS's
               break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
   D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy;
@@ -273,6 +274,11 @@ def main():
     args = sys.argv[1:]
     steps, files = [], []
     mode, rfile = None, None
+    keep_blank = None
+    if "--keep-blank" in args:                     # copy the image a D:blank / FORMAT step wrote to PATH (one machine)
+        i = args.index("--keep-blank")
+        keep_blank = args[i + 1]
+        del args[i:i + 2]
     for m in ("--record", "--verify"):
         if m in args:
             i = args.index(m)
@@ -367,6 +373,9 @@ def main():
                 print(f"   {e['name']:12s} {e['size']:6d} date={e['date']:04X} time={e['time']:04X} attr={e['attr']:02X} "
                       f"sha={e['sha256'][:12]}{extra}")
         blank = open(dsk + ".blank", "rb").read()
+        if keep_blank:
+            open(keep_blank, "wb").write(blank)
+            print(f"-- the blank disk image kept as {keep_blank}")
         blank_entries = None
         if "D:blank" in steps:
             try:

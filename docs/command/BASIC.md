@@ -28,13 +28,18 @@ Form `[P]`: `BASIC [<file spec>]` (MSX2 Technical Handbook ch.3 2.2).
 | `BASIC HI` (no extension) | the start screen, then `File not found`: no `.BAS` is added `[M [cmd_open_misc_20261203.out](../../scratchpad/cmd_open_misc_20261203.out)]` | `[M]` |
 | afterwards | DOS works as before (`DIR` lists the disk; our file unchanged) | `[M]` |
 
+**The handover.** COMMAND.COM calls `$F368` (page 1 to the disk ROM) and jumps to **`$4022`** in the disk ROM, with
+HL = `$D06E` (in COMMAND.COM's memory: the file name's place, `[A]`) and SP = `$D529`. **`CALL SYSTEM` reloads
+MSXDOS.SYS**: its start code runs again from `$0100` and makes the same first call as at power-on (`$4030` with
+BC = `$0980`, HL = `$F1C9`), then jumps into its relocated kernel. The same on the three machines `[M [handover_20261214.out](../../scratchpad/handover_20261214.out)]`.
+
 The start screen and the memory figures are the BASIC ROM's and the disk ROM's, not COMMAND.COM's: COMMAND.COM's part
 is to hand over, with the file's name when given `[P]` `[A: how the name is handed over]`.
 
 ## Open
 
-- How COMMAND.COM hands over: what it calls, and how the file name reaches BASIC (contract D/B) `[A]`.
-- Whether `CALL SYSTEM` reloads COMMAND.COM from disk (and with COMMAND.COM missing: "Insert DOS disk"?) `[A]`.
+- How the file name reaches BASIC (HL = `$D06E` at the jump to `$4022`) `[A]`.
+- `CALL SYSTEM` with MSXDOS.SYS or COMMAND.COM missing from the disk `[A]`.
 - A binary (`BSAVE`) file, a drive prefix (that run typed it inside BASIC) `[A]`.
 - The screen mode and width BASIC starts in, and what DOS shows after `CALL SYSTEM` from SCREEN 2 `[A]`.
 

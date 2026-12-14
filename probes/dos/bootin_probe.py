@@ -29,6 +29,7 @@ from absbuf_probe import MACHINES, DOS, OMSX, PASMO, screen_text  # noqa: E402
 from absbridge_probe import replace_file  # noqa: E402
 
 INPLACE = False
+BASE = None                                        # --base PATH: a disk image to put the stand-in on (default: the oracle disk)
 
 MACHINES = dict(MACHINES)                         # ZB, CB: pinned machines (absbuf_probe.MACHINES)
 
@@ -74,8 +75,13 @@ def assemble(pad=6000, order="231"):
 def run(key, binary, syms):
     out = probe_tmp.tmp(f"bootin_{key}.txt")
     dsk = probe_tmp.tmp(f"bootin_{key}.dsk")
-    img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
-    if INPLACE:
+    img = bytearray(open(BASE or DOS, "rb").read())  # a copy: the original is never attached
+    if BASE:                                         # a disk formatted by a ROM: the stand-in is its only file
+        names = {e["name"] for e in DC.disk_contents(bytes(img))["entries"]}
+        if "MSXDOS.SYS" in names:
+            delete_file(img, "MSXDOS.SYS")
+        fat12_add(img, "MSXDOS", "SYS", binary)
+    elif INPLACE:
         replace_file(img, "MSXDOS.SYS", binary)    # its own directory entry and clusters
     else:
         delete_file(img, "MSXDOS.SYS")
@@ -151,6 +157,11 @@ def main():
         del args[i:i + 2]
         if sorted(order) != ["1", "2", "3"]:
             raise SystemExit("--order is a permutation of 123")
+    if "--base" in args:                      # boot from another disk image (e.g. one zerobas's FORMAT wrote)
+        global BASE
+        i = args.index("--base")
+        BASE = args[i + 1]
+        del args[i:i + 2]
     if "--zb" in args:                        # ZB: a machine of our own (probes/dos/zb_machine.py), not the shared one
         i = args.index("--zb")
         MACHINES["ZB"] = ["-machine", args[i + 1]]
