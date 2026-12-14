@@ -61,6 +61,12 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | # | behaviour | state | where / how it closes |
 | --- | --- | --- | --- |
 | X1 | every row above on CF-3300, VG-8020 + HBD-F1, NMS 8250 (and the MSX2 set) | M (every measured row on the CF-3300, VG-8020 + HBD-F1 and NMS 8250; the recorded answers hold all three) | each probe runs on all three |
-| X2 | zerobas's ROM: boots our MSXDOS.SYS | M: it fails on our first call out (bootwatch); in zerobas's inbox | zerobas's side |
+| X2 | zerobas's ROM: boots our MSXDOS.SYS | M: cbios-disk-rom-4 starts our stand-in from a disk it formatted (SP / IX / IY of its own; `$0005` does not return there) and answers `$4030`, `$50A9`, FOPEN ([boot-in.md](interface/boot-in.md), [rom-surface.md](interface/rom-surface.md)); commit 91afb407d failed on our first call out (bootwatch) | zerobas's side |
 | X3 | VG-8020 + NMS 1200: does not boot this oracle disk in openMSX | M | a second oracle disk, if Joost has one |
 | X4 | programs that need more than the published surface | deferred (Joost 2026-12-03: decide later; criteria in spec-plan.md) | D-P0CORPUS |
+
+## Review passes (spec-method §6)
+
+| pass | pages | reviewers | result |
+| --- | --- | --- | --- |
+| 1 (2026-12-14) | [boot-in.md](interface/boot-in.md), [rom-surface.md](interface/rom-surface.md), [program-environment.md](interface/program-environment.md), [shell.md](interface/shell.md) | implementer + test writer each (8) | **not clean**: factual errors fixed (MSXDOS.SYS's own start calls are `$4030`, `$50A9`, FOPEN, RDBLK -- `$5604`, `$4013`, `$4010`, `$402D` are nested inside FOPEN / RDBLK; BC = 0 at the FCB entries; RDRND's entry; STROUT's `$F1C9` on the CF-3300 only; `$D61A` read at start and reload only; COMMAND.COM's BASIC / FORMAT ROM calls; zerobas's boot-in records; citations); rule pairs the cases cannot separate moved to each page's Open list `[A]`. The ones the code depends on are in [build-design.md](build-design.md) section 6, to measure early in M1. The command pages are not yet reviewed. |

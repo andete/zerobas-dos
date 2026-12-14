@@ -5,13 +5,15 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # The program environment — what a .COM program gets (contract C)
 
-> **Spec:** DRAFT 1 (2026-12-03). Published: MSX2 Technical Handbook ch.3 §1.3, §2.4, §4 `[P]`. Measured under
+> **Spec:** DRAFT 1 (2026-12-03), review pass 1 (2026-12-14) applied. Published: MSX2 Technical Handbook ch.3 §1.3, §2.4, §4 `[P]`. Measured under
 > Microsoft's MSXDOS.SYS 1.03 / COMMAND.COM 1.08 on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips
-> NMS 8250, identical on all three apart from IX ([args_20261203.out](../../scratchpad/args_20261203.out) for 25 command
+> NMS 8250, the same on all three except where a row says otherwise ([args_20261203.out](../../scratchpad/args_20261203.out) for 25 command
 > lines, probe [args.asm](../../probes/dos/args.asm) + [args_probe.py](../../probes/dos/args_probe.py);
 > [pg0_20261203.out](../../scratchpad/pg0_20261203.out), probe [pg0.asm](../../probes/dos/pg0.asm); the sessions
 > [session_ctrl_20261203.out](../../scratchpad/session_ctrl_20261203.out),
-> [session_errors_20261203.out](../../scratchpad/session_errors_20261203.out)). The lab notes:
+> [session_errors_20261203.out](../../scratchpad/session_errors_20261203.out); the program-side keys and errors:
+> [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out), probe [progenv.asm](../../probes/dos/progenv.asm),
+> which names the function each mode calls). The lab notes:
 > [phase0-surface.md](../phase0-surface.md) "Contract C".
 
 ## Summary
@@ -32,11 +34,11 @@ function 00h; both return to COMMAND.COM. Page 0 also offers the MSX slot routin
 | `$0005` | the BDOS entry, function in C | `[P 4]` |
 | `($0006)` | the TPA's end; MSXDOS.SYS lies above it. `$D606` on all three machines | `[P 1.3]` `[M]` |
 | `$005C`, `$006C` | the first two parameters as FCBs (drive, name, extension) | `[P 2.4]` `[M]` |
-| `$0080` | the default DMA, and the command tail | `[P 2.4]` `[M]` |
+| `$0080` | the command tail `[M]`; the default DMA `[P 2.4]` (not measured: no probe read a record without SETDTA `[A]`) | |
 | `$0100` | load and call address | `[P 2.4]` `[M]` |
-| registers at entry | AF = `$0044`, BC = `$581A`, DE = `$0080`, HL = `$0000`, IX = a DPB address (per ROM), IY = `$DA40` | `[M]` |
-| SP | `$D529`, with `$0000` on top: a RET goes to the warm boot | `[M]` |
-| interrupts, slots | on; all four pages RAM (page 3's slot) | `[M]` |
+| registers at entry | AF = `$0044`, BC = `$581A`, DE = `$0080`, HL = `$0000`, IX = `$F195` / `$F196` / `$F197` (drive A's DPB address on each ROM, as ALLOC returns it: [rom-surface.md](rom-surface.md)), IY = `$DA40` | `[M]` |
+| SP | `$D529`, with `$0000` on top: a RET goes to the warm boot. (Fixed, or `($0006)` - `$DD`: every machine has `($0006)` = `$D606`, not separated `[A]`) | `[M]` |
+| interrupts, slots | on; port A8h = FFh (slot 3 in all four pages). The secondary-slot column reads 00 (CF-3300: all in 3-0), AAh (NMS 8250: all in 3-2) and 0Fh on the HBD-F1 -- there pages 0-1 in 3-3 and 2-3 in 3-0 if slot 3 is expanded, or RAM contents if it is not (pg0 does not check EXPTBL) `[A]` | `[M]` |
 
 Only the stack's top word and `($0006)` are things a program should rely on; the other registers are what Microsoft's
 pair leaves, recorded so our pair can match them `[M]`.
@@ -45,17 +47,20 @@ pair leaves, recorded so our pair can match them `[M]`.
 
 | item | value | |
 | --- | --- | --- |
-| FCB names | upper-cased, cut to 8.3; `*` fills the rest of the field with `?` | `[M]` |
-| FCB drive byte | 0 none, 1 `A:`, 2 `B:`, FFh a drive that does not exist (`C:` on a one-drive machine, `x:`) | `[M]` |
-| separators between arguments | space, `,`, `;`, `=`, `+`; `/` takes the next character with it (`/SW` gives `W`); `"` ends the parse with both FCBs blank | `[M]` |
-| inside a name | `<`, `>`, `|`, `:` (when not a drive) stay part of it; a second dot ends the extension (`1.2.3` → `1` . `2`) | `[M]` |
+| FCB names | upper-cased, cut to 8.3; `*` fills the rest of the field with `?` (bytes +12..+35 of the parsed FCBs are captured but not reported `[A]`) | `[M]` |
+| FCB drive byte | 0 none, 1 `A:`, 2 `B:` (the second logical drive, also on a one-drive machine), FFh for `C:` and `x:`. "Above the logical drive count", "above B:" and "a lower-case letter is never a drive" are not separated `[A]` | `[M]` |
+| separators between arguments | space, `,`, `;`, `=`, `+`; `/` takes the next character with it (`/SW` gives `W`); `"` as the first argument gives both FCBs blank (a `"` later on not tried `[A]`) | `[M]` |
+| inside a name | `<`, `>`, `|`, `:` (when not a drive) stay part of it; a second dot ends the extension (`1.2.3` → `1` . `2`; it was the last argument, so whether `.3` is skipped or starts the next item is not separated `[A]`) | `[M]` |
 | the tail at `$0080` | a length byte, the text after the command's name exactly as typed (case and spaces kept), then CR | `[M]` |
 | the command's name | `A:ARGS` and ` ARGS` (a leading space) both run ARGS | `[M]` |
-| inside a batch file | `%0`-`%9` are replaced before the parse: `ARGS %1 %2 %0` run as `ARGB one two` gives the tail ` one two ARGB` | `[M]` |
+| inside a batch file | `%0`-`%9` are replaced before the parse: `ARGS %1 %2 %0` run as `ARGB one two` gives the tail ` one two ARGB` (HBD-F1, NMS 8250; on the CF-3300 that row did not run) | `[M]` |
 
 ### Page 0's slot routines
 
-Each called on the program's own memory, the same on the three machines `[M pg0]`:
+Each called on the program's own memory; A, F, the interrupts and port A8h the same on the three machines `[M pg0]`. Every
+call but the last used page 3's own slot on memory already mapped there, so a routine that ignored its slot argument
+would give the same results: switching to another slot is not measured `[A]`. "Off" after the first five may be what
+the called code leaves (ours ends without EI; CHSNS comes back with them on) `[A]`:
 
 | entry | the call | result | interrupts after |
 | --- | --- | --- | --- |
@@ -77,15 +82,16 @@ the disk ROM. Under MSX-DOS:
 
 | item | value | |
 | --- | --- | --- |
-| VERSION (0Ch) | HL = `$0022` | `[P 4]` `[M]` |
-| function 00h | the warm boot: back at `A>` with no banner | `[P 4]` `[M]` |
-| FCB functions | the ROM works on a copy of the FCB at `$DA40` ([rom-surface.md](rom-surface.md)); **afterwards the caller's FCB is byte for byte what the ROM leaves when it works on the caller's FCB itself** (through `$F37D`), for FOPEN, RDSEQ, SETRND, RDRND, FSIZE, RDBLK, FCLOSE, FMAKE, WRSEQ, WRBLK, FREN, FDEL, including +32..+36; the three bytes after +36 are never touched. So the copy goes back whole: 37 bytes | `[M [fcbcopy_20261203.out](../../scratchpad/fcbcopy_20261203.out)]` |
+| VERSION (0Ch) | HL = `$0022` (A = 22h, BC = `$000C`; DE = 0 through `$0005`, `$0300` through `$F37D`) | `[P 4]` `[M [cmd_progenv1_20261203.out](../../scratchpad/cmd_progenv1_20261203.out)]` |
+| function 00h | the warm boot: back at `A>` with no banner | `[P 4]` (no run linked `[A]`) |
+| FCB functions | the ROM works on a copy of the FCB at `$DA40` ([rom-surface.md](rom-surface.md)); **afterwards the caller's FCB is byte for byte what the ROM leaves when it works on the caller's FCB itself** (through `$F37D`), for FOPEN, RDSEQ, SETRND, RDRND, FSIZE, RDBLK, FCLOSE, FMAKE, WRSEQ, WRBLK, FREN, FDEL, in the patterned bytes +13..+36 (+0..+12 and +37 on were not patterned `[A]`). So the copy goes back whole, presumably 37 bytes; a copy-back of only the changed bytes would give the same results `[A]`. SFIRST, SNEXT, WRRND and WRZER not measured `[A]` | `[M [fcbcopy_20261203.out](../../scratchpad/fcbcopy_20261203.out)]` |
 | absolute sectors (2Fh / 30h) | work with the buffer in any page | `[M phase0-f37d rule 7]` |
 
 ### What each FCB function writes in the FCB
 
-Measured through `$0005` on FCBs whose bytes +13..+36 held a pattern; the same through `$F37D`; the same on the three
-machines (the NMS 8250's clock aside, which stamps +22) `[M [fcbcopy_20261203.out](../../scratchpad/fcbcopy_20261203.out)]`:
+Measured through `$0005` on one FCB whose bytes +13..+36 held a pattern, the calls one after another ("changed" is
+against the row before); the same through `$F37D`; the same on the three machines (the NMS 8250's clock aside, which
+stamps +22) `[M [fcbcopy_20261203.out](../../scratchpad/fcbcopy_20261203.out)]`:
 
 | function | FCB bytes it changed |
 | --- | --- |
@@ -98,6 +104,8 @@ machines (the NMS 8250's clock aside, which stamps +22) `[M [fcbcopy_20261203.ou
 | FSIZE (23h), FCLOSE (10h), FREN (17h), FDEL (13h) | nothing (FSIZE: the random record already held the size here) |
 
 A after SETRND differs between the two paths (25h through `$0005`, 12h through `$F37D`): SETRND publishes no A `[P 4]`.
+Our `$0005` enters the same ROM entry as Microsoft's (route 2), so it is expected to give 25h; an acceptance test does
+not compare it `[A]`.
 
 ### Keys and disk errors
 
@@ -108,21 +116,28 @@ A after SETRND differs between the two paths (25h through `$0005`, 12h through `
 | Ctrl-C at DIRIO (06h, E = FFh) or raw input 07h | returned as 03h; the program goes on | `[M]` |
 | Ctrl-C typed while a program prints with CONOUT (02h) | output stops at once with `^C`; the program ends | `[M]` |
 | Ctrl-C during COMMAND.COM's DIR | `^C`, the listing stops, back at the prompt | `[M]` |
-| Ctrl-S | output stops; any key resumes it | `[P 4]` `[M]` |
-| Ctrl-P / Ctrl-N | printer echo on / off; with no printer ready, output stops (`$F23B` = 01) | `[P 4]` `[M]` |
+| Ctrl-S | output stops; a key resumes it (measured on COMMAND.COM's DIR with `x`; whether the key is swallowed, and a program's CONOUT, not measured `[A]`) | `[P 4]` `[M]` |
+| Ctrl-P / Ctrl-N | printer echo on / off `[P 4]`. With no printer ready, Ctrl-P stops the output and Ctrl-N does not resume it: the session stays frozen; CTRL+STOP ends a printer wait ([COPY.md](../command/COPY.md)). `$F23B` = 01 written makes output wait for a printer ([shell.md](shell.md)) | `[M]` |
 | a read with no disk | "Not ready error reading drive A" / "Abort, Retry, Ignore?" | `[P 2.1]` `[M]` |
 | R | retries: the same prompt while the disk is out; goes on once it is back | `[M]` |
-| I | ignores this sector; the next read gives the prompt again | `[M]` |
+| I | ignores this sector; the next read gives the prompt again. In that run the keys typed next were taken as answers, and the end differs per machine (a listing, "File not found", "Bad command"): what follows I is not measured cleanly `[A]` | `[M]` |
 | A | ends the command: back at `A>` | `[M]` |
-| ... answered R | asked again while the disk is out; with the disk back, R goes on and the program gets A = 00h `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out), CF-3300, NMS 8250]` | `[M]` |
-| A program's own RDABS (2Fh) or FOPEN (0Fh) meets "Not ready" | **A ends the program** (it never gets control back); **I returns to it with A = FFh** | `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out)]` |
-| a write to a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; R asks again; I goes on (the next write asks again); A ends the command -- COPY asks once more after A; another key is echoed and the question asked again | `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
+| a program's read, answered R | asked again while the disk is out; with the disk back, R goes on and the program gets A = 00h (all three) | `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out)]` |
+| A program's own RDABS (2Fh) or FOPEN (0Fh) meets "Not ready" | **A ends the program** (it never gets control back); **I returns to it with A = FFh** -- RDABS on all three, FOPEN on the CF-3300 and the NMS 8250; on the HBD-F1 FOPEN's I brought the prompt again, and it ended with A = 00h after P and R `[A]` | `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out)]` |
+| a key other than A / R / I | echoed, and the question asked again without the error line (HBD-F1, `P`) | `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out)]` |
+| keys typed before the prompt | the CF-3300 took an R typed ahead; the HBD-F1 and the NMS 8250 dropped it | `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
+| a write to a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; R asks again (CF-3300; elsewhere the typed-ahead R was dropped); I: the question comes again (the same write or the next, not separated `[A]`); A ends the command -- COPY asks once more after A (a second write, presumably, as DEL asks once `[A]`) | `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
 
 ## Open
 
-- Page 1's contents and the slots after MSXDOS.SYS's start, beyond "all RAM" (completeness map S6) `[A]`.
-- I on a write `[A]`.
-- The CP/M BIOS jump table MSXDOS.SYS keeps (published as existing, "not normally used") `[P]` `[A]`.
+- The HBD-F1's secondary-slot value (is slot 3 expanded there?) and a slot routine switching to another slot `[A]`.
+- I on a write: the same write or the next `[A]`.
+- The CP/M BIOS jump table (published as existing, "not normally used") `[P]`: none until a program needs one
+  ([build-design.md](../build-design.md) 7b).
+- Parser cases not tried: `"` after the first argument, `A,,B`, tab, `[` `]` and control characters, `1.2.3 X`,
+  `A/BC`, lower-case `a:`, `ARGS.COM X`, a tail over 127 characters and the bytes after its CR; batch `%%`, `%x` `[A]`.
+- The entry registers after a program that aborted, after a disk-error abort, after BASIC `[A]`.
+- Ctrl-C during DIRIO output or STROUT; disk errors on drive B and other than "Not ready" / "Write protect" `[A]`.
 - Which programs need more than this surface (D-P0CORPUS) `[A]`.
 
 ## Related

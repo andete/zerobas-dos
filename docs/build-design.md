@@ -43,9 +43,9 @@ SPDX-License-Identifier: BSD-2-Clause
 | `$D606` | the BDOS entry: a jump table of 3-byte entries starting with the `$0005` target | `($0006)` = `$D606`; a corpus program walks such a table from here (decision 7a: kept) |
 | `$D613`-`$D658` | **fixed cells for COMMAND.COM**: checksum start / length in words / sum (`$D613`-`$D618`), batch running (`$D619`), warm flag (`$D61A`), the batch block with its FCB at `$D62F` | [shell.md](interface/shell.md): Microsoft's COMMAND.COM writes and reads exactly these |
 | the rest of `$D659`-`$DAFF` | the dispatcher, the FCB copy buffer (37 bytes), our variables, the warm-boot / reload code | ours to place |
-| `$DB00`-`$DBFF` | **left free**: COMMAND.COM's stack (entered with SP = `$DC00`) | [shell.md](interface/shell.md); its depth is to be measured (section 6) |
+| `$DB00`-`$DBFF` | **left free**: presumably COMMAND.COM's stack (entered with SP = `$DC00`; `$DBFE` written at its `$0100` entries, no meaning measured) | [shell.md](interface/shell.md); its depth is to be measured (section 6) |
 | `$DC00`-`$DC7F` | spare, still inside the budget | |
-| `$DC80` up | not ours: below the disk ROM's floor (`$4030` returns `$DD08`-`$DD0E`) is slack, then the disk ROM's RAM | [rom-surface.md](interface/rom-surface.md) |
+| `$DC80` up | not ours: below the disk ROM's floor (`$4030` returns `$DD08`-`$DD0E`) is slack, then the disk ROM's RAM. `$DC80` is the DE Microsoft's code passes to `$50A9`, presumably its own end; the hard limit is `$4030`'s HL | [rom-surface.md](interface/rom-surface.md) |
 
 ### 3.2 Start (entered at `$0100` by any boot sector)
 
@@ -120,7 +120,15 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 - **How a program's end reaches MSXDOS.SYS** after Ctrl-C or Abort (which vector the disk ROM jumps through).
 - **COMMAND.COM's stack depth** below `$DC00` (how much of `$DB00`-`$DBFF` it uses).
 - **The template buffer:** that BDOS 0Ah keeps the previous line when given the same buffer.
-- **Whether the disk ROM calls MSXDOS.SYS back** through anything we install (hooks, the RAM routines `$4030` reports).
+- **Whether the disk ROM calls MSXDOS.SYS back**: bdosmap shows the ROM running RAM code below `$F100` and returning
+  (ALLOC, FMAKE, WRSEQ, RDSEQ); split its "kernel" class at `$4030`'s HL to see whether that code is ours to provide.
+- **A at the FCB entries:** Microsoft's MSXDOS.SYS enters them with BC = 0 and a per-function A (10h, 21h, ...); what
+  the ROM does with it.
+- **The CF-3300's absolute sectors** ([phase0-f37d.md](phase0-f37d.md) rule 18): with page 1 RAM under our stand-in
+  `$F37D` hangs on them; whether making the start calls (`$4030`, `$50A9`) removes it. Route 1 is what programs that
+  call `$F37D` themselves use.
+- **Which bytes of the checksum are compared**, and whether HL on a passing check is the registered start (a block at
+  another start, with a register log).
 
 ## 7. Decisions (Joost, 2026-12-14)
 
