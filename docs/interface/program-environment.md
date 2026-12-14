@@ -21,7 +21,7 @@ SPDX-License-Identifier: BSD-2-Clause
 A .COM file is loaded at `$0100` and called there, with all four pages RAM and interrupts on. It calls the DOS at
 `$0005` (function in C), finds the top of its memory at `($0006)`, its first two arguments as ready-made FCBs at
 `$005C` and `$006C`, and the rest of the command line at `$0080`. It ends with RET (the stack's top holds `$0000`) or
-function 00h; both return to COMMAND.COM (function 00h published `[P]`, no run linked). Page 0 also offers the MSX slot routines, so a program can reach the BIOS.
+function 00h; both return to COMMAND.COM (function 00h published `[P]`; measured by warm.asm's F mode, below). Page 0 also offers the MSX slot routines, so a program can reach the BIOS.
 
 ## Specification
 
@@ -36,15 +36,20 @@ function 00h; both return to COMMAND.COM (function 00h published `[P]`, no run l
 | `$005C`, `$006C` | the first two parameters as FCBs (drive, name, extension) | `[P 2.4]` `[M]` |
 | `$0080` | the command tail `[M]`; the default DMA `[P 2.4]` `[M]` (a program's SFIRST with no SETDTA writes there, also after a program that moved it: [blockers_20261214.out](../../scratchpad/blockers_20261214.out)) | |
 | `$0100` | load and call address | `[P 2.4]` `[M]` |
-| registers at entry | AF = `$0044`, BC = `$581A`, DE = `$0080`, HL = `$0000`, IX = `$F195` / `$F196` / `$F197` (drive A's DPB address on each ROM, as ALLOC returns it: [rom-surface.md](rom-surface.md)), IY = `$DA40`; the same when the program runs from a batch file (HBD-F1, NMS 8250). One program (ARGS.COM) run from `A>`: other sizes, a run from `B>` or after `DIR B:` (drive A's DPB, or the current drive's?) not tried `[A]` | `[M]` |
+| registers at entry | AF = `$0044`, BC = `$581A`, DE = `$0080`, HL = `$0000`, IX = `$F195` / `$F196` / `$F197` (drive A's DPB address on each ROM, as ALLOC returns it: [rom-surface.md](rom-surface.md)), IY = `$DA40`; the same when the program runs from a batch file (all three; [args_20261203.out](../../scratchpad/args_20261203.out)). One program (ARGS.COM) run from `A>`: other sizes, a run from `B>` or after `DIR B:` (drive A's DPB, or the current drive's?) not tried `[A]` | `[M]` |
 | SP | `$D529`, with `$0000` on top: a RET goes to the warm boot. (Fixed, or `($0006)` - `$DD`: every machine has `($0006)` = `$D606`, not separated `[A]`) | `[M]` |
 | interrupts, slots | on; port A8h = FFh (slot 3 in all four pages). The secondary-slot column (pg0 reads `$FFFF` without checking EXPTBL) reads 00 (CF-3300: all in 3-0) and AAh (NMS 8250: all in 3-2), where slot 3 is expanded; on the HBD-F1 slot 3 is **not expanded** (bootin's EXPTBL check), so its 0Fh is RAM contents, not a slot register | `[M]` `[M [bootin_now_20261214.out](../../scratchpad/bootin_now_20261214.out)]` |
 
 **After a previous program** (it moved the DMA to `$9000`, wrote its own bytes into `$0003`-`$0007`, and ended by RET
 or by function 00h): `$0005`-`$0007` and `$0000`-`$0002` are back as before, **`$0003`-`$0004` still hold its bytes**,
-the DMA is `$0080` again, the current drive is 00. After a program's SELDSK B the prompt is `B>` and the next
-program's CURDRV is 01 (NMS 8255): the drive is kept. The same on the three machines `[M
-[blockers_20261214.out](../../scratchpad/blockers_20261214.out)]`.
+the DMA is `$0080` again (with drive A current), the current drive is 00 (it was 00 before). The same on the three
+machines `[M [blockers_20261214.out](../../scratchpad/blockers_20261214.out); probe [warm.asm](../../probes/dos/warm.asm) + [runs/blockers.sh](../../probes/dos/runs/blockers.sh)]`. How to read the
+probe's check line `M+ ===xx===`: per byte of `$0000`-`$0007`, `=` equal to the copy taken at the program's start,
+`x` still the program's own byte, `?` neither; WARM F took its copy after WARM S, when `$0003`-`$0004` already held
+the program's bytes, so its `========` also means they survived. **After a program's SELDSK B** the prompt is `B>`
+and the next program's CURDRV is 01: the drive is kept -- measured on the NMS 8255 only (the two-drive machine),
+where the DMA column after B: did not show the `$0080` write (`D=01 FF`): the DMA reset with B: current is not
+measured `[A]`.
 
 Only the stack's top word and `($0006)` are things a program should rely on. The other registers are what Microsoft's
 pair leaves: recorded so our pair can match them where it costs nothing, and not compared by the acceptance test
@@ -60,7 +65,7 @@ unless the corpus scan finds a program that reads them (the dependency test of [
 | inside a name | `<`, `>`, `|`, `:` (when not a drive) stay part of it; a second dot ends the extension (`1.2.3` → `1` . `2`; it was the last argument, so whether `.3` is skipped or starts the next item is not separated `[A]`) | `[M]` |
 | the tail at `$0080` | a length byte, the text after the command's name exactly as typed (case and spaces kept), then CR | `[M]` |
 | the command's name | `A:ARGS`, ` ARGS` (a leading space) and `args` (lower case) all run ARGS | `[M]` |
-| inside a batch file | `%0`-`%9` are replaced before the parse: `ARGS %1 %2 %0` run as `ARGB one two` gives the tail ` one two ARGB`; run as `ARGB` alone, the absent `%1` / `%2` become empty (tail `   ARGB`) (HBD-F1, NMS 8250; on the CF-3300 that row did not run) | `[M]` |
+| inside a batch file | `%0`-`%9` are replaced before the parse: `ARGS %1 %2 %0` run as `ARGB one two` gives the tail ` one two ARGB`; run as `ARGB` alone, the absent `%1` / `%2` become empty (tail `   ARGB`) (`ARGB one two` on the HBD-F1 and NMS 8250 -- on the CF-3300 that row did not run; `ARGB` alone on all three) | `[M]` |
 
 ### Page 0's slot routines
 
@@ -92,18 +97,21 @@ the disk ROM. Under MSX-DOS:
 | item | value | |
 | --- | --- | --- |
 | VERSION (0Ch) | HL = `$0022` (A = 22h, BC = `$000C`; DE = 0 through `$0005`, `$0300` through `$F37D`; the probe set only E, so D may be its own -- see Open) | `[P 4]` `[M [cmd_progenv1_20261203.out](../../scratchpad/cmd_progenv1_20261203.out)]` |
-| function 00h | the warm boot: back at `A>` with no banner | `[P 4]` (no run linked `[A]`) |
+| function 00h | the warm boot: back at `A>` with no banner | `[P 4]` `[M [blockers_20261214.out](../../scratchpad/blockers_20261214.out), WARM F]` |
 | BUFIN (0Ah) | **the template is the caller's own buffer** ([buftpl.asm](../../probes/dos/buftpl.asm): five calls, buffers A `$8000` and B `$8100`): called again with the same buffer, the copy-all key (1Fh in the probe) gives the line typed into it before; a fresh buffer (count 0) gives nothing, also on the first call after COMMAND.COM read `BUFTPL`; COMMAND.COM's template is unchanged afterwards. Whether the length comes from the count byte or the CR is not separated `[A]` | `[M [buftpl_20261214.out](../../scratchpad/buftpl_20261214.out)]` |
 | FCB functions | the ROM works on a copy of the FCB at `$DA40` ([rom-surface.md](rom-surface.md)); **afterwards the caller's FCB is byte for byte what the ROM leaves when it works on the caller's FCB itself** (through `$F37D`), for FOPEN, RDSEQ, SETRND, RDRND, FSIZE, RDBLK, FCLOSE, FMAKE, WRSEQ, WRBLK, FREN, FDEL, in the patterned bytes +13..+36 (+0..+12 and +37 on were not patterned `[A]`). So the copy goes back whole, presumably 37 bytes; a copy-back of only the changed bytes would give the same results `[A]`. SFIRST, SNEXT, WRRND and WRZER not measured `[A]` | `[M [fcbcopy_20261203.out](../../scratchpad/fcbcopy_20261203.out)]` |
 | absolute sectors (2Fh / 30h) | work with a buffer at `$8000` (page 2); other pages through `$0005` not tried here (through `$F37D`: [rom-surface.md](rom-surface.md) route 1) | `[M [phase0-f37d.md](../phase0-f37d.md) rule 7]` |
 
 ### What each FCB function writes in the FCB
 
-Measured through `$0005` on one FCB whose bytes +13..+36 held a pattern, the calls one after another ("changed" is
-against the row before); the same through `$F37D`; the same on the three machines (the NMS 8250's clock aside, which
+Measured through `$0005` on one FCB, the calls one after another: FOPEN, FMAKE and FDEL start from a pattern in
++13..+36, the others from the previous call's result plus their own set-up, and "changed" is against the FCB after
+that set-up (so a byte the set-up overwrites, as FREN's new name at +16..+27, or rewrites with the same value, as
+RDBLK / WRBLK's +34..+36, is not tested); +37..+39 held sentinels and never changed, so no call writes past +36; the same through `$F37D`; the same on the three machines (the NMS 8250's clock aside, which
 stamps +22) `[M [fcbcopy_20261203.out](../../scratchpad/fcbcopy_20261203.out); probe [fcbcopy.asm](../../probes/dos/fcbcopy.asm) +
 [fcbcopy_probe.py](../../probes/dos/fcbcopy_probe.py)]`. **RDSEQ and RDRND returned A = 01h (no data) on every path and
-machine**: their row is what a failed read writes; a successful read is not measured `[A]`:
+machine**: the probe's FCB had +32 = E0h (current record 224) from its pattern, past the 104-byte file's end, so
+their row is what a read past the end writes; a successful read is not measured `[A]`:
 
 | function | FCB bytes it changed |
 | --- | --- |
@@ -113,7 +121,7 @@ machine**: their row is what a failed read writes; a successful read is not meas
 | RDBLK (27h), one record | +33 (random record moved on) |
 | WRSEQ (15h) | +16, +17, +24, +26..+30, +32 |
 | WRBLK (26h), one record | +28, +30, +33 |
-| FSIZE (23h), FCLOSE (10h), FREN (17h), FDEL (13h) | nothing (FSIZE: the random record already held the size here) |
+| FSIZE (23h), FCLOSE (10h), FREN (17h), FDEL (13h) | nothing (FSIZE: the random record presumably already held the size -- the output shows changes only, not values `[A]`) |
 
 A after SETRND differs between the two paths (25h through `$0005`, 12h through `$F37D`): SETRND publishes no A `[P 4]`.
 Our `$0005` enters the same ROM entry as Microsoft's (route 2), so it is expected to give 25h; an acceptance test does
@@ -126,7 +134,7 @@ not compare it `[A]`.
 | Ctrl-C at console input | "system reset" in the Handbook; measured: the warm boot, back at `A>` (next row) | `[P 4, function 0Ah]` |
 | Ctrl-C at a program's CONIN (01h), BUFIN (0Ah) or input 08h | `^C`, the program ends, back at `A>`. The way back: the disk ROM reads `$F325`-`$F326` and jumps into MSXDOS.SYS's code ([rom-surface.md](rom-surface.md); that the word is the target, and who sets it, not traced `[A]`) | `[M [cmd_progenv_20261203.out](../../scratchpad/cmd_progenv_20261203.out), [ctlc_path_20261214.out](../../scratchpad/ctlc_path_20261214.out)]` |
 | Ctrl-C at DIRIO (06h, E = FFh) or raw input 07h | returned as 03h; the program goes on | `[M]` |
-| Ctrl-C typed while a program prints with CONOUT (02h) | output stops with `^C` (about 30 more characters on the CF-3300 after the key: "at once" and "at the next check" not separated `[A]`); the program ends | `[M]` |
+| Ctrl-C typed while a program prints with CONOUT (02h) | output stops with `^C` (it goes on after the key on all three: about 20 more characters on the CF-3300 and the NMS 8250, 33 on the HBD-F1, counted from the last screen before the key -- "at once" and "at the next check" not separated `[A]`); the program ends | `[M]` |
 | Ctrl-C during COMMAND.COM's DIR | `^C`, the listing stops, back at the prompt | `[M]` |
 | Ctrl-S | output stops; a key resumes it (measured on COMMAND.COM's DIR with `x`, on the HBD-F1 and the NMS 8250 -- on the CF-3300 Ctrl-S came before the first line; the `x` does not appear at the next `A>`, so it is presumably swallowed `[A]`; a program's CONOUT not measured `[A]`) | `[P 4]` `[M]` |
 | Ctrl-P / Ctrl-N | printer echo on / off `[P 4]`. With no printer ready, Ctrl-P stops the output and Ctrl-N does not resume it: the session stays frozen; CTRL+STOP ends a printer wait ([COPY.md](../command/COPY.md)). `$F23B` = 01 written makes output wait for a printer ([shell.md](shell.md)) | `[M]` |
@@ -157,7 +165,17 @@ not compare it `[A]`.
 - SP fixed or `($0006)` - `$DD`; a .COM larger than the TPA `[A]`.
 - FCB bytes +12..+35 after the parse; SFIRST / SNEXT / WRRND / WRZER copy-back; successful RDSEQ / RDRND; multi-record
   RDBLK / WRBLK; error returns `[A]`.
-- VERSION's DE: the probe set only E, so "DE comes back as passed" also fits both paths' values (D = 00h, 03h) `[A]`.
+- VERSION's DE: the probe set only E, and D held 00h (from the entry DE) before the `$0005` call and the high byte of
+  its CR LF text (`$03xx`) before the `$F37D` one, so "DE comes back as passed" predicts both values; a call with
+  DE = `$1234` would settle it `[A]`.
+- BUFIN's template: "the caller's buffer" and "the last line, kept with the buffer's address" fit all five calls
+  (buffer A, B, A); a buffer pre-filled by the program, never typed into, would separate them `[A]`.
+- I on FOPEN: A = FFh fits "Ignore makes the function fail" and "the ignored sector reads as not found" `[A]`.
+- Ctrl-C after characters typed into BUFIN; the drive kept after SELDSK on the one-drive machines `[A]`.
+- The command name's end: `,` and `/` end it and stay in the tail (`ARGS,comma` → tail `,comma;semi=eq`; `ARGS/SW`
+  → `/SW /X Y`); `;`, `=`, `+`, `.` directly after the name not tried. After an invalid drive (`C:Z`) the name is
+  still parsed (FFh, `Z`) `[M [args_20261203.out](../../scratchpad/args_20261203.out)]`.
+- `ARGS NUL CON` gives plain FCB names: device names get no special treatment in the parse `[M]`.
 - More parser cases: `A+B`, `A=B`, `A,B` inside a word, `A*B.C`, `%0` from a lower-case batch name `[A]`.
 - Which programs need more than this surface (D-P0CORPUS) `[A]`.
 

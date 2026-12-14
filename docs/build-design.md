@@ -110,8 +110,9 @@ program's own bytes in `$0003`-`$0004` survive into the next program `[kcells_20
 (the next program finds it there after one that moved it: whether MSXDOS.SYS or COMMAND.COM resets it is not
 separated, so ours does); keep the current drive (after a program's SELDSK B the prompt is `B>` and the next program's
 CURDRV is 01). Read `$D613`-`$D618`, sum the words of the area they register; if the whole
-16-bit sum matches `$D617`, enter the registered start (by RET, as Microsoft's does) with HL = that start, DE = the
-sum, BC = 0 and SP = `$DC00`; if not, reload COMMAND.COM (3.5)
+16-bit sum matches `$D617`, enter the registered start with HL = that start, DE = the
+sum, BC = 0, AF = `$0042` and SP = `$DC00` (load SP, then `JP (HL)`: Microsoft's jumps for COMMAND.COM and RETs for
+another block, which the entered code cannot tell apart but for the word at `$DBFE`, [shell.md](interface/shell.md)); if not, reload COMMAND.COM (3.5)
 and enter it at `$0100` with BC = HL = its length ([shell.md](interface/shell.md)).
 
 ### 3.5 Reload
@@ -169,7 +170,7 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
   COMMAND.COM's first-entry registers -- sections 3.2-3.5.)
 - (Measured 2026-12-14: the ROM never calls into MSXDOS.SYS's code, it jumps through the pointer in `$F325` on Ctrl-C; the ROM does
   not read A at the FCB entries; the whole word of the checksum is compared and the
-  start is entered by RET with HL = the start; BUFIN's template is the caller's buffer; COMMAND.COM uses one word below
+  start is entered with HL = the start and SP = `$DC00` (a jump for COMMAND.COM, a RET for our block: pass 3); BUFIN's template is the caller's buffer; COMMAND.COM uses one word below
   `$DC00`.)
 - (`$003B` and `$004B`, the page-0 addresses the disk ROM's RAM code calls, are reached only through Microsoft's own
   ENASLT and CALSLT: under our own page 0 neither is reached (trapped, 2026-12-14) -- nothing is owed there,

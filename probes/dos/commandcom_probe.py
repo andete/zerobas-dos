@@ -151,10 +151,10 @@ proc trk {} {
         incr ::out($key) } } elseif {$k eq "tpa" && $ret && $::prevk eq "kernel" && $::retin} {
       # --ret-in: also the kernel's returns into the TPA, by address (an entry made by RET looks like a return)
       set key [format R%%04X $pc]
-      if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp] }
+      if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X from=%%s pSP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp $::prevk $::prevsp] }
       incr ::in($key) } elseif {$k eq "tpa" && !$ret} {
       set key [format %%04X $pc]
-      if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp] }
+      if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X from=%%s pSP=%%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp $::prevk $::prevsp] }
       incr ::in($key) } }
   set ::prevk $k; set ::prevsp $sp
   return 0 }

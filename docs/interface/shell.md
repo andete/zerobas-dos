@@ -41,7 +41,7 @@ REM and a batch file ran in cells3, which does not log ROM calls `[A]`. All runs
 | cell (MSXDOS.SYS's memory) | meaning | the experiment | |
 | --- | --- | --- | --- |
 | `$D613`-`$D614` | start of the checked area; also **where MSXDOS.SYS re-enters** after a passing check (`$C300` for COMMAND.COM 1.08) | `$C400` written: MSXDOS.SYS sums `$C400`-`$D445` instead and, mismatching, reloads | `[M cells]` |
-| `$D615`-`$D616` | length **in words** (`$0823` for 1.08: `$C300`-`$D345`) | a block of ours registered with 7 → 14 bytes read (`$B000`-`$B00D`); `$C400` written: the watched TPA is read, `$0100`-`$3FFF` and `$8000`-`$D605` (wrapping); page 1 did not show RAM during the check, so what the sum reads in `$4000`-`$7FFF` is not known, and reads above the top are not watched `[A]`. **Length 0** (start 0, sum 0, cells X2): the whole TPA is read and COMMAND.COM reloaded -- 0 is not an empty area that passes | `[M regshell_words, cells]` |
+| `$D615`-`$D616` | length **in words** (`$0823` for 1.08: `$C300`-`$D345`) | a block of ours registered with 7 → 14 bytes read (`$B000`-`$B00D`); a length of `$C400` words written (with start 0): the watched TPA is read, `$0100`-`$3FFF` and `$8000`-`$D605` (wrapping); page 1 did not show RAM during the check, so what the sum reads in `$4000`-`$7FFF` is not known, and reads above the top are not watched `[A]`. **Length 0** (start 0, sum 0, cells X2): the whole TPA is read and COMMAND.COM reloaded -- 0 is not an empty area that passes | `[M regshell_words, cells]` |
 | `$D617`-`$D618` | the **16-bit sum of the little-endian words** | the right sum over our own block (`$359F`): our block runs; a byte sum and three other candidates: rejected (the reload at `$0100` logged for the byte sum; for the others only that our block did not run). **The whole word is compared**: `$35A0` (low byte off) and `$369F` (high byte off) both reload `[M [reg_bytes_20261214.out](../../scratchpad/reg_bytes_20261214.out)]` | `[M regshell_words, regshell_words2]` |
 
 COMMAND.COM writes these three words at its start and again after every reload `[M commandcom]`.
@@ -53,9 +53,9 @@ COMMAND.COM writes these three words at its start and again after every reload `
 | a program ends: RET (to the `$0000` left on its stack) or function 00h | control reaches MSXDOS.SYS's warm boot | `[P 1.3]` `[M]` |
 | the warm boot's writes | **every time, passing or failing: reads `$D613`-`$D618`, rewrites `$0000`-`$0002` and `$0005`-`$0007`**; it does not write `$0003`-`$0004` (a program's bytes there survive), `$D619`-`$D658` or `$F323`-`$F326`. MSXDOS.SYS's start writes all of `$D613`-`$D658` and `$F323`-`$F326`; outside its start and warm boot its own code touches these cells only as an FCB copy (`$D62F`-`$D64E`, read and written at COMMAND.COM's start: presumably a `$0005` call with its batch FCB there `[A]`). By address only, on the three machines | `[M [kcells_20261214.out](../../scratchpad/kcells_20261214.out), [blockers_20261214.out](../../scratchpad/blockers_20261214.out)]` |
 | the check | MSXDOS.SYS sums the registered area (for 1.08 it reads `$C300`-`$D345`) | `[P 1.3]` `[M]` |
-| passing | MSXDOS.SYS enters the registered start **by RET** (the move into the TPA raises SP by 2: `IN R…` in commandcom_probe's `--ret-in` log; whether the word at `$DBFE` = the start is part of the contract is not measured `[A]`), with HL = that start, SP = `$DC00`, AF = `$0042` (our block at `$B000`: HL = `$B000`, DE = the sum `$359F`, BC = 0; COMMAND.COM at `$C300`: HL = `$C300`, DE = its sum, BC = 0). What runs after our block (garbage, a second entry) is our probe block's own doing, not MSXDOS.SYS's | `[M cells3, cells4, [reg_bytes_20261214.out](../../scratchpad/reg_bytes_20261214.out)]` | `[M commandcom, cells3, [reg_bytes_20261214.out](../../scratchpad/reg_bytes_20261214.out)]` |
-| failing | COMMAND.COM is loaded again and entered at `$0100` with **BC = HL = its size in bytes**, SP = `$DC00`; also AF = `$0100`, DE = 0, IX = drive A's DPB, IY = `$DC5B` (which of these COMMAND.COM reads is not measured `[A]`). **The whole file is loaded, whatever its size**: stand-in COMMAND.COMs of ours of 3,000, 8,000 and 20,000 bytes (none a multiple of 128) arrived whole, with BC = HL = `$0BB8` / `$1F40` / `$4E20` and none of the 2,048 bytes after the end written `[M [blockers_20261214.out](../../scratchpad/blockers_20261214.out)]`. COMMAND.COM's **first** entry, at power-on, has the same registers `[M [kcells_20261214.out](../../scratchpad/kcells_20261214.out)]` | `[M regshell_words2, cells3, cells4]` |
-| other exits | Ctrl-C, Ctrl-STOP, Abort on a disk error, a direct `JP $0000`: not traced; function 00h measured only with COMMAND.COM intact | `[A]` |
+| passing | MSXDOS.SYS enters the registered start with **HL = that start, SP = `$DC00`, AF = `$0042`, BC = 0, DE = the sum** (our block at `$B000`: DE = `$359F`; COMMAND.COM at `$C300`: DE = its sum), IX = `$F1AA` / `$F1AB` / `$F1AC` (the values `$50A9` returns as drive B's DPB), IY = `$DA40`. **How it gets there differs by case**: COMMAND.COM's `$C300` is entered with SP `$DC00` already before the move (a jump: HL holds the start), on all three machines; our block's `$B000` with SP `$DBFE` before and `$DC00` after (a RET, the start on the stack), on the CF-3300. What decides it is not measured `[A]`; to the entered code the two differ only in the word at `$DBFE` (the start after the RET), which COMMAND.COM overwrites itself. What runs after our block (garbage, a second entry) is our probe block's own doing, not MSXDOS.SYS's | `[M [entry_how_20261214.out](../../scratchpad/entry_how_20261214.out) (the code class and SP before each entry, no PC); [reg_bytes_20261214.out](../../scratchpad/reg_bytes_20261214.out), cells3, cells4]` |
+| failing | COMMAND.COM is loaded again and entered at `$0100` with **BC = HL = its size in bytes**, SP = `$DC00`; also AF = `$0100`, DE = 0, IX = `$F195` / `$F196` / `$F197` (the values ALLOC returns as drive A's DPB; not compared with the DPB table, and with `B>` current not recorded `[A]`), IY = `$DC5B` (which of these COMMAND.COM reads is not measured `[A]`). **The whole file is loaded, whatever its size**: stand-in COMMAND.COMs of ours of 3,000, 8,000 and 20,000 bytes (none a multiple of 128) arrived whole, with BC = HL = `$0BB8` / `$1F40` / `$4E20` and none of the 2,048 bytes after the end written `[M [blockers_20261214.out](../../scratchpad/blockers_20261214.out)]`. COMMAND.COM's **first** entry, at power-on, has the same registers `[M [kcells_20261214.out](../../scratchpad/kcells_20261214.out)]` | `[M regshell_words2, cells3, cells4]` |
+| other exits | Ctrl-C at a program's CONIN ends at `A>` ([program-environment.md](program-environment.md); warm.asm J: Ctrl-C through the `$F325` word, back at `A>` on all three, "K" puts an address straight in `$F325`, the wrong form: hangs on the CF-3300 -- [blockers_20261214.out](../../scratchpad/blockers_20261214.out)); Abort on a disk error ends at `A>` ([rom-surface.md](rom-surface.md)); function 00h measured with COMMAND.COM intact (warm.asm F). Which path these take inside MSXDOS.SYS (the check, then RET or reload), Ctrl-STOP and a direct `JP $0000`: not traced | `[M]` `[A]` |
 | which drive the reload reads | **the default drive**. With two drives (NMS 8255) and `B>` current, `A:CLOBBER` is followed by "Insert DOS disk in default drive" while B's disk has no COMMAND.COM; once a DOS disk is in B, a key reloads it and `B>` returns `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]`. On a one-drive machine: with `B>` current on a one-drive machine, `A:CLOBBER` (run from A:) is followed by "Insert diskette for drive B:", then the reload and `B>`; `A:TINY`, which leaves COMMAND.COM intact, asks for no disk | `[M [cmd_reload_drive_20261203.out](../../scratchpad/cmd_reload_drive_20261203.out)]` |
 | no COMMAND.COM on the disk | "Insert DOS disk in default drive" / "and strike any key when ready"; a key with it still missing asks again (HBD-F1, NMS 8250; on the CF-3300 the key came while the prompt was printing); with it present, a key reloads it and returns to `A>` | `[P 1.3]` `[M session_reload]` |
 
@@ -66,22 +66,22 @@ The Handbook's prompt reads "INSERT A DISKETTE"; the wording is free, the keys a
 
 | cell | meaning | | |
 | --- | --- | --- | --- |
-| `$D619` | **a batch file is running**: FFh written makes the next prompt "Insert disk with batch file / and strike any key when ready"; with no batch file there, a key gives `A>` and the next keys bring the prompt back (cells X6; "the prompt repeats" and "the batch file is retried at the next line read" not separated `[A]`). Other non-zero values, and what COMMAND.COM writes when a batch ends, are not measured `[A]` | read every command | `[M cells]` |
-| `$D61A` | **COMMAND.COM's warm flag**: written non-zero at its first start; when MSXDOS.SYS reloads it (entry at `$0100`) and the cell reads 00h, COMMAND.COM starts as at power-on -- banner, date prompt -- instead of going straight to the prompt. 00h written before TINY: TINY and DIR re-enter normally, the reload after CLOBBER shows "COMMAND version 1.08" and the date prompt; 01h / FFh: no change. Measured on the CF-3300 (no clock) only | read at COMMAND.COM's start and at a reload | `[M [cells4_20261203.out](../../scratchpad/cells4_20261203.out)]` |
+| `$D619` | **a batch file is running**: FFh written makes the next prompt "Insert disk with batch file / and strike any key when ready"; with no batch file there, a key gives `A>` and the next keys bring the prompt back (MSXDOS.SYS reads `$D619` in its start phase on the NMS 8250, at the first command read on the CF-3300 and the HBD-F1 [M [kcells_20261214.out](../../scratchpad/kcells_20261214.out)]; cells X6; "the prompt repeats" and "the batch file is retried at the next line read" not separated `[A]`). Other non-zero values, and what COMMAND.COM writes when a batch ends, are not measured `[A]` | read every command | `[M cells]` |
+| `$D61A` | **COMMAND.COM's warm flag**: written non-zero at its first start; when MSXDOS.SYS reloads it (entry at `$0100`) and the cell reads 00h, COMMAND.COM starts as at power-on -- banner, date prompt -- instead of going straight to the prompt. 00h written before TINY: TINY and DIR re-enter normally, the reload after CLOBBER shows "COMMAND version 1.08" and the date prompt; 01h / FFh: no change. Measured on the CF-3300 (no clock) only | read at COMMAND.COM's start and at a reload | `[M [cells4_20261203.out](../../scratchpad/cells4_20261203.out); 01h: [cells3_CF_20261203.out](../../scratchpad/cells3_CF_20261203.out) D2; FFh: [cells_CF_20261203.out](../../scratchpad/cells_CF_20261203.out) X7]` |
 | `$D61B`-`$D658` | the running batch file's state; all of it written when a batch starts; `$D62F`-`$D63B` also written at COMMAND.COM's cold start; `$D63D`-`$D63E` rewritten on every batch line (presumably the line position, below; not separated) | | `[M cells3]` |
-| `$D62F`-`$D63B` | **the running batch file's FCB**: drive byte 00 + `TEST    BAT` + 00 written there with `$D619` = FFh, then `REM`: a line of TEST.BAT runs (at the position `$D63D`-`$D63E` held, never written in that run, so its value is unknown). It is not the reload's file name. Another drive byte not tried `[A]` | | `[M cells3]` |
+| `$D62F`-`$D63B` | **the running batch file's FCB**: drive byte 00 + `TEST    BAT` + 00 written there with `$D619` = FFh, then `REM`: a line of TEST.BAT runs (at the position `$D63D`-`$D63E` held, which the probe did not set; COMMAND.COM writes it during a batch). It is not the reload's file name (`TINY    COM` written there, CLOBBER still reloads COMMAND.COM: [cells_CF_20261203.out](../../scratchpad/cells_CF_20261203.out) X1). Another drive byte not tried `[A]` | | `[M cells3]` |
 | `$DBFE`-`$DBFF` | besides the cells above (`$D613`-`$D658`) and `$F23B`, the only bytes above the TPA COMMAND.COM's own code writes -- written at its start and at the reload, the phases traced being start, date, TINY, DIR, CLOBBER: one word below the `$DC00` it is entered with -- COMMAND.COM needs no more of MSXDOS.SYS's memory for its stack | | `[M cells3, commandcom]` |
 
 Disk-ROM work-area cells COMMAND.COM uses `[M commandcom, cells3]`:
 
 | cell | meaning | |
 | --- | --- | --- |
-| `$F23B` | printer echo (Ctrl-P): 01 written, output waits for a printer; read and written every command | `[M]` |
+| `$F23B` | printer echo (Ctrl-P, presumably: no case typed Ctrl-P `[A]`): 01 written, output stops at `A>D` waiting for a printer (CF-3300 only, [cells_CF_20261203.out](../../scratchpad/cells_CF_20261203.out) X8); read and written every command | `[M]` |
 | `$F30E` | the date format: 0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY (DIR, DATE; [DATE.md](../command/DATE.md)) | `[M]` |
 | `$F338` | **the clock flag**: non-zero, COMMAND.COM skips the cold-start date prompt -- 01h only was written ("non-zero", "bit 0", "01h" not separated `[A]`); 01h on the CF-3300 (no clock) skips it too. The NMS 8250 (clock) with 00h written at COMMAND.COM's start asks the date and shows `Sun  1-01-1984` (that the clock held another date was not recorded); 00h on the CF-3300 changes nothing | `[M [cells3_CF_20261203.out](../../scratchpad/cells3_CF_20261203.out) F4, [cells4_20261203.out](../../scratchpad/cells4_20261203.out)]` |
 
-Published cells it reads: `$0007`, `$005C`-`$005D`, `$0081`; `$F3B0` LINLEN (in the CF-3300's start phase, not the HBD-F1's), `$F3DD` CSRX `[M]` `[P MSX2 TH appendix 4]`.
-DIR's layout follows the screen width ([DIR.md](../command/DIR.md)), likely read from LINLEN `[A]`. It writes `$005C`-`$007C` and
+Published cells it reads: `$0007`, `$005C`-`$005D`, `$0081`; `$F3B0` LINLEN (in the DIR and later phases on all three; in the start phase on the CF-3300 only), `$F3DD` CSRX `[M]` `[P MSX2 TH appendix 4]`.
+DIR's layout follows the screen width ([DIR.md](../command/DIR.md)); that it follows LINLEN (a poke of `$F3B0`) is not measured `[A]`. It writes `$005C`-`$007C` and
 `$0080`-`$0081` for every command line, internal commands included `[M]` `[P 2.4]`.
 
 ### Cold start
@@ -97,7 +97,7 @@ DIR's layout follows the screen width ([DIR.md](../command/DIR.md)), likely read
 ### Mixing the two
 
 - **Microsoft's COMMAND.COM on our MSXDOS.SYS** needs `$0005`; the cells `$D613`-`$D658` and `$DBFE`-`$DBFF` left to
-  it (their meanings as far as measured above), with `$D619` = 00h and `$D61A` = 00h when it first starts (FFh in
+  it (their meanings as far as measured above), with `$D619` not FFh (00h is what our runs gave it) and `$D61A` = 00h when it first starts (FFh in
   `$D619` gives the batch prompt; what Microsoft's MSXDOS.SYS puts there is not measured `[A]`); the warm path (check,
   enter the registered start, or reload and enter `$0100` with the registers above -- BC = HL = the length is what it
   gets, whether it needs it is not measured `[A]`); and the disk ROM's `$F23B`, `$F30E`, `$F338` as the ROM keeps them
@@ -109,18 +109,26 @@ DIR's layout follows the screen width ([DIR.md](../command/DIR.md)), likely read
 ## Open
 
 - The batch block's layout beyond the FCB; `$D61A` = 00h during a batch file (that run's keys were mistimed) `[A]`.
-- Who sets `$F338` (the disk ROM at its start, from the clock's presence?) and `$D61A` = 00h at power-on (MSXDOS.SYS,
-  so our MSXDOS.SYS must clear it) `[A]`; whether AUTOEXEC.BAT also follows `$D61A` `[A]`.
+- Who sets `$F338` (the disk ROM at its start, from the clock's presence?) `[A]`; `$D61A` = 00h at power-on comes from
+  MSXDOS.SYS's start, which writes all of `$D613`-`$D658` ([kcells_20261214.out](../../scratchpad/kcells_20261214.out)),
+  the value known by effect only; whether AUTOEXEC.BAT also follows `$D61A` `[A]`.
 - The values MSXDOS.SYS's start writes into `$D613`-`$D658` (by effect: `$D61A` reads 00h, since COMMAND.COM starts
   cold, and `$D619` is not FFh; the rest not needed while COMMAND.COM writes them before use) `[A]`.
 - Whether the warm boot does a disk reset, and whether it or COMMAND.COM resets the DMA `[A]`.
-- Which entry registers COMMAND.COM reads (BC, HL, DE, A, the word at `$DBFE`) `[A]`.
+- Which entry registers COMMAND.COM reads (BC, HL, DE, A, IX, IY, the flags, the word at `$DBFE`) `[A]`; why the
+  passing entry is a jump for COMMAND.COM and a RET for our block (a block of ours at `$C300`, or COMMAND.COM's
+  registration with another start, would separate "which start" from "who registered it") `[A]`.
 - Keys typed during a reload (one seemed lost on the CF-3300: `DIR` read as `IR`); a disk error, an oversized or wrong
   COMMAND.COM, and Ctrl-C / Ctrl-STOP at the "Insert DOS disk" prompt `[A]`.
-- Function 00h traced (with the check passing and failing) `[A]`.
+- Function 00h with the check failing `[A]`.
 - `$F338` values other than 01h; whether a reload with `$D61A` = 00h asks the date on a machine with a clock `[A]`.
 - An AUTOEXEC.BAT run (none linked); what COMMAND.COM writes to `$D619` when a batch ends `[A]`.
-- The warm path from Ctrl-C, Ctrl-STOP and Abort `[A]`.
+- The path inside MSXDOS.SYS from Ctrl-C and Abort (both measured to end at `A>`), Ctrl-STOP `[A]`.
+- `$D61A`: "non-zero" vs "bit 0 set" (01h and FFh both have bit 0); `$F30E` values 3 and up; whether the `$0080`
+  write covers a long tail (traced only for commands with no tail); Ctrl-P / Ctrl-N toggling `$F23B` `[A]`.
+- Direct ROM calls by the commands not traced (the other internal commands, batch, REM) `[A]`.
+- Who prints "Insert DOS disk in default drive" (MSXDOS.SYS, presumably) `[A]`.
+- An odd registered start, or a registered area overlapping `$D613`-`$D618` or `$DBFE`; a 0-byte COMMAND.COM `[A]`.
 - A reload in the middle of a batch file; leaving the "Insert disk with batch file" loop `[A]`.
 - `$D619` values other than FFh `[A]`.
 - Whether the cells move with `($0006)` (a configuration with a lower `$0006`) `[A]`.
