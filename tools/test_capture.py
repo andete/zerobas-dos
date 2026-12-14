@@ -284,6 +284,21 @@ def disk_checks():
     ok = []
     ok.append(("MSXDOS.SYS bytes withheld", "bytes" not in rows["MSXDOS.SYS"] and MARK not in repr(dc).encode()))
     ok.append(("own file bytes returned", rows["HELLO.TXT"].get("bytes") == b"HELLO\r\n\x1a"))
+    dst = bytearray(img)
+    dst2 = bytearray(737280)
+    dst2[0:3] = b"\xEB\xFE\x90"
+    struct.pack_into("<HBHBHHBHHH", dst2, 11, 512, 2, 1, 2, 112, 1440, 0xF9, 3, 9, 2)
+    for f in range(2):
+        dst2[512 + f * 3 * 512:512 + f * 3 * 512 + 3] = b"\xF9\xFF\xFF"
+    got = DC.copy_file(img, dst2, "MSXDOS.SYS")
+    copied = DC.disk_contents(bytes(dst2))
+    rows2 = {e["name"]: e for e in copied["entries"]}
+    def hides(result):
+        return set(result) == {"name", "size", "sha256"} and MARK not in repr(result).encode()
+    leaky = dict(got, bytes=MARK * 40)               # control: a copy that also handed the bytes back
+    ok.append(("copy_file: copied, only size and hash returned (a leaky copy fails the check)", "MSXDOS.SYS" in rows2
+               and rows2["MSXDOS.SYS"]["sha256"] == rows["MSXDOS.SYS"]["sha256"] and hides(got) and not hides(leaky)
+               and MARK not in repr(copied).encode()))
     img2 = bytearray(img)
     img2[0x10] ^= 1
     d = DC.image_diff(img, img2)

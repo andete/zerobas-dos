@@ -15,6 +15,7 @@ A script is a list of steps, one per argument after --steps (or a file with one 
               drive-B disk (an empty formatted 720 KB image of ours plus FB: files) again, a copy of the DOS disk, or an
               all-zero image to FORMAT; no-ops on a one-drive machine, so one script runs on all references
   FB:NAME.EXT=...   (before boot) a file of ours on the drive-B disk, as F: is for drive A
+--base PATH boots from a copy of another image with Microsoft's MSXDOS.SYS / COMMAND.COM copied onto it
 --keep-blank PATH keeps the image a D:blank step's FORMAT wrote (e.g. to boot a stand-in from a disk a ROM formatted)
   X:stop      press CTRL+STOP for 0.2 s through the keyboard matrix (row 6 bit 1, row 7 bit 4; MSX TDB): the BIOS's
               break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
@@ -275,6 +276,11 @@ def main():
     steps, files = [], []
     mode, rfile = None, None
     keep_blank = None
+    base = None
+    if "--base" in args:                           # boot from another image, with Microsoft's two files copied onto it
+        i = args.index("--base")
+        base = args[i + 1]
+        del args[i:i + 2]
     if "--keep-blank" in args:                     # copy the image a D:blank / FORMAT step wrote to PATH (one machine)
         i = args.index("--keep-blank")
         keep_blank = args[i + 1]
@@ -315,6 +321,11 @@ def main():
         out = probe_tmp.tmp(f"session_{key}.txt")
         dsk = probe_tmp.tmp(f"session_{key}.dsk")
         img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
+        if base:                                     # another disk (e.g. one zerobas formatted): Microsoft's two
+            img = bytearray(open(base, "rb").read())   # files copied onto it, image to image, never read (copy_file)
+            oracle = open(DOS, "rb").read()
+            for name in ("MSXDOS.SYS", "COMMAND.COM"):
+                DC.copy_file(oracle, img, name)
         ours = add_files(img, files)
         guard_contents(steps, ours)
         open(dsk, "wb").write(img)

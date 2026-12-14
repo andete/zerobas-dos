@@ -184,6 +184,32 @@ def disk_contents(img, own_files=()):
     return {"bpb": {k: v for k, v in p.items() if not k.endswith("_off")}, "entries": entries}
 
 
+def copy_file(src, dst, name):
+    """Copy a file from one image COPY to another (dst, a bytearray, in place: a new directory entry and clusters), so
+    a disk can carry Microsoft's two files for a run in an emulator. The bytes go from image to image only: nothing
+    of them is returned -- the caller gets the file's size and SHA-256, as disk_contents gives them -- so a DOS file
+    stays "hashed, never read". The destination is a temp-root image like every disk a probe attaches."""
+    import importlib
+    p = bpb(src)
+    clus = p["sectors_per_cluster"] * p["bytes_per_sector"]
+    for i in range(p["root_entries"]):
+        off = p["root_off"] + 32 * i
+        e = src[off:off + 32]
+        if e[0] in (0, 0xE5):
+            continue
+        n = e[0:8].decode("latin-1").rstrip() + "." + e[8:11].decode("latin-1").rstrip()
+        if n != name:
+            continue
+        size = struct.unpack_from("<I", e, 28)[0]
+        body = b"".join(src[p["data_off"] + (c - 2) * clus:p["data_off"] + (c - 1) * clus]
+                        for c in _chain(bytes(src), p, struct.unpack_from("<H", e, 26)[0]))[:size]
+        add = importlib.import_module("disk_probe_bdos").fat12_add       # probes/dos, on the caller's path
+        base, ext = name.split(".")
+        add(dst, base, ext, body)
+        return {"name": name, "size": size, "sha256": hashlib.sha256(body).hexdigest()}
+    raise ValueError(f"{name} not on the source image")
+
+
 def image_diff(a, b):
     """Where two images of the same geometry differ: a count of differing bytes per region (boot sector, FAT, root
     directory, data), and the clusters that differ. Never the bytes (ruling 2026-12-02: image differences are

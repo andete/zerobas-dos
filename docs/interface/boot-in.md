@@ -65,6 +65,12 @@ file loaded, BC = HL = its length, DE = 0, AF = `$0142`, interrupts off, page 1 
 answer, `$0005` holds zeros -- **but SP = `$C1FE`, IX = `$7A71` / `$7A72` / `$7A73` (not a DPB) and IY = `$C04C`**
 on the references (zerobas's own machine: SP = `$F072`, IX = `$F195`, DE = 1, F = 44h) `[M [zbformat_bootin_20261214.out](../../scratchpad/zbformat_bootin_20261214.out)]`.
 
+**Microsoft's MSXDOS.SYS boots from that disk too**: with its MSXDOS.SYS and COMMAND.COM copied onto it (image to
+image, never read: `dos_capture.copy_file`), MSX-DOS 1.03 / COMMAND 1.08 start on the CF-3300, the VG-8020 + HBD-F1,
+the NMS 8250, the NMS 8255 and zerobas, and the DIR session runs (716,800 bytes free on the fresh disk) `[M
+[zbformat_msdos_20261214.out](../../scratchpad/zbformat_msdos_20261214.out)]`. So the different SP / IX / IY do not
+matter to it, and the swap matrix's two boot sectors, Microsoft's and zerobas FORMAT's, both start Microsoft's files.
+
 **So an MSXDOS.SYS may rely on** the entry at `$0100`, BC = HL = its length and page 1 showing the disk ROM, **and
 not on SP, IX or IY**, which depend on the boot sector: it sets its own stack first and finds the DPBs itself (ALLOC,
 or `$50A9` for drive B) `[M]`.
@@ -87,7 +93,7 @@ or `$50A9` for drive B) `[M]`.
 - The largest MSXDOS.SYS the boot sector loads; whether it ever reads past `$C000` `[A]`.
 - Which of the start's settings the CF-3300's ROM needs before `$F37D` works from a full-RAM page 0
   ([rom-surface.md](rom-surface.md)) `[A]`.
-- (Settled: zerobas FORMAT's boot sector starts it too, with SP / IX / IY of its own -- above.) Whether it starts Microsoft's MSXDOS.SYS (the swap matrix in
+- (Settled: zerobas FORMAT's boot sector starts ours and Microsoft's MSXDOS.SYS, with SP / IX / IY of its own -- above; the swap matrix in
   [spec-plan.md](../spec-plan.md)) `[A]`.
 
 ## Related
