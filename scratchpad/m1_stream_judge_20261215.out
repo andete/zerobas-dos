@@ -116,3 +116,8 @@ M2: 1 difference(s); accepted 2 x a file under test in a listing; accepted 3 x f
    stream      step 12 'T:DIR SDR.TXT': line 0: reference 'STXT{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>' / subject ' RTXT{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>'
 M5: 1 difference(s); accepted 2 x a file under test in a listing; accepted 3 x free bytes: the files under test; accepted 1 x own wording
    stream      step 12 'T:DIR SDR.TXT': line 0: reference 'STXT{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>' / subject ' RTXT{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>'
+######## cmd_drive
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording

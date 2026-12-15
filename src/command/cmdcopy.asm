@@ -101,6 +101,25 @@ cpp5a:  xor a
 cpp6:   ld a,(cpn)
         or a
         jp z,nofile
+        ld a,(cpn)              ; ---- every drive first, the sources' and the target's: one not there and
+        ld b,a                  ; nothing is opened, "0 files copied" (cmd_drive)
+        ld hl,cpsrc
+cpv1:   push bc
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        inc hl
+        push hl
+        ex de,hl
+        ld de,dirfcb
+        call pfcb
+        pop hl
+        pop bc
+        ld a,(dirfcb)
+        inc a
+        jp z,cpinv
+        djnz cpv1
         ld hl,(cptgt)           ; no target: its mode is the last switch's
         ld a,h
         or l
@@ -118,7 +137,7 @@ cpt1:   ld de,cmdfcb            ; ---- the target's pattern
         call pfcb
         ld a,(cmdfcb)
         inc a
-        jp z,badcmd             ; an invalid drive
+        jp z,cpinv
 cpt2:   ld hl,cmdfcb+1          ; no name: all '?' (the source's)
         ld a,(hl)
         cp ' '
@@ -252,6 +271,7 @@ cpf9:   ld hl,cpidx
         ld hl,1
         ld (cpcnt),hl
 cpf9b:  call cpwrite            ; the targets
+cpcount:
         ld hl,(cpcnt)           ; "N file(s) copied"
         ld b,8
         call dec16
@@ -264,8 +284,12 @@ cpf9b:  call cpwrite            ; the targets
         ld a,'s'
         call nz,pch
         ld de,t_copied
-        call prs
-        jp crlf
+        jp prs
+
+cpinv:  ld hl,0                 ; a drive not there: the message, no line, "0 files copied"
+        ld (cpcnt),hl
+        call baddrv
+        jr cpcount
 
 cpnf:   jp nofile               ; no such source: nothing made that was not already written
 

@@ -25,7 +25,7 @@ The rule from now on: a behaviour no page states is measured and written down be
 | A5 | [resident.asm:473](../src/msxdos/resident.asm:473) | COMMAND.COM re-entered with IY = `$DC5B` | IY = `$DA40` | [shell.md:56](interface/shell.md:56) |
 | A6 | [shell.asm:224-229](../src/command/shell.asm:224) | a program gets HL = 0, DE = `$0080`, SP; AF, BC, IX, IY left over | AF `$0044`, BC `$581A`, IX = drive A's DPB, IY `$DA40` | [program-environment.md:39](interface/program-environment.md:39) |
 | A7 | [shell.asm](../src/command/shell.asm) | `$F23B` never touched | read and written every command (what is written `[A]`) | [shell.md:80](interface/shell.md:80) |
-| A8 | [shell.asm:33](../src/command/shell.asm:33) | the prompt: CURDRV | SELDSK with E = FFh, then CURDRV (what it is for `[A]`) | [COPY.md:111](command/COPY.md:111) |
+| A8 | [shell.asm:33](../src/command/shell.asm:33) | the prompt: CURDRV | SELDSK with E = FFh, then CURDRV (what it is for `[A]`) | [COPY.md:111](command/COPY.md:111) | **Done 2026-12-15** (and the count it answers checks a named drive: shell.md).
 | A9 | [cmdcopy.asm:209](../src/command/cmdcopy.asm:209) | COPY searches with an FCB of its own | searches with `$005C`, parsed again for each `+` source (the DE differs only; no screen or disk difference) | [COPY.md:95](command/COPY.md:95) |
 | A10 | [shell.asm](../src/command/shell.asm) | fixed addresses whatever `($0006)` is | Microsoft's COMMAND.COM reads `($0007)`; whether its cells move with it `[A]` | [shell.md:85](interface/shell.md:85) |
 

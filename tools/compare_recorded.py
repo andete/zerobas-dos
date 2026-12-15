@@ -330,6 +330,25 @@ def free_bytes(rt, st, deltas):
     return rt, FREE.sub(fix, st)
 
 
+DIR_TIMED = re.compile(r"(?<![A-Z0-9])([A-Z0-9$&#@!%'()`~_^-]{1,8}) +([A-Z0-9$&#@!%'()`~_^-]{0,3}) +\d+ +[\d-]+ +(\d+:\d\d[ap])")
+
+
+def stamp_slack(rt, st, ref, sub):
+    """a file whose time stamp both disks afterwards hold within STAMP_SLACK (same_file: written a moment sooner or
+    later): its time in a DIR row is the reference's"""
+    rtimes = {(m.group(1), m.group(2)): m.group(3) for m in DIR_TIMED.finditer(rt)}
+    rd, sd = disk_view(ref.get("disk", [])), disk_view(sub.get("disk", []))
+    def fix(m):
+        key = (m.group(1), m.group(2))
+        name = m.group(1) + ("." + m.group(2) if m.group(2) else "")
+        t = rtimes.get(key)
+        if t is None or t == m.group(3) or name not in rd or not same_file(rd[name], sd.get(name)) or \
+                rd[name][3] == sd[name][3]:
+            return m.group(0)
+        return m.group(0)[:m.start(3) - m.start(0)] + t
+    return rt, DIR_TIMED.sub(fix, st)
+
+
 def own_wording(rt, st, wording):
     """a line our files word their own way (src/wording.json): the same message class and arguments"""
     if not wording:
@@ -366,7 +385,7 @@ def stream_diffs(ref, sub, machine, wording=None, accepted=None):
     and line breaks included. Exceptions, each counted into `accepted` by its reason: in a command line during which
     Ctrl-C / Ctrl-S / CTRL+STOP was typed, how much was printed before the key took (cut_short: timing); a line our
     files word their own way (src/wording.json, the same class and arguments); a file under test in a DIR listing,
-    and the free bytes it frees. Answers recorded before the
+    and the free bytes it frees; DIR's time for a file whose stamp the disks afterwards hold within STAMP_SLACK. Answers recorded before the
     stream was: nothing to judge"""
     if "stream" not in ref or "stream" not in sub:
         return []
@@ -384,7 +403,9 @@ def stream_diffs(ref, sub, machine, wording=None, accepted=None):
         why = []
         for reason, fn in (("a file under test in a listing", own_file_rows),
                            ("free bytes: the files under test", lambda x, y: free_bytes(x, y, deltas)),
-                           ("own wording", lambda x, y: own_wording(x, y, wording))):
+                           ("own wording", lambda x, y: own_wording(x, y, wording)),
+                           ("a time stamp within STAMP_SLACK (the disk's rule): DIR's time column",
+                            lambda x, y: stamp_slack(x, y, ref, sub))):
             nr, ns = fn(rt, st)
             if (nr, ns) != (rt, st):
                 why.append(reason)

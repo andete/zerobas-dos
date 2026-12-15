@@ -35,6 +35,9 @@ own handling, the same on the three machines.
 Ctrl-C while a long file is shown stops the output at once (a 400-line file: after its first few lines), `^C`, back
 at the prompt; `TYPE NUL` shows nothing `[M [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]`.
 
+With no name, TYPE still calls FOPEN (with the blank name; it fails: `File not found`), after setting the DMA
+(the calls of cmd_type). A drive that is not there: `Invalid drive specification`, no call (cmd_drive).
+
 ## Open
 
 - Ctrl-S in the middle of a long output `[A]`.

@@ -59,7 +59,9 @@ The date's form follows `$F30E` (0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY; [phase0-sur
 | CF-3300 | 0 | `03-04-14` (YY-MM-DD, zero-padded) | `[M]` |
 | VG-8020 + HBD-F1, NMS 8250 | 1 | ` 4-14-03` (month space-padded, MM-DD-YY) | `[M]` |
 
-An entry whose date word is 0 shows no date (and no time) on all three `[M]`.
+An entry whose date word is 0 shows no date (and no time) on all three `[M]`. An entry whose time word is 0 shows its
+date and no time (`C1       TXT      16  1-01-84`: a file written on the VG-8020 + HBD-F1, no clock; the stream of
+cmd_copy2, 2026-12-15) `[M]`.
 
 Hidden (02h) and system (04h) files are not listed, not counted, and not found by TYPE, COPY or DEL; a read-only file
 (01h) is listed `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]`.

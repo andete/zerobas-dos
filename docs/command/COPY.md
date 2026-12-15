@@ -110,6 +110,15 @@ the same under either COMMAND.COM, which ones being timing).
    shorter size, and the next read gives nothing.
 5. After the count, at the prompt, SELDSK with E = FFh (open: what it is for `[A]`), then CURDRV.
 
+### A drive that is not there `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]`
+
+Every name's drive -- each source's and the target's -- is checked first, against the number of drives the prompt's
+SELDSK FFh answered: one not there and nothing is searched or opened; `Invalid drive specification` and the count
+on the same row: `Invalid drive specification       0 files copied`. The first such COPY in cmd_drive (`COPY C:X Y`,
+the first COPY after programs ran) also makes an FOPEN of the buffer's FCB at `$0100` and says `Write error` before
+the count; the same command later does not. Read as Microsoft's COPY acting on what the buffer at `$0100` held from
+before `[A]`: not reproduced by ours, and reported by the comparator as a difference.
+
 ## Open
 
 - Copying to `B:` on a one-drive machine (the swap prompts), a full disk `[A]`. (Why `COPY NUL T9.TXT` leaves no

@@ -28,6 +28,10 @@ SPDX-License-Identifier: BSD-2-Clause
 | `n` in lower case | taken as `N` (a lower-case `y` not measured) `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
 | a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; one `A` ends it `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
 
+The question's key is echoed; after `N` nothing more (the prompt's CR LF follows: `(Y/N)? N{0D}{0A}A>`), after `Y`
+a CR LF and the files go, after another key a CR LF and the question again (the stream of cmd_delren, cmd_copy2,
+cmd_open_files). A drive that is not there: `Invalid drive specification`, no call (cmd_drive).
+
 ## Open
 
 - Retry and Ignore on a write-protected disk for DEL `[A]`.

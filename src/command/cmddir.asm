@@ -44,7 +44,7 @@ dfc1:   ld (de),a
         call dqm
         ld a,(dirfcb)
         inc a
-        jp z,badcmd             ; an invalid drive
+        jp z,baddrv             ; a drive that is not there (cmd_drive)
         ld de,dta
         ld c,F_SETDTA
         call BDOS
@@ -65,7 +65,11 @@ dl1:    call BDOS
         ld hl,(dcount)
         inc hl
         ld (dcount),hl
-dl2:    ld de,dta               ; the DMA set again before every SNEXT, as Microsoft's (its calls: cmd_copy's DIR)
+dl2:    ld hl,dirfcb+1          ; SNEXT only for a name with wildcards (its calls: no SNEXT for DIR T1.TXT)
+        call haswild
+        or a
+        jr z,dl3
+        ld de,dta               ; the DMA set again before every SNEXT, as Microsoft's (its calls: cmd_copy's DIR)
         ld c,F_SETDTA
         call BDOS
         ld de,dirfcb
@@ -146,11 +150,14 @@ dentry: ld hl,dta+1
         jr z,de1
         call pspace
         call pdirdate
-        ld a,(LINLEN)           ; the time from width 36
-        cp 36
+        ld a,(LINLEN)           ; the time from width 36, when it is not 0 (cmd_copy2 on the VG-8020 + HBD-F1: a
+        cp 36                   ; file written with no clock shows its date alone)
         jr c,de1
-        call pspace
         ld hl,(dta+23)
+        ld a,h
+        or l
+        jr z,de1
+        call pspace
         call pdirtime
 de1:    call newl
         jr drow
@@ -183,5 +190,5 @@ drow:   ld a,(dflags)
 t_file: db " file$"
 t_3sp:  db "   $"
 t_4sp:  db "    $"
-t_free: db " bytes free", 13, 10, "$"
+t_free: db " bytes free$"
 t_strike: db "Strike a key when ready $"

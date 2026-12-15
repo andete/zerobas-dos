@@ -40,6 +40,9 @@ CLASSES = [
      "DIR's count (and the free bytes on the same line from width 34)"),
     ("DIR_FREE", "COMMAND.COM", r"(?P<free>\d+) bytes fr?e?e?", "", "DIR's free bytes on their own line (width 33 or less)"),
     ("RENAME_ERROR", "COMMAND.COM", r"Rename error", "", "REN: the new name exists or the file is missing"),
+    ("INVALID_DRIVE", "COMMAND.COM", r"Invalid drive specification(?P<werr>Write error)?(?: +(?P<n>\d+) files? copied)?", "",
+     "a drive that is not there (below SELDSK FFh's count): X: alone, X:PROG, DIR, TYPE, DEL, REN's first name, COPY's "
+     "any name (then COPY's count on the same row; the first COPY after a program also \"Write error\": cmd_drive)"),
     ("INVALID_PARAMETER", "COMMAND.COM", r"Invalid parameter", "", "MODE outside 1-40, or no number"),
     ("BAD_PARAMETER", "the disk ROM (FORMAT, $4025)", r"Bad parameter", "", "FORMAT: a choice not in the ROM's list"),
     ("DEL_ALL", "COMMAND.COM", r"Are you sure \(Y/N\)\?(?P<key>.*)", "Y deletes, N keeps, other keys ask again",

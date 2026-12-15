@@ -43,7 +43,8 @@ dp1:    call pdfmt
         call crlf
         ld de,t_newdate
         call prs
-        jp getline
+        call bufin
+        jp crlf                 ; CR LF after the date's BUFIN (its calls: 0A 02*2)
 
 ; pdirdate: the directory date word HL as DIR shows it (a two-digit year)
 pdirdate:

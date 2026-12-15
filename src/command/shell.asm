@@ -28,9 +28,17 @@ c_start:
         call z,dprompt
 warm:   ld sp,STKTOP
 
-; ---- the prompt ------------------------------------------------------------------------------------------------
-prompt: ld sp,STKTOP
-        call newl               ; a new row unless the cursor is at its start (a program's last line, a ^C)
+; ---- the prompt (shell.md "Around a command line") ----------------------------------------------------------
+; SELDSK with E = FFh, CR LF always (so a command that printed nothing leaves an empty row; no message ends with
+; CR LF of its own but "Bad command or file name"), CURDRV, the drive and '>'. After an empty line: from prompt2,
+; no SELDSK and no CR LF (the calls of cmd_delren / cmd_dir: 0A 02 19 02*2 0A).
+prompt: ld e,0FFh
+        ld c,F_SELDSK
+        call BDOS
+        ld (ndrv),a             ; the drives there are: a named drive is checked against it, no call
+        call crlf
+prompt2:
+        ld sp,STKTOP
         ld c,F_CURDRV
         call BDOS
         add a,'A'
@@ -42,15 +50,16 @@ prompt: ld sp,STKTOP
         jr prompt
 
 ; getline: BUFIN into linebuf (keeping its contents: the template), then a line feed after BUFIN's carriage return;
-; the line is ended with CR in the buffer
+; the line is ended with CR in the buffer. bufin: the same without the line feed (the date prompt's CR LF instead)
 getline:
-        ld hl,linebuf
+        call bufin
+        ld a,10
+        jp pch
+bufin:  ld hl,linebuf
         ld (hl),127
         ex de,hl
         ld c,F_BUFIN
         call BDOS
-        ld a,10
-        call pch
         ld hl,linebuf+1
         ld c,(hl)
         ld b,0
@@ -86,7 +95,7 @@ docmd:  ld hl,linebuf+2
         call skipsp
         ld a,(hl)
         cp 13
-        ret z                   ; an empty line
+        jp z,prompt2            ; an empty line: the prompt again, no new row
         ld (cmdpos),hl
         call wordend            ; HL: the first character after the command's name
         ld (tailpos),hl
@@ -126,8 +135,9 @@ int4:   inc hl                  ; the address after the 0
         inc hl
         ld d,(hl)
         pop hl
-        ex de,hl
-        jp (hl)
+        push de
+        ld de,t_curoff          ; an internal command: the cursor off while it runs (ESC x5, CR)
+        jp prs                  ; and on into it
 
 ; the internal commands: name, 0, routine (one module each; the rest come in later slices, build-design 5.1)
 cmdtab: db "DIR",0
@@ -146,34 +156,30 @@ cmdtab: db "DIR",0
         dw copy
         db 0
 
-; chdrive: "X:" alone selects drive X if it exists (LOGIN's vector), else Bad command
+; chdrive: "X:" alone selects drive X -- SELDSK and nothing more -- if it is there, else "Invalid drive
+; specification" (cmd_drive: "C:", "H:")
 chdrive:
         ld a,(cmdword)
         sub 'A'
         jp c,badcmd
-        cp 8
-        jp nc,badcmd
         ld e,a
         call drvok
-        jp z,badcmd
+        jp z,baddrv
         ld c,F_SELDSK
         jp BDOS
 
-; drvok: drive E (0 = A) in LOGIN's vector? NZ if it is; E kept
-drvok:  push de
-        ld c,F_LOGIN
-        call BDOS
-        pop de
-        ld b,e
-        inc b
-drv1:   dec b
-        jr z,drv2
-        srl h
-        rr l
-        jr drv1
-drv2:   ld a,l
-        and 1
+; drvok: drive E (0 = A) there -- below the number the prompt's SELDSK FFh answered (2 on the one- and two-drive
+; machines: m2_seldsk_20261215.out)? NZ if it is; E kept
+drvok:  ld a,(ndrv)
+        dec a
+        cp e                    ; carry: ndrv - 1 < E, not there
+        sbc a,a                 ; FFh not there, 0 there
+        cpl
+        or a
         ret
+
+baddrv: ld de,t_baddrv
+        jp prs
 
 ; ---- an external command: NAME.COM loaded at $0100 and run --------------------------------------------------------
 extern: ld hl,(cmdpos)          ; the name (and its drive) into an FCB of ours, extension COM
@@ -181,7 +187,7 @@ extern: ld hl,(cmdpos)          ; the name (and its drive) into an FCB of ours, 
         call pfcb
         ld a,(cmdfcb)
         inc a
-        jp z,badcmd             ; an invalid drive
+        jp z,baddrv             ; a drive that is not there (cmd_drive: "C:FN0")
         ld a,(cmdfcb+1)
         cp ' '
         jp z,badcmd
@@ -189,36 +195,36 @@ extern: ld hl,(cmdpos)          ; the name (and its drive) into an FCB of ours, 
         ld de,cmdfcb+9
         ld bc,3
         ldir
-        xor a
-        ld (cmdfcb+12),a
+        xor a                   ; as Microsoft's calls it (shell.md): SETDTA, SFIRST (none: Bad command), FOPEN,
+        ld (cmdfcb+12),a        ; the cursor on (ESC y5, CR), SETDTA $0100, one RDBLK of bytes up to us, SETDTA
+        ld de,dta               ; $0080 (a .BAT comes with batch files, build-design 5.1 slice 4)
+        ld c,F_SETDTA
+        call BDOS
+        ld de,cmdfcb
+        ld c,F_SFIRST
+        call BDOS
+        inc a
+        jp z,badcmd
         ld de,cmdfcb
         ld c,F_FOPEN
         call BDOS
         inc a
-        jp z,badcmd             ; no such .COM (a .BAT comes with batch files, build-design 5.1 slice 4)
-        xor a
-        ld (cmdfcb+32),a        ; from its first record
-        ld hl,TPA
-load1:  push hl
-        ex de,hl
+        jp z,badcmd
+        ld de,t_curon
+        call prs
+        ld de,TPA
         ld c,F_SETDTA
         call BDOS
+        ld hl,1
+        ld (cmdfcb+14),hl       ; records of one byte, from the first
+        dec hl
+        ld (cmdfcb+33),hl
+        ld (cmdfcb+35),hl
+        ld hl,CBASE-TPA
         ld de,cmdfcb
-        ld c,F_RDSEQ
+        ld c,F_RDBLK
         call BDOS
-        pop hl
-        or a
-        jr nz,load2             ; the end of the file
-        ld de,128
-        add hl,de
-        ld de,CBASE-128         ; the next record must end below us
-        or a
-        push hl
-        sbc hl,de
-        pop hl
-        jr c,load1
-        jr z,load1
-load2:  ld de,TAIL              ; the default DMA again
+        ld de,TAIL              ; the default DMA again
         ld c,F_SETDTA
         call BDOS
         ld sp,PROGSP+2          ; $0000 on top: the program's RET is the warm boot (program-environment.md)
@@ -239,9 +245,12 @@ badcmd: ld de,t_badcmd
         include "cmdutil.asm"
 
 ; ---- texts ('$' ends each: STROUT) --------------------------------------------------------------------------------
-t_banner: db "COMMAND version 1.08", 13, 10, "$"
+t_banner: db 13, 10, "COMMAND version 1.08", 13, 10, 13, 10, "$"
 t_badcmd: db "Bad command or file name", 13, 10, "$"
-t_nofile: db "File not found", 13, 10, "$"
+t_nofile: db "File not found$"
+t_baddrv: db "Invalid drive specification$"
+t_curoff: db 27, "x5", 13, "$"
+t_curon:  db 27, "y5", 13, "$"
 t_com:  db "COM"
 
         if ($-CBASE) and 1      ; a whole number of words
@@ -279,7 +288,8 @@ cpwh    equ cpfiles+2           ; cpwrite: this header, its end, its length
 cpwe    equ cpwh+2
 cpwl    equ cpwe+2
 cprr    equ cpwl+2              ; a random record kept over FOPEN (4)
-cmdword equ cprr+4             ; the command's name, upper-cased, 0-ended
+ndrv    equ cprr+4              ; the number of drives, from the prompt's SELDSK FFh
+cmdword equ ndrv+1             ; the command's name, upper-cased, 0-ended
 cmdpos  equ cmdword+14          ; where the name starts in linebuf
 tailpos equ cmdpos+2            ; where its tail starts
 num32   equ tailpos+2           ; a 32-bit number to print

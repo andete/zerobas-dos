@@ -225,6 +225,7 @@ def extra_prompt():
     return sub, changed
 
 
+COPYM2 = json.load(open(os.path.join(ROOT, "tests", "recorded", "cmd_copy.json")))["machines"]["M2"]
 SCTRL = json.load(open(os.path.join(ROOT, "tests", "recorded", "session_ctrl.json")))["machines"]["CF"]
 DIRREC = json.load(open(os.path.join(ROOT, "tests", "recorded", "cmd_dir.json")))["machines"]["CF"]
 
@@ -294,6 +295,7 @@ def case_cases():
     yield "A19 COMMAND.COM's own row in DIR's stream (the file under test)", stream_sub(REF, 17, "COMMAND  COM    6528 02-10-16", "COMMAND  COM    6600"), None, True
     yield "A20 a file shown one line shorter before Ctrl-C took (timing, session_ctrl)", stream_sub(SCTRL, 12, "LINE 0004 OF THE LONG FILE{0D}{0A}", ""), None, True, SCTRL
     yield "D22 an extra line break in a line with Ctrl-C (no timing)", stream_sub(DIRREC, 12, "^C{0D}{0A}A>", "^C{0D}{0A}{0D}{0A}A>"), None, False, DIRREC
+    yield "D23 DIR's time for a file whose stamps are the same on both disks (NMS 8250, cmd_copy)", stream_sub(COPYM2, 17, "10:00a", "10:02a"), None, False, COPYM2
     yield "D8 a smaller MSXDOS.SYS and DIR's free bytes 2048 higher", both(
         disk_map(REF, lambda e: dict(e, size=e["size"] - 1024) if e["name"] == "MSXDOS.SYS" else e)[0], free_plus(2048)), None, False
 

@@ -116,16 +116,26 @@ the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-1
 
 1. **After BUFIN** returns (it echoes the CR): CONOUT LF.
 2. **Before an internal command:** STROUT of `ESC x5` CR -- the cursor off while the command runs.
-3. **A command's last line has no CR LF:** `File not found` ends at the cursor; the next prompt ends it.
-4. **The prompt:** SELDSK with E = FFh (no drive: none is selected; that SELDSK answers the number of drives in A, which
-   would be what Microsoft's asks it for, is not yet checked `[A]`), then CR LF **always**, CURDRV, the drive letter and `>`, BUFIN. So a command that prints nothing
+3. **A command's last line has no CR LF:** `File not found`, `Rename error`, `Invalid drive specification`, DIR's
+   `bytes free`, COPY's `files copied` end at the cursor; the next prompt ends them. `Bad command or file name` is
+   the exception: it has its own CR LF, so an empty row follows it.
+4. **The prompt:** SELDSK with E = FFh -- no drive is selected; it answers the number of drives in A, 2 on the one-
+   and the two-drive machines alike (`[M [m2_seldsk_20261215.out](../../scratchpad/m2_seldsk_20261215.out)]`) -- then
+   CR LF **always**, CURDRV, the drive letter and `>`, BUFIN. After an **empty line** none of that: LF after BUFIN,
+   then CURDRV and the prompt again on the next row (the calls: `0A 02 19 02*2 0A`). So a command that prints nothing
    (ERASE, REN, a program with no output) leaves **one empty row** before the next prompt: after `ERASE T2.TXT` on
    row 12 the next `A>` is on row 14. The same after the cold start's date prompt: CR LF after its BUFIN, then the
    prompt's own -- an empty row between `Enter new date:` and the first `A>`.
-5. **`B:` alone:** SELDSK with E = 1 and nothing more (no LOGIN), then the prompt's SELDSK FFh. How an invalid drive
-   is refused is not yet measured `[A]` (with the drive count from the prompt's SELDSK, presumably).
-6. **A program** (`FN0`): SETDTA, SFIRST, FOPEN, then STROUT of `ESC y5` CR -- the cursor on again -- then SETDTA to
+5. **A drive named** is checked against that count, with no call (no LOGIN): `B:` alone is SELDSK with E = 1 and
+   nothing more; a drive at or above the count -- `C:`, `H:`, `C:PROG`, `DIR C:`, `TYPE C:X`, `DEL C:X`, `REN C:X Y`,
+   any name of a COPY -- is `Invalid drive specification`, before any file is touched (COPY: then its count, `0 files
+   copied`, on the same row; REN's second name is not checked: `REN X C:Y` is a Rename error). Recorded: cmd_drive
+   on the four references.
+6. **A program** (`FN0`): SETDTA, SFIRST (not found: `Bad command or file name`), FOPEN, then STROUT of `ESC y5` CR -- the cursor on again -- then SETDTA to
    `$0100`, **one** random block read (27h), SETDTA `$0080`, and the program runs.
+9. **The cold start:** COMMAND.COM's banner is CR LF, `COMMAND version 1.08`, CR LF, CR LF (one STROUT); then an FOPEN
+   (AUTOEXEC.BAT, batch files: slice 4); then the date prompt -- `Current date is ` by STROUT, the date by CONOUT,
+   CR LF `Enter new date: ` by STROUT, BUFIN, **CR LF** (not LF alone) -- or, with a clock, straight to the prompt.
 7. **DIR** sets the DMA again before every SNEXT, and calls SNEXT only for a name with wildcards; DIR /W prints each
    entry after the SNEXT that finds the next one (16 characters for the left one, 12 and CR LF for the right one).
 8. **TYPE** sets the DMA, then FOPEN (with no name too: it fails, `File not found`), then reads.
@@ -133,8 +143,14 @@ the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-1
 The screens can not show item 4's empty rows (the screen reader keeps no empty row:
 [absbuf_probe.py](../../probes/dos/absbuf_probe.py) `screen_text`) nor items 2 and 6; since 2026-12-15 every answer
 records the console stream, and the comparator judges it exactly ([dev-workflow.md](../dev-workflow.md)). Our
-COMMAND.COM still prints CR LF only when the cursor is not at a row's start and ends its messages with CR LF -- the
-same rows without the empty ones -- and turns the cursor neither off nor on: the stream reports it in every script.
+COMMAND.COM does all of the above since 2026-12-15 but item 9's FOPEN (slice 4); what it still differs in:
+
+- **A bare DIR on the test disk** (`DIR`, `DIR /W`, `DIR /P`): Microsoft's SFIRST returns an entry it does not show,
+  then SNEXT returns LIST; ours gets LIST from SFIRST. Directory slot 0 of that disk is a volume label (host-side,
+  by kind only). No FCB of ours returns it: not the extent byte, not the drive byte, not bytes 13-14 (`[M
+  [m2_sfall_20261215.out](../../scratchpad/m2_sfall_20261215.out)]`, `[M
+  [m2_sfvol_20261215.out](../../scratchpad/m2_sfvol_20261215.out)]`); what Microsoft's FCB holds there is not read
+  (its memory). Open; the listing is the same, the calls differ.
 
 ## Open
 

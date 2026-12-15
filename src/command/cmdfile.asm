@@ -5,7 +5,8 @@
 ; The names come parsed in the default FCBs: $005C the first parameter, $006C the second (program-environment.md).
 
 ; ---- TYPE: the file's bytes up to a Ctrl-Z or its end ---------------------------------------------------------------
-type:   ld de,dta               ; the DMA first, then FOPEN and the reads (Microsoft's calls: cmd_copy's TYPE)
+type:   call fcb1drv
+        ld de,dta               ; the DMA first, then FOPEN and the reads (Microsoft's calls: cmd_copy's TYPE)
         ld c,F_SETDTA
         call BDOS
         call opensrc
@@ -28,16 +29,22 @@ typ2:   ld a,(hl)
         djnz typ2
         jr typ1
 
+; fcb1drv: the first parameter's drive not there: "Invalid drive specification" and the command ends (returns to
+; the command's caller); else back
+fcb1drv:
+        ld a,(FCB1)
+        inc a
+        ret nz
+        pop hl
+        jp baddrv
+
 ; opensrc: the first parameter into srcfcb and opened (the first match of a wildcard: TYPE.md), read one byte at a
 ; time from record 0. NZ if open
 opensrc:
         ld hl,FCB1
         ld de,srcfcb
         call fcbcopy
-        ld a,(srcfcb+1)
-        cp ' '
-        ret z                   ; no name
-        ld de,srcfcb
+        ld de,srcfcb            ; no name too: FOPEN, which fails (Microsoft's calls: cmd_type's TYPE alone)
         ld c,F_FOPEN
         call BDOS
         inc a
@@ -74,7 +81,8 @@ nofile: ld de,t_nofile
         jp prs
 
 ; ---- DEL / ERASE: every match; *.* asks first --------------------------------------------------------------------
-del:    ld a,(FCB1+1)
+del:    call fcb1drv
+        ld a,(FCB1+1)
         cp ' '
         jr z,nofile
         ld hl,FCB1+1            ; all eleven '?': the question (DEL.md)
@@ -84,16 +92,16 @@ del1:   ld a,(hl)
         cp '?'
         jr nz,del3
         djnz del1
-del2:   ld de,t_sure            ; "Are you sure (Y/N)? ", one key echoed, CR LF; asked again until Y or N
+del2:   ld de,t_sure            ; "Are you sure (Y/N)? ", one key echoed; asked again until Y or N
         call prs
         ld c,F_CONIN
         call BDOS
         call upcase
+        cp 'N'                  ; N: nothing more (the prompt's CR LF follows); Y or another key: CR LF, and
+        ret z                   ; another key asks again (the stream: cmd_delren, cmd_open_files)
         push af
         call crlf
         pop af
-        cp 'N'
-        ret z
         cp 'Y'
         jr nz,del2
 del3:   ld hl,FCB1
@@ -107,7 +115,8 @@ del3:   ld hl,FCB1
         ret
 
 ; ---- REN / RENAME: the old name at +1, the new at +17 -- $005C and $006C as they lie (CP/M's layout) ---------------
-ren:    ld a,(FCB1+1)
+ren:    call fcb1drv            ; the first name's drive only: the second's is not looked at (cmd_drive: "REN X
+        ld a,(FCB1+1)           ; C:Y" is a Rename error)
         cp ' '
         jr z,renerr
         ld a,(FCB2+1)
@@ -126,4 +135,4 @@ renerr: ld de,t_renerr
         jp prs
 
 t_sure:   db "Are you sure (Y/N)? $"
-t_renerr: db "Rename error", 13, 10, "$"
+t_renerr: db "Rename error$"
