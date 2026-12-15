@@ -278,7 +278,11 @@ intst:  push af
         ret
 
 
+    if defined F37D_SLT             ; f37d_probe --sltsync: slot routines that keep SLTTBL in step (rule 18)
+SLTSYNC equ 1
+    else
 SLTSYNC equ 0                   ; p0svc.inc as first run
+    endif
         include "p0svc.inc"
 
 ; ---- a page-0 entry was reached: record it, abandon the row ----

@@ -85,7 +85,7 @@ Rules, each with its evidence:
 5. **E3 answers as E1** on every row's A (SETDTA's A aside, which no published output defines) on all five ROMs where
    the row returns `[M E1 vs E3]`, and file data lands in page-0 RAM: RDSEQ leaves SECOND.DAT's record 0 at `$0080`
    `[M run 4 detail]`.
-6. **NMS 1200 and NMS 8250: absolute sectors with a page-0 buffer fail from E3.** The NMS 1200 hangs on RDABS and
+6. **NMS 1200 and NMS 8250: absolute sectors with a page-0 buffer fail from E3** (the NMS 8250's part was our stale SLTTBL, rule 18; the NMS 1200's stands). The NMS 1200 hangs on RDABS and
    WRABS; the NMS 8250 hung on WRABS in the last three runs and reached `$0005` in its first
    `[M [f37d_M2_20261203.out](../scratchpad/f37d_M2_20261203.out) row 35]` (a second run showed C = 01h, console input,
    as an error prompt would; that file was overwritten, so C = 01h is unsaved). With the buffer at `$C400` both return
@@ -120,10 +120,10 @@ buffer at `$C400` (page 3) and `$2000` (page 0).
 
 Rules:
 
-11. **On the NMS 8250 the bridge is the disk ROM's DOS-boot state**: after a Disk BASIC boot our page-0 services fail on
+11. (Void 2026-12-15: the E3 failure was our stale SLTTBL, rule 18.) **On the NMS 8250 the bridge is the disk ROM's DOS-boot state**: after a Disk BASIC boot our page-0 services fail on
     a page-0 buffer (E3); after the ROM's DOS boot the same services work, with Microsoft's MSXDOS.SYS (V3) and without
     it (V5) `[M absbridge_stack512, absbridge_v5]`. Our MSXDOS.SYS, booted the same way, inherits it.
-12. **On the CF-3300 a page-0 WRABS needs more than the ROM's DOS boot**: it works after a Disk BASIC boot (E3) and
+12. (Void 2026-12-15: V4 and V5 work with SLTTBL kept, rule 18.) **On the CF-3300 a page-0 WRABS needs more than the ROM's DOS boot**: it works after a Disk BASIC boot (E3) and
     after Microsoft's MSXDOS.SYS has started (V3), and hangs after the ROM's DOS boot with our stand-in (V5) without
     reaching any page-0 entry (all were traps) `[M absbridge_v5_traps]`. So Microsoft's MSXDOS.SYS sets up some state at
     its start that the write path needs; pinning it means reading the disk ROM's work area (`$F100`-`$F37F`), which the
@@ -172,9 +172,21 @@ Rules:
     buffer on all three machines, where variant 5 hangs as before on the CF-3300 -- predicted from the same bug in our
     kernel (M1 slice 1), then run `[M [absbridge_slt_20261215.out](../scratchpad/absbridge_slt_20261215.out)]`. Our
     MSXDOS.SYS keeps SLTTBL and passes RDABS / WRABS through `$0005` and `$F37D` with buffers in pages 0, 2, 3 on the
-    three machines `[M [absk_20261215.out](../scratchpad/absk_20261215.out)]`. Rules 16 and 17 stand as measured; the
-    other page-0-buffer failures from our environment (rules 6, V4) ran with the same stale-SLTTBL routines and are
-    now suspect: not rerun `[A]`.
+    three machines `[M [absk_20261215.out](../scratchpad/absk_20261215.out)]`. Rules 16 and 17 stand as measured (they
+    looked for the cause in memory; it was in our routines' bookkeeping).
+
+    **Rerun the same day, the other page-0-buffer failures from our environment** (each predicted, old and new side by
+    side `[M [slt_f37d_20261215.out](../scratchpad/slt_f37d_20261215.out), [slt_absbridge_20261215.out](../scratchpad/slt_absbridge_20261215.out)]`):
+
+    | case | as first run | SLTTBL kept |
+    | --- | --- | --- |
+    | V4 on the CF-3300 (`$0005`, our page 0 over Microsoft's), page-0 buffer | read gives zeros, write hangs | read and write work (V12) |
+    | E3 on the NMS 8250 (rule 6), page-0 WRABS | hangs | works (`f37d_probe --sltsync`) |
+    | E3 on the NMS 1200 (rule 6), page-0 RDABS and WRABS | hang | **still hang** |
+
+    Every other row as before. So rules 11 and 12 are void (the "bridge" was SLTTBL), and rule 6 holds for the NMS
+    1200 only: its page 3 sits in slot 3 unexpanded (`page3 slot=3-`), so it has no secondary register to keep and
+    its failure has another cause, open `[A]`. A page-3 buffer still works everywhere (rule 15).
 
 The transplant method is checked by `make transplant-selftest` (two C-BIOS machines, our own program, one planted cell
 among 16 noise cells; it must find exactly that cell). Two openMSX facts it relies on, measured on the way: a

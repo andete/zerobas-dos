@@ -38,7 +38,8 @@ VARIANTS = {1: (0x0005, 0, "$0005, Microsoft's page 0"), 2: (0xF37D, 0, "$F37D, 
             8: (0xF37D, 1, "as V5, after calling $4030 and $50A9 as Microsoft's MSXDOS.SYS does"),
             9: (0xF37D, 1, "as V5, with our own routine at $003B (the page-0 slot helper the disk ROM's RAM code calls)"),
             10: (0xF37D, 1, "as V5, with traps also at $003B and $004B (does the ROM reach them under our page 0?)"),
-            11: (0xF37D, 1, "as V5, our slot routines keeping SLTTBL in step (rule 18's lead, 2026-12-15)")}
+            11: (0xF37D, 1, "as V5, our slot routines keeping SLTTBL in step (rule 18's lead, 2026-12-15)"),
+            12: (0x0005, 1, "as V4, our slot routines keeping SLTTBL in step")}
 STAT = {0: "read+write returned", 1: "write skipped (read not a FAT)", 2: "READ HUNG", 3: "WRITE HUNG", 4: "TRAP"}
 
 
@@ -93,7 +94,7 @@ def build(variant):
     entry, install, _ = VARIANTS[variant]
     open(os.path.join(d, "absbridge_v.inc"), "w").write(
         f"VARIANT equ {variant}\nENTRY equ 0{entry:04X}h\nINSTALL equ {install}\nTRAPS equ {int(variant in (5, 7, 8, 9, 10, 11))}\n"
-        f"PAUSE equ {int(variant in (6, 7))}\nPRECALL equ {int(variant == 8)}\nP3B equ {int(variant == 9)}\nP0X equ {int(variant == 10)}\nSLTSYNC equ {int(variant == 11)}\n")
+        f"PAUSE equ {int(variant in (6, 7))}\nPRECALL equ {int(variant == 8)}\nP3B equ {int(variant == 9)}\nP0X equ {int(variant == 10)}\nSLTSYNC equ {int(variant in (11, 12))}\n")
     blob, sym = os.path.join(d, "blob.bin"), os.path.join(d, "blob.sym")
     p = subprocess.run([PASMO, "absbridge.asm", blob, sym], cwd=d, capture_output=True, text=True, timeout=60)
     if p.returncode:

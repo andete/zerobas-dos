@@ -12,7 +12,9 @@ status (returned / a page-0 trap and which entry / hang), A F BC DE HL, the FCB 
 The harness watches the row counter through capture.tcl (the record area $A000-$B7FF is the probe's own), types keys
 when a console-input row asks, and resumes a row that has not returned for 10 s (PC := hang_res).
 
-    python3 -u probes/dos/f37d_probe.py [machine-key ...]      # default: all of MACHINES
+    python3 -u probes/dos/f37d_probe.py [machine-key ...] [--sltsync]      # default: all of MACHINES
+--sltsync: our page-0 slot routines keep SLTTBL in step with the secondary-slot registers they write (p0svc.inc
+SLTSYNC; phase0-f37d rule 18, 2026-12-15); without it they run as first measured.
 """
 import os
 import shutil
@@ -53,10 +55,13 @@ SECOND = bytes((r * 16 + i) & 0xFF for r in range(4) for i in range(128))      #
 THIRD = b"THIRD FILE\r\n\x1a" + bytes(115)
 
 
+SLTSYNC = False
+
+
 def assemble():
     out = probe_tmp.tmp("F37DX.BIN")
     sym = probe_tmp.tmp("f37dx.sym")
-    p = subprocess.run([PASMO, "--msx", "f37dx.asm", out, sym], cwd=HERE,      # cwd: pasmo finds p0svc.inc there
+    p = subprocess.run([PASMO, "--msx"] + (["--equ", "F37D_SLT=1"] if SLTSYNC else []) + ["f37dx.asm", out, sym], cwd=HERE,      # cwd: pasmo finds p0svc.inc there
                        capture_output=True, text=True, timeout=60)
     if p.returncode:
         raise SystemExit(f"pasmo failed:\n{p.stderr}")
@@ -181,7 +186,12 @@ def cell(r):
 
 
 def main():
-    keys = sys.argv[1:] or list(MACHINES)
+    global SLTSYNC
+    args = sys.argv[1:]
+    if "--sltsync" in args:
+        SLTSYNC = True
+        args.remove("--sltsync")
+    keys = args or list(MACHINES)
     binary, syms = assemble()
     got = {}
     for k in keys:
