@@ -10,7 +10,8 @@ A script is a list of steps, one per argument after --steps (or a file with one 
   Q:text      type the text, then Enter; wait for a still screen (2 s): a step that ends at another prompt
   K:text      type the text as is, wait 0.3 s; \r is Enter, \xNN a control key (\x03 Ctrl-C, \x13 Ctrl-S)
   P:          wait for the A> prompt;   S:  wait for a still screen (2 s);   W:seconds  wait
-  U:text      wait until the screen's last text line ends with `text` (a program's own marker), 60 s at most
+  U:text      wait until the screen's last text line ends with `text` (a program's own marker), 60 s at most; a
+              screen at another width than the last picture's must be read twice the same
   B:eject / B:main / B:dos / B:blank   drive B on a two-drive machine (TWO_DRIVES): eject it, insert the session's
               drive-B disk (an empty formatted 720 KB image of ours plus FB: files) again, a copy of the DOS disk, or an
               all-zero image to FORMAT; no-ops on a one-drive machine, so one script runs on all references
@@ -291,7 +292,8 @@ def build(steps, out, dsk, clock=False, dskb=None):
                           if "r_fend" in TRACE else []))
         if TRACE else DC.tcl_prelude(own=[(0x100, 0x100 + len(TRACE_CMD[1]), "our COMMAND.COM as loaded (--trace-cmd)")])
         if TRACE_CMD else DC.tcl_prelude(), trace_tcl(out), trace_cmd_tcl(out), calls_tcl(out),
-        f"proc shot {{tag}} {{ set f [open {{{out}}} a]; puts $f \"STEP $tag T [format %.1f [machine_info time]] SCREEN [cap::screen]\"; close $f }}",
+        f"proc shot {{tag}} {{ set s [cap::screen]; set ::lastw [lindex $s 0]; set f [open {{{out}}} a]; puts $f \"STEP $tag T [format %.1f [machine_info time]] SCREEN $s\"; close $f }}",
+        "set ::lastw 0",
         "set ::acts [list " + " ".join("[list %s %s]" % ("{" + a + "}", w) for a, w in acts) + "]",
         "set ::i -1; set ::last {}; set ::same 0; set ::waited 0; set ::final 0",
         "proc step {} {",
@@ -326,7 +328,9 @@ def build(steps, out, dsk, clock=False, dskb=None):
         "  set s [cap::screen]",
         "  if {$s eq $::last} { incr ::same } else { set ::same 0; set ::last $s }",
         "  if {($::waitmode eq {prompt} && $::same >= 2 && [atprompt]) || ($::waitmode eq {stable} && $::same >= 8)",
-        "      || ($::waitmode eq {until} && [string match \"*$::want\" [lastline]])",
+        # U: a picture at another width than the last one only when two polls agree (the HBD-F1 once read a 40-column
+        # screen as 32 columns for one poll: cmd_misc, cmd_progenv under our COMMAND.COM); the usual case unchanged
+        "      || ($::waitmode eq {until} && [string match \"*$::want\" [lastline]] && ([lindex $s 0] == $::lastw || $::same >= 1))",
         "      || $::waited > 240} { if {$::waited > 240} { shot \"$::i TIMEOUT\" } else { shot $::i }; step; return }",
         "  after time 0.25 stable }",
         'after time 14 { type "\\r"; after time 4 step }',

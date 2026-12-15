@@ -7,7 +7,8 @@
 ;   1  VERSION, CURDRV, GDATE, GTIME, ALLOC, CONST through $0005 and through $F37D: "0005 fn A BC DE HL" lines;
 ;      then CONOUT 'X' and STROUT "S$" through each. ALLOC's HL is shown plus the clusters MSXDOS.SYS and
 ;      COMMAND.COM take (FSIZE, A * 4 records a cluster: 512-byte sectors), so the line does not depend on which
-;      pair is under test (2026-12-15; before, ours showed one cluster more free: its MSXDOS.SYS is smaller)
+;      pair is under test (2026-12-15; before, ours showed one cluster more free: its MSXDOS.SYS is smaller);
+;      GTIME's D (the seconds) is shown as 00: a second's timing moved it (2026-12-15, our COMMAND.COM)
 ;   2  CONIN (01h)      3 BUFIN (0Ah)      4 DIRIO (06h, E = FFh) polled      5 raw input (07h)      6 input (08h)
 ;      each prints "W" then waits for a key (the script types Ctrl-C); on return prints "R=" and the byte(s) got
 ;   7  CONOUT of 2000 dots (the script types Ctrl-C meanwhile), then "R"
@@ -93,6 +94,12 @@ one3:   ld (r_a),a
         ld a,(fn)
         cp 1Bh
         call z,addut
+        ld a,(fn)               ; GTIME: D, the seconds, shown as 00 -- when it ran, not what it returns
+        cp 2Ch
+        jr nz,one3a
+        xor a
+        ld (r_de+1),a
+one3a:
         ld a,(via)
         cp 1
         ld de,m_0005

@@ -94,7 +94,8 @@ have lasting value"):
   over the start of a row after a carriage return (session_ctrl on the HBD-F1, under ours). Run our files against the
   recorded answers with [subject.sh](../probes/dos/runs/subject.sh) (`SUBJECT_FILES=COMMAND.COM` swaps our COMMAND.COM
   alone, M2, `"MSXDOS.SYS COMMAND.COM"` both; session_probe's `--trace-cmd build/command.sym` traces our COMMAND.COM's
-  labels; `SUBJECT_REV=<commit>` judges that commit's
+  labels; a `U:` step's picture at another width than the last one is taken only when two polls agree, the HBD-F1
+  having read a 40-column screen as 32 columns for one poll; `SUBJECT_REV=<commit>` judges that commit's
   MSXDOS.SYS instead: a difference that comes and goes with the build, not with the code's meaning, is timing). Its controls
   ([test_comparator.py](../tools/test_comparator.py), in `make check`) mutate a recorded answer: presentation changes
   must agree, information and effect changes must differ.

@@ -1,21 +1,20 @@
 ; Copyright (c) 2026 Joost Yervante Damad
 ; SPDX-License-Identifier: BSD-2-Clause
 ;
-; COMMAND.COM -- M0 stub (docs/build-design.md section 5). Entered at $0100 as a program; prints one line through
-; the BDOS and then reads keys (CONIN) for ever. M2 replaces it with the shell of build-design section 4.
-; Its own stack first: entered with SP = $DC00, a BDOS call from there never returned under Microsoft's MSXDOS.SYS (its
-; line showed again every 13 s; m2_stub_20261215.out).
+; COMMAND.COM -- the loader (docs/build-design.md section 4). MSXDOS.SYS loads the whole file at $0100 and enters it
+; there, at power-on and at every reload. The loader sets our own stack, copies the shell (shell.asm, assembled for
+; CBASE on its own; its symbols included here) to CBASE and starts it. After a program, MSXDOS.SYS re-enters the
+; shell at CBASE itself while the registered area still sums right; this loader runs only when the file is loaded.
 
-        include "../inc/bdos.inc"
+        include "../../build/shell.sym"
 
-        org 0100h
+        org TPA
 
-        ld sp, 0C000h
-        ld de, banner
-        ld c, STROUT
-        call BDOS
-loop:   ld c, CONIN
-        call BDOS
-        jr loop
+        ld sp,STKTOP            ; our own stack before anything (shell.md)
+        ld hl,image
+        ld de,CBASE
+        ld bc,c_end-CBASE
+        ldir
+        jp c_start
 
-banner: db "zerobas-dos COMMAND.COM stub", 13, 10, "$"
+image:  incbin "../../build/shell.bin"

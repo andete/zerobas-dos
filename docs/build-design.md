@@ -178,6 +178,14 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 - **Resident and transient.** A small resident part at the top of the TPA (below `$D606`) that registers itself in
   `$D613`-`$D618` and is re-entered there after a program; the rest transient, reloaded when a program destroyed it.
   The registered start is ours to choose (Microsoft's MSXDOS.SYS re-enters wherever it is told).
+- **The layout** (M2 slice 1, [command.inc](../src/inc/command.inc)): MSXDOS.SYS loads the whole file at `$0100`; a
+  loader there copies the shell to CBASE (`$C600`) and starts it. The shell's code and constants, CBASE up to its
+  end, are the area registered in `$D613`-`$D618` (sum of words, re-entered at CBASE by a jump); its variables,
+  buffers and stack lie above, `$D380`-`$D5FF`, unchecked, so they may change without a reload. A program gets SP =
+  `$D529` with `$0000` on top ([program-environment.md](interface/program-environment.md)), the DMA at `$0080`, the
+  tail and the two FCBs parsed. The build fails if the code reaches VARBASE.
+- **Ending a row:** CR LF only when the cursor is not at the start of a row (`$F3DD`): a row exactly the line width
+  wraps by itself ([DIR.md](command/DIR.md)).
 - **Its own stack** before the first `$0005` call: entered with SP = `$DC00`, a BDOS call from there does not come back
   under Microsoft's MSXDOS.SYS ([shell.md](interface/shell.md)).
 - **Line input** through BDOS 0Ah, as Microsoft's COMMAND.COM does: BUFIN's template is the caller's own buffer
@@ -217,7 +225,7 @@ the commands are specified page by page ([command/](command/README.md)).
 | slice | what | the scripts it should make agree |
 | --- | --- | --- |
 | 0 | **Done 2026-12-15:** subject.sh's `SUBJECT_FILES`, session_probe's `--trace-cmd`; the stub's restarts were its stack (SP = `$DC00` kept: STROUT never returned; with its own stack it works, [m2_stub_20261215.out](../scratchpad/m2_stub_20261215.out)). As planned: **tooling:** subject.sh with our COMMAND.COM alone (the other half of `--subject`); `--trace` on our COMMAND.COM's labels (its resident part and transient, from its symbol file; our own code); first, why the M0 stub's line shows again about every 10 s under Microsoft's MSXDOS.SYS (the guess then: the check of `$D613`-`$D618` failing and a reload -- wrong, see above) | none: the smoke run of the stub, explained |
-| 1 | **the skeleton:** the cold start (banner, `$D61A`, the date prompt unless `$F338`), registering the resident part in `$D613`-`$D618` and being re-entered there, the reload's entry at `$0100`, the prompt, line input through 0Ah with the template ([command-line.md](command/command-line.md)), the parser of `$005C` / `$006C` / `$0080`, drive change, "Bad command or file name", loading and running a `.COM`, the return; **DIR** in all its forms (widths, `/W`, `/P`, attributes: nearly every script checks its effects with it) | cmd_reload_drive, cmd_edit, cmd_progenv, cmd_dir |
+| 1 | **Done 2026-12-15:** cmd_reload_drive, cmd_edit, cmd_progenv, cmd_dir agree on the four references with our COMMAND.COM on Microsoft's MSXDOS.SYS ([m2_slice1_20261215.out](../scratchpad/m2_slice1_20261215.out)); measured on the way: SFIRST's DMA (program-environment.md), the row end (DIR.md); timing made robust: GTIME's seconds in PROGENV 1, cmd_reload_drive's swap prompt, a `U:` picture at a new width read twice (dev-workflow.md). Not yet: a date typed at the cold start's prompt (DATE, slice 4), the entry registers but SP and DE, `.BAT` files. As planned: **the skeleton:** the cold start (banner, `$D61A`, the date prompt unless `$F338`), registering the resident part in `$D613`-`$D618` and being re-entered there, the reload's entry at `$0100`, the prompt, line input through 0Ah with the template ([command-line.md](command/command-line.md)), the parser of `$005C` / `$006C` / `$0080`, drive change, "Bad command or file name", loading and running a `.COM`, the return; **DIR** in all its forms (widths, `/W`, `/P`, attributes: nearly every script checks its effects with it) | cmd_reload_drive, cmd_edit, cmd_progenv, cmd_dir |
 | 2 | **the file commands:** TYPE, DEL / ERASE, REN / RENAME | cmd_type, cmd_delren, session_reload |
 | 3 | **COPY:** plain, onto itself, concatenation, `/A` `/B`, wildcards, devices, the date rule, write errors | cmd_copy, cmd_open_wp, cmd_twodrive |
 | 4 | **the small commands and batch files:** DATE, TIME, VERIFY, MODE, PAUSE, REM; `.BAT` with parameters, chaining, AUTOEXEC.BAT; the state in `$D619` / `$D61B`-`$D6D4` | cmd_misc, cmd_datewidth, cmd_open_date, cmd_open_misc, cmd_open_files, cmd_batch, cmd_more, session_ctrl |

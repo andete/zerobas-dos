@@ -33,8 +33,16 @@ build/resident.bin: src/msxdos/resident.asm src/inc/*.inc build/restext.lbl
 build/MSXDOS.SYS: src/msxdos/msxdos.asm build/resident.bin build/restext.bin
 	cd src/msxdos && $(PASMO) msxdos.asm ../../$@ ../../build/msxdos.sym > ../../build/msxdos.log 2>&1 || { cat ../../build/msxdos.log; exit 1; }
 
-build/COMMAND.COM: src/command/*.asm src/inc/*.inc
+# the shell is assembled for CBASE on its own (its code is the area MSXDOS.SYS checks); command.asm, the loader at
+# $0100, includes its symbols and its bytes
+build/shell.bin: src/command/*.asm src/inc/*.inc
 	@mkdir -p build
+	cd src/command && $(PASMO) shell.asm ../../$@ ../../build/shell.sym > ../../build/shell.log 2>&1 || { cat ../../build/shell.log; exit 1; }
+	@$(PYTHON) -c "import sys; s={l.split()[0]:int(l.split()[2].rstrip('H'),16) for l in open('build/shell.sym') if ' EQU ' in l.replace(chr(9),' ')}; \
+	  e=s['c_end']; v=s['VARBASE']; sys.exit('shell code ends at %04X, past VARBASE %04X' % (e, v)) if e > v else None; \
+	  sys.exit('shell variables end at %04X, within 128 bytes of the stack top %04X' % (s['varend'], s['STKTOP'])) if s['varend'] > s['STKTOP'] - 128 else print('shell: %04X-%04X (%d bytes checked, %d spare below VARBASE); variables %04X-%04X' % (s['CBASE'], e - 1, e - s['CBASE'], v - e, v, s['varend'] - 1))"
+
+build/COMMAND.COM: src/command/command.asm build/shell.bin
 	cd src/command && $(PASMO) command.asm ../../$@ ../../build/command.sym > ../../build/command.log 2>&1 || { cat ../../build/command.log; exit 1; }
 
 check: temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test

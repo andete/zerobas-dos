@@ -1,0 +1,94 @@
+######## microsoft
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+-- step 1: 'K:DIR /P\\r'  (t=21.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+-- step 2: 'W:0.5'  (t=22.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+-- step 3: 'W:0.5'  (t=22.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+-- step 4: 'W:0.5'  (t=23.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+-- step 5: 'W:0.5'  (t=23.6 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  NAME     ASC    2554 02-12-16
+-- step 6: 'W:0.5'  (t=24.1 s)
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  MSXBUDIC ROM  131072 02-12-17
+   |  LINES
+-- step 7: 'W:0.5'  (t=24.6 s)
+   |  LIST            1415 02-00-04
+   |  OPENMSX1 MBK   32824 02-05-03
+   |  OPENMSX1 MBM     450 02-05-03
+   |  SPRITES1 BAS     141 03-04-10
+   |  SPRITES2 BAS     156 03-04-10
+   |  SCROLL   BAS     146 03-04-12
+-- step 8: 'S:'  (t=26.8 s)
+   |  LIST            1415 02-00-04
+   |  OPENMSX1 MBK   32824 02-05-03
+   |  OPENMSX1 MBM     450 02-05-03
+   |  SPRITES2 BAS     156 03-04-10
+   |  SCROLL   BAS     146 03-04-12
+   |  Strike a key when ready .
+-- step 8: 'S:' TIMEOUT  (t=87.1 s)
+   |  LIST            1415 02-00-04
+   |  OPENMSX1 MBK   32824 02-05-03
+   |  OPENMSX1 MBM     450 02-05-03
+   |  SPRITES2 BAS     156 03-04-10
+   |  SCROLL   BAS     146 03-04-12
+   |  Strike a key when ready .
+######## ours
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+-- step 1: 'K:DIR /P\\r'  (t=21.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+-- step 2: 'W:0.5'  (t=22.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+-- step 3: 'W:0.5'  (t=22.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+-- step 4: 'W:0.5'  (t=23.1 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 5: 'W:0.5'  (t=23.6 s)
+   |  OPENMSX1 MBK   32824 02-05-03
+   |  OPENMSX1 MBM     450 02-05-03
+   |  OPENMSX1 MBM     450 02-05-03
+-- step 6: 'W:0.5'  (t=24.1 s)
+   |  AAA      BAS    1793 02-06-28
+   |  IDEFDISK COM    7340 02-10-14
+   |  COMMAND  COM    1765
+-- step 7: 'W:0.5'  (t=24.6 s)
+   |  DUMP-DEL BIN   16391 02-10-16
+   |  DUMP     BIN   16391 02-10-16
+   |  KANJI    BAS     252 02-11-01
+-- step 8: 'S:'  (t=27.3 s)
+   |  BUNSDUMP BAS     226 02-12-16
+   |  BUNSDUMP BIN     400 02-12-16
+   |  NAME     ASC    2554 02-12-16
+-- step 8: 'S:' TIMEOUT  (t=87.6 s)
+   |  BUNSDUMP BAS     226 02-12-16
+   |  BUNSDUMP BIN     400 02-12-16
+   |  NAME     ASC    2554 02-12-16
+######## ours, CONOUT's control characters
+STROUT calls: 5
