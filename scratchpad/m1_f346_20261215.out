@@ -1,0 +1,140 @@
+===== CF (wall 169 s)
+-- PHASE msxstart
+   |
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   TRD -
+   TWR -
+   KCRD $D613-$D618 $F340
+   KCWR $0000-$0002 $0005-$0007 $D613-$D6FF $F323-$F326 $F340
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos F33F-rom F340-msxdos
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   TRD $0007 $0081 $D61A $F30E $F338 $F3B0
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+   KCRD $D62F-$D64E
+   KCWR $D62F-$D64E
+   FW F33F-rom
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   TRD $D619
+   TWR -
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   |
+   |
+   |
+   |  color auto  goto  list  run
+   TRD $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KCRD -
+   KCWR -
+   FW F323-rom F324-rom F325-rom F326-rom F340-rom
+-- PHASE dir
+   |  Ok
+   |  CALL SYSTEM
+   |
+   |  A>.
+   TRD $0007 $D619-$D61A $F340
+   TWR $D606-$DC7F $F323-$F326 $F340 $F51D-$F51E
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW F323-tpa F324-tpa F325-tpa F326-tpa F33F-rom F340-tpa F346-rom
+-- PHASE clobber
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KCRD -
+   KCWR -
+   FW F33F-rom
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KCRD -
+   KCWR -
+   FW F33F-rom
+===== M2 (wall 165 s)
+-- PHASE msxstart
+   |
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   TRD -
+   TWR -
+   KCRD $D613-$D618 $F340
+   KCWR $0000-$0002 $0005-$0007 $D613-$D6FF $F323-$F326 $F340
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos F33F-rom F340-msxdos
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+   TRD $0007 $D619-$D61A $F338
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+   KCRD $D62F-$D64E
+   KCWR $D62F-$D64E
+   FW F33F-rom
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+   TRD $D619
+   TWR -
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   |
+   |
+   |
+   |  color  auto   goto   list   run
+   TRD $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KCRD -
+   KCWR -
+   FW F323-rom F324-rom F325-rom F326-rom F340-rom
+-- PHASE dir
+   |  Ok
+   |  CALL SYSTEM
+   |
+   |  A>.
+   TRD $0007 $D619-$D61A $F340
+   TWR $D606-$DC7F $F323-$F326 $F340 $F51D-$F51E
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW F323-tpa F324-tpa F325-tpa F326-tpa F33F-rom F340-tpa F346-rom
+-- PHASE clobber
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KCRD -
+   KCWR -
+   FW F33F-rom
+-- PHASE after
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KCRD -
+   KCWR -
+   FW F33F-rom

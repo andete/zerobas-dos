@@ -9,12 +9,18 @@
 
         org TPA
 
-        di
+start:  di                      ; (session_probe --trace: a label here)
         ld sp,SYSSTK            ; our own stack at once
         push bc                 ; our length
-        ld hl,resimg            ; the resident part to $D606
+        ld a,(F340)             ; the disk ROM's warm flag: 0 after its own cold start, non-zero when its CALL SYSTEM
+        ld (wflag),a            ; starts us again (m1_f346_20261215.out: Microsoft's start reads and writes it)
+        ld hl,resimg            ; the resident part to $D606, but for COMMAND.COM's cells, which a warm start keeps
         ld de,r_base
-        ld bc,r_end-r_base
+        ld bc,CK_START-r_base
+        ldir
+        ld hl,resimg+CELLEND+1-r_base
+        ld de,CELLEND+1
+        ld bc,r_end-CELLEND-1
         ldir
         ld hl,VARS              ; its variables zero, the JP of cf_jp in place
         ld de,VARS+1
@@ -55,15 +61,21 @@
         ld de,RESEND
         call R50A9              ; IX = drive B's DPB
         ld (r_dpbb),ix
+        ld hl,r_dskv
+        ld (DISKVE),hl
+        ld hl,r_brkv
+        ld (BREAKV),hl
+        ld a,(wflag)
+        or a
+        ld a,1                  ; the flag set: BASIC's CALL SYSTEM is allowed and comes back warm, and the disk ROM's
+        ld (F340),a             ; BASIC start asks no date (the value ours; any non-zero, by effect: m1_basic_20261215.out)
+        jp nz,r_load            ; warm: no banner, COMMAND.COM's cells as they are (its warm flag too), COMMAND.COM
+                                ; loaded again, as Microsoft's does after CALL SYSTEM (handover_20261214.out)
         ld hl,CK_START          ; COMMAND.COM's cells: all zero (cold start, no batch, nothing registered)
         ld de,CK_START+1
         ld bc,CELLEND-CK_START
         ld (hl),0
         ldir
-        ld hl,r_dskv
-        ld (DISKVE),hl
-        ld hl,r_brkv
-        ld (BREAKV),hl
         ld de,banner
         ld c,9
         call r_disp
@@ -130,6 +142,8 @@ sswt:   ld a,b
         out (0A8h),a
         ret
 sswe:
+
+wflag:  db 0                    ; $F340 as the start found it
 
 banner: db "MSX-DOS version 1.03", 13, 10, "zerobas-dos, BSD-2-Clause", 13, 10, "$"
 memtxt: db "MSXDOS.SYS: the disk ROM's RAM reaches into ours", 13, 10, "$"

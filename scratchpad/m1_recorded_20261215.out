@@ -1,12 +1,12 @@
 ######## cmd_dir
 CF: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1666', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1696', None))
 HB: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1666', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1696', None))
 M2: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1666', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1696', None))
 M5: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1666', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1696', None))
 ######## cmd_type
 CF: AGREE
 HB: AGREE
@@ -30,9 +30,7 @@ M2: AGREE
 M5: AGREE
 ######## cmd_misc
 CF: AGREE
-HB: 2 difference(s)
-   information step 46 'P:': reference (nothing) / subject ('INVALID_PARAMETER', ())
-   information step 47 'P:': reference (nothing) / subject ('PROMPT', 'A')
+HB: AGREE
 M2: AGREE
 M5: AGREE
 ######## cmd_batch
@@ -53,66 +51,20 @@ HB: AGREE
 M2: AGREE
 M5: AGREE
 ######## cmd_basic
-CF: 12 difference(s)
-   information step 0 'Q:BASIC': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BANNER_DOS', (('v', '1.03'),))
-   information step 1 'Q:PRINT FRE(0)': reference (nothing) / subject ('unclassified', 'Enter date (.-.-.):PRINT FRE(')
-   information step 2 'Q:PRINT HEX$(PEEK(&HFC4A)+256*PEEK(&HFC4B))': reference (nothing) / subject ('unclassified', 'Enter date (.-.-.):PRINT HEX$')
-   information step 3 'Q:FILES': reference (nothing) / subject ('unclassified', 'Enter date (.-.-.):FILES')
-   information step 4 'Q:CALL SYSTEM': reference ('basic-screen', 'IDEFDISK.COM COMMAND .COM') / subject ('unclassified', 'Enter date (.-.-.):CALL SYSTE')
-   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 6 'T:BASIC HI.BAS': reference (nothing) / subject ('unclassified', 'Enter date (.-.-.):BASIC HI.B')
-   information step 7 'Q:BASIC NOFILE.BAS': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('unclassified', 'Enter date (.-.-.):BASIC NOFI')
-   information step 8 'Q:CALL SYSTEM': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('unclassified', 'Enter date (.-.-.):CALL SYSTE')
-   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 10 'T:DIR T1.TXT': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('unclassified', 'Enter date (.-.-.):DIR T1.TXT')
-   information step 11 'T:DIR T1.TXT': reference (nothing) / subject ('unclassified', 'Enter date (.-.-.):')
-HB: 10 difference(s)
-   information step 0 'Q:BASIC': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BANNER_DOS', (('v', '1.03'),))
-   information step 1 'Q:PRINT FRE(0)': reference (nothing) / subject ('unclassified', 'Enter date (M-D-Y):PRINT FRE(0)')
-   information step 2 'Q:PRINT HEX$(PEEK(&HFC4A)+256*PEEK(&HFC4B))': reference (nothing) / subject ('unclassified', 'Enter date (M-D-Y):PRINT HEX$(PEEK(&H')
-   information step 3 'Q:FILES': reference (nothing) / subject ('unclassified', 'Enter date (M-D-Y):FILES')
-   information step 4 'Q:CALL SYSTEM': reference ('basic-screen', 'IDEFDISK.COM COMMAND .COM') / subject ('unclassified', 'Enter date (M-D-Y):CALL SYSTEM')
-   information step 6 'T:BASIC HI.BAS': reference (nothing) / subject ('unclassified', 'Enter date (M-D-Y):BASIC HI.BAS')
-   information step 7 'Q:BASIC NOFILE.BAS': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('unclassified', 'Enter date (M-D-Y):BASIC NOFILE.BAS')
-   information step 8 'Q:CALL SYSTEM': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('unclassified', 'Enter date (M-D-Y):CALL SYSTEM')
-   information step 10 'T:DIR T1.TXT': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('unclassified', 'Enter date (M-D-Y):DIR T1.TXT')
-   information step 11 'T:DIR T1.TXT': reference (nothing) / subject ('unclassified', 'Enter date (M-D-Y):')
-M2: 6 difference(s)
-   information step 4 'Q:CALL SYSTEM': reference ('basic-screen', 'IDEFDISK.COM COMMAND .COM') / subject (nothing)
-   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 7 'Q:BASIC NOFILE.BAS': reference ('basic-screen', 'MSX BASIC version 2.1') / subject (nothing)
-   information step 8 'Q:CALL SYSTEM': reference ('basic-screen', 'MSX BASIC version 2.1') / subject (nothing)
-   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 10 'T:DIR T1.TXT': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject (nothing)
-M5: 6 difference(s)
-   information step 4 'Q:CALL SYSTEM': reference ('basic-screen', 'IDEFDISK.COM COMMAND .COM') / subject (nothing)
-   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 7 'Q:BASIC NOFILE.BAS': reference ('basic-screen', 'MSX BASIC version 2.1') / subject (nothing)
-   information step 8 'Q:CALL SYSTEM': reference ('basic-screen', 'MSX BASIC version 2.1') / subject (nothing)
-   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 10 'T:DIR T1.TXT': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject (nothing)
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
 ######## cmd_open_date
 CF: AGREE
 HB: AGREE
 M2: AGREE
 M5: AGREE
 ######## cmd_open_misc
-CF: 5 difference(s)
-   information step 69 'Q:BASIC HI': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('unclassified', 'Enter date (.-.-.):')
-   information step 70 'P:': reference (nothing) / subject ('PROMPT', 'A')
-   information step 71 'Q:BASIC A:HI.BAS': reference (nothing) / subject ('unclassified', 'Enter date (.-.-.):BASIC A:HI.BA')
-   information step 73 'T:DIR T1.TXT': reference (nothing) / subject ('unclassified', 'Enter date (.-.-.):DIR T1.TXT')
-   information step 74 'T:DIR T1.TXT': reference (nothing) / subject ('unclassified', 'Enter date (.-.-.):')
-HB: 5 difference(s)
-   information step 69 'Q:BASIC HI': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('unclassified', 'Enter date (M-D-Y):')
-   information step 70 'P:': reference (nothing) / subject ('PROMPT', 'A')
-   information step 71 'Q:BASIC A:HI.BAS': reference (nothing) / subject ('unclassified', 'Enter date (M-D-Y):BASIC A:HI.BA')
-   information step 73 'T:DIR T1.TXT': reference (nothing) / subject ('unclassified', 'Enter date (M-D-Y):DIR T1.TXT')
-   information step 74 'T:DIR T1.TXT': reference (nothing) / subject ('unclassified', 'Enter date (M-D-Y):')
-M2: 1 difference(s)
-   information step 69 'Q:BASIC HI': reference ('FILE_NOT_FOUND', ()) / subject ('basic-screen', 'Ok')
-M5: 1 difference(s)
-   information step 69 'Q:BASIC HI': reference ('FILE_NOT_FOUND', ()) / subject ('basic-screen', 'Ok')
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
 ######## cmd_open_files
 CF: 2 difference(s)
    information step 0 'T:DIR *.TXT': reference ('DIR_FREE', (('free', '369664'),)) / subject ('DIR_FREE', (('free', '370688'),))
@@ -139,8 +91,7 @@ M5: 7 difference(s)
    information step 26 'P:': reference ('PROMPT', 'A') / subject (nothing)
    information step 27 'T:DIR T*.*': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('BAD_COMMAND', ())
 ######## cmd_open_wp
-CF: 5 difference(s)
-   information step 4 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject (nothing)
+CF: 4 difference(s)
    information step 8 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('PROMPT', 'A')
    information step 10 'S:': reference ('PROMPT', 'A') / subject (nothing)
    information step 12 'Q:DEL T1.TXT': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('BAD_COMMAND', ())

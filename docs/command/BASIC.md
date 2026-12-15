@@ -33,6 +33,8 @@ HL = `$D06E` (in COMMAND.COM's memory: the file name's place, `[A]`) and SP = `$
 MSXDOS.SYS**: its start code runs again from `$0100` and makes the same first call as at power-on (`$4030` with
 BC = `$0980`, HL = `$F1C9`), then jumps into its relocated kernel. The same on the three machines `[M [handover_20261214.out](../../scratchpad/handover_20261214.out)]`.
 
+**`$F340`, the warm flag, carries both ways.** MSXDOS.SYS's start reads and writes the disk-ROM work cell `$F340`, at power-on and again when CALL SYSTEM starts it; the BASIC entry (`$4022`, the ROM's code) writes it too, and only the ROM writes `$F346` (during CALL SYSTEM). By address and writer only, on the CF-3300 and the NMS 8250 `[M [m1_f346_20261215.out](../../scratchpad/m1_f346_20261215.out)]`; zerobas found the same by effect (its disk ROM clears `$F340` at its cold start, MSXDOS.SYS starts warm when it is non-zero). An MSXDOS.SYS that leaves `$F340` alone breaks both directions: under ours, `BASIC` on the CF-3300 met the disk ROM's own date question ("Enter date") instead of the start screen, and CALL SYSTEM on the NMS 8250 was "Illegal function call". With `$F340` read at the start (non-zero: a warm start -- no banner, COMMAND.COM's cells kept, COMMAND.COM loaded again) and set to 01h, both work, with the same bytes free `[M [m1_basic_20261215.out](../../scratchpad/m1_basic_20261215.out)]`; the value Microsoft's writes is not recorded (another's cell), 01h is ours, chosen by effect.
+
 The start screen and the memory figures are the BASIC ROM's and the disk ROM's, not COMMAND.COM's: COMMAND.COM's part
 is to hand over, with the file's name when given `[P]` `[A: how the name is handed over]`.
 

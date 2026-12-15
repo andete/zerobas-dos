@@ -1,0 +1,126 @@
+===== CF
+TR t=10.5251 LOAD
+TR t=11.3829 start SP=DC00 AF=0100 BC=0001 DE=0000 HL=0001 IX=F195 IY=DC5B
+TR t=11.5522 BDOS C=0F DE=D62F SP=D529
+TR t=12.3253 BDOS C=2A DE=D2C4 SP=D527
+TR t=12.4063 BDOS C=0A DE=D347 SP=D525
+TR t=14.0926 BDOS C=0E DE=D3FF SP=D529
+TR t=14.0981 BDOS C=19 DE=D3FF SP=D529
+TR t=14.1046 BDOS C=0A DE=D356 SP=D527
+-- step 0: 'Q:BASIC'  (t=20.8 s)
+   |  Copyright 1983 by Microsoft
+   |  23430 Bytes free
+   |  Disk BASIC version 1.0
+   |  Ok
+   |  .
+   |  color auto  goto  list  run
+-- step 1: 'Q:PRINT FRE(0)'  (t=23.8 s)
+   |  Ok
+   |  PRINT FRE(0)
+   |   23430
+   |  Ok
+   |  .
+   |  color auto  goto  list  run
+TR t=26.1724 start SP=F51F AF=0142 BC=06A0 DE=0000 HL=06A0 IX=F195 IY=C0AB
+TR t=26.1807 LOAD
+-- step 2: 'Q:CALL SYSTEM'  (t=26.8 s)
+   |  Disk BASIC version 1.0
+   |  Ok
+   |  PRINT FRE(0)
+   |   23430
+   |  Ok
+   |  CALL SYSTEM
+TR t=27.3623 start SP=DC00 AF=0100 BC=0001 DE=0000 HL=0001 IX=F195 IY=DC5B
+TR t=27.4662 BDOS C=0E DE=6EFF SP=D529
+TR t=27.4742 BDOS C=19 DE=6EFF SP=D529
+TR t=27.4797 BDOS C=0A DE=D356 SP=D527
+-- step 3: 'P:'  (t=28.0 s)
+   |  Ok
+   |  PRINT FRE(0)
+   |   23430
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+TR t=28.7909 BDOS C=1A DE=D403 SP=D523
+TR t=28.7916 BDOS C=11 DE=005C SP=D525
+TR t=29.7288 BDOS C=1B DE=D100 SP=D527
+TR t=29.8670 BDOS C=0E DE=D1FF SP=D529
+TR t=29.8738 BDOS C=19 DE=D1FF SP=D529
+TR t=29.8793 BDOS C=0A DE=D356 SP=D527
+-- step 4: 'T:DIR T1.TXT'  (t=30.5 s)
+   |  CALL SYSTEM
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    375808 bytes free
+   |  A>.
+-- step 4: 'T:DIR T1.TXT'  (t=31.3 s)
+   |  CALL SYSTEM
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    375808 bytes free
+   |  A>.
+===== M2
+TR t=10.1728 LOAD
+TR t=11.4273 start SP=DC00 AF=0100 BC=0001 DE=0000 HL=0001 IX=F197 IY=DC5B
+TR t=11.6017 BDOS C=0F DE=D62F SP=D529
+TR t=12.3290 BDOS C=0E DE=DCFF SP=D529
+TR t=12.3371 BDOS C=19 DE=DCFF SP=D529
+TR t=12.3426 BDOS C=0A DE=D356 SP=D527
+TR t=14.0758 BDOS C=19 DE=D356 SP=D529
+TR t=14.0814 BDOS C=0A DE=D356 SP=D527
+-- step 0: 'Q:BASIC'  (t=21.3 s)
+   |  MSX BASIC version 2.1
+   |  Copyright 1986 by Microsoft
+   |  Disk BASIC version 1.0
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 1: 'Q:PRINT FRE(0)'  (t=24.3 s)
+   |  Ok
+   |  PRINT FRE(0)
+   |   23432
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+TR t=26.0898 start SP=F51F AF=0142 BC=06A0 DE=0000 HL=06A0 IX=F197 IY=C0AB
+TR t=26.0981 LOAD
+-- step 2: 'Q:CALL SYSTEM'  (t=27.3 s)
+   |  Disk BASIC version 1.0
+   |  Ok
+   |  PRINT FRE(0)
+   |   23432
+   |  Ok
+   |  CALL SYSTEM
+TR t=27.2806 start SP=DC00 AF=0100 BC=0001 DE=0000 HL=0001 IX=F197 IY=DC5B
+TR t=27.3854 BDOS C=0E DE=6EFF SP=D529
+TR t=27.3932 BDOS C=19 DE=6EFF SP=D529
+TR t=27.3987 BDOS C=0A DE=D356 SP=D527
+-- step 3: 'P:'  (t=28.0 s)
+   |  Ok
+   |  PRINT FRE(0)
+   |   23432
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+TR t=28.7653 BDOS C=1A DE=D403 SP=D523
+TR t=28.7661 BDOS C=11 DE=005C SP=D525
+TR t=29.6484 BDOS C=1B DE=D100 SP=D527
+TR t=29.7887 BDOS C=0E DE=D1FF SP=D529
+TR t=29.7941 BDOS C=19 DE=D1FF SP=D529
+TR t=29.8016 BDOS C=0A DE=D356 SP=D527
+-- step 4: 'T:DIR T1.TXT'  (t=30.5 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   375808 bytes free
+   |  A>.
+-- step 4: 'T:DIR T1.TXT'  (t=31.3 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file   375808 bytes free
+   |  A>.

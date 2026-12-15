@@ -21,10 +21,10 @@ Per phase it records:
   KRD   TPA addresses that code outside the TPA reads (where MSXDOS.SYS looks, e.g. its checksum).
 --kcells (build-design blockers, 2026-12-14) adds, from MSXDOS.SYS's own entry (the first arrival at $0100) on:
   KCRD / KCWR  addresses in $0000-$0007 ($0000-$005B with --kcells-p0), $D613-$D6FF (2026-12-15: COMMAND.COM's
-        batch area reaches $D6D4), $F323-$F326 that MSXDOS.SYS's own code reads / writes (code on
+        batch area reaches $D6D4), $F323-$F326 (and each --kc LO-HI range) that MSXDOS.SYS's own code reads / writes (code on
         a RAM page below the disk ROM's RAM code, bdosmap's DFLOOR: before COMMAND.COM starts any such code, after it
         only from TPA top up) -- addresses only, as the 2026-12-03 ruling allows; never a value, never a PC;
-  FW    writes to $F323-$F326 by anyone from power-on, as address + the writer's class;
+  FW    writes to $F323-$F326 (and each --fw LO-HI range) by anyone from power-on, as address + the writer's class;
   ENTRY1 / ENTRY2  the registers at MSXDOS.SYS's entry and at COMMAND.COM's first entry (interface crossings).
   The extra phase "msxstart" runs from MSXDOS.SYS's entry to COMMAND.COM's.
 
@@ -111,7 +111,7 @@ proc at0100 {} {
   if {$::kcells && $::hits == 1} {
     set ::ram [get_selected_slot 3]; set ::top 0xD606; set ::phase msxstart; reset_phase
     say "ENTRY1 [regs]"
-    foreach r [list [list 0x0000 $::p0top] {0xD613 0xD6FF} {0xF323 0xF326}] {
+    foreach r [list [list 0x0000 $::p0top] {0xD613 0xD6FF} {0xF323 0xF326} %(kcr)s] {
       debug set_watchpoint read_mem $r {[kcode]} {set ::kcrd($::wp_last_address) 1}
       debug set_watchpoint write_mem $r {[kcode]} {set ::kcwr($::wp_last_address) 1} }
     return }
@@ -168,7 +168,7 @@ set ::kcells %(kcells)s
 set ::p0top %(p0top)s
 set ::dfloor %(dfloor)s
 array set ::fw {}
-if {$::kcells} { debug set_watchpoint write_mem {0xF323 0xF326} {} {set ::fw([format %%04X-%%s $::wp_last_address [wclass]]) 1} }
+if {$::kcells} { foreach r {{0xF323 0xF326} %(fwr)s} { debug set_watchpoint write_mem $r {} {set ::fw([format %%04X-%%s $::wp_last_address [wclass]]) 1} } }
 set ::pokes {%(pokes)s}
 array set ::cmd {%(cmds)s}
 debug set_bp 0x0100 {} at0100
@@ -199,6 +199,18 @@ def main():
     if "--kcells-p0" in args:        # --kcells over all of page 0 below the FCBs ($0000-$005B), not $0000-$0007
         args.remove("--kcells-p0")
         p0top = "0x005B"
+    kcr = []
+    while "--kc" in args:            # --kc LO-HI (hex): more cells for KCRD / KCWR (--kcells), by address
+        i = args.index("--kc")
+        lo, hi = args[i + 1].split("-")
+        kcr.append("{0x%s 0x%s}" % (lo, hi))
+        del args[i:i + 2]
+    fwr = []
+    while "--fw" in args:            # --fw LO-HI (hex): more cells whose writers FW names, by address and class (--kcells)
+        i = args.index("--fw")
+        lo, hi = args[i + 1].split("-")
+        fwr.append("{0x%s 0x%s}" % (lo, hi))
+        del args[i:i + 2]
     if "--ret-in" in args:           # also log the kernel's returns into the TPA, by address
         args.remove("--ret-in")
         retin = 1
@@ -234,7 +246,7 @@ def main():
             fat12_add(img, n, e, data)
         open(dsk, "wb").write(img)
         script = probe_tmp.tmp(f"cc_{key}.tcl")
-        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "kcells": kcells, "p0top": p0top, "dfloor": DFLOOR.get(key, "0xF100"), "pokes": " ".join(pokes),
+        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "kcells": kcells, "p0top": p0top, "fwr": " ".join(fwr), "kcr": " ".join(kcr), "dfloor": DFLOOR.get(key, "0xF100"), "pokes": " ".join(pokes),
                                                                             "cmds": " ".join("%s {%s}" % kv for kv in cmds.items())})
         t0 = time.time()
         proc = subprocess.Popen(omsx_preflight.guarded(
