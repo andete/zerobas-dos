@@ -16,6 +16,11 @@ exactness levels of docs/spec-plan.md, not by equal screens.
                   output (02h, 09h) counts as one run, however many calls; CONST polls (0Bh) are left out; DE not compared
                   (each side's own addresses); a command line with Ctrl-C / Ctrl-S / CTRL+STOP not judged (timing).
                   Only answers that record calls ("calls", session_probe.py) are judged
+    stream        exact (2026-12-15, Joost: "the most honest test"): per command line, every character printed through
+                  the BIOS's CHPUT -- text, line breaks, empty rows, ESC sequences. The only exceptions, each counted
+                  and reported by its reason (stream_diffs): a file under test's row in a DIR listing and the free
+                  bytes it frees; a line our files word their own way (src/wording.json); in a line with Ctrl-C /
+                  Ctrl-S / CTRL+STOP, how much was printed before the key took (one place, printed text: cut_short)
 
 Snapshot steps (K: W: D: B:, which wait a set time) are judged together with the marker step (T: P: Q: S: U:)
 that ends them: what a snapshot caught is timing. In a group that types Ctrl-C or Ctrl-S, how far a listing (DIR's
@@ -283,8 +288,125 @@ def calls_diffs(ref, sub):
     return out
 
 
-def compare(ref, sub, machine, wording=None):
-    """the differences between a reference answer and a subject's, as (level, where, what)"""
+CRLF = "{0D}{0A}"
+
+
+def stream_segments(ans):
+    """the answer's console stream ("stream", per step) cut at each BUFIN call: per command line (first step, last
+    step, its text)"""
+    segs, cur, first = [], [], 0
+    for i, t in enumerate(ans.get("stream", [])):
+        parts = t.split("{BUFIN}")
+        cur.append(parts[0])
+        for p in parts[1:]:
+            segs.append((first, i, "".join(cur)))
+            cur, first = [p], i
+    segs.append((first, len(ans.get("stream", [])) - 1, "".join(cur)))
+    return segs
+
+
+def show(t, n=60):
+    return repr(t[:n] + ("..." if len(t) > n else ""))
+
+
+UNDER_TEST_ROW = re.compile(r"(?:MSXDOS   SYS|COMMAND  COM) +\d+(?: \d\d-\d\d-\d\d(?: +\d+:\d\d[ap])?)?(?:{0D}{0A})?")
+FREE = re.compile(r"(\d+)( bytes free)")
+
+
+def own_file_rows(rt, st):
+    """a file under test in a DIR listing: its row (size, date, time, and so where the row ends) is each side's own"""
+    return UNDER_TEST_ROW.sub("<file under test>", rt), UNDER_TEST_ROW.sub("<file under test>", st)
+
+
+def free_bytes(rt, st, deltas):
+    """DIR's free bytes off by exactly what the files under test take less (or more): the reference's number"""
+    rn = [m.group(1) for m in FREE.finditer(rt)]
+    k = iter(range(len(rn)))
+    def fix(m):
+        i = next(k, None)
+        if i is not None and int(m.group(1)) - int(rn[i]) in deltas:
+            return rn[i] + m.group(2)
+        return m.group(0)
+    return rt, FREE.sub(fix, st)
+
+
+def own_wording(rt, st, wording):
+    """a line our files word their own way (src/wording.json): the same message class and arguments"""
+    if not wording:
+        return rt, st
+    rl, sl = rt.split(CRLF), st.split(CRLF)
+    if len(rl) != len(sl):
+        return rt, st
+    for j, (x, y) in enumerate(zip(rl, sl)):
+        if x == y:
+            continue
+        cy = M.classify(y, wording)
+        cx = M.classify(x)
+        if cy and cx and cy[0] == cx[0] == "message" and cy[1] in wording and cx[1] == cy[1] and \
+                (cy[1] in NO_ARGS or cx[2].groupdict() == cy[2].groupdict()):
+            sl[j] = x
+    return rt, CRLF.join(sl)
+
+
+def cut_short(rt, st):
+    """a line with Ctrl-C / Ctrl-S / CTRL+STOP: the two differ in one place only, and there in printed text (how far a
+    listing got before the key took) -- not in line breaks alone, which are no timing"""
+    p = 0
+    while p < min(len(rt), len(st)) and rt[p] == st[p]:
+        p += 1
+    q = 0
+    while q < min(len(rt), len(st)) - p and rt[-1 - q] == st[-1 - q]:
+        q += 1
+    mid = rt[p:len(rt) - q] + st[p:len(st) - q]
+    return bool(re.sub(r"\{0D\}|\{0A\}", "", mid))
+
+
+def stream_diffs(ref, sub, machine, wording=None, accepted=None):
+    """the console stream, command line by command line (BUFIN to BUFIN), exact: every character, control characters
+    and line breaks included. Exceptions, each counted into `accepted` by its reason: in a command line during which
+    Ctrl-C / Ctrl-S / CTRL+STOP was typed, how much was printed before the key took (cut_short: timing); a line our
+    files word their own way (src/wording.json, the same class and arguments); a file under test in a DIR listing,
+    and the free bytes it frees. Answers recorded before the
+    stream was: nothing to judge"""
+    if "stream" not in ref or "stream" not in sub:
+        return []
+    accepted = [] if accepted is None else accepted
+    deltas = {under_test_delta(ref, sub, k) for k in ("disk", "diskb", "disk0")}
+    rs, ss = stream_segments(ref), stream_segments(sub)
+    steps = ref["steps"]
+    if len(rs) != len(ss):
+        return [("stream", "command lines", f"{len(ss)} BUFIN calls against {len(rs)}")]
+    out = []
+    for (a, b, rt), (_, _, st) in zip(rs, ss):
+        b = min(b, len(steps) - 1)
+        if rt == st:
+            continue
+        why = []
+        for reason, fn in (("a file under test in a listing", own_file_rows),
+                           ("free bytes: the files under test", lambda x, y: free_bytes(x, y, deltas)),
+                           ("own wording", lambda x, y: own_wording(x, y, wording))):
+            nr, ns = fn(rt, st)
+            if (nr, ns) != (rt, st):
+                why.append(reason)
+            rt, st = nr, ns
+        if rt == st:
+            accepted.extend(why)
+            continue
+        if any(ctrl_key(steps[j]["step"]) or steps[j]["step"] == "X:stop" for j in range(a, b + 1)) and \
+                cut_short(rt, st):
+            accepted.extend(why + ["timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took"])
+            continue
+        k = next(j for j in range(len(rt) + 1) if j >= len(st) or j >= len(rt) or rt[j] != st[j])
+        line = rt[:k].count(CRLF)
+        c0 = max(rt.rfind(CRLF, 0, k) + len(CRLF) if CRLF in rt[:k] else 0, k - 30)
+        out.append(("stream", f"step {b} {steps[b]['step']!r}",
+                    f"line {line}: reference {show(rt[c0:])} / subject {show(st[c0:])}"))
+    return out
+
+
+def compare(ref, sub, machine, wording=None, accepted=None):
+    """the differences between a reference answer and a subject's, as (level, where, what); the exceptions the
+    stream accepted, by reason, into `accepted`"""
     diffs = []
     deltas = {under_test_delta(ref, sub, k) for k in ("disk", "diskb", "disk0")}   # disk0: before boot
     if len(ref["steps"]) != len(sub["steps"]):
@@ -315,7 +437,7 @@ def compare(ref, sub, machine, wording=None):
         for name in sorted(set(ra) | set(sa)):
             if not same_file(ra.get(name), sa.get(name)):
                 diffs.append(("effect", label, f"{name}: reference {ra.get(name)} / subject {sa.get(name)}"))
-    return diffs + calls_diffs(ref, sub)
+    return diffs + calls_diffs(ref, sub) + stream_diffs(ref, sub, machine, wording, accepted)
 
 
 def main():
@@ -333,8 +455,10 @@ def main():
     keys = args[2:] or sorted(set(ref["machines"]) & set(sub["machines"]))
     bad = 0
     for k in keys:
-        d = compare(ref["machines"][k], sub["machines"][k], k, wording)
-        print(f"{k}: " + ("AGREE" if not d else f"{len(d)} difference(s)"))
+        acc = []
+        d = compare(ref["machines"][k], sub["machines"][k], k, wording, acc)
+        print(f"{k}: " + ("AGREE" if not d else f"{len(d)} difference(s)")
+              + "".join(f"; accepted {acc.count(r)} x {r}" for r in sorted(set(acc))))
         for level, where, what in d[:20]:
             print(f"   {level:11s} {where}: {what}")
         bad += bool(d)

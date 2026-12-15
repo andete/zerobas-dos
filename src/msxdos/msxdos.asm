@@ -144,7 +144,7 @@ sswe:
 
 wflag:  db 0                    ; $F340 as the start found it
 
-banner: db "MSX-DOS version 1.03", 13, 10, "zerobas-dos, BSD-2-Clause", 13, 10, "$"
+banner: db 13, 10, "MSX-DOS version 1.03", 13, 10, "zerobas-dos, BSD-2-Clause", 13, 10, "$"
 memtxt: db "MSXDOS.SYS: the disk ROM's RAM reaches into ours", 13, 10, "$"
 
 resimg: incbin "../../build/resident.bin"

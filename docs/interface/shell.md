@@ -90,7 +90,7 @@ DIR's layout follows the screen width ([DIR.md](../command/DIR.md)); that it fol
 
 | item | | |
 | --- | --- | --- |
-| MSXDOS.SYS prints the banner ("MSX-DOS version 1.03", "Copyright 1984 by Microsoft") before COMMAND.COM starts | 53 calls of the ROM's DIRIO (the two lines and their CR LF are 51 characters: the other two not known) | `[M [msxstart_CF_20261203.out](../../scratchpad/msxstart_CF_20261203.out)]` |
+| MSXDOS.SYS prints the banner ("MSX-DOS version 1.03", "Copyright 1984 by Microsoft") before COMMAND.COM starts | 53 calls of the ROM's DIRIO: a CR LF first, then the two lines with theirs (the stream of every reference, 2026-12-15: `{0D}{0A}MSX-DOS version 1.03{0D}{0A}...`) | `[M [msxstart_CF_20261203.out](../../scratchpad/msxstart_CF_20261203.out)]` `[M tests/recorded/ stream]` |
 | COMMAND.COM prints "COMMAND version 1.08" | | `[M]` |
 | AUTOEXEC.BAT on the disk: run as a batch file, in place of the date prompt | first boot only (no AUTOEXEC.BAT run is linked here: [batch.md](../command/batch.md)) | `[P 1.3]` |
 | no AUTOEXEC.BAT: the date prompt unless `$F338` is non-zero (the NMS 8250, which has a clock) | | `[M]` |
@@ -130,10 +130,11 @@ the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-1
    entry after the SNEXT that finds the next one (16 characters for the left one, 12 and CR LF for the right one).
 8. **TYPE** sets the DMA, then FOPEN (with no name too: it fails, `File not found`), then reads.
 
-Our screens can not show item 4's empty rows: the screen reader keeps no empty row
-([absbuf_probe.py](../../probes/dos/absbuf_probe.py) `screen_text`), so neither the references nor the comparator have
-seen one. Ours printed CR LF only when the cursor was not at a row's start, and its messages ended with CR LF: the
-same rows, without the empty ones.
+The screens can not show item 4's empty rows (the screen reader keeps no empty row:
+[absbuf_probe.py](../../probes/dos/absbuf_probe.py) `screen_text`) nor items 2 and 6; since 2026-12-15 every answer
+records the console stream, and the comparator judges it exactly ([dev-workflow.md](../dev-workflow.md)). Our
+COMMAND.COM still prints CR LF only when the cursor is not at a row's start and ends its messages with CR LF -- the
+same rows without the empty ones -- and turns the cursor neither off nor on: the stream reports it in every script.
 
 ## Open
 

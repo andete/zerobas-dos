@@ -803,6 +803,20 @@
      "step": "S:",
      "timeout": true
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}B:{0D}{0A}{0D}{0A}B>{BUFIN}",
+    "A:TINY{0D}{0A}{1B}y5{0D}T{0D}{0A}B>{BUFIN}",
+    "",
+    "A:CL",
+    "OBBER{0D}{0A}{1B}y5{0D}{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
+    "{0D}{0A}",
+    "{0D}{0A}B>{BUFIN}",
+    "A:{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "x",
+    "",
+    ""
    ]
   },
   "HB": {
@@ -1607,6 +1621,20 @@
      "step": "S:",
      "timeout": true
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}B:{0D}{0A}{0D}{0A}B>{BUFIN}",
+    "A:TINY{0D}{0A}{1B}y5{0D}T{0D}{0A}B>{BUFIN}",
+    "",
+    "A:C",
+    "LOBBER{0D}{0A}{1B}y5{0D}{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
+    "{0D}{0A}",
+    "{0D}{0A}B>{BUFIN}",
+    "A:{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "x",
+    "",
+    ""
    ]
   },
   "M2": {
@@ -2397,6 +2425,20 @@
      "step": "S:",
      "timeout": true
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}B:{0D}{0A}{0D}{0A}B>{BUFIN}",
+    "A:TINY{0D}{0A}{1B}y5{0D}T{0D}{0A}B>{BUFIN}",
+    "",
+    "A:CL",
+    "OBBER{0D}{0A}{1B}y5{0D}{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
+    "{0D}{0A}",
+    "{0D}{0A}B>{BUFIN}",
+    "A:{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "x",
+    "",
+    ""
    ]
   },
   "M5": {
@@ -3199,6 +3241,20 @@
      "step": "S:",
      "timeout": true
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}B:{0D}{0A}{0D}{0A}B>{BUFIN}",
+    "A:TINY{0D}{0A}{1B}y5{0D}T{0D}{0A}B>{BUFIN}",
+    "",
+    "A:CL",
+    "OBBER{0D}{0A}{1B}y5{0D}{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    "{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    "",
+    "{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    "",
+    "",
+    "{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    ""
    ]
   }
  },

@@ -878,6 +878,22 @@
      "step": "T:DIR T1.TXT",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
+    "A{0D}{0A}{0D}{0A}1 - 1 side{0D}{0A}2 - 2 sides{0D}{0A}3 - 1 side, double track{0D}{0A}4 - 2 sides,double track{0D}{0A}{0D}{0A}? ",
+    "",
+    "2{0D}{0A}Strike a key when ready ",
+    "",
+    "",
+    "",
+    "{0D}{0A}Format complete{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "",
+    "",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  374784 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "HB": {
@@ -1738,6 +1754,22 @@
      "step": "T:DIR T1.TXT",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
+    "A{0D}{0A}{0D}{0A}1 - Single sided, 9 sectors{0D}{0A}2 - Double sided, 9 sectors{0D}{0A}{0D}{0A}? ",
+    "",
+    "2{0D}{0A}Strike a key when ready ",
+    "",
+    "",
+    "",
+    "{0D}{0A}Format complete{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "",
+    "",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   374784 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "M2": {
@@ -2577,6 +2609,22 @@
      "step": "T:DIR T1.TXT",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
+    "A{0D}{0A}1 - Single Side{0D}{0A}2 - Double Side{0D}{0A}? ",
+    "",
+    "2{0D}{0A}Strike a key when ready ",
+    "",
+    "",
+    "",
+    "{0D}{0A}Format complete{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "",
+    "",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   374784 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "M5": {
@@ -3417,6 +3465,22 @@
      "step": "T:DIR T1.TXT",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
+    "A{0D}{0A}1 - Single Side{0D}{0A}2 - Double Side{0D}{0A}? ",
+    "",
+    "2{0D}{0A}Strike a key when ready ",
+    "",
+    "",
+    "",
+    "{0D}{0A}Format complete{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "",
+    "",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   374784 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   }
  },

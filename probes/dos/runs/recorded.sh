@@ -19,5 +19,5 @@ for s in $SUITES; do
   python3 -u probes/dos/session_probe.py $machines --script probes/dos/runs/$s.txt \
       --$mode tests/recorded/$s.json > /tmp/zerobas-dos/recorded_$s.log 2>&1
   rc=$?
-  echo "$s ($(( $(date +%s) - t0 )) s, rc $rc): $(grep -E -- '-- (verify|recorded)' /tmp/zerobas-dos/recorded_$s.log | sed 's/-- //' | tr '\n' ';' | cut -c1-300)"
+  echo "$s ($(( $(date +%s) - t0 )) s, rc $rc): $(grep -E -- '-- (verify|recorded|calls)' /tmp/zerobas-dos/recorded_$s.log | sed 's/-- //' | tr '\n' ';' | cut -c1-300)"
 done

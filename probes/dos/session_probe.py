@@ -245,10 +245,15 @@ def calls_tcl(out):
     c = '[format "C=%02X DE=%04X" [expr {[reg bc] & 255}] [reg de]]'
     lines = [say, f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
              f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}']
-    if os.environ.get("ZB_CHPUT"):                # every character the console prints, at the BIOS's published CHPUT
+    # every character the console prints, at the BIOS's published CHPUT entry ($00A2, MSX2 TH) while page 0 is the
+    # BIOS: always (the "stream" of an answer); ZB_CHPUT=1 adds the cursor before each, for a measuring script
+    if os.environ.get("ZB_CHPUT"):
         lines.append('debug set_bp 0x00A2 {[get_selected_slot 0] ne [get_selected_slot 3]} '   # entry ($00A2, MSX2 TH):
                      '{clsay [format "CHPUT A=%02X Y=%d X=%d" [expr {[reg af] >> 8}] [cap::byte 0xF3DC] '
                      '[cap::byte 0xF3DD]]}')            # the character, and the cursor (CSRY / CSRX) before it
+    else:
+        lines.append('debug set_bp 0x00A2 {[get_selected_slot 0] ne [get_selected_slot 3]} '
+                     '{clsay [format "CHPUT A=%02X" [expr {[reg af] >> 8}]]}')
     return "\n".join(lines)
 
 
@@ -355,6 +360,18 @@ def call_token(line):
     return f"{c}:{de[2:]}" if c == "0E" else c
 
 
+def stream_char(line):
+    """a CL line at CHPUT as the stream's text: a printable character as itself ('{' as {7B}), any other as {XX};
+    a BUFIN call ($0005, C = 0Ah) as {BUFIN}, where the command lines are cut; None for other lines"""
+    f = line.split()
+    if len(f) >= 4 and f[2] == "CHPUT":
+        a = int(f[3][2:], 16)
+        return chr(a) if 32 <= a < 127 and a != 0x7B else "{%02X}" % a
+    if len(f) >= 5 and f[2] == "0005" and f[3] == "C=0A":
+        return "{BUFIN}"
+    return None
+
+
 def rle(tokens):
     """consecutive equal tokens as 'T*n'"""
     out = []
@@ -369,20 +386,26 @@ def rle(tokens):
 def answer(key, steps, out, dc, blank_entries, disk0=None):
     """one machine's recorded answer: per step its text and whole screen, then the disk afterwards (and before boot:
     disk0, names and sizes); "calls": per step, the calls into $0005 made since the step before it was shot (the
-    function; SELDSK's drive too), consecutive equal ones as 'T*n' -- the interface crossing only (calls_tcl)"""
+    function; SELDSK's drive too), consecutive equal ones as 'T*n' -- the interface crossing only (calls_tcl);
+    "stream": per step, every character printed through CHPUT since the step before it was shot, BUFIN calls marked
+    (stream_char)"""
     rec = {"machine": MACHINES[key][1], "steps": [], "disk": [
         {"name": e["name"], "size": e["size"], "date": e["date"], "time": e["time"], "attr": e["attr"],
          "sha256": e["sha256"]} for e in dc["entries"]]}
-    calls, pending = [], []
+    calls, pending, stream, text = [], [], [], []
     for l in open(out).read().splitlines() if os.path.exists(out) else []:
         if l.startswith("CL "):
             t = call_token(l)
             if t is not None:
                 pending.append(t)
+            c = stream_char(l)
+            if c is not None:
+                text.append(c)
             continue
         if l.startswith("STEP"):
             calls.append(rle(pending))
-            pending = []
+            stream.append("".join(text))
+            pending, text = [], []
             head = l.split(" SCREEN ", 1)[0].split()
             rows = screen_text(l.split(" SCREEN ", 1)[1])
             while rows and not rows[-1].strip():
@@ -390,6 +413,7 @@ def answer(key, steps, out, dc, blank_entries, disk0=None):
             rec["steps"].append({"step": steps[int(head[1])], "timeout": "TIMEOUT" in head, "screen": rows})
     if not os.environ.get("ZB_NOCALLS"):
         rec["calls"] = calls
+        rec["stream"] = stream
     if blank_entries is not None:
         rec["blank"] = blank_entries
     if disk0 is not None:
@@ -594,14 +618,17 @@ def main():
                     print(f"-- calls of {key} NOT recorded: no answer, or another number of steps")
                     bad += 1
                 else:
-                    want["calls"] = got["calls"]
-                    print(f"-- calls recorded into {rfile}")
+                    want["calls"], want["stream"] = got["calls"], got["stream"]
+                    print(f"-- calls and stream recorded into {rfile}")
             else:
                 want = recorded["machines"].get(key)
                 diff = "NOT RECORDED" if want is None else first_difference(want, got)
                 if diff is None and "calls" in want:   # the calls judged as the comparator does (per command)
                     cd = CR.calls_diffs(want, got)
                     diff = f"calls: {cd[0][1]}: {cd[0][2]}" if cd else None
+                if diff is None and "stream" in want:  # the console stream, exact (named exceptions only)
+                    sd = CR.stream_diffs(want, got, key)
+                    diff = f"stream: {sd[0][1]}: {sd[0][2]}" if sd else None
                 print(f"-- verify {key}: " + ("AGREE" if diff is None else f"DIFFERS: {diff}"))
                 bad += diff is not None
         if "D:blank" in steps:

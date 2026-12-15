@@ -69,11 +69,16 @@ have lasting value"):
   [recorded_verify_m2_20261213.out](../scratchpad/recorded_verify_m2_20261213.out) for the NMS 8250 after the clock fix).
 - **The calls, too (2026-12-15).** Every answer also records, per step, the calls into `$0005` (the function; SELDSK's
   drive too) -- the interface between COMMAND.COM or a program and MSXDOS.SYS, the crossing only. They were added to
-  the existing references without touching their screens (`recorded.sh record-calls`: Microsoft's run again, its calls
+  the existing references without touching their screens, and with them the console stream: every character printed
+  through the BIOS's CHPUT, line breaks and ESC sequences too (`recorded.sh record-calls`: Microsoft's run again, its calls
   stored if its steps are the same in number). The comparator judges them per command line (BUFIN to BUFIN): the same
   functions in the same order, console output as one run, CONST polls left out (timing); a Ctrl-C line is not judged. The audit
   ([code-audit.md](code-audit.md)) had found behaviour that was measured but checked by nothing, because no screen
-  shows it; the calls check it in every script from now on. `ZB_NOCALLS=1` turns the recording off.
+  shows it; the calls check it in every script from now on. The stream is judged exactly, per command line: the
+  screens drop empty rows and cannot show ESC sequences, and how much a screen holds depends on when it was shot;
+  the stream does not. Its few exceptions (a file under test in a listing, its free bytes, our own wording, how far
+  output got before a Ctrl-C) are counted and printed with every judgement ("accepted 2 x ..."), never silent.
+  Microsoft against itself repeats exactly on all 23 scripts and four machines. `ZB_NOCALLS=1` turns both off.
 - **What earns a place.** A script tests behaviour that stays true -- a command's effect, the error class and the keys
   it takes, an edge case -- and waits on markers (`P:`, `U:`), never on time. Exploratory runs stay in
   `scratchpad/` as evidence; they are not tests.

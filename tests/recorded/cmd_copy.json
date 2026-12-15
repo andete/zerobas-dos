@@ -1264,6 +1264,27 @@
      "step": "T:DIR C*.* ",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}COPY T1.TXT C1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T2.TXT C1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT T1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+T2.TXT C2.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /B T1.TXT+B1.DAT C3.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT/A C4.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT C5.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T*.TXT *.BAK{0D}{0A}{1B}x5{0D}T1       TXT{0D}{0A}T2       TXT{0D}{0A}       2 files copied{0D}{0A}A>{BUFIN}",
+    "COPY NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT NUL{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY",
+    " CON",
+    " C6.T",
+    "XT{0D}{0A}{1B}x5{0D}ABC{0D}{0A}^Z{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "TYPE C6.TXT{0D}{0A}{1B}x5{0D}ABC{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR C*.* {0D}{0A}{1B}x5{0D}COMMAND  COM    6528 02-10-16C1       TXT       9{0D}{0A}C2       TXT      23 84-01-01C3       DAT      20 84-01-01C4       DAT       3 84-01-01C5       DAT       5{0D}{0A}C6       TXT       6 84-01-01       7 files{0D}{0A}  364544 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "HB": {
@@ -2526,6 +2547,27 @@
      "step": "T:DIR C*.* ",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}COPY T1.TXT C1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T2.TXT C1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT T1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+T2.TXT C2.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /B T1.TXT+B1.DAT C3.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT/A C4.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT C5.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T*.TXT *.BAK{0D}{0A}{1B}x5{0D}T1       TXT{0D}{0A}T2       TXT{0D}{0A}       2 files copied{0D}{0A}A>{BUFIN}",
+    "COPY NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT NUL{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COP",
+    "Y CON",
+    " C6.",
+    "TXT{0D}{0A}{1B}x5{0D}ABC{0D}{0A}^Z{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "TYPE C6.TXT{0D}{0A}{1B}x5{0D}ABC{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR C*.* {0D}{0A}{1B}x5{0D}COMMAND  COM    6528 10-16-02  8:00p{0D}{0A}C1       TXT       9{0D}{0A}C2       TXT      23  1-01-84{0D}{0A}C3       DAT      20  1-01-84{0D}{0A}C4       DAT       3  1-01-84{0D}{0A}C5       DAT       5{0D}{0A}C6       TXT       6  1-01-84{0D}{0A}       7 files   364544 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "M2": {
@@ -3779,6 +3821,27 @@
      "step": "T:DIR C*.* ",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}COPY T1.TXT C1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T2.TXT C1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT T1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+T2.TXT C2.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /B T1.TXT+B1.DAT C3.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT/A C4.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT C5.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T*.TXT *.BAK{0D}{0A}{1B}x5{0D}T1       TXT{0D}{0A}T2       TXT{0D}{0A}       2 files copied{0D}{0A}A>{BUFIN}",
+    "COPY NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT NUL{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY",
+    " CON",
+    " C6.T",
+    "XT{0D}{0A}{1B}x5{0D}ABC{0D}{0A}^Z{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "TYPE C6.TXT{0D}{0A}{1B}x5{0D}ABC{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR C*.* {0D}{0A}{1B}x5{0D}COMMAND  COM    6528 10-16-02  8:00p{0D}{0A}C1       TXT       9{0D}{0A}C2       TXT      23 12-01-26 10:00a{0D}{0A}C3       DAT      20 12-01-26 10:00a{0D}{0A}C4       DAT       3 12-01-26 10:01a{0D}{0A}C5       DAT       5{0D}{0A}C6       TXT       6 12-01-26 10:01a{0D}{0A}       7 files   364544 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "M5": {
@@ -5033,6 +5096,27 @@
      "step": "T:DIR C*.* ",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}COPY T1.TXT C1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T2.TXT C1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT T1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+T2.TXT C2.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /B T1.TXT+B1.DAT C3.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT/A C4.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT C5.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T*.TXT *.BAK{0D}{0A}{1B}x5{0D}T1       TXT{0D}{0A}T2       TXT{0D}{0A}       2 files copied{0D}{0A}A>{BUFIN}",
+    "COPY NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT NUL{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY",
+    " CON",
+    " C6.T",
+    "XT{0D}{0A}{1B}x5{0D}ABC{0D}{0A}^Z{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "TYPE C6.TXT{0D}{0A}{1B}x5{0D}ABC{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR C*.* {0D}{0A}{1B}x5{0D}COMMAND  COM    6528 10-16-02  8:00p{0D}{0A}C1       TXT       9{0D}{0A}C2       TXT      23 12-01-26 10:00a{0D}{0A}C3       DAT      20 12-01-26 10:00a{0D}{0A}C4       DAT       3 12-01-26 10:01a{0D}{0A}C5       DAT       5{0D}{0A}C6       TXT       6 12-01-26 10:01a{0D}{0A}       7 files   364544 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   }
  },

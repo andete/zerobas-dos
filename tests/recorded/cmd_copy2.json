@@ -1746,6 +1746,34 @@
      "step": "T:DIR T*.TXT",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}COPY E0.TXT E1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT NUL.XYZ{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT C1.TXT/A{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT/A C2.DAT/B{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /A B1.DAT C3.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+T2.TXT *.CAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+NOSUCH.TXT C4.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "COPY NUL E2.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY BIG.DAT BIG2.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR BIG*.*{0D}{0A}{1B}x5{0D}BIG      DAT   65536 84-01-01BIG2     DAT   65536 84-01-01       2 files{0D}{0A}  236544 bytes free{0D}{0A}A>{BUFIN}",
+    "COPY BIG2.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR E*.*{0D}{0A}{1B}x5{0D}E0       TXT       0{0D}{0A}       1 file{0D}{0A}  251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR C*.*{0D}{0A}{1B}x5{0D}COMMAND  COM    6528 02-10-16C1       TXT      16 84-01-01C2       DAT       2 84-01-01C3       DAT       3 84-01-01       4 files{0D}{0A}  251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR *.CAT{0D}{0A}{1B}x5{0D}T1       CAT      23 84-01-01       1 file{0D}{0A}  251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR BIG*.*{0D}{0A}{1B}x5{0D}BIG      DAT   65536 84-01-01BIG2     DAT   49618 84-01-01       2 files{0D}{0A}  251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "n{0D}{0A}A>{BUFIN}",
+    "",
+    "N",
+    "",
+    "{08} {08}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR T*.TXT{0D}{0A}{1B}x5{0D}T1       TXT      15{0D}{0A}T2       TXT       9{0D}{0A}       2 files{0D}{0A}  251904 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "HB": {
@@ -3493,6 +3521,34 @@
      "step": "T:DIR T*.TXT",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}COPY E0.TXT E1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT NUL.XYZ{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT C1.TXT/A{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT/A C2.DAT/B{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /A B1.DAT C3.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+T2.TXT *.CAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+NOSUCH.TXT C4.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "COPY NUL E2.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY BIG.DAT BIG2.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR BIG*.*{0D}{0A}{1B}x5{0D}BIG      DAT   65536  1-01-84{0D}{0A}BIG2     DAT   65536  1-01-84{0D}{0A}       2 files   236544 bytes free{0D}{0A}A>{BUFIN}",
+    "COPY BIG2.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR E*.*{0D}{0A}{1B}x5{0D}E0       TXT       0{0D}{0A}       1 file   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR C*.*{0D}{0A}{1B}x5{0D}COMMAND  COM    6528 10-16-02  8:00p{0D}{0A}C1       TXT      16  1-01-84{0D}{0A}C2       DAT       2  1-01-84{0D}{0A}C3       DAT       3  1-01-84{0D}{0A}       4 files   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR *.CAT{0D}{0A}{1B}x5{0D}T1       CAT      23  1-01-84{0D}{0A}       1 file   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR BIG*.*{0D}{0A}{1B}x5{0D}BIG      DAT   65536  1-01-84{0D}{0A}BIG2     DAT   49618  1-01-84{0D}{0A}       2 files   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "n{0D}{0A}A>{BUFIN}",
+    "",
+    "N",
+    "",
+    "{08} {08}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR T*.TXT{0D}{0A}{1B}x5{0D}T1       TXT      15{0D}{0A}T2       TXT       9{0D}{0A}       2 files   251904 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "M2": {
@@ -5230,6 +5286,34 @@
      "step": "T:DIR T*.TXT",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}COPY E0.TXT E1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT NUL.XYZ{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT C1.TXT/A{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT/A C2.DAT/B{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /A B1.DAT C3.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+T2.TXT *.CAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+NOSUCH.TXT C4.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "COPY NUL E2.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY BIG.DAT BIG2.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR BIG*.*{0D}{0A}{1B}x5{0D}BIG      DAT   65536 12-01-26 10:01a{0D}{0A}BIG2     DAT   65536 12-01-26 10:01a{0D}{0A}       2 files   236544 bytes free{0D}{0A}A>{BUFIN}",
+    "COPY BIG2.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR E*.*{0D}{0A}{1B}x5{0D}E0       TXT       0{0D}{0A}       1 file   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR C*.*{0D}{0A}{1B}x5{0D}COMMAND  COM    6528 10-16-02  8:00p{0D}{0A}C1       TXT      16 12-01-26 10:00a{0D}{0A}C2       DAT       2 12-01-26 10:00a{0D}{0A}C3       DAT       3 12-01-26 10:00a{0D}{0A}       4 files   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR *.CAT{0D}{0A}{1B}x5{0D}T1       CAT      23 12-01-26 10:00a{0D}{0A}       1 file   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR BIG*.*{0D}{0A}{1B}x5{0D}BIG      DAT   65536 12-01-26 10:01a{0D}{0A}BIG2     DAT   49618 12-01-26 10:01a{0D}{0A}       2 files   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "n{0D}{0A}A>{BUFIN}",
+    "",
+    "N",
+    "",
+    "{08} {08}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR T*.TXT{0D}{0A}{1B}x5{0D}T1       TXT      15{0D}{0A}T2       TXT       9{0D}{0A}       2 files   251904 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "M5": {
@@ -6968,6 +7052,34 @@
      "step": "T:DIR T*.TXT",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}COPY E0.TXT E1.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT NUL.XYZ{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT C1.TXT/A{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY B1.DAT/A C2.DAT/B{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /A B1.DAT C3.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+T2.TXT *.CAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT+NOSUCH.TXT C4.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "COPY NUL E2.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY BIG.DAT BIG2.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR BIG*.*{0D}{0A}{1B}x5{0D}BIG      DAT   65536 12-01-26 10:01a{0D}{0A}BIG2     DAT   65536 12-01-26 10:01a{0D}{0A}       2 files   236544 bytes free{0D}{0A}A>{BUFIN}",
+    "COPY BIG2.DAT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR E*.*{0D}{0A}{1B}x5{0D}E0       TXT       0{0D}{0A}       1 file   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR C*.*{0D}{0A}{1B}x5{0D}COMMAND  COM    6528 10-16-02  8:00p{0D}{0A}C1       TXT      16 12-01-26 10:00a{0D}{0A}C2       DAT       2 12-01-26 10:00a{0D}{0A}C3       DAT       3 12-01-26 10:00a{0D}{0A}       4 files   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR *.CAT{0D}{0A}{1B}x5{0D}T1       CAT      23 12-01-26 10:00a{0D}{0A}       1 file   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR BIG*.*{0D}{0A}{1B}x5{0D}BIG      DAT   65536 12-01-26 10:01a{0D}{0A}BIG2     DAT   49618 12-01-26 10:01a{0D}{0A}       2 files   251904 bytes free{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "n{0D}{0A}A>{BUFIN}",
+    "",
+    "N",
+    "",
+    "{08} {08}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR T*.TXT{0D}{0A}{1B}x5{0D}T1       TXT      15{0D}{0A}T2       TXT       9{0D}{0A}       2 files   251904 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   }
  },

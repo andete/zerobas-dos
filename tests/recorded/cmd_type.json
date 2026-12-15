@@ -632,6 +632,16 @@
      "step": "T:TYPE T1",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE B1.DAT{0D}{0A}{1B}x5{0D}AB{0D}{0A}A>{BUFIN}",
+    "TYPE NOSUCH.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "TYPE{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "TYPE T?.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE A:T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE T1{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "HB": {
@@ -1265,6 +1275,16 @@
      "step": "T:TYPE T1",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE B1.DAT{0D}{0A}{1B}x5{0D}AB{0D}{0A}A>{BUFIN}",
+    "TYPE NOSUCH.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "TYPE{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "TYPE T?.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE A:T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE T1{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "M2": {
@@ -1891,6 +1911,16 @@
      "step": "T:TYPE T1",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE B1.DAT{0D}{0A}{1B}x5{0D}AB{0D}{0A}A>{BUFIN}",
+    "TYPE NOSUCH.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "TYPE{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "TYPE T?.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE A:T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE T1{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "M5": {
@@ -2518,6 +2548,16 @@
      "step": "T:TYPE T1",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE B1.DAT{0D}{0A}{1B}x5{0D}AB{0D}{0A}A>{BUFIN}",
+    "TYPE NOSUCH.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "TYPE{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "TYPE T?.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE A:T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE T1{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    ""
    ]
   }
  },

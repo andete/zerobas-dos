@@ -408,7 +408,7 @@ r_brkv: dw brk
 ; Microsoft's shows it (session_ctrl: "LIST     ^C", then COMMAND.COM's prompt on the next row), then the warm boot.
 ; With a batch file running ($D619 non-zero) MSXDOS.SYS asks first, not COMMAND.COM (m1_brkreg_20261215.out: no
 ; code of COMMAND.COM's runs from the Ctrl-C to the answer): "Terminate batch file (Y/N)?" on a new row, the key
-; echoed; Y writes $D619 (0: the batch ends), N leaves it (the batch goes on), any other key asks again on the next
+; echoed (no new row after Y or N; after another key one, and the question again); Y writes $D619 (0: the batch ends), N leaves it (the batch goes on), any other key asks again on the next
 ; row; then the warm boot, both ways (batch.md).
 brk:    ld iy,(0FCC0h)          ; first wait until CTRL+STOP is let go (BREAKX through CALSLT, the main ROM's
                                 ; slot from EXPTBL): the ROM's output checks it per character and would enter
@@ -421,10 +421,10 @@ brk:    ld iy,(0FCC0h)          ; first wait until CTRL+STOP is let go (BREAKX t
         ld a,(BATCHF)
         or a
         jr z,b_w
-        call crlf
-b_q:    ld hl,t_tb
-        call ask
-        cp 'N'
+b_q:    call crlf               ; a new row, the question, the key echoed and no new row after Y or N: the
+        ld hl,t_tb              ; prompt's own CR LF follows (the stream, cmd_batch / cmd_open_files: "(Y/N)? Y"
+        call ask                ; then "{0D}{0A}A>"); another key: a new row and the question again
+        cp 'N'                  ; ("x{0D}{0A}Terminate ...")
         jr z,b_w
         sub 'Y'
         jr nz,b_q
@@ -580,6 +580,9 @@ de_dv:  call pstr               ; " drive d", CR LF
         jr z,de_x
 de_q:   ld hl,t_q
         call ask
+        push af                 ; a disk error's answer ends its row ("Abort, Retry, Ignore? I{0D}{0A}")
+        call crlf
+        pop af
         ld c,2
         cp 'A'
         jr z,de_x
@@ -595,12 +598,9 @@ de_x:   pop iy
 
 ; ask: print HL's text, read a key (CONIN: echoed), then a new line; A = the key, lower case as upper case (a, r, i,
 ; y, n: not measured on the references). pstr: print HL's text up to its character with bit 7 set. crlf: a new line.
-ask:    call pstr
+ask:    call pstr               ; the question, then a key (echoed), upper case
         ld c,1
         call r_disp
-        push af
-        call crlf
-        pop af
         and 0DFh
         ret
 crlf:   ld hl,t_nl

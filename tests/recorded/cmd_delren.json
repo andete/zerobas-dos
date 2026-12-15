@@ -926,6 +926,24 @@
      "step": "T:DIR D*.*",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D2.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D3.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DEL D1.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DEL NOSUCH.TMP{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "ERASE D2.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "REN T2.TXT R2.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "REN R2.TXT T1.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
+    "REN NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
+    "REN *.TMP *.OLD{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "RENAME D3.OLD D3.NEW{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "N{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR D*.*{0D}{0A}{1B}x5{0D}DUMP-DEL BIN   16391 02-10-16DUMP     BIN   16391 02-10-16D3       NEW      15{0D}{0A}       3 files{0D}{0A}  371712 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "HB": {
@@ -1851,6 +1869,24 @@
      "step": "T:DIR D*.*",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D2.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D3.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DEL D1.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DEL NOSUCH.TMP{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "ERASE D2.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "REN T2.TXT R2.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "REN R2.TXT T1.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
+    "REN NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
+    "REN *.TMP *.OLD{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "RENAME D3.OLD D3.NEW{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "N{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR D*.*{0D}{0A}{1B}x5{0D}DUMP-DEL BIN   16391 10-16-02  9:21p{0D}{0A}DUMP     BIN   16391 10-16-02  9:25p{0D}{0A}D3       NEW      15{0D}{0A}       3 files   371712 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "M2": {
@@ -2766,6 +2802,24 @@
      "step": "T:DIR D*.*",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D2.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D3.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DEL D1.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DEL NOSUCH.TMP{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "ERASE D2.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "REN T2.TXT R2.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "REN R2.TXT T1.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
+    "REN NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
+    "REN *.TMP *.OLD{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "RENAME D3.OLD D3.NEW{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "N{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR D*.*{0D}{0A}{1B}x5{0D}DUMP-DEL BIN   16391 10-16-02  9:21p{0D}{0A}DUMP     BIN   16391 10-16-02  9:25p{0D}{0A}D3       NEW      15{0D}{0A}       3 files   371712 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   },
   "M5": {
@@ -3682,6 +3736,24 @@
      "step": "T:DIR D*.*",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D2.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D3.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DEL D1.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DEL NOSUCH.TMP{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "ERASE D2.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "REN T2.TXT R2.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "REN R2.TXT T1.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
+    "REN NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
+    "REN *.TMP *.OLD{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "RENAME D3.OLD D3.NEW{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "N{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR D*.*{0D}{0A}{1B}x5{0D}DUMP-DEL BIN   16391 10-16-02  9:21p{0D}{0A}DUMP     BIN   16391 10-16-02  9:25p{0D}{0A}D3       NEW      15{0D}{0A}       3 files   371712 bytes free{0D}{0A}A>{BUFIN}",
+    ""
    ]
   }
  },

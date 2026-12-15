@@ -607,6 +607,24 @@
      "step": "P:",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}DATE{0D}{0A}{1B}x5{0D}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 40{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 32{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 36{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    ""
    ]
   },
   "HB": {
@@ -1215,6 +1233,24 @@
      "step": "P:",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}DATE{0D}{0A}{1B}x5{0D}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 40{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 32{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 36{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    ""
    ]
   },
   "M2": {
@@ -1818,6 +1854,24 @@
      "step": "P:",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}DATE{0D}{0A}{1B}x5{0D}Current date is Tue 12-01-2026{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 40{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Tue 12-01-2026{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 32{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Tue 12-01-2026{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 36{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Tue 12-01-2026{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    ""
    ]
   },
   "M5": {
@@ -2422,6 +2476,24 @@
      "step": "P:",
      "timeout": false
     }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}DATE{0D}{0A}{1B}x5{0D}Current date is Tue 12-01-2026{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 40{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Tue 12-01-2026{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 32{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Tue 12-01-2026{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 36{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Tue 12-01-2026{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    ""
    ]
   }
  },
