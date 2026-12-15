@@ -158,6 +158,47 @@ def ctrl_prompt_drive():
     return sub, changed
 
 
+PROGENV = json.load(open(os.path.join(ROOT, "tests", "recorded", "cmd_progenv.json")))["machines"]["CF"]
+
+
+def progenv_rows(fn):
+    """cmd_progenv (CF-3300): every screen's rows through fn"""
+    sub = copy.deepcopy(PROGENV)
+    changed = False
+    for st in sub["steps"]:
+        new = [fn(r) for r in st["screen"]]
+        changed = changed or new != st["screen"]
+        st["screen"] = new
+    return sub, changed
+
+
+def tear(part):
+    """cmd_progenv (CF-3300): the first U:E screen that shows "A>PROGENV B" shows its start (part) above it, once"""
+    sub = copy.deepcopy(PROGENV)
+    for st in sub["steps"]:
+        rows = st["screen"]
+        k = next((j for j, r in enumerate(rows) if r.strip() == "A>PROGENV B"), None)
+        if k is not None and st["step"] == "U:E":
+            rows.insert(k, "  " + part)
+            del rows[0]
+            return sub, True
+    return sub, False
+
+
+def extra_prompt():
+    """cmd_progenv (CF-3300): "A>PROGENV 9" twice in every screen that shows it"""
+    sub = copy.deepcopy(PROGENV)
+    changed = False
+    for st in sub["steps"]:
+        rows = st["screen"]
+        k = next((j for j, r in enumerate(rows) if r.strip() == "A>PROGENV 9"), None)
+        if k is not None:
+            rows.insert(k, rows[k])
+            del rows[0]
+            changed = True
+    return sub, changed
+
+
 def case_cases():
     w = {"FILE_NOT_FOUND": r"No such file"}
     yield "A1 the reference against itself", (copy.deepcopy(REF), True), None, True
@@ -183,6 +224,13 @@ def case_cases():
     yield "A10 Ctrl-C taking one DIR row later (session_ctrl)", later_ctrl_c(), None, True, CTRL
     yield "A11 every snapshot step caught later, showing the next marker step's screen (cmd_copy)", snapshot_late(), None, True
     yield "D11 the prompt after Ctrl-C on drive B (session_ctrl)", ctrl_prompt_drive(), None, False, CTRL
+    yield "A12 more dots before Ctrl-C took (PROGENV 7's output, cmd_progenv)", progenv_rows(
+        lambda r: r + "....." if len(r.strip()) > 2 and set(r.strip()) == {"."} else r), None, True, PROGENV
+    yield "D12 a program's answer after Ctrl-C changed (R=03 to R=04, cmd_progenv)", progenv_rows(
+        lambda r: r.replace("R=03", "R=04")), None, False, PROGENV
+    yield "A13 a scroll tear: a prompt row's start above it, once (cmd_progenv)", tear("A>PRO"), None, True, PROGENV
+    yield "A14 a scroll tear: a prompt row twice, once (cmd_progenv)", tear("A>PROGENV B"), None, True, PROGENV
+    yield "D13 a prompt row twice in every screen from there on (an extra prompt, cmd_progenv)", extra_prompt(), None, False, PROGENV
     yield "D8 a smaller MSXDOS.SYS and DIR's free bytes 2048 higher", both(
         disk_map(REF, lambda e: dict(e, size=e["size"] - 1024) if e["name"] == "MSXDOS.SYS" else e)[0], free_plus(2048)), None, False
 

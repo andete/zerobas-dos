@@ -30,9 +30,7 @@ M2: AGREE
 M5: AGREE
 ######## cmd_misc
 CF: AGREE
-HB: 2 difference(s)
-   information step 46 'P:': reference (nothing) / subject ('INVALID_PARAMETER', ())
-   information step 47 'P:': reference (nothing) / subject ('PROMPT', 'A')
+HB: AGREE
 M2: AGREE
 M5: AGREE
 ######## cmd_batch
@@ -51,8 +49,7 @@ M5: AGREE
 CF: AGREE
 HB: AGREE
 M2: AGREE
-M5: 1 difference(s)
-   information steps: 0 steps against 33
+M5: AGREE
 ######## cmd_basic
 CF: AGREE
 HB: AGREE
@@ -74,8 +71,7 @@ HB: AGREE
 M2: AGREE
 M5: AGREE
 ######## cmd_open_wp
-CF: 1 difference(s)
-   information step 4 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject (nothing)
+CF: AGREE
 HB: AGREE
 M2: AGREE
 M5: AGREE
@@ -85,20 +81,10 @@ HB: AGREE
 M2: AGREE
 M5: AGREE
 ######## cmd_progenv
-CF: 2 difference(s)
-   information step 0 'T:PROGENV 1': reference ('own-program-output', '0005 1B 02 0200 02C9 016E') / subject ('own-program-output', '0005 1B 02 0200 02C9 016F')
-   information step 27 'U:....': reference ('own-program-output', '.........') / subject ('own-program-output', '......................')
-HB: 4 difference(s)
-   information step 0 'T:PROGENV 1': reference ('own-program-output', '0005 1B 02 0200 02C9 016E') / subject ('own-program-output', '0005 1B 02 0200 02C9 016F')
-   information step 27 'U:....': reference ('own-program-output', '...') / subject ('own-program-output', '....................................')
-   information step 29 'S:': reference ('own-program-output', 'XXSS') / subject ('PROMPT', 'A')
-   information step 72 'U:E': reference (nothing) / subject ('BAD_COMMAND', ())
-M2: 2 difference(s)
-   information step 0 'T:PROGENV 1': reference ('own-program-output', '0005 1B 02 0200 02C9 016E') / subject ('own-program-output', '0005 1B 02 0200 02C9 016F')
-   information step 27 'U:....': reference ('own-program-output', '................') / subject ('own-program-output', '....................')
-M5: 2 difference(s)
-   information step 0 'T:PROGENV 1': reference ('own-program-output', '0005 1B 02 0200 02C9 016E') / subject ('own-program-output', '0005 1B 02 0200 02C9 016F')
-   information step 27 'U:....': reference ('own-program-output', '................') / subject ('own-program-output', '...................')
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
 ######## cmd_datewidth
 CF: AGREE
 HB: AGREE

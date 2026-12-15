@@ -134,6 +134,11 @@ def mid_print(screen, nxt):
 
 
 LISTING = {"DIR_FILE", "DIR_NAME", "DIR_NAMES", "own-file-content"}    # rows of a listing or of a file shown
+
+
+def listing(x):
+    """a row of a listing, of a file shown, or of a program's stream of one repeated character (cmd_progenv's dots)"""
+    return x[0] in LISTING or (x[0] == "own-program-output" and len(set(x[1])) == 1)
 SYNC = set("TPQSU")                       # steps that wait for a marker; K: W: D: B: are snapshots at a moment
 CTRL = ("\\x03", "\\x13", "\x03", "\x13")  # Ctrl-C / Ctrl-S typed (as the script writes them, or raw)
 
@@ -153,6 +158,20 @@ def new_items(before, cur):
     return cur
 
 
+def untorn(screen, nxt):
+    """a screen without its scroll tears: a row caught half-moved shows the start of the row below it (cmd_progenv on
+    the CF-3300: "A>P" over "A>PROGENV 9", or the whole row twice), which the next screen no longer shows above that
+    row (timing: presentation)"""
+    if nxt is None:
+        return screen
+    rows, later = [M.clean(r) for r in screen], [M.clean(r) for r in nxt]
+    def torn(k):
+        a, b = rows[k], rows[k + 1]
+        below = [j for j in range(1, len(later)) if later[j] == b]   # b in the next screen, with a row above it
+        return a and b.startswith(a) and below and all(later[j - 1] != a for j in below)
+    return [r for k, r in enumerate(screen) if not (k + 1 < len(rows) and torn(k))]
+
+
 def groups(steps, machine, wording=None):
     """the steps judged together: snapshot steps with the marker step that ends them, by that step's screen against
     the screen before the group; per group (its last step's index and text, its items, whether its screen was caught
@@ -162,9 +181,9 @@ def groups(steps, machine, wording=None):
         ctrl = ctrl or ctrl_key(st["step"])
         if st["step"].partition(":")[0] not in SYNC and i < len(steps) - 1:
             continue
-        cur = items(st["screen"], machine, wording)
+        cur = items(untorn(st["screen"], steps[i + 1]["screen"] if i + 1 < len(steps) else None), machine, wording)
         cut = mid_print(st["screen"], steps[i + 1]["screen"] if i + 1 < len(steps) else None)
-        if cut is not None and cur and (cur[-1] == ("unclassified", cut) or cur[-1][0] in LISTING):
+        if cut is not None and cur and (cur[-1] == ("unclassified", cut) or listing(cur[-1])):
             cur = cur[:-1]
         out.append((i, st["step"], new_items(before, cur), cut is not None, ctrl))
         before, ctrl = cur, False
@@ -208,8 +227,8 @@ def compare(ref, sub, machine, wording=None):
             continue
         if ctl or (g + 1 < len(rs) and rs[g + 1][4]):   # how far a listing got before Ctrl-C / Ctrl-S took: timing,
                                                         # in that group and in the one before it (a U: picture)
-            a = [x for x in a if x[0] not in LISTING]
-            b = [x for x in b if x[0] not in LISTING]
+            a = [x for x in a if not listing(x)]
+            b = [x for x in b if not listing(x)]
         if not same(a, b) and (ca or cb) and g + 1 < min(len(rs), len(ss)) and same(a + rs[g + 1][2], b + ss[g + 1][2]):
             skip = True                     # a screen caught mid-print: this group and the next judged together
             continue

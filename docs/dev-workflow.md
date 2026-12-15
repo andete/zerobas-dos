@@ -84,8 +84,10 @@ have lasting value"):
   bytes off by exactly the clusters the files under test take less or more (on the disk afterwards, drive B's, or the
   disk before boot, `disk0`, which answers recorded since 2026-12-15 carry: a script may delete those files); a screen
   caught mid-print (its last row cut short and continued on the next screen: that group and the next are judged
-  together); in a group that types a control key (Ctrl-C, Ctrl-S) and in the group just before it, how many listing
-  rows (DIR, TYPE) came out before it took effect, and "^C" printed
+  together); a scroll tear (a row caught half-moved: the start of the row below it, or that row twice, which the next
+  screen no longer shows: cmd_progenv); in a group that types a control key (Ctrl-C, Ctrl-S) and in the group just
+  before it, how many listing rows (DIR, TYPE, a program's stream of one repeated character such as PROGENV 7's dots)
+  came out before it took effect, and "^C" printed
   over the start of a row after a carriage return (session_ctrl on the HBD-F1, under ours). Run our files against the
   recorded answers with [subject.sh](../probes/dos/runs/subject.sh) (`SUBJECT_REV=<commit>` judges that commit's
   MSXDOS.SYS instead: a difference that comes and goes with the build, not with the code's meaning, is timing). Its controls

@@ -1,0 +1,177 @@
+######## microsoft (CF)
+   -- step 44: 'K:x'  (t=80.5 s)
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>PROGENV A
+      |  E
+      |  .
+   -- step 45: 'U:Ignore?'  (t=81.3 s)
+      |  Abort, Retry, Ignore? A
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? .
+   CL t=81.4460 0005 C=0E DE=6EFF
+   CL t=81.4470 0005 C=02 DE=6E0D
+   CL t=81.4500 0005 C=02 DE=6E0A
+   CL t=81.4850 0005 C=19 DE=6EFF
+   CL t=81.4860 0005 C=02 DE=6E41
+   CL t=81.4902 0005 C=02 DE=6E3E
+   CL t=81.4932 0005 C=0A DE=D356
+   -- step 46: 'K:A'  (t=81.6 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>.
+   -- step 47: 'S:'  (t=83.8 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>.
+   -- step 48: 'D:main'  (t=84.1 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>.
+   -- step 49: 'S:'  (t=86.4 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>.
+   -- step 50: 'P:'  (t=87.1 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>.
+   -- step 51: 'K:PROGENV 9\\r'  (t=87.4 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>PRO.
+   CL t=87.8174 0005 C=02 DE=D30A
+   CL t=87.8548 0005 C=1A DE=D403
+   CL t=87.8558 0005 C=11 DE=D3DE
+   CL t=89.1917 0005 C=0F DE=D403
+   CL t=89.5908 0005 C=09 DE=D33D
+   CL t=89.6062 0005 C=1A DE=0100
+   CL t=89.6072 0005 C=27 DE=D403
+   CL t=90.3603 0005 C=1A DE=0080
+   CL t=90.3613 0005 C=09 DE=0342
+   -- step 52: 'U:E'  (t=90.4 s)
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>P
+      |  A>PROGENV 9
+      |  E
+   CL t=90.4049 0005 C=08 DE=0346
+   -- step 52: 'U:E' TIMEOUT  (t=150.7 s)
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>PROGENV 9
+      |  E
+      |  .
+######## ours (CF)
+   -- step 44: 'K:x'  (t=80.8 s)
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>PROGENV A
+      |  E
+      |  .
+   -- step 45: 'U:Ignore?'  (t=81.5 s)
+      |  Abort, Retry, Ignore? A
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? .
+   CL t=81.6811 0005 C=0E DE=6EFF
+   CL t=81.6818 0005 C=02 DE=6E0D
+   CL t=81.6852 0005 C=02 DE=6E0A
+   CL t=81.7196 0005 C=19 DE=6EFF
+   CL t=81.7226 0005 C=02 DE=6E41
+   CL t=81.7260 0005 C=02 DE=6E3E
+   CL t=81.7294 0005 C=0A DE=D356
+   CL t=81.7294 F37D C=0A DE=D356
+   -- step 46: 'K:A'  (t=81.8 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>.
+   -- step 47: 'S:'  (t=84.1 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>.
+   -- step 48: 'D:main'  (t=84.4 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>.
+   -- step 49: 'S:'  (t=86.6 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>.
+   -- step 50: 'P:'  (t=87.4 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>.
+   -- step 51: 'K:PROGENV 9\\r'  (t=87.7 s)
+      |  A>PROGENV A
+      |  E
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>PROG.
+   CL t=88.0339 0005 C=02 DE=D30A
+   CL t=88.0717 0005 C=1A DE=D403
+   CL t=88.0724 0005 C=11 DE=D3DE
+   CL t=89.3216 0005 C=0F DE=D403
+   CL t=89.7209 0005 C=09 DE=D33D
+   CL t=89.7359 0005 C=1A DE=0100
+   CL t=89.7366 0005 C=27 DE=D403
+   CL t=90.4900 0005 C=1A DE=0080
+   CL t=90.4908 0005 C=09 DE=0342
+   CL t=90.5354 0005 C=08 DE=0346
+   -- step 52: 'U:E'  (t=90.7 s)
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>PROGENV 9
+      |  E
+      |  .
+   -- step 52: 'U:E' TIMEOUT  (t=150.9 s)
+      |  Not ready error reading drive
+      |   A
+      |  Abort, Retry, Ignore? A
+      |  A>PROGENV 9
+      |  E
+      |  .

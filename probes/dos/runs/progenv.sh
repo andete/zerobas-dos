@@ -6,7 +6,7 @@
 # $F37D against $0005, Ctrl-C at each input function and during output, Abort / Ignore after a disk error.
 # Writes the session script probes/dos/runs/cmd_progenv.txt (PROGENV.COM's bytes inline), then runs it.
 # Output as committed: scratchpad/cmd_progenv_20261203.out
-#   bash probes/dos/runs/progenv.sh [CF HB M2]
+#   bash probes/dos/runs/progenv.sh [CF HB M2]        (--write: only the session script)
 set -u
 cd "$(dirname "$0")/../../.."
 d=$(mktemp -d /tmp/zerobas-dos/progenv.XXXXXX)
@@ -21,11 +21,14 @@ hex=$(python3 -c "import sys; print(open(sys.argv[1],'rb').read().hex().upper())
   printf 'K:PROGENV 7\\r\nU:....\nK:\\x03\nS:\nP:\n'
   for t in 8 A; do printf 'K:PROGENV %s\\r\nU:E\nD:eject\nK:x\nU:Ignore?\nK:A\nS:\nD:main\nS:\nP:\n' $t; done
   # Ignore: FOPEN may ask once per sector it reads, so the disk goes back in after the first answer
-  for t in 9 B; do printf 'K:PROGENV %s\\r\nU:E\nD:eject\nK:x\nU:Ignore?\nK:I\nS:\nD:main\nS:\nP:\n' $t; done
+  # (2026-12-15: the disk back before the I -- with it still out a second question came on the HBD-F1 and the next
+  # command line was typed into it, under Microsoft's and under ours alike)
+  for t in 9 B; do printf 'K:PROGENV %s\\r\nU:E\nD:eject\nK:x\nU:Ignore?\nD:main\nK:I\nS:\nP:\n' $t; done
   # Retry: asked again while the disk is out; with the disk back, R goes on (S13)
   printf 'K:PROGENV 8\\r\nU:E\nD:eject\nK:x\nU:Ignore?\nK:R\nU:Ignore?\nD:main\nS:\nK:R\nS:\nP:\n'
   echo "T:DIR T*.*"
 } > probes/dos/runs/cmd_progenv.txt
+[ "${1:-}" = --write ] && exit 0            # only the session script (recorded.sh records its answers)
 python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 10 --script probes/dos/runs/cmd_progenv.txt > scratchpad/cmd_progenv_20261203.out 2>&1
 # test 1 again with the whole screen (its first lines scroll past --rows 10)
 python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 24 --script <(head -2 probes/dos/runs/cmd_progenv.txt; echo "T:PROGENV 1") > scratchpad/cmd_progenv1_20261203.out 2>&1

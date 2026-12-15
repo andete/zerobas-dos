@@ -5,7 +5,9 @@
 ; from the screen (a session script types the keys: probes/dos/runs/cmd_progenv.txt). The first character of the
 ; command tail picks the test; every result is printed as text through $0005 (CONOUT / STROUT).
 ;   1  VERSION, CURDRV, GDATE, GTIME, ALLOC, CONST through $0005 and through $F37D: "0005 fn A BC DE HL" lines;
-;      then CONOUT 'X' and STROUT "S$" through each
+;      then CONOUT 'X' and STROUT "S$" through each. ALLOC's HL is shown plus the clusters MSXDOS.SYS and
+;      COMMAND.COM take (FSIZE, A * 4 records a cluster: 512-byte sectors), so the line does not depend on which
+;      pair is under test (2026-12-15; before, ours showed one cluster more free: its MSXDOS.SYS is smaller)
 ;   2  CONIN (01h)      3 BUFIN (0Ah)      4 DIRIO (06h, E = FFh) polled      5 raw input (07h)      6 input (08h)
 ;      each prints "W" then waits for a key (the script types Ctrl-C); on return prints "R=" and the byte(s) got
 ;   7  CONOUT of 2000 dots (the script types Ctrl-C meanwhile), then "R"
@@ -88,6 +90,9 @@ one3:   ld (r_a),a
         ld (r_bc),bc
         ld (r_de),de
         ld (r_hl),hl
+        ld a,(fn)
+        cp 1Bh
+        call z,addut
         ld a,(via)
         cp 1
         ld de,m_0005
@@ -110,6 +115,36 @@ one4:   ld c,09h
         ld hl,(r_hl)
         call hexw
         jp crlf
+
+addut:  ld de,fcb1               ; r_hl += the clusters of MSXDOS.SYS and of COMMAND.COM
+        call fsz
+        ld de,fcb2
+fsz:    push de
+        ld c,23h                ; FSIZE: the record count into the FCB's random record
+        call 0005h
+        pop hl
+        ld bc,33
+        add hl,bc
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ld a,(r_a)              ; records a cluster: sectors a cluster * 4
+        add a,a
+        add a,a
+        ld c,a
+        ld b,0
+fszl:   ld a,d
+        or e
+        ret z
+        ld hl,(r_hl)
+        inc hl
+        ld (r_hl),hl
+        ex de,hl
+        or a
+        sbc hl,bc
+        ex de,hl
+        jr nc,fszl
+        ret                     ; the last cluster partly used
 
 ; ---- 2..6: input and Ctrl-C ---------------------------------------------------------------------------------
 t2:     call waitm
@@ -244,6 +279,10 @@ m_r:    db "R=$"
 m_crlf: db 13, 10, "$"
 m_usage: db "PROGENV n", 13, 10, "$"
 n_read: db "SIMPLE  BAS"
+fcb1:   db 0, "MSXDOS  SYS"
+        ds 25
+fcb2:   db 0, "COMMAND COM"
+        ds 25
 fn:     db 0
 via:    db 0
 r_a:    db 0

@@ -21,6 +21,8 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 --trace SYM (with --subject) breakpoints on labels of OUR MSXDOS.SYS's resident part (SYM: its pasmo symbol file,
               build/resident.sym): each BDOS call's C / DE / SP, A / HL after the ROM, and the warm boot, the load,
               the disk-error handler -- lines "TR ..." in the output. Our own code only: no PC of anyone else's
+ZB_CALLS=1 (environment) every call into $0005 / $F37D, with either MSXDOS.SYS: the caller's C, DE and the time --
+              lines "CL ..." (the interface crossing only)
 --keep-blank PATH keeps the image a D:blank step's FORMAT wrote (e.g. to boot a stand-in from a disk a ROM formatted)
   X:stop      press CTRL+STOP for 0.2 s through the keyboard matrix (row 6 bit 1, row 7 bit 4; MSX TDB): the BIOS's
               break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
@@ -205,6 +207,18 @@ def trace_tcl(out):
     return "\n".join([say] + [f"debug set_bp {t[l]} {{{ours}}} {{{c}}}" for l, c in bps if l in t])
 
 
+def calls_tcl(out):
+    """ZB_CALLS=1: every call into $0005 and $F37D, whoever's MSXDOS.SYS runs -- the interface crossing only: the
+    caller's C and DE and the time, never a PC or a byte of the callee ($0005 only while page 0 is RAM)"""
+    if not os.environ.get("ZB_CALLS"):
+        return ""
+    say = (f"proc clsay {{m}} {{ set f [open {{{out}}} a]; puts $f [format \"CL t=%.4f %s\" [machine_info time] $m]; "
+           "close $f }")
+    c = '[format "C=%02X DE=%04X" [expr {[reg bc] & 255}] [reg de]]'
+    return "\n".join([say, f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
+                      f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}'])
+
+
 def build(steps, out, dsk, clock=False, dskb=None):
     """A Tcl state machine: each step acts, then waits -- T: / P: until the A> prompt, Q: / S: until the screen has not changed for 2 s
     (60 s at most), K: and D: 0.3 s, W: the given time -- then the screen is saved and the next step starts."""
@@ -252,7 +266,7 @@ def build(steps, out, dsk, clock=False, dskb=None):
         DC.tcl_prelude(own=[(TRACE["r_base"], TRACE["RESEND"], "our MSXDOS.SYS's resident part, variables, texts, FCB (--subject)")]
                        + ([(TRACE["RESEND"], TRACE["RESEND"] + 0x80, "below every floor: painted by our measuring build (STKPAINT)")]
                           if "r_fend" in TRACE else []))
-        if TRACE else DC.tcl_prelude(), trace_tcl(out),
+        if TRACE else DC.tcl_prelude(), trace_tcl(out), calls_tcl(out),
         f"proc shot {{tag}} {{ set f [open {{{out}}} a]; puts $f \"STEP $tag T [format %.1f [machine_info time]] SCREEN [cap::screen]\"; close $f }}",
         "set ::acts [list " + " ".join("[list %s %s]" % ("{" + a + "}", w) for a, w in acts) + "]",
         "set ::i -1; set ::last {}; set ::same 0; set ::waited 0; set ::final 0",
