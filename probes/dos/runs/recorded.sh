@@ -11,7 +11,7 @@
 set -u
 cd "$(dirname "$0")/../../.."
 mode=${1:-verify}; shift || true
-SUITES=${@:-cmd_dir cmd_type cmd_copy cmd_delren cmd_misc cmd_batch cmd_format cmd_format2 cmd_basic cmd_open_date cmd_open_misc cmd_open_files cmd_open_wp cmd_reload_drive cmd_progenv cmd_datewidth cmd_edit cmd_more cmd_twodrive session_ctrl session_reload session_errors}
+SUITES=${@:-cmd_dir cmd_type cmd_copy cmd_delren cmd_misc cmd_batch cmd_format cmd_format2 cmd_basic cmd_open_date cmd_open_misc cmd_open_files cmd_open_wp cmd_copy2 cmd_reload_drive cmd_progenv cmd_datewidth cmd_edit cmd_more cmd_twodrive session_ctrl session_reload session_errors}
 for s in $SUITES; do
   t0=$(date +%s)
   machines=${RECORDED_MACHINES:-CF HB M2 M5}

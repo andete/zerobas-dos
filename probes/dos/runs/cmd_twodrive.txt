@@ -4,6 +4,8 @@
 # disk; B empty: "Not ready error reading drive B"; FORMAT B: formats drive B with no swap prompt.
 F:T1.TXT="HELLO\r\n\x1a"
 F:CLOBBER.COM=2100003911C0FF19110002B7ED52444D2100023600545D130BEDB0C9
+# (2026-12-15: COPY B1.TXT A: waits for its prompt (T:): the next step's keys, typed while COPY ran, were partly
+# lost -- which ones was timing, the same loss under either COMMAND.COM (m2_typeahead_20261215.out). Recorded again.)
 FB:B1.TXT="ON DRIVE B\r\n\x1a"
 T:DIR B:
 T:TYPE B:B1.TXT
@@ -11,7 +13,7 @@ T:COPY T1.TXT B:
 T:DIR B:
 Q:B:
 Q:DIR
-Q:COPY B1.TXT A:
+T:COPY B1.TXT A:
 Q:A:
 Q:DIR B1.TXT
 Q:REN B:T1.TXT T2.TXT

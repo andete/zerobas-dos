@@ -1,0 +1,33 @@
+# C5 COPY's cases our COMMAND.COM had decided without a measurement (2026-12-15, M2 slice 3; docs/command/COPY.md):
+# an empty file; a device name with an extension; /A or /B on the target only; '+' into a wildcard target; a missing
+# second source; COPY NUL; copies larger than our TPA buffer (about 50 KB): concatenated, one file, onto itself; and
+# DEL *.* answered with a lower-case n (if taken, the N after it goes to the prompt and the backspace removes it).
+F:T1.TXT="HELLO\r\nWORLD\r\n\x1a"
+F:T2.TXT="SECOND\r\n\x1a"
+F:B1.DAT="AB\x1aCD"
+F:E0.TXT=""
+T:COPY E0.TXT E1.TXT
+T:COPY T1.TXT CON.TXT
+T:COPY T1.TXT NUL.XYZ
+T:COPY T1.TXT C1.TXT/A
+T:COPY B1.DAT/A C2.DAT/B
+T:COPY /A B1.DAT C3.DAT
+T:COPY T1.TXT+T2.TXT *.CAT
+T:COPY T1.TXT+NOSUCH.TXT C4.TXT
+T:COPY NUL E2.TXT
+T:COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT
+T:COPY BIG.DAT BIG2.DAT
+T:DIR BIG*.*
+T:COPY BIG2.DAT
+T:DIR E*.*
+T:DIR C*.*
+T:DIR *.CAT
+T:DIR BIG*.*
+Q:DEL *.*
+K:n
+S:
+K:N
+S:
+K:\x08\r
+P:
+T:DIR T*.TXT

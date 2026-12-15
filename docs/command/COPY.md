@@ -65,6 +65,53 @@ prompt; REN and DEL with `B:` work on drive B's disk.
 | `COPY NUL T9.TXT` | `1 file copied`, but **no T9.TXT exists afterwards** |
 | `COPY T1.TXT NUL` / `CON` | `1 file copied`; CON shows the text (above) |
 
+### The cases our first COPY had guessed `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]`
+
+The same on the four references (2026-12-15):
+
+| command | result |
+| --- | --- |
+| `COPY E0.TXT E1.TXT` (E0 empty) | `1 file copied`; **no E1.TXT**: a target nothing was read for is not made (as `COPY NUL E2.TXT`) |
+| `COPY T1.TXT CON.TXT`, `COPY T1.TXT NUL.XYZ` | the devices CON and NUL: the extension is not looked at |
+| `COPY T1.TXT C1.TXT/A` (a switch on the target only) | T1 read binary (all 15 bytes), a Ctrl-Z added: 16 bytes; **today's date** |
+| `COPY B1.DAT/A C2.DAT/B` | `AB` (2 bytes): read up to the Ctrl-Z, none added; today's date |
+| `COPY /A B1.DAT C3.DAT` | `AB` + Ctrl-Z (3 bytes); today's date |
+| `COPY T1.TXT+T2.TXT *.CAT` (`+` into a wildcard target) | **gathered into T1.CAT** (23 bytes, text), `1 file copied`: the target named by the pattern over the first source |
+| `COPY T1.TXT+NOSUCH.TXT C4.TXT` | `File not found`; no C4.TXT |
+| `COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT` | 65,536 bytes |
+| `COPY BIG.DAT BIG2.DAT` (64 KB, one file) | 65,536 bytes, **BIG's date and time kept** |
+| `COPY BIG2.DAT` (64 KB onto itself) | `1 file copied`, **49,618 bytes left**: what one buffer held (below) |
+| `DEL *.*` answered `n` | taken as `N` (DEL.md) |
+
+So the date and time are kept when one file is read **and written** binary to one target.
+
+### How it runs: the calls `[M [m2_copycalls_20261215.out](../../scratchpad/m2_copycalls_20261215.out)]`
+
+The BDOS calls of each form (the function and DE at `$0005`, the interface crossing only; NMS 8250). Each disk call
+takes a disk access, so their number is the command's timing: a clock stamp, and which typed-ahead keys survive
+([m2_typeahead_20261215.out](../../scratchpad/m2_typeahead_20261215.out): keys typed during a copy are partly lost,
+the same under either COMMAND.COM, which ones being timing).
+
+1. **Read first, all of it.** For each source: SETDTA, SFIRST (`$005C` holds the source, parsed again for each
+   `+` source); then for each match: (the name shown, when one to one from wildcards) FOPEN on the entry the search
+   returned, SETDTA to the buffer, one random block read (27h) of as much as fits; then, only if the name has
+   wildcards, SETDTA and SNEXT. A name without wildcards gets one SFIRST and no SNEXT. A device (CON, NUL) goes the
+   same way: SFIRST finds it.
+2. **The buffer** runs from `$0100` to `$C2FE`. Each target takes a 45-byte header there (its FCB; at `$0100` first),
+   its bytes after it: gathered, one header and every source's bytes (BIG: the second source at `$812D` = `$012D` +
+   32,768); one to one, a header and the bytes per file (T1.TXT's 15 bytes at `$012D`, T2.BAK's header at `$013C`,
+   its bytes at `$0169`). One file can so hold 49,618 bytes.
+3. **Then the targets**, in order: FMAKE, SETDTA, one random block write (26h), FCLOSE. Nothing read: no FMAKE;
+   nothing more to write for one already made: no call at all. A kept date and time are set at **every** close, not
+   only the last: BIG2.DAT copied onto itself, closed after its first buffer only, keeps BIG's.
+4. **A full buffer**: the targets so far written as in 3, each closed; then the source is opened again (FOPEN) and
+   read on into the buffer from its start, and the target opened again (FOPEN, not FMAKE), written, closed -- for
+   every buffer. A file copied onto itself is cut there: reopened after the first write, the source has the new,
+   shorter size, and the next read gives nothing.
+5. After the count, at the prompt, SELDSK with E = FFh (open: what it is for `[A]`), then CURDRV.
+
 ## Open
 
-- Copying to `B:` on a one-drive machine (the swap prompts), a full disk; why `COPY NUL T9.TXT` leaves no file `[A]`.
+- Copying to `B:` on a one-drive machine (the swap prompts), a full disk `[A]`. (Why `COPY NUL T9.TXT` leaves no
+  file: nothing is read, so the target is never made -- cmd_copy2, m2_copycalls.)
+- Text-mode details at the buffer's edge: a Ctrl-Z added when the buffer is exactly full; `/A` with an empty file `[A]`.

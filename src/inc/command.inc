@@ -4,9 +4,10 @@
 ; Addresses our COMMAND.COM works with (docs/build-design.md section 4), each from the page that measured it.
 
 ; ---- our memory ----
-CBASE    equ 0C600h     ; the shell's code and constants: the area registered with MSXDOS.SYS (checked after
-                        ; every program); the build checks that it ends below VARBASE (Makefile)
-VARBASE  equ 0D380h     ; variables, buffers and our stack: not checked, so they may change   [build-design.md 4]
+CBASE    equ 0C300h     ; the shell's code and constants: the area registered with MSXDOS.SYS (checked after
+                        ; every program); the build checks that it ends below VARBASE (Makefile). $C300: COPY's
+                        ; buffer ends at $C2FF, as Microsoft's (COPY.md)
+VARBASE  equ 0D300h     ; variables, buffers and our stack: not checked, so they may change   [build-design.md 4]
 STKTOP   equ 0D600h     ; our own stack top, set before the first $0005 call (entered with SP = $DC00, a BDOS
                         ; call from there does not return under Microsoft's MSXDOS.SYS)      [shell.md]
 PROGSP   equ 0D529h     ; a program's SP, $0000 on top: its RET is the warm boot   [program-environment.md]

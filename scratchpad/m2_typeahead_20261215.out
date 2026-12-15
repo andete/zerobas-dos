@@ -1,0 +1,97 @@
+######## microsoft
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  A>COPY MSXBUDIC.R.
+-- step 4: 'S:'  (t=25.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  A>COPY MSXBUDIC.ROM X.ROM
+-- step 5: 'P:' TIMEOUT  (t=85.4 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  A>COPY MSXBUDIC.ROM X.ROM
+-- step 6: 'T:DIR X.ROM'  (t=89.1 s)
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  A>COPY MSXBUDIC.ROM X.ROM
+   |         1 file copied
+   |  A>DIR T1.TXX.ROM
+   |  File not found
+   |  A>.
+-- step 6: 'T:DIR X.ROM'  (t=89.9 s)
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  A>COPY MSXBUDIC.ROM X.ROM
+   |         1 file copied
+   |  A>DIR T1.TXX.ROM
+   |  File not found
+   |  A>.
+-- BDOS functions called from the COPY command line to the next prompt (C, count)
+   5 C=02
+   2 C=09
+   1 C=0A
+   1 C=0E
+   1 C=11
+   1 C=19
+   1 C=1A
+######## ours
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  A>COPY MSXBUDIC.RO.
+-- step 4: 'S:'  (t=25.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  A>COPY MSXBUDIC.ROM X.ROM
+-- step 5: 'P:' TIMEOUT  (t=85.4 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  A>COPY MSXBUDIC.ROM X.ROM
+   |         1 file copied
+   |  A>DIR T1.TX.
+-- step 6: 'T:DIR X.ROM'  (t=88.4 s)
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  A>COPY MSXBUDIC.ROM X.ROM
+   |         1 file copied
+   |  A>DIR T1.TXDIR X.ROM
+   |  File not found
+   |  A>.
+-- step 6: 'T:DIR X.ROM'  (t=89.1 s)
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  File not found
+   |  A>COPY MSXBUDIC.ROM X.ROM
+   |         1 file copied
+   |  A>DIR T1.TXDIR X.ROM
+   |  File not found
+   |  A>.
+-- BDOS functions called from the COPY command line to the next prompt (C, count)
+   3 C=02
+   1 C=09
+   1 C=0A
+   1 C=11
+   1 C=19
+   1 C=1A

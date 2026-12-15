@@ -1,9 +1,8 @@
 ; Copyright (c) 2026 Joost Yervante Damad
 ; SPDX-License-Identifier: BSD-2-Clause
 ;
-; TYPE, DEL / ERASE, REN / RENAME (docs/command/TYPE.md, DEL.md, REN.md) and, until slice 3, a plain COPY of one file
-; to another name (COPY.md's first row). Included by shell.asm. The names come parsed in the default FCBs: $005C
-; the first parameter, $006C the second (program-environment.md).
+; TYPE, DEL / ERASE, REN / RENAME (docs/command/TYPE.md, DEL.md, REN.md; COPY: cmdcopy.asm). Included by shell.asm.
+; The names come parsed in the default FCBs: $005C the first parameter, $006C the second (program-environment.md).
 
 ; ---- TYPE: the file's bytes up to a Ctrl-Z or its end ---------------------------------------------------------------
 type:   call opensrc
@@ -126,47 +125,5 @@ ren:    ld a,(FCB1+1)
 renerr: ld de,t_renerr
         jp prs
 
-; ---- COPY, plain: one file to another name, its date and time kept (COPY.md; the rest in slice 3) -----------------
-copy:   call opensrc
-        jp z,nofile
-        ld hl,FCB2
-        ld de,dstfcb
-        call fcbcopy
-        ld a,(dstfcb+1)         ; no target: not yet (slice 3)
-        cp ' '
-        jp z,badcmd
-        ld de,dstfcb
-        ld c,F_FMAKE
-        call BDOS
-        inc a
-        jr z,cperr
-        ld hl,1
-        ld (dstfcb+14),hl
-        dec l
-        ld (dstfcb+33),hl
-        ld (dstfcb+35),hl
-cp1:    call rdblk
-        jr z,cp2
-        ld de,dstfcb
-        ld c,F_WRBLK
-        call BDOS
-        jr cp1
-cp2:    ld hl,(srcfcb+20)       ; the source's date and time onto the target (one file to one: COPY.md)
-        ld (dstfcb+20),hl
-        ld hl,(srcfcb+22)
-        ld (dstfcb+22),hl
-        ld de,dstfcb
-        ld c,F_FCLOSE
-        call BDOS
-        ld hl,1
-        ld b,8
-        call dec16
-        ld de,t_copied
-        call prs
-        jp crlf
-cperr:  ld de,t_badcmd
-        jp prs
-
 t_sure:   db "Are you sure (Y/N)? $"
 t_renerr: db "Rename error", 13, 10, "$"
-t_copied: db " file copied$"

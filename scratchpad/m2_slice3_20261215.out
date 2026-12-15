@@ -1,0 +1,38 @@
+######## cmd_copy
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_copy2
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_open_wp
+CF: 4 difference(s)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+HB: 4 difference(s)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+M2: 4 difference(s)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+M5: 4 difference(s)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+######## cmd_twodrive
+M5: 5 difference(s)
+   information step 28 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 30 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 32 'U:ready': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 37 'T:DIR B:': reference ('FILE_NOT_FOUND', ()) / subject ('BAD_COMMAND', ())

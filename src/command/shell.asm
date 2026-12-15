@@ -234,6 +234,7 @@ badcmd: ld de,t_badcmd
         include "cmdparse.asm"
         include "cmddir.asm"
         include "cmdfile.asm"
+        include "cmdcopy.asm"
         include "cmddate.asm"
         include "cmdutil.asm"
 
@@ -256,7 +257,29 @@ dirfcb  equ cmdfcb+40           ; DIR's search FCB
 dta     equ dirfcb+40           ; DIR's DMA: SFIRST / SNEXT put the drive byte and the 32-byte entry there
 srcfcb  equ dta+128             ; TYPE, DEL, REN, COPY: the source FCB (37 bytes)
 dstfcb  equ srcfcb+40           ; COPY: the target FCB
-cmdword equ dstfcb+40           ; the command's name, upper-cased, 0-ended
+cpsrc   equ dstfcb+40           ; COPY: the sources, a pointer and a mode each (CP_MAX)
+cpn     equ cpsrc+3*CP_MAX      ; how many
+cptgt   equ cpn+1               ; the target's pointer (0: none) and mode
+cptmode equ cptgt+2
+cpmode  equ cptmode+1           ; the mode of the last switch
+cplast  equ cpmode+1            ; where a switch puts its mode: the last file's entry
+cpjoin  equ cplast+2            ; a '+' seen
+cpone   equ cpjoin+1            ; one target a source file (else all gathered into one)
+cpwild  equ cpone+1             ; the first source has wildcards
+cpdef   equ cpwild+1            ; the mode without a switch
+cpsmode equ cpdef+1             ; this source's mode
+cpkeep  equ cpsmode+1           ; keep the source's date and time
+cpidx   equ cpkeep+1            ; the source being copied
+cpswild equ cpidx+1             ; this source has wildcards: SNEXT after each match
+cphdr   equ cpswild+1           ; the header of the target being read for (0: none)
+cpout   equ cphdr+2             ; the end of the bytes in the buffer
+cpcnt   equ cpout+2             ; files copied
+cpfiles equ cpcnt+2             ; source files read
+cpwh    equ cpfiles+2           ; cpwrite: this header, its end, its length
+cpwe    equ cpwh+2
+cpwl    equ cpwe+2
+cprr    equ cpwl+2              ; a random record kept over FOPEN (4)
+cmdword equ cprr+4             ; the command's name, upper-cased, 0-ended
 cmdpos  equ cmdword+14          ; where the name starts in linebuf
 tailpos equ cmdpos+2            ; where its tail starts
 num32   equ tailpos+2           ; a 32-bit number to print

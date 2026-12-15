@@ -356,6 +356,180 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "CLOBBER.COM",
+     "size": 28
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "diskb": [
     {
      "attr": 0,
@@ -488,7 +662,6 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR B:",
       "  B1       TXT      13",
@@ -506,10 +679,12 @@
       "  B1       TXT      13",
       "  T1       TXT       8",
       "         2 files   728064 bytes free",
-      "  B>COPY B1.TXT A:"
+      "  B>COPY B1.TXT A:",
+      "         1 file copied",
+      "  B>."
      ],
-     "step": "Q:COPY B1.TXT A:",
-     "timeout": false
+     "step": "T:COPY B1.TXT A:",
+     "timeout": true
     },
     {
      "screen": [
@@ -532,15 +707,14 @@
       "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>."
+      "  B>A:",
+      "  A>."
      ],
      "step": "Q:A:",
      "timeout": false
     },
     {
      "screen": [
-      "  B1       TXT      13",
       "         1 file   729088 bytes free",
       "  A>TYPE B:B1.TXT",
       "  ON DRIVE B",
@@ -557,18 +731,17 @@
       "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>."
+      "         1 file   372736 bytes free",
+      "  A>."
      ],
      "step": "Q:DIR B1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  A>TYPE B:B1.TXT",
       "  ON DRIVE B",
       "  A>COPY T1.TXT B:",
       "         1 file copied",
@@ -583,12 +756,12 @@
       "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>."
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>."
      ],
      "step": "Q:REN B:T1.TXT T2.TXT",
      "timeout": false
@@ -608,20 +781,19 @@
       "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>."
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>."
      ],
      "step": "Q:DEL B:B1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  A>DIR B:",
       "  B1       TXT      13",
       "  T1       TXT       8",
       "         2 files   728064 bytes free",
@@ -632,23 +804,22 @@
       "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>."
+      "  A>."
      ],
      "step": "Q:DIR B:",
      "timeout": false
     },
     {
      "screen": [
-      "  T1       TXT       8",
       "         2 files   728064 bytes free",
       "  A>B:",
       "  B>DIR",
@@ -657,16 +828,16 @@
       "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>."
      ],
      "step": "Q:B:",
@@ -674,22 +845,21 @@
     },
     {
      "screen": [
-      "  B>DIR",
       "  B1       TXT      13",
       "  T1       TXT       8",
       "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -700,22 +870,21 @@
     },
     {
      "screen": [
-      "  B>DIR",
       "  B1       TXT      13",
       "  T1       TXT       8",
       "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -726,22 +895,21 @@
     },
     {
      "screen": [
-      "  B>DIR",
       "  B1       TXT      13",
       "  T1       TXT       8",
       "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -752,19 +920,18 @@
     },
     {
      "screen": [
-      "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -777,19 +944,18 @@
     },
     {
      "screen": [
-      "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -802,19 +968,18 @@
     },
     {
      "screen": [
-      "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -827,18 +992,17 @@
     },
     {
      "screen": [
-      "  B>COPY B1.TXT A:",
       "         1 file copied",
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  B>A:",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -851,16 +1015,15 @@
     },
     {
      "screen": [
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -874,16 +1037,15 @@
     },
     {
      "screen": [
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -897,16 +1059,15 @@
     },
     {
      "screen": [
-      "  B>",
-      "  B>DIR B1.TXT",
+      "  A>DIR B1.TXT",
       "  B1       TXT      13",
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -920,13 +1081,13 @@
     },
     {
      "screen": [
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -942,13 +1103,13 @@
     },
     {
      "screen": [
-      "         1 file   728064 bytes free",
-      "  B>REN B:T1.TXT T2.TXT",
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -964,11 +1125,11 @@
     },
     {
      "screen": [
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -985,11 +1146,11 @@
     },
     {
      "screen": [
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1006,11 +1167,11 @@
     },
     {
      "screen": [
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1027,11 +1188,11 @@
     },
     {
      "screen": [
-      "  B>DEL B:B1.TXT",
-      "  B>DIR B:",
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1051,7 +1212,7 @@
      "screen": [
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1074,7 +1235,7 @@
      "screen": [
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1096,7 +1257,7 @@
     {
      "screen": [
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1119,7 +1280,7 @@
     {
      "screen": [
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1142,7 +1303,7 @@
     {
      "screen": [
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1165,7 +1326,7 @@
     {
      "screen": [
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1188,7 +1349,7 @@
     {
      "screen": [
       "         1 file   729088 bytes free",
-      "  B>B:",
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1342,7 +1503,7 @@
   "T:DIR B:",
   "Q:B:",
   "Q:DIR",
-  "Q:COPY B1.TXT A:",
+  "T:COPY B1.TXT A:",
   "Q:A:",
   "Q:DIR B1.TXT",
   "Q:REN B:T1.TXT T2.TXT",

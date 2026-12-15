@@ -25,9 +25,10 @@ SPDX-License-Identifier: BSD-2-Clause
 | `DEL *.*` | "Are you sure (Y/N)?"; another key is echoed and the question asked again; `N` deletes nothing; `Y` deletes every file DIR shows (hidden and system files stay) |
 | a read-only file (attribute 01h) | deleted, no message |
 | a hidden or system file | `File not found` |
+| `n` in lower case | taken as `N` (a lower-case `y` not measured) `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
 | a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; one `A` ends it `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
 
 ## Open
 
 - Retry and Ignore on a write-protected disk for DEL `[A]`.
-- Whether `y` / `n` in lower case answer the question (our COMMAND.COM takes them) `[A]`.
+
