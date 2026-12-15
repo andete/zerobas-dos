@@ -1,4 +1,6 @@
 # C5 FORMAT: the dialogue, choice 2, the disk it writes (a blank 720 KB image of ours), DIR on it (MSX2 TH ch.3 2.2)
+# (2026-12-15: W:150 before the P: -- the format takes 95-200 s and P: waits 60 s at most, so DIR was typed into
+# the running FORMAT and which of its keys survived was timing, CF-3300 step 8 under ours. Answers recorded again.)
 F:T1.TXT="HELLO\r\n\x1a"
 Q:FORMAT
 K:A
@@ -7,6 +9,7 @@ K:2
 S:
 D:blank
 K:x
+W:150
 P:
 T:DIR
 D:main
