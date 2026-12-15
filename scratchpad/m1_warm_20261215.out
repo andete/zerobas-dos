@@ -1,6 +1,6 @@
 
 ===== CF
-TR   ROM A=24 HL=DA7E
+TR   ROM A=24 HL=DA8F
 TR LOAD
 TR   ROM A=00 HL=EC6D
 TR   ROM A=00 HL=0001
@@ -125,7 +125,7 @@ TR BDOS C=0A DE=D356 SP=D527
    AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
    IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
    COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
-   MSXDOS.SYS     1442 date=0000 time=0000 attr=20 sha=cc669ad5b81b
+   MSXDOS.SYS     1459 date=0000 time=0000 attr=20 sha=1ef1602ceb95
    DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
    DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
    KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde

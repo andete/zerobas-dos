@@ -1,0 +1,4 @@
+{
+ "_": "Our files' own wording, mapped onto the message classes of docs/command/messages.md (tools/compare_recorded.py --wording). Classes not listed use the references' wording (decision 7d).",
+ "BANNER_COPYRIGHT": "zerobas-dos, BSD-2-Clause"
+}

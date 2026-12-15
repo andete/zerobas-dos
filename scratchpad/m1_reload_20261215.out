@@ -1,0 +1,19 @@
+######## session_reload
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_reload_drive
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_twodrive
+M5: 7 difference(s)
+   information step 23 'Q:DIR B:': reference ('DISK_ERROR', (('drive', 'B'), ('kind', 'Not ready'), ('op', 'reading'))) / subject ('PROMPT', 'A')
+   information step 25 'K:A': reference ('PROMPT', 'A') / subject (nothing)
+   information step 28 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 29 'K:B': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 31 'K:2': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 37 'T:DIR B:': reference ('FILE_NOT_FOUND', ()) / subject ('BAD_COMMAND', ())

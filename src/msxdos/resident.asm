@@ -350,16 +350,30 @@ en_end: pop af
         ret
 
 ; $0038: the BIOS's own interrupt handler, through CALSLT to the main ROM's $0038
-intr:   push ix
+; The main ROM's handler runs with page 0 switched to the ROM: a stack in page 0 (a program may put it there) would be
+; under the ROM while it pushes. Below $4000 we move to our own stack first: no BDOS call is under way then (r_bdos
+; runs on SYSSTK, in page 3), and an interrupt nested in the ROM's handler finds SP in page 3 and stays where it is.
+intr:   push af
+        push hl
+        ld hl,0
+        add hl,sp
+        ld a,h
+        cp 40h
+        jr nc,i_stay
+        ld sp,SYSSTK
+i_stay: push hl                 ; SP as it was, on whichever stack we are on now
+        push ix
         push iy
-        push af
         ld a,(EXPTBL)
         ld iyh,a
-        pop af
         ld ix,0038h
         call cslt
         pop iy
         pop ix
+        pop hl
+        ld sp,hl
+        pop hl
+        pop af
         ei
         ret
 
@@ -674,8 +688,7 @@ cmdnam: db "COMMAND COM"
 reltxt: db 13, 10, "Insert DOS disk in default drive", 13, 10, "and strike any key when ready", 13, 10, "$"
 
 r_end:                          ; the code ends here
-FCBBUF  equ r_end               ; the FCB copy the ROM works on (Microsoft's lies at $DA40; ours after our code)
-r_fend  equ FCBBUF+37
+r_fend  equ r_end
 
 usrsp   equ VARS                ; the variables, not in the file
 rg_hl   equ VARS+2
@@ -690,4 +703,5 @@ cf_pg   equ VARS+16
 dpba    equ VARS+17
 r_dpbb  equ VARS+19
 cf_jp   equ VARS+21             ; JP nn, the JP written at the start
-r_vend  equ VARS+24
+FCBBUF  equ VARS+24             ; the FCB copy the ROM works on (Microsoft's lies at $DA40; ours among the variables)
+r_vend  equ FCBBUF+37

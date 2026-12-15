@@ -1,0 +1,16 @@
+######## ours (record size 1)
+===== CF
+-- step 0: 'P:'  (t=18.8 s)
+-- step 1: 'T:REM'  (t=19.8 s)
+-- step 2: 'T:CLOBBER'  (t=25.5 s)
+-- step 3: 'T:CLOBBER'  (t=30.5 s)
+-- step 4: 'T:CLOBBER'  (t=35.8 s)
+-- step 4: 'T:CLOBBER'  (t=36.5 s)
+######## microsoft (record size 1)
+===== CF
+-- step 0: 'P:'  (t=18.8 s)
+-- step 1: 'T:REM'  (t=19.8 s)
+-- step 2: 'T:CLOBBER'  (t=25.3 s)
+-- step 3: 'T:CLOBBER'  (t=30.0 s)
+-- step 4: 'T:CLOBBER'  (t=35.3 s)
+-- step 4: 'T:CLOBBER'  (t=36.0 s)

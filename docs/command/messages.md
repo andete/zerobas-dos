@@ -9,7 +9,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 ## Summary
 
-A message's wording is presentation, free (spec-plan.md, the exactness levels). What our files must match is the **class**: which situation gives which message, at which moment, and which keys it then accepts. The wording column shows what the references print (digits as `#`), for recognising them; our files keep their own wording table mapped onto the same classes.
+A message's wording is presentation, free (spec-plan.md, the exactness levels). What our files must match is the **class**: which situation gives which message, at which moment, and which keys it then accepts. The wording column shows what the references print (digits as `#`), for recognising them; our files keep their own wording table mapped onto the same classes ([src/wording.json](../../src/wording.json)).
 
 ## The classes
 

@@ -42,9 +42,9 @@ SPDX-License-Identifier: BSD-2-Clause
 | `$0100`- | the TPA | |
 | `$D606` | the BDOS entry: a jump table of 3-byte entries starting with the `$0005` target | `($0006)` = `$D606`; a corpus program walks such a table from here (decision 7a: kept) |
 | `$D613`-`$D658` | **fixed cells for COMMAND.COM**: checksum start / length in words / sum (`$D613`-`$D618`), batch running (`$D619`), warm flag (`$D61A`), the batch block with its FCB at `$D62F` | [shell.md](interface/shell.md): Microsoft's COMMAND.COM writes and reads exactly these |
-| the rest of `$D659`-`$DBFD` | the page-0 slot routines, the dispatcher, the warm-boot / reload code, then the FCB copy buffer (37 bytes) right after the code (Microsoft's lies at `$DA40`; ours did not fit below it) -- built: `$D606`-`$DAF7`; the build fails past `$DB00`, which leaves `$DB00`-`$DBFF` to the stack | ours to place |
+| the rest of `$D659`-`$DBFD` | the page-0 slot routines, the dispatcher, the warm-boot / reload code -- built: `$D606`-`$DAE3`; the build fails past `$DB00`, which leaves `$DB00`-`$DBFF` to the stack | ours to place |
 | `$DBFE`-`$DBFF` | **left free**: the one word of COMMAND.COM's stack below the `$DC00` it is entered with (all it writes above the TPA) | [shell.md](interface/shell.md) |
-| `$DC00`-`$DC5A` | our variables (`$DC00`-`$DC17` built); `$DC5B`-`$DC7F` the FCB COMMAND.COM is loaded with (IY at its entry) | spare: nothing else writes there; inside the budget |
+| `$DC00`-`$DC5A` | our variables (`$DC00`-`$DC17` built), then the FCB copy the ROM works on (37 bytes, `$DC18`-`$DC3C`; Microsoft's lies at `$DA40`, inside our code); `$DC5B`-`$DC7F` the FCB COMMAND.COM is loaded with (IY at its entry) | spare: nothing else writes there; inside the budget |
 | `$DC80` up | not ours: below the disk ROM's floor (`$4030` returns `$DD08`-`$DD0E`) is slack, then the disk ROM's RAM. `$DC80` is the DE Microsoft's code passes to `$50A9`, presumably its own end; the hard limit is `$4030`'s HL | [rom-surface.md](interface/rom-surface.md) |
 
 ### 3.2 Start (entered at `$0100` by any boot sector)
@@ -69,6 +69,11 @@ SPDX-License-Identifier: BSD-2-Clause
 - **FCB functions:** copy the caller's 37-byte FCB to our buffer, hand the ROM the copy, copy all 37 bytes back
   afterwards (measured: the copy goes back whole, [program-environment.md](interface/program-environment.md)).
 - **Through `$F37D`** (route 1) every function whose de-facto entry was never measured: FDEL (13h), BUFIN (0Ah), 03h-05h, 07h, 08h, 1Ch-20h, 25h, 29h; `$F37D` answers as `$0005`. FDEL gets the FCB copy as the other FCB functions do; SNEXT (12h) is entered with BC = 0 and DE = the copy SFIRST left, and nothing is copied (it takes no FCB).
+- **`$0038` works with the stack in page 0.** The main ROM's handler runs with page 0 switched to the ROM, so ours
+  moves to our stack (`$DC00`) first whenever SP is below `$4000`: no BDOS call is under way then, and an interrupt
+  nested in the ROM's handler finds SP in page 3 and stays put. A program may keep its stack there: blockers.sh's
+  stand-in COMMAND.COM runs on a stack at `$0285` and finishes under Microsoft's MSXDOS.SYS; under ours, before this,
+  it hung on all three machines a few characters into its report `[m1_fake_20261215.out](../scratchpad/m1_fake_20261215.out)`.
 - **The slot routines keep SLTTBL** (`$FCC5` + the primary slot, MSX2 TH appendix 4) **in step** with every secondary-slot register they write: the BIOS restores from it, and without it the CF-3300 lost page 0 in the middle of a program's STROUT (an interrupt during the BIOS's print) `[m1_warm_20261215.out](../scratchpad/m1_warm_20261215.out)`. Where RAM and the disk ROM share an expanded slot (CF-3300, NMS 8250 / 8255) it matters; on the HBD-F1 no secondary register changes.
 - **FCB functions** are entered with BC = 0; the ROM does not read A there (measured), so ours need not reproduce
   Microsoft's per-function A.
@@ -153,7 +158,7 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 | | milestone | scored by |
 | --- | --- | --- |
 | M0 | the tooling: `--subject DIR` in the session probe; `make dos` assembling empty stubs; a CI job that builds them | `make check`, CI; **done 2026-12-14**: both halves of the swap run on the CF-3300 ([subject_smoke_20261214.out](../scratchpad/subject_smoke_20261214.out); open: the COMMAND.COM stub is started again about every 10 s under Microsoft's MSXDOS.SYS) |
-| M1 | **our MSXDOS.SYS running Microsoft's COMMAND.COM** (one half of the swap matrix; tests the kernel alone) | every recorded script on the four references, through the comparator. **Slice 1 done 2026-12-15** (start, page 0, the BDOS dispatch, the load, the warm boot's passing check): COMMAND.COM 1.08 starts, DIR, TYPE and a program's RET work on the four references ([m1_slice1_20261215.out](../scratchpad/m1_slice1_20261215.out)); left: the reload and the handlers (slices 2-3), the recorded set (slice 4) |
+| M1 | **our MSXDOS.SYS running Microsoft's COMMAND.COM** (one half of the swap matrix; tests the kernel alone) | every recorded script on the four references, through the comparator. **Slice 1 done 2026-12-15** (start, page 0, the BDOS dispatch, the load, the warm boot's passing check): COMMAND.COM 1.08 starts, DIR, TYPE and a program's RET work on the four references ([m1_slice1_20261215.out](../scratchpad/m1_slice1_20261215.out)); **Slice 2 done 2026-12-15** (the reload): session_reload, cmd_reload_drive agree with the recorded answers on the four references, cmd_twodrive up to its disk-error step (M5) ([m1_reload_20261215.out](../scratchpad/m1_reload_20261215.out)); the reload enters with Microsoft's registers for 3,000 / 8,000 / 20,000-byte files, IX included ([m1_fake_20261215.out](../scratchpad/m1_fake_20261215.out)); found on the way: `$0038` with the stack in page 0 (3.3); left: the handlers (slice 3, from cmd_twodrive's "Not ready" on), the recorded set (slice 4) |
 | M2 | **our COMMAND.COM on Microsoft's MSXDOS.SYS** (the other half) | the same |
 | M3 | both ours; a recorded set of Microsoft's answers on C-BIOS 0.34's disk machine (recorded locally, where the files may run), so CI replays our files there | the comparator, locally and in CI |
 | M4 | the corpus differential test: programs under ours and under Microsoft's, divergences judged by the three criteria | D-P0CORPUS |

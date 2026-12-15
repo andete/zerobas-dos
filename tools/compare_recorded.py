@@ -12,10 +12,14 @@ exactness levels of docs/spec-plan.md, not by equal screens.
     presentation  free: wording (through the catalogue), layout, line splits, wrapping, DIR's time column, how much
                   scrollback a screen holds
 
+A screen's last row caught while it was still being printed (the next screen continues it) is dropped, and that step
+is judged together with the next: which side of the step boundary the message fell on is timing.
 A step's items are found by the longest overlap of the normalised item lists of consecutive screens, so a different
 layout cannot shift what a step is taken to have shown. The reference and the subject must come from the same machine.
 
-    python3 tools/compare_recorded.py REF.json SUBJECT.json [MACHINE ...]     exit 1 on any difference
+    python3 tools/compare_recorded.py [--wording src/wording.json] REF.json SUBJECT.json [MACHINE ...]
+                                                                              exit 1 on any difference
+DIR's free bytes may differ by exactly the clusters the files under test take less (or more) on the subject's disk.
 """
 import json
 import os
@@ -27,6 +31,9 @@ sys.path.insert(0, os.path.join(ROOT, "probes", "lib"))
 import messages as M  # noqa: E402
 
 UNDER_TEST = {"MSXDOS.SYS", "COMMAND.COM"}
+NO_ARGS = {"BANNER_COPYRIGHT"}                  # the banner's copyright line is each file's own (decision 7d): its
+                                                # year is presentation, the line's presence is information
+CLUSTER = 1024                                  # every recorded disk is 720 KB: 2 sectors of 512 bytes per cluster
 YMD = {"CF"}                                      # date format 0 ($F30E); the others measured are format 1 (MDY)
 
 
@@ -82,6 +89,8 @@ def items(rows, machine, wording=None):
                 if "free" in g:
                     out.append(("DIR_FREE", (("free", g["free"]),)))
                 continue
+            if name in NO_ARGS:
+                g = {}
             for k in ("key", "typed", "before"):              # echoes of keys: input, judged by what follows
                 g.pop(k, None)
             out.append((name, tuple(sorted(g.items()))))
@@ -106,17 +115,31 @@ def items(rows, machine, wording=None):
     return out
 
 
+def mid_print(screen, nxt):
+    """the screen's last row was still being printed: the next screen has a longer row that starts with it (timing:
+    presentation)"""
+    rows = [M.clean(r) for r in screen if M.clean(r)]
+    if not rows or nxt is None:
+        return None
+    t = rows[-1]
+    return t if any(M.clean(r).startswith(t) and len(M.clean(r)) > len(t) for r in nxt) else None
+
+
 def step_items(steps, machine, wording=None):
     """per step, the items it added: the suffix of its screen's items after the longest overlap with the step before"""
     prev, res = [], []
-    for st in steps:
+    for i, st in enumerate(steps):
         cur = items(st["screen"], machine, wording)
+        cut = mid_print(st["screen"], steps[i + 1]["screen"] if i + 1 < len(steps) else None)
+        if cut is not None and cur and cur[-1] == ("unclassified", cut):
+            cur = cur[:-1]
+        st = dict(st, cut=cut is not None)
         k = 0
         for j in range(min(len(prev), len(cur)), 0, -1):
             if prev[-j:] == cur[:j]:
                 k = j
                 break
-        res.append((st["step"], cur[k:]))
+        res.append((st["step"], cur[k:], st["cut"]))
         prev = cur
     return res
 
@@ -126,15 +149,41 @@ def disk_view(entries):
             if e["name"] not in UNDER_TEST}
 
 
+def under_test_delta(ref, sub, key):
+    """the bytes more free on the subject's disk because its files under test take fewer clusters (or less)"""
+    def used(ans):
+        return sum(-(-e["size"] // CLUSTER) * CLUSTER for e in ans.get(key, []) if e["name"] in UNDER_TEST)
+    return used(ref) - used(sub)
+
+
+def same_item(x, y, deltas):
+    """equal, or DIR's free bytes off by exactly what the files under test free on one of the disks"""
+    if x == y:
+        return True
+    if x[0] == y[0] == "DIR_FREE":
+        return int(y[1][0][1]) - int(x[1][0][1]) in deltas
+    return False
+
+
 def compare(ref, sub, machine, wording=None):
     """the differences between a reference answer and a subject's, as (level, where, what)"""
     diffs = []
+    deltas = {under_test_delta(ref, sub, k) for k in ("disk", "diskb")}
     rs, ss = step_items(ref["steps"], machine), step_items(sub["steps"], machine, wording)
     if len(rs) != len(ss):
         diffs.append(("information", "steps", f"{len(ss)} steps against {len(rs)}"))
-    for i, ((st, a), (_, b)) in enumerate(zip(rs, ss)):
-        if a != b:
-            k = next((j for j in range(min(len(a), len(b))) if a[j] != b[j]), min(len(a), len(b)))
+    def same(a, b):
+        return len(a) == len(b) and all(same_item(x, y, deltas) for x, y in zip(a, b))
+    skip = False
+    for i, ((st, a, ca), (_, b, cb)) in enumerate(zip(rs, ss)):
+        if skip:
+            skip = False
+            continue
+        if not same(a, b) and (ca or cb) and i + 1 < min(len(rs), len(ss)) and same(a + rs[i + 1][1], b + ss[i + 1][1]):
+            skip = True                     # a screen caught mid-print: this step and the next judged together
+            continue
+        if not same(a, b):
+            k = next((j for j in range(min(len(a), len(b))) if not same_item(a[j], b[j], deltas)), min(len(a), len(b)))
             diffs.append(("information", f"step {i} {st!r}",
                           f"reference {a[k] if k < len(a) else '(nothing)'} / subject {b[k] if k < len(b) else '(nothing)'}"))
     for label, key in (("drive A's disk", "disk"), ("drive B's disk", "diskb")):
@@ -149,6 +198,11 @@ def compare(ref, sub, machine, wording=None):
 
 def main():
     args = sys.argv[1:]
+    wording = None
+    if "--wording" in args:                         # the subject's own wording, {class: pattern} (src/wording.json)
+        i = args.index("--wording")
+        wording = {k: v for k, v in json.load(open(args[i + 1])).items() if not k.startswith("_")}
+        del args[i:i + 2]
     if len(args) < 2:
         raise SystemExit(__doc__)
     ref, sub = json.load(open(args[0])), json.load(open(args[1]))
@@ -157,7 +211,7 @@ def main():
     keys = args[2:] or sorted(set(ref["machines"]) & set(sub["machines"]))
     bad = 0
     for k in keys:
-        d = compare(ref["machines"][k], sub["machines"][k], k)
+        d = compare(ref["machines"][k], sub["machines"][k], k, wording)
         print(f"{k}: " + ("AGREE" if not d else f"{len(d)} difference(s)"))
         for level, where, what in d[:20]:
             print(f"   {level:11s} {where}: {what}")

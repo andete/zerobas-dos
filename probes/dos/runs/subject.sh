@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 Joost Yervante Damad
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# M1: our MSXDOS.SYS (build/, `make dos`) with Microsoft's COMMAND.COM as the subject of recorded session scripts:
+# each script is run with --subject and --record into a subject answer of ours, then judged against the reference
+# answer (tests/recorded/<script>.json) by tools/compare_recorded.py. One summary block per script.
+#   bash probes/dos/runs/subject.sh SCRIPT ...        machines: SUBJECT_MACHINES (default CF HB M2 M5)
+# Output as committed: scratchpad/m1_reload_20261215.out (session_reload cmd_reload_drive cmd_twodrive)
+#                      scratchpad/m1_fake_20261215.out (--fake 3000 8000 20000, see the end of this script)
+set -u
+cd "$(dirname "$0")/../../.."
+make -s dos || exit 1
+T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/subject_rec"; mkdir -p $T/files; cp build/MSXDOS.SYS $T/files/
+if [ "${1:-}" = --fake ]; then
+  shift
+  for size in "$@"; do
+    for who in ours microsoft; do
+      sub=""; [ $who = ours ] && sub="--subject $T/files"
+      echo "######## cmd_reload_$size $who"
+      python3 -u probes/dos/session_probe.py ${SUBJECT_MACHINES:-CF HB M2} $sub --rows 6 \
+          --script probes/dos/runs/cmd_reload_$size.txt > $T/fake_${size}_$who.log 2>&1
+      awk '/^=====/{print} /^-- step/{s=$0} /FAKE AF=|IY=|END|PAST/{print "   " $0}' $T/fake_${size}_$who.log | uniq
+    done
+  done
+  exit 0
+fi
+for s in "$@"; do
+  machines=${SUBJECT_MACHINES:-CF HB M2 M5}
+  if [ "$s" = cmd_twodrive ]; then machines=M5; fi
+  rm -f $T/$s.json
+  python3 -u probes/dos/session_probe.py $machines --subject $T/files --script probes/dos/runs/$s.txt \
+      --record $T/$s.json > $T/$s.log 2>&1
+  echo "######## $s"
+  python3 tools/compare_recorded.py --wording src/wording.json tests/recorded/$s.json $T/$s.json $machines
+done
+
+# The reload's entry registers (no recorded answer: blockers.sh's stand-in COMMAND.COM prints them): each
+#   bash probes/dos/runs/subject.sh --fake SIZE ...  runs cmd_reload_<SIZE> under ours and under Microsoft's, the
+# stand-in's report lines side by side.

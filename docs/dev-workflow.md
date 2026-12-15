@@ -76,7 +76,11 @@ have lasting value"):
   afterwards exact (MSXDOS.SYS and COMMAND.COM excepted); per step, the information items it showed -- message classes
   from the catalogue ([messages.md](command/messages.md)) with their arguments, DIR's files / order / sizes / dates /
   count / free bytes, file contents, the current drive -- exact; wording, layout, wrapping, DIR's time column free.
-  Our files give their own wording to the catalogue as a table mapped onto its classes. Its controls
+  Our files give their own wording to the catalogue as a table mapped onto its classes
+  ([src/wording.json](../src/wording.json), `--wording`). Also presentation: the banner's copyright year; DIR's free
+  bytes off by exactly the clusters the files under test take less or more; a screen caught mid-print (its last row
+  cut short and continued on the next screen: that step and the next are judged together). Run our files against the
+  recorded answers with [subject.sh](../probes/dos/runs/subject.sh). Its controls
   ([test_comparator.py](../tools/test_comparator.py), in `make check`) mutate a recorded answer: presentation changes
   must agree, information and effect changes must differ.
 - **Three runs.** On commit: `make check` (seconds). On push: GitHub CI ([ci.yml](../.github/workflows/ci.yml)) runs

@@ -459,7 +459,7 @@
       "  and strike a key when ready",
       "  B>."
      ],
-     "step": "S:",
+     "step": "U:B>",
      "timeout": false
     },
     {
@@ -1018,7 +1018,7 @@
       "  and strike a key when ready",
       "  B>."
      ],
-     "step": "S:",
+     "step": "U:B>",
      "timeout": false
     },
     {
@@ -1569,7 +1569,7 @@
       "  and strike a key when ready",
       "  B>."
      ],
-     "step": "S:",
+     "step": "U:B>",
      "timeout": false
     },
     {
@@ -2119,8 +2119,8 @@
       "  and strike any key when ready",
       "  ."
      ],
-     "step": "S:",
-     "timeout": false
+     "step": "U:B>",
+     "timeout": true
     },
     {
      "screen": [
@@ -2244,7 +2244,7 @@
   "Q:A:CLOBBER",
   "S:",
   "K:x",
-  "S:",
+  "U:B>",
   "Q:A:",
   "S:",
   "K:x",

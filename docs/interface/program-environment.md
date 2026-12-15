@@ -55,6 +55,12 @@ Only the stack's top word and `($0006)` are things a program should rely on. The
 pair leaves: recorded so our pair can match them where it costs nothing, and not compared by the acceptance test
 unless the corpus scan finds a program that reads them (the dependency test of [spec-plan.md](../spec-plan.md)) `[A]`.
 
+A program may move its stack into page 0: interrupts keep working there. A stand-in COMMAND.COM of ours with its
+stack at `$0285` printed its report to the end, with interrupts on, under Microsoft's MSXDOS.SYS on the CF-3300, the
+VG-8020 + HBD-F1 and the NMS 8250 `[M [m1_fake_20261215.out](../../scratchpad/m1_fake_20261215.out)]`. (The BIOS's
+`$0038` handler switches page 0 to the main ROM; MSXDOS.SYS's `$0038` has to keep the stack out of its way, see
+[build-design.md](../build-design.md) 3.3.)
+
 ### The FCBs and the tail
 
 | item | value | |
