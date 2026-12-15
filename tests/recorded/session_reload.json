@@ -396,10 +396,9 @@
       "  A>DEL COMMAND.COM",
       "  A>DIR COMMAND.COM",
       "  File not found",
-      "  A>CLOBBER",
-      "  ."
+      "  A>CLOB."
      ],
-     "step": "Q:CLOBBER",
+     "step": "K:CLOBBER\\r",
      "timeout": false
     },
     {
@@ -414,15 +413,36 @@
       "  A>DIR COMMAND.COM",
       "  File not found",
       "  A>CLOBBER",
-      "  Insert DOS disk in defau"
+      "  Insert DOS disk in default dr",
+      "  ive",
+      "  and strike any key when ready",
+      "  ."
+     ],
+     "step": "U:ready",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>CLOBBER",
+      "  Insert DOS disk in default dr",
+      "  ive",
+      "  and strike any key when ready",
+      "  ."
      ],
      "step": "K:x",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
@@ -431,6 +451,9 @@
       "  A>DIR COMMAND.COM",
       "  File not found",
       "  A>CLOBBER",
+      "  Insert DOS disk in default dr",
+      "  ive",
+      "  and strike any key when ready",
       "  Insert DOS disk in default dr",
       "  ive",
       "  and strike any key when ready",
@@ -441,8 +464,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
@@ -451,6 +472,9 @@
       "  A>DIR COMMAND.COM",
       "  File not found",
       "  A>CLOBBER",
+      "  Insert DOS disk in default dr",
+      "  ive",
+      "  and strike any key when ready",
       "  Insert DOS disk in default dr",
       "  ive",
       "  and strike any key when ready",
@@ -461,8 +485,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
@@ -471,6 +493,9 @@
       "  A>DIR COMMAND.COM",
       "  File not found",
       "  A>CLOBBER",
+      "  Insert DOS disk in default dr",
+      "  ive",
+      "  and strike any key when ready",
       "  Insert DOS disk in default dr",
       "  ive",
       "  and strike any key when ready",
@@ -481,8 +506,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
@@ -494,6 +517,9 @@
       "  Insert DOS disk in default dr",
       "  ive",
       "  and strike any key when ready",
+      "  Insert DOS disk in default dr",
+      "  ive",
+      "  and strike any key when ready",
       "  A>."
      ],
      "step": "P:",
@@ -501,14 +527,14 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
-      "  Current date is Sun 84-01-01",
-      "  Enter new date:",
       "  A>FN0",
       "  A>DEL COMMAND.COM",
       "  A>DIR COMMAND.COM",
       "  File not found",
       "  A>CLOBBER",
+      "  Insert DOS disk in default dr",
+      "  ive",
+      "  and strike any key when ready",
       "  Insert DOS disk in default dr",
       "  ive",
       "  and strike any key when ready",
@@ -523,14 +549,14 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
-      "  Current date is Sun 84-01-01",
-      "  Enter new date:",
       "  A>FN0",
       "  A>DEL COMMAND.COM",
       "  A>DIR COMMAND.COM",
       "  File not found",
       "  A>CLOBBER",
+      "  Insert DOS disk in default dr",
+      "  ive",
+      "  and strike any key when ready",
       "  Insert DOS disk in default dr",
       "  ive",
       "  and strike any key when ready",
@@ -940,12 +966,28 @@
       "  A>DEL COMMAND.COM",
       "  A>DIR COMMAND.COM",
       "  File not found",
+      "  A>CLO."
+     ],
+     "step": "K:CLOBBER\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
       "  A>CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
       "  ."
      ],
-     "step": "Q:CLOBBER",
+     "step": "U:ready",
      "timeout": false
     },
     {
@@ -1488,12 +1530,27 @@
       "  A>DEL COMMAND.COM",
       "  A>DIR COMMAND.COM",
       "  File not found",
+      "  A>CLOB."
+     ],
+     "step": "K:CLOBBER\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
       "  A>CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
       "  ."
      ],
-     "step": "Q:CLOBBER",
+     "step": "U:ready",
      "timeout": false
     },
     {
@@ -2032,12 +2089,27 @@
       "  A>DEL COMMAND.COM",
       "  A>DIR COMMAND.COM",
       "  File not found",
+      "  A>CLOB."
+     ],
+     "step": "K:CLOBBER\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
       "  A>CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
       "  ."
      ],
-     "step": "Q:CLOBBER",
+     "step": "U:ready",
      "timeout": false
     },
     {
@@ -2191,7 +2263,8 @@
   "T:FN0",
   "T:DEL COMMAND.COM",
   "T:DIR COMMAND.COM",
-  "Q:CLOBBER",
+  "K:CLOBBER\\r",
+  "U:ready",
   "K:x",
   "S:",
   "D:fresh",

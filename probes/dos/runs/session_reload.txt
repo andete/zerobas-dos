@@ -1,10 +1,12 @@
-# completeness map S12 (function 00h) and S10 (COMMAND.COM missing at a reload)
+# completeness map S12 (function 00h) and S10 (COMMAND.COM missing at a reload). The first key waits for the reload
+# prompt (U:ready, its last word): typed blind, it raced the prompt on the CF-3300 (build-design 3.5)
 F:FN0.COM=0E00CD0500C9
 F:CLOBBER.COM=2100003911C0FF19110002B7ED52444D2100023600545D130BEDB0C9
 T:FN0
 T:DEL COMMAND.COM
 T:DIR COMMAND.COM
-Q:CLOBBER
+K:CLOBBER\r
+U:ready
 K:x
 S:
 D:fresh
