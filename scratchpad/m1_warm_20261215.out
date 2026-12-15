@@ -1,0 +1,163 @@
+
+===== CF
+TR   ROM A=24 HL=DA7E
+TR LOAD
+TR   ROM A=00 HL=EC6D
+TR   ROM A=00 HL=0001
+TR   ROM A=01 HL=1980
+TR   ROM A=00 HL=1980
+TR BDOS C=09 DE=C284 SP=D529
+TR   ROM A=24 HL=D346
+TR BDOS C=0F DE=D62F SP=D529
+TR   ROM A=FF HL=EBB5
+TR BDOS C=09 DE=D2B3 SP=D527
+TR   ROM A=24 HL=0081
+TR BDOS C=2A DE=D2C4 SP=D527
+TR   ROM A=00 HL=07C0
+TR BDOS C=02 DE=0153 SP=D519
+TR   ROM A=53 HL=D31A
+TR BDOS C=02 DE=0175 SP=D519
+TR   ROM A=75 HL=D31B
+TR BDOS C=02 DE=016E SP=D519
+TR   ROM A=6E HL=D31C
+TR BDOS C=02 DE=0120 SP=D51B
+TR   ROM A=20 HL=D31C
+TR BDOS C=02 DE=D338 SP=D51B
+TR   ROM A=38 HL=D34C
+TR BDOS C=02 DE=D334 SP=D51B
+TR   ROM A=34 HL=D34D
+TR BDOS C=02 DE=D32D SP=D51B
+TR   ROM A=2D HL=D34E
+TR BDOS C=02 DE=D330 SP=D51B
+TR   ROM A=30 HL=D34F
+TR BDOS C=02 DE=D331 SP=D51B
+TR   ROM A=31 HL=D350
+TR BDOS C=02 DE=D32D SP=D51B
+TR   ROM A=2D HL=D351
+TR BDOS C=02 DE=D330 SP=D51B
+TR   ROM A=30 HL=D352
+TR BDOS C=02 DE=D331 SP=D51B
+TR   ROM A=31 HL=D353
+TR BDOS C=09 DE=D2D3 SP=D525
+TR   ROM A=24 HL=D353
+TR BDOS C=0A DE=D347 SP=D525
+TR   ROM A=0D HL=000D
+TR BDOS C=02 DE=D30D SP=D519
+TR   ROM A=0D HL=000D
+TR BDOS C=02 DE=D30A SP=D51B
+TR   ROM A=0A HL=000D
+TR BDOS C=0E DE=D3FF SP=D529
+TR   ROM A=02 HL=D349
+TR BDOS C=02 DE=D30D SP=D51D
+TR   ROM A=0D HL=D349
+TR BDOS C=02 DE=D30A SP=D51F
+TR   ROM A=0A HL=D349
+TR BDOS C=19 DE=D3FF SP=D529
+TR   ROM A=00 HL=D349
+TR BDOS C=02 DE=D341 SP=D51F
+TR   ROM A=41 HL=D349
+TR BDOS C=02 DE=D33E SP=D51F
+TR   ROM A=3E HL=D349
+TR BDOS C=0A DE=D356 SP=D527
+-- step 0: 'P:'  (t=18.8 s)
+   |  MSX-DOS version 1.03
+   |  zerobas-dos, BSD-2-Clause
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>.
+TR   ROM A=0D HL=000D
+TR BDOS C=02 DE=D30A SP=D51F
+TR   ROM A=0A HL=A500
+TR BDOS C=1A DE=D403 SP=D529
+TR   ROM A=00 HL=3F3F
+TR BDOS C=11 DE=D3DE SP=D529
+TR   ROM A=00 HL=D412
+TR BDOS C=0F DE=D403 SP=D527
+TR   ROM A=00 HL=ED0D
+TR BDOS C=09 DE=D33D SP=D523
+TR   ROM A=24 HL=0001
+TR BDOS C=1A DE=0100 SP=D529
+TR   ROM A=00 HL=0001
+TR BDOS C=27 DE=D403 SP=D529
+TR   ROM A=01 HL=0014
+TR BDOS C=1A DE=0080 SP=D529
+TR   ROM A=00 HL=0014
+TR BDOS C=09 DE=0109 SP=D527
+TR   ROM A=24 HL=0000
+TR WBOOT SP=D52B
+TR   ROM A=00 HL=D6B3
+TR BDOS C=0E DE=6EFF SP=D529
+TR   ROM A=02 HL=C300
+TR BDOS C=02 DE=6E0D SP=D51D
+TR   ROM A=0D HL=C300
+TR BDOS C=02 DE=6E0A SP=D51F
+TR   ROM A=0A HL=C300
+TR BDOS C=19 DE=6EFF SP=D529
+TR   ROM A=00 HL=C300
+TR BDOS C=02 DE=6E41 SP=D51F
+TR   ROM A=41 HL=C300
+TR BDOS C=02 DE=6E3E SP=D51F
+TR   ROM A=3E HL=C300
+TR BDOS C=0A DE=D356 SP=D527
+-- step 1: 'T:PR'  (t=22.0 s)
+   |  MSX-DOS version 1.03
+   |  zerobas-dos, BSD-2-Clause
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>PR
+   |  printed!
+   |  A>.
+-- step 1: 'T:PR'  (t=22.8 s)
+   |  MSX-DOS version 1.03
+   |  zerobas-dos, BSD-2-Clause
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>PR
+   |  printed!
+   |  A>.
+-- disk after:
+   LIST.          1415 date=2C04 time=6095 attr=20 sha=b22c2fc0aa4f
+   OPENMSX1.MBK  32824 date=2CA3 time=5157 attr=20 sha=dde049634f24
+   OPENMSX1.MBM    450 date=2CA3 time=5157 attr=20 sha=88a5fb553ae3
+   AAA.BAS        1793 date=2CDC time=A319 attr=00 sha=2067fa6ed0c8
+   IDEFDISK.COM   7340 date=2D4E time=8F65 attr=20 sha=43ae25806a42
+   COMMAND.COM    6528 date=2D50 time=A014 attr=20 sha=d2bf0a2bbc02
+   MSXDOS.SYS     1442 date=0000 time=0000 attr=20 sha=cc669ad5b81b
+   DUMP-DEL.BIN  16391 date=2D50 time=AAB7 attr=20 sha=93cc96a917b7
+   DUMP.BIN      16391 date=2D50 time=AB2D attr=20 sha=cd6c4527baf3
+   KANJI.BAS       252 date=2D61 time=56A4 attr=00 sha=9289fd343dde
+   KANJI2.BAS      252 date=2D61 time=56B1 attr=00 sha=ec2c5234f8f2
+   B.BAS           252 date=2D71 time=6CF9 attr=00 sha=9289fd343dde
+   BUNSDUMP.BAS    226 date=2D90 time=A618 attr=20 sha=0d7c6efcfeef
+   BUNSDUMP.BIN    400 date=2D90 time=A618 attr=20 sha=bf605892a915
+   NAME.ASC       2554 date=2D90 time=AED1 attr=00 sha=a210846388cb
+   BUNSDUMP.ASC   2701 date=2D90 time=B11D attr=00 sha=cd3524176a73
+   MSXBUNSE.ROM  32768 date=2D91 time=A13B attr=00 sha=1e4c56ae7fb8
+   MSXBUDIC.ROM 131072 date=2D91 time=A141 attr=00 sha=effe55739e99
+   LINES.BAS       118 date=2E79 time=B773 attr=00 sha=fd381e04d312
+   L.BAS           130 date=2E79 time=BD14 attr=00 sha=c66891a15d42
+   SPRITES1.BAS    141 date=2E8A time=9636 attr=00 sha=5264a02bb809
+   SPRITES2.BAS    156 date=2E8A time=9692 attr=00 sha=42ab2a67c733
+   SCROLL.BAS      146 date=2E8C time=723C attr=20 sha=84494a482b3f
+   SDR.COM         630 date=2E8D time=ABE8 attr=20 sha=880e8464766f
+   SDR.TXT        3000 date=2E8E time=A737 attr=00 sha=a973ac7bcfbd
+   SPLIT1.ASM     6476 date=2E97 time=90F5 attr=20 sha=a122aad2f030
+   SCORES.HIG      540 date=2710 time=6C9B attr=20 sha=e1b0ba5f486f
+   SPLIT1.COM      674 date=2E97 time=90F5 attr=20 sha=7e19bd64d958
+   SPLIT2.ASM     7012 date=2E97 time=90F5 attr=20 sha=dcf0f558a154
+   SPLIT2.COM      700 date=2E97 time=90F5 attr=20 sha=a9f3d72ff6ff
+   SPLIT3.ASM     6751 date=2E97 time=90F5 attr=20 sha=384a5e416cc7
+   SPLIT3.COM      696 date=2E97 time=90F5 attr=20 sha=f07b3ceb170d
+   SPLIT4.ASM     7379 date=2E97 time=90F5 attr=20 sha=278163e7a708
+   SPLIT4.COM      707 date=2E97 time=90F5 attr=20 sha=7fe7605b1cd6
+   PR.COM           20 date=0000 time=0000 attr=20 sha=124f4192ecbe bytes=b'\x11\t\x01\x0e\t\xcd\x05\x00\xc9printed!\r\n$'
+   README.TXT      687 date=2710 time=702B attr=20 sha=706cb8f52e19
+   TEST.BAS       1793 date=2C39 time=AF47 attr=00 sha=2067fa6ed0c8
+   MOD.BAS        1793 date=2C39 time=AF4B attr=00 sha=2067fa6ed0c8
+   MUS.BAS        1793 date=2C39 time=AF4A attr=00 sha=2067fa6ed0c8
+   SCR0.BAS         51 date=2C76 time=01D6 attr=00 sha=6998a8688428
+   RYTHM.BAS      1799 date=2C79 time=906F attr=00 sha=545bacec5a39
+   SIMPLE.BAS      104 date=2C8B time=823B attr=00 sha=17dbc0f2e76c

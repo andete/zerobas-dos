@@ -18,6 +18,9 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 --base PATH boots from a copy of another image with Microsoft's MSXDOS.SYS / COMMAND.COM copied onto it
 --subject DIR puts the MSXDOS.SYS and / or COMMAND.COM found in DIR (ours, e.g. build/) on the disk copy in place of
               Microsoft's (deleted, then added as new files); the one not in DIR stays Microsoft's (the swap matrix)
+--trace SYM (with --subject) breakpoints on labels of OUR MSXDOS.SYS's resident part (SYM: its pasmo symbol file,
+              build/resident.sym): each BDOS call's C / DE / SP, A / HL after the ROM, and the warm boot, the load,
+              the disk-error handler -- lines "TR ..." in the output. Our own code only: no PC of anyone else's
 --keep-blank PATH keeps the image a D:blank step's FORMAT wrote (e.g. to boot a stand-in from a disk a ROM formatted)
   X:stop      press CTRL+STOP for 0.2 s through the keyboard matrix (row 6 bit 1, row 7 bit 4; MSX TDB): the BIOS's
               break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
@@ -155,6 +158,24 @@ CLOCK_TCL = ("proc setclock {} { foreach {r v} {13 0  0 0 1 0  2 0 3 0  4 0 5 1 
              "{ debug write ioports 0xB4 $r; debug write ioports 0xB5 $v } }\nafter time 0.1 setclock")
 
 
+TRACE = None                                       # --trace: {label: address} of our resident part
+
+
+def trace_tcl(out):
+    """breakpoints on our own labels (--trace); the condition: our resident part is in place (its first JP)"""
+    if not TRACE:
+        return ""
+    t = TRACE
+    ours = f"[cap::word {t['r_base'] + 1}] == {t['r_bdos']}"
+    say = f"proc trsay {{m}} {{ set f [open {{{out}}} a]; puts $f \"TR $m\"; close $f }}"
+    bps = [("r_bdos", 'trsay [format "BDOS C=%02X DE=%04X SP=%04X" [expr {[reg bc] & 255}] [reg de] [reg sp]]'),
+           ("d_back", 'trsay [format "  ROM A=%02X HL=%04X" [expr {[reg af] >> 8}] [reg hl]]'),
+           ("r_wboot", 'trsay [format "WBOOT SP=%04X" [reg sp]]'),
+           ("r_load", 'trsay "LOAD"'),
+           ("dskerr", 'trsay [format "DSKERR A=%02X BC=%04X" [expr {[reg af] >> 8}] [reg bc]]')]
+    return "\n".join([say] + [f"debug set_bp {t[l]} {{{ours}}} {{{c}}}" for l, c in bps if l in t])
+
+
 def build(steps, out, dsk, clock=False, dskb=None):
     """A Tcl state machine: each step acts, then waits -- T: / P: until the A> prompt, Q: / S: until the screen has not changed for 2 s
     (60 s at most), K: and D: 0.3 s, W: the given time -- then the screen is saved and the next step starts."""
@@ -198,7 +219,9 @@ def build(steps, out, dsk, clock=False, dskb=None):
         else:
             raise SystemExit(f"unknown step {st!r}")
     return "\n".join([
-        "set throttle off", CLOCK_TCL if clock else "", DC.tcl_prelude(),
+        "set throttle off", CLOCK_TCL if clock else "",
+        DC.tcl_prelude(own=[(TRACE["r_base"], TRACE["r_vend"], "our MSXDOS.SYS's resident part (--subject)")])
+        if TRACE else DC.tcl_prelude(), trace_tcl(out),
         f"proc shot {{tag}} {{ set f [open {{{out}}} a]; puts $f \"STEP $tag T [format %.1f [machine_info time]] SCREEN [cap::screen]\"; close $f }}",
         "set ::acts [list " + " ".join("[list %s %s]" % ("{" + a + "}", w) for a, w in acts) + "]",
         "set ::i -1; set ::last {}; set ::same 0; set ::waited 0; set ::final 0",
@@ -295,6 +318,12 @@ def main():
     if "--subject" in args:                        # our MSXDOS.SYS / COMMAND.COM in place of Microsoft's
         i = args.index("--subject")
         subject = args[i + 1]
+        del args[i:i + 2]
+    global TRACE
+    if "--trace" in args:                          # breakpoints on our own resident part's labels
+        i = args.index("--trace")
+        TRACE = {l.split()[0]: int(l.split()[2].rstrip("H"), 16) for l in open(args[i + 1])
+                 if " EQU " in l.replace("\t", " ")}
         del args[i:i + 2]
     if "--keep-blank" in args:                     # copy the image a D:blank / FORMAT step wrote to PATH (one machine)
         i = args.index("--keep-blank")

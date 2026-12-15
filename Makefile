@@ -14,13 +14,19 @@ all: check dos
 # our two files, from src/msxdos/*.asm and src/command/*.asm (the first file of each includes the rest)
 dos: build/MSXDOS.SYS build/COMMAND.COM
 
-build/MSXDOS.SYS: src/msxdos/*.asm src/inc/*.inc
+# the resident part is assembled for $D606 on its own; msxdos.asm includes its symbols and its bytes
+build/resident.bin: src/msxdos/resident.asm src/inc/*.inc
 	@mkdir -p build
-	cd src/msxdos && $(PASMO) msxdos.asm ../../$@ ../../build/msxdos.sym
+	cd src/msxdos && $(PASMO) resident.asm ../../$@ ../../build/resident.sym > ../../build/resident.log 2>&1 || { cat ../../build/resident.log; exit 1; }
+	@$(PYTHON) -c "import re,sys; s={l.split()[0]:int(l.split()[2].rstrip('H'),16) for l in open('build/resident.sym') if ' EQU ' in l.replace(chr(9),' ')}; \
+	  e=s['r_fend']; v=s['r_vend']; sys.exit('resident part ends at %04X (CODEEND %04X), variables at %04X (LDFCB %04X)' % (e, s['CODEEND'], v, s['LDFCB'])) if e > s['CODEEND'] or v > s['LDFCB'] else print('resident part: %04X-%04X with the FCB copy; variables to %04X' % (s['r_base'], e, v))"
+
+build/MSXDOS.SYS: src/msxdos/msxdos.asm build/resident.bin
+	cd src/msxdos && $(PASMO) msxdos.asm ../../$@ ../../build/msxdos.sym > ../../build/msxdos.log 2>&1 || { cat ../../build/msxdos.log; exit 1; }
 
 build/COMMAND.COM: src/command/*.asm src/inc/*.inc
 	@mkdir -p build
-	cd src/command && $(PASMO) command.asm ../../$@ ../../build/command.sym
+	cd src/command && $(PASMO) command.asm ../../$@ ../../build/command.sym > ../../build/command.log 2>&1 || { cat ../../build/command.log; exit 1; }
 
 check: temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test
 

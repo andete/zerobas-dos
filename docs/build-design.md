@@ -42,9 +42,9 @@ SPDX-License-Identifier: BSD-2-Clause
 | `$0100`- | the TPA | |
 | `$D606` | the BDOS entry: a jump table of 3-byte entries starting with the `$0005` target | `($0006)` = `$D606`; a corpus program walks such a table from here (decision 7a: kept) |
 | `$D613`-`$D658` | **fixed cells for COMMAND.COM**: checksum start / length in words / sum (`$D613`-`$D618`), batch running (`$D619`), warm flag (`$D61A`), the batch block with its FCB at `$D62F` | [shell.md](interface/shell.md): Microsoft's COMMAND.COM writes and reads exactly these |
-| the rest of `$D659`-`$DBFD` | the dispatcher, the FCB copy buffer (37 bytes), our variables, the warm-boot / reload code | ours to place |
+| the rest of `$D659`-`$DBFD` | the page-0 slot routines, the dispatcher, the warm-boot / reload code, then the FCB copy buffer (37 bytes) right after the code (Microsoft's lies at `$DA40`; ours did not fit below it) -- built: `$D606`-`$DAF7`; the build fails past `$DB00`, which leaves `$DB00`-`$DBFF` to the stack | ours to place |
 | `$DBFE`-`$DBFF` | **left free**: the one word of COMMAND.COM's stack below the `$DC00` it is entered with (all it writes above the TPA) | [shell.md](interface/shell.md) |
-| `$DC00`-`$DC7F` | spare, still inside the budget | |
+| `$DC00`-`$DC5A` | our variables (`$DC00`-`$DC17` built); `$DC5B`-`$DC7F` the FCB COMMAND.COM is loaded with (IY at its entry) | spare: nothing else writes there; inside the budget |
 | `$DC80` up | not ours: below the disk ROM's floor (`$4030` returns `$DD08`-`$DD0E`) is slack, then the disk ROM's RAM. `$DC80` is the DE Microsoft's code passes to `$50A9`, presumably its own end; the hard limit is `$4030`'s HL | [rom-surface.md](interface/rom-surface.md) |
 
 ### 3.2 Start (entered at `$0100` by any boot sector)
@@ -68,7 +68,8 @@ SPDX-License-Identifier: BSD-2-Clause
   ROM), enter the function's entry by `RET` with the caller's registers, then `CALL $F36B` (page 1 back to RAM).
 - **FCB functions:** copy the caller's 37-byte FCB to our buffer, hand the ROM the copy, copy all 37 bytes back
   afterwards (measured: the copy goes back whole, [program-environment.md](interface/program-environment.md)).
-- **FDEL (13h)** through `$F37D` with C = 13h: its de-facto entry was never seen, and `$F37D` answers as `$0005`.
+- **Through `$F37D`** (route 1) every function whose de-facto entry was never measured: FDEL (13h), BUFIN (0Ah), 03h-05h, 07h, 08h, 1Ch-20h, 25h, 29h; `$F37D` answers as `$0005`. FDEL gets the FCB copy as the other FCB functions do; SNEXT (12h) is entered with BC = 0 and DE = the copy SFIRST left, and nothing is copied (it takes no FCB).
+- **The slot routines keep SLTTBL** (`$FCC5` + the primary slot, MSX2 TH appendix 4) **in step** with every secondary-slot register they write: the BIOS restores from it, and without it the CF-3300 lost page 0 in the middle of a program's STROUT (an interrupt during the BIOS's print) `[m1_warm_20261215.out](../scratchpad/m1_warm_20261215.out)`. Where RAM and the disk ROM share an expanded slot (CF-3300, NMS 8250 / 8255) it matters; on the HBD-F1 no secondary register changes.
 - **FCB functions** are entered with BC = 0; the ROM does not read A there (measured), so ours need not reproduce
   Microsoft's per-function A.
 - **Function 00h** and a program's `RET` to `$0000`: the warm boot (3.4).
@@ -152,7 +153,7 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 | | milestone | scored by |
 | --- | --- | --- |
 | M0 | the tooling: `--subject DIR` in the session probe; `make dos` assembling empty stubs; a CI job that builds them | `make check`, CI; **done 2026-12-14**: both halves of the swap run on the CF-3300 ([subject_smoke_20261214.out](../scratchpad/subject_smoke_20261214.out); open: the COMMAND.COM stub is started again about every 10 s under Microsoft's MSXDOS.SYS) |
-| M1 | **our MSXDOS.SYS running Microsoft's COMMAND.COM** (one half of the swap matrix; tests the kernel alone) | every recorded script on the four references, through the comparator |
+| M1 | **our MSXDOS.SYS running Microsoft's COMMAND.COM** (one half of the swap matrix; tests the kernel alone) | every recorded script on the four references, through the comparator. **Slice 1 done 2026-12-15** (start, page 0, the BDOS dispatch, the load, the warm boot's passing check): COMMAND.COM 1.08 starts, DIR, TYPE and a program's RET work on the four references ([m1_slice1_20261215.out](../scratchpad/m1_slice1_20261215.out)); left: the reload and the handlers (slices 2-3), the recorded set (slice 4) |
 | M2 | **our COMMAND.COM on Microsoft's MSXDOS.SYS** (the other half) | the same |
 | M3 | both ours; a recorded set of Microsoft's answers on C-BIOS 0.34's disk machine (recorded locally, where the files may run), so CI replays our files there | the comparator, locally and in CI |
 | M4 | the corpus differential test: programs under ours and under Microsoft's, divergences judged by the three criteria | D-P0CORPUS |
@@ -175,7 +176,7 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 - (`$003B` and `$004B`, the page-0 addresses the disk ROM's RAM code calls, are reached only through Microsoft's own
   ENASLT and CALSLT: under our own page 0 neither is reached (trapped, 2026-12-14) -- nothing is owed there,
   [rom-surface.md](interface/rom-surface.md).)
-- **The CF-3300's absolute sectors** ([phase0-f37d.md](phase0-f37d.md) rule 18): with page 1 RAM under our stand-in
+- **The CF-3300's absolute sectors** ([phase0-f37d.md](phase0-f37d.md) rule 18; a lead, 2026-12-15: the stand-in's slot routines did not keep SLTTBL in step, which broke our kernel on this machine until they did -- to be tried first): with page 1 RAM under our stand-in
   `$F37D` hangs on them; the start calls (`$4030`, `$50A9`) do not remove it (2026-12-03), and the absolute-sector
   path's crossings are the same as on the other machines, and a `$003B` routine of ours does not help, nor does the hang reach `$003B` or `$004B` (2026-12-14).
   Untried: the rest of Microsoft's page 0 (a transplant the capture library refuses: page 3 only). Route 1 is what
