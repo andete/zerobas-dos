@@ -30,9 +30,6 @@ ROMP1    equ 0F368h     ; page 1 to the disk ROM (through page-0 ENASLT)
 RAMP1    equ 0F36Bh     ; page 1 to page 3's RAM slot
 F306     equ 0F306h     ; set to 01h before each entry by RET; if the ROM's handler leaves it set, the caller gets
                         ; HL = B, A (as through $F37D)                                    [rom-surface.md]
-    ifndef RDF
-RDF      equ 1          ; the value written there (m1_rdseq.sh RDF=0: the experiment that found it)
-    endif
 F37D     equ 0F37Dh     ; the disk ROM's BDOS entry for Disk BASIC (C = function)
 R4030    equ 4030h      ; returns HL = the bottom of the disk ROM's RAM
 R50A9    equ 50A9h      ; HL = $D606, DE = $DC80: returns IX = DE = drive B's DPB

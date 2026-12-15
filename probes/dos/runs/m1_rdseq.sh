@@ -10,7 +10,7 @@
 #
 # The experiments that found the cause, each a build of ours or of rdseq.asm with one change (the finding:
 # rom-surface.md, "$F306"); with the cell left 00h ours read one record and then A = 01h:
-#   RDF=0       ours writes 00h to $F306 before each entry (the default writes 01h): one record -- the cause
+#   RDF=0       ours writes 00h to $F306 (--equ RDF0=1) before each entry (the default writes 01h): one record -- the cause
 #   RDA=22h     ours enters the FCB functions with A = 22h (Microsoft's A at RDSEQ's entry): still one record
 #   RDN=33      ours copies 33 FCB bytes in for RDSEQ, not 37: still one record
 #   RDS=1       ours enters the ROM at SP = $DBFE (Microsoft's) with r_disp's return address kept in a cell: still one
@@ -29,7 +29,7 @@ if [ -n "${XING:-}" ]; then
   exit 0
 fi
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/rdseq"; rm -rf $T; mkdir -p $T/s
-EQU="${RDA:+--equ RDA=$RDA} ${RDN:+--equ RDN=$RDN} ${RDX:+--equ RDX=1} ${RDS:+--equ RDS=1} ${RDF:+--equ RDF=$RDF}"
+EQU="${RDA:+--equ RDA=$RDA} ${RDN:+--equ RDN=$RDN} ${RDX:+--equ RDX=1} ${RDS:+--equ RDS=1} ${RDF:+--equ RDF0=1}"
 if [ -n "${EQU// /}" ]; then
   make -s -B dos PASMO="pasmo $EQU" > /dev/null 2>&1 || exit 1
   cp build/MSXDOS.SYS $T/s/

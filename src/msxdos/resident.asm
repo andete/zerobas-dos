@@ -399,7 +399,12 @@ d_nocp: ld a,d
         jr d_go
 d_con:  ld b,e                  ; the others: C = the function, B = the entry's low byte, DE the caller's
         ld de,(rg_de)
-d_go:   ld a,RDF                ; the ROM's flag cell: set before every entry (rom-surface.md, m1_rdseq_20261215.out:
+d_go:
+    if defined RDF0
+        ld a,0                  ; m1_rdseq.sh RDF=0 only: the experiment that found it
+    else
+        ld a,1                  ; the ROM's flag cell: set before every entry (rom-surface.md, m1_rdseq_20261215.out:
+    endif
         ld (F306),a             ; left 0, RDSEQ ends after one record); the ROM's handler clears it or leaves it
         ld hl,(rg_hl)
         call ROMP1
