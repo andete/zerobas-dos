@@ -30,7 +30,7 @@ Handbook appendix 1): CALLF `$0030`, CALSLT `$001C`, ENASLT `$0024`, and an inte
 interrupts on to the BIOS (the handler is our design). With those, every MSX-DOS 1 function answered from a DOS
 environment with the same A as from BASIC on the CF-3300, the HBD-F1 and zerobas's ROM `[M E3]`.
 
-**One gap, on two ROMs, with a measured workaround:** on the NMS 1200 and the NMS 8250, absolute sector I/O (`$2F` /
+**One gap, on two ROMs, with a measured workaround** (since resolved: the NMS 8250's was our stale SLTTBL, rule 18; the NMS 1200's an openMSX extension bug, rule 6): on the NMS 1200 and the NMS 8250, absolute sector I/O (`$2F` /
 `$30`) with the sector buffer in page 0 hangs from that environment; with the buffer in page 3 it works on all five
 `[M E3 rows 34-38]`. Under Microsoft's MSXDOS.SYS a page-0 buffer works (NMS 8250, CF-3300, HBD-F1) `[M absbuf]`, so
 the machine's state bridges it; which state differs per ROM (D-ABSBRIDGE, below): on the NMS 8250 the disk ROM's own
@@ -85,7 +85,7 @@ Rules, each with its evidence:
 5. **E3 answers as E1** on every row's A (SETDTA's A aside, which no published output defines) on all five ROMs where
    the row returns `[M E1 vs E3]`, and file data lands in page-0 RAM: RDSEQ leaves SECOND.DAT's record 0 at `$0080`
    `[M run 4 detail]`.
-6. **NMS 1200 and NMS 8250: absolute sectors with a page-0 buffer fail from E3** (the NMS 8250's part was our stale SLTTBL, rule 18; the NMS 1200's stands). The NMS 1200 hangs on RDABS and
+6. **NMS 1200 and NMS 8250: absolute sectors with a page-0 buffer fail from E3** (**resolved**: the NMS 8250's part was our stale SLTTBL, rule 18; the NMS 1200's was openMSX's NMS 1200 extension, which made the WD2793's registers reachable only in page 1 -- corrected in openMSX 6f9fe7250 (2026-12-13, `mem size 0x8000`); with that file both rows return 00 with and without `--sltsync`, no other row changes `[M [nms1200_fix_20261215.out](../scratchpad/nms1200_fix_20261215.out)]`). The NMS 1200 hangs on RDABS and
    WRABS; the NMS 8250 hung on WRABS in the last three runs and reached `$0005` in its first
    `[M [f37d_M2_20261203.out](../scratchpad/f37d_M2_20261203.out) row 35]` (a second run showed C = 01h, console input,
    as an error prompt would; that file was overwritten, so C = 01h is unsaved). With the buffer at `$C400` both return
@@ -97,7 +97,7 @@ Rules, each with its evidence:
    never reaches the ROM, so the table runs it in E2 only.
 9. **Interrupt state after a return differs by ROM**: CF-3300 and HBD-F1 always off; NMS 1200 and NMS 8250 always on;
    zerobas off, on after its console functions `[M E1]`. A program cannot rely on either; MSXDOS.SYS can normalise it.
-10. **In openMSX, the oracle disk does not boot MSX-DOS on the VG-8020 + NMS 1200**: page 0 becomes RAM, then `$0006`
+10. **Resolved, an openMSX bug** (the same extension fix as rule 6): with the corrected file the oracle disk boots to COMMAND 1.08's date prompt and DIR works `[M [nms1200_fix_boot_20261215.out](../scratchpad/nms1200_fix_boot_20261215.out)]`. As first measured: **in openMSX, the oracle disk does not boot MSX-DOS on the VG-8020 + NMS 1200**: page 0 becomes RAM, then `$0006`
     stays 0 and the screen blank for 60 s `[M [bootwatch_20261203.out](../scratchpad/bootwatch_20261203.out)]`. So that ROM has no Microsoft-DOS reading.
 
 ## D-ABSBRIDGE: where the page-0 sector buffer is bridged
@@ -186,7 +186,13 @@ Rules:
 
     Every other row as before. So rules 11 and 12 are void (the "bridge" was SLTTBL), and rule 6 holds for the NMS
     1200 only: its page 3 sits in slot 3 unexpanded (`page3 slot=3-`), so it has no secondary register to keep and
-    its failure has another cause, open `[A]`. A page-3 buffer still works everywhere (rule 15).
+    its failure has another cause. A page-3 buffer still works everywhere (rule 15).
+
+    **That cause was openMSX's NMS 1200 extension** (rerun 2026-12-15, predicted): the installed openMSX's file maps
+    the WD2793's registers in page 1 only; Joost's correction (openMSX 6f9fe7250, 2026-12-13) maps them in page 2 as
+    well. On an overlay user share holding the corrected file (the installed openMSX untouched), E3 rows 34 and 35 on
+    the NMS 1200 return `A=00 HL=0000 DE=0001 BC=0001` without and with `--sltsync`; the other 139 rows are as before
+    `[M [nms1200_fix_20261215.out](../scratchpad/nms1200_fix_20261215.out), run by [nms1200_fix.sh](../probes/dos/runs/nms1200_fix.sh)]`. Rule 6 is void.
 
 The transplant method is checked by `make transplant-selftest` (two C-BIOS machines, our own program, one planted cell
 among 16 noise cells; it must find exactly that cell). Two openMSX facts it relies on, measured on the way: a

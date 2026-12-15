@@ -54,7 +54,7 @@ kernel at `$D606`, `$0006`) is the part not yet measured `[A]`.
 **Machines where ours was not entered:**
 
 - **VG-8020 + NMS 1200:** never reached our file, as Microsoft's MSX-DOS never boots there in openMSX
-  ([phase0-f37d.md](phase0-f37d.md) rule 10) `[M bootin_slide]`.
+  ([phase0-f37d.md](phase0-f37d.md) rule 10) `[M bootin_slide]` -- an openMSX extension bug, since corrected (rule 10); not measured again `[A]`.
 - **zerobas's disk ROM:** loads our file at `$0100` and enters it. **Superseded by the pinned runs below**: the first
   runs used the shared machine zerobas reinstalls during its own work. With RDSLT as our first call, it resets and boots
   again every 3.5 s (a breakpoint on our own entry fired 7 times in 25 s in a session check); with `$F37D` first, it is

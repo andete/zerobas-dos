@@ -20,7 +20,7 @@ SPDX-License-Identifier: BSD-2-Clause
 MSXDOS.SYS does no disk or console work of its own: every BDOS function ends up in the disk ROM. There are two ways in.
 
 - **Published: `$F37D`**, the disk ROM's BDOS entry for Disk BASIC (C = the function). It works from a DOS memory
-  layout given four page-0 services, with one gap (absolute sectors into a page-0 buffer on the NMS 1200; the NMS 8250's
+  layout given four page-0 services, with one gap (absolute sectors into a page-0 buffer on the NMS 1200, an openMSX extension bug, rule 6; the NMS 8250's
   was our stale SLTTBL, rule 18) that a page-3 bounce buffer closes -- after a Disk BASIC boot. After a DOS boot with page 1 set to RAM the CF-3300 hung on every
   absolute-sector call under our stand-in: **the stand-in's slot routines did not keep SLTTBL in step** with the
   secondary-slot registers they wrote; keeping it, the CF-3300 answers them all ([phase0-f37d.md](../phase0-f37d.md)
@@ -42,7 +42,7 @@ Our MSXDOS.SYS takes route 2 (contract B, decided; [build-design.md](../build-de
 | page-0 CALSLT (`$001C`) | used next (21 of 43 functions on the CF-3300) | `[M rule 2]` |
 | page-0 ENASLT (`$0024`) | absolute sectors; the ROM switches page 2 with it (to 3-1 on the CF-3300), so the caller's code must not be in page 2 | `[M rules 2, 3]` |
 | `$0038` passes interrupts to the BIOS | without it the console functions wait for ever; the ROM enables interrupts during disk work | `[M rule 4]` |
-| absolute sectors (2Fh / 30h) through a page-3 buffer | after a Disk BASIC boot: with the buffer in page 0 they hang on the NMS 1200 (and hung on the NMS 8250, only WRABS, until our slot routines kept SLTTBL: [slt_f37d_20261215.out](../../scratchpad/slt_f37d_20261215.out)); in page 3 they work on all five. After a DOS boot with page 1 RAM under our stand-in, a page-0 buffer (`$2000`) works on the NMS 8250 and the HBD-F1, and the CF-3300 hangs with either buffer (rule 18) | `[M rules 6, 11, 15, 18; [absbridge_p3b_20261214.out](../../scratchpad/absbridge_p3b_20261214.out)]` |
+| absolute sectors (2Fh / 30h) through a page-3 buffer | after a Disk BASIC boot: with the buffer in page 0 they hung on the NMS 1200 until openMSX's extension was corrected ([nms1200_fix_20261215.out](../../scratchpad/nms1200_fix_20261215.out)), and on the NMS 8250, only WRABS, until our slot routines kept SLTTBL ([slt_f37d_20261215.out](../../scratchpad/slt_f37d_20261215.out)); in page 3 they work on all five. After a DOS boot with page 1 RAM under our stand-in, a page-0 buffer (`$2000`) works on the NMS 8250 and the HBD-F1, and the CF-3300 hangs with either buffer (rule 18) | `[M rules 6, 11, 15, 18; [absbridge_p3b_20261214.out](../../scratchpad/absbridge_p3b_20261214.out)]` |
 | function 00h never passed on | from this environment it starts Disk BASIC's warm start | `[M rule 8]` |
 | interrupts normalised after the call | they come back off (CF-3300, HBD-F1), on (NMS 1200, NMS 8250), or either (zerobas); on the NMS 8250 / 8255 the calls of startcall steps 21-31 through `$F37D` came back off, and FOPEN entered directly at `$4462` (step 3) came back on on all three -- so it depends on the function or on the route, not separated `[A]` | `[M rule 9, startcall]` |
 

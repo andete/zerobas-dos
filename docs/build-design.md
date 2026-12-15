@@ -184,8 +184,9 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 - (Resolved 2026-12-15, **the CF-3300's absolute sectors**, [phase0-f37d.md](phase0-f37d.md) rule 18: the hang was our
   stand-in's slot routines leaving SLTTBL stale; our kernel keeps it, and RDABS / WRABS work through `$0005` and
   `$F37D` with buffers in pages 0, 2, 3 on the three machines. Rerun the same day: V4 on the CF-3300 and the NMS 8250's
-  part of rule 6 also work with SLTTBL kept; the NMS 1200's page-0 buffer still hangs (its slot 3 is not expanded:
-  another cause, open; it never boots MSX-DOS from the oracle disk in openMSX, rule 10).)
+  part of rule 6 also work with SLTTBL kept. The NMS 1200's page-0 buffer hang, and its never booting MSX-DOS from
+  the oracle disk (rule 10), were openMSX's NMS 1200 extension: with the corrected file (openMSX 6f9fe7250) both go
+  `[M [nms1200_fix_20261215.out](../scratchpad/nms1200_fix_20261215.out), [nms1200_fix_boot_20261215.out](../scratchpad/nms1200_fix_boot_20261215.out)]`.)
 
 
 ## 7. Decisions (Joost, 2026-12-14)

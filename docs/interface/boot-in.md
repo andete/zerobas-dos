@@ -102,7 +102,7 @@ part is in place is not measured (the boot sector's page `$C000`-`$C1FF` and `$F
 
 ### The machines where it does not start, or not cleanly
 
-- **VG-8020 + NMS 1200**: under openMSX the oracle disk never reaches MSXDOS.SYS (page 0 becomes RAM, `$0006` stays
+- **VG-8020 + NMS 1200** (as first measured; an openMSX extension bug, since corrected: with openMSX 6f9fe7250's file the oracle disk boots MSX-DOS, [nms1200_fix_boot_20261215.out](../../scratchpad/nms1200_fix_boot_20261215.out); the boot-in rows are not measured again `[A]`): under openMSX the oracle disk never reaches MSXDOS.SYS (page 0 becomes RAM, `$0006` stays
   0; the MSX logo shows at 3 s and no later screen is recorded; that page 0 is RAM is read from the slot number only),
 with Microsoft's file or ours -- whether this is the reference or the openMSX configuration is open `[A]` `[M bootin_slide;
   [bootwatch_20261203.out](../../scratchpad/bootwatch_20261203.out)]`.
