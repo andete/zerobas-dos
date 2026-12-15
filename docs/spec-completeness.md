@@ -62,7 +62,7 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | --- | --- | --- | --- |
 | X1 | every row above on CF-3300, VG-8020 + HBD-F1, NMS 8250 (and the MSX2 set) | M (every measured row on the CF-3300, VG-8020 + HBD-F1 and NMS 8250; the recorded answers hold all three) | each probe runs on all three |
 | X2 | zerobas's ROM: boots our MSXDOS.SYS | M: cbios-disk-rom-4 starts our stand-in from a disk it formatted (SP / IX / IY of its own; `$0005` does not return there) and answers `$4030`, `$50A9`, FOPEN ([boot-in.md](interface/boot-in.md), [rom-surface.md](interface/rom-surface.md)); commit 91afb407d failed on our first call out (bootwatch) | zerobas's side |
-| X3 | VG-8020 + NMS 1200: does not boot this oracle disk in openMSX -- **resolved 2026-12-15**: openMSX's extension bug (6f9fe7250); with the corrected file it boots ([nms1200_fix_boot_20261215.out](../scratchpad/nms1200_fix_boot_20261215.out)) | M | record the answers there once the installed openMSX carries the fix |
+| X3 | VG-8020 + NMS 1200: does not boot this oracle disk in openMSX -- **resolved 2026-12-15**: openMSX's extension bug (6f9fe7250); with the corrected file it boots ([nms1200_fix_boot_20261215.out](../scratchpad/nms1200_fix_boot_20261215.out)) | M | the installed openMSX corrected by hand the same day (that one line), and the oracle disk boots there with no overlay ([nms1200_installed_20261215.out](../scratchpad/nms1200_installed_20261215.out)); left: record the answers there |
 | X4 | programs that need more than the published surface | deferred (Joost 2026-12-03: decide later; criteria in spec-plan.md) | D-P0CORPUS |
 
 ## Review passes (spec-method §6)
