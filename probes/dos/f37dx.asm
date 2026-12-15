@@ -278,6 +278,7 @@ intst:  push af
         ret
 
 
+SLTSYNC equ 0                   ; p0svc.inc as first run
         include "p0svc.inc"
 
 ; ---- a page-0 entry was reached: record it, abandon the row ----

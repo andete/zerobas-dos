@@ -21,9 +21,10 @@ MSXDOS.SYS does no disk or console work of its own: every BDOS function ends up 
 
 - **Published: `$F37D`**, the disk ROM's BDOS entry for Disk BASIC (C = the function). It works from a DOS memory
   layout given four page-0 services, with one gap (absolute sectors into a page-0 buffer on two ROMs) that a page-3
-  bounce buffer closes -- after a Disk BASIC boot. **After a DOS boot with page 1 set to RAM, the CF-3300 hangs on
-  every absolute-sector call, page-3 buffer included**, until something Microsoft's MSXDOS.SYS does at its start is
-  done; what that is is open ([phase0-f37d.md](../phase0-f37d.md) rule 18) `[A]`.
+  bounce buffer closes -- after a Disk BASIC boot. After a DOS boot with page 1 set to RAM the CF-3300 hung on every
+  absolute-sector call under our stand-in: **the stand-in's slot routines did not keep SLTTBL in step** with the
+  secondary-slot registers they wrote; keeping it, the CF-3300 answers them all ([phase0-f37d.md](../phase0-f37d.md)
+  rule 18, resolved 2026-12-15).
 - **De-facto: a fixed entry address per function.** Microsoft's MSXDOS.SYS puts the disk ROM in page 1 through the
   ROM's RAM routine `$F368`, enters the function's code by RET at its own address, and puts RAM back through `$F36B`.
   **The addresses are the same on three vendors' disk ROMs** (National, Sony's HBD-F1, Philips), so they are an
@@ -47,7 +48,10 @@ Our MSXDOS.SYS takes route 2 (contract B, decided; [build-design.md](../build-de
 
 With those every function answered with the same A as from BASIC, SETDTA's A and the rows that hung excepted -- measured
 after a Disk BASIC boot (E3), not after a DOS boot `[M rule 5]`. After a DOS boot the CF-3300's absolute sectors need
-what Microsoft's MSXDOS.SYS sets up at its start (rule 18); what that is is open `[A]`.
+page-0 slot routines that keep SLTTBL (`$FCC5` + the slot) in step with every secondary-slot register they write
+(rule 18): with that, from a program under our MSXDOS.SYS, RDABS and WRABS of a sector through `$0005` and through
+`$F37D`, with the buffer in page 0, 2 or 3, all return A = 00h on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250,
+as under Microsoft's `[M [absk_20261215.out](../../scratchpad/absk_20261215.out), [absbridge_slt_20261215.out](../../scratchpad/absbridge_slt_20261215.out)]`.
 
 **`$F37D` inside MSX-DOS.** From a .COM under Microsoft's MSX-DOS, VERSION, CURDRV, GDATE, GTIME, ALLOC and CONST
 through `$F37D` return the same A, BC, HL (and DE where published) as through `$0005`; only VERSION's DE differs (0000h
@@ -351,7 +355,8 @@ So the de-facto start calls are small: two that hand back addresses (`$4030`: th
 would not be seen `[A]`. Making `$4030` and `$50A9` with Microsoft's registers before putting RAM in page 1 does
 **not** remove the CF-3300's absolute-sector hang (rule 18) `[M [absbridge_v8.out](../../scratchpad/absbridge_v8.out)]`,
 nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and the HBD-F1 work with and without it)
-`[M [absbridge_p3b_20261214.out](../../scratchpad/absbridge_p3b_20261214.out)]`.
+`[M [absbridge_p3b_20261214.out](../../scratchpad/absbridge_p3b_20261214.out)]`; keeping SLTTBL in step does
+(variant 11) `[M [absbridge_slt_20261215.out](../../scratchpad/absbridge_slt_20261215.out)]`.
 
 ## Open
 

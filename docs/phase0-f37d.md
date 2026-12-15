@@ -164,6 +164,18 @@ Rules:
     page-3 data cell, a hook, or Microsoft's kernel with page 3's state `[M rules 16, 17]`. What MSXDOS.SYS does at its
     start (its calls into the ROM: targets and registers, black-box) is D-P0SURFACE's ground `[A]`.
 
+    **Resolved 2026-12-15: it was our slot routines, not Microsoft's start.** The BIOS keeps a copy of each expanded
+    slot's secondary-slot register in SLTTBL (`$FCC5` + the primary slot, MSX2 TH appendix 4) and restores from it;
+    our p0svc.inc wrote the register and left SLTTBL stale. On the CF-3300 RAM (3-0) and the disk ROM (3-1) share
+    slot 3, so every page-1 switch changed that register; on the NMS 8250 and the HBD-F1 the hang did not appear. The
+    stand-in with SLTTBL kept in step (variant 11, p0svc.inc SLTSYNC) reads and writes with the page-3 and the page-0
+    buffer on all three machines, where variant 5 hangs as before on the CF-3300 -- predicted from the same bug in our
+    kernel (M1 slice 1), then run `[M [absbridge_slt_20261215.out](../scratchpad/absbridge_slt_20261215.out)]`. Our
+    MSXDOS.SYS keeps SLTTBL and passes RDABS / WRABS through `$0005` and `$F37D` with buffers in pages 0, 2, 3 on the
+    three machines `[M [absk_20261215.out](../scratchpad/absk_20261215.out)]`. Rules 16 and 17 stand as measured; the
+    other page-0-buffer failures from our environment (rules 6, V4) ran with the same stale-SLTTBL routines and are
+    now suspect: not rerun `[A]`.
+
 The transplant method is checked by `make transplant-selftest` (two C-BIOS machines, our own program, one planted cell
 among 16 noise cells; it must find exactly that cell). Two openMSX facts it relies on, measured on the way: a
 `reverse goto` comes back as a new machine id, and after it openMSX replays the old future, debugger writes included,

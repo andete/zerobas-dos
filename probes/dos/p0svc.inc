@@ -7,7 +7,8 @@
 ;
 ; The includer defines: SSW (the page-0 address sswt..sswe is copied to), trap (entry: (sp) = an entry address + 3),
 ; trapx (word), H_PS3 (byte: page 3's primary slot), ints (byte), and the variables cf_af, cf_bc, cf_de, cf_hl
-; (words), cf_slot (byte).
+; (words), cf_slot (byte); SLTSYNC (1: every secondary-register write also goes into SLTTBL, as our MSXDOS.SYS does
+; since 2026-12-15; 0: as these probes were first run).
 
 ; SSW: B = A8h with page 3 on the slot to change, C = AND mask, D = OR value, H = A8h to restore;
 ; (FFFFh) := (its value AND C) OR D; returns L = its value before. Runs from page 0, so page 3 may go.
@@ -23,6 +24,26 @@ sswt:   ld a,b
         out (0A8h),a
         ret
 sswe:
+
+    if SLTSYNC
+; SSW, then the new register value into SLTTBL ($FCC5 + the primary slot): the BIOS restores from it
+sswx:   call SSW
+        push hl
+        ld a,l
+        and c
+        or d
+        ld e,a
+        ld a,b
+        rlca
+        rlca
+        and 3
+        add a,0C5h
+        ld l,a
+        ld h,0FCh
+        ld (hl),e
+        pop hl
+        ret
+    endif
 
 ; ---- CALLF: RST 30h / DB slot / DW address (MSX2 TH appendix 1, CALLF 0030H) -- our own, for pass 3 ----
 ; Runs here in page 3, so it may switch pages 0-2; a target in page 3 is recorded as a trap at $0032.
@@ -101,7 +122,11 @@ cf_sh0: in a,(0A8h)
         cpl
         ld c,a                   ; keep the other pages' secondary slots
         ld d,e                   ; and set this one
+    if SLTSYNC
+        call sswx
+    else
         call SSW                 ; L = the register as it was
+    endif
         pop de
         pop bc
         ld a,(cf_slot)
@@ -153,7 +178,11 @@ cf_set: in a,(0A8h)
         ld a,e
         and l
         ld d,a                   ; only this page's secondary slot back
+    if SLTSYNC
+        call sswx
+    else
         call SSW
+    endif
         pop hl
 cf_nr:  in a,(0A8h)
         ld b,a
@@ -284,7 +313,11 @@ en_sh0: ld a,(cf_slot)
         cpl
         ld c,a
         ld d,e
+    if SLTSYNC
+        call sswx
+    else
         call SSW
+    endif
         pop de
         pop bc
 en_nx:  in a,(0A8h)

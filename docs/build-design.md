@@ -176,11 +176,10 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 - (`$003B` and `$004B`, the page-0 addresses the disk ROM's RAM code calls, are reached only through Microsoft's own
   ENASLT and CALSLT: under our own page 0 neither is reached (trapped, 2026-12-14) -- nothing is owed there,
   [rom-surface.md](interface/rom-surface.md).)
-- **The CF-3300's absolute sectors** ([phase0-f37d.md](phase0-f37d.md) rule 18; a lead, 2026-12-15: the stand-in's slot routines did not keep SLTTBL in step, which broke our kernel on this machine until they did -- to be tried first): with page 1 RAM under our stand-in
-  `$F37D` hangs on them; the start calls (`$4030`, `$50A9`) do not remove it (2026-12-03), and the absolute-sector
-  path's crossings are the same as on the other machines, and a `$003B` routine of ours does not help, nor does the hang reach `$003B` or `$004B` (2026-12-14).
-  Untried: the rest of Microsoft's page 0 (a transplant the capture library refuses: page 3 only). Route 1 is what
-  programs that call `$F37D` themselves use; our kernel takes route 2.
+- (Resolved 2026-12-15, **the CF-3300's absolute sectors**, [phase0-f37d.md](phase0-f37d.md) rule 18: the hang was our
+  stand-in's slot routines leaving SLTTBL stale; our kernel keeps it, and RDABS / WRABS work through `$0005` and
+  `$F37D` with buffers in pages 0, 2, 3 on the three machines. The other page-0-buffer failures measured from our
+  environment, rules 6 and V4, ran with the same routines and are worth a rerun.)
 
 
 ## 7. Decisions (Joost, 2026-12-14)

@@ -285,6 +285,7 @@ secreg: ld a,(H_PS3)
         cpl
         ret
 
+SLTSYNC equ 0                   ; p0svc.inc as first run
         include "p0svc.inc"
 
 magic:  db "STRT"
