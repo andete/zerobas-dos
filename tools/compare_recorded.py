@@ -208,7 +208,25 @@ def same_item(x, y, deltas):
         return True
     if x[0] == y[0] == "DIR_FREE":
         return int(y[1][0][1]) - int(x[1][0][1]) in deltas
+    if x[0] == y[0] == "DIR_FILE" and x[1][:2] == y[1][:2] and ".".join(x[1][:2]) in UNDER_TEST:
+        return True                                 # a file under test in a listing: its size and date are its own
     return False
+
+
+STAMP_SLACK = 4     # seconds: a file stamped with the clock as it was written, ours reaching that step sooner or later
+                    # (cmd_copy on the NMS 8250 / 8255: 1.2-1.5 s sooner, the stamp one 2-s unit early; m1_copytime.sh)
+
+
+def secs(t):
+    """a directory entry's time field in seconds of the day"""
+    return (t >> 11) * 3600 + ((t >> 5) & 63) * 60 + (t & 31) * 2
+
+
+def same_file(x, y):
+    """the same directory entry, or one whose time stamp alone is off by at most STAMP_SLACK seconds (timing)"""
+    if x is None or y is None:
+        return x == y
+    return x[:3] == y[:3] and x[4:] == y[4:] and abs(secs(x[3]) - secs(y[3])) <= STAMP_SLACK
 
 
 def compare(ref, sub, machine, wording=None):
@@ -241,7 +259,7 @@ def compare(ref, sub, machine, wording=None):
             continue
         ra, sa = disk_view(ref.get(key, [])), disk_view(sub.get(key, []))
         for name in sorted(set(ra) | set(sa)):
-            if ra.get(name) != sa.get(name):
+            if not same_file(ra.get(name), sa.get(name)):
                 diffs.append(("effect", label, f"{name}: reference {ra.get(name)} / subject {sa.get(name)}"))
     return diffs
 

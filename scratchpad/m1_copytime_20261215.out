@@ -1,0 +1,26 @@
+######## microsoft (M2)
+-- step 0: 'T:COPY T1.TXT C1.TXT'  (t=24.3 s)
+-- step 1: 'T:COPY T2.TXT C1.TXT'  (t=30.3 s)
+-- step 2: 'T:COPY T1.TXT'  (t=36.0 s)
+-- step 3: 'T:COPY T1.TXT T1.TXT'  (t=42.3 s)
+-- step 4: 'T:COPY T1.TXT+T2.TXT C2.TXT'  (t=50.5 s)
+-- step 5: 'T:COPY /B T1.TXT+B1.DAT C3.DAT'  (t=59.0 s)
+-- step 6: 'T:COPY B1.DAT/A C4.DAT'  (t=65.5 s)
+-- step 7: 'T:COPY B1.DAT C5.DAT'  (t=71.8 s)
+-- step 8: 'T:COPY T*.TXT *.BAK'  (t=82.3 s)
+   C2.TXT           23 date=5D81 time=5018 attr=00 
+   C3.DAT           20 date=5D81 time=501C attr=00 
+   C4.DAT            3 date=5D81 time=5021 attr=00 
+######## ours (M2)
+-- step 0: 'T:COPY T1.TXT C1.TXT'  (t=24.0 s)
+-- step 1: 'T:COPY T2.TXT C1.TXT'  (t=29.8 s)
+-- step 2: 'T:COPY T1.TXT'  (t=35.3 s)
+-- step 3: 'T:COPY T1.TXT T1.TXT'  (t=41.3 s)
+-- step 4: 'T:COPY T1.TXT+T2.TXT C2.TXT'  (t=49.3 s)
+-- step 5: 'T:COPY /B T1.TXT+B1.DAT C3.DAT'  (t=57.5 s)
+-- step 6: 'T:COPY B1.DAT/A C4.DAT'  (t=64.3 s)
+-- step 7: 'T:COPY B1.DAT C5.DAT'  (t=70.5 s)
+-- step 8: 'T:COPY T*.TXT *.BAK'  (t=80.8 s)
+   C2.TXT           23 date=5D81 time=5017 attr=00 
+   C3.DAT           20 date=5D81 time=501B attr=00 
+   C4.DAT            3 date=5D81 time=5020 attr=00 

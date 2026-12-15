@@ -81,7 +81,10 @@ have lasting value"):
   count / free bytes, file contents, the current drive -- exact; wording, layout, wrapping, DIR's time column free.
   Our files give their own wording to the catalogue as a table mapped onto its classes
   ([src/wording.json](../src/wording.json), `--wording`). Also presentation: the banner's copyright year; DIR's free
-  bytes off by exactly the clusters the files under test take less or more (on the disk afterwards, drive B's, or the
+  bytes off by exactly the clusters the files under test take less or more; a file under test in a DIR listing (its
+  name judged, its size and date its own); a file's time stamp on disk off by 4 s at
+  most, all else equal (stamped with the clock when written: our MSXDOS.SYS reaches cmd_copy's steps 1.2-1.5 s sooner on
+  the NMS 8250, [m1_copytime_20261215.out](../scratchpad/m1_copytime_20261215.out)) (on the disk afterwards, drive B's, or the
   disk before boot, `disk0`, which answers recorded since 2026-12-15 carry: a script may delete those files); a screen
   caught mid-print (its last row cut short and continued on the next screen: that group and the next are judged
   together); a scroll tear (a row caught half-moved: the start of the row below it, or that row twice, which the next

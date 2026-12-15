@@ -199,6 +199,27 @@ def extra_prompt():
     return sub, changed
 
 
+DIRREC = json.load(open(os.path.join(ROOT, "tests", "recorded", "cmd_dir.json")))["machines"]["CF"]
+
+
+def dir_row(name, ext):
+    """cmd_dir (CF-3300): every DIR row of MSXDOS.SYS (name, ext SYS) or COMMAND.COM (ext other than COM: renamed)
+    changed -- MSXDOS.SYS's size and date, COMMAND.COM's extension"""
+    sub = copy.deepcopy(DIRREC)
+    changed = False
+    for st in sub["steps"]:
+        new = []
+        for r in st["screen"]:
+            if name == "MSXDOS" and re.match(r"\s*MSXDOS\s+SYS\s+\d+", r):
+                r = re.sub(r"(MSXDOS\s+SYS\s+)\d+(\s+)\S+", lambda m: m.group(1) + "1717" + m.group(2) + "12-15-26", r)
+            elif name == "COMMAND" and re.match(r"\s*COMMAND\s+COM\s+\d+", r):
+                r = r.replace("COMMAND  COM", "COMMAND  " + ext)
+            changed = changed or r != st["screen"][len(new)]
+            new.append(r)
+        st["screen"] = new
+    return sub, changed
+
+
 def case_cases():
     w = {"FILE_NOT_FOUND": r"No such file"}
     yield "A1 the reference against itself", (copy.deepcopy(REF), True), None, True
@@ -231,6 +252,10 @@ def case_cases():
     yield "A13 a scroll tear: a prompt row's start above it, once (cmd_progenv)", tear("A>PRO"), None, True, PROGENV
     yield "A14 a scroll tear: a prompt row twice, once (cmd_progenv)", tear("A>PROGENV B"), None, True, PROGENV
     yield "D13 a prompt row twice in every screen from there on (an extra prompt, cmd_progenv)", extra_prompt(), None, False, PROGENV
+    yield "A15 a file's time stamp 2 s later (written later: cmd_copy)", disk_map(REF, lambda e: dict(e, time=e["time"] + 1) if e["name"] == "C2.TXT" else e), None, True
+    yield "D14 a file's time stamp 10 s later", disk_map(REF, lambda e: dict(e, time=e["time"] + 5) if e["name"] == "C2.TXT" else e), None, False
+    yield "A16 MSXDOS.SYS's size and date in a DIR listing changed (the file under test, cmd_dir)", dir_row("MSXDOS", "SYS"), None, True, DIRREC
+    yield "D15 COMMAND.COM's row in a DIR listing renamed (cmd_dir)", dir_row("COMMAND", "COX"), None, False, DIRREC
     yield "D8 a smaller MSXDOS.SYS and DIR's free bytes 2048 higher", both(
         disk_map(REF, lambda e: dict(e, size=e["size"] - 1024) if e["name"] == "MSXDOS.SYS" else e)[0], free_plus(2048)), None, False
 

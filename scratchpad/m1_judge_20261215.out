@@ -1,0 +1,22 @@
+cmd_basic          CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_batch          CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_copy           CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_datewidth      CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_delren         CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_dir            CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_edit           CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_format         CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_format2        CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_misc           CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_more           CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_open_date      CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_open_files     CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_open_misc      CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_open_wp        CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_progenv        CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_reload_drive   CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+cmd_twodrive       M5: AGREE 
+cmd_type           CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+session_ctrl       CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+session_errors     CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
+session_reload     CF: AGREE HB: AGREE M2: AGREE M5: AGREE 
