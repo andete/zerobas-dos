@@ -1,0 +1,98 @@
+===== CF (wall 173 s)
+-- PHASE msxstart
+   |
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   KCRD $001C-$001E $0024-$0026 $0038-$0045 $004B-$0054 $D613-$D618
+   KCWR $0000-$0002 $0005-$0007 $D613-$D6FF $F323-$F326
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |  Current date is Sun 84-01-01
+   |  Enter new date: .
+   KCRD $D62F-$D64E
+   KCWR $D62F-$D64E
+-- PHASE date
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |
+   |  A>.
+   KCRD -
+   KCWR -
+-- PHASE tiny
+   |
+   |  A>TINY
+   |  T
+   |  A>.
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+-- PHASE dir
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   KCRD -
+   KCWR -
+-- PHASE clobber
+   |    373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+-- PHASE after
+   |  SIMPLE   BAS     104 02-04-11
+   |        43 files
+   |    373760 bytes free
+   |  A>.
+   KCRD -
+   KCWR -
+===== M2 (wall 166 s)
+-- PHASE msxstart
+   |
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   KCRD $001C-$001E $0024-$0026 $0038-$0045 $004B-$0054 $D613-$D618
+   KCWR $0000-$0002 $0005-$0007 $D613-$D6FF $F323-$F326
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+   KCRD $D62F-$D64E
+   KCWR $D62F-$D64E
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+   KCRD -
+   KCWR -
+-- PHASE tiny
+   |  A>
+   |  A>TINY
+   |  T
+   |  A>.
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+-- PHASE dir
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   KCRD -
+   KCWR -
+-- PHASE clobber
+   |        43 files   373760 bytes free
+   |  A>CLOBBER
+   |
+   |  A>.
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+-- PHASE after
+   |  RYTHM    BAS    1799  3-25-02  6:03p
+   |  SIMPLE   BAS     104  4-11-02  4:17p
+   |        43 files   373760 bytes free
+   |  A>.
+   KCRD -
+   KCWR -

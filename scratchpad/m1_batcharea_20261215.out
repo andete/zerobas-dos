@@ -1,0 +1,143 @@
+######## nest
+===== M2 (wall 182 s)
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+   TWR -
+-- PHASE tiny
+   |
+   |  A>REM first
+   |
+   |  A>TYPE T1.T
+   TWR $005C-$007C $0080-$008F $D619 $D61B-$D664 $F23B
+-- PHASE dir
+   |  A>REM P1 is P1
+   |
+   |  A>
+   |  A>D T1.TX
+   TWR $005C-$008B $D619 $D61B-$D660 $F23B
+-- PHASE clobber
+   |  A>D T1.TX
+   |  Bad command or file name
+   |
+   |  A>CBR.
+   TWR $005C-$007C $0080-$0087
+-- PHASE after
+   |  A>CBRDIR
+   |  Bad command or file name
+   |
+   |  A>.
+   TWR $005C-$007C $0080-$0081
+######## long (155 characters)
+===== M2 (wall 176 s)
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+   TWR -
+-- PHASE tiny
+   |
+   |  A>
+   |  A>P2 ARG00XXXXXXXX ARG01XXXXXXXX ARG0
+   |  2XXXX.
+   TWR -
+-- PHASE dir
+   |  A>P2 ARG00XXXXXXXX ARG01XXXXXXXX ARG0
+   |  2XXXXXXXX ARG03XXXXXXXX ARG04XXXXXXXX
+   |   ARG05XXXXXXXX ARG06XXXXXXXX ARG07XXX
+   |  XXXXX ARG08X.
+   TWR -
+-- PHASE clobber
+   |  A>REM done
+   |
+   |  A>
+   |  A>MOBER.
+   TWR $005C-$007C $0080-$00FF $D619 $D61B-$D6D4 $F23B
+-- PHASE after
+   |  A>MOBERDIR
+   |  Bad command or file name
+   |
+   |  A>.
+   TWR $005C-$007C $0080-$0081
+######## q200
+===== M2 (wall 174 s)
+-- PHASE start
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+-- PHASE date
+   TWR -
+-- PHASE tiny
+   TWR -
+-- PHASE dir
+   TWR -
+-- PHASE clobber
+   TWR -
+-- PHASE after
+   TWR $005C-$007C $0080-$00FF $D619 $D61B-$D6D4 $F23B
+######## ctrlc-y
+===== M2 (wall 179 s)
+-- PHASE msxstart
+   |
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007 $D613-$D6FF $F323-$F326
+-- PHASE start
+   |  COMMAND version 1.08
+   |
+   |
+   |  A>.
+   OUT 0038-interrupt x5 
+   KCRD $D62F-$D64E
+   KCWR $D62F-$D64E
+-- PHASE date
+   |
+   |
+   |  A>
+   |  A>.
+   KCRD -
+   KCWR -
+-- PHASE tiny
+   |  A>P3
+   |
+   |  A>PAUSE in p3
+   |  Strike a key when ready .
+   KCRD $D62F-$D653
+   KCWR $D62F-$D653
+-- PHASE dir
+   |  A>PAUSE in p3
+   |  Strike a key when ready ^C
+   |  Terminate batch file (Y/N)?
+   |  Terminate batch file (Y/N)? .
+   KCRD $D619
+   KCWR -
+-- PHASE clobber
+   |  Terminate batch file (Y/N)?
+   |  Terminate batch file (Y/N)? Y
+   |  A>
+   |  A>.
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AC IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007 $D619
+-- PHASE after
+   |  A>
+   |  A>TINY
+   |  T
+   |  A>.
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AC IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007

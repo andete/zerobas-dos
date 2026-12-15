@@ -10,18 +10,15 @@ CK_LEN   equ 0D615h     ;           its length in words
 CK_SUM   equ 0D617h     ;           the 16-bit sum of its little-endian words
 BATCHF   equ 0D619h     ; a batch is running (COMMAND.COM's)
 WARMF    equ 0D61Ah     ; COMMAND.COM's warm flag (0: start as at power-on)
-CELLEND  equ 0D658h     ; the last of the cells COMMAND.COM reads, $D613-$D658          [build-design.md 3.2]
+CELLEND  equ 0D6D4h     ; the last of COMMAND.COM's cells, $D613-$D6D4: its batch area reaches $D6D4 (a full
+                        ; command line, m1_batcharea_20261215.out)                      [build-design.md 3.2]
 SYSSTK   equ 0DC00h     ; our stack top; COMMAND.COM is entered with SP here            [shell.md]
 VARS     equ 0DC00h     ; our variables, $DC00-$DC5A (spare: nothing else writes there)  [build-design.md 3.1]
 RTBASE   equ 0DC18h     ; the disk-error handler's long texts, copied there at the start (restext.asm)
 LDFCB    equ 0DC5Bh     ; the FCB COMMAND.COM is loaded with (IY at its entry)          [shell.md, rom-surface.md]
 RESEND   equ 0DC80h     ; the end of our part, as passed to $50A9 (DE)                  [rom-surface.md]
-    if defined RDN or defined RDA or defined RDX or defined RDS
-CODEEND  equ 0DB40h     ; m1_rdseq.sh's experiments only: not a layout
-    else
 CODEEND  equ 0DB20h     ; the resident code must end below this: the stack grows down from SYSSTK (measured
-                        ; to $DB42 with a disk error answered Retry, stack_depth_20261215.out: 34 bytes left)
-    endif
+                        ; to $DB4A with a disk error answered Retry, stack_depth_s4_20261215.out: 42 bytes left)
 
 ; ---- the disk ROM: published RAM cells and de-facto entries (rom-surface.md) ----
 DISKVE   equ 0F323h     ; pointer to a word holding the disk-error handler's address

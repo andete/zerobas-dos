@@ -76,6 +76,61 @@ stop:   di
         halt
         jr stop
 
+; ---- page 0, installed here once (Microsoft's MSXDOS.SYS writes no byte of it after its start but $0000-$0002 and
+; $0005-$0007, which the warm boot rewrites: m1_p0w_20261215.out) ----
+r_p0in: ld hl,p0tab
+p0in1:  ld a,(hl)
+        cp 0FFh
+        jr z,p0in2
+        ld e,a
+        ld d,0
+        inc hl
+        ld a,0C3h
+        ld (de),a
+        inc de
+        ldi
+        ldi
+        jr p0in1
+p0in2:  ld hl,sswt
+        ld de,SSW
+        ld bc,sswe-sswt
+        ldir
+        ret
+
+p0tab:  db 00h
+        dw r_wboot              ; the warm boot
+        db 05h
+        dw r_base               ; the BDOS; ($0006) = $D606
+        db 0Ch
+        dw rdslt                ; RDSLT
+        db 14h
+        dw wrslt                ; WRSLT
+        db 1Ch
+        dw cslt                 ; CALSLT
+        db 24h
+        dw enslt                ; ENASLT
+        db 30h
+        dw callf                ; CALLF (RST 30h)
+        db 38h
+        dw intr                 ; the interrupt: handed to the BIOS
+        db 0FFh
+
+
+; SSW, copied to page 0: B = A8h with page 3 on the slot to change, C = AND mask, D = OR value, H = A8h to restore;
+; (FFFFh) := (its value AND C) OR D; returns L = its value before.
+sswt:   ld a,b
+        out (0A8h),a
+        ld a,(0FFFFh)
+        cpl
+        ld l,a
+        and c
+        or d
+        ld (0FFFFh),a
+        ld a,h
+        out (0A8h),a
+        ret
+sswe:
+
 banner: db "MSX-DOS version 1.03", 13, 10, "zerobas-dos, BSD-2-Clause", 13, 10, "$"
 memtxt: db "MSXDOS.SYS: the disk ROM's RAM reaches into ours", 13, 10, "$"
 

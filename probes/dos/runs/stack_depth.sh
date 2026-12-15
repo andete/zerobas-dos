@@ -10,6 +10,7 @@
 # a warm boot), Ctrl-C during DIR, Not ready again answered R twice (the disk out, then back: the ROM retries).
 #   bash probes/dos/runs/stack_depth.sh [machines]      default CF HB M2 M5
 # Output as committed: scratchpad/stack_depth_20261215.out
+#                      scratchpad/stack_depth_s4_20261215.out (slice 4: the code from $D6D5, the new dispatcher)
 set -u
 cd "$(dirname "$0")/../../.."
 make -s dos || exit 1

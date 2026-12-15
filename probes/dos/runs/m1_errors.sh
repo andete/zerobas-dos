@@ -12,6 +12,8 @@
 # mode E (the direct-form control: the ROM jumps through the routine's own bytes as an address) is undefined under
 # both, and differs from its step on.
 #   bash probes/dos/runs/m1_errors.sh [case ...]
+#   SUF=_s4  names ours' raw outputs m1_<case>_s4_20261215.out: slice 4's rerun after the layout change (verdicts as
+#            committed: scratchpad/m1_errors_s4_20261215.out), leaving slice 3's in place
 set -u
 cd "$(dirname "$0")/../../.."
 make -s dos > /dev/null || exit 1
@@ -21,7 +23,7 @@ for c in ${@:-diskve abort badmedia badmedia_A dmkerr badfat}; do
   sc=$c; ans=""; mach="CF HB M2"
   if [ $c = badmedia_A ]; then sc=badmedia; ans=A; mach=CF; fi
   IMGDIR=$T/img_$c REC=$T/ms OUT=$T/ms_$c.out ANS=$ans MACH="$mach" bash probes/dos/runs/$sc.sh $mach > /dev/null 2>&1
-  IMGDIR=$T/img_$c SUBJECT=$T/files REC=$T/ours OUT=scratchpad/m1_${c}_20261215.out ANS=$ans MACH="$mach" \
+  IMGDIR=$T/img_$c SUBJECT=$T/files REC=$T/ours OUT=scratchpad/m1_${c}${SUF:-}_20261215.out ANS=$ans MACH="$mach" \
     bash probes/dos/runs/$sc.sh $mach > /dev/null 2>&1
   for j in $T/ms/*.json; do
     b=$(basename $j)

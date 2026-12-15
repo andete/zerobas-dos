@@ -167,9 +167,10 @@ def trace_tcl(out):
         return ""
     t = TRACE
     ours = f"[cap::word {t['r_base'] + 1}] == {t['r_bdos']}"
-    say = f"proc trsay {{m}} {{ set f [open {{{out}}} a]; puts $f \"TR $m\"; close $f }}"
+    tm = '[format "t=%.4f " [machine_info time]]' if os.environ.get("ZB_TRACE_TIME") else ""   # the emulated time
+    say = f"proc trsay {{m}} {{ set f [open {{{out}}} a]; puts $f \"TR {tm}$m\"; close $f }}"
     bps = [("r_bdos", 'trsay [format "BDOS C=%02X DE=%04X SP=%04X" [expr {[reg bc] & 255}] [reg de] [reg sp]]'),
-           ("d_back", 'trsay [format "  ROM A=%02X HL=%04X" [expr {[reg af] >> 8}] [reg hl]]'),
+           ("d_rx", 'trsay [format "  ROM A=%02X HL=%04X" [expr {[reg af] >> 8}] [reg hl]]'),
            ("r_wboot", 'trsay [format "WBOOT SP=%04X" [reg sp]]'),
            ("r_load", 'trsay "LOAD"'),
            ("dskerr", 'trsay [format "DSKERR A=%02X BC=%04X SP=%04X" [expr {[reg af] >> 8}] [reg bc] [reg sp]]')]
@@ -183,6 +184,17 @@ def trace_tcl(out):
             raise SystemExit(f"ZB_TRACE_MEM {e}: not inside our part ({t['r_base']:04X}-{t['RESEND']:04X})")
         dump = " ".join(f"[format %02X [cap::byte {a + k}]]" for k in range(n))
         bps.append((l, f'trsay "{l} {a:04X}: {dump}"'))
+    if os.environ.get("ZB_TRACE_P0"):                  # page 0 below the FCBs ($0000-$005B), installed by our start:
+        # snapshot at the first r_load (the start's), then at each listed label of ours the ADDRESSES that differ from it
+        # -- never a value (another's write may sit there) -- and only while page 0 shows page 3's RAM slot
+        rd = "[get_selected_slot 0] eq [get_selected_slot 3]"
+        bps.append(("r_load", f'if {{![info exists ::p0s] && {rd}}} {{ for {{set a 0}} {{$a < 92}} {{incr a}} '
+                              '{ set ::p0s($a) [cap::byte $a] } }'))
+        for l in os.environ["ZB_TRACE_P0"].split():
+            bps.append((l, f'if {{![info exists ::p0s]}} {{ trsay "{l} P0 no snapshot" }} elseif {{!({rd})}} '
+                           f'{{ trsay "{l} P0 not RAM" }} else {{ set d {{}}; for {{set a 0}} {{$a < 92}} {{incr a}} '
+                           '{ if {[cap::byte $a] != $::p0s($a)} { lappend d [format %04X $a] } }; '
+                           f'trsay "{l} P0 changed: [expr {{[llength $d] ? $d : {{none}}}}]" }}'))
     if "r_fend" in t and "SYSSTK" in t:                # the deepest our stack has been (a STKPAINT build paints E5h)
         bps = [(l, (f'set ::zb_a {t["r_fend"]}; while {{$::zb_a < {t["SYSSTK"]} && [cap::byte $::zb_a] == 229}} '
                     '{incr ::zb_a}; '

@@ -15,65 +15,24 @@ r_base: jp r_bdos               ; $D606, the $0005 target
 t_nl:   db 13, 10+80h           ; two of the handler's texts fill the gap
 t_dk:   db "Dis", "k"+80h
         ds CK_START-$, 0
-        ds CELLEND+1-CK_START, 0  ; $D613-$D658: COMMAND.COM's cells (start writes them)
-
-; ---- page 0: everything but $0003-$0004, which a program's bytes survive in (build-design 3.4) ----
-r_p0in: ld hl,p0tab
-p0in1:  ld a,(hl)
-        cp 0FFh
-        jr z,p0in2
-        ld e,a
-        ld d,0
-        inc hl
-        ld a,0C3h
-        ld (de),a
-        inc de
-        ldi
-        ldi
-        jr p0in1
-p0in2:  ld hl,sswt
-        ld de,SSW
-        ld bc,sswe-sswt
-        ldir
-        ret
-
-p0tab:  db 00h
-        dw r_wboot              ; the warm boot
-        db 05h
-        dw r_base               ; the BDOS; ($0006) = $D606
-        db 0Ch
-        dw rdslt                ; RDSLT
-        db 14h
-        dw wrslt                ; WRSLT
-        db 1Ch
-        dw cslt                 ; CALSLT
-        db 24h
-        dw enslt                ; ENASLT
-        db 30h
-        dw callf                ; CALLF (RST 30h)
-        db 38h
-        dw intr                 ; the interrupt: handed to the BIOS
-        db 0FFh
+        ds CELLEND+1-CK_START, 0  ; $D613-$D6D4: COMMAND.COM's cells (start writes them)
 
 ; ---- the slot routines (MSX2 TH appendix 1), run from page 3 so they may switch pages 0-2 ----
-; SSW, copied to page 0: B = A8h with page 3 on the slot to change, C = AND mask, D = OR value, H = A8h to restore;
-; (FFFFh) := (its value AND C) OR D; returns L = its value before.
-sswt:   ld a,b
-        out (0A8h),a
-        ld a,(0FFFFh)
-        cpl
-        ld l,a
-        and c
-        or d
-        ld (0FFFFh),a
-        ld a,h
-        out (0A8h),a
-        ret
-sswe:
 
 ; sswx: SSW, then the new register value into SLTTBL ($FCC5 + the primary slot, MSX2 TH appendix 4): the BIOS keeps
 ; its copy of each expanded slot's register there and restores from it, so it must follow every change of ours
 ; (m1_warm_20261215.out: without it the CF-3300 lost page 0 in a program's STROUT). Clobbers A, E.
+sx:     and 3                   ; sx: A = the slot (expanded), H = A8h now, C = the page's mask, D = its new bits:
+        rrca                    ; B := A8h with page 3 on the slot's primary, C := the mask's complement, then sswx
+        rrca
+        ld b,a
+        ld a,h
+        and 3Fh
+        or b
+        ld b,a
+        ld a,c
+        cpl
+        ld c,a
 sswx:   call SSW
         push hl
         ld a,l
@@ -92,16 +51,14 @@ sswx:   call SSW
         ret
 
 ; RDSLT: A = slot, HL = address; returns A = the byte. WRSLT: the same, E = the byte. Interrupts off.
-rdslt:  di
-        ld (cf_slot),a
-        push hl
+rdslt:  push hl
         ld hl,rdh
         jr rw
-wrslt:  di
-        ld (cf_slot),a
-        push hl
+wrslt:  push hl
         ld hl,wrh
-rw:     ld (cf_jp+1),hl
+rw:     di
+        ld (cf_slot),a
+        ld (cf_jp+1),hl
         pop hl
         ld a,h
         ld (cf_pg),a
@@ -111,39 +68,33 @@ rdh:    ld a,(hl)
 wrh:    ld (hl),e
         ret
 
-; CALLF: RST 30h / DB slot / DW address
-callf:  di
-        ex (sp),hl
+; CALLF: RST 30h / DB slot / DW address; on into CALSLT with IY high = the slot, IX = the address (IX and IY not
+; kept, as the BIOS's CALLF does not keep them, MSX2 TH appendix 1)
+callf:  ex (sp),hl
         push af
+        push de
         ld a,(hl)
-        ld (cf_slot),a
+        ld iyh,a
         inc hl
-        ld a,(hl)
-        ld (cf_jp+1),a
+        ld e,(hl)
         inc hl
-        ld a,(hl)
-        ld (cf_jp+2),a
-        ld (cf_pg),a
+        ld d,(hl)
         inc hl
+        push de
+        pop ix
+        pop de
         pop af
         ex (sp),hl
-        jr cf_core
 
 ; CALSLT: IY high = slot, IX = address
 cslt:   di
-        push hl
-        push ix
-        pop hl
-        ld (cf_jp+1),hl
+        ld (cf_jp+1),ix
         push af
-        ld a,h
+        ld a,ixh
         ld (cf_pg),a
-        push iy
-        pop hl
-        ld a,h
+        ld a,iyh
         ld (cf_slot),a
         pop af
-        pop hl
         ; fall through
 
 ; cf_core: cf_slot, cf_pg (an address high byte: its page is switched) and cf_jp set; registers the caller's;
@@ -159,11 +110,7 @@ cf_core:
 cf_sw:  pop af
         call cf_sv
         ld a,(cf_pg)
-        rlca
-        rlca
-        and 3
-        ld b,a
-        call sel
+        call sela
         push hl                 ; H = A8h before, L = the register before
         push bc                 ; C = the page's mask
         ld a,(cf_slot)
@@ -179,22 +126,14 @@ cf_sw:  pop af
         jr z,cf_nr
         push hl
         push bc
-        and 3
-        rrca
-        rrca
-        ld d,a
-        in a,(0A8h)
-        ld h,a
-        and 3Fh
-        or d
-        ld b,a                  ; A8h with page 3 on the primary
+        ld e,a
         ld a,l
         and c
         ld d,a                  ; this page's bits as they were
-        ld a,c
-        cpl
-        ld c,a
-        call sswx
+        in a,(0A8h)
+        ld h,a
+        ld a,e
+        call sx
         pop bc
         pop hl
 cf_nr:  in a,(0A8h)
@@ -230,12 +169,8 @@ enslt:  di
         push af
         ld (cf_slot),a
         ld a,h
-        rlca
-        rlca
-        and 3
-        ld b,a
-        cp 3
-        call nz,sel
+        cp 0C0h
+        call c,sela
         pop af
         pop bc
         pop de
@@ -245,6 +180,10 @@ enslt:  di
 ; sel: switch page B (0-2) to the slot in cf_slot (MSX2 TH slot id: bit 7 expanded, bits 3-2 secondary, 1-0
 ; primary). Returns H = A8h before, L = the slot's secondary register before (expanded slots only), C = the page's
 ; bits in A8h / the secondary register. Clobbers AF, B, DE.
+sela:   rlca                    ; sela: A = an address's high byte, its page
+        rlca
+        and 3
+        ld b,a
 sel:    ld a,(cf_slot)
         ld e,a
         and 3
@@ -267,21 +206,10 @@ sel0:   djnz sel1
         ld a,(cf_slot)
         bit 7,a
         jr z,sel2
-        and 3
-        rrca
-        rrca
-        ld l,a
         push bc
         push de
-        ld a,h
-        and 3Fh
-        or l
-        ld b,a                  ; A8h with page 3 on the primary
-        ld a,c
-        cpl
-        ld c,a
         ld d,e
-        call sswx               ; L = the register before
+        call sx                 ; L = the register before
         pop de
         pop bc
 sel2:   ld a,c
@@ -327,96 +255,87 @@ r_bdos: ld (usrsp),sp
         ei
         ret
 
+d_none: xor a                   ; not a function: A = 0, HL = 0
+        ld h,a
+        ld l,a
+        ret
+
 ; r_disp: one function, on our stack. Every function ends up in the disk ROM: at its de-facto entry (by RET after
 ; $F368, then $F36B), or through $F37D when its entry was never measured. FCB functions get a copy of the caller's
-; 37-byte FCB at $DA40, copied back afterwards (program-environment.md).
+; 37-byte FCB at FCBBUF, copied back afterwards (program-environment.md); the caller's FCB address waits on the stack,
+; under the return into d_retf / d_cpb, so a call made while the ROM is inside one (dskerr's texts and key) keeps it.
 r_disp: ld (rg_hl),hl
-    if defined RDS
-        pop hl                  ; m1_rdseq.sh's experiment only: the ROM entered with d_ret alone above SYSSTK-2
-        ld (0DB30h),hl
-    endif
-        ld (rg_de),de
         ld a,c
         or a
         jp z,r_wboot            ; function 00h: the warm boot
         cp NFN
-        jp nc,d_none
-        ld b,2                  ; the kind (bit 0: copy the FCB in and out, bit 1: BC = 0, DE = the copy): SNEXT 2
-        cp 12h
-        jr z,d_k
-        inc b                   ; FCB functions 3: 0Fh-17h, 21h-24h, 26h-28h
-        sub 0Fh
-        cp 9
-        jr c,d_k
-        sub 12h
-        cp 8
-        jr nc,d_kc
-        cp 4
-        jr nz,d_k
-d_kc:   ld b,0                  ; the rest 0
-d_k:    ld a,b
-        ld (rg_kind),a
+        jr nc,d_none
+        push de
         ld l,c
         ld h,0
         add hl,hl
-        ld de,ftab
+        ld de,ftab-2            ; (function 00h never gets here)
         add hl,de
-        ld e,(hl)
+        ld a,(hl)
         inc hl
-        ld d,(hl)
-        bit 0,a
-        jr z,d_nocp
-        push de
-        push bc
-        ld hl,(rg_de)
-        ld de,FCBBUF
-    if defined RDN
-        ld a,c                  ; m1_rdseq.sh's experiment only: RDSEQ copies RDN bytes in
-        ld bc,37
-        cp 14h
-        jr nz,$+5
-        ld bc,RDN
-    else
-        ld bc,37
-    endif
-        ldir
-        pop bc
+        ld h,(hl)
+        ld l,a                  ; HL = the entry, with the FCB flag
         pop de
-d_nocp: ld a,d
-        or e
-        jr z,d_f37d
-        ld hl,d_ret
+        ld a,h                  ; an FCB function: flagged by FCB in its entry (bit 15 set, bit 13 clear: no entry
+        and 0A0h                ; has bit 13 set but STROUT's $F1C9)
+        xor 80h
+        jr nz,d_nf
+        res 7,h
+        push de                 ; the caller's FCB, for d_cpb
         push hl
-        push de                 ; the entry, entered by the RET below
-        ld a,(rg_kind)
-        bit 1,a
-        jr z,d_con
-        ld bc,0                 ; the FCB functions: BC = 0, DE = the copy
+        push bc
+        ex de,hl
         ld de,FCBBUF
-    if defined RDA
-        ld a,RDA                ; m1_rdseq.sh's experiment only
-    endif
+        ld bc,37
+        ldir                    ; the copy in
+        pop bc
+        pop hl
+        ld de,FCBBUF            ; DE = the copy (both routes)
+        ld a,h
+        or l
+        jr nz,d_fr
+        ld hl,d_cpb             ; through $F37D, then the copy back
+        push hl
+d_37:   ld hl,(rg_hl)
+        jp F37D
+d_fr:   ld bc,d_retf
+        push bc
+        push hl                 ; the entry, entered by ROMP1's RET; d_retf under it
+        ld bc,0                 ; the FCB functions: BC = 0
         jr d_go
-d_con:  ld b,e                  ; the others: C = the function, B = the entry's low byte, DE the caller's
-        ld de,(rg_de)
-d_go:
-    if defined RDF0
-        ld a,0                  ; m1_rdseq.sh RDF=0 only: the experiment that found it
-    else
-        ld a,1                  ; the ROM's flag cell: set before every entry (rom-surface.md, m1_rdseq_20261215.out:
-    endif
+d_nf:   ld a,h                  ; the others: C = the function, B = the entry's low byte, DE the caller's
+        or l
+        jr z,d_37               ; through $F37D, straight back to the caller
+        ld b,l
+        push hl
+        ld hl,d_ret
+        ex (sp),hl
+        push hl                 ; the entry; d_ret under it
+d_go:   ld a,1                  ; the ROM's flag cell: set before every entry (rom-surface.md, m1_rdseq_20261215.out:
         ld (F306),a             ; left 0, RDSEQ ends after one record); the ROM's handler clears it or leaves it
         ld hl,(rg_hl)
-        call ROMP1
+        jp ROMP1                ; its RET enters the function
+
+d_retf: call d_ret              ; an FCB function's way back: d_ret, then
+d_cpb:  ex (sp),hl              ; the copy back to the caller's FCB (its address on the stack), every register kept
+        push af
+        push bc
+        push de
+        ex de,hl
+        ld hl,FCBBUF
+        ld bc,37
+        ldir
+        pop de
+        pop bc
+        pop af
+        pop hl
         ret
-d_f37d: ld de,(rg_de)
-        ld a,(rg_kind)
-        bit 1,a
-        jr z,d_f2
-        ld de,FCBBUF
-d_f2:   ld hl,(rg_hl)
-        call F37D
-        jr d_back
+
 d_ret:  push af
         ld a,(F306)             ; still set: HL := B, A, as $F37D returns it (m1_regs_20261215.out)
         or a
@@ -425,48 +344,13 @@ d_ret:  push af
         push hl
         ld l,h
         ld h,b
-d_r1:   push bc
-        push de
-        push hl
-        push ix
-        push iy
-        call RAMP1
-        pop iy
-        pop ix
-        pop hl
-        pop de
-        pop bc
-        pop af
-d_back: push af
-        ld a,(rg_kind)
-        bit 0,a
-        jr z,d_nob
-        push bc
-        push de
-        push hl
-        ld hl,FCBBUF
-        ld de,(rg_de)
-        ld bc,37
-        ldir
-        pop hl
-        pop de
-        pop bc
-d_nob:  pop af
-    if defined RDS
-        push hl
-        ld hl,(0DB30h)
-        ex (sp),hl
-    endif
-        ret
-d_none: xor a                   ; not a function: A = 0, HL = 0
-        ld h,a
-        ld l,a
-        ret
+d_r1:   call RAMP1              ; keeps every register, AF too, on the four references (m1_ramp1_20261215.out)
+d_r2:   pop af
+d_rx:   ret                     ; (session_probe --trace: the registers the caller gets)
 
-; per function: the de-facto entry (0: through $F37D), rom-surface.md's entry table; the kind comes from the number
 NFN     equ 31h
-ftab:
-        dw 0               ; 00 (the warm boot, above)
+FCB     equ 8000h               ; the flag of an FCB function (the kind, above)
+ftab:                ; from 01h
         dw 5445h           ; 01 CONIN
         dw 53A7h           ; 02 CONOUT
         dw 0               ; 03 AUXIN
@@ -481,19 +365,15 @@ ftab:
         dw 41EFh           ; 0C VERSION
         dw 509Fh           ; 0D DSKRST
         dw 50D5h           ; 0E SELDSK
-        dw 4462h           ; 0F FOPEN
-        dw 456Fh           ; 10 FCLOSE
-        dw 4FB8h           ; 11 SFIRST
-        dw 5006h           ; 12 SNEXT: the copy SFIRST left, no FCB of the caller's
-        dw 0               ; 13 FDEL (entry not seen)
-    if defined RDX
-        dw 0               ; 14 RDSEQ through $F37D: m1_rdseq.sh's experiment only
-    else
-        dw 4775h           ; 14 RDSEQ
-    endif
-        dw 477Dh           ; 15 WRSEQ
-        dw 461Dh           ; 16 FMAKE
-        dw 4392h           ; 17 FREN
+        dw FCB+4462h       ; 0F FOPEN
+        dw FCB+456Fh       ; 10 FCLOSE
+        dw FCB+4FB8h       ; 11 SFIRST
+        dw FCB+5006h       ; 12 SNEXT: the copy SFIRST left, no FCB of the caller's
+        dw FCB             ; 13 FDEL (entry not seen)
+        dw FCB+4775h       ; 14 RDSEQ
+        dw FCB+477Dh       ; 15 WRSEQ
+        dw FCB+461Dh       ; 16 FMAKE
+        dw FCB+4392h       ; 17 FREN
         dw 504Eh           ; 18 LOGIN
         dw 50C4h           ; 19 CURDRV
         dw 5058h           ; 1A SETDTA
@@ -503,14 +383,14 @@ ftab:
         dw 0               ; 1E
         dw 0               ; 1F
         dw 0               ; 20
-        dw 4788h           ; 21 RDRND
-        dw 4793h           ; 22 WRRND
-        dw 501Eh           ; 23 FSIZE
-        dw 50C8h           ; 24 SETRND
+        dw FCB+4788h       ; 21 RDRND
+        dw FCB+4793h       ; 22 WRRND
+        dw FCB+501Eh       ; 23 FSIZE
+        dw FCB+50C8h       ; 24 SETRND
         dw 0               ; 25
-        dw 47BEh           ; 26 WRBLK
-        dw 47B2h           ; 27 RDBLK
-        dw 47D1h           ; 28 WRZER
+        dw FCB+47BEh       ; 26 WRBLK
+        dw FCB+47B2h       ; 27 RDBLK
+        dw FCB+47D1h       ; 28 WRZER
         dw 0               ; 29
         dw 553Ch           ; 2A GDATE
         dw 5552h           ; 2B SDATE
@@ -520,11 +400,42 @@ ftab:
         dw 46BAh           ; 2F RDABS
         dw 4720h           ; 30 WRABS
 
+; ---- the handlers the ROM reaches through $F323 and $F325 ----
+r_dskv: dw dskerr
+r_brkv: dw brk
+
+; brk: Ctrl-C (the ROM jumps here through $F325: SP = $DBF8, every page RAM, interrupts off). "^C" at the cursor, as
+; Microsoft's shows it (session_ctrl: "LIST     ^C", then COMMAND.COM's prompt on the next row), then the warm boot.
+; With a batch file running ($D619 non-zero) MSXDOS.SYS asks first, not COMMAND.COM (m1_brkreg_20261215.out: no
+; code of COMMAND.COM's runs from the Ctrl-C to the answer): "Terminate batch file (Y/N)?" on a new row, the key
+; echoed; Y writes $D619 (0: the batch ends), N leaves it (the batch goes on), any other key asks again on the next
+; row; then the warm boot, both ways (batch.md).
+brk:    ld hl,t_cc
+        call pstr
+        ld a,(BATCHF)
+        or a
+        jr z,b_w
+        call crlf
+b_q:    ld hl,t_tb
+        call ask
+        cp 'N'
+        jr z,b_w
+        sub 'Y'
+        jr nz,b_q
+        ld (BATCHF),a
+b_w:                            ; on into the warm boot
+
 ; ---- the warm boot (build-design 3.4) ----
 r_wboot:
         di
         ld sp,SYSSTK
-        call r_p0in
+        ld a,0C3h               ; $0000-$0002 and $0005-$0007, the bytes Microsoft's warm boot writes; the rest of
+        ld (0),a                ; page 0 is the start's (Microsoft's writes no other byte below $005C, its start
+        ld (5),a                ; included: m1_p0w_20261215.out)
+        ld hl,r_wboot
+        ld (1),hl
+        ld hl,r_base
+        ld (6),hl
         call RAMP1
         call sdma
         ld hl,(CK_LEN)
@@ -574,11 +485,10 @@ ld_z:   ld (de),a
         or a
         jr nz,ld_ask
         ld (dpba),ix            ; drive A's DPB, as FOPEN leaves it (rom-surface.md)
-        ld hl,1
-        ld (LDFCB+14),hl        ; record size 1: RDBLK counts bytes
+        ld hl,LDFCB+14
+        inc (hl)                ; record size 1 (the FCB zeroed above): RDBLK counts bytes
         ld de,TPA
-        ld c,1Ah
-        call r_disp
+        call sdm1
         ld de,LDFCB
         ld hl,0D500h
         ld c,27h
@@ -602,33 +512,22 @@ ld_ask: ld hl,reltxt
         jr r_load
 
 sdma:   ld de,DEFDMA            ; the DMA back to $0080
-        ld c,1Ah
+sdm1:   ld c,1Ah
         jp r_disp
 
-; ---- the handlers the ROM reaches through $F323 and $F325 ----
-r_dskv: dw dskerr
-r_brkv: dw brk
-
-; brk: Ctrl-C (the ROM jumps here through $F325: SP = $DBF8, every page RAM, interrupts off). "^C" at the cursor, as
-; Microsoft's shows it (session_ctrl: "LIST     ^C", then COMMAND.COM's prompt on the next row), then the warm boot.
-brk:    ld hl,t_cc
-        call pstr
-        jp r_wboot
-
+; ---- the disk-error handler (the ROM reaches it through $F323, r_dskv) ----
 ; dskerr: the ROM calls it on a disk error (rom-surface.md), every page RAM, interrupts off, on our stack, in the
 ; middle of a BDOS call: A = the drive, C = the code (bit 0: writing), B = 1 or the media byte (not read). Prints the
 ; line for C, asks unless the code needs no answer, returns C = 2 abort, 1 retry, 0 ignore. It prints through
-; r_disp, so the outer call's rg_de / rg_kind (read after the ROM returns) are kept around it.
+; r_disp (the outer call's FCB address waits on the stack).
 dskerr: push ix
         push iy
-        ld hl,(rg_de)
-        push hl
-        ld hl,(rg_kind)
-        push hl
         add a,'A'
         ld d,a
         ld e,c
         push de                 ; D = the drive letter, E = the code
+        ld a,d
+        ld (t_dl),a             ; the letter in its text
         call crlf
         pop de                  ; (pstr leaves its last character in E)
         push de
@@ -657,13 +556,7 @@ de_k:   call pstr
         ld hl,t_wr
 de_rw:  call pstr
         ld hl,t_dv
-de_dv:  call pstr
-        pop de
-        push de
-        ld e,d
-        ld c,2
-        call r_disp             ; the drive letter
-        call crlf
+de_dv:  call pstr               ; " drive d", CR LF
         pop de
         ld c,2                  ; Bad FAT and 0Ah: abort, no question
         ld a,e
@@ -672,13 +565,7 @@ de_dv:  call pstr
         cp 0Ah
         jr z,de_x
 de_q:   ld hl,t_q
-        call pstr
-        ld c,1
-        call r_disp             ; CONIN: the key, echoed
-        push af
-        call crlf
-        pop af
-        and 0DFh                ; a, r, i as A, R, I (not measured on the references)
+        call ask
         ld c,2
         cp 'A'
         jr z,de_x
@@ -688,15 +575,20 @@ de_q:   ld hl,t_q
         dec c
         cp 'I'
         jr nz,de_q              ; any other key: the question again
-de_x:   pop hl
-        ld (rg_kind),hl
-        pop hl
-        ld (rg_de),hl
-        pop iy
+de_x:   pop iy
         pop ix
         ret
 
-; pstr: print HL's text up to its character with bit 7 set. crlf: a new line.
+; ask: print HL's text, read a key (CONIN: echoed), then a new line; A = the key, lower case as upper case (a, r, i,
+; y, n: not measured on the references). pstr: print HL's text up to its character with bit 7 set. crlf: a new line.
+ask:    call pstr
+        ld c,1
+        call r_disp
+        push af
+        call crlf
+        pop af
+        and 0DFh
+        ret
 crlf:   ld hl,t_nl
 pstr:   ld a,(hl)
         push af
@@ -716,8 +608,10 @@ t_er:   db " erro", "r"+80h
 t_rd:   db " readin", "g"+80h
 t_wr:   db " writin", "g"+80h
 t_cc:   db "^", "C"+80h
+t_tb:   db "Terminate batch file (Y/N)?", " "+80h
 t_bf:   db "Bad FAT,"           ; runs on into t_dv
-t_dv:   db " drive", " "+80h
+t_dv:   db " drive "
+t_dl:   db "A", 13, 10+80h      ; the letter: written before each use
 
 cmdnam: db 0, "COMMAND COM"
 reltxt: db 13, 10, "Insert DOS disk in default drive", 13, 10, "and strike any key when ready", 13, 10+80h
@@ -727,8 +621,6 @@ r_fend  equ r_end
 
 usrsp   equ VARS                ; the variables, not in the file
 rg_hl   equ VARS+2
-rg_de   equ VARS+4
-rg_kind equ VARS+6
 cf_af   equ VARS+7
 cf_bc   equ VARS+9
 cf_de   equ VARS+11
@@ -742,6 +634,6 @@ cf_jp   equ VARS+21             ; JP nn, the JP written at the start
 FCBBUF  equ 0DB30h              ; m1_fcbexp.sh only
     else
 FCBBUF  equ LDFCB               ; the FCB copy the ROM works on (Microsoft's lies at $DA40): the reload's FCB, whose
-                                ; own FOPEN / RDBLK then copy it onto itself
+                          ; own FOPEN / RDBLK then copy it onto itself
     endif
 r_vend  equ VARS+24

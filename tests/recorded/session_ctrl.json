@@ -551,7 +551,7 @@
       "  ^C",
       "  A>."
      ],
-     "step": "S:",
+     "step": "P:",
      "timeout": false
     },
     {
@@ -669,7 +669,7 @@
       "  ^C",
       "  A>."
      ],
-     "step": "S:",
+     "step": "P:",
      "timeout": false
     },
     {
@@ -1488,7 +1488,7 @@
       "  ^C",
       "  A>."
      ],
-     "step": "S:",
+     "step": "P:",
      "timeout": false
     },
     {
@@ -1605,7 +1605,7 @@
       "  LINE 0400 OF THE LONG FILE",
       "  A>."
      ],
-     "step": "S:",
+     "step": "P:",
      "timeout": false
     },
     {
@@ -2389,7 +2389,7 @@
       "  LIST     ^C",
       "  A>."
      ],
-     "step": "S:",
+     "step": "P:",
      "timeout": false
     },
     {
@@ -2507,7 +2507,7 @@
       "  ^C",
       "  A>."
      ],
-     "step": "S:",
+     "step": "P:",
      "timeout": false
     },
     {
@@ -3300,7 +3300,7 @@
       "  LIST    ^C",
       "  A>."
      ],
-     "step": "S:",
+     "step": "P:",
      "timeout": false
     },
     {
@@ -3418,7 +3418,7 @@
       "  ^C",
       "  A>."
      ],
-     "step": "S:",
+     "step": "P:",
      "timeout": false
     },
     {
@@ -3675,11 +3675,11 @@
   "K:DIR\\r",
   "W:0.5",
   "K:\\x03",
-  "S:",
+  "P:",
   "K:TYPE LONG.TXT\\r",
   "W:1.5",
   "K:\\x03",
-  "S:",
+  "P:",
   "Q:PAUSE",
   "K:\\x03",
   "P:",

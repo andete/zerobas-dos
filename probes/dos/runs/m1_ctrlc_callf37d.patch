@@ -1,0 +1,12 @@
+--- a/src/msxdos/resident.asm
++++ b/src/msxdos/resident.asm
+@@ -302,7 +302,8 @@
+         ld hl,d_cpb             ; through $F37D, then the copy back
+         push hl
+ d_37:   ld hl,(rg_hl)
+-        jp F37D
++        call F37D
++        ret
+ d_fr:   ld bc,d_retf
+         push bc
+         push hl                 ; the entry, entered by ROMP1's RET; d_retf under it

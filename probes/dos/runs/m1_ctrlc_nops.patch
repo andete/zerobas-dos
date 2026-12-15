@@ -1,0 +1,10 @@
+--- a/src/msxdos/resident.asm
++++ b/src/msxdos/resident.asm
+@@ -249,6 +249,7 @@
+ 
+ ; ---- $0005: the BDOS, function in C (build-design 3.3) ----
+ r_bdos: ld (usrsp),sp
++        ds 8,0                  ; experiment: 8 NOPs per BDOS call
+         ld sp,SYSSTK
+         call r_disp
+         ld sp,(usrsp)

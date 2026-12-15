@@ -1,0 +1,252 @@
+######## ret under microsoft
+===== CF
+   |  A>BRKRET
+   |  IN AF=0042 BC=0000 DE=32C4 HL
+   |  =B000 IX=F1AA IY=DA40 SP=DC00
+   |   CD614 CD615 CD616 CD617 CD61
+   |  8 !.
+
+===== HB
+   |  Enter new date:
+   |  A>BRKRET
+   |  IN AF=0042 BC=0000 DE=32C4 HL=B000 IX
+   |  =F1AB IY=DA40 SP=DC00 CD614 CD615 CD6
+   |  16 CD617 CD618 !.
+
+===== M2
+   |  A>
+   |  A>BRKRET
+   |  IN AF=0042 BC=0000 DE=32C4 HL=B000 IX
+   |  =F1AC IY=DA40 SP=DC00 CD614 CD615 CD6
+   |  16 CD617 CD618 !.
+######## brk under microsoft
+===== CF
+   |  A>BRKREG
+   |  ^CIN AF=0042 BC=0000 DE=3DC4
+   |  HL=B000 IX=F1AA IY=DA40 SP=DC
+   |  00 CD614 CD615 CD616 CD617 CD
+   |  618 !.
+
+===== HB
+   |  Enter new date:
+   |  A>BRKREG
+   |  ^CIN AF=0042 BC=0000 DE=3DC4 HL=B000
+   |  IX=F1AB IY=DA40 SP=DC00 CD614 CD615 C
+   |  D616 CD617 CD618 !.
+
+===== M2
+   |  A>
+   |  A>BRKREG
+   |  ^CIN AF=0042 BC=0000 DE=3DC4 HL=B000
+   |  IX=F1AC IY=DA40 SP=DC00 CD614 CD615 C
+   |  D616 CD617 CD618 !.
+######## bat under microsoft
+===== CF
+   |  Enter new date:
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+
+===== HB
+   |  Enter new date:
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+
+===== M2
+   |  A>
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+######## batnc under microsoft
+===== CF
+   |  A>REN COMMAND.COM X.COM
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+
+===== HB
+   |  A>REN COMMAND.COM X.COM
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+
+===== M2
+   |  A>REN COMMAND.COM X.COM
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+######## batxn under microsoft
+===== CF
+   |  Terminate batch file (Y/N)? n
+   |  IN AF=0042 BC=0000 DE=3DC4 HL
+   |  =B000 IX=F1AA IY=DA40 SP=DC00
+   |   CD614 CD615 CD616 CD617 CD61
+   |  8 !.
+
+===== HB
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? nIN AF=00
+   |  42 BC=0000 DE=3DC4 HL=B000 IX=F1AB IY
+   |  =DA40 SP=DC00 CD614 CD615 CD616 CD617
+   |   CD618 !.
+
+===== M2
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? nIN AF=00
+   |  42 BC=0000 DE=3DC4 HL=B000 IX=F1AC IY
+   |  =DA40 SP=DC00 CD614 CD615 CD616 CD617
+   |   CD618 !.
+######## baty under microsoft
+===== CF
+   |  Terminate batch file (Y/N)? y
+   |  IN AF=0042 BC=0000 DE=3DC4 HL
+   |  =B000 IX=F1AA IY=DA40 SP=DC00
+   |   CD614 CD615 CD616 CD617 CD61
+   |  8 CD619=00 !.
+
+===== HB
+   |  ^C
+   |  Terminate batch file (Y/N)? yIN AF=00
+   |  42 BC=0000 DE=3DC4 HL=B000 IX=F1AB IY
+   |  =DA40 SP=DC00 CD614 CD615 CD616 CD617
+   |   CD618 CD619=00 !.
+
+===== M2
+   |  ^C
+   |  Terminate batch file (Y/N)? yIN AF=00
+   |  42 BC=0000 DE=3DC4 HL=B000 IX=F1AC IY
+   |  =DA40 SP=DC00 CD614 CD615 CD616 CD617
+   |   CD618 CD619=00 !.
+######## ret under ours
+===== CF
+   |  A>BRKRET
+   |  IN AF=0042 BC=0000 DE=32C4 HL
+   |  =B000 IX=F1AA IY=DC5B SP=DC00
+   |   CD614 CD615 CD616 CD617 CD61
+   |  8 !.
+
+===== HB
+   |  Enter new date:
+   |  A>BRKRET
+   |  IN AF=0042 BC=0000 DE=32C4 HL=B000 IX
+   |  =F1AB IY=DC5B SP=DC00 CD614 CD615 CD6
+   |  16 CD617 CD618 !.
+
+===== M2
+   |  A>
+   |  A>BRKRET
+   |  IN AF=0042 BC=0000 DE=32C4 HL=B000 IX
+   |  =F1AC IY=DC5B SP=DC00 CD614 CD615 CD6
+   |  16 CD617 CD618 !.
+######## brk under ours
+===== CF
+   |  A>BRKREG
+   |  ^CIN AF=0042 BC=0000 DE=3DC4
+   |  HL=B000 IX=F1AA IY=DC5B SP=DC
+   |  00 CD614 CD615 CD616 CD617 CD
+   |  618 !.
+
+===== HB
+   |  Enter new date:
+   |  A>BRKREG
+   |  ^CIN AF=0042 BC=0000 DE=3DC4 HL=B000
+   |  IX=F1AB IY=DC5B SP=DC00 CD614 CD615 C
+   |  D616 CD617 CD618 !.
+
+===== M2
+   |  A>
+   |  A>BRKREG
+   |  ^CIN AF=0042 BC=0000 DE=3DC4 HL=B000
+   |  IX=F1AC IY=DC5B SP=DC00 CD614 CD615 C
+   |  D616 CD617 CD618 !.
+######## bat under ours
+===== CF
+   |  Enter new date:
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+
+===== HB
+   |  Enter new date:
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+
+===== M2
+   |  A>
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+######## batnc under ours
+===== CF
+   |  A>REN COMMAND.COM X.COM
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+
+===== HB
+   |  A>REN COMMAND.COM X.COM
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+
+===== M2
+   |  A>REN COMMAND.COM X.COM
+   |  A>B
+   |  A>BRKREG
+   |  ^C
+   |  Terminate batch file (Y/N)? .
+######## batxn under ours
+===== CF
+   |  Terminate batch file (Y/N)? n
+   |  IN AF=0042 BC=0000 DE=3DC4 HL
+   |  =B000 IX=F1AA IY=DC5B SP=DC00
+   |   CD614 CD615 CD616 CD617 CD61
+   |  8 !.
+
+===== HB
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? n
+   |  IN AF=0042 BC=0000 DE=3DC4 HL=B000 IX
+   |  =F1AB IY=DC5B SP=DC00 CD614 CD615 CD6
+   |  16 CD617 CD618 !.
+
+===== M2
+   |  Terminate batch file (Y/N)? x
+   |  Terminate batch file (Y/N)? n
+   |  IN AF=0042 BC=0000 DE=3DC4 HL=B000 IX
+   |  =F1AC IY=DC5B SP=DC00 CD614 CD615 CD6
+   |  16 CD617 CD618 !.
+######## baty under ours
+===== CF
+   |  Terminate batch file (Y/N)? y
+   |  IN AF=0042 BC=0000 DE=3DC4 HL
+   |  =B000 IX=F1AA IY=DC5B SP=DC00
+   |   CD614 CD615 CD616 CD617 CD61
+   |  8 CD619=00 !.
+
+===== HB
+   |  ^C
+   |  Terminate batch file (Y/N)? y
+   |  IN AF=0042 BC=0000 DE=3DC4 HL=B000 IX
+   |  =F1AB IY=DC5B SP=DC00 CD614 CD615 CD6
+   |  16 CD617 CD618 CD619=00 !.
+
+===== M2
+   |  ^C
+   |  Terminate batch file (Y/N)? y
+   |  IN AF=0042 BC=0000 DE=3DC4 HL=B000 IX
+   |  =F1AC IY=DC5B SP=DC00 CD614 CD615 CD6
+   |  16 CD617 CD618 CD619=00 !.

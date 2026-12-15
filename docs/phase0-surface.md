@@ -265,7 +265,7 @@ value Microsoft's code put there is read `[M [cells_CF_20261203.out](../scratchp
 | `$D619` | **a batch file is running** | FFh written: the next prompt is "Insert disk with batch file / and strike any key when ready" |
 | `$D61A` | not visible with FFh or 01 | COMMAND.COM writes it at its start and reads it every command `[A]` |
 | `$D62F`-`$D63B` | **the running batch file's FCB** (not the reload's file) | `TEST    BAT` written there with `$D619` = FFh, then `REM`: COMMAND.COM reads and runs TEST.BAT's next line (`TINY`). `TINY    COM` there before CLOBBER: COMMAND.COM is still the one reloaded `[M cells3]` |
-| `$D61B`-`$D658` | the batch's state | running a batch file writes `$D619` and all of it `[M cells3, B0]` |
+| `$D61B`-`$D658` | the batch's state | running a batch file writes `$D619` and all of it `[M cells3, B0]`; it reaches `$D6D4` with a full command line (2026-12-15, [shell.md](interface/shell.md)) |
 | `$DBFE`-`$DBFF` | stack | COMMAND.COM is entered with SP = `$DC00` `[M cells3: IN C300 ... SP=DC00]` |
 | `$F30E` | **the date format** DIR uses: 0 YY-MM-DD, 1 M-DD-YY, 2 DD-MM-YY | written before DIR: `02-04-11` / ` 4-11-02` / `11-04-02` `[M cells3]` |
 | `$F338` | 01 before COMMAND.COM starts: nothing visible | `[M cells3, F4]` `[A]` |

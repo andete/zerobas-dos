@@ -20,7 +20,8 @@ Per phase it records:
   TRD / TWR  addresses outside the TPA (page 0, from TPA top up) that TPA code reads / writes;
   KRD   TPA addresses that code outside the TPA reads (where MSXDOS.SYS looks, e.g. its checksum).
 --kcells (build-design blockers, 2026-12-14) adds, from MSXDOS.SYS's own entry (the first arrival at $0100) on:
-  KCRD / KCWR  addresses in $0000-$0007, $D613-$D658, $F323-$F326 that MSXDOS.SYS's own code reads / writes (code on
+  KCRD / KCWR  addresses in $0000-$0007 ($0000-$005B with --kcells-p0), $D613-$D6FF (2026-12-15: COMMAND.COM's
+        batch area reaches $D6D4), $F323-$F326 that MSXDOS.SYS's own code reads / writes (code on
         a RAM page below the disk ROM's RAM code, bdosmap's DFLOOR: before COMMAND.COM starts any such code, after it
         only from TPA top up) -- addresses only, as the 2026-12-03 ruling allows; never a value, never a PC;
   FW    writes to $F323-$F326 by anyone from power-on, as address + the writer's class;
@@ -110,7 +111,7 @@ proc at0100 {} {
   if {$::kcells && $::hits == 1} {
     set ::ram [get_selected_slot 3]; set ::top 0xD606; set ::phase msxstart; reset_phase
     say "ENTRY1 [regs]"
-    foreach r {{0x0000 0x0007} {0xD613 0xD658} {0xF323 0xF326}} {
+    foreach r [list [list 0x0000 $::p0top] {0xD613 0xD6FF} {0xF323 0xF326}] {
       debug set_watchpoint read_mem $r {[kcode]} {set ::kcrd($::wp_last_address) 1}
       debug set_watchpoint write_mem $r {[kcode]} {set ::kcwr($::wp_last_address) 1} }
     return }
@@ -164,6 +165,7 @@ proc trk {} {
 set ::hist {}
 set ::retin %(retin)s
 set ::kcells %(kcells)s
+set ::p0top %(p0top)s
 set ::dfloor %(dfloor)s
 array set ::fw {}
 if {$::kcells} { debug set_watchpoint write_mem {0xF323 0xF326} {} {set ::fw([format %%04X-%%s $::wp_last_address [wclass]]) 1} }
@@ -193,6 +195,10 @@ def main():
     if "--kcells" in args:           # MSXDOS.SYS's own reads / writes of the shared cells, by address
         args.remove("--kcells")
         kcells = 1
+    p0top = "0x0007"
+    if "--kcells-p0" in args:        # --kcells over all of page 0 below the FCBs ($0000-$005B), not $0000-$0007
+        args.remove("--kcells-p0")
+        p0top = "0x005B"
     if "--ret-in" in args:           # also log the kernel's returns into the TPA, by address
         args.remove("--ret-in")
         retin = 1
@@ -228,7 +234,7 @@ def main():
             fat12_add(img, n, e, data)
         open(dsk, "wb").write(img)
         script = probe_tmp.tmp(f"cc_{key}.tcl")
-        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "kcells": kcells, "dfloor": DFLOOR.get(key, "0xF100"), "pokes": " ".join(pokes),
+        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "kcells": kcells, "p0top": p0top, "dfloor": DFLOOR.get(key, "0xF100"), "pokes": " ".join(pokes),
                                                                             "cmds": " ".join("%s {%s}" % kv for kv in cmds.items())})
         t0 = time.time()
         proc = subprocess.Popen(omsx_preflight.guarded(

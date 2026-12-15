@@ -9,7 +9,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 ## Summary
 
-A message's wording is presentation, free (spec-plan.md, the exactness levels). What our files must match is the **class**: which situation gives which message, at which moment, and which keys it then accepts. The wording column shows what the references print (digits as `#`), for recognising them; our files keep their own wording table mapped onto the same classes ([src/wording.json](../../src/wording.json)).
+A message's wording is presentation, free (spec-plan.md, the exactness levels). What our files must match is the **class**: which situation gives which message, at which moment, and which keys it then accepts. The wording column shows what the references print (digits as `#`), for recognising them; our files keep their own wording table mapped onto the same classes.
 
 ## The classes
 
@@ -34,7 +34,7 @@ A message's wording is presentation, free (spec-plan.md, the exactness levels). 
 | BAD_PARAMETER | the disk ROM (FORMAT, $4025) | FORMAT: a choice not in the ROM's list | - | `Bad parameter` | cmd_format2 (CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255) |
 | DEL_ALL | COMMAND.COM | DEL *.* | Y deletes, N keeps, other keys ask again | `Are you sure (Y/N)?`<br>`Are you sure (Y/N)? N`<br>`Are you sure (Y/N)? Y`<br>`Are you sure (Y/N)? x` | cmd_delren, cmd_open_files (CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255) |
 | PAUSE | COMMAND.COM | PAUSE, DIR /P's full screen, FORMAT before it starts | any key; Ctrl-C in a batch: BATCH_TERMINATE | `Strike a key when ready`<br>`Strike a key when ready N`<br>`Strike a key when ready ^C`<br>`Strike a key when ready x` | cmd_batch, cmd_dir, cmd_format, cmd_format2 ... (CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255) |
-| BATCH_TERMINATE | COMMAND.COM | Ctrl-C inside a batch file | Y ends, N goes on, other keys ask again | `Terminate batch file (Y/N)?`<br>`Terminate batch file (Y/N)? N`<br>`Terminate batch file (Y/N)? Y`<br>`Terminate batch file (Y/N)? x` | cmd_batch, cmd_open_files (CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255) |
+| BATCH_TERMINATE | MSXDOS.SYS (its Ctrl-C handler) | Ctrl-C inside a batch file | Y or y ends, N or n goes on, other keys ask again | `Terminate batch file (Y/N)?`<br>`Terminate batch file (Y/N)? N`<br>`Terminate batch file (Y/N)? Y`<br>`Terminate batch file (Y/N)? x` | cmd_batch, cmd_open_files (CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255) |
 | BREAK | COMMAND.COM / the BDOS | Ctrl-C (or CTRL+STOP) taken: the command ends | - | `.^C`<br>`A>A#^C`<br>`A>^C`<br>`LINE #### OF THE LONG FIL^C` ... | cmd_batch, cmd_dir, cmd_format2, cmd_more ... (CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255) |
 | FORMAT_DRIVE | the disk ROM (FORMAT, $4025) | FORMAT's first question | A or B; other letters ask again; Ctrl-C: FORMAT_ABORTED | `Drive name? (A,B)`<br>`Drive name? (A,B)                       Abort`<br>`Drive name? (A,B) A`<br>`Drive name? (A,B) B` ... | cmd_format, cmd_format2, cmd_open_wp, cmd_twodrive (CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255) |
 | FORMAT_DONE | the disk ROM (FORMAT, $4025) | FORMAT finished | - | `Format complete` | cmd_format, cmd_format2, cmd_twodrive (CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255) |

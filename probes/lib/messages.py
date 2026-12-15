@@ -46,8 +46,8 @@ CLASSES = [
      "DEL *.*"),
     ("PAUSE", "COMMAND.COM", r"Strike a key when ready(?P<key>.*)", "any key; Ctrl-C in a batch: BATCH_TERMINATE",
      "PAUSE, DIR /P's full screen, FORMAT before it starts"),
-    ("BATCH_TERMINATE", "COMMAND.COM", r"Terminate batch file \(Y/N\)\?(?P<key>.*)", "Y ends, N goes on, other keys ask "
-     "again", "Ctrl-C inside a batch file"),
+    ("BATCH_TERMINATE", "MSXDOS.SYS (its Ctrl-C handler)", r"Terminate batch file \(Y/N\)\?(?P<key>.*)",
+     "Y or y ends, N or n goes on, other keys ask again", "Ctrl-C inside a batch file"),
     ("BREAK", "COMMAND.COM / the BDOS", r"(?P<before>.*?)\^C", "", "Ctrl-C (or CTRL+STOP) taken: the command ends"),
     ("FORMAT_DRIVE", "the disk ROM (FORMAT, $4025)", r"Drive name\? \(A,B\)(?P<key>.*)", "A or B; other letters ask again; Ctrl-C: "
      "FORMAT_ABORTED", "FORMAT's first question"),

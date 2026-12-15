@@ -37,7 +37,7 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | S14 | the interrupt handler at `$0038` and the slot routines `$000C`-`$0030` under DOS | M (slot routines); `$0038` hands interrupts to the BIOS (bdosmap: `$0038` calls in every row) | phase0-surface |
 | S15 | the BIOS jump table MSXDOS.SYS keeps for CP/M ("BIOS ... not normally used") | P (exists) / deferred with D-P0CORPUS (Joost 2026-12-03: decide later) | look for it by behaviour only if a corpus program uses it (D-P0CORPUS) |
 | S16 | `$F37D` after MSXDOS.SYS's start | M (answers as `$0005` for every published result measured: [rom-surface.md](interface/rom-surface.md)) | progenv test 1 |
-| S17 | the cells MSXDOS.SYS keeps for COMMAND.COM | M (`$D613`-`$D619`, `$D61A` the warm flag, the batch block `$D61B`-`$D658` with its FCB at `$D62F`; `$F338` the clock flag) | phase0-surface D |
+| S17 | the cells MSXDOS.SYS keeps for COMMAND.COM | M (`$D613`-`$D619`, `$D61A` the warm flag, the batch block `$D61B`-`$D6D4` with its FCB at `$D62F` (to `$D6D4` measured 2026-12-15, [m1_batcharea_20261215.out](../scratchpad/m1_batcharea_20261215.out)); `$F338` the clock flag) | phase0-surface D |
 
 ## COMMAND.COM
 

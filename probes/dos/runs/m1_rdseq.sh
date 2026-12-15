@@ -17,7 +17,8 @@
 #   RDX=1       ours sends RDSEQ through $F37D with its FCB copy, not by RET into $4775: three records
 #   VIAF37D=1   rdseq.asm calls $F37D itself, not $0005: three records under both
 #   RDHL=n      rdseq.asm calls every RDSEQ with HL = n (0 and 2 tried): HL is not it
-# RDA / RDN / RDS / RDX / RDF give the build more room (msxdos.inc: CODEEND); build/ is rebuilt as normal after.
+# RDA / RDN / RDS / RDX / RDF build ours from the sources as of commit 0e7d913, which still had those switches (and
+# more room, msxdos.inc: CODEEND); slice 4 removed them when the dispatcher changed.
 # XING=1 runs Microsoft's side only, through bdosmap_probe.py (rows 1 FOPEN, 2-4 RDSEQ; ruling 2026-12-03): the
 # registers at each entry by RET (SP included), and the addresses MSXDOS.SYS's own code writes from $4030's floor up
 # (the address and the writer's class, never a value). As committed: scratchpad/m1_rdseq_xing_20261215.out
@@ -31,9 +32,9 @@ fi
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/rdseq"; rm -rf $T; mkdir -p $T/s
 EQU="${RDA:+--equ RDA=$RDA} ${RDN:+--equ RDN=$RDN} ${RDX:+--equ RDX=1} ${RDS:+--equ RDS=1} ${RDF:+--equ RDF0=1}"
 if [ -n "${EQU// /}" ]; then
-  make -s -B dos PASMO="pasmo $EQU" > /dev/null 2>&1 || exit 1
-  cp build/MSXDOS.SYS $T/s/
-  make -s -B dos > /dev/null 2>&1
+  mkdir -p $T/src && git archive 0e7d913 | tar -x -C $T/src || exit 1
+  make -s -C $T/src dos PASMO="pasmo $EQU" > /dev/null 2>&1 || exit 1
+  cp $T/src/build/MSXDOS.SYS $T/s/
 fi
 make -s dos > /dev/null || exit 1
 [ -f $T/s/MSXDOS.SYS ] || cp build/MSXDOS.SYS $T/s/
