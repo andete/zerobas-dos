@@ -6,6 +6,7 @@
 # Microsoft's MSXDOS.SYS with our COMMAND.COM stub (its line must show), then our MSXDOS.SYS stub with Microsoft's
 # COMMAND.COM (the stub stops at once: nothing of DOS on the screen).
 # Result: both as predicted; not predicted: the COMMAND.COM stub's line repeats about every 10 s with no key typed.
+# (Explained 2026-12-15: the stub kept SP = $DC00 and its STROUT never returned; m2_stub.sh.)
 # Output as committed: scratchpad/subject_smoke_20261214.out
 set -u
 cd "$(dirname "$0")/../../.."

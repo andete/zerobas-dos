@@ -21,6 +21,8 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 --trace SYM (with --subject) breakpoints on labels of OUR MSXDOS.SYS's resident part (SYM: its pasmo symbol file,
               build/resident.sym): each BDOS call's C / DE / SP, A / HL after the ROM, and the warm boot, the load,
               the disk-error handler -- lines "TR ..." in the output. Our own code only: no PC of anyone else's
+--trace-cmd SYM breakpoints on labels of OUR COMMAND.COM (SYM: build/command.sym, the file beside it), all of them or
+              those in ZB_TRACE_CMD: SP and the registers, lines "TC ..."; only while the label's bytes are the file's
 ZB_CALLS=1 (environment) every call into $0005 / $F37D, with either MSXDOS.SYS: the caller's C, DE and the time --
               lines "CL ..." (the interface crossing only)
 --keep-blank PATH keeps the image a D:blank step's FORMAT wrote (e.g. to boot a stand-in from a disk a ROM formatted)
@@ -161,6 +163,27 @@ CLOCK_TCL = ("proc setclock {} { foreach {r v} {13 0  0 0 1 0  2 0 3 0  4 0 5 1 
 
 
 TRACE = None                                       # --trace: {label: address} of our resident part
+TRACE_CMD = None                                   # --trace-cmd: (labels {name: address}, our COMMAND.COM's bytes)
+
+
+def trace_cmd_tcl(out):
+    """breakpoints on labels of OUR COMMAND.COM (--trace-cmd): each hit, SP and the registers -- lines "TC ...". The
+    condition: the two bytes at the label are the built file's (our code is in place there, not a program of ours)"""
+    if not TRACE_CMD:
+        return ""
+    labels, img = TRACE_CMD
+    want = os.environ.get("ZB_TRACE_CMD", "").split() or sorted(labels, key=labels.get)
+    say = f"proc tcsay {{m}} {{ set f [open {{{out}}} a]; puts $f [format \"TC t=%.4f %s\" [machine_info time] $m]; close $f }}"
+    bps = []
+    for l in want:
+        a = labels[l]
+        if not (0x100 <= a and a + 2 <= 0x100 + len(img)):
+            raise SystemExit(f"--trace-cmd: {l} ({a:04X}) is not inside the file as loaded at $0100")
+        b0, b1 = img[a - 0x100], img[a - 0x100 + 1]
+        cond = f"[cap::byte {a}] == {b0} && [cap::byte {a + 1}] == {b1}"
+        bps.append(f'debug set_bp {a} {{{cond}}} {{tcsay [format "{l} SP=%04X AF=%04X BC=%04X DE=%04X HL=%04X" '
+                   '[reg sp] [reg af] [reg bc] [reg de] [reg hl]]}')
+    return "\n".join([say] + bps)
 
 
 def trace_tcl(out):
@@ -266,7 +289,8 @@ def build(steps, out, dsk, clock=False, dskb=None):
         DC.tcl_prelude(own=[(TRACE["r_base"], TRACE["RESEND"], "our MSXDOS.SYS's resident part, variables, texts, FCB (--subject)")]
                        + ([(TRACE["RESEND"], TRACE["RESEND"] + 0x80, "below every floor: painted by our measuring build (STKPAINT)")]
                           if "r_fend" in TRACE else []))
-        if TRACE else DC.tcl_prelude(), trace_tcl(out), calls_tcl(out),
+        if TRACE else DC.tcl_prelude(own=[(0x100, 0x100 + len(TRACE_CMD[1]), "our COMMAND.COM as loaded (--trace-cmd)")])
+        if TRACE_CMD else DC.tcl_prelude(), trace_tcl(out), trace_cmd_tcl(out), calls_tcl(out),
         f"proc shot {{tag}} {{ set f [open {{{out}}} a]; puts $f \"STEP $tag T [format %.1f [machine_info time]] SCREEN [cap::screen]\"; close $f }}",
         "set ::acts [list " + " ".join("[list %s %s]" % ("{" + a + "}", w) for a, w in acts) + "]",
         "set ::i -1; set ::last {}; set ::same 0; set ::waited 0; set ::final 0",
@@ -372,6 +396,13 @@ def main():
         i = args.index("--trace")
         TRACE = {l.split()[0]: int(l.split()[2].rstrip("H"), 16) for l in open(args[i + 1])
                  if " EQU " in l.replace("\t", " ")}
+        del args[i:i + 2]
+    global TRACE_CMD
+    if "--trace-cmd" in args:                      # breakpoints on our own COMMAND.COM's labels (SYM: build/command.sym)
+        i = args.index("--trace-cmd")
+        sym = args[i + 1]
+        TRACE_CMD = ({l.split()[0]: int(l.split()[2].rstrip("H"), 16) for l in open(sym) if " EQU " in l.replace("\t", " ")},
+                     open(os.path.join(os.path.dirname(sym), "COMMAND.COM"), "rb").read())
         del args[i:i + 2]
     if "--keep-blank" in args:                     # copy the image a D:blank / FORMAT step wrote to PATH (one machine)
         i = args.index("--keep-blank")

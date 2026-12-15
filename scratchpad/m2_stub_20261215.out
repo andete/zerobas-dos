@@ -1,0 +1,76 @@
+######## stub
+   ===== CF
+   CL t=9.6515 F37D C=0F DE=C0AB
+   CL t=9.9904 F37D C=1A DE=0100
+   CL t=9.9911 F37D C=27 DE=C0AB
+   CL t=10.6136 0005 C=09 DE=010F
+   CL t=23.7531 0005 C=09 DE=010F
+   CL t=36.9524 0005 C=09 DE=010F
+   CL t=50.1524 0005 C=09 DE=010F
+   -- step 0: 'W:40'  (t=58.0 s)
+      |  MSX-DOS version 1.03
+      |  Copyright 1984 by Microsoft
+   4    |  zerobas-dos COMMAND.COM stub
+   -- step 1: 'K:x'  (t=58.3 s)
+      |  MSX-DOS version 1.03
+      |  Copyright 1984 by Microsoft
+   4    |  zerobas-dos COMMAND.COM stub
+   -- step 2: 'W:5'  (t=63.3 s)
+      |  MSX-DOS version 1.03
+      |  Copyright 1984 by Microsoft
+   4    |  zerobas-dos COMMAND.COM stub
+   CL t=63.3110 0005 C=09 DE=010F
+   CL t=76.4336 0005 C=09 DE=010F
+   CL t=89.5395 0005 C=09 DE=010F
+   CL t=102.6571 0005 C=09 DE=010F
+   CL t=115.7729 0005 C=09 DE=010F
+   -- step 2: 'W:5' TIMEOUT  (t=123.6 s)
+   8    |  zerobas-dos COMMAND.COM stub
+######## stubsp
+   ===== CF
+   CL t=9.6515 F37D C=0F DE=C0AB
+   CL t=9.9904 F37D C=1A DE=0100
+   CL t=9.9911 F37D C=27 DE=C0AB
+   CL t=10.6137 0005 C=09 DE=0112
+   CL t=10.6935 0005 C=01 DE=0139
+   CL t=14.0873 0005 C=01 DE=0139
+   -- step 0: 'W:40'  (t=58.0 s)
+      |  MSX-DOS version 1.03
+      |  Copyright 1984 by Microsoft
+      |  zerobas-dos COMMAND.COM stub,
+      |   own SP
+      |  .
+   CL t=58.0939 0005 C=01 DE=0139
+   -- step 1: 'K:x'  (t=58.3 s)
+      |  MSX-DOS version 1.03
+      |  Copyright 1984 by Microsoft
+      |  zerobas-dos COMMAND.COM stub,
+      |   own SP
+      |  x.
+   -- step 2: 'W:5'  (t=63.3 s)
+      |  MSX-DOS version 1.03
+      |  Copyright 1984 by Microsoft
+      |  zerobas-dos COMMAND.COM stub,
+      |   own SP
+      |  x.
+   -- step 2: 'W:5' TIMEOUT  (t=123.6 s)
+      |  MSX-DOS version 1.03
+      |  Copyright 1984 by Microsoft
+      |  zerobas-dos COMMAND.COM stub,
+      |   own SP
+      |  x.
+######## stub, --trace-cmd loop
+   ===== CF
+   -- step 0: 'W:40'  (t=58.0 s)
+   -- step 1: 'K:x'  (t=58.3 s)
+   -- step 2: 'W:5'  (t=63.3 s)
+   -- step 2: 'W:5' TIMEOUT  (t=123.6 s)
+######## stubsp, --trace-cmd loop
+   ===== CF
+   TC t=10.6935 loop SP=C000 AF=2462 BC=C909 DE=0139 HL=C924
+   TC t=14.0873 loop SP=C000 AF=0D02 BC=4501 DE=0139 HL=450D
+   -- step 0: 'W:40'  (t=58.0 s)
+   TC t=58.0939 loop SP=C000 AF=7802 BC=4501 DE=0139 HL=4578
+   -- step 1: 'K:x'  (t=58.3 s)
+   -- step 2: 'W:5'  (t=63.3 s)
+   -- step 2: 'W:5' TIMEOUT  (t=123.6 s)

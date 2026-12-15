@@ -92,7 +92,9 @@ have lasting value"):
   before it, how many listing rows (DIR, TYPE, a program's stream of one repeated character such as PROGENV 7's dots)
   came out before it took effect, and "^C" printed
   over the start of a row after a carriage return (session_ctrl on the HBD-F1, under ours). Run our files against the
-  recorded answers with [subject.sh](../probes/dos/runs/subject.sh) (`SUBJECT_REV=<commit>` judges that commit's
+  recorded answers with [subject.sh](../probes/dos/runs/subject.sh) (`SUBJECT_FILES=COMMAND.COM` swaps our COMMAND.COM
+  alone, M2, `"MSXDOS.SYS COMMAND.COM"` both; session_probe's `--trace-cmd build/command.sym` traces our COMMAND.COM's
+  labels; `SUBJECT_REV=<commit>` judges that commit's
   MSXDOS.SYS instead: a difference that comes and goes with the build, not with the code's meaning, is timing). Its controls
   ([test_comparator.py](../tools/test_comparator.py), in `make check`) mutate a recorded answer: presentation changes
   must agree, information and effect changes must differ.
