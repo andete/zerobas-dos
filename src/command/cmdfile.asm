@@ -5,7 +5,10 @@
 ; The names come parsed in the default FCBs: $005C the first parameter, $006C the second (program-environment.md).
 
 ; ---- TYPE: the file's bytes up to a Ctrl-Z or its end ---------------------------------------------------------------
-type:   call opensrc
+type:   ld de,dta               ; the DMA first, then FOPEN and the reads (Microsoft's calls: cmd_copy's TYPE)
+        ld c,F_SETDTA
+        call BDOS
+        call opensrc
         jp z,nofile
 typ1:   call rdblk              ; HL bytes at dta, Z at the end
         ret z
@@ -47,11 +50,8 @@ opensrc:
         inc a                   ; NZ
         ret
 
-; rdblk: up to 128 bytes of srcfcb into dta; HL = how many, Z if none
-rdblk:  ld de,dta
-        ld c,F_SETDTA
-        call BDOS
-        ld de,srcfcb
+; rdblk: up to 128 bytes of srcfcb into the DMA (dta); HL = how many, Z if none
+rdblk:  ld de,srcfcb
         ld hl,128
         ld c,F_RDBLK
         call BDOS

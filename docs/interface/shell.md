@@ -108,6 +108,33 @@ DIR's layout follows the screen width ([DIR.md](../command/DIR.md)); that it fol
   write `$D619`-`$D6D4` except as its own batch state (whether Microsoft's MSXDOS.SYS itself uses them is not
   measured `[A]`), and expects the reload at `$0100` `[M regshell]`.
 
+### Around a command line: what COMMAND.COM prints and calls `[M [m2_shellcalls_20261215.out](../../scratchpad/m2_shellcalls_20261215.out)]`
+
+Microsoft's COMMAND.COM on the CF-3300, each `$0005` call with the characters the console printed between them
+(the BIOS's CHPUT entry, with the cursor before each control character); the same calls in every recorded script on
+the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-12-15):
+
+1. **After BUFIN** returns (it echoes the CR): CONOUT LF.
+2. **Before an internal command:** STROUT of `ESC x5` CR -- the cursor off while the command runs.
+3. **A command's last line has no CR LF:** `File not found` ends at the cursor; the next prompt ends it.
+4. **The prompt:** SELDSK with E = FFh (no drive: none is selected; that SELDSK answers the number of drives in A, which
+   would be what Microsoft's asks it for, is not yet checked `[A]`), then CR LF **always**, CURDRV, the drive letter and `>`, BUFIN. So a command that prints nothing
+   (ERASE, REN, a program with no output) leaves **one empty row** before the next prompt: after `ERASE T2.TXT` on
+   row 12 the next `A>` is on row 14. The same after the cold start's date prompt: CR LF after its BUFIN, then the
+   prompt's own -- an empty row between `Enter new date:` and the first `A>`.
+5. **`B:` alone:** SELDSK with E = 1 and nothing more (no LOGIN), then the prompt's SELDSK FFh. How an invalid drive
+   is refused is not yet measured `[A]` (with the drive count from the prompt's SELDSK, presumably).
+6. **A program** (`FN0`): SETDTA, SFIRST, FOPEN, then STROUT of `ESC y5` CR -- the cursor on again -- then SETDTA to
+   `$0100`, **one** random block read (27h), SETDTA `$0080`, and the program runs.
+7. **DIR** sets the DMA again before every SNEXT, and calls SNEXT only for a name with wildcards; DIR /W prints each
+   entry after the SNEXT that finds the next one (16 characters for the left one, 12 and CR LF for the right one).
+8. **TYPE** sets the DMA, then FOPEN (with no name too: it fails, `File not found`), then reads.
+
+Our screens can not show item 4's empty rows: the screen reader keeps no empty row
+([absbuf_probe.py](../../probes/dos/absbuf_probe.py) `screen_text`), so neither the references nor the comparator have
+seen one. Ours printed CR LF only when the cursor was not at a row's start, and its messages ended with CR LF: the
+same rows, without the empty ones.
+
 ## Open
 
 - The batch block's layout beyond the FCB; `$D61A` = 00h during a batch file (that run's keys were mistimed) `[A]`.

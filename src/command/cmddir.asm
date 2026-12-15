@@ -65,7 +65,10 @@ dl1:    call BDOS
         ld hl,(dcount)
         inc hl
         ld (dcount),hl
-dl2:    ld de,dirfcb
+dl2:    ld de,dta               ; the DMA set again before every SNEXT, as Microsoft's (its calls: cmd_copy's DIR)
+        ld c,F_SETDTA
+        call BDOS
+        ld de,dirfcb
         ld c,F_SNEXT
         jr dl1
 dl3:    ld hl,(dcount)

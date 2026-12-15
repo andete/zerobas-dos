@@ -11,6 +11,11 @@ exactness levels of docs/spec-plan.md, not by equal screens.
                   shown, our programs' output, BASIC's screen, the current drive in the prompt
     presentation  free: wording (through the catalogue), layout, line splits, wrapping, DIR's time column, how much
                   scrollback a screen holds
+    calls         exact in order (2026-12-15, Joost: "calls in references"): per command line -- the calls into $0005
+                  from one BUFIN to the next -- the same functions in the same order, SELDSK's drive too; console
+                  output (02h, 09h) counts as one run, however many calls; CONST polls (0Bh) are left out; DE not compared
+                  (each side's own addresses); a command line with Ctrl-C / Ctrl-S / CTRL+STOP not judged (timing).
+                  Only answers that record calls ("calls", session_probe.py) are judged
 
 Snapshot steps (K: W: D: B:, which wait a set time) are judged together with the marker step (T: P: Q: S: U:)
 that ends them: what a snapshot caught is timing. In a group that types Ctrl-C or Ctrl-S, how far a listing (DIR's
@@ -229,6 +234,55 @@ def same_file(x, y):
     return x[:3] == y[:3] and x[4:] == y[4:] and abs(secs(x[3]) - secs(y[3])) <= STAMP_SLACK
 
 
+CALL_OUT = {"02", "09"}       # console output: one STROUT or several CONOUTs is presentation (the screens judge it)
+CALL_POLL = {"0B"}            # CONST polls: whether and how many is timing -- left out
+
+
+def call_segments(ans):
+    """the answer's calls ("calls", per step) cut at each BUFIN (0Ah): per command line the steps its calls fall in
+    (named by the last: a step that only types keys records none) and
+    its calls, console output runs as 'out' (their counts not kept), CONST polls left out, other repeats kept"""
+    segs, cur, first = [], [], 0
+    for i, toks in enumerate(ans.get("calls", [])):
+        for t in toks:
+            name, _, n = t.partition("*")
+            for _ in range(int(n or 1)):
+                if name == "0A":
+                    segs.append((first, i, cur))
+                    cur, first = [], i
+                    continue
+                if name in CALL_POLL:
+                    continue
+                k = "out" if name in CALL_OUT else name
+                if k == "out" and cur and cur[-1] == k:
+                    continue
+                cur.append(k)
+    segs.append((first, len(ans.get("calls", [])) - 1, cur))
+    return segs
+
+
+def calls_diffs(ref, sub):
+    """the calls into $0005, command line by command line: the same functions in the same order (DE not compared:
+    addresses are each program's own; SELDSK's drive is). A command line during which Ctrl-C / Ctrl-S was typed or
+    CTRL+STOP pressed is not judged: how far it got is timing. Answers recorded before calls were: nothing to judge"""
+    if "calls" not in ref or "calls" not in sub:
+        return []
+    rs, ss = call_segments(ref), call_segments(sub)
+    steps = ref["steps"]
+    if len(rs) != len(ss):
+        return [("calls", "command lines", f"{len(ss)} BUFIN calls against {len(rs)}")]
+    out = []
+    for (a, b, rc), (_, _, sc) in zip(rs, ss):
+        if any(ctrl_key(steps[j]["step"]) or steps[j]["step"] == "X:stop" for j in range(a, min(b, len(steps) - 1) + 1)):
+            continue
+        if rc != sc:
+            k = next((j for j in range(min(len(rc), len(sc))) if rc[j] != sc[j]), min(len(rc), len(sc)))
+            out.append(("calls", f"step {min(b, len(steps) - 1)} {steps[min(b, len(steps) - 1)]['step']!r}",
+                        f"after {' '.join(rc[max(0, k - 4):k]) or '(start)'}: reference {' '.join(rc[k:k + 6]) or '(end)'}"
+                        f" / subject {' '.join(sc[k:k + 6]) or '(end)'}"))
+    return out
+
+
 def compare(ref, sub, machine, wording=None):
     """the differences between a reference answer and a subject's, as (level, where, what)"""
     diffs = []
@@ -261,7 +315,7 @@ def compare(ref, sub, machine, wording=None):
         for name in sorted(set(ra) | set(sa)):
             if not same_file(ra.get(name), sa.get(name)):
                 diffs.append(("effect", label, f"{name}: reference {ra.get(name)} / subject {sa.get(name)}"))
-    return diffs
+    return diffs + calls_diffs(ref, sub)
 
 
 def main():

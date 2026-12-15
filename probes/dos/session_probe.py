@@ -25,7 +25,9 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 --trace-cmd SYM breakpoints on labels of OUR COMMAND.COM (SYM: build/command.sym, the file beside it), all of them or
               those in ZB_TRACE_CMD: SP and the registers, lines "TC ..."; only while the label's bytes are the file's
 ZB_CALLS=1 (environment) every call into $0005 / $F37D, with either MSXDOS.SYS: the caller's C, DE and the time --
-              lines "CL ..." (the interface crossing only)
+              lines "CL ..." (the interface crossing only); always recorded into answers (ZB_NOCALLS=1: not)
+ZB_CHPUT=1   (environment) also every character printed through the BIOS's CHPUT entry $00A2, with the cursor
+              (CSRY $F3DC, CSRX $F3DD) before it: "CL ... CHPUT A=xx Y=n X=n"
 --keep-blank PATH keeps the image a D:blank step's FORMAT wrote (e.g. to boot a stand-in from a disk a ROM formatted)
   X:stop      press CTRL+STOP for 0.2 s through the keyboard matrix (row 6 bit 1, row 7 bit 4; MSX TDB): the BIOS's
               break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
@@ -60,6 +62,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(REPO, "probes", "lib"))
 sys.path.insert(0, HERE)
 import omsx_preflight  # noqa: E402
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import compare_recorded as CR  # noqa: E402
 import probe_tmp  # noqa: E402
 import dos_capture as DC  # noqa: E402
 from disk_probe_bdos import fat12_add  # noqa: E402
@@ -234,13 +238,18 @@ def trace_tcl(out):
 def calls_tcl(out):
     """ZB_CALLS=1: every call into $0005 and $F37D, whoever's MSXDOS.SYS runs -- the interface crossing only: the
     caller's C and DE and the time, never a PC or a byte of the callee ($0005 only while page 0 is RAM)"""
-    if not os.environ.get("ZB_CALLS"):
+    if os.environ.get("ZB_NOCALLS"):              # always on: every answer records its $0005 calls (answer())
         return ""
     say = (f"proc clsay {{m}} {{ set f [open {{{out}}} a]; puts $f [format \"CL t=%.4f %s\" [machine_info time] $m]; "
            "close $f }")
     c = '[format "C=%02X DE=%04X" [expr {[reg bc] & 255}] [reg de]]'
-    return "\n".join([say, f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
-                      f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}'])
+    lines = [say, f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
+             f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}']
+    if os.environ.get("ZB_CHPUT"):                # every character the console prints, at the BIOS's published CHPUT
+        lines.append('debug set_bp 0x00A2 {[get_selected_slot 0] ne [get_selected_slot 3]} '   # entry ($00A2, MSX2 TH):
+                     '{clsay [format "CHPUT A=%02X Y=%d X=%d" [expr {[reg af] >> 8}] [cap::byte 0xF3DC] '
+                     '[cap::byte 0xF3DD]]}')            # the character, and the cursor (CSRY / CSRX) before it
+    return "\n".join(lines)
 
 
 def build(steps, out, dsk, clock=False, dskb=None):
@@ -337,19 +346,50 @@ def build(steps, out, dsk, clock=False, dskb=None):
         "after time 900 exit", ""])
 
 
+def call_token(line):
+    """a CL line at $0005 as a token: the function, and for SELDSK (0Eh) the drive E too; None for others"""
+    f = line.split()
+    if len(f) < 5 or f[2] != "0005":
+        return None
+    c, de = f[3][2:], f[4][3:]
+    return f"{c}:{de[2:]}" if c == "0E" else c
+
+
+def rle(tokens):
+    """consecutive equal tokens as 'T*n'"""
+    out = []
+    for t in tokens:
+        if out and out[-1][0] == t:
+            out[-1][1] += 1
+        else:
+            out.append([t, 1])
+    return [t if n == 1 else f"{t}*{n}" for t, n in out]
+
+
 def answer(key, steps, out, dc, blank_entries, disk0=None):
     """one machine's recorded answer: per step its text and whole screen, then the disk afterwards (and before boot:
-    disk0, names and sizes)"""
+    disk0, names and sizes); "calls": per step, the calls into $0005 made since the step before it was shot (the
+    function; SELDSK's drive too), consecutive equal ones as 'T*n' -- the interface crossing only (calls_tcl)"""
     rec = {"machine": MACHINES[key][1], "steps": [], "disk": [
         {"name": e["name"], "size": e["size"], "date": e["date"], "time": e["time"], "attr": e["attr"],
          "sha256": e["sha256"]} for e in dc["entries"]]}
+    calls, pending = [], []
     for l in open(out).read().splitlines() if os.path.exists(out) else []:
+        if l.startswith("CL "):
+            t = call_token(l)
+            if t is not None:
+                pending.append(t)
+            continue
         if l.startswith("STEP"):
+            calls.append(rle(pending))
+            pending = []
             head = l.split(" SCREEN ", 1)[0].split()
             rows = screen_text(l.split(" SCREEN ", 1)[1])
             while rows and not rows[-1].strip():
                 rows.pop()
             rec["steps"].append({"step": steps[int(head[1])], "timeout": "TIMEOUT" in head, "screen": rows})
+    if not os.environ.get("ZB_NOCALLS"):
+        rec["calls"] = calls
     if blank_entries is not None:
         rec["blank"] = blank_entries
     if disk0 is not None:
@@ -412,7 +452,7 @@ def main():
         i = args.index("--keep-blank")
         keep_blank = args[i + 1]
         del args[i:i + 2]
-    for m in ("--record", "--verify"):
+    for m in ("--record", "--verify", "--record-calls"):
         if m in args:
             i = args.index(m)
             mode, rfile = m[2:], args[i + 1]
@@ -440,7 +480,7 @@ def main():
         recorded = json.load(open(rfile)) if os.path.exists(rfile) else {"format": 1, "script": script_lines,
                                                                           "machines": {}}
         if recorded["script"] != script_lines:
-            if mode == "verify":
+            if mode in ("verify", "record-calls"):
                 raise SystemExit(f"{rfile} was recorded from another script: record it again on purpose")
             recorded = {"format": 1, "script": script_lines, "machines": {}}   # the script changed: start over
     bad = 0
@@ -548,9 +588,20 @@ def main():
             if mode == "record":
                 recorded["machines"][key] = got
                 print(f"-- recorded into {rfile}")
+            elif mode == "record-calls":           # the calls only, into a recorded answer whose screens stay
+                want = recorded["machines"].get(key)
+                if want is None or len(want["steps"]) != len(got["steps"]):
+                    print(f"-- calls of {key} NOT recorded: no answer, or another number of steps")
+                    bad += 1
+                else:
+                    want["calls"] = got["calls"]
+                    print(f"-- calls recorded into {rfile}")
             else:
                 want = recorded["machines"].get(key)
                 diff = "NOT RECORDED" if want is None else first_difference(want, got)
+                if diff is None and "calls" in want:   # the calls judged as the comparator does (per command)
+                    cd = CR.calls_diffs(want, got)
+                    diff = f"calls: {cd[0][1]}: {cd[0][2]}" if cd else None
                 print(f"-- verify {key}: " + ("AGREE" if diff is None else f"DIFFERS: {diff}"))
                 bad += diff is not None
         if "D:blank" in steps:
@@ -571,7 +622,7 @@ def main():
                     pb = DC.bpb(blank)
                     print("   bpb " + " ".join(f"{k}={v}" for k, v in pb.items() if not k.endswith("_off")))
                     print(f"   fat[0:3] = {blank[pb['fat_off']:pb['fat_off'] + 3].hex()}")
-    if mode == "record":
+    if mode in ("record", "record-calls"):
         os.makedirs(os.path.dirname(os.path.abspath(rfile)), exist_ok=True)
         with open(rfile, "w") as fh:
             json.dump(recorded, fh, indent=1, sort_keys=True)

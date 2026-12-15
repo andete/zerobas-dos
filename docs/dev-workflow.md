@@ -67,6 +67,13 @@ have lasting value"):
   the harness, so its answers repeat; first set: 19 scripts x 3 machines, every one AGREE on verify
   ([recorded_verify_20261213.out](../scratchpad/recorded_verify_20261213.out) for the CF-3300 and the VG-8020 + HBD-F1,
   [recorded_verify_m2_20261213.out](../scratchpad/recorded_verify_m2_20261213.out) for the NMS 8250 after the clock fix).
+- **The calls, too (2026-12-15).** Every answer also records, per step, the calls into `$0005` (the function; SELDSK's
+  drive too) -- the interface between COMMAND.COM or a program and MSXDOS.SYS, the crossing only. They were added to
+  the existing references without touching their screens (`recorded.sh record-calls`: Microsoft's run again, its calls
+  stored if its steps are the same in number). The comparator judges them per command line (BUFIN to BUFIN): the same
+  functions in the same order, console output as one run, CONST polls left out (timing); a Ctrl-C line is not judged. The audit
+  ([code-audit.md](code-audit.md)) had found behaviour that was measured but checked by nothing, because no screen
+  shows it; the calls check it in every script from now on. `ZB_NOCALLS=1` turns the recording off.
 - **What earns a place.** A script tests behaviour that stays true -- a command's effect, the error class and the keys
   it takes, an edge case -- and waits on markers (`P:`, `U:`), never on time. Exploratory runs stay in
   `scratchpad/` as evidence; they are not tests.

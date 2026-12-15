@@ -65,6 +65,24 @@ def disk_map(ans, fn):
     return sub, json.dumps(sub["disk"]) != before
 
 
+def calls_map(ans, fn, steps=None):
+    """the answer's recorded calls, each step's list through fn (only the given steps, when named)"""
+    sub = copy.deepcopy(ans)
+    before = json.dumps(sub.get("calls"))
+    sub["calls"] = [fn(list(c)) if steps is None or i in steps else c for i, c in enumerate(sub.get("calls", []))]
+    return sub, json.dumps(sub["calls"]) != before
+
+
+def first_only(old, new):
+    """the first token equal to old replaced by new (None: removed)"""
+    def fn(toks):
+        if old in toks:
+            k = toks.index(old)
+            toks[k:k + 1] = [] if new is None else new
+        return toks
+    return fn
+
+
 def free_plus(n):
     return lambda rows: [re.sub(r"(\d+)( bytes free)", lambda m: str(int(m.group(1)) + n) + m.group(2), r) for r in rows]
 
@@ -256,6 +274,11 @@ def case_cases():
     yield "D14 a file's time stamp 10 s later", disk_map(REF, lambda e: dict(e, time=e["time"] + 5) if e["name"] == "C2.TXT" else e), None, False
     yield "A16 MSXDOS.SYS's size and date in a DIR listing changed (the file under test, cmd_dir)", dir_row("MSXDOS", "SYS"), None, True, DIRREC
     yield "D15 COMMAND.COM's row in a DIR listing renamed (cmd_dir)", dir_row("COMMAND", "COX"), None, False, DIRREC
+    yield "A17 a STROUT done as 20 CONOUTs (console output is one run)", calls_map(REF, first_only("09", ["02*20"])), None, True
+    yield "A18 CONST polled 3 times more (timing)", calls_map(REF, first_only("1A", ["0B*3", "1A"])), None, True
+    yield "D16 a SETDTA left out before a search (another call sequence)", calls_map(REF, first_only("1A", None), {1}), None, False
+    yield "D17 SELDSK with another drive (E = 00h, not FFh)", calls_map(REF, first_only("0E:FF", ["0E:00"]), {1}), None, False
+    yield "D18 one more FOPEN in a command line", calls_map(REF, first_only("16", ["0F", "16"]), {1}), None, False
     yield "D8 a smaller MSXDOS.SYS and DIR's free bytes 2048 higher", both(
         disk_map(REF, lambda e: dict(e, size=e["size"] - 1024) if e["name"] == "MSXDOS.SYS" else e)[0], free_plus(2048)), None, False
 
