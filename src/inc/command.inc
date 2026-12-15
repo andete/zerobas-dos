@@ -39,11 +39,17 @@ F_STROUT equ 09h
 F_BUFIN  equ 0Ah
 F_SELDSK equ 0Eh
 F_FOPEN  equ 0Fh
+F_FCLOSE equ 10h
 F_SFIRST equ 11h
 F_SNEXT  equ 12h
+F_FDEL   equ 13h
 F_RDSEQ  equ 14h
+F_FMAKE  equ 16h
+F_FREN   equ 17h
 F_LOGIN  equ 18h
 F_CURDRV equ 19h
 F_SETDTA equ 1Ah
 F_ALLOC  equ 1Bh
+F_WRBLK  equ 26h
+F_RDBLK  equ 27h
 F_GDATE  equ 2Ah

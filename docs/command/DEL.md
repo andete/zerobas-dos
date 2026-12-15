@@ -30,3 +30,4 @@ SPDX-License-Identifier: BSD-2-Clause
 ## Open
 
 - Retry and Ignore on a write-protected disk for DEL `[A]`.
+- Whether `y` / `n` in lower case answer the question (our COMMAND.COM takes them) `[A]`.

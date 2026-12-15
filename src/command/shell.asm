@@ -102,7 +102,7 @@ docmd:  ld hl,linebuf+2
 doint:  ld hl,cmdtab            ; an internal command?
 int1:   ld a,(hl)
         or a
-        jr z,extern
+        jp z,extern
         ld de,cmdword
         push hl
 int2:   ld a,(de)
@@ -132,6 +132,18 @@ int4:   inc hl                  ; the address after the 0
 ; the internal commands: name, 0, routine (one module each; the rest come in later slices, build-design 5.1)
 cmdtab: db "DIR",0
         dw dir
+        db "TYPE",0
+        dw type
+        db "DEL",0
+        dw del
+        db "ERASE",0
+        dw del
+        db "REN",0
+        dw ren
+        db "RENAME",0
+        dw ren
+        db "COPY",0
+        dw copy
         db 0
 
 ; chdrive: "X:" alone selects drive X if it exists (LOGIN's vector), else Bad command
@@ -221,6 +233,7 @@ badcmd: ld de,t_badcmd
 
         include "cmdparse.asm"
         include "cmddir.asm"
+        include "cmdfile.asm"
         include "cmddate.asm"
         include "cmdutil.asm"
 
@@ -241,7 +254,9 @@ linebuf equ VARBASE             ; BUFIN: maximum, count, 127 characters and our 
 cmdfcb  equ linebuf+130         ; the FCB a .COM is loaded with
 dirfcb  equ cmdfcb+40           ; DIR's search FCB
 dta     equ dirfcb+40           ; DIR's DMA: SFIRST / SNEXT put the drive byte and the 32-byte entry there
-cmdword equ dta+128             ; the command's name, upper-cased, 0-ended
+srcfcb  equ dta+128             ; TYPE, DEL, REN, COPY: the source FCB (37 bytes)
+dstfcb  equ srcfcb+40           ; COPY: the target FCB
+cmdword equ dstfcb+40           ; the command's name, upper-cased, 0-ended
 cmdpos  equ cmdword+14          ; where the name starts in linebuf
 tailpos equ cmdpos+2            ; where its tail starts
 num32   equ tailpos+2           ; a 32-bit number to print
