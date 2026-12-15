@@ -14,7 +14,8 @@ exactness levels of docs/spec-plan.md, not by equal screens.
 
 Snapshot steps (K: W: D: B:, which wait a set time) are judged together with the marker step (T: P: Q: S: U:)
 that ends them: what a snapshot caught is timing. In a group that types Ctrl-C or Ctrl-S, how far a listing (DIR's
-rows, a file's lines) got before the key took is timing too; the rest of the group (BREAK, the prompt, DIR's count)
+rows, a file's lines) got before the key took is timing too, there and in the group just before it (a U: step that
+waits for the listing to start, then the key: session_ctrl); the rest of the group (BREAK, the prompt, DIR's count)
 is not. A screen's last row caught while it was still being printed (the next screen continues it) is dropped, and that step
 is judged together with the next: which side of the step boundary the message fell on is timing.
 A group's items are what its last screen shows after the longest run of the previous group's last items, so a
@@ -204,7 +205,8 @@ def compare(ref, sub, machine, wording=None):
         if skip:
             skip = False
             continue
-        if ctl:                             # how far a listing got before Ctrl-C / Ctrl-S took: timing
+        if ctl or (g + 1 < len(rs) and rs[g + 1][4]):   # how far a listing got before Ctrl-C / Ctrl-S took: timing,
+                                                        # in that group and in the one before it (a U: picture)
             a = [x for x in a if x[0] not in LISTING]
             b = [x for x in b if x[0] not in LISTING]
         if not same(a, b) and (ca or cb) and g + 1 < min(len(rs), len(ss)) and same(a + rs[g + 1][2], b + ss[g + 1][2]):

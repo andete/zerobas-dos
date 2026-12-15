@@ -309,6 +309,17 @@ DE = `$DC80`; COMMAND.COM is entered at `$0100` with BC = HL = `$1980`, SP = `$D
 Whether `$50A9`, FOPEN and RDBLK are called again is not in the record (the probe does not watch them) `[M
 [handover_20261214.out](../../scratchpad/handover_20261214.out)]` `[A]`.
 
+**`$50A9` at every warm boot.** Microsoft's warm boot calls `$F368`, then `$50A9` directly with HL = `$D606` (the
+registers otherwise whatever the program or the error left: DE = `$0080` / `$0009`, BC = `$001A` / `$0101`), then
+`$F36B`, before COMMAND.COM's first BDOS call -- after a program's RET and after a disk error's Abort alike (NMS 8250,
+booted from a write-protected disk, three runs) `[M [m1_wp_20261215.out](../../scratchpad/m1_wp_20261215.out)]`.
+The same three calls are what function FFh makes (above). With them in our warm boot, cmd_open_wp agrees on the four
+references; without them COPY's second question (after I, then A) was missing. **The second question is raised
+inside `$50A9`**: traced under ours, the disk-error handler is called again (C = 01h, a write) while the warm boot's
+`$50A9` runs, so `$50A9` writes back what the ROM still holds for the disk -- the sector the Ignore left unwritten --
+and a write-protected disk refuses it again `[M [m1_wp_20261215.out](../../scratchpad/m1_wp_20261215.out)]` `[A]` (the
+ROM's buffers are not examined).
+
 **On the sources of the entry names.** DSKIO (`$4010`), DSKCHG (`$4013`), GETDPB (`$4016`), CHOICE (`$4019`) and DSKFMT
 (`$401C`) are named here, as in zerobas, after "MSX2 TH, disk ROM interface"; the public English translation of the
 Handbook (chapters 2-5, appendices 1-6, checked 2026-12-14) does not contain that table, so the source is to be

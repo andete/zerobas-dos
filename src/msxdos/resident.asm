@@ -436,8 +436,9 @@ r_wboot:
         ld (1),hl
         ld hl,r_base
         ld (6),hl
-        call RAMP1
         call sdma
+        ld hl,r_base            ; $50A9 as Microsoft's warm boot calls it, at every warm boot (m1_wp_20261215.out):
+        call w50a9              ; without it a write-protect error's dirty sector is not retried (cmd_open_wp)
         ld hl,(CK_LEN)
         ld a,h
         or l
@@ -463,7 +464,6 @@ wb_sum: ld a,(hl)
         sbc hl,de
         jr nz,r_load
         ld hl,(CK_START)        ; passing: HL = the start, DE = the sum, BC = 0 (the loop's end), AF = $0042, SP = $DC00
-        ld ix,(r_dpbb)
         ld iy,FCBBUF            ; (Microsoft's: $DA40, its FCB copy; ours is the reload's FCB)
         sub a                   ; AF = $0042: A = 0, Z and N set
         ei                      ; SP = $DC00: set at r_wboot, every push since popped
@@ -514,6 +514,12 @@ ld_ask: ld hl,reltxt
 sdma:   ld de,DEFDMA            ; the DMA back to $0080
 sdm1:   ld c,1Ah
         jp r_disp
+
+w50a9:  ld de,RAMP1             ; $F368, RET to $50A9 (HL = $D606), RET to $F36B, RET to the caller: page 1 RAM,
+        push de                 ; IX = drive B's DPB (rom-surface.md), which COMMAND.COM gets at the warm entry
+        ld de,R50A9
+        push de
+        jp ROMP1
 
 ; ---- the disk-error handler (the ROM reaches it through $F323, r_dskv) ----
 ; dskerr: the ROM calls it on a disk error (rom-surface.md), every page RAM, interrupts off, on our stack, in the
@@ -628,7 +634,6 @@ cf_hl   equ VARS+13
 cf_slot equ VARS+15
 cf_pg   equ VARS+16
 dpba    equ VARS+17
-r_dpbb  equ VARS+19
 cf_jp   equ VARS+21             ; JP nn, the JP written at the start
     if defined FCBX
 FCBBUF  equ 0DB30h              ; m1_fcbexp.sh only

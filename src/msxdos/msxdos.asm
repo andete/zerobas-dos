@@ -59,8 +59,7 @@ start:  di                      ; (session_probe --trace: a label here)
         jr c,nomem              ; it reaches into our part
         ld hl,r_base
         ld de,RESEND
-        call R50A9              ; IX = drive B's DPB
-        ld (r_dpbb),ix
+        call R50A9              ; IX = drive B's DPB (the warm boot calls it again)
         ld hl,r_dskv
         ld (DISKVE),hl
         ld hl,r_brkv

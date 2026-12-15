@@ -11,6 +11,7 @@
 #   bash probes/dos/runs/stack_depth.sh [machines]      default CF HB M2 M5
 # Output as committed: scratchpad/stack_depth_20261215.out
 #                      scratchpad/stack_depth_s4_20261215.out (slice 4: the code from $D6D5, the new dispatcher)
+#                      scratchpad/stack_depth_wp_20261215.out (slice 4: $50A9 at every warm boot)
 set -u
 cd "$(dirname "$0")/../../.."
 make -s dos || exit 1

@@ -17,8 +17,8 @@ VARS     equ 0DC00h     ; our variables, $DC00-$DC5A (spare: nothing else writes
 RTBASE   equ 0DC18h     ; the disk-error handler's long texts, copied there at the start (restext.asm)
 LDFCB    equ 0DC5Bh     ; the FCB COMMAND.COM is loaded with (IY at its entry)          [shell.md, rom-surface.md]
 RESEND   equ 0DC80h     ; the end of our part, as passed to $50A9 (DE)                  [rom-surface.md]
-CODEEND  equ 0DB20h     ; the resident code must end below this: the stack grows down from SYSSTK (measured
-                        ; to $DB4A with a disk error answered Retry, stack_depth_s4_20261215.out: 42 bytes left)
+CODEEND  equ 0DB28h     ; the resident code must end below this: the stack grows down from SYSSTK (measured
+                        ; to $DB44 with $50A9 in the warm boot, stack_depth_wp_20261215.out: 28 bytes left)
 
 ; ---- the disk ROM: published RAM cells and de-facto entries (rom-surface.md) ----
 DISKVE   equ 0F323h     ; pointer to a word holding the disk-error handler's address

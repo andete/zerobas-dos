@@ -1,12 +1,12 @@
 ######## cmd_dir
 CF: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1696', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1702', None))
 HB: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1696', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1702', None))
 M2: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1696', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1702', None))
 M5: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1696', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1702', None))
 ######## cmd_type
 CF: AGREE
 HB: AGREE
@@ -91,26 +91,10 @@ M5: 7 difference(s)
    information step 26 'P:': reference ('PROMPT', 'A') / subject (nothing)
    information step 27 'T:DIR T*.*': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('BAD_COMMAND', ())
 ######## cmd_open_wp
-CF: 4 difference(s)
-   information step 8 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('PROMPT', 'A')
-   information step 10 'S:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 12 'Q:DEL T1.TXT': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('BAD_COMMAND', ())
-   information step 14 'S:': reference ('PROMPT', 'A') / subject (nothing)
-HB: 4 difference(s)
-   information step 8 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('PROMPT', 'A')
-   information step 10 'S:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 12 'Q:DEL T1.TXT': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('BAD_COMMAND', ())
-   information step 14 'S:': reference ('PROMPT', 'A') / subject (nothing)
-M2: 4 difference(s)
-   information step 8 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('PROMPT', 'A')
-   information step 10 'S:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 12 'Q:DEL T1.TXT': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('BAD_COMMAND', ())
-   information step 14 'S:': reference ('PROMPT', 'A') / subject (nothing)
-M5: 4 difference(s)
-   information step 8 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('PROMPT', 'A')
-   information step 10 'S:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 12 'Q:DEL T1.TXT': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('BAD_COMMAND', ())
-   information step 14 'S:': reference ('PROMPT', 'A') / subject (nothing)
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
 ######## cmd_reload_drive
 CF: AGREE
 HB: AGREE
@@ -130,7 +114,7 @@ M2: 2 difference(s)
    information step 27 'U:....': reference ('own-program-output', '................') / subject ('own-program-output', '....................')
 M5: 2 difference(s)
    information step 0 'T:PROGENV 1': reference ('own-program-output', '0005 1B 02 0200 02C9 016E') / subject ('own-program-output', '0005 1B 02 0200 02C9 016F')
-   information step 27 'U:....': reference ('own-program-output', '................') / subject ('own-program-output', '....................')
+   information step 27 'U:....': reference ('own-program-output', '................') / subject ('own-program-output', '...................')
 ######## cmd_datewidth
 CF: AGREE
 HB: AGREE
@@ -145,31 +129,29 @@ M5: AGREE
 CF: 10 difference(s)
    information step 8 'S:': reference ('BREAK', ()) / subject (nothing)
    information step 9 'P:': reference (nothing) / subject ('PROMPT', 'A')
-   information step 13 'S:': reference ('BREAK', ()) / subject ('own-program-output', '.......................................')
+   information step 13 'S:': reference ('BREAK', ()) / subject (nothing)
+   information step 14 'P:': reference (nothing) / subject ('own-program-output', '...............................')
    information step 16 'S:': reference ('FILES_COPIED', (('n', '1'),)) / subject (nothing)
    information step 18 'S:': reference ('PROMPT', 'A') / subject (nothing)
    information step 20 'T:COPY NUL T9.TXT': reference ('FILES_COPIED', (('n', '1'),)) / subject (nothing)
    information step 21 'T:DIR T9.TXT': reference ('FILE_NOT_FOUND', ()) / subject (nothing)
    information step 22 'T:TYPE NUL': reference ('PROMPT', 'A') / subject (nothing)
-   information step 24 'U:OF THE LONG FILE': reference ('own-file-content', 'LINE 0001 OF THE LONG FILE') / subject (nothing)
    information step 26 'S:': reference ('BREAK', ()) / subject (nothing)
 HB: 4 difference(s)
    information step 8 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
    information step 13 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
    information step 18 'S:': reference ('own-program-output', 'T') / subject ('PROMPT', 'A')
    information step 26 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
-M2: 5 difference(s)
+M2: 4 difference(s)
    information step 8 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
    information step 13 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
    information step 18 'S:': reference ('own-program-output', 'T') / subject ('PROMPT', 'A')
-   information step 24 'U:OF THE LONG FILE': reference ('own-file-content', 'LINE 0002 OF THE LONG FILE') / subject (nothing)
-   information step 26 'S:': reference ('BREAK', ()) / subject (nothing)
-M5: 5 difference(s)
+   information step 26 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+M5: 4 difference(s)
    information step 8 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
    information step 13 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
    information step 18 'S:': reference ('own-program-output', 'T') / subject ('PROMPT', 'A')
-   information step 24 'U:OF THE LONG FILE': reference ('own-file-content', 'LINE 0002 OF THE LONG FILE') / subject (nothing)
-   information step 26 'S:': reference ('BREAK', ()) / subject (nothing)
+   information step 26 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
 ######## cmd_twodrive
 M5: AGREE
 ######## session_ctrl

@@ -13,6 +13,9 @@ to, its source class, target, slot and registers. Returns into a ROM (SP two hig
 
     python3 -u probes/dos/bdosmap_probe.py [CF HB M2]
     python3 -u probes/dos/bdosmap_probe.py --com rdseq.asm --equ ROWS=1 M2     (another exerciser of ours)
+    python3 -u probes/dos/bdosmap_probe.py --com wpabort.asm --ro M2           (from a write-protected disk)
+    ... --then "COPY SECOND.DAT W1.TXT"     another AUTOEXEC.BAT line after the exerciser, recorded too
+ZB_CALLS_IN_ORDER=1 adds the calls into the ROMs and their RAM routines in order, repeats folded (m1_wp.sh).
 """
 import collections
 import os
@@ -146,6 +149,14 @@ def main():
         i = args.index("--equ")
         equ += ["--equ", args[i + 1]]
         del args[i:i + 2]
+    then = b""
+    if "--then" in args:             # another AUTOEXEC.BAT line after the exerciser (wpabort.asm COPY=2: a COPY)
+        i = args.index("--then")
+        then = args[i + 1].encode() + b"\r\n"
+        del args[i:i + 2]
+    ro = "--ro" in args              # the disk write-protected: a read-only image file (wpabort.asm)
+    if ro:
+        args.remove("--ro")
     keys = args or ["CF"]
     com_path = probe_tmp.tmp("BDOSMAP.COM")
     p = subprocess.run([PASMO] + equ + [src, com_path], cwd=HERE, capture_output=True, text=True, timeout=60)
@@ -159,8 +170,12 @@ def main():
         img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
         fat12_add(img, "BDOSMAP", "COM", com)
         fat12_add(img, "SECOND", "DAT", SECOND)
-        fat12_add(img, "AUTOEXEC", "BAT", b"BDOSMAP\r\n\x1a")
+        fat12_add(img, "AUTOEXEC", "BAT", b"BDOSMAP\r\n" + then + b"\x1a")
+        if os.path.exists(dsk):
+            os.chmod(dsk, 0o644)
         open(dsk, "wb").write(img)
+        if ro:
+            os.chmod(dsk, 0o444)                     # read-only: openMSX write-protects it
         script = probe_tmp.tmp(f"bdosmap_{key}.tcl")
         open(script, "w").write("set throttle off\n" + DC.tcl_prelude(own=[(0x0100, 0x0103, "BDOSMAP's first bytes"),
                                                                            (0xB000, 0xB001, "BDOSMAP's row cell")])
@@ -177,6 +192,9 @@ def main():
             os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
         print(f"\n===== {key}")
         lines = open(log).read().splitlines() if os.path.exists(log) else ["NO LOG"]
+        # a line written while ROW ($B000) was not readable (page 2 not RAM: cap::byte gives nothing) gets row 0
+        lines = [(lambda w: " ".join(w[:1] + ["0"] + w[1:]) if len(w) > 1 and w[0] in ("CALL", "XP", "XD", "XK", "RD", "KW")
+                  and not w[1].isdigit() else l)(l.split()) for l in lines]
         per = collections.OrderedDict()
         xk = collections.Counter()
         xo = []
@@ -214,6 +232,19 @@ def main():
             for (s, t, sl), (n, regs) in seen.items():
                 if s.endswith("-by-RET") or (s in ("kernel", "page0") and (sl != "3-0" or t == "F368")):
                     print(f"          {s}->${t}: {regs}")
+        if os.environ.get("ZB_CALLS_IN_ORDER"):     # the calls into the ROMs and their RAM routines in order, repeats
+            print("   calls in order (row, from, target, slot, registers; xN: repeated):")   # folded (wpabort.asm)
+            prev, n = None, 0
+            for l in lines + [None]:
+                if l is not None and not l.startswith("CALL "):
+                    continue
+                k = " ".join(l.split()[1:5]) if l else None
+                if k == prev:
+                    n += 1
+                    continue
+                if prev is not None:
+                    print(f"     {first}" + (f"  x{n}" if n > 1 else ""))
+                prev, n, first = k, 1, " ".join(l.split()[1:]) if l else ""
         if src != "bdosmap.asm":    # the exerciser's rows in order: moves into page 0 / MSXDOS.SYS, and ROM reads
             print("   in order (row 1 and on):")
             for l in lines:
