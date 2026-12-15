@@ -81,11 +81,14 @@ have lasting value"):
   count / free bytes, file contents, the current drive -- exact; wording, layout, wrapping, DIR's time column free.
   Our files give their own wording to the catalogue as a table mapped onto its classes
   ([src/wording.json](../src/wording.json), `--wording`). Also presentation: the banner's copyright year; DIR's free
-  bytes off by exactly the clusters the files under test take less or more; a screen caught mid-print (its last row
-  cut short and continued on the next screen: that group and the next are judged together); in a group that types a
-  control key (Ctrl-C, Ctrl-S), how many listing rows (DIR, TYPE) came out before it took effect, and "^C" printed
+  bytes off by exactly the clusters the files under test take less or more (on the disk afterwards, drive B's, or the
+  disk before boot, `disk0`, which answers recorded since 2026-12-15 carry: a script may delete those files); a screen
+  caught mid-print (its last row cut short and continued on the next screen: that group and the next are judged
+  together); in a group that types a control key (Ctrl-C, Ctrl-S) and in the group just before it, how many listing
+  rows (DIR, TYPE) came out before it took effect, and "^C" printed
   over the start of a row after a carriage return (session_ctrl on the HBD-F1, under ours). Run our files against the
-  recorded answers with [subject.sh](../probes/dos/runs/subject.sh). Its controls
+  recorded answers with [subject.sh](../probes/dos/runs/subject.sh) (`SUBJECT_REV=<commit>` judges that commit's
+  MSXDOS.SYS instead: a difference that comes and goes with the build, not with the code's meaning, is timing). Its controls
   ([test_comparator.py](../tools/test_comparator.py), in `make check`) mutate a recorded answer: presentation changes
   must agree, information and effect changes must differ.
 - **Three runs.** On commit: `make check` (seconds). On push: GitHub CI ([ci.yml](../.github/workflows/ci.yml)) runs

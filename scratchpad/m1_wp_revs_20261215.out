@@ -1,0 +1,282 @@
+######## ours, b67d17b (CF)
+TR t=10.5244 LOAD
+TR t=11.5522 BDOS C=0F DE=D62F SP=D529
+TR t=12.3253 BDOS C=2A DE=D2C4 SP=D527
+TR t=12.4063 BDOS C=0A DE=D347 SP=D525
+TR t=14.0926 BDOS C=0E DE=D3FF SP=D529
+TR t=14.0981 BDOS C=19 DE=D3FF SP=D529
+TR t=14.1046 BDOS C=0A DE=D356 SP=D527
+-- step 0: 'D:ro'  (t=18.3 s)
+   |  MSX-DOS version 1.03
+   |  zerobas-dos, BSD-2-Clause
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>.
+TR t=19.0617 BDOS C=1A DE=D403 SP=D523
+TR t=19.0624 BDOS C=11 DE=005C SP=D525
+TR t=20.5336 BDOS C=1B DE=D100 SP=D527
+TR t=20.6708 BDOS C=0E DE=D1FF SP=D529
+TR t=20.6784 BDOS C=19 DE=D1FF SP=D529
+TR t=20.6839 BDOS C=0A DE=D356 SP=D527
+-- step 1: 'T:DIR T1.TXT'  (t=21.3 s)
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    375808 bytes free
+   |  A>.
+TR t=22.6019 BDOS C=1A DE=D403 SP=D523
+TR t=22.6026 BDOS C=11 DE=005C SP=D525
+TR t=23.8242 BDOS C=0F DE=D403 SP=D525
+TR t=24.2219 BDOS C=1A DE=012D SP=D523
+TR t=24.2226 BDOS C=27 DE=D403 SP=D525
+TR t=24.7693 BDOS C=16 DE=0100 SP=D523
+-- step 2: 'Q:COPY T1.TXT W1.TXT'  (t=24.8 s)
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    375808 bytes free
+   |  A>COPY T1.TXT W1.TXT
+TR t=26.2239 DSKERR A=00 BC=0101 SP=DBEA
+TR t=26.2239 dskerr SP=DBEA AF=0000 BC=0101 DE=D911 HL=D9F2 IX=F195 IY=ED15
+-- step 3: 'U:Ignore?'  (t=26.6 s)
+   |         1 file
+   |    375808 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+TR t=26.6466 DSKERR A=00 BC=0101 SP=DBEA
+TR t=26.6466 dskerr SP=DBEA AF=0000 BC=0101 DE=D911 HL=D9F2 IX=F195 IY=ED15
+-- step 4: 'K:R'  (t=26.9 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'S:'  (t=29.1 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+TR t=29.1968 BDOS C=1A DE=012D SP=D51F
+TR t=29.1975 BDOS C=26 DE=0100 SP=D523
+TR t=29.2148 BDOS C=10 DE=0100 SP=D521
+-- step 6: 'K:I'  (t=29.4 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+TR t=29.9619 DSKERR A=00 BC=0101 SP=DBEC
+TR t=29.9619 dskerr SP=DBEC AF=0000 BC=0101 DE=D911 HL=D9F2 IX=F195 IY=DC5B
+-- step 7: 'S:'  (t=32.4 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+TR t=32.5315 WBOOT SP=DBF6 STK low=DB23 slack first written=DC80 floor=736E
+TR t=32.5322 w50a9 SP=DBFE AF=0108 BC=581A DE=0080 HL=D606 IX=F195 IY=DC5B
+-- step 8: 'K:A'  (t=32.7 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+TR t=33.2792 DSKERR A=00 BC=0301 SP=DBE0
+TR t=33.2792 dskerr SP=DBE0 AF=0000 BC=0301 DE=D911 HL=D9F2 IX=F195 IY=DC5B
+-- step 9: 'S:'  (t=35.7 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+TR t=35.8358 WBOOT SP=DBEA STK low=DB23 slack first written=DC80 floor=736E
+TR t=35.8365 w50a9 SP=DBFE AF=0108 BC=581A DE=0080 HL=D606 IX=F195 IY=DC5B
+TR t=35.8860 BDOS C=0E DE=6EFF SP=D529
+TR t=35.9226 BDOS C=19 DE=6EFF SP=D529
+TR t=35.9303 BDOS C=0A DE=D356 SP=D527
+-- step 10: 'K:A'  (t=36.0 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 11: 'S:'  (t=38.3 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 12: 'P:'  (t=39.0 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 13: 'D:main'  (t=39.3 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 13: 'D:main'  (t=40.1 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+######## ours, work (CF)
+TR t=10.5246 LOAD
+TR t=11.5522 BDOS C=0F DE=D62F SP=D529
+TR t=12.3253 BDOS C=2A DE=D2C4 SP=D527
+TR t=12.4063 BDOS C=0A DE=D347 SP=D525
+TR t=14.0926 BDOS C=0E DE=D3FF SP=D529
+TR t=14.0981 BDOS C=19 DE=D3FF SP=D529
+TR t=14.1046 BDOS C=0A DE=D356 SP=D527
+-- step 0: 'D:ro'  (t=18.3 s)
+   |  MSX-DOS version 1.03
+   |  zerobas-dos, BSD-2-Clause
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>.
+TR t=19.0617 BDOS C=1A DE=D403 SP=D523
+TR t=19.0624 BDOS C=11 DE=005C SP=D525
+TR t=20.5336 BDOS C=1B DE=D100 SP=D527
+TR t=20.6708 BDOS C=0E DE=D1FF SP=D529
+TR t=20.6784 BDOS C=19 DE=D1FF SP=D529
+TR t=20.6839 BDOS C=0A DE=D356 SP=D527
+-- step 1: 'T:DIR T1.TXT'  (t=21.3 s)
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    375808 bytes free
+   |  A>.
+TR t=22.6023 BDOS C=1A DE=D403 SP=D523
+TR t=22.6030 BDOS C=11 DE=005C SP=D525
+TR t=24.0234 BDOS C=0F DE=D403 SP=D525
+TR t=24.4222 BDOS C=1A DE=012D SP=D523
+TR t=24.4230 BDOS C=27 DE=D403 SP=D525
+-- step 2: 'Q:COPY T1.TXT W1.TXT'  (t=24.8 s)
+   |  Enter new date:
+   |  A>DIR T1.TXT
+   |  T1       TXT       8
+   |         1 file
+   |    375808 bytes free
+   |  A>COPY T1.TXT W1.TXT
+TR t=24.9696 BDOS C=16 DE=0100 SP=D523
+TR t=26.4243 DSKERR A=00 BC=0101 SP=DBEA
+TR t=26.4243 dskerr SP=DBEA AF=0000 BC=0101 DE=D911 HL=DA03 IX=F195 IY=ED15
+-- step 3: 'U:Ignore?'  (t=26.8 s)
+   |         1 file
+   |    375808 bytes free
+   |  A>COPY T1.TXT W1.TXT
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+TR t=26.8969 DSKERR A=00 BC=0101 SP=DBEA
+TR t=26.8969 dskerr SP=DBEA AF=0000 BC=0101 DE=D911 HL=DA03 IX=F195 IY=ED15
+-- step 4: 'K:R'  (t=27.1 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'S:'  (t=29.4 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+TR t=29.4470 BDOS C=1A DE=012D SP=D51F
+TR t=29.4477 BDOS C=26 DE=0100 SP=D523
+TR t=29.4651 BDOS C=10 DE=0100 SP=D521
+-- step 6: 'K:I'  (t=29.7 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? R
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+TR t=30.2122 DSKERR A=00 BC=0101 SP=DBEC
+TR t=30.2122 dskerr SP=DBEC AF=0000 BC=0101 DE=D911 HL=DA03 IX=F195 IY=DC5B
+-- step 7: 'S:'  (t=32.7 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+TR t=32.7818 WBOOT SP=DBF6 STK low=DB32 slack first written=DC80 floor=736E
+TR t=32.7825 w50a9 SP=DBFE AF=0108 BC=581A DE=0080 HL=D606 IX=F195 IY=DC5B
+-- step 8: 'K:A'  (t=33.0 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? I
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+TR t=33.5295 DSKERR A=00 BC=0301 SP=DBE0
+TR t=33.5295 dskerr SP=DBE0 AF=0000 BC=0301 DE=D911 HL=DA03 IX=F195 IY=DC5B
+-- step 9: 'S:'  (t=36.0 s)
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+TR t=36.0861 WBOOT SP=DBEA STK low=DB32 slack first written=DC80 floor=736E
+TR t=36.0868 w50a9 SP=DBFE AF=0108 BC=581A DE=0080 HL=D606 IX=F195 IY=DC5B
+TR t=36.1363 BDOS C=0E DE=6EFF SP=D529
+TR t=36.1729 BDOS C=19 DE=6EFF SP=D529
+TR t=36.1807 BDOS C=0A DE=D356 SP=D527
+-- step 10: 'K:A'  (t=36.3 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 11: 'S:'  (t=38.5 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 12: 'P:'  (t=39.3 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 13: 'D:main'  (t=39.6 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 13: 'D:main'  (t=40.3 s)
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  Write protect error writing d
+   |  rive A

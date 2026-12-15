@@ -20,6 +20,196 @@
      "time": 0
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "HID.TXT",
+     "size": 4
+    },
+    {
+     "name": "SYS.TXT",
+     "size": 4
+    },
+    {
+     "name": "RO.TXT",
+     "size": 4
+    },
+    {
+     "name": "B1.BAT",
+     "size": 39
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "National_CF-3300",
    "steps": [
     {
@@ -562,57 +752,9 @@
     },
     {
      "screen": [
-      "  File not found",
-      "  A>DEL SYS.TXT",
-      "  File not found",
-      "  A>DIR *.TXT",
       "  SDR      TXT    3000 03-04-14",
       "  T1       TXT       8",
       "  T2       TXT       9",
-      "  C7       TXT       8",
-      "  C8       TXT       8",
-      "  C9       TXT      16 84-01-01",
-      "  README   TXT     687 99-08-16",
-      "         7 files",
-      "    367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>"
-     ],
-     "step": "T:DEL C?.TXT",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  A>DIR *.TXT",
-      "  SDR      TXT    3000 03-04-14",
-      "  T1       TXT       8",
-      "  T2       TXT       9",
-      "  C7       TXT       8",
-      "  C8       TXT       8",
-      "  C9       TXT      16 84-01-01",
-      "  README   TXT     687 99-08-16",
-      "         7 files",
-      "    367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>"
-     ],
-     "step": "T:DIR C*.*",
-     "timeout": false
-    },
-    {
-     "screen": [
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -628,63 +770,14 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
       "  A>."
-     ],
-     "step": "Q:DEL *.*",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  C7       TXT       8",
-      "  C8       TXT       8",
-      "  C9       TXT      16 84-01-01",
-      "  README   TXT     687 99-08-16",
-      "         7 files",
-      "    367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
-      "  A>x."
-     ],
-     "step": "K:x",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  C7       TXT       8",
-      "  C8       TXT       8",
-      "  C9       TXT      16 84-01-01",
-      "  README   TXT     687 99-08-16",
-      "         7 files",
-      "    367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
-      "  A>x."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
+      "  T2       TXT       9",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -700,58 +793,34 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
-      "  A>xN."
-     ],
-     "step": "K:N",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  C7       TXT       8",
-      "  C8       TXT       8",
-      "  C9       TXT      16 84-01-01",
-      "  README   TXT     687 99-08-16",
-      "         7 files",
-      "    367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
-      "  A>xN."
-     ],
-     "step": "P:",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  README   TXT     687 99-08-16",
-      "         7 files",
-      "    367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
-      "  A>xNDIR T*.*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
       "  A>."
      ],
-     "step": "T:DIR T*.*",
+     "step": "T:DEL C?.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  README   TXT     687 99-08-16",
+      "         7 files",
+      "    367616 bytes free",
+      "  A>B1 A B",
+      "  A>REM [] [ [%]",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR C*.*",
      "timeout": false
     },
     {
@@ -767,10 +836,11 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
-      "  A>xNDIR T*.*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? ."
      ],
@@ -789,14 +859,40 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
-      "  A>xNDIR T*.*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
       "  A>DEL *.*",
-      "  Are you sure (Y/N)? Y"
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? ."
      ],
-     "step": "K:Y",
+     "step": "K:x",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "    367616 bytes free",
+      "  A>B1 A B",
+      "  A>REM [] [ [%]",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? ."
+     ],
+     "step": "S:",
      "timeout": false
     },
     {
@@ -810,10 +906,140 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
-      "  A>xNDIR T*.*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? N",
+      "  A>."
+     ],
+     "step": "K:N",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>B1 A B",
+      "  A>REM [] [ [%]",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? N",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? N",
+      "  A>DIR T*.*",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  TEST     BAS    1793 02-01-25",
+      "         3 files",
+      "    370688 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR T*.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? N",
+      "  A>DIR T*.*",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  TEST     BAS    1793 02-01-25",
+      "         3 files",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? ."
+     ],
+     "step": "Q:DEL *.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? N",
+      "  A>DIR T*.*",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  TEST     BAS    1793 02-01-25",
+      "         3 files",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? Y"
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? N",
+      "  A>DIR T*.*",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  TEST     BAS    1793 02-01-25",
+      "         3 files",
+      "    370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? Y",
       "  A>."
@@ -823,18 +1049,22 @@
     },
     {
      "screen": [
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
-      "  A>xNDIR T*.*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? N",
+      "  A>DIR T*.*",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  TEST     BAS    1793 02-01-25",
+      "         3 files",
+      "    370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? Y",
       "  A>DIR",
@@ -846,18 +1076,22 @@
     },
     {
      "screen": [
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>LTDI *.*L *.*",
-      "  Bad command or file name",
-      "  A>xNDIR T*.*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 02-10-16",
+      "         1 file",
+      "    370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? N",
+      "  A>DIR T*.*",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  TEST     BAS    1793 02-01-25",
+      "         3 files",
+      "    370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? Y",
       "  A>DIR",
@@ -886,6 +1120,196 @@
      "sha256": "df9db9974733c28c5b32ca981131d1db5d98c264ec94079d9dd94bceb6181d40",
      "size": 4,
      "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "HID.TXT",
+     "size": 4
+    },
+    {
+     "name": "SYS.TXT",
+     "size": 4
+    },
+    {
+     "name": "RO.TXT",
+     "size": 4
+    },
+    {
+     "name": "B1.BAT",
+     "size": 39
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
     }
    ],
    "machine": "Philips_VG_8020_HBDF1",
@@ -1430,6 +1854,33 @@
     },
     {
      "screen": [
+      "  A>DEL SYS.TXT",
+      "  File not found",
+      "  A>DIR *.TXT",
+      "  SDR      TXT    3000  4-14-03  8:57p",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16  1-01-84",
+      "  README   TXT     687  8-16-99  2:01p",
+      "         7 files   367616 bytes free",
+      "  A>B1 A B",
+      "  A>REM [] [ [%]",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  A>DIR *.TXT",
       "  SDR      TXT    3000  4-14-03  8:57p",
       "  T1       TXT       8",
@@ -1791,6 +2242,196 @@
      "sha256": "df9db9974733c28c5b32ca981131d1db5d98c264ec94079d9dd94bceb6181d40",
      "size": 4,
      "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "HID.TXT",
+     "size": 4
+    },
+    {
+     "name": "SYS.TXT",
+     "size": 4
+    },
+    {
+     "name": "RO.TXT",
+     "size": 4
+    },
+    {
+     "name": "B1.BAT",
+     "size": 39
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
     }
    ],
    "machine": "Philips_NMS_8250",
@@ -2329,7 +2970,6 @@
     },
     {
      "screen": [
-      "  File not found",
       "  A>DEL SYS.TXT",
       "  File not found",
       "  A>DIR *.TXT",
@@ -2349,9 +2989,62 @@
       "  Terminate batch file (Y/N)? N",
       "  A>TYPE T1.TXT",
       "  HELLO",
-      "  A>"
+      "  A>",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DIR *.TXT",
+      "  SDR      TXT    3000  4-14-03  8:57p",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16 12-01-26 10:00a",
+      "  README   TXT     687  8-16-99  2:01p",
+      "         7 files   367616 bytes free",
+      "  A>B1 A B",
+      "  A>REM [] [ [%]",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>."
      ],
      "step": "T:DEL C?.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  T2       TXT       9",
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16 12-01-26 10:00a",
+      "  README   TXT     687  8-16-99  2:01p",
+      "         7 files   367616 bytes free",
+      "  A>B1 A B",
+      "  A>REM [] [ [%]",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR C*.*",
      "timeout": false
     },
     {
@@ -2370,13 +3063,14 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
-      "  A>."
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? ."
      ],
-     "step": "T:DIR C*.*",
+     "step": "Q:DEL *.*",
      "timeout": false
     },
     {
@@ -2394,34 +3088,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
-      "  A>DEL *.*",
-      "  Are you sure (Y/N)? ."
-     ],
-     "step": "Q:DEL *.*",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  C9       TXT      16 12-01-26 10:00a",
-      "  README   TXT     687  8-16-99  2:01p",
-      "         7 files   367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? ."
@@ -2431,6 +3101,7 @@
     },
     {
      "screen": [
+      "  C8       TXT       8",
       "  C9       TXT      16 12-01-26 10:00a",
       "  README   TXT     687  8-16-99  2:01p",
       "         7 files   367616 bytes free",
@@ -2443,10 +3114,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? ."
@@ -2456,6 +3127,7 @@
     },
     {
      "screen": [
+      "  C9       TXT      16 12-01-26 10:00a",
       "  README   TXT     687  8-16-99  2:01p",
       "         7 files   367616 bytes free",
       "  A>B1 A B",
@@ -2467,10 +3139,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -2481,6 +3153,7 @@
     },
     {
      "screen": [
+      "  C9       TXT      16 12-01-26 10:00a",
       "  README   TXT     687  8-16-99  2:01p",
       "         7 files   367616 bytes free",
       "  A>B1 A B",
@@ -2492,10 +3165,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -2506,6 +3179,7 @@
     },
     {
      "screen": [
+      "  A>REM [] [ [%]",
       "  A>PAUSE",
       "  Strike a key when ready ^C",
       "  Terminate batch file (Y/N)? x",
@@ -2513,10 +3187,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -2524,7 +3198,7 @@
       "  T1       TXT       8",
       "  T2       TXT       9",
       "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
+      "         3 files   370688 bytes free",
       "  A>."
      ],
      "step": "T:DIR T*.*",
@@ -2539,10 +3213,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -2550,11 +3224,38 @@
       "  T1       TXT       8",
       "  T2       TXT       9",
       "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
+      "         3 files   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? ."
      ],
      "step": "Q:DEL *.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? N",
+      "  A>DIR T*.*",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  TEST     BAS    1793  1-25-02  9:58p",
+      "         3 files   370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? Y"
+     ],
+     "step": "K:Y",
      "timeout": false
     },
     {
@@ -2565,10 +3266,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -2576,32 +3277,7 @@
       "  T1       TXT       8",
       "  T2       TXT       9",
       "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
-      "  A>DEL *.*",
-      "  Are you sure (Y/N)? Y"
-     ],
-     "step": "K:Y",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
-      "  A>DEL *.*",
-      "  Are you sure (Y/N)? x",
-      "  Are you sure (Y/N)? N",
-      "  A>DIR T*.*",
-      "  T1       TXT       8",
-      "  T2       TXT       9",
-      "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
+      "         3 files   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? Y",
       "  A>."
@@ -2611,13 +3287,14 @@
     },
     {
      "screen": [
+      "  Terminate batch file (Y/N)? N",
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -2625,7 +3302,7 @@
       "  T1       TXT       8",
       "  T2       TXT       9",
       "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
+      "         3 files   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? Y",
       "  A>DIR",
@@ -2637,13 +3314,14 @@
     },
     {
      "screen": [
+      "  Terminate batch file (Y/N)? N",
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -2651,7 +3329,7 @@
       "  T1       TXT       8",
       "  T2       TXT       9",
       "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
+      "         3 files   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? Y",
       "  A>DIR",
@@ -2680,6 +3358,196 @@
      "sha256": "df9db9974733c28c5b32ca981131d1db5d98c264ec94079d9dd94bceb6181d40",
      "size": 4,
      "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "HID.TXT",
+     "size": 4
+    },
+    {
+     "name": "SYS.TXT",
+     "size": 4
+    },
+    {
+     "name": "RO.TXT",
+     "size": 4
+    },
+    {
+     "name": "B1.BAT",
+     "size": 39
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
     }
    ],
    "diskb": [],
@@ -3219,7 +4087,6 @@
     },
     {
      "screen": [
-      "  File not found",
       "  A>DEL SYS.TXT",
       "  File not found",
       "  A>DIR *.TXT",
@@ -3239,9 +4106,62 @@
       "  Terminate batch file (Y/N)? N",
       "  A>TYPE T1.TXT",
       "  HELLO",
-      "  A>"
+      "  A>",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DIR *.TXT",
+      "  SDR      TXT    3000  4-14-03  8:57p",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16 12-01-26 10:00a",
+      "  README   TXT     687  8-16-99  2:01p",
+      "         7 files   367616 bytes free",
+      "  A>B1 A B",
+      "  A>REM [] [ [%]",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>."
      ],
      "step": "T:DEL C?.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  T2       TXT       9",
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16 12-01-26 10:00a",
+      "  README   TXT     687  8-16-99  2:01p",
+      "         7 files   367616 bytes free",
+      "  A>B1 A B",
+      "  A>REM [] [ [%]",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR C*.*",
      "timeout": false
     },
     {
@@ -3260,13 +4180,14 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
-      "  A>."
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? ."
      ],
-     "step": "T:DIR C*.*",
+     "step": "Q:DEL *.*",
      "timeout": false
     },
     {
@@ -3284,34 +4205,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
-      "  A>DEL *.*",
-      "  Are you sure (Y/N)? ."
-     ],
-     "step": "Q:DEL *.*",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  C9       TXT      16 12-01-26 10:00a",
-      "  README   TXT     687  8-16-99  2:01p",
-      "         7 files   367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? ."
@@ -3321,6 +4218,7 @@
     },
     {
      "screen": [
+      "  C8       TXT       8",
       "  C9       TXT      16 12-01-26 10:00a",
       "  README   TXT     687  8-16-99  2:01p",
       "         7 files   367616 bytes free",
@@ -3333,10 +4231,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? ."
@@ -3346,6 +4244,7 @@
     },
     {
      "screen": [
+      "  C9       TXT      16 12-01-26 10:00a",
       "  README   TXT     687  8-16-99  2:01p",
       "         7 files   367616 bytes free",
       "  A>B1 A B",
@@ -3357,10 +4256,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -3371,6 +4270,7 @@
     },
     {
      "screen": [
+      "  C9       TXT      16 12-01-26 10:00a",
       "  README   TXT     687  8-16-99  2:01p",
       "         7 files   367616 bytes free",
       "  A>B1 A B",
@@ -3382,10 +4282,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -3396,6 +4296,7 @@
     },
     {
      "screen": [
+      "  A>REM [] [ [%]",
       "  A>PAUSE",
       "  Strike a key when ready ^C",
       "  Terminate batch file (Y/N)? x",
@@ -3403,10 +4304,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -3414,7 +4315,7 @@
       "  T1       TXT       8",
       "  T2       TXT       9",
       "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
+      "         3 files   370688 bytes free",
       "  A>."
      ],
      "step": "T:DIR T*.*",
@@ -3429,10 +4330,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -3440,11 +4341,38 @@
       "  T1       TXT       8",
       "  T2       TXT       9",
       "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
+      "         3 files   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? ."
      ],
      "step": "Q:DEL *.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? x",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  A>",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? x",
+      "  Are you sure (Y/N)? N",
+      "  A>DIR T*.*",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  TEST     BAS    1793  1-25-02  9:58p",
+      "         3 files   370688 bytes free",
+      "  A>DEL *.*",
+      "  Are you sure (Y/N)? Y"
+     ],
+     "step": "K:Y",
      "timeout": false
     },
     {
@@ -3455,10 +4383,10 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -3466,32 +4394,7 @@
       "  T1       TXT       8",
       "  T2       TXT       9",
       "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
-      "  A>DEL *.*",
-      "  Are you sure (Y/N)? Y"
-     ],
-     "step": "K:Y",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
-      "  A>DEL *.*",
-      "  Are you sure (Y/N)? x",
-      "  Are you sure (Y/N)? N",
-      "  A>DIR T*.*",
-      "  T1       TXT       8",
-      "  T2       TXT       9",
-      "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
+      "         3 files   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? Y",
       "  A>."
@@ -3501,13 +4404,14 @@
     },
     {
      "screen": [
+      "  Terminate batch file (Y/N)? N",
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -3515,7 +4419,7 @@
       "  T1       TXT       8",
       "  T2       TXT       9",
       "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
+      "         3 files   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? Y",
       "  A>DIR",
@@ -3527,13 +4431,14 @@
     },
     {
      "screen": [
+      "  Terminate batch file (Y/N)? N",
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
-      "  A>EL C?.TXT",
-      "  Bad command or file name",
-      "  A>DIC*",
-      "  Bad command or file name",
+      "  A>DEL C?.TXT",
+      "  A>DIR C*.*",
+      "  COMMAND  COM    6528 10-16-02  8:00p",
+      "         1 file   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? x",
       "  Are you sure (Y/N)? N",
@@ -3541,7 +4446,7 @@
       "  T1       TXT       8",
       "  T2       TXT       9",
       "  TEST     BAS    1793  1-25-02  9:58p",
-      "         3 files   367616 bytes free",
+      "         3 files   370688 bytes free",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? Y",
       "  A>DIR",
@@ -3581,6 +4486,7 @@
   "S:",
   "K:N",
   "P:",
+  "S:",
   "T:DEL C?.TXT",
   "T:DIR C*.*",
   "Q:DEL *.*",

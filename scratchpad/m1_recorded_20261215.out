@@ -1,12 +1,12 @@
 ######## cmd_dir
 CF: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1702', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1717', None))
 HB: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1702', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1717', None))
 M2: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1702', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1717', None))
 M5: 1 difference(s)
-   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1702', None))
+   information step 9 'Q:DIR /P': reference ('DIR_FILE', ('MSXDOS', 'SYS', '2432', (2002, 10, 16))) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '1717', None))
 ######## cmd_type
 CF: AGREE
 HB: AGREE
@@ -30,7 +30,9 @@ M2: AGREE
 M5: AGREE
 ######## cmd_misc
 CF: AGREE
-HB: AGREE
+HB: 2 difference(s)
+   information step 46 'P:': reference (nothing) / subject ('INVALID_PARAMETER', ())
+   information step 47 'P:': reference (nothing) / subject ('PROMPT', 'A')
 M2: AGREE
 M5: AGREE
 ######## cmd_batch
@@ -49,7 +51,8 @@ M5: AGREE
 CF: AGREE
 HB: AGREE
 M2: AGREE
-M5: AGREE
+M5: 1 difference(s)
+   information steps: 0 steps against 33
 ######## cmd_basic
 CF: AGREE
 HB: AGREE
@@ -66,32 +69,13 @@ HB: AGREE
 M2: AGREE
 M5: AGREE
 ######## cmd_open_files
-CF: 2 difference(s)
-   information step 0 'T:DIR *.TXT': reference ('DIR_FREE', (('free', '369664'),)) / subject ('DIR_FREE', (('free', '370688'),))
-   information step 12 'T:DIR *.TXT': reference ('DIR_FREE', (('free', '367616'),)) / subject ('DIR_FREE', (('free', '368640'),))
-HB: 4 difference(s)
-   information step 0 'T:DIR *.TXT': reference ('DIR_FREE', (('free', '369664'),)) / subject ('DIR_FREE', (('free', '370688'),))
-   information step 12 'T:DIR *.TXT': reference ('DIR_FREE', (('free', '367616'),)) / subject ('DIR_FREE', (('free', '368640'),))
-   information step 21 'T:DIR C*.*': reference ('DIR_FREE', (('free', '370688'),)) / subject ('DIR_FREE', (('free', '371712'),))
-   information step 27 'T:DIR T*.*': reference ('DIR_FREE', (('free', '370688'),)) / subject ('DIR_FREE', (('free', '371712'),))
-M2: 7 difference(s)
-   information step 0 'T:DIR *.TXT': reference ('DIR_FREE', (('free', '369664'),)) / subject ('DIR_FREE', (('free', '370688'),))
-   information step 12 'T:DIR *.TXT': reference ('DIR_FREE', (('free', '367616'),)) / subject ('DIR_FREE', (('free', '368640'),))
-   information step 21 'T:DIR C*.*': reference ('BAD_COMMAND', ()) / subject ('PROMPT', 'A')
-   information step 22 'Q:DEL *.*': reference ('DEL_ALL', ()) / subject ('BAD_COMMAND', ())
-   information step 24 'S:': reference ('DEL_ALL', ()) / subject (nothing)
-   information step 26 'P:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 27 'T:DIR T*.*': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('BAD_COMMAND', ())
-M5: 7 difference(s)
-   information step 0 'T:DIR *.TXT': reference ('DIR_FREE', (('free', '369664'),)) / subject ('DIR_FREE', (('free', '370688'),))
-   information step 12 'T:DIR *.TXT': reference ('DIR_FREE', (('free', '367616'),)) / subject ('DIR_FREE', (('free', '368640'),))
-   information step 21 'T:DIR C*.*': reference ('BAD_COMMAND', ()) / subject ('PROMPT', 'A')
-   information step 22 'Q:DEL *.*': reference ('DEL_ALL', ()) / subject ('BAD_COMMAND', ())
-   information step 24 'S:': reference ('DEL_ALL', ()) / subject (nothing)
-   information step 26 'P:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 27 'T:DIR T*.*': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('BAD_COMMAND', ())
-######## cmd_open_wp
 CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_open_wp
+CF: 1 difference(s)
+   information step 4 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject (nothing)
 HB: AGREE
 M2: AGREE
 M5: AGREE
@@ -103,7 +87,7 @@ M5: AGREE
 ######## cmd_progenv
 CF: 2 difference(s)
    information step 0 'T:PROGENV 1': reference ('own-program-output', '0005 1B 02 0200 02C9 016E') / subject ('own-program-output', '0005 1B 02 0200 02C9 016F')
-   information step 27 'U:....': reference ('own-program-output', '.........') / subject ('own-program-output', '..................')
+   information step 27 'U:....': reference ('own-program-output', '.........') / subject ('own-program-output', '......................')
 HB: 4 difference(s)
    information step 0 'T:PROGENV 1': reference ('own-program-output', '0005 1B 02 0200 02C9 016E') / subject ('own-program-output', '0005 1B 02 0200 02C9 016F')
    information step 27 'U:....': reference ('own-program-output', '...') / subject ('own-program-output', '....................................')
@@ -126,32 +110,10 @@ HB: AGREE
 M2: AGREE
 M5: AGREE
 ######## cmd_more
-CF: 10 difference(s)
-   information step 8 'S:': reference ('BREAK', ()) / subject (nothing)
-   information step 9 'P:': reference (nothing) / subject ('PROMPT', 'A')
-   information step 13 'S:': reference ('BREAK', ()) / subject (nothing)
-   information step 14 'P:': reference (nothing) / subject ('own-program-output', '...............................')
-   information step 16 'S:': reference ('FILES_COPIED', (('n', '1'),)) / subject (nothing)
-   information step 18 'S:': reference ('PROMPT', 'A') / subject (nothing)
-   information step 20 'T:COPY NUL T9.TXT': reference ('FILES_COPIED', (('n', '1'),)) / subject (nothing)
-   information step 21 'T:DIR T9.TXT': reference ('FILE_NOT_FOUND', ()) / subject (nothing)
-   information step 22 'T:TYPE NUL': reference ('PROMPT', 'A') / subject (nothing)
-   information step 26 'S:': reference ('BREAK', ()) / subject (nothing)
-HB: 4 difference(s)
-   information step 8 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
-   information step 13 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
-   information step 18 'S:': reference ('own-program-output', 'T') / subject ('PROMPT', 'A')
-   information step 26 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
-M2: 4 difference(s)
-   information step 8 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
-   information step 13 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
-   information step 18 'S:': reference ('own-program-output', 'T') / subject ('PROMPT', 'A')
-   information step 26 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
-M5: 4 difference(s)
-   information step 8 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
-   information step 13 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
-   information step 18 'S:': reference ('own-program-output', 'T') / subject ('PROMPT', 'A')
-   information step 26 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
 ######## cmd_twodrive
 M5: AGREE
 ######## session_ctrl

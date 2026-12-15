@@ -214,12 +214,20 @@ Our MSXDOS.SYS owes nothing at `$003B` or `$004B`.
 | 11 | SFIRST | `$4FB8` | 1B | ALLOC | `$505D` | 2B | SDATE | `$5552` |
 | 2C | GTIME | `$55DB` | 2D | STIME | `$55E6` | 2E | VERIFY | `$55FF` |
 | 2F | RDABS | `$46BA` | 30 | WRABS | `$4720` | 09 | STROUT | `$F1C9` (see below) |
-| 01 | CONIN | `$5445` (from the Ctrl-C run) | | | | | | |
+| 01 | CONIN | `$5445` (from the Ctrl-C run) | 03 | AUXIN | `$546E` | 04 | AUXOUT | `$5474` |
+| 05 | LSTOUT | `$5465` | 07 | raw input | `$5462` | 08 | input, no echo | `$544E` |
+| 0A | BUFIN | `$50E0` (BC = 0, DE = `$DA40`: see below) | | | | | | |
 | 13 | FDEL | not seen | | | | | | |
 
 The entry addresses are identical on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250; registers were recorded on
 the CF-3300 only `[M bdosmap_CF, bdosmap_HBM2]`. CONIN's (01h) entry is from the Ctrl-C run (BC = `$4501`, by RET, on
-the three machines) `[M [ctlc_path_20261214.out](../../scratchpad/ctlc_path_20261214.out)]`. **Not measured:** 00h, 03h-05h, 07h, 08h, 0Ah (COMMAND.COM's line input),
+the three machines) `[M [ctlc_path_20261214.out](../../scratchpad/ctlc_path_20261214.out)]`. 03h-05h, 07h, 08h and 0Ah are
+from conmap.asm, which types its input ahead (B = the entry's low byte, by RET, as for the other console functions;
+the same on the three machines) `[M [conmap_20261215.out](../../scratchpad/conmap_20261215.out)]`. **BUFIN (0Ah)
+is reached with BC = 0 and DE = `$DA40`**, MSXDOS.SYS's own area, as the FCB functions' copy: the caller's buffer is
+presumably copied in and out (not separated); ours still sends 0Ah through `$F37D` with the caller's DE, which every
+recorded script accepts, a CTRL+STOP at COMMAND.COM's prompt included (cmd_more: "A>^C" and a new prompt under both,
+[m1_more_20261215.out](../../scratchpad/m1_more_20261215.out)); a caller's buffer in page 1 is the open case `[A]`. **Not measured:** 00h,
 1Ch-20h, 25h, 29h -- bdosmap does not run them `[A]`. Function FFh (not defined): `$F368`, then a direct call (not by
 RET) to `$50A9` with HL = `$D606`, then `$F36B`; at the call C = 0Dh and IX = `$F1AA`, not the caller's; what the caller
 gets back was not recorded `[M bdosmap_CF row 255]` `[A]`.

@@ -353,12 +353,12 @@ FCB     equ 8000h               ; the flag of an FCB function (the kind, above)
 ftab:                ; from 01h
         dw 5445h           ; 01 CONIN
         dw 53A7h           ; 02 CONOUT
-        dw 0               ; 03 AUXIN
-        dw 0               ; 04 AUXOUT
-        dw 0               ; 05 LSTOUT
+        dw 546Eh           ; 03 AUXIN    (conmap_20261215.out, m1_conmap.sh)
+        dw 5474h           ; 04 AUXOUT
+        dw 5465h           ; 05 LSTOUT
         dw 5454h           ; 06 DIRIO
-        dw 0               ; 07 raw input
-        dw 0               ; 08 input, no echo
+        dw 5462h           ; 07 raw input
+        dw 544Eh           ; 08 input, no echo
         dw 0F1C9h          ; 09 STROUT
         dw 0               ; 0A BUFIN
         dw 543Ch           ; 0B CONST
@@ -410,8 +410,14 @@ r_brkv: dw brk
 ; code of COMMAND.COM's runs from the Ctrl-C to the answer): "Terminate batch file (Y/N)?" on a new row, the key
 ; echoed; Y writes $D619 (0: the batch ends), N leaves it (the batch goes on), any other key asks again on the next
 ; row; then the warm boot, both ways (batch.md).
-brk:    ld hl,t_cc
-        call pstr
+brk:    ld iy,(0FCC0h)          ; first wait until CTRL+STOP is let go (BREAKX through CALSLT, the main ROM's
+                                ; slot from EXPTBL): the ROM's output checks it per character and would enter
+                                ; us again from inside our own "^C" (m1_more_20261215.out)
+        ld ix,00B7h
+        call 001Ch
+        jr c,brk
+        ld a,3
+        call c535d
         ld a,(BATCHF)
         or a
         jr z,b_w
@@ -515,9 +521,11 @@ sdma:   ld de,DEFDMA            ; the DMA back to $0080
 sdm1:   ld c,1Ah
         jp r_disp
 
-w50a9:  ld de,RAMP1             ; $F368, RET to $50A9 (HL = $D606), RET to $F36B, RET to the caller: page 1 RAM,
-        push de                 ; IX = drive B's DPB (rom-surface.md), which COMMAND.COM gets at the warm entry
-        ld de,R50A9
+c535d:  ld de,535Dh             ; A = 03h: "^C", as Microsoft's Ctrl-C handler prints it (not through CONOUT,
+        jr rcall                ; whose break check enters the handler again while the break is pending)
+w50a9:  ld de,R50A9             ; HL = $D606: IX = drive B's DPB (rom-surface.md), which COMMAND.COM gets
+rcall:  ld bc,RAMP1             ; DE called in the disk ROM: $F368, RET to DE, RET to $F36B, RET to the caller
+        push bc
         push de
         jp ROMP1
 
@@ -613,7 +621,6 @@ pstr:   ld a,(hl)
 t_er:   db " erro", "r"+80h
 t_rd:   db " readin", "g"+80h
 t_wr:   db " writin", "g"+80h
-t_cc:   db "^", "C"+80h
 t_tb:   db "Terminate batch file (Y/N)?", " "+80h
 t_bf:   db "Bad FAT,"           ; runs on into t_dv
 t_dv:   db " drive "

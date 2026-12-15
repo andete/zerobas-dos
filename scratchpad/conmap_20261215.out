@@ -1,0 +1,141 @@
+######## conmap.asm (CF)
+   row  1 ?          kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5462(3-1)x1  page0->$DE54(3-0)x1  bios-ram->$009F(0-X)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=6207 DE=0173 HL=FBF5 IX=F195 IY=DA40
+          kernel-by-RET->$5462: AF=0044 BC=6207 DE=0173 HL=FBF5 IX=F195 IY=DA40 SP=DBFE
+   row  2 ?          kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$544E(3-1)x1  page0->$DE54(3-0)x1  bios-ram->$009F(0-X)x1  kernel->$F36B(3-0)x1
+          kernel->$F368: AF=0044 BC=4E08 DE=0173 HL=6261 IX=F195 IY=DA40
+          kernel-by-RET->$544E: AF=0044 BC=4E08 DE=0173 HL=6261 IX=F195 IY=DA40 SP=DBFE
+   row  3 ?          kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$50E0(3-1)x1  page0->$DE54(3-0)x12  bios-ram->$009F(0-X)x3  bios-ram->$00B7(0-X)x3  bios-ram-
+          kernel->$F368: AF=0A68 BC=0000 DE=DA40 HL=4E62 IX=F195 IY=DA40
+          kernel-by-RET->$50E0: AF=0A68 BC=0000 DE=DA40 HL=4E62 IX=F195 IY=DA40 SP=DBFE
+   row  4 ?          kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$5474(3-1)x1  page0->$DE54(3-0)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F
+          kernel->$F368: AF=0044 BC=7404 DE=0178 HL=000D IX=F45B IY=DA40
+          kernel-by-RET->$5474: AF=0044 BC=7404 DE=0178 HL=000D IX=F45B IY=DA40 SP=DBFE
+   row  5 ?          kernel->$F368(3-0)x1  page0->$DE9B(3-0)x2  page0-by-RET->$DF0C(3-0)x2  kernel-by-RET->$546E(3-1)x1  page0->$DE54(3-0)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F
+          kernel->$F368: AF=0044 BC=6E03 DE=0178 HL=7478 IX=F45B IY=DA40
+          kernel-by-RET->$546E: AF=0044 BC=6E03 DE=0178 HL=7478 IX=F45B IY=DA40 SP=DBFE
+   row  6 ?          kernel->$F368(3-0)x1  page0->$DE9B(3-0)x1  page0-by-RET->$DF0C(3-0)x1  kernel-by-RET->$5465(3-1)x1  page0->$DE54(3-0)x3  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  bios-ram->
+          kernel->$F368: AF=0044 BC=6505 DE=0178 HL=6E1A IX=F45B IY=DA40
+          kernel-by-RET->$5465: AF=0044 BC=6505 DE=0178 HL=6E1A IX=F45B IY=DA40 SP=DBFE
+######## ctlc.asm, in order (CF)
+   calls in order (row, from, target, slot, registers; KW row class address; xN: repeated):
+     1 kernel F306
+     1 kernel F304
+     1 kernel F305
+     1 kernel F368 3-0 AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F195 IY=DA40
+     1 page0 DE9B 3-0 AF=8744 BC=4501 DE=0080 HL=40F1 IX=F195 IY=DA40
+     1 page0-by-RET DF0C 3-0 AF=FF00 BC=FFC0 DE=040C HL=F300 IX=F195 IY=DA40 SP=DBEA
+     1 kernel-by-RET 5445 3-1 AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F195 IY=DA40 SP=DBFE
+     1 page0 DE9B 3-0 AF=8342 BC=4501 DE=D612 HL=406D IX=F195 IY=DA40
+     1 page0-by-RET DF0C 3-0 AF=FF44 BC=FFC0 DE=000C HL=F304 IX=F195 IY=DA40 SP=DBE6
+     1 kernel F368 3-0 AF=0342 BC=4501 DE=D612 HL=D76D IX=F195 IY=DA40
+     1 page0 DE9B 3-0 AF=8742 BC=4501 DE=D612 HL=406D IX=F195 IY=DA40
+     1 page0-by-RET DF0C 3-0 AF=FF00 BC=FFC0 DE=040C HL=F300 IX=F195 IY=DA40 SP=DBE6
+     1 kernel 535D 3-1 AF=0344 BC=4501 DE=D612 HL=D76D IX=F195 IY=DA40
+     1 kernel F1C9 3-0 AF=0100 BC=4501 DE=D951 HL=D76D IX=F195 IY=DA40
+     1 page0 DE9B 3-0 AF=8300 BC=4501 DE=D951 HL=406D IX=F195 IY=DA40
+     1 page0-by-RET DF0C 3-0 AF=FF44 BC=FFC0 DE=000C HL=F304 IX=F195 IY=DA40 SP=DBEC
+     1 page0 DE9B 3-0 AF=8700 BC=4501 DE=D951 HL=406D IX=F195 IY=DA40
+     1 page0-by-RET DF0C 3-0 AF=FF00 BC=FFC0 DE=040C HL=F300 IX=F195 IY=DA40 SP=DBEC
+     1 page0 DE9B 3-0 AF=8344 BC=4501 DE=D952 HL=406D IX=F195 IY=DA40
+     1 page0-by-RET DF0C 3-0 AF=FF44 BC=FFC0 DE=000C HL=F304 IX=F195 IY=DA40 SP=DBEC
+     1 page0 DE9B 3-0 AF=8744 BC=4501 DE=D952 HL=406D IX=F195 IY=DA40
+     1 page0-by-RET DF0C 3-0 AF=FF00 BC=FFC0 DE=040C HL=F300 IX=F195 IY=DA40 SP=DBEC
+     1 page0 DE9B 3-0 AF=8344 BC=4501 DE=D953 HL=406D IX=F195 IY=DA40
+     1 page0-by-RET DF0C 3-0 AF=FF44 BC=FFC0 DE=000C HL=F304 IX=F195 IY=DA40 SP=DBEC
+     1 page0 DE9B 3-0 AF=8744 BC=4501 DE=D953 HL=406D IX=F195 IY=DA40
+     1 page0-by-RET DF0C 3-0 AF=FF00 BC=FFC0 DE=040C HL=F300 IX=F195 IY=DA40 SP=DBEC
+     1 page0 DE9B 3-0 AF=8344 BC=4501 DE=D954 HL=406D IX=F195 IY=DA40
+     1 page0-by-RET DF0C 3-0 AF=FF44 BC=FFC0 DE=000C HL=F304 IX=F195 IY=DA40 SP=DBEC
+     1 page0 DE9B 3-0 AF=8744 BC=4501 DE=D954 HL=406D IX=F195 IY=DA40
+######## conmap.asm (HB)
+   row  1 ?          kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5462(1-0)x1  page0->$DE4E(3-X)x1  bios-ram->$009F(0-X)x1  kernel->$F36B(3-X)x1
+          kernel->$F368: AF=0044 BC=6207 DE=0173 HL=FBF5 IX=F196 IY=DA40
+          kernel-by-RET->$5462: AF=0044 BC=6207 DE=0173 HL=FBF5 IX=F196 IY=DA40 SP=DBFE
+          kernel->$F36B: AF=619A BC=6207 DE=0173 HL=FBF5 IX=F196 IY=DA40
+   row  2 ?          page0->$DDA8(3-X)x1  page0->$DE4E(3-X)x2  bios-ram->$0038(0-X)x1  hooks->$0030(0-X)x1  bios-ram->$78B7(1-0)x1  kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x
+          kernel->$F368: AF=0044 BC=4E08 DE=0173 HL=6261 IX=F196 IY=DA40
+          kernel-by-RET->$544E: AF=0044 BC=4E08 DE=0173 HL=6261 IX=F196 IY=DA40 SP=DBFE
+          kernel->$F36B: AF=6212 BC=4E08 DE=0173 HL=6261 IX=F196 IY=DA40
+   row  3 ?          kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$50E0(1-0)x1  page0->$DE4E(3-X)x12  bios-ram->$009F(0-X)x3  bios-ram->$00B7(0-X)x3  bios-ram-
+          kernel->$F368: AF=0A68 BC=0000 DE=DA40 HL=4E62 IX=F196 IY=DA40
+          kernel-by-RET->$50E0: AF=0A68 BC=0000 DE=DA40 HL=4E62 IX=F196 IY=DA40 SP=DBFE
+          kernel->$F36B: AF=0D9B BC=0000 DE=DA40 HL=F45B IX=F45B IY=DA40
+   row  4 ?          kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5474(1-0)x1  page0->$DE4E(3-X)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F
+          kernel->$F368: AF=0044 BC=7404 DE=0178 HL=000D IX=F45B IY=DA40
+          kernel-by-RET->$5474: AF=0044 BC=7404 DE=0178 HL=000D IX=F45B IY=DA40 SP=DBFE
+          kernel->$F36B: AF=7844 BC=7404 DE=0178 HL=000D IX=F45B IY=DA40
+   row  5 ?          kernel->$F368(3-X)x1  page0->$DE95(3-X)x2  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$546E(1-0)x1  page0->$DE4E(3-X)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F
+          kernel->$F368: AF=0044 BC=6E03 DE=0178 HL=7478 IX=F45B IY=DA40
+          kernel-by-RET->$546E: AF=0044 BC=6E03 DE=0178 HL=7478 IX=F45B IY=DA40 SP=DBFE
+          kernel->$F36B: AF=1A42 BC=6E03 DE=0178 HL=7478 IX=F45B IY=DA40
+   row  6 ?          kernel->$F368(3-X)x1  page0->$DE95(3-X)x1  page0-by-RET->$DF06(3-X)x1  kernel-by-RET->$5465(1-0)x1  page0->$DE4E(3-X)x3  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  bios-ram->
+          kernel->$F368: AF=0044 BC=6505 DE=0178 HL=6E1A IX=F45B IY=DA40
+          kernel-by-RET->$5465: AF=0044 BC=6505 DE=0178 HL=6E1A IX=F45B IY=DA40 SP=DBFE
+######## ctlc.asm, in order (HB)
+   calls in order (row, from, target, slot, registers; KW row class address; xN: repeated):
+     1 kernel F306
+     1 kernel F304
+     1 kernel F305
+     1 kernel F368 3-X AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F196 IY=DA40
+     1 page0 DE95 3-X AF=8144 BC=4501 DE=0080 HL=40F1 IX=F196 IY=DA40
+     1 page0-by-RET DF06 3-X AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F196 IY=DA40 SP=DBEA
+     1 kernel-by-RET 5445 1-0 AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F196 IY=DA40 SP=DBFE
+     1 page0 DE95 3-X AF=0342 BC=4501 DE=D612 HL=406D IX=F196 IY=DA40
+     1 kernel F368 3-X AF=0342 BC=4501 DE=D612 HL=D76D IX=F196 IY=DA40
+     1 page0 DE95 3-X AF=8142 BC=4501 DE=D612 HL=406D IX=F196 IY=DA40
+     1 page0-by-RET DF06 3-X AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F196 IY=DA40 SP=DBE6
+     1 kernel 535D 1-0 AF=0344 BC=4501 DE=D612 HL=D76D IX=F196 IY=DA40
+     1 bios-ram 78B7 1-0 AF=9F9C BC=00FC DE=0003 HL=0038 IX=78B7 IY=0110
+     1 kernel F1C9 3-X AF=0100 BC=4501 DE=D951 HL=D76D IX=F196 IY=DA40
+     1 page0 DE95 3-X AF=0300 BC=4501 DE=D951 HL=406D IX=F196 IY=DA40  x2
+     1 page0-by-RET DF06 3-X AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F196 IY=DA40 SP=DBEC
+     1 page0 DE95 3-X AF=0344 BC=4501 DE=D952 HL=406D IX=F196 IY=DA40  x2
+     1 page0-by-RET DF06 3-X AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F196 IY=DA40 SP=DBEC
+     1 page0 DE95 3-X AF=0344 BC=4501 DE=D953 HL=406D IX=F196 IY=DA40  x2
+     1 page0-by-RET DF06 3-X AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F196 IY=DA40 SP=DBEC
+     1 page0 DE95 3-X AF=0344 BC=4501 DE=D954 HL=406D IX=F196 IY=DA40  x2
+     1 page0-by-RET DF06 3-X AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F196 IY=DA40 SP=DBEC
+     1 page0 DE95 3-X AF=0344 BC=4501 DE=D955 HL=406D IX=F196 IY=DA40  x2
+     1 page0-by-RET DF06 3-X AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F196 IY=DA40 SP=DBEC
+     1 page0 DE95 3-X AF=0344 BC=4501 DE=D956 HL=406D IX=F196 IY=DA40  x2
+     1 page0-by-RET DF06 3-X AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F196 IY=DA40 SP=DBEC
+     1 bios-ram 78B7 1-0 AF=9F9C BC=00FC DE=0003 HL=0038 IX=78B7 IY=0110
+     1 page0 DE95 3-X AF=0344 BC=4501 DE=D957 HL=406D IX=F196 IY=DA40  x2
+     1 page0-by-RET DF06 3-X AF=FFA4 BC=FF40 DE=000C HL=F3F0 IX=F196 IY=DA40 SP=DBEC
+######## conmap.asm (M2)
+   row  1 ?          kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5462(3-3)x1  page0->$DE4F(3-2)x1  bios-ram->$009F(0-X)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=6207 DE=0173 HL=FBF5 IX=F197 IY=DA40
+          kernel-by-RET->$5462: AF=0044 BC=6207 DE=0173 HL=FBF5 IX=F197 IY=DA40 SP=DBFE
+          kernel->$F36B: AF=619A BC=6207 DE=0173 HL=FBF5 IX=F197 IY=DA40
+   row  2 ?          kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$544E(3-3)x1  page0->$DE4F(3-2)x1  bios-ram->$009F(0-X)x1  kernel->$F36B(3-2)x1
+          kernel->$F368: AF=0044 BC=4E08 DE=0173 HL=6261 IX=F197 IY=DA40
+          kernel-by-RET->$544E: AF=0044 BC=4E08 DE=0173 HL=6261 IX=F197 IY=DA40 SP=DBFE
+          kernel->$F36B: AF=6212 BC=4E08 DE=0173 HL=6261 IX=F197 IY=DA40
+   row  3 ?          kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$50E0(3-3)x1  page0->$DE4F(3-2)x13  bios-ram->$009F(0-X)x3  bios-ram->$00B7(0-X)x3  bios-ram-
+          kernel->$F368: AF=0A68 BC=0000 DE=DA40 HL=4E62 IX=F197 IY=DA40
+          kernel-by-RET->$50E0: AF=0A68 BC=0000 DE=DA40 HL=4E62 IX=F197 IY=DA40 SP=DBFE
+          kernel->$F36B: AF=0D9B BC=0000 DE=DA40 HL=F45B IX=F45B IY=DA40
+   row  4 ?          kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$5474(3-3)x1  page0->$DE4F(3-2)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F
+          kernel->$F368: AF=0044 BC=7404 DE=0178 HL=000D IX=F45B IY=DA40
+          kernel-by-RET->$5474: AF=0044 BC=7404 DE=0178 HL=000D IX=F45B IY=DA40 SP=DBFE
+          kernel->$F36B: AF=7844 BC=7404 DE=0178 HL=000D IX=F45B IY=DA40
+   row  5 ?          kernel->$F368(3-2)x1  page0->$DE96(3-2)x2  page0-by-RET->$DF07(3-2)x2  kernel-by-RET->$546E(3-3)x1  page0->$DE4F(3-2)x2  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  kernel->$F
+          kernel->$F368: AF=0044 BC=6E03 DE=0178 HL=7478 IX=F45B IY=DA40
+          kernel-by-RET->$546E: AF=0044 BC=6E03 DE=0178 HL=7478 IX=F45B IY=DA40 SP=DBFE
+          kernel->$F36B: AF=1A42 BC=6E03 DE=0178 HL=7478 IX=F45B IY=DA40
+   row  6 ?          kernel->$F368(3-2)x1  page0->$DE96(3-2)x1  page0-by-RET->$DF07(3-2)x1  kernel-by-RET->$5465(3-3)x1  page0->$DE4F(3-2)x3  bios-ram->$00B7(0-X)x1  bios-ram->$009C(0-X)x1  bios-ram->
+          kernel->$F368: AF=0044 BC=6505 DE=0178 HL=6E1A IX=F45B IY=DA40
+          kernel-by-RET->$5465: AF=0044 BC=6505 DE=0178 HL=6E1A IX=F45B IY=DA40 SP=DBFE
+######## ctlc.asm, in order (M2)
+   calls in order (row, from, target, slot, registers; KW row class address; xN: repeated):
+     1 kernel F306
+     1 kernel F304
+     1 kernel F305
+     1 kernel F368 3-2 AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F197 IY=DA40
+     1 kernel-by-RET 5445 3-3 AF=0044 BC=4501 DE=0080 HL=FBF1 IX=F197 IY=DA40 SP=DBFE
+     1 kernel F368 3-2 AF=0342 BC=4501 DE=D612 HL=D76D IX=F197 IY=DA40
+     1 kernel 535D 3-3 AF=0344 BC=4501 DE=D612 HL=D76D IX=F197 IY=DA40
+     1 kernel F1C9 3-2 AF=0100 BC=4501 DE=D951 HL=D76D IX=F197 IY=DA40
+     1 kernel 5445 3-3 AF=2462 BC=4501 DE=D970 HL=D76D IX=F197 IY=DA40
+   in order (row 1 and on):

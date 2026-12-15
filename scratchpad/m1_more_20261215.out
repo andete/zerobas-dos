@@ -1,0 +1,133 @@
+===== M2
+TR t=10.1735 LOAD
+TR t=11.6017 BDOS C=0F DE=D62F SP=D529
+TR t=12.3290 BDOS C=0E DE=DCFF SP=D529
+TR t=12.3371 BDOS C=19 DE=DCFF SP=D529
+TR t=12.3426 BDOS C=0A DE=D356 SP=D527
+TR t=14.0758 BDOS C=19 DE=D356 SP=D529
+TR t=14.0814 BDOS C=0A DE=D356 SP=D527
+-- step 0: 'P:'  (t=18.8 s)
+   |  zerobas-dos, BSD-2-Clause
+   |  COMMAND version 1.08
+   |  A>
+   |  A>.
+TR t=19.8559 BDOS C=1A DE=D403 SP=D523
+TR t=19.8566 BDOS C=11 DE=005C SP=D525
+TR t=20.6427 BDOS C=0F DE=D403 SP=D525
+TR t=21.0416 BDOS C=1A DE=012D SP=D523
+TR t=21.0423 BDOS C=27 DE=D403 SP=D525
+TR t=21.3909 BDOS C=16 DE=0100 SP=D523
+TR t=21.3965 BDOS C=1A DE=012D SP=D51F
+TR t=21.3972 BDOS C=26 DE=0100 SP=D523
+-- step 1: 'Q:COPY T1.TXT PRN'  (t=22.0 s)
+   |  zerobas-dos, BSD-2-Clause
+   |  COMMAND version 1.08
+   |  A>
+   |  A>COPY T1.TXT PRN
+-- step 2: 'S:'  (t=24.3 s)
+   |  zerobas-dos, BSD-2-Clause
+   |  COMMAND version 1.08
+   |  A>
+   |  A>COPY T1.TXT PRN
+TR t=24.2537 brk SP=DBF0 AF=0342 BC=0005 DE=D913 HL=D914 IX=F197 IY=DC5B
+   (brk again while CTRL+STOP is held: x481)
+TR t=24.4590 WBOOT SP=DBF0 STK low=DB32 slack first written=DC80 floor=736E
+TR t=24.5094 BDOS C=0E DE=6EFF SP=D529
+TR t=24.5148 BDOS C=19 DE=6EFF SP=D529
+TR t=24.5227 BDOS C=0A DE=D356 SP=D527
+-- step 3: 'X:stop'  (t=24.9 s)
+   |  A>
+   |  A>COPY T1.TXT PRN
+   |  ^C
+   |  A>.
+-- step 4: 'S:'  (t=27.1 s)
+   |  A>
+   |  A>COPY T1.TXT PRN
+   |  ^C
+   |  A>.
+-- step 5: 'P:'  (t=27.9 s)
+   |  A>
+   |  A>COPY T1.TXT PRN
+   |  ^C
+   |  A>.
+TR t=28.9470 BDOS C=1A DE=D403 SP=D523
+TR t=28.9477 BDOS C=11 DE=005C SP=D525
+TR t=29.9851 BDOS C=0F DE=D403 SP=D525
+TR t=30.3839 BDOS C=1A DE=012D SP=D523
+TR t=30.3847 BDOS C=27 DE=D403 SP=D525
+TR t=30.7314 BDOS C=16 DE=0100 SP=D523
+TR t=30.7397 BDOS C=1A DE=012D SP=D51F
+TR t=30.7404 BDOS C=26 DE=0100 SP=D523
+TR t=30.7495 BDOS C=10 DE=0100 SP=D521
+TR t=30.8105 BDOS C=0E DE=D2FF SP=D529
+TR t=30.8186 BDOS C=19 DE=D2FF SP=D529
+TR t=30.8241 BDOS C=0A DE=D356 SP=D527
+-- step 6: 'Q:COPY T1.TXT AUX'  (t=32.9 s)
+   |  ^C
+   |  A>COPY T1.TXT AUX
+   |         1 file copied
+   |  A>.
+-- step 7: 'S:'  (t=35.1 s)
+   |  ^C
+   |  A>COPY T1.TXT AUX
+   |         1 file copied
+   |  A>.
+TR t=35.1052 brk SP=DBEA AF=0342 BC=0080 DE=D913 HL=D914 IX=F459 IY=8F33
+   (brk again while CTRL+STOP is held: x477)
+TR t=35.3065 WBOOT SP=DBEA STK low=DB32 slack first written=DC80 floor=736E
+TR t=35.3569 BDOS C=0E DE=6EFF SP=D529
+TR t=35.3642 BDOS C=19 DE=6EFF SP=D529
+TR t=35.3698 BDOS C=0A DE=D356 SP=D527
+-- step 8: 'X:stop'  (t=35.7 s)
+   |  A>COPY T1.TXT AUX
+   |         1 file copied
+   |  A>^C
+   |  A>.
+-- step 9: 'S:'  (t=38.0 s)
+   |  A>COPY T1.TXT AUX
+   |         1 file copied
+   |  A>^C
+   |  A>.
+-- step 10: 'P:'  (t=38.7 s)
+   |  A>COPY T1.TXT AUX
+   |         1 file copied
+   |  A>^C
+   |  A>.
+-- step 11: 'K:TYPE LONG.TXT\\r'  (t=39.0 s)
+   |  A>COPY T1.TXT AUX
+   |         1 file copied
+   |  A>^C
+   |  A>TYPE.
+TR t=39.6700 BDOS C=1A DE=0100 SP=D527
+TR t=39.6707 BDOS C=0F DE=005C SP=D527
+TR t=40.7698 BDOS C=27 DE=005C SP=D527
+-- step 12: 'U:OF THE LONG FILE'  (t=43.0 s)
+   |  LINE 0007 OF THE LONG FILE
+   |  LINE 0008 OF THE LONG FILE
+   |  LINE 0009 OF THE LONG FILE
+   |  LINE 0010 OF THE LONG FILE
+TR t=43.0812 brk SP=DBF6 AF=0342 BC=0A02 DE=D913 HL=D914 IX=F197 IY=DC5B
+TR t=43.0854 WBOOT SP=DBF6 STK low=DB32 slack first written=DC80 floor=736E
+TR t=43.1357 BDOS C=0E DE=6EFF SP=D529
+TR t=43.1693 BDOS C=19 DE=6EFF SP=D529
+TR t=43.1748 BDOS C=0A DE=D356 SP=D527
+-- step 13: 'K:\\x03'  (t=43.3 s)
+   |  LINE 0009 OF THE LONG FILE
+   |  LINE 0010 OF THE LONG FILE
+   |  ^CNE 0011 OF THE LONG FILE
+   |  A>.
+-- step 14: 'S:'  (t=45.6 s)
+   |  LINE 0009 OF THE LONG FILE
+   |  LINE 0010 OF THE LONG FILE
+   |  ^CNE 0011 OF THE LONG FILE
+   |  A>.
+-- step 15: 'P:'  (t=46.3 s)
+   |  LINE 0009 OF THE LONG FILE
+   |  LINE 0010 OF THE LONG FILE
+   |  ^CNE 0011 OF THE LONG FILE
+   |  A>.
+-- step 15: 'P:'  (t=47.1 s)
+   |  LINE 0009 OF THE LONG FILE
+   |  LINE 0010 OF THE LONG FILE
+   |  ^CNE 0011 OF THE LONG FILE
+   |  A>.

@@ -1,0 +1,132 @@
+===== CF
+-- step 0: 'P:'  (t=18.8 s)
+-- step 1: 'T:DIR LONG.TXT'  (t=22.0 s)
+-- step 2: 'T:TYPE LONG.TXT'  (t=25.3 s)
+-- step 3: 'T:COPY LONG.TXT L2.TXT'  (t=34.8 s)
+-- step 4: 'T:DEL L2.TXT'  (t=39.5 s)
+TR WBOOT SP=D52B STK low=DB63 slack first written=DD00 floor=DD0E
+-- step 5: 'T:RET'  (t=41.8 s)
+-- step 6: 'D:eject'  (t=42.1 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 7: 'Q:DIR'  (t=45.3 s)
+-- step 8: 'D:main'  (t=45.6 s)
+-- step 9: 'P:' TIMEOUT  (t=105.9 s)
+-- step 10: 'K:DIR\\r'  (t=106.2 s)
+-- step 11: 'W:0.5'  (t=106.7 s)
+-- step 12: 'K:\\x03'  (t=107.0 s)
+TR WBOOT SP=DBEA STK low=DB63 slack first written=DD00 floor=DD0E
+-- step 13: 'P:'  (t=113.0 s)
+TR WBOOT SP=D52B STK low=DB63 slack first written=DD00 floor=DD0E
+-- step 14: 'T:RET'  (t=115.7 s)
+-- step 15: 'D:eject'  (t=116.0 s)
+-- step 16: 'K:DIR\\r'  (t=116.3 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 17: 'U:Ignore?'  (t=117.3 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 18: 'K:R'  (t=117.6 s)
+-- step 19: 'U:Ignore?'  (t=117.9 s)
+-- step 20: 'D:main'  (t=118.2 s)
+-- step 21: 'K:R'  (t=118.5 s)
+-- step 22: 'P:'  (t=125.0 s)
+TR WBOOT SP=D52B STK low=DB63 slack first written=DD00 floor=DD0E
+-- step 23: 'T:RET'  (t=127.7 s)
+-- step 23: 'T:RET'  (t=128.5 s)
+===== HB
+-- step 0: 'P:'  (t=18.8 s)
+-- step 1: 'T:DIR LONG.TXT'  (t=21.0 s)
+-- step 2: 'T:TYPE LONG.TXT'  (t=23.8 s)
+-- step 3: 'T:COPY LONG.TXT L2.TXT'  (t=28.8 s)
+-- step 4: 'T:DEL L2.TXT'  (t=31.3 s)
+TR WBOOT SP=D52B STK low=DB7A slack first written=DD00 floor=DD08
+-- step 5: 'T:RET'  (t=33.3 s)
+-- step 6: 'D:eject'  (t=33.6 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 7: 'Q:DIR'  (t=37.6 s)
+-- step 8: 'D:main'  (t=37.9 s)
+-- step 9: 'P:' TIMEOUT  (t=98.1 s)
+-- step 10: 'K:DIR\\r'  (t=98.4 s)
+-- step 11: 'W:0.5'  (t=98.9 s)
+-- step 12: 'K:\\x03'  (t=99.2 s)
+TR WBOOT SP=DBE8 STK low=DB78 slack first written=DD00 floor=DD08
+-- step 13: 'P:'  (t=105.5 s)
+TR WBOOT SP=D52B STK low=DB78 slack first written=DD00 floor=DD08
+-- step 14: 'T:RET'  (t=107.7 s)
+-- step 15: 'D:eject'  (t=108.0 s)
+-- step 16: 'K:DIR\\r'  (t=108.3 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 17: 'U:Ignore?'  (t=110.1 s)
+-- step 18: 'K:R'  (t=110.4 s)
+TR DSKERR A=00 BC=0102 SP=DBDE
+-- step 19: 'U:Ignore?'  (t=111.6 s)
+-- step 20: 'D:main'  (t=111.9 s)
+-- step 21: 'K:R'  (t=112.2 s)
+-- step 22: 'P:'  (t=120.0 s)
+TR WBOOT SP=D52B STK low=DB74 slack first written=DD00 floor=DD08
+-- step 23: 'T:RET'  (t=122.0 s)
+-- step 23: 'T:RET'  (t=122.7 s)
+===== M2
+-- step 0: 'P:'  (t=18.8 s)
+-- step 1: 'T:DIR LONG.TXT'  (t=21.3 s)
+-- step 2: 'T:TYPE LONG.TXT'  (t=24.0 s)
+-- step 3: 'T:COPY LONG.TXT L2.TXT'  (t=30.3 s)
+-- step 4: 'T:DEL L2.TXT'  (t=33.5 s)
+TR WBOOT SP=D52B STK low=DB76 slack first written=DD00 floor=DD09
+-- step 5: 'T:RET'  (t=35.8 s)
+-- step 6: 'D:eject'  (t=36.1 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 7: 'Q:DIR'  (t=39.3 s)
+-- step 8: 'D:main'  (t=39.6 s)
+-- step 9: 'P:' TIMEOUT  (t=99.9 s)
+-- step 10: 'K:DIR\\r'  (t=100.2 s)
+-- step 11: 'W:0.5'  (t=100.7 s)
+-- step 12: 'K:\\x03'  (t=101.0 s)
+TR WBOOT SP=DBEA STK low=DB4C slack first written=DD00 floor=DD09
+-- step 13: 'P:'  (t=107.0 s)
+TR WBOOT SP=D52B STK low=DB4C slack first written=DD00 floor=DD09
+-- step 14: 'T:RET'  (t=109.5 s)
+-- step 15: 'D:eject'  (t=109.8 s)
+-- step 16: 'K:DIR\\r'  (t=110.1 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 17: 'U:Ignore?'  (t=111.1 s)
+-- step 18: 'K:R'  (t=111.4 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 19: 'U:Ignore?'  (t=111.9 s)
+-- step 20: 'D:main'  (t=112.2 s)
+-- step 21: 'K:R'  (t=112.5 s)
+-- step 22: 'P:'  (t=120.0 s)
+TR WBOOT SP=D52B STK low=DB48 slack first written=DD00 floor=DD09
+-- step 23: 'T:RET'  (t=122.2 s)
+-- step 23: 'T:RET'  (t=123.0 s)
+===== M5
+-- step 0: 'P:'  (t=18.8 s)
+-- step 1: 'T:DIR LONG.TXT'  (t=21.3 s)
+-- step 2: 'T:TYPE LONG.TXT'  (t=24.0 s)
+-- step 3: 'T:COPY LONG.TXT L2.TXT'  (t=30.3 s)
+-- step 4: 'T:DEL L2.TXT'  (t=33.5 s)
+TR WBOOT SP=D52B STK low=DB76 slack first written=DD00 floor=DD09
+-- step 5: 'T:RET'  (t=35.8 s)
+-- step 6: 'D:eject'  (t=36.1 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 7: 'Q:DIR'  (t=39.3 s)
+-- step 8: 'D:main'  (t=39.6 s)
+-- step 9: 'P:' TIMEOUT  (t=99.9 s)
+-- step 10: 'K:DIR\\r'  (t=100.2 s)
+-- step 11: 'W:0.5'  (t=100.7 s)
+-- step 12: 'K:\\x03'  (t=101.0 s)
+TR WBOOT SP=DBEA STK low=DB4C slack first written=DD00 floor=DD09
+-- step 13: 'P:'  (t=107.0 s)
+TR WBOOT SP=D52B STK low=DB4C slack first written=DD00 floor=DD09
+-- step 14: 'T:RET'  (t=109.5 s)
+-- step 15: 'D:eject'  (t=109.8 s)
+-- step 16: 'K:DIR\\r'  (t=110.1 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 17: 'U:Ignore?'  (t=111.1 s)
+-- step 18: 'K:R'  (t=111.4 s)
+TR DSKERR A=00 BC=0102 SP=DBE6
+-- step 19: 'U:Ignore?'  (t=111.9 s)
+-- step 20: 'D:main'  (t=112.2 s)
+-- step 21: 'K:R'  (t=112.5 s)
+-- step 22: 'P:'  (t=120.0 s)
+TR WBOOT SP=D52B STK low=DB4C slack first written=DD00 floor=DD09
+-- step 23: 'T:RET'  (t=122.2 s)
+-- step 23: 'T:RET'  (t=123.0 s)

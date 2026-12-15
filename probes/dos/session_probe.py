@@ -295,8 +295,9 @@ def build(steps, out, dsk, clock=False, dskb=None):
         "after time 900 exit", ""])
 
 
-def answer(key, steps, out, dc, blank_entries):
-    """one machine's recorded answer: per step its text and whole screen, then the disk afterwards"""
+def answer(key, steps, out, dc, blank_entries, disk0=None):
+    """one machine's recorded answer: per step its text and whole screen, then the disk afterwards (and before boot:
+    disk0, names and sizes)"""
     rec = {"machine": MACHINES[key][1], "steps": [], "disk": [
         {"name": e["name"], "size": e["size"], "date": e["date"], "time": e["time"], "attr": e["attr"],
          "sha256": e["sha256"]} for e in dc["entries"]]}
@@ -309,6 +310,8 @@ def answer(key, steps, out, dc, blank_entries):
             rec["steps"].append({"step": steps[int(head[1])], "timeout": "TIMEOUT" in head, "screen": rows})
     if blank_entries is not None:
         rec["blank"] = blank_entries
+    if disk0 is not None:
+        rec["disk0"] = disk0
     return rec
 
 
@@ -435,6 +438,9 @@ def main():
             os.chmod(dsk + ".ro", 0o644)
         open(dsk + ".ro", "wb").write(img)
         os.chmod(dsk + ".ro", 0o444)                  # read-only: openMSX write-protects it
+        # the disk before boot: names and sizes only (compare_recorded's free-bytes allowance when a script deletes
+        # the files under test, cmd_open_files's DEL *.*)
+        disk0 = [{"name": e["name"], "size": e["size"]} for e in DC.disk_contents(open(dsk, "rb").read())["entries"]]
         script = probe_tmp.tmp(f"session_{key}.tcl")
         open(script, "w").write(build(steps, out, dsk, clock=key in CLOCKED, dskb=dskb))
         p = subprocess.Popen(omsx_preflight.guarded(
@@ -486,7 +492,7 @@ def main():
             except Exception:
                 blank_entries = {"bpb": {k: v for k, v in DC.bpb(blank).items() if not k.endswith("_off")}}
         if mode:
-            got = answer(key, steps, out, dc, blank_entries)
+            got = answer(key, steps, out, dc, blank_entries, disk0)
             if dcb is not None:
                 got["diskb"] = [{"name": e["name"], "size": e["size"], "date": e["date"], "time": e["time"],
                                  "attr": e["attr"], "sha256": e["sha256"]} for e in dcb["entries"]]

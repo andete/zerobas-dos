@@ -24,6 +24,7 @@ different layout or scroll position cannot shift what a group is taken to have s
     python3 tools/compare_recorded.py [--wording src/wording.json] REF.json SUBJECT.json [MACHINE ...]
                                                                               exit 1 on any difference
 DIR's free bytes may differ by exactly the clusters the files under test take less (or more) on the subject's disk.
+(the disk afterwards, drive B's, or the disk before boot when the answers record it: a script may delete them).
 """
 import json
 import os
@@ -194,7 +195,7 @@ def same_item(x, y, deltas):
 def compare(ref, sub, machine, wording=None):
     """the differences between a reference answer and a subject's, as (level, where, what)"""
     diffs = []
-    deltas = {under_test_delta(ref, sub, k) for k in ("disk", "diskb")}
+    deltas = {under_test_delta(ref, sub, k) for k in ("disk", "diskb", "disk0")}   # disk0: before boot
     if len(ref["steps"]) != len(sub["steps"]):
         diffs.append(("information", "steps", f"{len(sub['steps'])} steps against {len(ref['steps'])}"))
     rs, ss = groups(ref["steps"], machine), groups(sub["steps"], machine, wording)

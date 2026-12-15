@@ -15,7 +15,8 @@ to, its source class, target, slot and registers. Returns into a ROM (SP two hig
     python3 -u probes/dos/bdosmap_probe.py --com rdseq.asm --equ ROWS=1 M2     (another exerciser of ours)
     python3 -u probes/dos/bdosmap_probe.py --com wpabort.asm --ro M2           (from a write-protected disk)
     ... --then "COPY SECOND.DAT W1.TXT"     another AUTOEXEC.BAT line after the exerciser, recorded too
-ZB_CALLS_IN_ORDER=1 adds the calls into the ROMs and their RAM routines in order, repeats folded (m1_wp.sh).
+ZB_CALLS_IN_ORDER=1 adds the calls into the ROMs and their RAM routines in order, repeats folded (m1_wp.sh), with
+MSXDOS.SYS's own writes from the disk ROM's RAM up (KW: address only) among them.
 """
 import collections
 import os
@@ -233,10 +234,10 @@ def main():
                 if s.endswith("-by-RET") or (s in ("kernel", "page0") and (sl != "3-0" or t == "F368")):
                     print(f"          {s}->${t}: {regs}")
         if os.environ.get("ZB_CALLS_IN_ORDER"):     # the calls into the ROMs and their RAM routines in order, repeats
-            print("   calls in order (row, from, target, slot, registers; xN: repeated):")   # folded (wpabort.asm)
+            print("   calls in order (row, from, target, slot, registers; KW row class address; xN: repeated):")   # folded (wpabort.asm)
             prev, n = None, 0
             for l in lines + [None]:
-                if l is not None and not l.startswith("CALL "):
+                if l is not None and not l.startswith(("CALL ", "KW ")):   # KW: MSXDOS.SYS's own write, address
                     continue
                 k = " ".join(l.split()[1:5]) if l else None
                 if k == prev:

@@ -1,6 +1,9 @@
 # C5 / C7 COPY's date rule, DEL, DIR with attributes, batch edge cases (prediction: DIR hides hidden and system
 # files; a one-to-one COPY keeps the date even with wildcards; DEL ignores read-only; any key other than Y/N at
 # 'Terminate batch file' asks again; %5 missing is empty)
+# (2026-12-15: an S: after the batch's N -- the batch goes on, TYPE T1.TXT, after the first A>; the next line was
+# typed into it and lost characters on the NMS 8250 / 8255, Microsoft's "EL C?.TXT", "DIC*" included. Answers
+# recorded again; they also record the disk before boot, disk0, for DIR's free bytes after DEL *.*.)
 F:T1.TXT="HELLO\r\n\x1a"
 F:T2.TXT="SECOND\r\n\x1a"
 F:HID.TXT@02="H\r\n\x1a"
@@ -27,6 +30,7 @@ K:x
 S:
 K:N
 P:
+S:
 T:DEL C?.TXT
 T:DIR C*.*
 Q:DEL *.*

@@ -340,6 +340,176 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "National_CF-3300",
    "steps": [
     {
@@ -397,7 +567,32 @@
       "  T1       TXT       8",
       "         1 file",
       "    374784 bytes free",
-      "  A>COPY T1.TXT W1.TXT"
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? ."
+     ],
+     "step": "U:Ignore?",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>DIR T1.TXT",
+      "  T1       TXT       8",
+      "         1 file",
+      "    374784 bytes free",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? R",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "K:R",
      "timeout": false
@@ -1533,6 +1728,176 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "Philips_VG_8020_HBDF1",
    "steps": [
     {
@@ -1591,6 +1956,25 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? ."
      ],
+     "step": "U:Ignore?",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>DIR T1.TXT",
+      "  T1       TXT       8",
+      "         1 file   374784 bytes free",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
+     ],
      "step": "K:R",
      "timeout": false
     },
@@ -1605,6 +1989,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? ."
      ],
@@ -1623,6 +2009,8 @@
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I"
      ],
      "step": "K:I",
@@ -1639,6 +2027,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1658,6 +2048,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1678,6 +2070,8 @@
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
@@ -1689,8 +2083,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
@@ -1698,6 +2090,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1711,8 +2105,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
@@ -1720,6 +2112,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1733,8 +2127,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
@@ -1742,6 +2134,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1755,13 +2149,14 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1777,12 +2172,12 @@
     },
     {
      "screen": [
-      "  Current date is Sun  1-01-1984",
-      "  Enter new date:",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1799,12 +2194,12 @@
     },
     {
      "screen": [
-      "  Current date is Sun  1-01-1984",
-      "  Enter new date:",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1821,12 +2216,12 @@
     },
     {
      "screen": [
-      "  Current date is Sun  1-01-1984",
-      "  Enter new date:",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1843,12 +2238,12 @@
     },
     {
      "screen": [
-      "  Current date is Sun  1-01-1984",
-      "  Enter new date:",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1865,12 +2260,12 @@
     },
     {
      "screen": [
-      "  Current date is Sun  1-01-1984",
-      "  Enter new date:",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1887,10 +2282,10 @@
     },
     {
      "screen": [
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1909,10 +2304,10 @@
     },
     {
      "screen": [
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1931,10 +2326,10 @@
     },
     {
      "screen": [
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1953,10 +2348,10 @@
     },
     {
      "screen": [
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1975,10 +2370,10 @@
     },
     {
      "screen": [
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -1997,10 +2392,10 @@
     },
     {
      "screen": [
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2019,10 +2414,10 @@
     },
     {
      "screen": [
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2041,10 +2436,10 @@
     },
     {
      "screen": [
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2063,10 +2458,10 @@
     },
     {
      "screen": [
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2085,10 +2480,10 @@
     },
     {
      "screen": [
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2107,8 +2502,8 @@
     },
     {
      "screen": [
-      "         1 file   374784 bytes free",
-      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2129,7 +2524,7 @@
     },
     {
      "screen": [
-      "  A>COPY T1.TXT W1.TXT",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2162,7 +2557,6 @@
       "  Bad command or file name",
       "  A>IAADIR T*.TXT",
       "  Bad command or file name",
-      "  A>FORMAT",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2670,6 +3064,176 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "Philips_NMS_8250",
    "steps": [
     {
@@ -2720,7 +3284,27 @@
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
-      "  A>COPY T1.TXT W1.TXT"
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
+     ],
+     "step": "U:Ignore?",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT       8",
+      "         1 file   374784 bytes free",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "K:R",
      "timeout": false
@@ -2735,6 +3319,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? ."
      ],
@@ -2752,6 +3338,8 @@
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I"
      ],
      "step": "K:I",
@@ -2767,6 +3355,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2785,6 +3375,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2804,6 +3396,8 @@
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
@@ -2815,7 +3409,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  A>",
@@ -2823,6 +3416,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2836,7 +3431,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  A>",
@@ -2844,6 +3438,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2857,7 +3453,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  A>",
@@ -2865,6 +3460,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2878,13 +3475,13 @@
     },
     {
      "screen": [
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2900,12 +3497,13 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2922,12 +3520,13 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2944,12 +3543,13 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2966,12 +3566,13 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -2988,12 +3589,13 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3010,11 +3612,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3033,11 +3634,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3056,11 +3656,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3079,11 +3678,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3102,11 +3700,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3125,11 +3722,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3148,11 +3744,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3171,11 +3766,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3194,11 +3788,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3217,11 +3810,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3240,8 +3832,8 @@
     },
     {
      "screen": [
-      "         1 file   374784 bytes free",
-      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3262,7 +3854,7 @@
     },
     {
      "screen": [
-      "  A>COPY T1.TXT W1.TXT",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3811,6 +4403,176 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "diskb": [],
    "machine": "Philips_NMS_8255",
    "steps": [
@@ -3862,7 +4624,27 @@
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
-      "  A>COPY T1.TXT W1.TXT"
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
+     ],
+     "step": "U:Ignore?",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT       8",
+      "         1 file   374784 bytes free",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "K:R",
      "timeout": false
@@ -3877,6 +4659,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? ."
      ],
@@ -3894,6 +4678,8 @@
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I"
      ],
      "step": "K:I",
@@ -3909,6 +4695,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3927,6 +4715,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3946,6 +4736,8 @@
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
@@ -3957,7 +4749,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  A>",
@@ -3965,6 +4756,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3978,7 +4771,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  A>",
@@ -3986,6 +4778,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -3999,7 +4793,6 @@
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  A>",
@@ -4007,6 +4800,8 @@
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4020,13 +4815,13 @@
     },
     {
      "screen": [
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4042,12 +4837,13 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4064,12 +4860,13 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4086,12 +4883,13 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4108,12 +4906,13 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4130,12 +4929,13 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4152,11 +4952,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4175,11 +4974,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4198,11 +4996,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4221,11 +5018,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4244,11 +5040,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4267,11 +5062,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4290,11 +5084,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4313,11 +5106,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4336,11 +5128,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4359,11 +5150,10 @@
     },
     {
      "screen": [
-      "  A>",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   374784 bytes free",
       "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4382,8 +5172,8 @@
     },
     {
      "screen": [
-      "         1 file   374784 bytes free",
-      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4404,7 +5194,7 @@
     },
     {
      "screen": [
-      "  A>COPY T1.TXT W1.TXT",
+      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
@@ -4620,6 +5410,7 @@
   "D:ro",
   "T:DIR T1.TXT",
   "Q:COPY T1.TXT W1.TXT",
+  "U:Ignore?",
   "K:R",
   "S:",
   "K:I",

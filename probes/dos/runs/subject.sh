@@ -5,13 +5,19 @@
 # M1: our MSXDOS.SYS (build/, `make dos`) with Microsoft's COMMAND.COM as the subject of recorded session scripts:
 # each script is run with --subject and --record into a subject answer of ours, then judged against the reference
 # answer (tests/recorded/<script>.json) by tools/compare_recorded.py. One summary block per script.
-#   bash probes/dos/runs/subject.sh SCRIPT ...        machines: SUBJECT_MACHINES (default CF HB M2 M5)
+#   bash probes/dos/runs/subject.sh SCRIPT ...        machines: SUBJECT_MACHINES (default CF HB M2 M5); SUBJECT_REV=commit
+#                                                     builds that commit's MSXDOS.SYS instead of the working tree's
 # Output as committed: scratchpad/m1_reload_20261215.out (session_reload cmd_reload_drive cmd_twodrive)
 #                      scratchpad/m1_fake_20261215.out (--fake 3000 8000 20000, see the end of this script)
 set -u
 cd "$(dirname "$0")/../../.."
-make -s dos || exit 1
-T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/subject_rec"; mkdir -p $T/files; cp build/MSXDOS.SYS $T/files/
+T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/subject_rec"; mkdir -p $T/files
+if [ -n "${SUBJECT_REV:-}" ]; then          # another commit's MSXDOS.SYS (git archive), e.g. to tell a regression from timing
+  rm -rf $T/rev; mkdir -p $T/rev; git archive $SUBJECT_REV | tar -x -C $T/rev || exit 1
+  make -s -C $T/rev dos > /dev/null || exit 1; cp $T/rev/build/MSXDOS.SYS $T/files/
+else
+  make -s dos || exit 1; cp build/MSXDOS.SYS $T/files/
+fi
 if [ "${1:-}" = --fake ]; then
   shift
   for size in "$@"; do

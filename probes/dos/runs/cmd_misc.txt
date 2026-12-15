@@ -1,4 +1,7 @@
 # C5 DATE TIME MODE VERIFY PAUSE REM, an unknown command, drive change (MSX2 TH ch.3 2.2)
+# (2026-12-15: the last step S:, not P: -- after the x typed at A> no prompt comes, so P: could only time out after
+# 60 s, and on the HBD-F1 that picture once caught the screen laid out at the wrong width under ours, a capture
+# transient that came and went with our code's timing. Answers recorded again.)
 Q:DATE
 K:\r
 P:
@@ -45,4 +48,4 @@ K:x
 P:
 Q:A:
 K:x
-P:
+S:
