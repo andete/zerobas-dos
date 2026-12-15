@@ -1,0 +1,95 @@
+######## diskve: diskve
+CF: 3 difference(s)
+   information step 6 'T:WARM T': reference ('unclassified', '54C 042B DBF2  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBF0  A8=FF EI=0 P=K')
+   information step 16 'T:WARM T': reference ('unclassified', '54C 042B DBF2  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBF0  A8=FF EI=0 P=K')
+   information step 26 'T:WARM T': reference ('unclassified', '54C 042B DBF2  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBF0  A8=FF EI=0 P=K')
+HB: 1 difference(s)
+   information step 26 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+M2: 3 difference(s)
+   information step 6 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 16 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 26 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+######## abort: abort
+CF: 7 difference(s)
+   information step 9 'T:WARM T': reference ('unclassified', '54C 042B DBF2  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBF0  A8=FF EI=0 P=K')
+   information step 19 'T:WARM T': reference ('unclassified', '54C 042B DBF2  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBF0  A8=FF EI=0 P=K')
+   information step 27 'T:WARM T': reference ('unclassified', '54C 042B DBF2  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBF0  A8=FF EI=0 P=K')
+   information step 35 'T:WARM T': reference ('unclassified', '54C 042B DBF2  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBF0  A8=FF EI=0 P=K')
+   information step 51 'T:WARM T': reference ('unclassified', '54C 042B DBF2  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBF0  A8=FF EI=0 P=K')
+   information step 60 'S:': reference (nothing) / subject ('own-program-output', 'R=4B')
+   information step 61 'T:WARM T': reference (nothing) / subject ('BAD_COMMAND', ())
+HB: 9 difference(s)
+   information step 9 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 19 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 27 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 35 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 43 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 51 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 58 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 60 'S:': reference (nothing) / subject ('own-program-output', 'R=00')
+   information step 61 'T:WARM T': reference ('BAD_COMMAND', ()) / subject ('unclassified', 'G?xG?AG?G?WG?AG?RG?MG? Write error')
+M2: 7 difference(s)
+   information step 9 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 19 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 27 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 35 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 51 'T:WARM T': reference ('unclassified', 'DBF2  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBF0  A8=FF EI=0 P=K H=K')
+   information step 56 'S:': reference ('own-program-output', 'R=17') / subject (nothing)
+   information step 58 'S:': reference (nothing) / subject ('own-program-output', 'R=4B')
+######## badmedia: badmedia
+CF: AGREE
+HB: 3 difference(s)
+   information step 21 'T:\\x08WARM T': reference ('unclassified', 'DBEA  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K')
+   information step 32 'T:\\x08WARM T': reference ('unclassified', 'DBEA  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K')
+   information step 65 'T:\\x08WARM T': reference ('unclassified', 'DBEA  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K')
+M2: 3 difference(s)
+   information step 21 'T:\\x08WARM T': reference ('unclassified', 'DBEA  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K')
+   information step 32 'T:\\x08WARM T': reference ('unclassified', 'DBEA  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K')
+   information step 65 'T:\\x08WARM T': reference ('unclassified', 'DBEA  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K')
+######## badmedia_A: badmedia_A
+CF: 2 difference(s)
+   information step 21 'T:\\x08WARM T': reference ('unclassified', '54C 042B DBEA  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBE8  A8=FF EI=0 P=K')
+   information step 32 'T:\\x08WARM T': reference ('unclassified', '54C 042B DBEA  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBE8  A8=FF EI=0 P=K')
+######## dmkerr: dmkerr_dcrc_A
+CF: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', '54C 042B DBE8  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBE6  A8=FF EI=0 P=K')
+HB: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE6  A8=FF EI=0 P=K H=K')
+M2: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE6  A8=FF EI=0 P=K H=K')
+######## dmkerr: dmkerr_dcrc_I
+CF: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', '54C 042B DBE8  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBE6  A8=FF EI=0 P=K')
+HB: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE6  A8=FF EI=0 P=K H=K')
+M2: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE6  A8=FF EI=0 P=K H=K')
+######## dmkerr: dmkerr_gone_A
+CF: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', '54C 042B DBE8  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBE6  A8=FF EI=0 P=K')
+HB: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE6  A8=FF EI=0 P=K H=K')
+M2: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE6  A8=FF EI=0 P=K H=K')
+######## dmkerr: dmkerr_idcrc_A
+CF: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', '54C 042B DBE8  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBE6  A8=FF EI=0 P=K')
+HB: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE6  A8=FF EI=0 P=K H=K')
+M2: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE6  A8=FF EI=0 P=K H=K')
+######## dmkerr: dmkerr_ok_A
+CF: AGREE
+HB: AGREE
+M2: AGREE
+######## dmkerr: dmkerr_trk_A
+CF: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', '54C 042B DBE8  A8=FF EI=0 P=K') / subject ('unclassified', '54C 042B DBE6  A8=FF EI=0 P=K')
+HB: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE6  A8=FF EI=0 P=K H=K')
+M2: 1 difference(s)
+   information step 10 'T:\\x08WARM T': reference ('unclassified', 'DBE8  A8=FF EI=0 P=K H=K') / subject ('unclassified', 'DBE6  A8=FF EI=0 P=K H=K')
+######## badfat: badfat
+CF: AGREE
+HB: AGREE
+M2: AGREE

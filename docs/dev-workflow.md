@@ -73,13 +73,18 @@ have lasting value"):
 - **How our code will be compared.** Our files run as the subject, never replayed; the reference side comes from
   the recorded answers, so no reference ROM and no Microsoft file is needed. [compare_recorded.py](../tools/compare_recorded.py)
   judges a subject's answer by the exactness levels of [spec-plan.md](spec-plan.md), not by equal screens: the disk
-  afterwards exact (MSXDOS.SYS and COMMAND.COM excepted); per step, the information items it showed -- message classes
+  afterwards exact (MSXDOS.SYS and COMMAND.COM excepted); per group of steps -- the snapshots (`K:` `W:` `D:` `B:`)
+  up to and with the next step that waits on a marker (`T:` `P:` `Q:` `S:` `U:`), judged by that step's screen
+  against the group before, so where between two markers a key lands or a screen was caught does not count -- the
+  information items it showed -- message classes
   from the catalogue ([messages.md](command/messages.md)) with their arguments, DIR's files / order / sizes / dates /
   count / free bytes, file contents, the current drive -- exact; wording, layout, wrapping, DIR's time column free.
   Our files give their own wording to the catalogue as a table mapped onto its classes
   ([src/wording.json](../src/wording.json), `--wording`). Also presentation: the banner's copyright year; DIR's free
   bytes off by exactly the clusters the files under test take less or more; a screen caught mid-print (its last row
-  cut short and continued on the next screen: that step and the next are judged together). Run our files against the
+  cut short and continued on the next screen: that group and the next are judged together); in a group that types a
+  control key (Ctrl-C, Ctrl-S), how many listing rows (DIR, TYPE) came out before it took effect, and "^C" printed
+  over the start of a row after a carriage return (session_ctrl on the HBD-F1, under ours). Run our files against the
   recorded answers with [subject.sh](../probes/dos/runs/subject.sh). Its controls
   ([test_comparator.py](../tools/test_comparator.py), in `make check`) mutate a recorded answer: presentation changes
   must agree, information and effect changes must differ.

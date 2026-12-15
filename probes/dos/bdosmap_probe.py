@@ -12,6 +12,7 @@ MSXDOS.SYS's own code with the row it belongs
 to, its source class, target, slot and registers. Returns into a ROM (SP two higher) are not addressed.
 
     python3 -u probes/dos/bdosmap_probe.py [CF HB M2]
+    python3 -u probes/dos/bdosmap_probe.py --com rdseq.asm --equ ROWS=1 M2     (another exerciser of ours)
 """
 import collections
 import os
@@ -90,8 +91,8 @@ proc trk {} {
     if {$k in {rom diskrom-ram bios-ram diskrom-code} && $sp == $::prevsp + 2 && ($k eq "rom" || $::prevk in {kernel page0})} {
       set i [lsearch -exact $::frames [expr {$sp - 2}]]
       if {$i >= 0} { set ::frames [lreplace $::frames $i end] } elseif {$::prevk in {kernel page0}} {
-        say [format "CALL %%s %%s-by-RET %%04X %%s AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X" $row $::prevk $pc \
-          [string map {" " "-"} [get_selected_slot [expr {$pc >> 14}]]] [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy]] } }
+        say [format "CALL %%s %%s-by-RET %%04X %%s AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X" $row $::prevk $pc \
+          [string map {" " "-"} [get_selected_slot [expr {$pc >> 14}]]] [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp] } }
     if {$row == 255 && $k eq "tpa"} { say "DONE"; exit }
     # recorded: a call into a ROM from RAM code outside the TPA; and (ruling 2026-12-03, "that hop only") a call from
     # MSXDOS.SYS's code (kernel, page 0) into the ROMs' RAM-resident routines. Never a move into MSXDOS.SYS's own code.
@@ -108,6 +109,14 @@ proc romrd {} {
   set a $::wp_last_address
   if {$a >= 0xF100 || ($a >= $::top && $a < 0xF100)} { say "RD [cap::byte 0xB000] [format %%04X $a]" } }
 if {%(reads)s} { debug set_watchpoint read_mem {0xD000 0xFFFF} {} romrd }
+# MSXDOS.SYS's own writes into the disk ROM's RAM and the system area (from $4030's answer up): the address and the
+# writer's class only -- never a value, never the PC
+proc kwr {} {
+  set pc [reg pc]
+  if {!$::on || [klass $pc] ni {kernel page0}} { return }
+  set a $::wp_last_address
+  if {$a >= $::dfloor} { say "KW [cap::byte 0xB000] [klass $pc] [format %%04X $a]" } }
+if {%(reads)s} { debug set_watchpoint write_mem {0xD000 0xFFFF} {} kwr }
 debug set_bp 0x0100 {} at0100
 after time 120 { say "TIMEOUT"; exit }
 """
@@ -132,9 +141,14 @@ def main():
         i = args.index("--com")
         src = args[i + 1]
         del args[i:i + 2]
+    equ = []
+    while "--equ" in args:           # NAME=VALUE for the exerciser's assembly (rdseq.asm: ROWS=1)
+        i = args.index("--equ")
+        equ += ["--equ", args[i + 1]]
+        del args[i:i + 2]
     keys = args or ["CF"]
     com_path = probe_tmp.tmp("BDOSMAP.COM")
-    p = subprocess.run([PASMO, src, com_path], cwd=HERE, capture_output=True, text=True, timeout=60)
+    p = subprocess.run([PASMO] + equ + [src, com_path], cwd=HERE, capture_output=True, text=True, timeout=60)
     if p.returncode:
         raise SystemExit(p.stderr)
     com = open(com_path, "rb").read()
@@ -170,6 +184,9 @@ def main():
             if l.startswith("XP "):
                 _, row, src, d, t = l.split()
                 xk[(int(row), src, {"-2": "call", "2": "return"}.get(d, f"sp{int(d):+d}") + " p0:" + t)] += 1
+                continue
+            if l.startswith("KW "):
+                xo.append(l)
                 continue
             if l.startswith("XO "):
                 xo.append(l)

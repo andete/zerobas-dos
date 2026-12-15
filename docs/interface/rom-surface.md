@@ -234,6 +234,21 @@ gets back was not recorded `[M bdosmap_CF row 255]` `[A]`.
 - DE and HL as the caller passed them (SETDTA's DE, RDABS's DE and HL, CONOUT's E).
 - **For the FCB functions DE = `$DA40`**: the ROM gets a copy of the caller's FCB in MSXDOS.SYS's memory, not the
   caller's address.
+- **`$F306`, the ROM's flag cell: set before every entry.** MSXDOS.SYS's own code writes `$F304`, `$F305` and
+  `$F306` once per call, each function the console's included (89 times in a row of one RDSEQ and 88 CONOUTs; the
+  address and the writer's class only, no value), and the ROM's RDSEQ reads `$F306`; at RDSEQ's entry Microsoft's SP is `$DBFE`, one word on its stack (ours: `$DBFC`) `[M [m1_rdseq_xing_20261215.out](../../scratchpad/m1_rdseq_xing_20261215.out): bdosmap_probe.py --com rdseq.asm, NMS 8250]`.
+  **Left 00h, RDSEQ ends after one record**: our MSXDOS.SYS without the write read record 0 and then returned
+  A = 01h (end of file) with the current record left at 1, on a 3-record file of ours, where Microsoft's read all three; 01h
+  written there before each entry fixes it, 00h written there does not; through `$F37D` the read works either way
+  (`$F37D` sets the cell itself) `[M [m1_rdseq_20261215.out](../../scratchpad/m1_rdseq_20261215.out)]`. The same
+  run excluded A (22h as Microsoft's), HL, the FCB copy's length (33 bytes) and the entry SP (`$DBFE` as Microsoft's).
+  The value 01h is zerobas's black-box finding (its `disk/kernel.asm`); what `$F304`-`$F305` hold, and whether the ROM reads
+  them, is not measured: no ROM read of either was recorded in the RDSEQ rows `[A]`.
+- **HL on the way back: B, A while `$F306` is still set.** A handler that clears the cell returns its own HL (GDATE:
+  the year, ALLOC: the free clusters); one that leaves it set gives the caller HL = B, A (VERSION `$0022`, CURDRV
+  `$C400` with B = C4h, CONST `$3C00`), the same through `$0005` as through `$F37D`, on the NMS 8250
+  `[M [m1_regs_20261215.out](../../scratchpad/m1_regs_20261215.out)]`; our MSXDOS.SYS returned the ROM's HL raw
+  (VERSION `$02F1`) before this rule.
 - IX is the caller's (not at row 255, above). `$F368` keeps every register (its call and the RET into the function
   carry the same values in every row) `[M [bdosmap_split_20261214.out](../../scratchpad/bdosmap_split_20261214.out)]`. IY was never set by bdosmap: each call arrives with what the last one left (VERSION, the first, with `$DA40`), so whether IY passes through is not measured `[A]`.
 

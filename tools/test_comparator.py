@@ -89,6 +89,75 @@ def cut_last(garble):
     return sub, False
 
 
+CTRL = json.load(open(os.path.join(ROOT, "tests", "recorded", "session_ctrl.json")))["machines"]["HB"]
+
+
+def ctrl_c(how):
+    """session_ctrl (VG-8020 + HBD-F1): the first "^C" row, from the step that shows it on -- 'over': printed over the
+    start of the row above (a carriage return before it, no line feed); 'gone': removed"""
+    sub = copy.deepcopy(CTRL)
+    changed = False
+    for st in sub["steps"]:
+        rows = st["screen"]
+        k = next((j for j, r in enumerate(rows) if r.strip() == "^C"), None)
+        if k is None or k == 0:
+            continue
+        if how == "over":
+            above = rows[k - 1]
+            rows[k - 1] = "  ^C" + above.strip()[2:]
+            del rows[k]
+            rows.append("")
+        else:
+            del rows[k]
+            rows.append("")
+        changed = True
+    return sub, changed
+
+
+def later_ctrl_c():
+    """session_ctrl (HBD-F1): Ctrl-C taking one DIR row later -- an extra listing row before the "^C" row"""
+    sub = copy.deepcopy(CTRL)
+    changed = False
+    for st in sub["steps"]:
+        rows = st["screen"]
+        k = next((j for j, r in enumerate(rows) if r.strip() == "^C"), None)
+        if k is None or k == 0 or not re.match(r"\s*[A-Z0-9]+ +[A-Z0-9]* +\d+ ", rows[k - 1]):
+            continue
+        rows.insert(k, "  ZZZ      BAS     100  1-01-84 12:00a")
+        del rows[0]
+        changed = True
+    return sub, changed
+
+
+def snapshot_late():
+    """cmd_copy (CF-3300): every snapshot step (K: W: D: B:) shows the screen of the marker step that follows it --
+    the same run, caught later"""
+    sub = copy.deepcopy(REF)
+    steps = sub["steps"]
+    changed = False
+    for i, st in enumerate(steps):
+        if st["step"][:2] in ("K:", "W:", "D:", "B:"):
+            nxt = next((s for s in steps[i + 1:] if s["step"][:1] in "TPQSU"), None)
+            if nxt is not None and nxt["screen"] != st["screen"]:
+                st["screen"] = list(nxt["screen"])
+                changed = True
+    return sub, changed
+
+
+def ctrl_prompt_drive():
+    """session_ctrl (HBD-F1): the prompt after the Ctrl-C shows drive B, not A -- a non-listing item in a group that
+    types a control key"""
+    sub = copy.deepcopy(CTRL)
+    changed = False
+    for st in sub["steps"]:
+        rows = st["screen"]
+        k = next((j for j, r in enumerate(rows) if r.strip() == "^C"), None)
+        if k is not None and k + 1 < len(rows) and rows[k + 1].strip().startswith("A>"):
+            rows[k + 1] = rows[k + 1].replace("A>", "B>", 1)
+            changed = True
+    return sub, changed
+
+
 def case_cases():
     w = {"FILE_NOT_FOUND": r"No such file"}
     yield "A1 the reference against itself", (copy.deepcopy(REF), True), None, True
@@ -109,6 +178,11 @@ def case_cases():
     yield "D7 DIR's free bytes 1024 higher, the files under test unchanged", rows_map(REF, free_plus(1024)), None, False
     yield "A8 a screen caught mid-print (its last row cut short, the next screen continues it; session_reload)", cut_last(False), None, True, RELOAD
     yield "D9 a screen's last row replaced by text the next screen does not continue (session_reload)", cut_last(True), None, False, RELOAD
+    yield "A9 Ctrl-C's ^C printed over the start of the row above (session_ctrl)", ctrl_c("over"), None, True, CTRL
+    yield "D10 Ctrl-C's ^C missing (session_ctrl)", ctrl_c("gone"), None, False, CTRL
+    yield "A10 Ctrl-C taking one DIR row later (session_ctrl)", later_ctrl_c(), None, True, CTRL
+    yield "A11 every snapshot step caught later, showing the next marker step's screen (cmd_copy)", snapshot_late(), None, True
+    yield "D11 the prompt after Ctrl-C on drive B (session_ctrl)", ctrl_prompt_drive(), None, False, CTRL
     yield "D8 a smaller MSXDOS.SYS and DIR's free bytes 2048 higher", both(
         disk_map(REF, lambda e: dict(e, size=e["size"] - 1024) if e["name"] == "MSXDOS.SYS" else e)[0], free_plus(2048)), None, False
 

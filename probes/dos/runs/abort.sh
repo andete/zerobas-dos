@@ -7,6 +7,8 @@
 # before the program's RDABS and answers the prompt with A, then (a second G) with I; mode H (our routine RETurns instead of handing on, C as entered or 0 / 1 / 2, no key typed, the disk back before the check) separates who prints the prompt and what the returned C makes the ROM do. Writes
 # probes/dos/runs/cmd_abort.txt (WARM.COM's bytes inline).
 # Output as committed: scratchpad/abort_20261214.out
+# SUBJECT=DIR runs it on our files in DIR (--subject), OUT=FILE writes there instead, REC=DIR records the screens
+# there as JSON for tools/compare_recorded.py (m1_errors.sh)
 set -u
 cd "$(dirname "$0")/../../.."
 d=$(mktemp -d /tmp/zerobas-dos/abort.XXXXXX)
@@ -20,4 +22,4 @@ one() { printf 'K:WARM %s\\r\nU:G?\nD:eject\nK:x\nS:\nK:%s\nS:\nD:main\nS:\nT:WA
   for v in "" " 0" " 1" " 2"; do printf 'K:WARM H%s\\r\nU:G?\nD:eject\nK:x\nS:\nD:main\nS:\nT:WARM T\n' "$v"; done
   one E A
 } > probes/dos/runs/cmd_abort.txt
-python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 8 --script probes/dos/runs/cmd_abort.txt > scratchpad/abort_20261214.out 2>&1
+python3 -u probes/dos/session_probe.py ${SUBJECT:+--subject $SUBJECT} ${@:-CF HB M2} --rows 8 --script probes/dos/runs/cmd_abort.txt ${REC:+--record $REC/abort.json} > ${OUT:-scratchpad/abort_20261214.out} 2>&1

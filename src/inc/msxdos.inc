@@ -13,15 +13,26 @@ WARMF    equ 0D61Ah     ; COMMAND.COM's warm flag (0: start as at power-on)
 CELLEND  equ 0D658h     ; the last of the cells COMMAND.COM reads, $D613-$D658          [build-design.md 3.2]
 SYSSTK   equ 0DC00h     ; our stack top; COMMAND.COM is entered with SP here            [shell.md]
 VARS     equ 0DC00h     ; our variables, $DC00-$DC5A (spare: nothing else writes there)  [build-design.md 3.1]
+RTBASE   equ 0DC18h     ; the disk-error handler's long texts, copied there at the start (restext.asm)
 LDFCB    equ 0DC5Bh     ; the FCB COMMAND.COM is loaded with (IY at its entry)          [shell.md, rom-surface.md]
 RESEND   equ 0DC80h     ; the end of our part, as passed to $50A9 (DE)                  [rom-surface.md]
-CODEEND  equ 0DB00h     ; the resident code must end below this: the stack grows down from SYSSTK
+    if defined RDN or defined RDA or defined RDX or defined RDS
+CODEEND  equ 0DB40h     ; m1_rdseq.sh's experiments only: not a layout
+    else
+CODEEND  equ 0DB20h     ; the resident code must end below this: the stack grows down from SYSSTK (measured
+                        ; to $DB42 with a disk error answered Retry, stack_depth_20261215.out: 34 bytes left)
+    endif
 
 ; ---- the disk ROM: published RAM cells and de-facto entries (rom-surface.md) ----
 DISKVE   equ 0F323h     ; pointer to a word holding the disk-error handler's address
 BREAKV   equ 0F325h     ; pointer to a word holding the Ctrl-C handler's address
 ROMP1    equ 0F368h     ; page 1 to the disk ROM (through page-0 ENASLT)
 RAMP1    equ 0F36Bh     ; page 1 to page 3's RAM slot
+F306     equ 0F306h     ; set to 01h before each entry by RET; if the ROM's handler leaves it set, the caller gets
+                        ; HL = B, A (as through $F37D)                                    [rom-surface.md]
+    ifndef RDF
+RDF      equ 1          ; the value written there (m1_rdseq.sh RDF=0: the experiment that found it)
+    endif
 F37D     equ 0F37Dh     ; the disk ROM's BDOS entry for Disk BASIC (C = function)
 R4030    equ 4030h      ; returns HL = the bottom of the disk ROM's RAM
 R50A9    equ 50A9h      ; HL = $D606, DE = $DC80: returns IX = DE = drive B's DPB

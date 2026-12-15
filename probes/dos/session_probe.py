@@ -172,7 +172,24 @@ def trace_tcl(out):
            ("d_back", 'trsay [format "  ROM A=%02X HL=%04X" [expr {[reg af] >> 8}] [reg hl]]'),
            ("r_wboot", 'trsay [format "WBOOT SP=%04X" [reg sp]]'),
            ("r_load", 'trsay "LOAD"'),
-           ("dskerr", 'trsay [format "DSKERR A=%02X BC=%04X" [expr {[reg af] >> 8}] [reg bc]]')]
+           ("dskerr", 'trsay [format "DSKERR A=%02X BC=%04X SP=%04X" [expr {[reg af] >> 8}] [reg bc] [reg sp]]')]
+    for l in os.environ.get("ZB_TRACE_EXTRA", "").split():     # more labels of ours, each: SP and the registers
+        bps.append((l, f'trsay [format "{l} SP=%04X AF=%04X BC=%04X DE=%04X HL=%04X IX=%04X IY=%04X" [reg sp] [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy]]'))
+    for e in os.environ.get("ZB_TRACE_MEM", "").split():       # label:address:length -- bytes of OUR memory only
+        l, a, n = e.split(":")
+        a = t[a] if a in t else int(a, 16)
+        n = int(n)
+        if not (t["r_base"] <= a and a + n <= t["RESEND"]):
+            raise SystemExit(f"ZB_TRACE_MEM {e}: not inside our part ({t['r_base']:04X}-{t['RESEND']:04X})")
+        dump = " ".join(f"[format %02X [cap::byte {a + k}]]" for k in range(n))
+        bps.append((l, f'trsay "{l} {a:04X}: {dump}"'))
+    if "r_fend" in t and "SYSSTK" in t:                # the deepest our stack has been (a STKPAINT build paints E5h)
+        bps = [(l, (f'set ::zb_a {t["r_fend"]}; while {{$::zb_a < {t["SYSSTK"]} && [cap::byte $::zb_a] == 229}} '
+                    '{incr ::zb_a}; '
+                    f'set ::zb_b {t["RESEND"]}; while {{$::zb_b < {t["RESEND"] + 0x80} && [cap::byte $::zb_b] == 229}} '
+                    '{incr ::zb_b}; '
+                    f'trsay [format "WBOOT SP=%04X STK low=%04X slack first written=%04X floor=%04X" [reg sp] $::zb_a $::zb_b '
+                    f'[expr {{[cap::byte {t["r_vend"] + 1}] + 256 * [cap::byte {t["r_vend"] + 2}]}}]]') if l == "r_wboot" else c) for l, c in bps]
     return "\n".join([say] + [f"debug set_bp {t[l]} {{{ours}}} {{{c}}}" for l, c in bps if l in t])
 
 
@@ -220,7 +237,9 @@ def build(steps, out, dsk, clock=False, dskb=None):
             raise SystemExit(f"unknown step {st!r}")
     return "\n".join([
         "set throttle off", CLOCK_TCL if clock else "",
-        DC.tcl_prelude(own=[(TRACE["r_base"], TRACE["r_vend"], "our MSXDOS.SYS's resident part (--subject)")])
+        DC.tcl_prelude(own=[(TRACE["r_base"], TRACE["RESEND"], "our MSXDOS.SYS's resident part, variables, texts, FCB (--subject)")]
+                       + ([(TRACE["RESEND"], TRACE["RESEND"] + 0x80, "below every floor: painted by our measuring build (STKPAINT)")]
+                          if "r_fend" in TRACE else []))
         if TRACE else DC.tcl_prelude(), trace_tcl(out),
         f"proc shot {{tag}} {{ set f [open {{{out}}} a]; puts $f \"STEP $tag T [format %.1f [machine_info time]] SCREEN [cap::screen]\"; close $f }}",
         "set ::acts [list " + " ".join("[list %s %s]" % ("{" + a + "}", w) for a, w in acts) + "]",

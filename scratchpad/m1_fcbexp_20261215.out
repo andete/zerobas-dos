@@ -1,0 +1,19 @@
+resident part: D606-DB1E; variables to DC18, texts to DC5A
+######## FCBBUF at $DC5B (as built)
+######## case ok answered A
+   |  G?xN=01
+######## case dcrc answered A
+######## case idcrc answered A
+######## case gone answered A
+######## case trk answered A
+######## case dcrc answered I
+   |  N=01
+######## FCBBUF at $DB30
+######## case ok answered A
+   |  G?xN=01
+######## case dcrc answered A
+######## case idcrc answered A
+######## case gone answered A
+######## case trk answered A
+######## case dcrc answered I
+   |  N=01

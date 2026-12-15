@@ -8,6 +8,8 @@
 # Each record also carries the class of the $F323 pointer and of the handler it points to (MSXDOS.SYS's memory,
 # COMMAND.COM's resident area, or the TPA). Writes probes/dos/runs/cmd_diskve.txt (WARM.COM's bytes inline).
 # Output as committed: scratchpad/diskve_20261214.out
+# SUBJECT=DIR runs it on our files in DIR (--subject), OUT=FILE writes there instead, REC=DIR records the screens
+# there as JSON for tools/compare_recorded.py (m1_errors.sh)
 set -u
 cd "$(dirname "$0")/../../.."
 d=$(mktemp -d /tmp/zerobas-dos/diskve.XXXXXX)
@@ -20,4 +22,4 @@ W=$(python3 -c "import sys; print(open(sys.argv[1],'rb').read().hex().upper())" 
   printf 'K:WARM G 2\\r\nU:G?\nD:ro\nK:x\nS:\nK:I\nS:\nD:main\nS:\nT:WARM T\n'
   printf 'K:WARM G 0\\r\nU:G?\nD:eject\nK:x\nS:\nK:I\nS:\nD:main\nS:\nT:WARM T\n'
 } > probes/dos/runs/cmd_diskve.txt
-python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 8 --script probes/dos/runs/cmd_diskve.txt > scratchpad/diskve_20261214.out 2>&1
+python3 -u probes/dos/session_probe.py ${SUBJECT:+--subject $SUBJECT} ${@:-CF HB M2} --rows 8 --script probes/dos/runs/cmd_diskve.txt ${REC:+--record $REC/diskve.json} > ${OUT:-scratchpad/diskve_20261214.out} 2>&1

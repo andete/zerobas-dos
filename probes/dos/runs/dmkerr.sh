@@ -9,9 +9,11 @@
 # ("N=" records read), our routine records the handler's entry and hands on to MSXDOS.SYS's handler; answered A,
 # and the data-CRC case once more answered I. Writes the images to a temp dir and probes/dos/runs/cmd_dmkerr_<case>_<answer>.txt (MACH= picks machines).
 # Output as committed: scratchpad/dmkerr_20261214.out
+# SUBJECT=DIR runs it on our files in DIR (--subject), OUT=FILE writes there instead, REC=DIR records the screens
+# there as JSON for tools/compare_recorded.py (m1_errors.sh)
 set -u
 cd "$(dirname "$0")/../../.."
-d=$(mktemp -d /tmp/zerobas-dos/dmkerr.XXXXXX)
+if [ -n "${IMGDIR:-}" ]; then d=$IMGDIR; mkdir -p $d; else d=$(mktemp -d /tmp/zerobas-dos/dmkerr.XXXXXX); fi   # IMGDIR: a fixed place (m1_errors.sh: the same script text for both sides)
 (cd probes/dos && pasmo warm.asm "$d/WARM.COM") || exit 1
 W=$(python3 -c "import sys; print(open(sys.argv[1],'rb').read().hex().upper())" "$d/WARM.COM")
 python3 - "$d" <<'PY'
@@ -35,7 +37,7 @@ PY
 # the answer waits for the question: the handler drops a key typed while the disk ROM is still retrying
 one() { printf 'K:\\x08WARM G 4\\r\nU:G?\nD:file=%s\nW:3\nK:x\nU:Ignore?\nK:%s\nS:\nD:main\nS:\nT:\\x08WARM T\n' "$d/$1.dmk" "$2"; }
 # one session per case (a case's screen never mixes with the last one's); the cases' outputs appended in order
-: > scratchpad/dmkerr_20261214.out
+: > ${OUT:-scratchpad/dmkerr_20261214.out}
 for c in "ok A" "dcrc A" "idcrc A" "gone A" "trk A" "dcrc I"; do
   set -- $c
   {
@@ -43,6 +45,6 @@ for c in "ok A" "dcrc A" "idcrc A" "gone A" "trk A" "dcrc I"; do
     echo "F:WARM.COM=$W"
     one $1 $2
   } > probes/dos/runs/cmd_dmkerr_$1_$2.txt
-  echo "######## case $1 answered $2" >> scratchpad/dmkerr_20261214.out
-  python3 -u probes/dos/session_probe.py ${MACH:-CF HB M2} --rows 16 --script probes/dos/runs/cmd_dmkerr_$1_$2.txt >> scratchpad/dmkerr_20261214.out 2>&1
+  echo "######## case $1 answered $2" >> ${OUT:-scratchpad/dmkerr_20261214.out}
+  python3 -u probes/dos/session_probe.py ${SUBJECT:+--subject $SUBJECT} ${MACH:-CF HB M2} --rows 16 --script probes/dos/runs/cmd_dmkerr_$1_$2.txt ${REC:+--record $REC/dmkerr_$1_$2.json} >> ${OUT:-scratchpad/dmkerr_20261214.out} 2>&1
 done

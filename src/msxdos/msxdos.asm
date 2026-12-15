@@ -23,10 +23,30 @@
         ldir
         ld a,0C3h
         ld (cf_jp),a
+        ld hl,rtimg             ; the handler's long texts after the variables
+        ld de,rt_base
+        ld bc,rt_end-rt_base
+        ldir
+    if defined STKPAINT
+        ld hl,r_fend            ; a measuring build (stack_depth.sh): our free memory up to just below this stack E5h,
+        ld de,r_fend+1          ; so the trace can find the lowest address the stack ever reached
+        ld bc,SYSSTK-32-r_fend-1
+        ld (hl),0E5h
+        ldir
+        ld hl,RESEND            ; and $DC80-$DCFF, below every floor measured: does anyone write there?
+        ld de,RESEND+1
+        ld bc,7Fh
+        ld (hl),0E5h
+        ldir
+    endif
         call r_p0in             ; page 0
         pop bc
         ld hl,0F1C9h            ; Microsoft's registers (rom-surface.md, the start calls)
         call R4030              ; HL = the bottom of the disk ROM's RAM
+    if defined STKPAINT
+        ld (r_vend+1),hl        ; kept for the trace: $DC19-$DC1A, inside the first handler text ("Unsupported
+                                ; media type"), which this measuring build gives up
+    endif
         ld de,RESEND
         or a
         sbc hl,de
@@ -60,3 +80,4 @@ banner: db "MSX-DOS version 1.03", 13, 10, "zerobas-dos, BSD-2-Clause", 13, 10, 
 memtxt: db "MSXDOS.SYS: the disk ROM's RAM reaches into ours", 13, 10, "$"
 
 resimg: incbin "../../build/resident.bin"
+rtimg:  incbin "../../build/restext.bin"

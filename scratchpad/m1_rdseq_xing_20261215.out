@@ -1,0 +1,26 @@
+===== M2
+          kernel-by-RET->$4462: AF=2100 BC=0000 DE=DA40 HL=5800 IX=F197 IY=DA40 SP=DBFE
+          kernel-by-RET->$4775: AF=2220 BC=0000 DE=DA40 HL=A70A IX=F197 IY=ED17 SP=DBFE
+          kernel-by-RET->$4775: AF=2220 BC=0000 DE=DA40 HL=A70A IX=F197 IY=DA40 SP=DBFE
+          kernel-by-RET->$4775: AF=2200 BC=0000 DE=DA40 HL=A70A IX=F197 IY=DA40 SP=DBFE
+     0 kernel F306  x1
+     0 kernel F304  x1
+     0 kernel F305  x1
+     0 page0 FFFF  x2
+     1 kernel F306  x89
+     1 kernel F304  x89
+     1 kernel F305  x89
+     1 page0 FFFF  x186
+     2 kernel F306  x89
+     2 kernel F304  x89
+     2 kernel F305  x89
+     2 page0 FFFF  x182
+     3 kernel F306  x89
+     3 kernel F304  x89
+     3 kernel F305  x89
+     3 page0 FFFF  x180
+     4 kernel F306  x89
+     4 kernel F304  x89
+     4 kernel F305  x89
+     4 page0 FFFF  x180
+     255 page0 FFFF  x2

@@ -12,10 +12,13 @@ exactness levels of docs/spec-plan.md, not by equal screens.
     presentation  free: wording (through the catalogue), layout, line splits, wrapping, DIR's time column, how much
                   scrollback a screen holds
 
-A screen's last row caught while it was still being printed (the next screen continues it) is dropped, and that step
+Snapshot steps (K: W: D: B:, which wait a set time) are judged together with the marker step (T: P: Q: S: U:)
+that ends them: what a snapshot caught is timing. In a group that types Ctrl-C or Ctrl-S, how far a listing (DIR's
+rows, a file's lines) got before the key took is timing too; the rest of the group (BREAK, the prompt, DIR's count)
+is not. A screen's last row caught while it was still being printed (the next screen continues it) is dropped, and that step
 is judged together with the next: which side of the step boundary the message fell on is timing.
-A step's items are found by the longest overlap of the normalised item lists of consecutive screens, so a different
-layout cannot shift what a step is taken to have shown. The reference and the subject must come from the same machine.
+A group's items are what its last screen shows after the longest run of the previous group's last items, so a
+different layout or scroll position cannot shift what a group is taken to have shown. The reference and the subject must come from the same machine.
 
     python3 tools/compare_recorded.py [--wording src/wording.json] REF.json SUBJECT.json [MACHINE ...]
                                                                               exit 1 on any difference
@@ -68,6 +71,9 @@ def items(rows, machine, wording=None):
                     i += 1
                     break
         i += 1
+        if M.clean(r).startswith("^C") and len(M.clean(r)) > 2 and not (c and c[0] == "message"):
+            out.append(("BREAK", ()))                          # ^C printed after a carriage return, over that row
+            continue
         if c is None:
             if i == 1:                                         # the top row: its first half has scrolled off
                 continue
@@ -125,23 +131,42 @@ def mid_print(screen, nxt):
     return t if any(M.clean(r).startswith(t) and len(M.clean(r)) > len(t) for r in nxt) else None
 
 
-def step_items(steps, machine, wording=None):
-    """per step, the items it added: the suffix of its screen's items after the longest overlap with the step before"""
-    prev, res = [], []
+LISTING = {"DIR_FILE", "DIR_NAME", "DIR_NAMES", "own-file-content"}    # rows of a listing or of a file shown
+SYNC = set("TPQSU")                       # steps that wait for a marker; K: W: D: B: are snapshots at a moment
+CTRL = ("\\x03", "\\x13", "\x03", "\x13")  # Ctrl-C / Ctrl-S typed (as the script writes them, or raw)
+
+
+def ctrl_key(step):
+    return step.startswith("K:") and any(c in step for c in CTRL)
+
+
+def new_items(before, cur):
+    """what cur shows that before did not: everything after the longest run of before's last items found in cur (its
+    first place); all of cur when none is -- the screen has scrolled past everything before showed"""
+    for j in range(min(len(before), len(cur)), 0, -1):
+        tail = before[-j:]
+        for p in range(len(cur) - j + 1):
+            if cur[p:p + j] == tail:
+                return cur[p + j:]
+    return cur
+
+
+def groups(steps, machine, wording=None):
+    """the steps judged together: snapshot steps with the marker step that ends them, by that step's screen against
+    the screen before the group; per group (its last step's index and text, its items, whether its screen was caught
+    mid-print, whether it types Ctrl-C / Ctrl-S)"""
+    out, before, ctrl = [], [], False
     for i, st in enumerate(steps):
+        ctrl = ctrl or ctrl_key(st["step"])
+        if st["step"].partition(":")[0] not in SYNC and i < len(steps) - 1:
+            continue
         cur = items(st["screen"], machine, wording)
         cut = mid_print(st["screen"], steps[i + 1]["screen"] if i + 1 < len(steps) else None)
-        if cut is not None and cur and cur[-1] == ("unclassified", cut):
+        if cut is not None and cur and (cur[-1] == ("unclassified", cut) or cur[-1][0] in LISTING):
             cur = cur[:-1]
-        st = dict(st, cut=cut is not None)
-        k = 0
-        for j in range(min(len(prev), len(cur)), 0, -1):
-            if prev[-j:] == cur[:j]:
-                k = j
-                break
-        res.append((st["step"], cur[k:], st["cut"]))
-        prev = cur
-    return res
+        out.append((i, st["step"], new_items(before, cur), cut is not None, ctrl))
+        before, ctrl = cur, False
+    return out
 
 
 def disk_view(entries):
@@ -169,18 +194,21 @@ def compare(ref, sub, machine, wording=None):
     """the differences between a reference answer and a subject's, as (level, where, what)"""
     diffs = []
     deltas = {under_test_delta(ref, sub, k) for k in ("disk", "diskb")}
-    rs, ss = step_items(ref["steps"], machine), step_items(sub["steps"], machine, wording)
-    if len(rs) != len(ss):
-        diffs.append(("information", "steps", f"{len(ss)} steps against {len(rs)}"))
+    if len(ref["steps"]) != len(sub["steps"]):
+        diffs.append(("information", "steps", f"{len(sub['steps'])} steps against {len(ref['steps'])}"))
+    rs, ss = groups(ref["steps"], machine), groups(sub["steps"], machine, wording)
     def same(a, b):
         return len(a) == len(b) and all(same_item(x, y, deltas) for x, y in zip(a, b))
     skip = False
-    for i, ((st, a, ca), (_, b, cb)) in enumerate(zip(rs, ss)):
+    for g, ((i, st, a, ca, ctl), (_, _, b, cb, _)) in enumerate(zip(rs, ss)):
         if skip:
             skip = False
             continue
-        if not same(a, b) and (ca or cb) and i + 1 < min(len(rs), len(ss)) and same(a + rs[i + 1][1], b + ss[i + 1][1]):
-            skip = True                     # a screen caught mid-print: this step and the next judged together
+        if ctl:                             # how far a listing got before Ctrl-C / Ctrl-S took: timing
+            a = [x for x in a if x[0] not in LISTING]
+            b = [x for x in b if x[0] not in LISTING]
+        if not same(a, b) and (ca or cb) and g + 1 < min(len(rs), len(ss)) and same(a + rs[g + 1][2], b + ss[g + 1][2]):
+            skip = True                     # a screen caught mid-print: this group and the next judged together
             continue
         if not same(a, b):
             k = next((j for j in range(min(len(a), len(b))) if not same_item(a[j], b[j], deltas)), min(len(a), len(b)))

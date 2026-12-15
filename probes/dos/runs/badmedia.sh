@@ -11,6 +11,8 @@
 # FAT (a disk ROM's change check is timed).
 # ANS=A answers Abort instead of Ignore (the CF-3300 asks again after Ignore), into badmedia_A_20261214.out.
 # Output as committed: scratchpad/badmedia_20261214.out, scratchpad/badmedia_A_20261214.out (ANS=A ... CF)
+# SUBJECT=DIR runs it on our files in DIR (--subject), OUT=FILE writes there instead, REC=DIR records the screens
+# there as JSON for tools/compare_recorded.py (m1_errors.sh)
 set -u
 cd "$(dirname "$0")/../../.."
 d=$(mktemp -d /tmp/zerobas-dos/badmedia.XXXXXX)
@@ -22,4 +24,4 @@ one() { printf 'K:\\x08WARM G 3\\r\nU:G?\nD:med=%s\nW:3\nK:x\nS:\nK:%s\nS:\nD:ma
   echo "F:WARM.COM=$W"
   for m in F9:F9FFFF F9:00FFFF F9:F0FFFF F9:FBFFFF F9:F8FFFF F9:FCFFFF F9:F900FF F9:F9FF00 00:F9FFFF; do one $m; done
 } > probes/dos/runs/cmd_badmedia${ANS:+_$ANS}.txt
-python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 8 --script probes/dos/runs/cmd_badmedia${ANS:+_$ANS}.txt > scratchpad/badmedia${ANS:+_$ANS}_20261214.out 2>&1
+python3 -u probes/dos/session_probe.py ${SUBJECT:+--subject $SUBJECT} ${@:-CF HB M2} --rows 8 --script probes/dos/runs/cmd_badmedia${ANS:+_$ANS}.txt ${REC:+--record $REC/badmedia${ANS:+_$ANS}.json} > ${OUT:-scratchpad/badmedia${ANS:+_$ANS}_20261214.out} 2>&1

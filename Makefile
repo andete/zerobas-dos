@@ -17,13 +17,20 @@ all: check dos
 dos: build/MSXDOS.SYS build/COMMAND.COM
 
 # the resident part is assembled for $D606 on its own; msxdos.asm includes its symbols and its bytes
-build/resident.bin: src/msxdos/resident.asm src/inc/*.inc
+build/restext.bin: src/msxdos/restext.asm src/inc/*.inc
+	@mkdir -p build
+	cd src/msxdos && $(PASMO) restext.asm ../../$@ ../../build/restext.sym > ../../build/restext.log 2>&1 || { cat ../../build/restext.log; exit 1; }
+
+build/restext.lbl: build/restext.bin
+	grep -E '^(rt|t)_' build/restext.sym > $@
+
+build/resident.bin: src/msxdos/resident.asm src/inc/*.inc build/restext.lbl
 	@mkdir -p build
 	cd src/msxdos && $(PASMO) resident.asm ../../$@ ../../build/resident.sym > ../../build/resident.log 2>&1 || { cat ../../build/resident.log; exit 1; }
 	@$(PYTHON) -c "import re,sys; s={l.split()[0]:int(l.split()[2].rstrip('H'),16) for l in open('build/resident.sym') if ' EQU ' in l.replace(chr(9),' ')}; \
-	  e=s['r_fend']; v=s['r_vend']; sys.exit('resident part ends at %04X (CODEEND %04X), variables at %04X (LDFCB %04X)' % (e, s['CODEEND'], v, s['LDFCB'])) if e > s['CODEEND'] or v > s['LDFCB'] else print('resident part: %04X-%04X; variables and the FCB copy to %04X' % (s['r_base'], e, v))"
+	  e=s['r_fend']; v=s['r_vend']; t=s['rt_end']; sys.exit('resident part ends at %04X (CODEEND %04X), variables at %04X (RTBASE %04X), texts at %04X (LDFCB %04X)' % (e, s['CODEEND'], v, s['RTBASE'], t, s['LDFCB'])) if e > s['CODEEND'] or v > s['RTBASE'] or t > s['LDFCB'] else print('resident part: %04X-%04X; variables to %04X, texts to %04X' % (s['r_base'], e, v, t))"
 
-build/MSXDOS.SYS: src/msxdos/msxdos.asm build/resident.bin
+build/MSXDOS.SYS: src/msxdos/msxdos.asm build/resident.bin build/restext.bin
 	cd src/msxdos && $(PASMO) msxdos.asm ../../$@ ../../build/msxdos.sym > ../../build/msxdos.log 2>&1 || { cat ../../build/msxdos.log; exit 1; }
 
 build/COMMAND.COM: src/command/*.asm src/inc/*.inc

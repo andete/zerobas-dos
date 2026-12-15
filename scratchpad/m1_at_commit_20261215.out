@@ -1,0 +1,27 @@
+######## dmkerr on MSXDOS.SYS at c8ed57d
+######## case ok answered A
+===== CF
+   |  G?xN=01
+   |  R=01
+   |  G?xN=01
+   |  R=01
+   |  G?xN=01
+   |  R=01
+   |  G?xN=01
+   |  R=01
+   |  G?xN=01
+   |  R=01
+   |  G?xN=01
+   |  R=01
+   |  G?xN=01
+   |  R=01
+######## case dcrc answered A
+===== CF
+######## case idcrc answered A
+===== CF
+######## case gone answered A
+===== CF
+######## case trk answered A
+===== CF
+######## case dcrc answered I
+===== CF
