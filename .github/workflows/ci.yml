@@ -37,6 +37,7 @@ jobs:
         run: openmsx -v | head -1
       - name: C-BIOS 0.34's disk machine (CBDOS_v0_34), built from its public repository
         run: |
+          mkdir -p ~/.openMSX/share/machines        # openMSX's user folder: a fresh runner has none yet
           git clone -q https://github.com/cbios/cbios.git "$RUNNER_TEMP/cbios"
           CBIOS_REPO="$RUNNER_TEMP/cbios" python3 -u probes/dos/cbios_machine.py v0.34
       - name: Replay the recorded answers against our files (SUBJECT_CB=1)
