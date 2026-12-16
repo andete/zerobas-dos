@@ -1,0 +1,665 @@
+Result: Microsoft's COMMAND.COM moves with MSXDOS.SYS by the same whole pages: shifted back by $100 (claim 200) or $200 (claim 473), every address it and MSXDOS.SYS use above the TPA equals the unmoved run on the NMS 8250 and the CF-3300 -- COMMAND.COM's cells and batch state ($D613-$D6D4 -> $D513- / $D413-), what it writes in MSXDOS.SYS's area, its resident part and the warm boot's checksum reads, the warm boot's entry into it ($C300 -> $C200 / $C100), its entry SP ($DC00 -> $DB00 / $DA00), the start's own writes to the cells. What differs besides: IX (drive A's DPB, the disk ROM's: N lower, not whole pages), DE at the warm boot's entry (the checksum's sum: the moved resident part's bytes differ), the stack's depth in KRD and the interrupt / call counts inside the fixed-time phases (timing; the CF-3300's batch phase was mid-DIR at its end). So: everything relative to ($0006), as one block.
+######## M2, claim 0
+
+===== M2 (wall 163 s)
+   ENTRY1 AF=0142 BC=0980 DE=0000 HL=0980 IX=F197 IY=C0AB SP=F51F
+   ENTRY2 AF=0100 BC=1980 DE=0000 HL=1980 IX=F197 IY=DC5B SP=DC00
+-- PHASE msxstart
+   TRD -
+   TWR -
+   KRD -
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007 $D613-$D6FF $F323-$F326
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos
+   OPEN 11.132527737463839 ram=3 2 tpatop=D606
+-- PHASE start
+   OUT 0038-interrupt x5 
+   BDOS 02 x4
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 19 x1
+   TRD $0007 $D619-$D61A $F338
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+   KRD $C284-$C29E $D356-$D3D7 $D519-$D52A
+   KCRD $D62F-$D64E
+   KCWR $D62F-$D64E
+   FW 
+-- PHASE date
+   BDOS 02 x3
+   BDOS 0A x1
+   BDOS 19 x1
+   TRD $D619
+   TWR -
+   KRD $D356-$D3D7 $D51F-$D520 $D527-$D52A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AC IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE dir
+   OUT 0038-interrupt x18 
+   BDOS 02 x1647
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x53
+   BDOS 19 x1
+   BDOS 1A x54
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D509-$D52A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE clobber
+   OUT 0038-interrupt x26 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F197 IY=DC5B SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE after
+   OUT 0038-interrupt x6 
+   BDOS 02 x778
+   BDOS 09 x3
+   BDOS 0E x2
+   BDOS 0F x4
+   BDOS 11 x3
+   BDOS 12 x20
+   BDOS 19 x2
+   BDOS 1A x27
+   BDOS 27 x12
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AC IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $D619 $D61B-$D656 $F23B
+   KRD $C300-$D346 $D356 $D3DE-$D3EC $D403-$D427 $D507-$D52A
+   KCRD $D613-$D618 $D62F-$D653
+   KCWR $0000-$0002 $0005-$0007 $D62F-$D653
+   FW 
+######## M2, claim 200
+claim 200: floor $DC41, MSXDOS.SYS expected $0100 lower
+
+===== M2 (wall 163 s)
+   ENTRY1 AF=0142 BC=0980 DE=0000 HL=0980 IX=F0CF IY=C0AB SP=F51F
+   ENTRY2 AF=0100 BC=1980 DE=0000 HL=1980 IX=F0CF IY=DB5B SP=DB00
+-- PHASE msxstart
+   TRD -
+   TWR -
+   KRD -
+   KCRD $D513-$D518
+   KCWR $0000-$0002 $0005-$0007 $D513-$D5FF $F323-$F326
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos
+   OPEN 11.192309357753569 ram=3 2 tpatop=D506
+-- PHASE start
+   OUT 0038-interrupt x5 
+   BDOS 02 x4
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 19 x1
+   TRD $0007 $D519-$D51A $F338
+   TWR $0081 $D513-$D518 $D51A $D52F-$D53B $DAFE-$DAFF
+   KRD $C184-$C19E $D256-$D2D7 $D419-$D42A
+   KCRD $D52F-$D54E
+   KCWR $D52F-$D54E
+   FW 
+-- PHASE date
+   BDOS 02 x3
+   BDOS 0A x1
+   BDOS 19 x1
+   TRD $D519
+   TWR -
+   KRD $D256-$D2D7 $D41F-$D420 $D427-$D42A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C200 x1 AF=0042 BC=0000 DE=9BCD HL=C200 IX=F0E4 IY=D940 SP=DB00 from=kernel pSP=DB00 last: kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF6/0 kernel/DAF8/0 kernel/DAFA/0 kernel/DAFC/0 kernel/DAFE/0 kernel/DB00/0 kernel/DB00/1
+   TRD $D519 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C200-$D245 $D256-$D2D7 $D2DE-$D2EC $D303-$D327 $D41D-$D420 $D423-$D424 $D427-$D42A
+   KCRD $D513-$D518
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE dir
+   OUT 0038-interrupt x14 
+   BDOS 02 x1645
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x53
+   BDOS 19 x1
+   BDOS 1A x54
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D519 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D0AF-$D0C0 $D242-$D246 $D256-$D2D7 $D30F $D407-$D42A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE clobber
+   OUT 0038-interrupt x25 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F0CF IY=DB5B SP=DB00 from=kernel pSP=DB00 last: kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF6/0 kernel/DAF8/0 kernel/DAFA/0 kernel/DAFC/0 kernel/DAFE/0 kernel/DB00/0 kernel/DB00/1
+   TRD $0007 $D519-$D51A $F23B
+   TWR $005C-$007C $0080-$0081 $D513-$D518 $DAFE-$DAFF $F23B
+   KRD $C200-$D245 $D256-$D2D7 $D2DE-$D2EC $D303-$D327 $D417-$D42A
+   KCRD $D513-$D518
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE after
+   OUT 0038-interrupt x8 
+   BDOS 02 x778
+   BDOS 09 x3
+   BDOS 0E x2
+   BDOS 0F x4
+   BDOS 11 x3
+   BDOS 12 x20
+   BDOS 19 x2
+   BDOS 1A x27
+   BDOS 27 x12
+   RET page0 x1
+   IN C200 x1 AF=0042 BC=0000 DE=9BCD HL=C200 IX=F0E4 IY=D940 SP=DB00 from=kernel pSP=DB00 last: kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF6/0 kernel/DAF8/0 kernel/DAFA/0 kernel/DAFC/0 kernel/DAFE/0 kernel/DB00/0 kernel/DB00/1
+   TRD $005C-$005D $0081 $D519 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $D519 $D51B-$D556 $F23B
+   KRD $C200-$D246 $D256 $D2DE-$D2EC $D303-$D327 $D40B-$D42A
+   KCRD $D513-$D518 $D52F-$D553
+   KCWR $0000-$0002 $0005-$0007 $D52F-$D553
+   FW 
+######## M2, claim 473
+claim 473: floor $DB30, MSXDOS.SYS expected $0200 lower
+
+===== M2 (wall 163 s)
+   ENTRY1 AF=0142 BC=0980 DE=0000 HL=0980 IX=EFBE IY=C0AB SP=F51F
+   ENTRY2 AF=0100 BC=1980 DE=0000 HL=1980 IX=EFBE IY=DA5B SP=DA00
+-- PHASE msxstart
+   TRD -
+   TWR -
+   KRD -
+   KCRD $D413-$D418
+   KCWR $0000-$0002 $0005-$0007 $D413-$D4FF $F323-$F326
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos
+   OPEN 11.192311313309373 ram=3 2 tpatop=D406
+-- PHASE start
+   OUT 0038-interrupt x5 
+   BDOS 02 x4
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 19 x1
+   TRD $0007 $D419-$D41A $F338
+   TWR $0081 $D413-$D418 $D41A $D42F-$D43B $D9FE-$D9FF
+   KRD $C084-$C09E $D156-$D1D7 $D319-$D32A
+   KCRD $D42F-$D44E
+   KCWR $D42F-$D44E
+   FW 
+-- PHASE date
+   BDOS 02 x3
+   BDOS 0A x1
+   BDOS 19 x1
+   TRD $D419
+   TWR -
+   KRD $D156-$D1D7 $D31F-$D320 $D327-$D32A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C100 x1 AF=0042 BC=0000 DE=C8EC HL=C100 IX=EFD3 IY=D840 SP=DA00 from=kernel pSP=DA00 last: kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F6/0 kernel/D9F8/0 kernel/D9FA/0 kernel/D9FC/0 kernel/D9FE/0 kernel/DA00/0 kernel/DA00/1
+   TRD $D419 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C100-$D145 $D156-$D1D7 $D1DE-$D1EC $D203-$D227 $D31D-$D320 $D323-$D324 $D327-$D32A
+   KCRD $D413-$D418
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE dir
+   OUT 0038-interrupt x12 
+   BDOS 02 x1646
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x53
+   BDOS 19 x1
+   BDOS 1A x54
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D419 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $CFAF-$CFC0 $D142-$D146 $D156-$D1D7 $D20F $D307-$D32A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE clobber
+   OUT 0038-interrupt x25 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=EFBE IY=DA5B SP=DA00 from=kernel pSP=DA00 last: kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F6/0 kernel/D9F8/0 kernel/D9FA/0 kernel/D9FC/0 kernel/D9FE/0 kernel/DA00/0 kernel/DA00/1
+   TRD $0007 $D419-$D41A $F23B
+   TWR $005C-$007C $0080-$0081 $D413-$D418 $D9FE-$D9FF $F23B
+   KRD $C100-$D145 $D156-$D1D7 $D1DE-$D1EC $D203-$D227 $D317-$D32A
+   KCRD $D413-$D418
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE after
+   OUT 0038-interrupt x5 
+   BDOS 02 x778
+   BDOS 09 x3
+   BDOS 0E x2
+   BDOS 0F x4
+   BDOS 11 x3
+   BDOS 12 x20
+   BDOS 19 x2
+   BDOS 1A x27
+   BDOS 27 x12
+   RET page0 x1
+   IN C100 x1 AF=0042 BC=0000 DE=C8EC HL=C100 IX=EFD3 IY=D840 SP=DA00 from=kernel pSP=DA00 last: kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F6/0 kernel/D9F8/0 kernel/D9FA/0 kernel/D9FC/0 kernel/D9FE/0 kernel/DA00/0 kernel/DA00/1
+   TRD $005C-$005D $0081 $D419 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $D419 $D41B-$D456 $F23B
+   KRD $C100-$D146 $D156 $D1DE-$D1EC $D203-$D227 $D311-$D32A
+   KCRD $D413-$D418 $D42F-$D453
+   KCWR $0000-$0002 $0005-$0007 $D42F-$D453
+   FW 
+######## CF, claim 0
+
+===== CF (wall 169 s)
+   ENTRY1 AF=0142 BC=0980 DE=0000 HL=0980 IX=F195 IY=C0AB SP=F51F
+   ENTRY2 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00
+-- PHASE msxstart
+   TRD -
+   TWR -
+   KRD -
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007 $D613-$D6FF $F323-$F326
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos
+   OPEN 11.288102538171751 ram=3 0 tpatop=D606
+-- PHASE start
+   OUT 0038-interrupt x7 
+   BDOS 02 x12
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+   TRD $0007 $0081 $D61A $F30E $F338 $F3B0
+   TWR $0081 $D613-$D618 $D61A $D62F-$D63B $DBFE-$DBFF
+   KRD $C284-$C29E $D2B3-$D2C3 $D2D3-$D2E5 $D347-$D354 $D511-$D52A
+   KCRD $D62F-$D64E
+   KCWR $D62F-$D64E
+   FW 
+-- PHASE date
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+   TRD $D619
+   TWR -
+   KRD $D347 $D356-$D3D7 $D519-$D520 $D525-$D526 $D529-$D52A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+   TRD $D619 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D51D-$D520 $D523-$D524 $D527-$D52A
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE dir
+   OUT 0038-interrupt x20 
+   BDOS 02 x1279
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x53
+   BDOS 19 x1
+   BDOS 1A x54
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D1AF-$D1C0 $D342-$D346 $D356-$D3D7 $D40F $D509-$D52A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE clobber
+   OUT 0038-interrupt x29 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F195 IY=DC5B SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+   TRD $0007 $D619-$D61A $F23B
+   TWR $005C-$007C $0080-$0081 $D613-$D618 $DBFE-$DBFF $F23B
+   KRD $C300-$D345 $D356-$D3D7 $D3DE-$D3EC $D403-$D427 $D517-$D52A
+   KCRD $D613-$D618
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE after
+   OUT 0038-interrupt x5 
+   BDOS 02 x238
+   BDOS 09 x3
+   BDOS 0E x2
+   BDOS 0F x4
+   BDOS 11 x2
+   BDOS 12 x8
+   BDOS 19 x2
+   BDOS 1A x15
+   BDOS 27 x12
+   RET page0 x1
+   IN C300 x1 AF=0042 BC=0000 DE=6EAE HL=C300 IX=F1AA IY=DA40 SP=DC00 from=kernel pSP=DC00 last: kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF4/0 kernel/DBF6/0 kernel/DBF8/0 kernel/DBFA/0 kernel/DBFC/0 kernel/DBFE/0 kernel/DC00/0 kernel/DC00/1
+   TRD $005C-$005D $0081 $D619 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $D619 $D61B-$D656 $F23B
+   KRD $C300-$D346 $D356 $D3DE-$D3EC $D403-$D427 $D513-$D52A
+   KCRD $D613-$D618 $D62F-$D653
+   KCWR $0000-$0002 $0005-$0007 $D62F-$D653
+   FW 
+######## CF, claim 200
+claim 200: floor $DC46, MSXDOS.SYS expected $0100 lower
+
+===== CF (wall 170 s)
+   ENTRY1 AF=0142 BC=0980 DE=0000 HL=0980 IX=F0CD IY=C0AB SP=F51F
+   ENTRY2 AF=0100 BC=1980 DE=0000 HL=1980 IX=F0CD IY=DB5B SP=DB00
+-- PHASE msxstart
+   TRD -
+   TWR -
+   KRD -
+   KCRD $D513-$D518
+   KCWR $0000-$0002 $0005-$0007 $D513-$D5FF $F323-$F326
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos
+   OPEN 11.490957649645415 ram=3 0 tpatop=D506
+-- PHASE start
+   OUT 0038-interrupt x6 
+   BDOS 02 x12
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+   TRD $0007 $0081 $D51A $F30E $F338 $F3B0
+   TWR $0081 $D513-$D518 $D51A $D52F-$D53B $DAFE-$DAFF
+   KRD $C184-$C19E $D1B3-$D1C3 $D1D3-$D1E5 $D247-$D254 $D419-$D42A
+   KCRD $D52F-$D54E
+   KCWR $D52F-$D54E
+   FW 
+-- PHASE date
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+   TRD $D519
+   TWR -
+   KRD $D247 $D256-$D2D7 $D419-$D420 $D425-$D426 $D429-$D42A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C200 x1 AF=0042 BC=0000 DE=9BCD HL=C200 IX=F0E2 IY=D940 SP=DB00 from=kernel pSP=DB00 last: kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF6/0 kernel/DAF8/0 kernel/DAFA/0 kernel/DAFC/0 kernel/DAFE/0 kernel/DB00/0 kernel/DB00/1
+   TRD $D519 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C200-$D245 $D256-$D2D7 $D2DE-$D2EC $D303-$D327 $D41D-$D420 $D423-$D424 $D427-$D42A
+   KCRD $D513-$D518
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE dir
+   OUT 0038-interrupt x8 
+   BDOS 02 x1279
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x53
+   BDOS 19 x1
+   BDOS 1A x54
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D519 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $D0AF-$D0C0 $D242-$D246 $D256-$D2D7 $D30F $D407-$D42A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE clobber
+   OUT 0038-interrupt x29 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=F0CD IY=DB5B SP=DB00 from=kernel pSP=DB00 last: kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF6/0 kernel/DAF8/0 kernel/DAFA/0 kernel/DAFC/0 kernel/DAFE/0 kernel/DB00/0 kernel/DB00/1
+   TRD $0007 $D519-$D51A $F23B
+   TWR $005C-$007C $0080-$0081 $D513-$D518 $DAFE-$DAFF $F23B
+   KRD $C200-$D245 $D256-$D2D7 $D2DE-$D2EC $D303-$D327 $D417-$D42A
+   KCRD $D513-$D518
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE after
+   OUT 0038-interrupt x3 
+   BDOS 02 x194
+   BDOS 09 x3
+   BDOS 0E x2
+   BDOS 0F x4
+   BDOS 11 x3
+   BDOS 12 x6
+   BDOS 19 x2
+   BDOS 1A x13
+   BDOS 27 x12
+   RET page0 x1
+   IN C200 x1 AF=0042 BC=0000 DE=9BCD HL=C200 IX=F0E2 IY=D940 SP=DB00 from=kernel pSP=DB00 last: kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF4/0 kernel/DAF6/0 kernel/DAF8/0 kernel/DAFA/0 kernel/DAFC/0 kernel/DAFE/0 kernel/DB00/0 kernel/DB00/1
+   TRD $005C-$005D $0081 $D519 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $D519 $D51B-$D556 $F23B
+   KRD $C200-$D246 $D256 $D2DE-$D2EC $D303-$D327 $D407-$D42A
+   KCRD $D513-$D518 $D52F-$D553
+   KCWR $0000-$0002 $0005-$0007 $D52F-$D553
+   FW 
+######## CF, claim 473
+claim 473: floor $DB35, MSXDOS.SYS expected $0200 lower
+
+===== CF (wall 169 s)
+   ENTRY1 AF=0142 BC=0980 DE=0000 HL=0980 IX=EFBC IY=C0AB SP=F51F
+   ENTRY2 AF=0100 BC=1980 DE=0000 HL=1980 IX=EFBC IY=DA5B SP=DA00
+-- PHASE msxstart
+   TRD -
+   TWR -
+   KRD -
+   KCRD $D413-$D418
+   KCWR $0000-$0002 $0005-$0007 $D413-$D4FF $F323-$F326
+   FW F323-msxdos F324-msxdos F325-msxdos F326-msxdos
+   OPEN 11.490959046470989 ram=3 0 tpatop=D406
+-- PHASE start
+   OUT 0038-interrupt x6 
+   BDOS 02 x12
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0F x1
+   BDOS 2A x1
+   TRD $0007 $0081 $D41A $F30E $F338 $F3B0
+   TWR $0081 $D413-$D418 $D41A $D42F-$D43B $D9FE-$D9FF
+   KRD $C084-$C09E $D0B3-$D0C3 $D0D3-$D0E5 $D147-$D154 $D319-$D32A
+   KCRD $D42F-$D44E
+   KCWR $D42F-$D44E
+   FW 
+-- PHASE date
+   BDOS 02 x6
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 19 x1
+   TRD $D419
+   TWR -
+   KRD $D147 $D156-$D1D7 $D319-$D320 $D325-$D326 $D329-$D32A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE tiny
+   BDOS 02 x6
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN C100 x1 AF=0042 BC=0000 DE=C8EC HL=C100 IX=EFD1 IY=D840 SP=DA00 from=kernel pSP=DA00 last: kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F6/0 kernel/D9F8/0 kernel/D9FA/0 kernel/D9FC/0 kernel/D9FE/0 kernel/DA00/0 kernel/DA00/1
+   TRD $D419 $F23B
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $C100-$D145 $D156-$D1D7 $D1DE-$D1EC $D203-$D227 $D31D-$D320 $D323-$D324 $D327-$D32A
+   KCRD $D413-$D418
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE dir
+   OUT 0038-interrupt x7 
+   BDOS 02 x1279
+   BDOS 09 x3
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 11 x1
+   BDOS 12 x53
+   BDOS 19 x1
+   BDOS 1A x54
+   BDOS 1B x1
+   TRD $005C-$005D $0081 $D419 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $F23B
+   KRD $CFAF-$CFC0 $D142-$D146 $D156-$D1D7 $D20F $D309-$D32A
+   KCRD -
+   KCWR -
+   FW 
+-- PHASE clobber
+   OUT 0038-interrupt x29 
+   BDOS 02 x5
+   BDOS 09 x1
+   BDOS 0A x1
+   BDOS 0E x1
+   BDOS 0F x1
+   BDOS 11 x1
+   BDOS 19 x1
+   BDOS 1A x3
+   BDOS 27 x1
+   RET page0 x1
+   IN 0100 x1 AF=0100 BC=1980 DE=0000 HL=1980 IX=EFBC IY=DA5B SP=DA00 from=kernel pSP=DA00 last: kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F6/0 kernel/D9F8/0 kernel/D9FA/0 kernel/D9FC/0 kernel/D9FE/0 kernel/DA00/0 kernel/DA00/1
+   TRD $0007 $D419-$D41A $F23B
+   TWR $005C-$007C $0080-$0081 $D413-$D418 $D9FE-$D9FF $F23B
+   KRD $C100-$D145 $D156-$D1D7 $D1DE-$D1EC $D203-$D227 $D317-$D32A
+   KCRD $D413-$D418
+   KCWR $0000-$0002 $0005-$0007
+   FW 
+-- PHASE after
+   OUT 0038-interrupt x3 
+   BDOS 02 x195
+   BDOS 09 x3
+   BDOS 0E x2
+   BDOS 0F x4
+   BDOS 11 x3
+   BDOS 12 x6
+   BDOS 19 x2
+   BDOS 1A x13
+   BDOS 27 x12
+   RET page0 x1
+   IN C100 x1 AF=0042 BC=0000 DE=C8EC HL=C100 IX=EFD1 IY=D840 SP=DA00 from=kernel pSP=DA00 last: kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F4/0 kernel/D9F6/0 kernel/D9F8/0 kernel/D9FA/0 kernel/D9FC/0 kernel/D9FE/0 kernel/DA00/0 kernel/DA00/1
+   TRD $005C-$005D $0081 $D419 $F23B $F30E $F3B0 $F3DD
+   TWR $005C-$007C $0080-$0081 $D419 $D41B-$D456 $F23B
+   KRD $C100-$D146 $D156 $D1DE-$D1EC $D203-$D227 $D30F-$D32A
+   KCRD $D413-$D418 $D42F-$D453
+   KCWR $0000-$0002 $0005-$0007 $D42F-$D453
+   FW 

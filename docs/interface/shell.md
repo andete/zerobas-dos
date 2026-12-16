@@ -38,6 +38,8 @@ REM and a batch file ran in cells3, which does not log ROM calls `[A]`. All runs
 
 ### The checksum registration
 
+**Every address in this page is for MSX-DOS at `($0006)` = `$D606`; all of them move with it.** When the disk ROM's RAM starts lower, MSXDOS.SYS sits whole pages lower ([program-environment.md](program-environment.md)), and COMMAND.COM 1.08 follows by the same pages: its cells (`$D613`-`$D6D4` become `$D513`-, `$D413`-), its resident part and the warm boot's entry into it (`$C300` becomes `$C200`, `$C100`), its entry SP (`$DC00` becomes `$DB00`, `$DA00`) and everything it and MSXDOS.SYS read or write above the TPA -- the same, shifted back, as unmoved, on the NMS 8250 and the CF-3300 `[M [m4_cmdplace_20261216.out](../../scratchpad/m4_cmdplace_20261216.out)]`. So each is `($0006)` + a fixed offset (`$D613` = `($0006)` + `$0D`). Not moved: IX at a program's entry (drive A's DPB, the disk ROM's: N lower).
+
 | cell (MSXDOS.SYS's memory) | meaning | the experiment | |
 | --- | --- | --- | --- |
 | `$D613`-`$D614` | start of the checked area; also **where MSXDOS.SYS re-enters** after a passing check (`$C300` for COMMAND.COM 1.08) | `$C400` written: MSXDOS.SYS sums `$C400`-`$D445` instead and, mismatching, reloads | `[M cells]` |

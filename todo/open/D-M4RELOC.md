@@ -15,6 +15,10 @@
          not above `$4030`'s answer (at most `$DC80`); base and COMMAND.COM move by the same whole pages. A claim of
          143 bytes (CF-3300) / 138 (NMS 8250) moves it at boot -- ours then stops at nomem. `$F34B` written alone does
          not move it ([m4_floor_20261216.out](../../scratchpad/m4_floor_20261216.out)).
-      2. Decide with Joost: follow it (our MSXDOS.SYS relocated by whole pages at its start; our COMMAND.COM's cells,
-         stack and resident part relative to `($0006)` as Microsoft's are), or document it as a limit.
-      3. At least: `nomem` must stop with its message without the ROM's console (it runs inside the ROM's RAM).
+      1b. ✅ 2026-12-16, COMMAND.COM's side ([m4_cmdplace_20261216.out](../../scratchpad/m4_cmdplace_20261216.out),
+         commandcom_probe --claim, shifts of one and two pages, CF-3300 and NMS 8250): every cell, its resident part,
+         the warm boot's entry and its entry SP move by the same whole pages: all `($0006)` + a fixed offset.
+      2. ✅ Decided with Joost 2026-12-16: follow it: our MSXDOS.SYS relocated by whole pages at its start; our COMMAND.COM's cells,
+         stack and resident part relative to `($0006)` as Microsoft's are.
+      3. Build it (both files), then: the claim cartridge at several N under ours against Microsoft's answers, the corpus memory manager on the NMS 8250, the recorded set, the C-BIOS replay.
+      4. `nomem` (a floor too low to fit at all) must stop with its message without the ROM's console (it runs inside the ROM's RAM).

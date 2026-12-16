@@ -28,6 +28,10 @@ Per phase it records:
   ENTRY1 / ENTRY2  the registers at MSXDOS.SYS's entry and at COMMAND.COM's first entry (interface crossings).
   The extra phase "msxstart" runs from MSXDOS.SYS's entry to COMMAND.COM's.
 
+--claim N (D-M4RELOC) boots with a cartridge of ours claiming N bytes before the disk ROM (runs/m4_claim.asm): the
+  disk ROM's floor (bdosmap's DFLOOR) N lower, and MSXDOS.SYS's base and --kcells' $D613-$D6FF moved down by the
+  whole pages the measured rule gives (m4_claim_20261216.out); the TPA top is ($0006) as always.
+
     python3 -u probes/dos/commandcom_probe.py [CF HB M2]
 """
 import os
@@ -109,9 +113,9 @@ proc at0100 {} {
   if {![expr {[get_selected_slot 0] eq [get_selected_slot 3]}]} { return }
   incr ::hits
   if {$::kcells && $::hits == 1} {
-    set ::ram [get_selected_slot 3]; set ::top 0xD606; set ::phase msxstart; reset_phase
+    set ::ram [get_selected_slot 3]; set ::top %(base)s; set ::phase msxstart; reset_phase
     say "ENTRY1 [regs]"
-    foreach r [list [list 0x0000 $::p0top] {0xD613 0xD6FF} {0xF323 0xF326} %(kcr)s] {
+    foreach r [list [list 0x0000 $::p0top] {%(cells)s} {0xF323 0xF326} %(kcr)s] {
       debug set_watchpoint read_mem $r {[kcode]} {set ::kcrd($::wp_last_address) 1}
       debug set_watchpoint write_mem $r {[kcode]} {set ::kcwr($::wp_last_address) 1} }
     return }
@@ -234,6 +238,11 @@ def main():
         data = open(val[1:], "rb").read() if val.startswith("@") else val.replace("\\r", "\r").replace("\\n", "\n").encode()
         files.append((name, data))
         del args[i:i + 2]
+    claim = 0
+    if "--claim" in args:            # --claim N: a cartridge of ours claims N bytes before the disk ROM (m4_claim.asm,
+        i = args.index("--claim")    # D-M4RELOC): MSXDOS.SYS sits whole pages lower, by the measured rule
+        claim = int(args[i + 1])     # (m4_claim_20261216.out): its end the highest $xx80 not above the floor
+        del args[i:i + 2]
     keys = args or ["CF"]
     for key in keys:
         log = probe_tmp.tmp(f"cc_{key}.log")
@@ -245,12 +254,27 @@ def main():
             n, e = name.split(".")
             fat12_add(img, n, e, data)
         open(dsk, "wb").write(img)
+        floor = int(DFLOOR.get(key, "0xF100"), 16) - claim
+        shift = 0
+        while 0xDC80 - shift > floor:
+            shift += 0x100
+        cart = []
+        if claim:
+            rom = probe_tmp.tmp(f"cc_{key}_claim.rom")
+            asm = os.path.join(HERE, "runs", "m4_claim.asm")
+            subprocess.run(["pasmo", asm, rom], check=True, stdout=subprocess.DEVNULL)
+            b = bytearray(open(rom, "rb").read())
+            b[0x10:0x12] = claim.to_bytes(2, "little")
+            open(rom, "wb").write(bytes(b) + bytes(16384 - len(b)))
+            cart = ["-cart", rom]
+            print(f"claim {claim}: floor ${floor:04X}, MSXDOS.SYS expected ${shift:04X} lower")
         script = probe_tmp.tmp(f"cc_{key}.tcl")
-        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "kcells": kcells, "p0top": p0top, "fwr": " ".join(fwr), "kcr": " ".join(kcr), "dfloor": DFLOOR.get(key, "0xF100"), "pokes": " ".join(pokes),
+        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "kcells": kcells, "p0top": p0top, "fwr": " ".join(fwr), "kcr": " ".join(kcr), "dfloor": "0x%04X" % floor, "base": "0x%04X" % (0xD606 - shift),
+                                                                            "cells": "0x%04X 0x%04X" % (0xD613 - shift, 0xD6FF - shift), "pokes": " ".join(pokes),
                                                                             "cmds": " ".join("%s {%s}" % kv for kv in cmds.items())})
         t0 = time.time()
         proc = subprocess.Popen(omsx_preflight.guarded(
-            [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+            [OMSX] + MACHINES[key] + cart + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
                                       "-script", script]),
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
         deadline = time.time() + 1200
