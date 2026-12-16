@@ -63,8 +63,9 @@ bufin:  ld hl,linebuf
 docmd:  ld hl,linebuf+2
         call skipsp
         ld a,(hl)
-        cp 13
-        jr z,prompt2            ; an empty line: the prompt again, no new row
+        cp ' '
+        jr c,prompt2            ; an empty line, or a name that starts with a control character (m3_ctlname): the
+                                ; prompt again, no new row
         ld (cmdpos),hl
         call wordend            ; HL: the first character after the command's name
         ld (tailpos),hl

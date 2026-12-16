@@ -1,0 +1,401 @@
+{
+ "format": 1,
+ "machines": {
+  "CB": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "09",
+     "2A",
+     "02*14",
+     "09",
+     "0A",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A",
+     "00",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "13",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "FN0.COM",
+     "sha256": "e93c6ed5f12ed7f0f4ffe02f900774fd8b42ad6815c35e1d3b205428f185556c",
+     "size": 6,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "CLOBBER.COM",
+     "sha256": "2da381f1ec06453d6d6bf3f7d6e162ecd6262008b365d47a08e50ec8be82ac96",
+     "size": 28,
+     "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "FN0.COM",
+     "size": 6
+    },
+    {
+     "name": "CLOBBER.COM",
+     "size": 28
+    }
+   ],
+   "machine": "CBDOS_v0_34",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>."
+     ],
+     "step": "T:FN0",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>"
+     ],
+     "step": "T:DEL COMMAND.COM",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>"
+     ],
+     "step": "T:DIR COMMAND.COM",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>CLO"
+     ],
+     "step": "K:CLOBBER\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>CLOBBER",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  ."
+     ],
+     "step": "U:ready",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>CLOBBER",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  Insert DOS disk in defa."
+     ],
+     "step": "K:x",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>CLOBBER",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  ."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>CLOBBER",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  ."
+     ],
+     "step": "D:fresh",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>CLOBBER",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  ."
+     ],
+     "step": "K:x",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>CLOBBER",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>CLOBBER",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  A>DIR COMMAND.COM",
+      "  COMMAND  COM    6528",
+      "         1 file   717824 bytes free",
+      "  A>"
+     ],
+     "step": "T:DIR COMMAND.COM",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FN0",
+      "  A>DEL COMMAND.COM",
+      "  A>DIR COMMAND.COM",
+      "  File not found",
+      "  A>CLOBBER",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  A>DIR COMMAND.COM",
+      "  COMMAND  COM    6528",
+      "         1 file   717824 bytes free",
+      "  A>"
+     ],
+     "step": "T:DIR COMMAND.COM",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}FN0{0D}{0A}{1B}y5{0D}{0D}{0A}A>{BUFIN}",
+    "DEL COMMAND.COM{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR COMMAND.COM{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "CLO",
+    "BBER{0D}{0A}{1B}y5{0D}{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    "{0D}{0A}Insert DOS disk in defa",
+    "ult drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    "",
+    "",
+    "{0D}{0A}A>{BUFIN}",
+    "DIR COMMAND.COM{0D}{0A}{1B}x5{0D}COMMAND  COM    6528{0D}{0A}       1 file   717824 bytes free{0D}{0A}A>{BUFIN}",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:FN0.COM=0E00CD0500C9",
+  "F:CLOBBER.COM=2100003911C0FF19110002B7ED52444D2100023600545D130BEDB0C9",
+  "T:FN0",
+  "T:DEL COMMAND.COM",
+  "T:DIR COMMAND.COM",
+  "K:CLOBBER\\r",
+  "U:ready",
+  "K:x",
+  "S:",
+  "D:fresh",
+  "K:x",
+  "P:",
+  "T:DIR COMMAND.COM"
+ ]
+}

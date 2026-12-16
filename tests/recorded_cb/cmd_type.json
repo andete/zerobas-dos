@@ -1,0 +1,370 @@
+{
+ "format": 1,
+ "machines": {
+  "CB": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "09",
+     "2A",
+     "02*14",
+     "09",
+     "0A",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "09",
+     "1A",
+     "0F",
+     "27",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "0F",
+     "27",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "0F",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "0F",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "0F",
+     "27",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "0F",
+     "27",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "0F",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T1.TXT",
+     "sha256": "12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67",
+     "size": 15,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T2.TXT",
+     "sha256": "46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f",
+     "size": 9,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "B1.DAT",
+     "sha256": "aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489",
+     "size": 5,
+     "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    }
+   ],
+   "machine": "CBDOS_v0_34",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>"
+     ],
+     "step": "T:TYPE T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>TYPE B1.DAT",
+      "  AB",
+      "  A>"
+     ],
+     "step": "T:TYPE B1.DAT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>TYPE B1.DAT",
+      "  AB",
+      "  A>TYPE NOSUCH.TXT",
+      "  File not found",
+      "  A>"
+     ],
+     "step": "T:TYPE NOSUCH.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>TYPE B1.DAT",
+      "  AB",
+      "  A>TYPE NOSUCH.TXT",
+      "  File not found",
+      "  A>TYPE",
+      "  File not found",
+      "  A>"
+     ],
+     "step": "T:TYPE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>TYPE B1.DAT",
+      "  AB",
+      "  A>TYPE NOSUCH.TXT",
+      "  File not found",
+      "  A>TYPE",
+      "  File not found",
+      "  A>TYPE T?.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>"
+     ],
+     "step": "T:TYPE T?.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>TYPE B1.DAT",
+      "  AB",
+      "  A>TYPE NOSUCH.TXT",
+      "  File not found",
+      "  A>TYPE",
+      "  File not found",
+      "  A>TYPE T?.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>TYPE A:T2.TXT",
+      "  SECOND",
+      "  A>"
+     ],
+     "step": "T:TYPE A:T2.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>TYPE B1.DAT",
+      "  AB",
+      "  A>TYPE NOSUCH.TXT",
+      "  File not found",
+      "  A>TYPE",
+      "  File not found",
+      "  A>TYPE T?.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>TYPE A:T2.TXT",
+      "  SECOND",
+      "  A>TYPE T1",
+      "  File not found",
+      "  A>"
+     ],
+     "step": "T:TYPE T1",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>TYPE B1.DAT",
+      "  AB",
+      "  A>TYPE NOSUCH.TXT",
+      "  File not found",
+      "  A>TYPE",
+      "  File not found",
+      "  A>TYPE T?.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>TYPE A:T2.TXT",
+      "  SECOND",
+      "  A>TYPE T1",
+      "  File not found",
+      "  A>"
+     ],
+     "step": "T:TYPE T1",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE B1.DAT{0D}{0A}{1B}x5{0D}AB{0D}{0A}A>{BUFIN}",
+    "TYPE NOSUCH.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "TYPE{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "TYPE T?.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE A:T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE T1{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:T1.TXT=\"HELLO\\r\\nWORLD\\r\\n\\x1a\"",
+  "F:T2.TXT=\"SECOND\\r\\n\\x1a\"",
+  "F:B1.DAT=\"AB\\x1aCD\"",
+  "T:TYPE T1.TXT",
+  "T:TYPE B1.DAT",
+  "T:TYPE NOSUCH.TXT",
+  "T:TYPE",
+  "T:TYPE T?.TXT",
+  "T:TYPE A:T2.TXT",
+  "T:TYPE T1"
+ ]
+}

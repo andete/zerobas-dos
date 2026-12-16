@@ -122,7 +122,7 @@ the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-1
 4. **The prompt:** SELDSK with E = FFh -- no drive is selected; it answers the number of drives in A, 2 on the one-
    and the two-drive machines alike (`[M [m2_seldsk_20261215.out](../../scratchpad/m2_seldsk_20261215.out)]`) -- then
    CR LF **always**, CURDRV, the drive letter and `>`, BUFIN. After an **empty line** none of that: LF after BUFIN,
-   then CURDRV and the prompt again on the next row (the calls: `0A 02 19 02*2 0A`). So a command that prints nothing
+   then CURDRV and the prompt again on the next row (the calls: `0A 02 19 02*2 0A`). The same for a line whose command name starts with a control character (`^B`, or `^A` from a batch file): no search, no message; a control character also ends a parameter, so `DIR^AT1.TXT` lists every file `[M [m3_ctlname_20261216.out](../../scratchpad/m3_ctlname_20261216.out)]`. So a command that prints nothing
    (ERASE, REN, a program with no output) leaves **one empty row** before the next prompt: after `ERASE T2.TXT` on
    row 12 the next `A>` is on row 14. The same after the cold start's date prompt: CR LF after its BUFIN, then the
    prompt's own -- an empty row between `Enter new date:` and the first `A>`.

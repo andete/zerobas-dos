@@ -101,9 +101,10 @@ NOT_RECORDED = {"BATCH_DISK": "the cell probe: $D619 = FFh written, then a comma
 # (?:...)$: the whole pattern must match the whole row -- a bare `$` would anchor only an alternation's last branch
 # Rows of screens where one message was written over another, in sessions whose keys arrived mistimed, and of the
 # VG-8020 + HBD-F1's FORMAT screen redrawn at another width (cmd_format, cmd_format2, session_reload): exact rows,
-# each a fragment of a catalogued message, kept as known rather than widening a rule to swallow them
+# each a fragment of a catalogued message, kept as known rather than widening a rule to swallow them; and C-BIOS 0.34's
+# session_reload screen caught while the second reload prompt was being printed (tests/recorded_cb/)
 OVERWRITTEN = {"Abort,rror reading drive A", "Current date", "is Sun  1-01-1984          Enter", "new date:", "ed",
-               "Insert DOS disk in defau", "A,B)                       Abort"}
+               "Insert DOS disk in defau", "A,B)                       Abort", "Insert DOS disk in defa"}
 
 _C = [(n, o, re.compile(r"(?:" + p + r")$"), k, w) for n, o, p, k, w in CLASSES]
 _N = [(k, re.compile(r"(?:" + p + r")$")) for k, p in NON_MESSAGES]

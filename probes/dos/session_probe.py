@@ -16,7 +16,8 @@ A script is a list of steps, one per argument after --steps (or a file with one 
               drive-B disk (an empty formatted 720 KB image of ours plus FB: files) again, a copy of the DOS disk, or an
               all-zero image to FORMAT; no-ops on a one-drive machine, so one script runs on all references
   FB:NAME.EXT=...   (before boot) a file of ours on the drive-B disk, as F: is for drive A
---base PATH boots from a copy of another image with Microsoft's MSXDOS.SYS / COMMAND.COM copied onto it
+--base PATH boots from a copy of another image with Microsoft's MSXDOS.SYS / COMMAND.COM copied onto it (none
+              copied when --subject holds both of ours; PATH may be .gz; "cb": tests/base/cb_formatted.dsk.gz)
 --subject DIR puts the MSXDOS.SYS and / or COMMAND.COM found in DIR (ours, e.g. build/) on the disk copy in place of
               Microsoft's (deleted, then added as new files); the one not in DIR stays Microsoft's (the swap matrix)
               ZB_KEEPDATE=1: ours get the replaced entries' time and date (DIR rows as long as the reference's)
@@ -30,6 +31,8 @@ ZB_CALLS=1 (environment) every call into $0005 / $F37D, with either MSXDOS.SYS: 
 ZB_REGS=1    (environment) the calls' lines carry every other register too (AF B HL IX IY SP, the alternate set)
 ZB_CALSLT=1  (environment) calls into the page-0 CALSLT ($001C: IX the target, IY the slot) and CALLF ($0030) while
               page 0 is RAM: "CL ... CALSLT IX=xxxx IY=xxxx" (ruling 2026-12-03: a call into the BIOS)
+ZB_PCSAMPLE=1 (environment) at each step's picture, the PC, the four pages' slots and IFF -- refused unless both files
+              are ours on zerobas's ROM (CB / ZB) from a --base disk: no Microsoft code in memory, the ROM open source
 ZB_STACK=1   (environment) at every BUFIN call, the address ranges of $D400-$D5FF that changed since the last one:
               lines "STK {from to} ..." (cap::changed: addresses only) -- where our COMMAND.COM's stack reached
 ZB_FCB=1     (environment) an SFIRST call's line (C = 11h) carries the 37 bytes of the FCB at DE: "FCB=<hex>"
@@ -91,12 +94,12 @@ def tcl_text(s):
 DEVICES = {"CON", "PRN", "LST", "NUL", "AUX"}
 
 
-def guard_contents(steps, ours):
+def guard_contents(steps, ours, img):
     """Clean-room guard: a step may show on screen (TYPE, COPY ... CON) only files of ours. The oracle disk holds files
     we did not write, and a screen capture of one would copy its bytes into our outputs (2026-12-13: an assembly
     listing reached the repository that way). A wildcard is refused when it matches any file that is not ours."""
     import fnmatch
-    others = {e["name"] for e in DC.disk_contents(open(DOS, "rb").read())["entries"]} - set(ours)
+    others = {e["name"] for e in DC.disk_contents(bytes(img))["entries"]} - set(ours)
     for st in steps:
         kind, _, arg = st.partition(":")
         if kind not in ("T", "Q", "K"):
@@ -330,7 +333,10 @@ def build(steps, out, dsk, clock=False, dskb=None):
                           if "r_fend" in TRACE else []))
         if TRACE else DC.tcl_prelude(own=[(0x100, 0x100 + len(TRACE_CMD[1]), "our COMMAND.COM as loaded (--trace-cmd)")])
         if TRACE_CMD else DC.tcl_prelude(), trace_tcl(out), trace_cmd_tcl(out), calls_tcl(out),
-        f"proc shot {{tag}} {{ set s [cap::screen]; set ::lastw [lindex $s 0]; set f [open {{{out}}} a]; puts $f \"STEP $tag T [format %.1f [machine_info time]] SCREEN $s\"; close $f }}",
+        f"proc shot {{tag}} {{ set s [cap::screen]; set ::lastw [lindex $s 0]; set f [open {{{out}}} a]; "
+        + ("puts $f \"PCS PC=[format %04X [reg pc]] SLOTS=[get_selected_slot 0]/[get_selected_slot 1]/"
+           "[get_selected_slot 2]/[get_selected_slot 3] IFF=[reg iff]\"; " if os.environ.get("ZB_PCSAMPLE") else "")
+        + f"puts $f \"STEP $tag T [format %.1f [machine_info time]] SCREEN $s\"; close $f }}",
         "set ::lastw 0",
         "set ::acts [list " + " ".join("[list %s %s]" % ("{" + a + "}", w) for a, w in acts) + "]",
         "set ::i -1; set ::last {}; set ::same 0; set ::waited 0; set ::final 0",
@@ -468,6 +474,19 @@ def first_difference(want, got):
     return None
 
 
+CB_BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                       "tests", "base", "cb_formatted.dsk.gz")
+
+
+def base_image(base):
+    """--base PATH (a .gz is unpacked) or --base cb: the blank disk zerobas's FORMAT wrote on C-BIOS 0.34's disk
+    machine (tests/base/, made by probes/dos/runs/cb_base.sh): zerobas's boot sector, empty FATs and root"""
+    import gzip
+    path = CB_BASE if base == "cb" else base
+    data = gzip.open(path).read() if path.endswith(".gz") else open(path, "rb").read()
+    return bytearray(data)
+
+
 def entry_stamp(img, name, stamp=None):
     """A root-directory entry's time and date (bytes 22-25): read, or written when STAMP is given. Directory
     metadata only, never a byte of a file: so our files under test list with a row as long as the reference's."""
@@ -553,24 +572,38 @@ def main():
     for key in keys:
         out = probe_tmp.tmp(f"session_{key}.txt")
         dsk = probe_tmp.tmp(f"session_{key}.dsk")
-        img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
+        both = subject and all(os.path.exists(os.path.join(subject, n)) for n in ("MSXDOS.SYS", "COMMAND.COM"))
+        if os.environ.get("ZB_PCSAMPLE") and not (base and both and key in ("CB", "ZB")):
+            raise SystemExit("ZB_PCSAMPLE: only with both files ours, on zerobas's ROM (CB / ZB) and a --base disk: "
+                             "no Microsoft code is in memory, and the ROM is open source")
         if base:                                     # another disk (e.g. one zerobas formatted): Microsoft's two
-            img = bytearray(open(base, "rb").read())   # files copied onto it, image to image, never read (copy_file)
-            oracle = open(DOS, "rb").read()
-            for name in ("MSXDOS.SYS", "COMMAND.COM"):
-                DC.copy_file(oracle, img, name)
+            img = base_image(base)                     # files copied onto it, image to image, never read (copy_file)
+            if not both:                               # -- unless both are ours: then the test disk is not opened
+                oracle = open(DOS, "rb").read()        # at all (CI has none), and ours go on first, where
+                for name in ("MSXDOS.SYS", "COMMAND.COM"):   # Microsoft's would (the directory's order)
+                    DC.copy_file(oracle, img, name)
+            else:
+                for name in ("MSXDOS.SYS", "COMMAND.COM"):
+                    fat12_add(img, *name.split("."), open(os.path.join(subject, name), "rb").read())
+        else:
+            img = bytearray(open(DOS, "rb").read())    # a copy: the original is never attached
+        shown = bytes(img)                             # the guard's list of files that are not ours
         ours = add_files(img, files)
         if subject:
             for name in ("MSXDOS.SYS", "COMMAND.COM"):
                 f = os.path.join(subject, name)
+                if base and both:                      # already on, above
+                    ours.append(name)
+                    continue
                 if os.path.exists(f):
                     stamp = entry_stamp(img, name)     # ZB_KEEPDATE=1: the replaced entry's time and date kept
-                    delete_file(img, name)
+                    if stamp is not None:              # on the blank base disk there is none to replace
+                        delete_file(img, name)
                     fat12_add(img, *name.split("."), open(f, "rb").read())
                     if os.environ.get("ZB_KEEPDATE") == "1" and stamp:
                         entry_stamp(img, name, stamp)
                     ours.append(name)                  # ours: its bytes may be shown
-        guard_contents(steps, ours)
+        guard_contents(steps, ours, shown)
         open(dsk, "wb").write(img)
         two = key in TWO_DRIVES
         dskb = probe_tmp.tmp(f"session_{key}_b.dsk") if two else None

@@ -1,0 +1,346 @@
+{
+ "format": 1,
+ "machines": {
+  "CB": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "09",
+     "2A",
+     "02*14",
+     "09",
+     "0A",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "09*2",
+     "2A",
+     "02*14",
+     "09",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "2A",
+     "02*14",
+     "09",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "2A",
+     "02*14",
+     "09",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "2A",
+     "02*14",
+     "09",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    }
+   ],
+   "machine": "CBDOS_v0_34",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:"
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>"
+     ],
+     "step": "T:MODE 40",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Sun 1984-01-01",
+      "Enter new date:"
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Sun 1984-01-01",
+      "Enter new date:",
+      "A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Sun 1984-01-01",
+      "Enter new date:",
+      "A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>"
+     ],
+     "step": "T:MODE 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Sun 1984-01-01",
+      "Enter new date:"
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Sun 1984-01-01",
+      "Enter new date:",
+      "A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DATE",
+      "Current date is Sun 1984-01-01",
+      "Enter new date:",
+      "A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>"
+     ],
+     "step": "T:MODE 36",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:"
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 40{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 32{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 36{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "Q:DATE",
+  "K:\\r",
+  "P:",
+  "T:MODE 40",
+  "Q:DATE",
+  "K:\\r",
+  "P:",
+  "T:MODE 32",
+  "Q:DATE",
+  "K:\\r",
+  "P:",
+  "T:MODE 36",
+  "Q:DATE",
+  "K:\\r",
+  "P:"
+ ]
+}

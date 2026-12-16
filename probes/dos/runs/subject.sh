@@ -9,11 +9,14 @@
 #   bash probes/dos/runs/subject.sh SCRIPT ...        machines: SUBJECT_MACHINES (default CF HB M2 M5); SUBJECT_REV=commit
 #                                                     builds that commit's files instead of the working tree's; answers
 #                                                     of ours in subject_rec (M1), subject_rec_cmd (M2), subject_rec_both
+#   SUBJECT_CB=1: M3 in CI -- both ours on C-BIOS 0.34's disk machine (CB), booted from tests/base/ (--base cb), judged
+#   against tests/recorded_cb/ (recorded_cb.sh); no Microsoft file is opened. Exit status: 1 if any script disagrees
 # Output as committed: scratchpad/m1_reload_20261215.out (session_reload cmd_reload_drive cmd_twodrive)
 #                      scratchpad/m1_fake_20261215.out (--fake 3000 8000 20000, see the end of this script)
 set -u
 cd "$(dirname "$0")/../../.."
 FILES=${SUBJECT_FILES:-MSXDOS.SYS}
+[ -n "${SUBJECT_CB:-}" ] && FILES="MSXDOS.SYS COMMAND.COM"    # CB: both ours, never a Microsoft file
 case "$FILES" in
   MSXDOS.SYS) T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/subject_rec" ;;
   COMMAND.COM) T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/subject_rec_cmd" ;;
@@ -41,15 +44,20 @@ if [ "${1:-}" = --fake ]; then
   done
   exit 0
 fi
+rc=0
 for s in "$@"; do
-  machines=${SUBJECT_MACHINES:-CF HB M2 M5}
+  machines=${SUBJECT_MACHINES:-CF HB M2 M5}; base=""; rec=tests/recorded
   if [ "$s" = cmd_twodrive ]; then machines=M5; fi
+  if [ -n "${SUBJECT_CB:-}" ]; then machines=CB; base="--base cb"; rec=tests/recorded_cb; fi
   rm -f $T/$s.json
-  python3 -u probes/dos/session_probe.py $machines --subject $T/files --script probes/dos/runs/$s.txt \
+  python3 -u probes/dos/session_probe.py $machines $base --subject $T/files --script probes/dos/runs/$s.txt \
       --record $T/$s.json > $T/$s.log 2>&1
   echo "######## $s"
-  python3 tools/compare_recorded.py --wording src/wording.json tests/recorded/$s.json $T/$s.json $machines
+  python3 tools/compare_recorded.py --wording src/wording.json $rec/$s.json $T/$s.json $machines > $T/$s.cmp 2>&1
+  cat $T/$s.cmp
+  grep -qE "difference|error|Traceback" $T/$s.cmp && rc=1
 done
+exit $rc
 
 # The reload's entry registers (no recorded answer: blockers.sh's stand-in COMMAND.COM prints them): each
 #   bash probes/dos/runs/subject.sh --fake SIZE ...  runs cmd_reload_<SIZE> under ours and under Microsoft's, the

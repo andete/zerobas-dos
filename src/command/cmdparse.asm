@@ -13,20 +13,20 @@ skipsp: ld a,(hl)
 skp1:   inc hl
         jr skipsp
 
-; issep: Z if A separates parameters: space, tab, ',', ';', '=', '+', or ends the line (CR)
-issep:  cp ' '
-        ret z
-        cp 9
-        ret z
-        cp ','
+; issep: Z if A separates parameters: space, ',', ';', '=', '+', or any control character (tab; CR, the line's end;
+; ^B, ^\, ^_ ... end a word too, but skipsp skips only space and tab: a name or a parameter that starts with one is
+; empty -- the line does nothing, DIR lists every file: m3_ctlname_20261216.out)
+issep:  cp ' '+1
+        jr nc,iss1
+        cp a                    ; Z
+        ret
+iss1:   cp ','
         ret z
         cp ';'
         ret z
         cp '='
         ret z
         cp '+'
-        ret z
-        cp 13
         ret
 
 ; isterm: Z if A ends a name or an extension: a separator, '/', '.'
@@ -112,13 +112,18 @@ fcl2:   ld (de),a
         djnz fcl2
         ret
 
-; skipargs: HL past separators; a '/' is skipped with the character after it (/SW gives W: program-environment.md)
+; skipargs: HL past separators; a '/' is skipped with the character after it (/SW gives W: program-environment.md);
+; a control character other than tab is not skipped: the parameter there is empty (m3_ctlname: DIR^AT1.TXT lists all)
 skipargs:
         ld a,(hl)
         cp 13
         ret z
         cp '/'
         jr z,ska2
+        cp 9
+        jr z,ska1
+        cp ' '
+        ret c
         call issep
         ret nz
 ska1:   inc hl

@@ -1,9 +1,10 @@
 # Copyright (c) 2026 Joost Yervante Damad
 # SPDX-License-Identifier: BSD-2-Clause
 #
-# The push gate (docs/dev-workflow.md, "Test strategy"): the static checks and the build of our two files, no emulator, no reference ROM, no
-# Microsoft file. The recorded reference answers (tests/recorded/) are replayed here once there is an MSXDOS.SYS /
-# COMMAND.COM of ours to run as the subject, on C-BIOS 0.34's disk machine (all open source).
+# The push gate (docs/dev-workflow.md, "Test strategy"): the static checks and the build of our two files (static),
+# then M3's replay (replay): our MSXDOS.SYS and COMMAND.COM, no Microsoft file, on C-BIOS 0.34's disk machine (all open
+# source: C-BIOS from its public repository, zerobas's disk ROM inside it), booted from the blank disk zerobas's FORMAT
+# wrote (tests/base/), judged against Microsoft's answers recorded there locally (tests/recorded_cb/).
 name: ci
 on:
   push:
@@ -24,3 +25,25 @@ jobs:
         run: make check
       - name: make dos (our MSXDOS.SYS and COMMAND.COM)
         run: make dos && ls -l build/MSXDOS.SYS build/COMMAND.COM
+
+  replay:
+    runs-on: ubuntu-latest
+    needs: static
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tclsh, pasmo and openMSX
+        run: sudo apt-get update && sudo apt-get install -y tcl pasmo openmsx
+      - name: Show openMSX
+        run: openmsx -v | head -1
+      - name: C-BIOS 0.34's disk machine (CBDOS_v0_34), built from its public repository
+        run: |
+          git clone -q https://github.com/cbios/cbios.git "$RUNNER_TEMP/cbios"
+          CBIOS_REPO="$RUNNER_TEMP/cbios" python3 -u probes/dos/cbios_machine.py v0.34
+      - name: Replay the recorded answers against our files (SUBJECT_CB=1)
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+        run: SUBJECT_CB=1 bash probes/dos/runs/subject.sh $(grep -v "^#" tests/recorded_cb/ci_scripts.txt)
+      - name: Logs on failure
+        if: failure()
+        run: tail -n 60 /tmp/zerobas-dos/subject_rec_both/*.log || true

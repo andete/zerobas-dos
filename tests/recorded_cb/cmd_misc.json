@@ -1,0 +1,1393 @@
+{
+ "format": 1,
+ "machines": {
+  "CB": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "09",
+     "2A",
+     "02*14",
+     "09",
+     "0A",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "09*2",
+     "2A",
+     "02*14",
+     "09",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "2B",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "2A",
+     "02*14",
+     "09",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09*2",
+     "2C",
+     "02*12",
+     "09",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "2D",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "2D",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "2D",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "2C",
+     "02*12",
+     "09",
+     "0A"
+    ],
+    [
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "2E",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "2E",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09*2",
+     "01"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "0E:01",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11"
+    ],
+    [],
+    [
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "0E:00",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    }
+   ],
+   "machine": "CBDOS_v0_34",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:"
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>"
+     ],
+     "step": "T:DATE 85-02-03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:"
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:"
+     ],
+     "step": "Q:DATE 13-13-13",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:"
+     ],
+     "step": "Q:DATE 2-3-85",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:"
+     ],
+     "step": "Q:TIME",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE 85-02-03",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 12:34:56",
+      "  A>"
+     ],
+     "step": "T:TIME 12:34:56",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 12:34:56",
+      "  A>TIME 25:00",
+      "  Invalid time",
+      "  Enter new time:"
+     ],
+     "step": "Q:TIME 25:00",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 12:34:56",
+      "  A>TIME 25:00",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 12:34:56",
+      "  A>TIME 25:00",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 12:34:56",
+      "  A>TIME 25:00",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME 7",
+      "  A>"
+     ],
+     "step": "T:TIME 7",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 12:34:56",
+      "  A>TIME 25:00",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME 7",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:"
+     ],
+     "step": "Q:TIME",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 12:34:56",
+      "  A>TIME 25:00",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME 7",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>"
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DATE 2-3-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 12:34:56",
+      "  A>TIME 25:00",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME 7",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>"
+     ],
+     "step": "T:MODE 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>"
+     ],
+     "step": "T:MODE 40",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>"
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>"
+     ],
+     "step": "T:MODE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>"
+     ],
+     "step": "T:VERIFY",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>"
+     ],
+     "step": "T:VERIFY ON",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>"
+     ],
+     "step": "T:VERIFY",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>"
+     ],
+     "step": "T:VERIFY XYZ",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>"
+     ],
+     "step": "T:VERIFY OFF",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready"
+     ],
+     "step": "Q:PAUSE look here",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>"
+     ],
+     "step": "K:x",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>"
+     ],
+     "step": "T:REM anything at all",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>"
+     ],
+     "step": "T:NOSUCH",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>B:",
+      "B>"
+     ],
+     "step": "Q:B:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>B:",
+      "B>x"
+     ],
+     "step": "K:x",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
+      "A>MODE",
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>B:",
+      "B>x"
+     ],
+     "step": "P:",
+     "timeout": true
+    },
+    {
+     "screen": [
+      "Invalid parameter",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>B:",
+      "B>xDIR T1.TXT",
+      "Insert diskette for drive B:",
+      "and strike a key when ready"
+     ],
+     "step": "Q:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>B:",
+      "B>xDIR T1.TXT",
+      "Insert diskette for drive B:",
+      "and strike a key when ready"
+     ],
+     "step": "K:x",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>VERIFY ON",
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>B:",
+      "B>xDIR T1.TXT",
+      "Insert diskette for drive B:",
+      "and strike a key when ready",
+      "Bad command or file name",
+      "B>"
+     ],
+     "step": "P:",
+     "timeout": true
+    },
+    {
+     "screen": [
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>B:",
+      "B>xDIR T1.TXT",
+      "Insert diskette for drive B:",
+      "and strike a key when ready",
+      "Bad command or file name",
+      "B>A:",
+      "A>"
+     ],
+     "step": "Q:A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>B:",
+      "B>xDIR T1.TXT",
+      "Insert diskette for drive B:",
+      "and strike a key when ready",
+      "Bad command or file name",
+      "B>A:",
+      "A>x"
+     ],
+     "step": "K:x",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>B:",
+      "B>xDIR T1.TXT",
+      "Insert diskette for drive B:",
+      "and strike a key when ready",
+      "Bad command or file name",
+      "B>A:",
+      "A>x"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>VERIFY",
+      "Invalid parameter",
+      "A>VERIFY XYZ",
+      "Invalid parameter",
+      "A>VERIFY OFF",
+      "A>PAUSE look here",
+      "Strike a key when ready x",
+      "A>REM anything at all",
+      "A>NOSUCH",
+      "Bad command or file name",
+      "A>B:",
+      "B>xDIR T1.TXT",
+      "Insert diskette for drive B:",
+      "and strike a key when ready",
+      "Bad command or file name",
+      "B>A:",
+      "A>x"
+     ],
+     "step": "S:",
+     "timeout": true
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 85-02-03{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1985-02-03{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 13-13-13{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 2-3-85{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "TIME 12:34:56{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "TIME 25:00{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "TIME 7{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 32{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "MODE 40{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "MODE 80{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "MODE{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "VERIFY{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "VERIFY ON{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "VERIFY{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "VERIFY XYZ{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "VERIFY OFF{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "PAUSE look here{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "x{0D}{0A}A>{BUFIN}",
+    "",
+    "REM anything at all{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "NOSUCH{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "B:{0D}{0A}{0D}{0A}B>{BUFIN}",
+    "x",
+    "",
+    "DIR T1.TXT{0D}{0A}{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
+    "{0D}{0A}",
+    "Bad command or file name{0D}{0A}{0D}{0A}B>{BUFIN}",
+    "A:{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "x",
+    "",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "Q:DATE",
+  "K:\\r",
+  "P:",
+  "T:DATE 85-02-03",
+  "Q:DATE",
+  "K:\\r",
+  "P:",
+  "Q:DATE 13-13-13",
+  "K:\\r",
+  "P:",
+  "Q:DATE 2-3-85",
+  "K:\\r",
+  "P:",
+  "Q:TIME",
+  "K:\\r",
+  "P:",
+  "T:TIME 12:34:56",
+  "Q:TIME 25:00",
+  "K:\\r",
+  "P:",
+  "T:TIME 7",
+  "Q:TIME",
+  "K:\\r",
+  "P:",
+  "T:MODE 32",
+  "T:MODE 40",
+  "T:MODE 80",
+  "T:MODE",
+  "T:VERIFY",
+  "T:VERIFY ON",
+  "T:VERIFY",
+  "T:VERIFY XYZ",
+  "T:VERIFY OFF",
+  "Q:PAUSE look here",
+  "K:x",
+  "P:",
+  "T:REM anything at all",
+  "T:NOSUCH",
+  "Q:B:",
+  "K:x",
+  "P:",
+  "Q:DIR T1.TXT",
+  "K:x",
+  "P:",
+  "Q:A:",
+  "K:x",
+  "S:"
+ ]
+}

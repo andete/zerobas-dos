@@ -141,6 +141,10 @@ def main():
     if "--page" in sys.argv:
         page(seen)
         print("wrote docs/command/messages.md")
+    cb = os.path.join(ROOT, "tests", "recorded_cb")     # M3: the answers on C-BIOS 0.34's disk machine, the same rule
+    if os.path.isdir(cb):
+        for r, src in scan(cb)[2].items():
+            bad.setdefault(r, set()).update(src)
     if bad:
         print(f"FAIL  {len(bad)} unclassified row(s):")
         for r, src in sorted(bad.items())[:60]:

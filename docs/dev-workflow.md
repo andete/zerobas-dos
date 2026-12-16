@@ -111,9 +111,15 @@ have lasting value"):
   MSXDOS.SYS instead: a difference that comes and goes with the build, not with the code's meaning, is timing). Its controls
   ([test_comparator.py](../tools/test_comparator.py), in `make check`) mutate a recorded answer: presentation changes
   must agree, information and effect changes must differ.
+- **The C-BIOS answers (M3, 2026-12-16).** Microsoft's answers on C-BIOS 0.34's disk machine (CB: zerobas's disk ROM),
+  recorded locally into [tests/recorded_cb/](../tests/recorded_cb/) by [recorded_cb.sh](../probes/dos/runs/recorded_cb.sh)
+  (not cmd_twodrive, two drives; not cmd_basic, C-BIOS has no BASIC), every script booted from the blank disk zerobas's
+  FORMAT wrote there ([tests/base/cb_formatted.dsk.gz](../tests/base/cb_formatted.dsk.gz), made by
+  [cb_base.sh](../probes/dos/runs/cb_base.sh): zerobas's boot sector, no byte of Microsoft's; session_probe `--base cb`).
+  With both files ours on it the test disk is never opened, so `SUBJECT_CB=1 subject.sh` runs in CI.
 - **Three runs.** On commit: `make check` (seconds). On push: GitHub CI ([ci.yml](../.github/workflows/ci.yml)) runs
-  `make check`; it will replay the recorded answers against our files on C-BIOS 0.34's disk machine (all open source)
-  once they exist. By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
+  `make check`, then builds C-BIOS 0.34's disk machine from its public repository and replays the C-BIOS answers in
+  [ci_scripts.txt](../tests/recorded_cb/ci_scripts.txt) against our two files (the others: D-M3CBIOS). By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
   recorded answer that no longer holds is found.
 
 ## Copied tooling

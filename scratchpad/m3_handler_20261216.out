@@ -1,0 +1,141 @@
+Result: Microsoft's disk-error handler on the CF-3300 (Microsoft's two files) prints through the ROM's console: before every character BREAKX ($00B7), CHSNS ($009C) and CHPUT ($00A2) through the page-0 CALSLT, no call into $0005 while it asks; its key is a CHGET ($009F) and the echo. With keys typed during the question (session_errors step 12) a CHSNS that finds one is followed by CHGET and the next characters have no CHSNS: the ROM's console holds the key for the next line read. So our handler keeps printing through the ROM's CONOUT / CONIN (a BIOS-only handler, tried 2026-12-16, lost the held keys: session_errors differed on three references).
+######## m3_handler
+-- step 1: 'Q:DIR'
+   CHPUT 44 after 00B7 009C 00A2
+   CHPUT 49 after 009F 00B7 009C 00A2
+   CHPUT 52 after 009F 00B7 009C 00A2
+   CHPUT 0D after 009F 00B7 009C 00A2
+   0005 C=02
+   CHPUT 0A after 00B7 009C 00A2
+   0005 C=09
+   CHPUT 1B after 00B7 009C 00A2
+   CHPUT 78 after 00B7 009C 00A2
+   CHPUT 35 after 00B7 009C 00A2
+   CHPUT 0D after 00B7 009C 00A2
+   0005 C=1A
+   0005 C=11
+   CHPUT 0D after 4013 00B7 009C 00A2
+   CHPUT 0A after 00B7 009C 00A2
+   CHPUT 4E after 00B7 009C 00A2
+   CHPUT 6F after 00B7 009C 00A2
+   CHPUT 74 after 00B7 009C 00A2
+   CHPUT 20 after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 65 after 00B7 009C 00A2
+   CHPUT 61 after 00B7 009C 00A2
+   CHPUT 64 after 00B7 009C 00A2
+   CHPUT 79 after 00B7 009C 00A2
+   CHPUT 20 after 00B7 009C 00A2
+   CHPUT 65 after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 6F after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 20 after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 65 after 00B7 009C 00A2
+   CHPUT 61 after 00B7 009C 00A2
+   CHPUT 64 after 00B7 009C 00A2
+   CHPUT 69 after 00B7 009C 00A2
+   CHPUT 6E after 00B7 009C 00A2
+   CHPUT 67 after 00B7 009C 00A2
+   CHPUT 20 after 00B7 009C 00A2
+   CHPUT 64 after 00B7 009C 00A2
+   ... 30 more
+-- step 2: 'K:R'
+   CHPUT 52 after 00B7 009C 00A2
+   CHPUT 0D after 00B7 009C 00A2
+   CHPUT 0A after 00B7 009C 00A2
+-- step 3: 'W:1'
+   CHPUT 0D after 00B7 009C 00A2
+   CHPUT 0A after 00B7 009C 00A2
+   CHPUT 4E after 00B7 009C 00A2
+   CHPUT 6F after 00B7 009C 00A2
+   CHPUT 74 after 00B7 009C 00A2
+   CHPUT 20 after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 65 after 00B7 009C 00A2
+   CHPUT 61 after 00B7 009C 00A2
+   CHPUT 64 after 00B7 009C 00A2
+   CHPUT 79 after 00B7 009C 00A2
+   CHPUT 20 after 00B7 009C 00A2
+   CHPUT 65 after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 6F after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 20 after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 65 after 00B7 009C 00A2
+   CHPUT 61 after 00B7 009C 00A2
+   CHPUT 64 after 00B7 009C 00A2
+   CHPUT 69 after 00B7 009C 00A2
+   CHPUT 6E after 00B7 009C 00A2
+   CHPUT 67 after 00B7 009C 00A2
+   CHPUT 20 after 00B7 009C 00A2
+   CHPUT 64 after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 69 after 00B7 009C 00A2
+   CHPUT 76 after 00B7 009C 00A2
+   CHPUT 65 after 00B7 009C 00A2
+   CHPUT 20 after 00B7 009C 00A2
+   CHPUT 41 after 00B7 009C 00A2
+   CHPUT 0D after 00B7 009C 00A2
+   CHPUT 0A after 00B7 009C 00A2
+   CHPUT 41 after 00B7 009C 00A2
+   CHPUT 62 after 00B7 009C 00A2
+   CHPUT 6F after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 74 after 00B7 009C 00A2
+   ... 17 more
+-- step 4: 'D:main'
+
+-- step 5: 'K:I'
+   CHPUT 49 after 00B7 009C 00A2
+   CHPUT 0D after 00B7 009C 00A2
+   CHPUT 0A after 00B7 009C 00A2
+######## m3_handler_se
+-- step 11: 'D:main'
+
+-- step 12: 'T:DIR SDR.TXT'
+   CHPUT 44 after 00B7 009C 00A2
+   CHPUT 0D after 00B7 009C 00A2
+   CHPUT 0A after 00B7 009C 00A2
+   CHPUT 41 after 00B7 009C 00A2
+   CHPUT 62 after 00B7 009C 00A2
+   CHPUT 6F after 00B7 009C 00A2
+   CHPUT 72 after 00B7 009C 00A2
+   CHPUT 74 after 00B7 009C 00A2
+   CHPUT 2C after 00B7 009C 00A2
+   CHPUT 20 after 00B7 009C 00A2
+   CHPUT 52 after 00B7 009C 009F 00A2
+   CHPUT 65 after 00B7 00A2
+   CHPUT 74 after 00B7 00A2
+   CHPUT 72 after 00B7 00A2
+   CHPUT 79 after 00B7 00A2
+   CHPUT 2C after 00B7 00A2
+   CHPUT 20 after 00B7 00A2
+   CHPUT 49 after 00B7 00A2
+   CHPUT 67 after 00B7 00A2
+   CHPUT 6E after 00B7 00A2
+   CHPUT 6F after 00B7 00A2
+   CHPUT 72 after 00B7 00A2
+   CHPUT 65 after 00B7 00A2
+   CHPUT 3F after 00B7 00A2
+   CHPUT 20 after 00B7 00A2
+   CHPUT 49 after 00B7 009C 00A2
+   CHPUT 0D after 00B7 009C 00A2
+   CHPUT 0A after 00B7 009C 00A2
+   0005 C=1A
+   0005 C=12
+   0005 C=02
+   CHPUT 4C after 4013 4010 4016 4010 00B7 009C 009F 00A2
+   0005 C=02
+   CHPUT 49 after 00B7 00A2
+   0005 C=02
+   CHPUT 53 after 00B7 00A2
+   0005 C=02
+   CHPUT 54 after 00B7 00A2
+   0005 C=02
+   CHPUT 20 after 00B7 00A2
+   ... 2632 more

@@ -1,0 +1,371 @@
+{
+ "format": 1,
+ "machines": {
+  "CB": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "09",
+     "2A",
+     "02*14",
+     "09",
+     "0A",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "0E:01",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F"
+    ],
+    [],
+    [],
+    [
+     "09"
+    ],
+    [
+     "1A",
+     "27",
+     "1A",
+     "02",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "1A",
+     "11"
+    ],
+    [
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "0E:00",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "CLOBBER.COM",
+     "sha256": "2da381f1ec06453d6d6bf3f7d6e162ecd6262008b365d47a08e50ec8be82ac96",
+     "size": 28,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "TINY.COM",
+     "sha256": "9fc52b6b76cb2b860c00e02923424d8b6a14d0672cf2c7c81858625a2ea49301",
+     "size": 8,
+     "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "CLOBBER.COM",
+     "size": 28
+    },
+    {
+     "name": "TINY.COM",
+     "size": 8
+    }
+   ],
+   "machine": "CBDOS_v0_34",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>"
+     ],
+     "step": "Q:B:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready"
+     ],
+     "step": "Q:A:TINY",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready"
+     ],
+     "step": "K:A:CLOBBER\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready"
+     ],
+     "step": "U:when ready",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  T",
+      "  B>BER",
+      "  ."
+     ],
+     "step": "K:x",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  T",
+      "  B>BER",
+      "  Bad command or file name",
+      "  B>."
+     ],
+     "step": "U:B>",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  T",
+      "  B>BER",
+      "  Bad command or file name",
+      "  B>A:",
+      "  A>."
+     ],
+     "step": "Q:A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  T",
+      "  B>BER",
+      "  Bad command or file name",
+      "  B>A:",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  T",
+      "  B>BER",
+      "  Bad command or file name",
+      "  B>A:",
+      "  A>x."
+     ],
+     "step": "K:x",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  T",
+      "  B>BER",
+      "  Bad command or file name",
+      "  B>A:",
+      "  A>x."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>B:",
+      "  B>A:TINY",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  T",
+      "  B>BER",
+      "  Bad command or file name",
+      "  B>A:",
+      "  A>x."
+     ],
+     "step": "S:",
+     "timeout": true
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}B:{0D}{0A}{0D}{0A}B>{BUFIN}",
+    "A:TINY{0D}{0A}{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
+    "",
+    "{0D}{0A}",
+    "{1B}y",
+    "5{0D}T{0D}{0A}B>{BUFIN}BER{0D}{0A}",
+    "Bad command or file name{0D}{0A}{0D}{0A}B>{BUFIN}",
+    "A:{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "x",
+    "",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:CLOBBER.COM=2100003911C0FF19110002B7ED52444D2100023600545D130BEDB0C9",
+  "F:TINY.COM=1E540E02CD0500C9",
+  "Q:B:",
+  "Q:A:TINY",
+  "S:",
+  "K:A:CLOBBER\\r",
+  "U:when ready",
+  "K:x",
+  "U:B>",
+  "Q:A:",
+  "S:",
+  "K:x",
+  "S:"
+ ]
+}
