@@ -17,6 +17,14 @@
       entry to run a program, so the C-BIOS recording asks for drive B at A:TINY (the references never do). Ours FOPENs
       the FCB it searched with, as every Microsoft ROM behaves: kept. Halves: M1 asks as recorded, M2 not
       ([m3_reload_drive_20261216.out](../../scratchpad/m3_reload_drive_20261216.out)). Reported to zerobas's inbox
-      2026-12-16. **To look into:** the timings: cmd_copy (a typed-ahead key COPY CON leaves, and C6.TXT dated 0 under
-      Microsoft's), cmd_more (Ctrl-C's BREAK), cmd_open_misc (a stream split), session_ctrl (one BUFIN fewer); cmd_drive is
-      COPY's stale Write error (COPY.md), as on the references.
+      2026-12-16.
+      **zerobas's side, device names** -- cmd_copy: zerobas's FCB functions know no `CON` (FOPEN A = FFh; the CF-3300:
+      A = 00h and an RDBLK that reads the keys), so `COPY T1.TXT CON` / `NUL` write disk files `CON.` / `NUL.` there and
+      `COPY CON C6.TXT` copies that file, reading no key, under either pair; which typed keys then reach the command line
+      differs ([m3_con_20261216.out](../../scratchpad/m3_con_20261216.out)). Reported to zerobas's inbox 2026-12-16.
+      **Timing, not behaviour** -- cmd_more (Ctrl-C during TYPE not taken), session_ctrl (one command line fewer around
+      Ctrl-S): each half of the swap agrees on C-BIOS, only both ours together differ: when the key lands (a Ctrl-C during
+      a disk read is lost by chance under Microsoft's too) ([m3_halves_20261216.out](../../scratchpad/m3_halves_20261216.out));
+      cmd_open_misc: only where a picture splits the stream (`BASIC A:HI.B` / `.BAS`). **Left:** cmd_drive, COPY's stale
+      Write error (COPY.md), as on the references; making cmd_more / session_ctrl timing-proof means recording their
+      answers again on all five machines.

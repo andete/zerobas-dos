@@ -4,10 +4,10 @@
 #
 # D-M3CBIOS, cmd_reload_drive on C-BIOS 0.34's disk machine (CB): Microsoft's pair asks for drive B at A:TINY there
 # (never on the four references); both ours do not. Which half: the script under M1 (our MSXDOS.SYS, Microsoft's
-# COMMAND.COM) and M2 (Microsoft's MSXDOS.SYS, our COMMAND.COM) on CB, from a copy of the test disk, each judged
+# COMMAND.COM) and M2 (Microsoft's MSXDOS.SYS, our COMMAND.COM) on CB, from the base disk as recorded, each judged
 # against tests/recorded_cb/cmd_reload_drive.json (the "information" rows: the disk rows name the test disk's files).
 # Part 2: the crossings at A:TINY. Part 3: SFIRST's DTA drive byte on the CF-3300 and CB (m3_sfdrive.txt, m3_sf.asm).
-#   bash probes/dos/runs/m3_reload_drive.sh [SCRIPT]
+#   bash probes/dos/runs/m3_reload_drive.sh [SCRIPT]      M3_HALVES_ONLY=1: the halves alone (m3_halves_20261216.out)
 # Output as committed: scratchpad/m3_reload_drive_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
@@ -17,12 +17,13 @@ make -s dos > /dev/null || exit 1
 for half in "M1 MSXDOS.SYS" "M2 COMMAND.COM"; do
   set -- $half
   rm -rf $T/$1; mkdir -p $T/$1/files; cp build/$2 $T/$1/files/
-  python3 -u probes/dos/session_probe.py CB --subject $T/$1/files --script probes/dos/runs/$s.txt \
+  python3 -u probes/dos/session_probe.py CB --base cb --subject $T/$1/files --script probes/dos/runs/$s.txt \
       --record $T/$1/$s.json > $T/$1/$s.log 2>&1
   echo "######## $s $1 (ours: $2)"
   python3 tools/compare_recorded.py --wording src/wording.json tests/recorded_cb/$s.json $T/$1/$s.json CB 2>&1 \
       | grep -v "^   effect"
 done
+[ -n "${M3_HALVES_ONLY:-}" ] && exit 0                  # M3_HALVES_ONLY=1: part 1 only (any SCRIPT)
 # Part 2: the crossings at A:TINY (m3_tiny.txt) under Microsoft's pair (the test disk copy) and both ours (--base cb):
 # C, DE, the registers, the SFIRST FCB (ruling 2026-12-16) -- lines "CL", from B: to TINY's own call.
 rm -rf $T/both; mkdir -p $T/both; cp build/MSXDOS.SYS build/COMMAND.COM $T/both/

@@ -1,0 +1,96 @@
+Result: the CON device opened by FCB (our CN.COM under Microsoft's pair). CF-3300 (Microsoft's disk ROM): FOPEN "CON" A=00, date field 21 08 (1984-01-01), time 0000; RDBLK of 3 one-byte records echoes the keys and returns after the CR with A=00, HL=3, "ABC". C-BIOS 0.34's disk machine (zerobas's ROM): FOPEN A=FF (no such file), RDBLK A=01, HL=0 -- zerobas's FCB functions know no device names, so cmd_copy's COPY T1.TXT CON / NUL there write disk files CON. / NUL. (15 bytes, seen on the disk after) and COPY CON C6.TXT copies that file: no key is read, under either pair. Reported to zerobas (D-M3CBIOS).
+######## CN.COM on CF
+-- step 0: 'Q:CN'  (t=22.8 s)
+   |  A>CN
+   |  0021080000
+   |  .
+-- step 1: 'S:'  (t=25.0 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>CN
+   |  0021080000
+   |  .
+-- step 2: 'K:ABC'  (t=25.3 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>CN
+   |  0021080000
+   |  ABC.
+-- step 3: 'S:'  (t=27.6 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>CN
+   |  0021080000
+   |  ABC.
+-- step 4: 'K:\\r'  (t=27.9 s)
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>CN
+   |  0021080000
+   |  000003 ABC
+   |  A>.
+-- step 5: 'S:'  (t=30.1 s)
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>CN
+   |  0021080000
+   |  000003 ABC
+   |  A>.
+-- step 5: 'S:'  (t=30.9 s)
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>CN
+   |  0021080000
+   |  000003 ABC
+   |  A>.
+######## CN.COM on CB
+-- step 0: 'Q:CN'  (t=22.8 s)
+   |  A>CN
+   |  FF00000000
+   |  010000 ...
+   |  A>.
+-- step 1: 'S:'  (t=25.0 s)
+   |  Current date is Sun 1984-01-01
+   |  Enter new date:
+   |  A>CN
+   |  FF00000000
+   |  010000 ...
+   |  A>.
+-- step 2: 'K:ABC'  (t=25.3 s)
+   |  Current date is Sun 1984-01-01
+   |  Enter new date:
+   |  A>CN
+   |  FF00000000
+   |  010000 ...
+   |  A>ABC.
+-- step 3: 'S:'  (t=27.6 s)
+   |  Current date is Sun 1984-01-01
+   |  Enter new date:
+   |  A>CN
+   |  FF00000000
+   |  010000 ...
+   |  A>ABC.
+-- step 4: 'K:\\r'  (t=27.9 s)
+   |  Enter new date:
+   |  A>CN
+   |  FF00000000
+   |  010000 ...
+   |  A>ABC
+   |  .
+-- step 5: 'S:'  (t=30.9 s)
+   |  A>CN
+   |  FF00000000
+   |  010000 ...
+   |  A>ABC
+   |  Bad command or file name
+   |  A>.
+-- step 5: 'S:'  (t=31.6 s)
+   |  A>CN
+   |  FF00000000
+   |  010000 ...
+   |  A>ABC
+   |  Bad command or file name
+   |  A>.

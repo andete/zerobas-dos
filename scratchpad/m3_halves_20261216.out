@@ -1,0 +1,19 @@
+Result: the swap-matrix halves on C-BIOS 0.34's disk machine, from the base disk the answers were recorded on. cmd_reload_drive: M1 agrees, M2 differs (Microsoft's COMMAND.COM opens SFIRST's DTA entry, zerobas's ROM names drive B there: m3_reload_drive_20261216.out). cmd_more, session_ctrl: each half agrees; only both ours together differ (Ctrl-C during TYPE not taken / one command line fewer around Ctrl-S): when the key lands, not a behaviour -- a Ctrl-C typed during a disk read is lost by chance under Microsoft's too (m1_ctrlc_w_20261215.out).
+######## cmd_reload_drive M1 (ours: MSXDOS.SYS)
+CB: AGREE; accepted 1 x own wording
+######## cmd_reload_drive M2 (ours: COMMAND.COM)
+CB: 6 difference(s)
+   information step 1 'Q:A:TINY': reference ('SWAP_DISK', (('drive', 'B'),)) / subject ('own-program-output', 'T')
+   information step 4 'U:when ready': reference (nothing) / subject ('SWAP_DISK', (('drive', 'B'),))
+   information step 6 'U:B>': reference ('own-program-output', 'T') / subject ('PROMPT', 'B')
+   calls       step 6 'U:B>': after out 1A 11: reference out 0E:FF out 19 out / subject 0F out 1A 27 1A 0E:FF
+   stream      step 5 'K:x': line 1: reference '{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key...' / subject '{1B}y5{0D}T{0D}{0A}B>'
+   stream      step 6 'U:B>': line 0: reference 'BER{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}B>' / subject 'A:CLOBBER{0D}{0A}{1B}y5{0D}{0D}{0A}Insert diskette for drive...'
+######## cmd_more M1 (ours: MSXDOS.SYS)
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_more M2 (ours: COMMAND.COM)
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_ctrl M1 (ours: MSXDOS.SYS)
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_ctrl M2 (ours: COMMAND.COM)
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took

@@ -1,0 +1,10 @@
+# D-M3CBIOS: the CON device opened by FCB. CN.COM (ours, m3_con.asm): FOPEN "CON", prints A and the FCB's date /
+# time fields, then reads 3 one-byte records from it (RDBLK), typed ABC, and prints A, HL and what came. Run by
+# m3_con.sh on the CF-3300 (Microsoft's disk ROM) and C-BIOS 0.34's disk machine (zerobas's).
+F:CN.COM=118f010e0fcd0500cd760121a30106047e23e5c5cd7601c1e110f5cd680111b4010e1acd0500210100229d0121000022b00122b201210300118f010e27cd0500e5cd7601e1e57ccd7601e17dcd76011e200e02cd050021b40106035e23e5c50e02cd0500c1e110f31e0d0e02cd05001e0a0e02c30500f50f0f0f0fcd7f01f1e60fc630fe3a3802c6075f0e02c3050000434f4e2020202020202020000000000000000000000000000000000000000000000000002e2e2e
+Q:CN
+S:
+K:ABC
+S:
+K:\r
+S:

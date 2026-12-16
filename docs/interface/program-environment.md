@@ -133,6 +133,14 @@ their row is what a read past the end writes; a successful read is not measured 
 | WRBLK (26h), one record | +28, +30, +33 |
 | FSIZE (23h), FCLOSE (10h), FREN (17h), FDEL (13h) | nothing (FSIZE: the random record presumably already held the size -- the output shows changes only, not values `[A]`) |
 
+**A device opened by FCB:** FOPEN of `CON` (drive 0, `CON        `) succeeds with A = 00h on the CF-3300, the FCB's date
+field holding the current date (`21 08`: 1984-01-01) and its time 0; an RDBLK of three one-byte records from it then
+echoes the keys typed and returns after the CR with A = 00h, HL = 3 and the three characters `[M
+[m3_con_20261216.out](../../scratchpad/m3_con_20261216.out); program [m3_con.asm](../../probes/dos/runs/m3_con.asm)]`.
+This is the disk ROM's, not MSXDOS.SYS's: zerobas's disk ROM answers FOPEN `CON` with A = FFh (a difference reported to
+zerobas), so COPY to `CON` / `NUL` writes disk files there. Other device names, and WRBLK to `CON`, are not measured
+`[A]`.
+
 A after SETRND differs between the two paths (25h through `$0005`, 12h through `$F37D`): SETRND publishes no A `[P 4]`.
 Our `$0005` enters the same ROM entry as Microsoft's (route 2), so it is expected to give 25h; an acceptance test does
 not compare it `[A]`.
