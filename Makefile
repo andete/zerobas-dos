@@ -34,17 +34,17 @@ build/MSXDOS.SYS: src/msxdos/msxdos.asm build/resident.bin build/restext.bin
 	cd src/msxdos && $(PASMO) msxdos.asm ../../$@ ../../build/msxdos.sym > ../../build/msxdos.log 2>&1 || { cat ../../build/msxdos.log; exit 1; }
 
 # the shell is assembled for CBASE on its own (its code is the area MSXDOS.SYS checks); command.asm, the loader at
-# $0100, includes its symbols and its bytes. Two stack checks (m2_stack_20261216.out): 128 bytes below STKTOP free of
-# variables (the deepest command but FORMAT: 114, MODE through the BIOS on the NMS 8250); and FORMAT, whose ROM
-# dialogue runs on our stack, 154 bytes deep on the NMS 8250 -- over COPY's variables, dead then -- kept 192 bytes
-# clear of the line buffer, the one variable that must outlive it (the next BUFIN's template)
+# $0100, includes its symbols and its bytes. Two stack checks (m2_stack_20261216.out): 160 bytes below STKTOP free of
+# variables -- FORMAT, whose ROM dialogue runs on our stack, takes 154 on the NMS 8250, every other command at most
+# 114 (MODE through the BIOS) -- and the line buffer, the one variable that must outlive anything (the next BUFIN's
+# template), 192 bytes clear
 build/shell.bin: src/command/*.asm src/inc/*.inc
 	@mkdir -p build
 	cd src/command && $(PASMO) shell.asm ../../$@ ../../build/shell.sym > ../../build/shell.log 2>&1 || { cat ../../build/shell.log; exit 1; }
 	@$(PYTHON) -c "import sys; s={l.split()[0]:int(l.split()[2].rstrip('H'),16) for l in open('build/shell.sym') if ' EQU ' in l.replace(chr(9),' ')}; \
 	  e=s['c_end']; v=s['VARBASE']; sys.exit('shell code ends at %04X, past VARBASE %04X' % (e, v)) if e > v else None; \
-	  sys.exit('shell variables end at %04X, within 128 bytes of the stack top %04X' % (s['varend'], s['STKTOP'])) if s['varend'] > s['STKTOP'] - 128 else None; \
-	  sys.exit('the line buffer ends at %04X, within 192 bytes of the stack top %04X: FORMAT would reach it' % (s['cmdfcb'], s['STKTOP'])) if s['cmdfcb'] > s['STKTOP'] - 192 else print('shell: %04X-%04X (%d bytes checked, %d spare below VARBASE); variables %04X-%04X' % (s['CBASE'], e - 1, e - s['CBASE'], v - e, v, s['varend'] - 1))"
+	  sys.exit('shell variables end at %04X, within 160 bytes of the stack top %04X' % (s['varend'], s['STKTOP'])) if s['varend'] > s['STKTOP'] - 160 else None; \
+	  sys.exit('the line buffer ends at %04X, within 192 bytes of the stack top %04X' % (s['cmdfcb'], s['STKTOP'])) if s['cmdfcb'] > s['STKTOP'] - 192 else print('shell: %04X-%04X (%d bytes checked, %d spare below VARBASE); variables %04X-%04X' % (s['CBASE'], e - 1, e - s['CBASE'], v - e, v, s['varend'] - 1))"
 
 build/COMMAND.COM: src/command/command.asm build/shell.bin
 	cd src/command && $(PASMO) command.asm ../../$@ ../../build/command.sym > ../../build/command.log 2>&1 || { cat ../../build/command.log; exit 1; }

@@ -34,10 +34,10 @@ newl:   ld a,(CSRX)
 crlf:   ld a,13
         call pch
         ld a,10
-        jp pch
+        jr pch
 
 pspace: ld a,' '
-        jp pch
+        jr pch
 
 ; pstrn: print B characters from HL; HL past them
 pstrn:  ld a,(hl)
@@ -59,7 +59,7 @@ pn1:    inc b
         ld a,c
 pn2:    call pch
         pop af
-        jp pch
+        jr pch
 
 ; dec16: HL in decimal, right-aligned in B columns (no padding when it is wider)
 dec16:  ld (num32),hl

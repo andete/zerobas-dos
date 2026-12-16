@@ -183,12 +183,13 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
   Microsoft's), registers it, and does the cold start itself -- the banner, AUTOEXEC.BAT's FOPEN or the date prompt
   -- so that code, run once a load, is not in the checked area. The shell's code and constants, CBASE up to its end,
   are the area registered in `$D613`-`$D618` (sum of words, re-entered at CBASE by a jump); its variables and stack
-  follow right after the code, unchecked, so they may change without a reload; the build keeps 128 bytes for the
-  stack below `$D600` -- measured, not guessed ([m2_stack_20261216.out](../scratchpad/m2_stack_20261216.out)): the
-  deepest command but FORMAT takes 114 (MODE through the BIOS on the NMS 8250), and FORMAT, whose disk-ROM dialogue
-  runs on our stack, 154 on the NMS 8250 -- past the 128, over COPY's variables, which are dead then. So the build
-  also keeps the line buffer, the one variable FORMAT must leave alone (the next BUFIN's template), 192 bytes below
-  `$D600`; it comes first among the variables for that. The internal commands' DMA is `$0080` (a program's search uses `$0100`, where it is loaded);
+  follow right after the code, unchecked, so they may change without a reload; the build keeps 160 bytes for the
+  stack below `$D600` -- measured, not guessed ([m2_stack_20261216.out](../scratchpad/m2_stack_20261216.out)):
+  FORMAT, whose disk-ROM dialogue runs on our stack, takes 154 on the NMS 8250, every other command at most 114
+  (MODE through the BIOS). Microsoft's leaves its stack about 215 bytes (`$D529` up), its checked code being 268
+  bytes smaller than ours was (4,166 against 4,434; 4,392 after the 2026-12-16 trim, [m2_trim_judge_20261216.out](../scratchpad/m2_trim_judge_20261216.out); [shell.md](interface/shell.md)). The
+  line buffer -- the one variable that must outlive anything, the next BUFIN's template -- comes first among the
+  variables and is kept 192 bytes below `$D600` besides. The internal commands' DMA is `$0080` (a program's search uses `$0100`, where it is loaded);
   a batch file's state is in the batch block `$D61B`-`$D6D4`, its FCB at `$D62F` as Microsoft's. A program gets SP =
   `$D529` with `$0000` on top ([program-environment.md](interface/program-environment.md)), the DMA at `$0080`, the
   tail and the two FCBs parsed. The build fails if the code reaches VARBASE.

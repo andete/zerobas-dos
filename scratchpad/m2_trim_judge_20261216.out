@@ -1,0 +1,140 @@
+Result: after the 42-byte trim (jumps, two shared texts) and the stack check at 160: all 24 scripts agree on the four references but cmd_basic on the MSX2 (timing), cmd_drive (COPY's stale Write error) and cmd_misc on the VG-8020 + HBD-F1: its step 43 screen captured in the middle of a scroll (the calls and the stream agree at every step; the next step's screen is the reference's) -- a timing, the previous commit captures it after the scroll.
+######## cmd_dir
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 9 x free bytes: the files under test
+######## cmd_type
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_copy
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+######## cmd_copy2
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+######## cmd_delren
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+######## cmd_misc
+CF: AGREE
+HB: 2 difference(s)
+   information step 43 'P:': reference ('BAD_COMMAND', ()) / subject ('PROMPT', 'A')
+   information step 44 'Q:A:': reference ('PROMPT', 'A') / subject ('SWAP_DISK', (('drive', 'B'),))
+M2: AGREE
+M5: AGREE
+######## cmd_batch
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_format
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+######## cmd_format2
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+######## cmd_basic
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: 4 difference(s); accepted 1 x free bytes: the files under test
+   information step 4 'Q:CALL SYSTEM': reference (nothing) / subject ('PROMPT', 'A')
+   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 8 'Q:CALL SYSTEM': reference (nothing) / subject ('PROMPT', 'A')
+   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
+M5: 4 difference(s); accepted 1 x free bytes: the files under test
+   information step 4 'Q:CALL SYSTEM': reference (nothing) / subject ('PROMPT', 'A')
+   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 8 'Q:CALL SYSTEM': reference (nothing) / subject ('PROMPT', 'A')
+   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
+######## cmd_open_date
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_open_misc
+CF: AGREE; accepted 5 x free bytes: the files under test
+HB: AGREE; accepted 5 x free bytes: the files under test
+M2: AGREE; accepted 5 x free bytes: the files under test
+M5: AGREE; accepted 5 x free bytes: the files under test
+######## cmd_open_files
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+######## cmd_open_wp
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+######## cmd_reload_drive
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_progenv
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+######## cmd_datewidth
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_edit
+CF: AGREE; accepted 22 x free bytes: the files under test
+HB: AGREE; accepted 22 x free bytes: the files under test
+M2: AGREE; accepted 22 x free bytes: the files under test
+M5: AGREE; accepted 22 x free bytes: the files under test
+######## cmd_more
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_twodrive
+M5: AGREE; accepted 1 x free bytes: the files under test
+######## session_ctrl
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_reload
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+######## session_errors
+CF: AGREE; accepted 2 x a file under test in a listing; accepted 3 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 2 x free bytes: the files under test
+M2: AGREE; accepted 2 x a file under test in a listing; accepted 3 x free bytes: the files under test
+M5: AGREE; accepted 2 x a file under test in a listing; accepted 3 x free bytes: the files under test
+######## cmd_drive
+CF: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', ())
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+HB: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+M2: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+M5: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'

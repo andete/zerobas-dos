@@ -10,7 +10,7 @@ type:   call fcb1drv
         ld c,F_SETDTA
         call BDOS
         call opensrc
-        jp z,nofile
+        jr z,nofile
 typ1:   call rdblk              ; HL bytes at dta, Z at the end
         ret z
         ld b,l

@@ -11,7 +11,7 @@
 
         org CBASE
 
-c_warm: jp warm                 ; (MSXDOS.SYS enters the registered start by a jump, SP = $DC00)
+c_warm: jr warm                 ; (MSXDOS.SYS enters the registered start by a jump, SP = $DC00)
 
 warm:   ld sp,STKTOP
 
@@ -64,7 +64,7 @@ docmd:  ld hl,linebuf+2
         call skipsp
         ld a,(hl)
         cp 13
-        jp z,prompt2            ; an empty line: the prompt again, no new row
+        jr z,prompt2            ; an empty line: the prompt again, no new row
         ld (cmdpos),hl
         call wordend            ; HL: the first character after the command's name
         ld (tailpos),hl
@@ -149,7 +149,7 @@ chdrive:
         jp c,badcmd
         ld e,a
         call drvok
-        jp z,baddrv
+        jr z,baddrv
         ld c,F_SELDSK
         jp BDOS
 
@@ -172,7 +172,7 @@ extern: ld hl,(cmdpos)          ; the name (and its drive) into an FCB of ours, 
         call pfcb
         ld a,(cmdfcb)
         inc a
-        jp z,baddrv             ; a drive that is not there (cmd_drive: "C:FN0")
+        jr z,baddrv             ; a drive that is not there (cmd_drive: "C:FN0")
         ld a,(cmdfcb+1)
         cp ' '
         jp z,badcmd
@@ -208,7 +208,7 @@ ext2:   ld hl,TPA+1             ; the entry found
         ld c,F_FOPEN
         call BDOS
         inc a
-        jp z,badcmd
+        jr z,badcmd
         ld a,(cmdfcb+9)
         cp 'B'
         jr nz,ext3

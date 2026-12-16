@@ -320,7 +320,7 @@ cpo1:   ld hl,(cpcnt)
         ld (cpcnt),hl
         call cphnew
         call cpread1
-        jp cpend
+        jr cpend
 cpl1:   ld hl,(cphdr)
         ld a,h
         or l

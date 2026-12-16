@@ -200,7 +200,7 @@ drow:   ld a,(dflags)
         jp crlf
 
 t_file: db " file$"
+t_4sp:  db " "                 ; four spaces; t_3sp: its last three
 t_3sp:  db "   $"
-t_4sp:  db "    $"
 t_free: db " bytes free$"
 t_strike: db "Strike a key when ready $"

@@ -55,16 +55,15 @@ mod2:   ld iy,(EXPTBL-1)        ; IYH: the main ROM's slot
         jp CALSLT
 
 badpar: ld de,t_badpar
-        jp prs
+        jr prs
 
 ; PAUSE [text]: "Strike a key when ready " and a key (CONIN: echoed); a Ctrl-C there is MSXDOS.SYS's (batch.md)
-pause:  ld de,t_pause
+pause:  ld de,t_strike
         call prs
         ld c,F_CONIN
         jp BDOS
 
 t_badpar: db "Invalid parameter$"
-t_pause:  db "Strike a key when ready $"
 
 ; ---- BASIC and FORMAT: handed to the disk ROM (BASIC.md, FORMAT.md; rom-surface.md route 2) --------------------------
 ; Both as Microsoft's: the disk ROM into page 1 by its RAM routine $F368, then its entry. The tail at $0080 and the

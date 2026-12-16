@@ -94,7 +94,7 @@ setfcbs:
         ld de,FCB1
         call pfcbx
         ld de,FCB2
-        jp pfcbx
+        jr pfcbx
 
 ; fcbclr: the FCB at DE: drive 0, name and extension blank, +12..+15 zero
 fcbclr: xor a
