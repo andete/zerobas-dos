@@ -16,6 +16,16 @@ this project finds its own.
 - **One emulator probe at a time.** Run Python as `python3 -u`, and give every emulator run a subprocess timeout.
 - **Temp files go under the project temp root** (`/tmp/zerobas-dos`, owned by
   [probes/lib/probe_tmp.py](../probes/lib/probe_tmp.py)); `make temp-root-check` enforces it.
+- **Every openMSX run has a user dir of its own.** [omsx_preflight.guarded](../probes/lib/omsx_preflight.py) (the
+  call every launch site makes) starts openMSX with `OPENMSX_HOME` set to a fresh, empty folder under the temp
+  root, and `OPENMSX_USER_DATA` set to the user's share, so the installed machines and system ROMs are still
+  found. openMSX keeps battery-backed state in the user dir: the NMS 8250's clock-chip CMOS, SRAM. Until
+  2026-12-16 that state lived in `~/.openMSX/persistent`, shared by our runs, zerobas's and the user's own
+  openMSX, so one run's settings could reach the next. Now each run starts from the state pinned in
+  [tests/base/omsx_persistent](../tests/base/omsx_persistent) (the NMS 8250's and 8255's CMOS as the recorded answers
+  were made with: an empty one changed four answers' timing) and leaves nothing behind
+  ([omsxhome_verify_20261216.out](../scratchpad/omsxhome_verify_20261216.out)). zerobas does the same per worktree (its `tools/agent_wt.py`: `OPENMSX_HOME` +
+  `OPENMSX_USER_DATA`). Settings were already never saved (`save_settings_on_exit false`).
 - **Check a path is free (its own command) before writing to it.**
 
 ## Oracle disks

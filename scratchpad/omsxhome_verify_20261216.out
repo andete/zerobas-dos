@@ -1,0 +1,55 @@
+Result: every openMSX run now has a private OPENMSX_HOME (omsx_preflight.private_home). With an EMPTY persistent dir, four recorded scripts differed on the NMS 8250 / 8255 (cmd_progenv's dots, cmd_edit, cmd_more, session_ctrl: a character of timing), and the same four agreed again on the shared ~/.openMSX -- the recorded answers depended on the clock-chip CMOS there. Seeded with that CMOS pinned in tests/base/omsx_persistent, the whole recorded set agrees on M2 and M5 (below), and cmd_dir / session_ctrl on CF and HB (no persistent state there).
+## private home, empty persistent
+cmd_dir (4 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_type (1 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_copy (2 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_delren (6 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_misc (5 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_batch (6 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_format (4 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_format2 (5 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_basic (1 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_open_date (4 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_open_misc (9 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_open_files (2 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_open_wp (5 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_copy2 (3 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_reload_drive (3 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_progenv (6 s, rc 1): verify M2: AGREE;verify M5: DIFFERS: step 27 'U:....', screen row 20: recorded '  ...............', now '  ..............';
+cmd_datewidth (1 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_edit (2 s, rc 1): verify M2: DIFFERS: step 34 'K:\\x18Z\\x1f\\r', screen row 19: recorded '         1 file   373760 bytes free', now '  A>DIR T1 file   373760 bytes free';verify M5: DIFFERS: step 34 'K:\\x18Z\\x1f\\r', screen row 19: recorded '  A>D    1 file   373760 bytes free', now '  A>DI   1 file   373760 bytes 
+cmd_more (2 s, rc 1): verify M2: DIFFERS: step 25 'K:\\x03', screen row 21: recorded '  LINE 0005 OF THE LONG FIL^C', now '  LINE 0005 OF THE LONG FILE^C';verify M5: AGREE;
+cmd_twodrive (6 s, rc 0): verify M5: AGREE;
+session_ctrl (4 s, rc 1): verify M2: AGREE;verify M5: DIFFERS: step 8 'K:\\x03', screen row 22: recorded '  LIST    ^C', now '  LIST     ^C';
+session_reload (1 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+session_errors (6 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_drive (1 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+## the four on the shared ~/.openMSX
+cmd_progenv cmd_edit cmd_more session_ctrl: verify M2 / M5 AGREE (all four)
+## private home, pinned CMOS
+cmd_dir (4 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_type (1 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_copy (2 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_delren (6 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_misc (5 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_batch (7 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_format (3 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_format2 (6 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_basic (1 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_open_date (3 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_open_misc (10 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_open_files (2 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_open_wp (4 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_copy2 (4 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_reload_drive (2 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_progenv (6 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_datewidth (1 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_edit (2 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_more (3 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_twodrive (5 s, rc 0): verify M5: AGREE;
+session_ctrl (4 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+session_reload (5 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+session_errors (2 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+cmd_drive (1 s, rc 0): verify M2: AGREE;verify M5: AGREE;
+## CF HB
+cmd_dir, session_ctrl: verify CF / HB AGREE

@@ -347,7 +347,37 @@ def guarded(cmd):
     # (probes/lib/emu_slot.py: flock + exec, same pid). Unset: the argv is unchanged.
     if os.environ.get("ZEROBAS_EMU_SLOTS") and cmd and "openmsx" in os.path.basename(str(cmd[0])).lower():
         cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "emu_slot.py"), *cmd]
-    return cmd
+    return private_home(cmd)
+
+
+# the battery-backed state every run starts from: the NMS 8250's and 8255's clock-chip CMOS as the recorded answers
+# (tests/recorded/) were made with -- taken from ~/.openMSX/persistent on 2026-12-16; an empty CMOS changes four
+# answers' timing on those machines (cmd_progenv, cmd_edit, cmd_more, session_ctrl: D-OMSXHOME)
+PERSISTENT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                          "tests", "base", "omsx_persistent")
+
+
+def private_home(cmd):
+    """D-OMSXHOME (2026-12-16): every openMSX launch (one naming -machine) gets a user dir of its own
+    ($OPENMSX_HOME, a fresh folder under the probe root), and reads the installed machines, extensions and system
+    ROMs from the user's share ($OPENMSX_USER_DATA, as openmsx_paths.find_user_share finds it -- a caller's own
+    setting kept). openMSX keeps battery-backed state there (persistent/: the NMS 8250's clock chip CMOS, SRAM),
+    shared until now by every run -- ours, zerobas's, the user's own: each run starts from the
+    state pinned in tests/base/omsx_persistent (PERSISTENT) and leaves nothing behind, as zerobas's worktrees do
+    (its tools/agent_wt.py). The argv is prefixed with
+    `env`; a caller that set $OPENMSX_HOME itself keeps it."""
+    s = cmd if isinstance(cmd, str) else " ".join(str(a) for a in cmd)
+    if "-machine" not in s or os.environ.get("OPENMSX_HOME"):
+        return cmd
+    import tempfile
+    os.makedirs(probe_tmp.ROOT, exist_ok=True)
+    home = tempfile.mkdtemp(prefix="omsxhome_", dir=probe_tmp.ROOT)
+    import shutil                                   # the pinned battery-backed state (the clock chips' CMOS)
+    shutil.copytree(PERSISTENT, os.path.join(home, "persistent"))
+    env = [f"OPENMSX_HOME={home}", f"OPENMSX_USER_DATA={openmsx_paths.find_user_share()}"]
+    if isinstance(cmd, str):
+        return "env " + " ".join(f"'{e}'" for e in env) + " " + cmd
+    return ["env", *env, *cmd]
 
 
 NO_SAVE = "set save_settings_on_exit false"
