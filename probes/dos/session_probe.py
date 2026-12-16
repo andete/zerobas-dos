@@ -32,9 +32,11 @@ ZB_REGS=1    (environment) the calls' lines carry every other register too (AF B
 ZB_TRACE_WRITES=FROM (with --trace) from emulated second FROM, every write into our resident part ($D606-$DC7F) by code
               not ours: the address, the writer's class (rom / page0 / tpa / high RAM) and the time -- lines "TR WR ..."
 ZB_TRACE_START=FROM:ADDR,...  (with --trace) breakpoints in OUR MSXDOS.SYS's start at $0100, from second FROM on (a
-              FROM after our file was read there, e.g. by CALL SYSTEM's RDBLK): SP, registers, IFF -- "TR ... START"
+              FROM after our file was read there, e.g. by CALL SYSTEM's RDBLK; 0 for the boot), page 0 RAM: SP,
+              registers, IFF -- "TR ... START"
 ZB_ROMENTRY="SLOT:ADDR,..."  (environment) the registers as control arrives at de-facto disk-ROM entries (contract B,
               e.g. "3 3:4030,50A9" on the NMS 8250) while page 1 shows that slot: "CL ... ROM 50A9 ..."
+ZB_CART=PATH (environment) a cartridge image of ours in the first cartridge slot (e.g. m4_claim.asm, D-M4RELOC)
 ZB_CALSLT=1  (environment) calls into the page-0 CALSLT ($001C: IX the target, IY the slot) and CALLF ($0030) while
               page 0 is RAM: "CL ... CALSLT IX=xxxx IY=xxxx" (ruling 2026-12-03: a call into the BIOS)
 ZB_PCSAMPLE=1 (environment) at each step's picture, the PC, the four pages' slots and IFF -- refused unless both files
@@ -250,7 +252,8 @@ def trace_tcl(out):
         # to $0100 (e.g. CALL SYSTEM's RDBLK), so no other code is under them; SP, the registers and IFF
         frm, addrs = os.environ["ZB_TRACE_START"].split(":")
         for a in addrs.split(","):
-            wr.append(f'debug set_bp 0x{int(a, 16):04X} {{[machine_info time] >= {float(frm)}}} '
+            wr.append(f'debug set_bp 0x{int(a, 16):04X} {{[machine_info time] >= {float(frm)} && '
+                      '[get_selected_slot 0] eq [get_selected_slot 3]} '
                       f'{{trsay [format "START {int(a, 16):04X} SP=%04X AF=%04X BC=%04X DE=%04X HL=%04X IFF=%s t=%.4f" '
                       '[reg sp] [reg af] [reg bc] [reg de] [reg hl] [reg iff] [machine_info time]]}')
     if os.environ.get("ZB_TRACE_WRITES"):              # who writes OUR resident part (r_base..RESEND), not our own code:
@@ -675,7 +678,7 @@ def main():
         script = probe_tmp.tmp(f"session_{key}.tcl")
         open(script, "w").write(build(steps, out, dsk, clock=key in CLOCKED, dskb=dskb))
         p = subprocess.Popen(omsx_preflight.guarded(
-            [OMSX] + MACHINES[key] + ["-diska", dsk] + (["-diskb", dskb] if two else []) + ["-command", "set renderer none; set sound_driver null",
+            [OMSX] + MACHINES[key] + ["-diska", dsk] + (["-diskb", dskb] if two else []) + (["-cart", os.environ["ZB_CART"]] if os.environ.get("ZB_CART") else []) + ["-command", "set renderer none; set sound_driver null",
                                       "-script", script]),
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
         deadline = time.time() + 600

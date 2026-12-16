@@ -1,0 +1,27 @@
+Result: Microsoft's MSXDOS.SYS places its end at the highest $xx80 not above $4030's answer, capped at $DC80, and moves its base ($D606) and COMMAND.COM (its stack, its BUFIN buffer) down by the same whole pages: $4030 = $DC80 keeps $D606 / $DC80, $DC7F moves one page ($D506 / $DB80), $DB80 still one, $DB7F two ($D406 / $DA80) -- exactly at those boundaries on the CF-3300 (floor $DD0E - N) and the NMS 8250 ($DD09 - N), for a cartridge claiming N = 0..473 bytes at power-on (m4_claim.asm, ours). Our MSXDOS.SYS reaches nomem at every floor below $DC80. (CF-3300: no $50A9 line -- the disk ROM's slot given for it is not where it sits; its move is read from COMMAND.COM's SP / buffer, which move with it as on the NMS 8250.)
+CF N=0   $4030=DD0E | Microsoft: no 50A9, BUFIN DE D347 SP D525 | ours: prompt
+CF N=16  $4030=DCFE | Microsoft: no 50A9, BUFIN DE D347 SP D525 | ours: prompt
+CF N=136 $4030=DC86 | Microsoft: no 50A9, BUFIN DE D347 SP D525 | ours: prompt
+CF N=137 $4030=DC85 | Microsoft: no 50A9, BUFIN DE D347 SP D525 | ours: prompt
+CF N=142 $4030=DC80 | Microsoft: no 50A9, BUFIN DE D347 SP D525 | ours: prompt
+CF N=143 $4030=DC7F | Microsoft: no 50A9, BUFIN DE D247 SP D425 | ours: nomem
+CF N=200 $4030=DC46 | Microsoft: no 50A9, BUFIN DE D247 SP D425 | ours: nomem
+CF N=300 $4030=DBE2 | Microsoft: no 50A9, BUFIN DE D247 SP D425 | ours: nomem
+CF N=392 $4030=DB86 | Microsoft: no 50A9, BUFIN DE D247 SP D425 | ours: nomem
+CF N=393 $4030=DB85 | Microsoft: no 50A9, BUFIN DE D247 SP D425 | ours: nomem
+CF N=398 $4030=DB80 | Microsoft: no 50A9, BUFIN DE D247 SP D425 | ours: nomem
+CF N=399 $4030=DB7F | Microsoft: no 50A9, BUFIN DE D147 SP D325 | ours: nomem
+CF N=473 $4030=DB35 | Microsoft: no 50A9, BUFIN DE D147 SP D325 | ours: nomem
+M2 N=0   $4030=DD09 | Microsoft: base D606 end DC80, BUFIN DE D356 SP D527 | ours: prompt
+M2 N=16  $4030=DCF9 | Microsoft: base D606 end DC80, BUFIN DE D356 SP D527 | ours: prompt
+M2 N=136 $4030=DC81 | Microsoft: base D606 end DC80, BUFIN DE D356 SP D527 | ours: prompt
+M2 N=137 $4030=DC80 | Microsoft: base D606 end DC80, BUFIN DE D356 SP D527 | ours: prompt
+M2 N=142 $4030=DC7B | Microsoft: base D506 end DB80, BUFIN DE D256 SP D427 | ours: nomem
+M2 N=143 $4030=DC7A | Microsoft: base D506 end DB80, BUFIN DE D256 SP D427 | ours: nomem
+M2 N=200 $4030=DC41 | Microsoft: base D506 end DB80, BUFIN DE D256 SP D427 | ours: nomem
+M2 N=300 $4030=DBDD | Microsoft: base D506 end DB80, BUFIN DE D256 SP D427 | ours: nomem
+M2 N=392 $4030=DB81 | Microsoft: base D506 end DB80, BUFIN DE D256 SP D427 | ours: nomem
+M2 N=393 $4030=DB80 | Microsoft: base D506 end DB80, BUFIN DE D256 SP D427 | ours: nomem
+M2 N=398 $4030=DB7B | Microsoft: base D406 end DA80, BUFIN DE D156 SP D327 | ours: nomem
+M2 N=399 $4030=DB7A | Microsoft: base D406 end DA80, BUFIN DE D156 SP D327 | ours: nomem
+M2 N=473 $4030=DB30 | Microsoft: base D406 end DA80, BUFIN DE D156 SP D327 | ours: nomem
