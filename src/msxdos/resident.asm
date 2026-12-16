@@ -120,7 +120,7 @@ d_rx:   ret                     ; (session_probe --trace: the registers the call
 
 NFN     equ 31h
 FCB     equ 8000h               ; the flag of an FCB function (the kind, above)
-ftab:                ; from 01h
+ftab:                ; from 01h: each function's de-facto entry (rom-surface.md, Route 2: the de-facto entries)
         dw 5445h           ; 01 CONIN
         dw 53A7h           ; 02 CONOUT
         dw 546Eh           ; 03 AUXIN    (conmap_20261215.out, m1_conmap.sh)
@@ -593,7 +593,8 @@ sel2:   ld a,c
         out (0A8h),a
         ret
 
-; $0038: the BIOS's own interrupt handler, through CALSLT to the main ROM's $0038
+; $0038: the BIOS's own interrupt handler, through CALSLT to the main ROM's $0038 (program-environment.md, $0038;
+; build-design.md 3.3)
 ; The main ROM's handler runs with page 0 switched to the ROM: a stack in page 0 (a program may put it there) would be
 ; under the ROM while it pushes. Below $4000 we move to our own stack first: no BDOS call is under way then (r_bdos
 ; runs on SYSSTK, in page 3), and an interrupt nested in the ROM's handler finds SP in page 3 and stays where it is.

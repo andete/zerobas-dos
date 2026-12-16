@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 Joost Yervante Damad
 # SPDX-License-Identifier: BSD-2-Clause
+# (Its input is a corpus program from CORPUS_DIR, not in this repository: the output records crossings only, and
+# reproducing it needs that program.)
 #
 # D-M4RELOC step 3: corpus program 3 (id 0396e87a00, a memory manager: it lowers the disk ROM's RAM, then BASIC's
 # CALL SYSTEM starts MSX-DOS again) once ours move as Microsoft's do (m4_mm.sh found ours stopping at the start's

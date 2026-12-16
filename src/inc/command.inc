@@ -45,11 +45,11 @@ TPA      equ 0100h
 DATFMT   equ 0F30Eh     ; the date format: 0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY             [shell.md]
 CLOCKF   equ 0F338h     ; non-zero: a clock, no date prompt at the cold start             [shell.md]
 LINLEN   equ 0F3B0h     ; the line width                                    [MSX2 TH appendix 4]
-CRTCNT   equ 0F3B1h     ; the screen's rows
-CSRX     equ 0F3DDh     ; the cursor's column, 1 = the left edge
+CRTCNT   equ 0F3B1h     ; the screen's rows                                  [MSX2 TH appendix 4]
+CSRX     equ 0F3DDh     ; the cursor's column, 1 = the left edge             [MSX2 TH appendix 4]
 LINL40   equ 0F3AEh     ; the width SCREEN 0 starts with (INITXT)            [MSX2 TH appendix 4]
 LINL32   equ 0F3AFh     ; the width SCREEN 1 starts with (INIT32)
-EXPTBL   equ 0FCC1h     ; the main ROM's slot (its first byte)
+EXPTBL   equ 0FCC1h     ; the main ROM's slot (its first byte)               [MSX2 TH appendix 4]
 
 ; ---- the BIOS (MSX2 Technical Handbook ch.2 appendix 1), called through page 0's CALSLT under DOS ----
 DROMON   equ 0F368h     ; the disk ROM's RAM routine: the disk ROM into page 1               [rom-surface.md]

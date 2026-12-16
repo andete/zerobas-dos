@@ -141,7 +141,8 @@ pfcbx:  call skipargs
         ret z
         ; fall into pfcb
 
-; pfcb: a name at HL into the FCB at DE: an optional drive ("A:" 1, "B:" 2, a drive not in LOGIN's vector FFh),
+; pfcb: a name at HL into the FCB at DE: an optional drive ("A:" 1, "B:" 2, a drive past SELDSK's count FFh --
+; drvok, m2_seldsk_20261215.out; no LOGIN call, shell.md),
 ; upper-cased, cut to 8.3, '*' filling the rest of its field with '?'; HL past it (a second '.' ends it)
 pfcb:   push de
         call fcbclr

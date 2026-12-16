@@ -61,8 +61,9 @@ SPDX-License-Identifier: BSD-2-Clause
    our length) ([boot-in.md](interface/boot-in.md)).
 2. **Place ourselves:** call `$4030` (HL = the bottom of the disk ROM's RAM); our end goes at the highest `$xx80` not
    above it, at most `$DC80` -- k pages below `$D606`, Microsoft's rule `[m4_claim_20261216.out](../scratchpad/m4_claim_20261216.out)`.
-   k > 0: the relocation table (2) patched first. More than KMAX: "not enough memory" through the main ROM's CHPUT
-   (called by the BIOS's CLPRIM, `$F38C`, our stack in page 2: the disk ROM's `$F37D` printed nothing there), nothing
+   k > 0: the relocation table (2) patched first. More than KMAX: "not enough memory" through the main ROM's CHPUT,
+   page 0 switched to EXPTBL's slot by a stub copied to page 2 (published facts only; the disk ROM's `$F37D` printed
+   nothing there; shown on an expanded slot 0 too, the FS-A1WSX), nothing
    of ours placed, stop. KMAX is the build's: the most pages before our slot routines -- the top of our code, the
    one part that must stay in page 3, as it switches page 2 -- would leave it: 25. Microsoft's runs 26 and 27 pages
    down; from 28 neither machine boots MSX-DOS at all `[m4_kmax_20261216.out](../scratchpad/m4_kmax_20261216.out)`.

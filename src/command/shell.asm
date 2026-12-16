@@ -109,7 +109,7 @@ int4:   inc hl                  ; the address after the 0
         ld de,t_curoff          ; an internal command: the cursor off while it runs (ESC x5, CR)
         jp prs                  ; and on into it
 
-; the internal commands: name, 0, routine (one module each; the rest come in later slices, build-design 5.1)
+; the internal commands: name, 0, routine (the names: docs/command/README.md, MSX2 TH ch.3; one module each)
 cmdtab: db "DIR",0
         dw dir
         db "TYPE",0

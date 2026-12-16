@@ -351,7 +351,9 @@ gnm2:   ld a,d
         cp 1
         ret
 
-; pdirdate: the directory date word HL as DIR shows it (a two-digit year)
+; pdirdate: the directory date word HL as DIR shows it (a two-digit year). The word's fields as FAT records them
+; (ECMA-107, the directory entry's date: day bits 0-4, month 5-8, year - 1980 9-15); DIR's rows agree with the
+; recorded answers (cmd_dir, cmd_copy2)
 pdirdate:
         ld a,l
         and 31
@@ -428,7 +430,8 @@ py4:    ld hl,(dyear)
 pdash:  ld a,'-'
         jp pch
 
-; pdirtime: the directory time word HL as DIR shows it from width 36: h:mm and a / p, the hour space-padded
+; pdirtime: the directory time word HL as DIR shows it from width 36: h:mm and a / p, the hour space-padded. The
+; word's fields as FAT records them (ECMA-107, the directory entry's time: minutes bits 5-10, hour 11-15)
 pdirtime:
         push hl
         ld a,h                  ; the hour: bits 11-15

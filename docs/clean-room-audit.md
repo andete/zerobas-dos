@@ -253,4 +253,32 @@ unit-test vs what could not be verified.
 
 ## Audit run log
 
-Newest first. None yet.
+Newest first.
+
+### 2026-12-16 — paper trail, whole tree (before the first public release)
+
+**In zerobas-dos** the targets are `src/msxdos/` (with `src/inc/msxdos.inc`, `bdos.inc`, `reloc.inc` and
+`tools/reloc.py`) and `src/command/` (with `src/inc/command.inc` and `src/wording.json`). Findings live in
+[build-design.md](build-design.md), [interface/](interface/README.md) and [command/](command/README.md), measurements
+in `scratchpad/*.out` from the scripts in `probes/dos/runs/`. The mechanical floor is
+[`tools/audit_citations.py`](../tools/audit_citations.py) (`make audit-citations`, part of `make check`): 369 files,
+clean but for the forbidden list in [allowed-sources.md](allowed-sources.md) itself (allowed, with that reason).
+
+Two read-only reviewers, one per target, briefed from the template above; neither saw how the code was written.
+
+- **MSXDOS.SYS: one break, fixed.** `nomem`'s message (written that day) called the BIOS's CLPRIM with a calling
+  convention taken from zerobas's doc, which had it from C-BIOS's source -- C-BIOS source is rated for addresses and
+  the memory map only. Replaced by a stub of ours that switches page 0 to EXPTBL's slot from published facts (port
+  A8h, the `$FFFF` register read back inverted) and calls CHPUT, shown on three machines, one with the main ROM in
+  an expanded slot ([m4_kmax_20261216.out](../scratchpad/m4_kmax_20261216.out)). Citation gaps fixed: SSW's
+  inverted read, ftab and `$0038` pointed at their findings, DISKVE / BREAKV called measured (not published),
+  `tools/reloc.py`'s section number.
+- **COMMAND.COM: no break of substance.** Citations added for the FAT date / time fields (ECMA-107), ALLOC's
+  registers and REN's FCB layout (MSX2 TH ch.3; REN had cited CP/M, which is not a rated source); two stale comments
+  corrected (the attribute at +13, the drive check by SELDSK's count).
+- **No forbidden-source citation, no probe that is not black-box, no private-only citation** in either target.
+- **Left as they are:** 21 older outputs predate the `Result:` first-line convention (their findings state the
+  result); m4_mmafter's input is a corpus program outside the repository (its header says so).
+- **For a ruling:** [rom-surface.md](interface/rom-surface.md) reports counts over the bytes of the disk ROM's RAM
+  between `$4030`'s answer and drive B's FAT buffer (how many are non-zero, how many distinct values). No code
+  depends on it; it sits at the edge of "addresses, never values".

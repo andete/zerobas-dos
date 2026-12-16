@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Joost Yervante Damad
 # SPDX-License-Identifier: BSD-2-Clause
-"""reloc -- the relocation table of MSXDOS.SYS or COMMAND.COM (D-M4RELOC, docs/build-design.md section 3.4).
+"""reloc -- the relocation table of MSXDOS.SYS or COMMAND.COM (D-M4RELOC, docs/build-design.md section 2, Relocation).
 
 Microsoft's MSX-DOS 1.03 moves down by whole pages when the disk ROM's RAM starts below $DC80, and COMMAND.COM 1.08
 moves with it (m4_claim_20261216.out, m4_cmdplace_20261216.out). Ours do the same: every address of ours is written

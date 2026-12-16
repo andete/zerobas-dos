@@ -114,7 +114,8 @@ del3:   ld hl,FCB1
         jr z,nofile
         ret
 
-; ---- REN / RENAME: the old name at +1, the new at +17 -- $005C and $006C as they lie (CP/M's layout) ---------------
+; ---- REN / RENAME: the old name at +1, the new at +17 -- $005C and $006C as they lie (FREN, 17h: MSX2 TH ch.3;
+; the new name at +16..+27, program-environment.md) ---------------------------------------------------------------
 ren:    call fcb1drv            ; the first name's drive only: the second's is not looked at (cmd_drive: "REN X
         ld a,(FCB1+1)           ; C:Y" is a Rename error)
         cp ' '

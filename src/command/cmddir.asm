@@ -3,8 +3,8 @@
 ;
 ; DIR [d:][name] [/W] [/P] (docs/command/DIR.md). Included by shell.asm. The layout follows the line width (LINLEN):
 ; the time column from 36, the count and the free bytes on one line from 34. SFIRST / SNEXT put the drive byte and
-; the 32-byte directory entry in the DMA: name +1, attribute +12, time +23, date +25, size +29
-; (m2_sfdump_20261215.out). Hidden (02h) and system (04h) files are not listed.
+; the 32-byte directory entry in the DMA: name +1, attribute +13, time +23, date +25, size +29
+; (m2_sfdump_20261215.out; the attribute's place: m2_sfattr_20261216.out, program-environment.md). Hidden (02h) and system (04h) files are not listed.
 
 dir:    xor a                   ; the switches, anywhere in the tail
         ld (dflags),a
@@ -97,7 +97,8 @@ dl4:    ld a,(dcol)             ; DIR /W: an unfinished row
         or l
         ld a,'s'
         call nz,pch
-        ld a,(dirfcb)           ; ... and the free bytes: free clusters x sectors a cluster x sector size
+        ld a,(dirfcb)           ; ... and the free bytes: free clusters x sectors a cluster x sector size (ALLOC,
+                                ; 1Bh: A sectors a cluster, BC the sector size, HL free clusters -- MSX2 TH ch.3)
         and 7Fh                 ; (the drive, without the search's bit 7)
         ld e,a
         ld c,F_ALLOC

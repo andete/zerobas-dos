@@ -30,7 +30,7 @@ RESEND   equ 0DC80h-SHIFT     ; the end of our part, as passed to $50A9 (DE)    
 CODEEND  equ 0DB34h-SHIFT     ; the resident code must end below this: the stack grows down from SYSSTK (measured
                         ; to $DB48, stack_depth_more_20261215.out: 20 bytes left)
 
-; ---- the disk ROM: published RAM cells and de-facto entries (rom-surface.md) ----
+; ---- the disk ROM: RAM cells and de-facto entries, measured (rom-surface.md: blockers, kcells) ----
 DISKVE   equ 0F323h     ; pointer to a word holding the disk-error handler's address
 BREAKV   equ 0F325h     ; pointer to a word holding the Ctrl-C handler's address
 ROMP1    equ 0F368h     ; page 1 to the disk ROM (through page-0 ENASLT)
@@ -44,7 +44,6 @@ R4030    equ 4030h      ; returns HL = the bottom of the disk ROM's RAM
 R50A9    equ 50A9h      ; HL = $D606, DE = $DC80: returns IX = DE = drive B's DPB
 
 ; ---- BIOS (MSX2 Technical Handbook appendix 1 / 4) ----
-CLPRIM   equ 0F38Ch     ; the BIOS's RAM inter-slot call for a primary slot (MSX work area, zerobas sysvars.inc)
 EXPTBL   equ 0FCC1h     ; the main ROM's slot
 
 ; ---- page 0 (program-environment.md) ----

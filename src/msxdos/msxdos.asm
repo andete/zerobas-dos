@@ -122,32 +122,81 @@ cells:
 
 
 ; nomem: the disk ROM's RAM leaves us more than KMAX pages down: nothing of ours is placed, page 0 is not ours yet.
-; The message through the main ROM's CHPUT ($00A2), called by the BIOS's CLPRIM ($F38C, MSX work area: A = the
-; new $A8, IX the target, the old $A8 on the stack above the return address, AF' the callee's AF -- zerobas's
-; spec-sub2-p0cb.md, from C-BIOS's source) with page 0 on the main ROM's primary slot (EXPTBL); our stack in page
-; 2, below any such floor, as page 0 goes away under the call. Interrupts stay off. ($F37D at this point printed
-; nothing: m4_kmax_20261216.out.)
+; The message goes through the main ROM's CHPUT ($00A2), with page 0 switched to the main ROM's slot by a stub copied
+; to $8000 (page 2: this code is in page 0, the page it switches), our stack below $C000. Published facts only
+; (MSX2 Technical Handbook appendix 1 / 4, as our ENASLT): EXPTBL ($FCC1) the main ROM's slot ID (bit 7 expanded,
+; bits 3-2 secondary, 1-0 primary), port A8h, the secondary-slot register at $FFFF read back inverted. Interrupts
+; are off but within CHPUT. ($F37D at this point printed nothing: m4_kmax_20261216.out.)
 nomem:  di
         ld sp,0C000h
+        ld hl,nmst
+        ld de,8000h
+        ld bc,nmste-nmst
+        ldir
         ld hl,memtxt
 nm1:    ld a,(hl)
         cp '$'
         jr z,stop
         push hl
-        call nmch
+        call 8000h
         pop hl
         inc hl
         jr nm1
-nmch:   ex af,af'               ; the character, as CHPUT's A
+; the stub, run at $8000 (relative jumps only): A = the character
+nmst:   ld e,a
         in a,(0A8h)
-        push af                 ; the $A8 to come back to
-        and 0FCh
-        ld b,a
+        ld d,a                  ; the $A8 to come back to
         ld a,(EXPTBL)
+        ld b,a
         and 3
-        or b                    ; page 0: the main ROM's primary slot
-        ld ix,00A2h
-        jp CLPRIM
+        ld c,a                  ; the main ROM's primary slot
+        bit 7,b
+        jr z,nm2
+        rrca                    ; expanded: page 3 on that primary slot for a moment, to reach its $FFFF
+        rrca
+        ld h,a
+        ld a,d
+        and 3Fh
+        or h
+        out (0A8h),a
+        ld a,(0FFFFh)
+        cpl
+        push af                 ; its secondary register as it was
+        and 0FCh
+        ld h,a
+        ld a,b
+        rrca
+        rrca
+        and 3
+        or h
+        ld (0FFFFh),a           ; page 0 there: the main ROM's secondary slot
+nm2:    ld a,d
+        and 0FCh
+        or c
+        out (0A8h),a            ; page 0: the main ROM's primary slot, pages 1-3 as they were
+        ld a,e
+        push bc
+        push de
+        call 00A2h              ; CHPUT
+        di
+        pop de
+        pop bc
+        bit 7,b
+        jr z,nm3
+        ld a,c
+        rrca
+        rrca
+        ld h,a
+        ld a,d
+        and 3Fh
+        or h
+        out (0A8h),a
+        pop af
+        ld (0FFFFh),a           ; its secondary register back
+nm3:    ld a,d
+        out (0A8h),a
+        ret
+nmste:
 stop:   di
         halt
         jr stop
@@ -193,6 +242,7 @@ p0tab:  db 00h
 
 
 ; SSW, copied to page 0: B = A8h with page 3 on the slot to change, C = AND mask, D = OR value, H = A8h to restore;
+; the secondary-slot register at $FFFF reads back inverted (MSX2 TH appendix 1);
 ; (FFFFh) := (its value AND C) OR D; returns L = its value before.
 sswt:   ld a,b
         out (0A8h),a
