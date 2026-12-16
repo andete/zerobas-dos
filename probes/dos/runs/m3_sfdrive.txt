@@ -1,0 +1,14 @@
+# D-M3CBIOS: the drive byte SFIRST leaves at the DTA's first byte for an FCB naming drive A (1) -- with A> current,
+# then with B> current on a one-drive machine. SF.COM (ours): SETDTA past itself, SFIRST "A:SF.COM", prints the
+# result ("0" found) and the DTA's first byte + "0". Source: m3_sf.asm; run by m3_reload_drive.sh
+# (m3_reload_drive_20261216.out). Microsoft's COMMAND.COM FOPENs that DTA entry to run a program (m3_tiny.txt).
+F:SF.COM=1148010e1acd05001123010e11cd0500c6305f0e02cd05003a4801c6305f0e02c30500015346202020202020434f4d00000000000000000000000000000000000000000000000000
+Q:SF
+S:
+Q:B:
+Q:A:SF
+S:
+K:x
+S:
+K:x
+U:B>

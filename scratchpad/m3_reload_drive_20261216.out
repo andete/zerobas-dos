@@ -1,0 +1,59 @@
+Result: cmd_reload_drive on C-BIOS 0.34's disk machine differs because of zerobas's disk ROM, not ours. SFIRST for an FCB naming drive A, with B current, leaves 2 (drive B) at the DTA's first byte under zerobas's ROM, 1 under Microsoft's (CF-3300; 1 with A current on both). Microsoft's COMMAND.COM SETDTAs $D403, SFIRSTs its FCB at $D3DE (drive 1, TINY ???), then FOPENs the DTA entry at $D403 -- on zerobas's ROM that names B: the swap question for B at A:TINY in the C-BIOS recording. Our COMMAND.COM FOPENs the FCB it searched with (drive 1): no question, as Microsoft's pair on all four references. Halves: M1 (our MSXDOS.SYS) asks as recorded (steps 6-7 differ: the typed-ahead :CLOBBER's Bad command comes one picture later); M2 (our COMMAND.COM) does not. Kept as is (ours matches every Microsoft ROM); reported to zerobas (D-M3CBIOS).
+######## cmd_reload_drive M1 (ours: MSXDOS.SYS)
+CB: 43 difference(s)
+   information step 6 'U:B>': reference ('BAD_COMMAND', ()) / subject (nothing)
+   information step 7 'Q:A:': reference ('PROMPT', 'A') / subject ('BAD_COMMAND', ())
+######## cmd_reload_drive M2 (ours: COMMAND.COM)
+CB: 45 difference(s)
+   information step 1 'Q:A:TINY': reference ('SWAP_DISK', (('drive', 'B'),)) / subject ('own-program-output', 'T')
+   information step 4 'U:when ready': reference (nothing) / subject ('SWAP_DISK', (('drive', 'B'),))
+   information step 6 'U:B>': reference ('own-program-output', 'T') / subject ('PROMPT', 'B')
+######## A:TINY, microsoft
+-- step 0: 'Q:B:'  (t=20.5 s)
+   CL t=21.0135 0005 C=02 DE=D30A AF=0A48 B=00 HL=4202 IX=DA40 IY=DC5B SP=D51F AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.0162 0005 C=1A DE=D403 AF=3F22 B=08 HL=3F3F IX=DA40 IY=DC5B SP=D529 AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.0165 0005 C=11 DE=D3DE AF=0044 B=58 HL=5800 IX=DA40 IY=DC5B SP=D529 AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=0154494E59202020203F3F3F0000000004A671CDB470F6406FE53A04A6E63EF6804F2AFAA5
+   CL t=21.7990 0005 C=0F DE=D403 AF=4D4A B=00 HL=D33A IX=DA40 IY=DC5B SP=D527 AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+-- step 1: 'Q:A:TINY'  (t=24.0 s)
+-- step 2: 'S:'  (t=26.3 s)
+######## A:TINY, ours
+-- step 0: 'Q:B:'  (t=20.3 s)
+   CL t=20.7536 0005 C=02 DE=D40A AF=0A40 B=00 HL=D434 IX=44E6 IY=875B SP=D5F6 AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=20.7573 0005 C=1A DE=0100 AF=0044 B=04 HL=D434 IX=44E6 IY=875B SP=D5FC AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=20.7576 0005 C=11 DE=D4AE AF=0108 B=58 HL=5801 IX=44E6 IY=875B SP=D5FC AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=0154494E59202020203F3F3F00000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+   CL t=21.1905 0005 C=0F DE=D4AE AF=4D68 B=00 HL=010C IX=44E6 IY=875B SP=D5FC AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.3905 0005 C=09 DE=D421 AF=4302 B=00 HL=0000 IX=DC5B IY=875B SP=D5F6 AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.3955 0005 C=1A DE=0100 AF=2462 B=00 HL=0000 IX=DC5B IY=875B SP=D5FC AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.3958 0005 C=27 DE=D4AE AF=0108 B=58 HL=C200 IX=DC5B IY=875B SP=D5FC AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.4622 0005 C=1A DE=0080 AF=0144 B=00 HL=0008 IX=F195 IY=DC5B SP=D5FC AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.4625 0005 C=02 DE=0054 AF=0108 B=58 HL=0000 IX=F195 IY=DC5B SP=D527 AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.5160 0005 C=0E DE=21FF AF=0042 B=00 HL=C300 IX=F1AA IY=DC5B SP=D5FE AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.5163 0005 C=02 DE=210D AF=0D3B B=D5 HL=D502 IX=F1AA IY=DC5B SP=D5F4 AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.5183 0005 C=02 DE=210A AF=0AA0 B=D5 HL=D502 IX=F1AA IY=DC5B SP=D5F6 AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.5202 0005 C=19 DE=21FF AF=0AA0 B=D5 HL=D502 IX=F1AA IY=DC5B SP=D5FE AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.5205 0005 C=02 DE=2142 AF=4200 B=C4 HL=C401 IX=F1AA IY=DC5B SP=D5F6 AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.5226 0005 C=02 DE=213E AF=3EA0 B=C4 HL=C401 IX=F1AA IY=DC5B SP=D5F6 AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.5247 0005 C=0A DE=D42C AF=0044 B=C4 HL=21FF IX=F1AA IY=DC5B SP=D5FA AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+   CL t=21.5248 F37D C=0A DE=D42C AF=0044 B=C4 HL=21FF IX=F1AA IY=DC5B SP=DBFE AF2=FC40 BC2=00FC DE2=0000 HL2=0341 FCB=
+-- step 1: 'Q:A:TINY'  (t=23.8 s)
+-- step 2: 'S:'  (t=26.0 s)
+######## SF.COM on CF
+-- step 8: 'U:B>' TIMEOUT  (t=157.1 s)
+   |  A>SF
+   |  01
+   |  A>B:
+   |  B>A:SF
+   |  01
+   |  B>xx.
+######## SF.COM on CB
+-- step 8: 'U:B>' TIMEOUT  (t=97.4 s)
+   |  A>SF
+   |  01
+   |  A>B:
+   |  B>A:SF
+   |  Insert diskette for drive B:
+   |  and strike a key when ready
+   |  Insert diskette for drive A:
+   |  and strike a key when ready
+   |  02
+   |  B>.

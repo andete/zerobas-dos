@@ -1,0 +1,9 @@
+# D-M3CBIOS: cmd_reload_drive's A:TINY with B> current on C-BIOS 0.34's disk machine (one drive): Microsoft's pair asks
+# for drive B before TINY runs, ours does not (m3_reload_drive.sh). Run with ZB_CALLS / ZB_REGS / ZB_FCB to see the
+# crossings at A:TINY.
+F:TINY.COM=1E540E02CD0500C9
+Q:B:
+Q:A:TINY
+S:
+K:x
+U:B>
