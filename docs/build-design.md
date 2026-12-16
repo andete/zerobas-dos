@@ -28,6 +28,13 @@ SPDX-License-Identifier: BSD-2-Clause
 - **Layout:** `src/msxdos/*.asm` → `build/MSXDOS.SYS`; `src/command/*.asm` → `build/COMMAND.COM`; a `make dos` target;
   `make check` keeps its static checks. Shared equates (the cell addresses, the de-facto entries, published BIOS and
   work-area cells) in `src/inc/`, each with the page that measured it in a comment.
+- **Relocation** (D-M4RELOC): MSX-DOS sits k whole pages below `$D606` when the disk ROM's RAM starts below `$DC80`,
+  as Microsoft's ([program-environment.md](interface/program-environment.md)). Every address of ours is written as its
+  value at `$D606` less `SHIFT` (the two `.inc` files); [reloc.py](../tools/reloc.py) assembles each file again one and
+  two pages lower, fails unless every byte that differs is one lower per page (the high byte of an address of ours:
+  a negated address, say, fails the build), and puts those bytes' offsets at the file's end. The file's first code
+  ([reloc.inc](../src/inc/reloc.inc)) makes them k lower in the file as loaded, before anything else -- MSXDOS.SYS
+  with k from `$4030`'s answer (3.2), COMMAND.COM with k from `($0006)` (4).
 - **Disks:** [make_dos_boot_disk.py](../tools/make_dos_boot_disk.py) already builds a boot disk around supplied DOS
   files; the session probe gains `--subject DIR`, which puts our MSXDOS.SYS / COMMAND.COM on the session's disk copy in
   place of Microsoft's (the comparator excepts those two files from the effects).
@@ -40,7 +47,7 @@ SPDX-License-Identifier: BSD-2-Clause
 | --- | --- | --- |
 | `$0000`-`$00FF` | page 0: `JP` warm boot at `$0000`; `JP $D606` at `$0005`; the slot routines at the published addresses (RDSLT `$000C`, WRSLT `$0014`, CALSLT `$001C`, ENASLT `$0024`, CALLF `$0030`) and `$0038` handing interrupts to the BIOS, our secondary-slot switcher at `$0040`; the FCBs / DMA area untouched. **Installed once, by the start**; the warm boot rewrites only `$0000`-`$0002` and `$0005`-`$0007`, as Microsoft's does (its code writes no other byte of `$0000`-`$005B`, at its start or after, `[m1_p0w_20261215.out](../scratchpad/m1_p0w_20261215.out)`; nothing else wrote ours through session_ctrl's breaks, `[m1_ctrlc_20261215.out](../scratchpad/m1_ctrlc_20261215.out)` P0) | [program-environment.md](interface/program-environment.md); the ROM's `$F368` / `$F36B` call page-0 ENASLT, its file functions CALSLT ([rom-surface.md](interface/rom-surface.md)) |
 | `$0100`- | the TPA | |
-| `$D606` | the BDOS entry: the `$0005` target, then our second jump (`r_wboot`) | `($0006)` = `$D606`. Room for at most four 3-byte jumps below COMMAND.COM's cells at `$D613`: the corpus program read as "walking a 27-entry table" reads memory at a 3-byte stride across those cells -- not a table (2026-12-16). **Fixed here, but not in Microsoft's:** its MSXDOS.SYS and COMMAND.COM move down whole pages when the disk ROM's RAM starts below `$DC80` (`$500` lower, [program-environment.md](interface/program-environment.md)); ours stops at the start's floor check (3.2), D-M4RELOC |
+| `$D606` | the BDOS entry: the `$0005` target, then our second jump (`r_wboot`) | `($0006)` = `$D606`. Room for at most four 3-byte jumps below COMMAND.COM's cells at `$D613`: the corpus program read as "walking a 27-entry table" reads memory at a 3-byte stride across those cells -- not a table (2026-12-16). **Every address in this table is for MSX-DOS at `$D606`; all move down by k whole pages together** when the disk ROM's RAM starts below `$DC80`, as Microsoft's MSXDOS.SYS and COMMAND.COM do (2, 3.2; [program-environment.md](interface/program-environment.md)) |
 | `$D613`-`$D6D4` | **fixed cells for COMMAND.COM**: checksum start / length in words / sum (`$D613`-`$D618`), batch running (`$D619`), warm flag (`$D61A`), the batch state with its FCB at `$D62F`, **reaching `$D6D4` for a full command line** | [shell.md](interface/shell.md): Microsoft's COMMAND.COM writes and reads exactly these; its batch state was taken to end at `$D658` until a long batch line overwrote our code there `[m1_batcharea_20261215.out](../scratchpad/m1_batcharea_20261215.out)` |
 | the rest of `$D6D5`-`$DBFD` | the page-0 slot routines, the dispatcher, the warm-boot / reload code, the two handlers -- built: `$D606`-`$DB23` (the code from `$D6D5`); the build fails past `$DB28` (CODEEND), which leaves `$DB28`-`$DBFF` to the stack: measured to reach `$DB44` at most (DIR, TYPE, COPY, Ctrl-C, a disk error answered Abort, and one answered Retry twice; the area painted first, `[stack_depth_wp_20261215.out](../scratchpad/stack_depth_wp_20261215.out)`; `$DB4A` before the warm boot called `$50A9`, `[stack_depth_s4_20261215.out](../scratchpad/stack_depth_s4_20261215.out)`; before the dispatcher kept the FCB address on the stack: `$DB42`, `[stack_depth_20261215.out](../scratchpad/stack_depth_20261215.out)`) | ours to place; Joost (2026-12-15): compact, stay below `$DC80`; and again when the batch area grew to `$D6D4`: compact by the ~120 bytes, neither `$DC80`-`$DCFF` nor a smaller stack |
 | `$DBFE`-`$DBFF` | **left free**: the one word of COMMAND.COM's stack below the `$DC00` it is entered with (all it writes above the TPA) | [shell.md](interface/shell.md) |
@@ -49,16 +56,20 @@ SPDX-License-Identifier: BSD-2-Clause
 
 ### 3.2 Start (entered at `$0100` by any boot sector)
 
-1. `DI`; **set our own stack at once** -- SP, IX and IY depend on the boot sector (Microsoft's and zerobas FORMAT's
-   differ) and are never used; keep BC (= HL = our length) ([boot-in.md](interface/boot-in.md)).
-2. Copy the resident part to `$D606`; check it ends below `$DC80` (build time) and below `$4030`'s floor (run time, a
-   one-call sanity check).
+1. `DI`; **set our own stack at once**, a temporary one at the file's end (`$DC00` may be the disk ROM's RAM) -- SP,
+   IX and IY depend on the boot sector (Microsoft's and zerobas FORMAT's differ) and are never used; keep BC (= HL =
+   our length) ([boot-in.md](interface/boot-in.md)).
+2. **Place ourselves:** call `$4030` (HL = the bottom of the disk ROM's RAM); our end goes at the highest `$xx80` not
+   above it, at most `$DC80` -- k pages below `$D606`, Microsoft's rule `[m4_claim_20261216.out](../scratchpad/m4_claim_20261216.out)`.
+   k > 0: the relocation table (2) patched first. More than KMAX (`$40`, ours; Microsoft's lowest not measured): "not
+   enough memory" through the disk ROM's `$F37D`, nothing of ours placed, stop. Then our stack at `$DC00` (moved), and
+   the resident part copied to `$D606` (moved); it ends below `$DC80` (build time).
 3. **Read `$F340`** (the disk ROM's warm flag: 0 after its cold start, non-zero when BASIC's CALL SYSTEM starts us
    again) and **write it non-zero** (01h, ours: the ROM's BASIC start and CALL SYSTEM go by it, [BASIC.md](command/BASIC.md));
    the resident part is copied around COMMAND.COM's cells. **Warm** (it was non-zero): page 0, the two handler
    pointers, then COMMAND.COM loaded again and entered at `$0100` (3.5), as Microsoft's does after CALL SYSTEM
    ([rom-surface.md](interface/rom-surface.md)) -- no banner, the cells as COMMAND.COM left them, its warm flag
-   too, so it starts without the date prompt (entering the resident part instead put the prompt up seconds early: cmd_basic). **Cold:** page 1 to RAM; install page 0 (3.1); **write all of `$D613`-`$D6D4`** (Microsoft's start writes every byte of
+   too, so it starts without the date prompt (entering the resident part instead put the prompt up seconds early: cmd_basic) -- also when MSX-DOS moved since (`($0007)` at the start differs, within KMAX pages): COMMAND.COM's cells are copied from the old place first, before the resident part covers it, so COMMAND.COM comes back warm as Microsoft's does after a corpus memory manager moved it `$500` `[m4_mmafter_20261216.out](../scratchpad/m4_mmafter_20261216.out)`. **Cold:** page 1 to RAM; install page 0 (3.1); **write all of `$D613`-`$D6D4`** (Microsoft's start writes every byte of
    `$D613`-`$D658`, measured by address `[kcells_20261214.out](../scratchpad/kcells_20261214.out)`; ours clears the batch area to its end too): `$D61A` := 0 (cold start, COMMAND.COM's warm flag), `$D619` := 0 (no batch),
    the rest 0 (our choice; values not read); **set `$F323` and `$F325`** to pointers to our disk-error and Ctrl-C
    handler words (Microsoft's start writes both words, and nothing else writes them from power-on on).
@@ -175,6 +186,10 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 
 ## 4. COMMAND.COM
 
+- **Placement.** Everything of ours -- the shell (CBASE), its variables and stack, COPY's buffer end (CBASE - 1), the cells it uses -- is for
+  `($0006)` = `$D606` and moves with MSX-DOS: the loader's first code takes k = `$D6` - `($0007)` and patches its
+  relocation table (2), as Microsoft's COMMAND.COM 1.08 moves with its MSXDOS.SYS
+  `[m4_cmdplace_20261216.out](../scratchpad/m4_cmdplace_20261216.out)`.
 - **Resident and transient.** A small resident part at the top of the TPA (below `$D606`) that registers itself in
   `$D613`-`$D618` and is re-entered there after a program; the rest transient, reloaded when a program destroyed it.
   The registered start is ours to choose (Microsoft's MSXDOS.SYS re-enters wherever it is told).

@@ -25,7 +25,7 @@ import sys; sys.path.insert(0, 'probes/dos'); import corpus_diff as D
 n, b = D.corpus_programs('$CORPUS_DIR', {'0396e87a00'})['0396e87a00']
 open('$T/p.bin', 'wb').write(b); print(n)") || exit 1
 printf 'Q:%s\nW:4\nK:\\r\nS:\nP:\n' "${NAME%.*}" > $T/p.txt
-slot() { case $1 in CF) echo "3 2";; M2|M5) echo "3 3";; HB) echo "2 0";; esac; }
+slot() { case $1 in CF) echo "3 1";; M2|M5) echo "3 3";; HB) echo "2 0";; esac; }
 run() { python3 -u probes/dos/session_probe.py "$@" --corpus "$NAME=$T/p.bin" --script $T/p.txt; }
 for m in ${M4_MACHINES:-M2}; do
   for who in ${M4_PAIRS-microsoft ours}; do

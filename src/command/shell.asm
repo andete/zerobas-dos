@@ -366,16 +366,15 @@ bag4:   ld a,(de)
 ; bstore: show A and store it at HL, HL on (A kept); a line longer than the buffer keeps its last place
 bstore: call pch
         push de
-        push af
         ex de,hl
-        ld hl,-(linebuf+129)
-        add hl,de
+        ld hl,linebuf+128       ; (no negated address: it would move the other way, tools/reloc.py)
+        and a                   ; carry clear, A kept
+        sbc hl,de               ; carry: the place is past linebuf+128
         ex de,hl
         jr c,bst1
         ld (hl),a
         inc hl
-bst1:   pop af
-        pop de
+bst1:   pop de
         ret
 
         include "cmdparse.asm"

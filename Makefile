@@ -30,8 +30,11 @@ build/resident.bin: src/msxdos/resident.asm src/inc/*.inc build/restext.lbl
 	@$(PYTHON) -c "import re,sys; s={l.split()[0]:int(l.split()[2].rstrip('H'),16) for l in open('build/resident.sym') if ' EQU ' in l.replace(chr(9),' ')}; \
 	  e=s['r_fend']; v=s['r_vend']; t=s['rt_end']; sys.exit('resident part ends at %04X (CODEEND %04X), variables at %04X (RTBASE %04X), texts at %04X (LDFCB %04X)' % (e, s['CODEEND'], v, s['RTBASE'], t, s['LDFCB'])) if e > s['CODEEND'] or v > s['RTBASE'] or t > s['LDFCB'] else print('resident part: %04X-%04X; variables to %04X, texts to %04X' % (s['r_base'], e, v, t))"
 
-build/MSXDOS.SYS: src/msxdos/msxdos.asm build/resident.bin build/restext.bin
+# each file again one and two pages lower, the bytes that differ its relocation table (tools/reloc.py, D-M4RELOC)
+build/MSXDOS.SYS: src/msxdos/msxdos.asm src/inc/reloc.inc tools/reloc.py build/resident.bin build/restext.bin
+	@printf '\0\0' > build/msxdos.rel
 	cd src/msxdos && $(PASMO) msxdos.asm ../../$@ ../../build/msxdos.sym > ../../build/msxdos.log 2>&1 || { cat ../../build/msxdos.log; exit 1; }
+	$(PYTHON) -u tools/reloc.py msxdos
 
 # the shell is assembled for CBASE on its own (its code is the area MSXDOS.SYS checks); command.asm, the loader at
 # $0100, includes its symbols and its bytes. Two stack checks (m2_stack_20261216.out): 160 bytes below STKTOP free of
@@ -46,8 +49,10 @@ build/shell.bin: src/command/*.asm src/inc/*.inc
 	  sys.exit('shell variables end at %04X, within 160 bytes of the stack top %04X' % (s['varend'], s['STKTOP'])) if s['varend'] > s['STKTOP'] - 160 else None; \
 	  sys.exit('the line buffer ends at %04X, within 192 bytes of the stack top %04X' % (s['cmdfcb'], s['STKTOP'])) if s['cmdfcb'] > s['STKTOP'] - 192 else print('shell: %04X-%04X (%d bytes checked, %d spare below VARBASE); variables %04X-%04X' % (s['CBASE'], e - 1, e - s['CBASE'], v - e, v, s['varend'] - 1))"
 
-build/COMMAND.COM: src/command/command.asm build/shell.bin
+build/COMMAND.COM: src/command/command.asm src/inc/reloc.inc tools/reloc.py build/shell.bin
+	@printf '\0\0' > build/command.rel
 	cd src/command && $(PASMO) command.asm ../../$@ ../../build/command.sym > ../../build/command.log 2>&1 || { cat ../../build/command.log; exit 1; }
+	$(PYTHON) -u tools/reloc.py command
 
 check: temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test
 

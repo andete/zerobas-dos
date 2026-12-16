@@ -1,0 +1,93 @@
+Result: both ours MOVED one page (claim 200, m4_movedset.sh), the recorded scripts on the CF-3300 and the NMS 8250 against Microsoft's answers unmoved: 37 runs agree. Differences: cmd_basic and cmd_open_misc, BASIC's "Bytes free" 200 lower on the CF-3300 -- the cartridge's own claim, not ours (the NMS 8250's cmd_basic differences are the unmoved ones, m4_reloc_set_20261216.out); cmd_drive as unmoved; cmd_copy2's partial copy at a full disk 256 bytes shorter (49362 against 49618: COPY's buffer ends below the moved shell) -- Microsoft's pair moved by the same claim writes the same 49362 bytes, the same contents (m4_movedms.sh, below); session_errors on the NMS 8250 as unmoved, on the CF-3300 a timeout at step 12 (D-M4RELOC 4: either file ours alone moved agrees, Microsoft's pair moved agrees). A first run, before COPY's buffer end moved with the shell (CP_END = CBASE - 1), broke cmd_copy2 from its 64 KB COPY /B on (the copy overwrote the shell). Detail lines that would list the oracle disk's files are left out.
+######## cmd_basic
+CF: 3 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording
+   information step 0 'Q:BASIC': reference ('basic-screen', '23430 Bytes free') / subject ('basic-screen', '23230 Bytes free')
+   information step 7 'Q:BASIC NOFILE.BAS': reference ('basic-screen', '23430 Bytes free') / subject ('basic-screen', '23230 Bytes free')
+   information step 8 'Q:CALL SYSTEM': reference ('basic-screen', '23430 Bytes free') / subject ('basic-screen', '23230 Bytes free')
+M2: 4 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording
+   information step 4 'Q:CALL SYSTEM': reference (nothing) / subject ('PROMPT', 'A')
+   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 8 'Q:CALL SYSTEM': reference (nothing) / subject ('PROMPT', 'A')
+   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
+######## cmd_batch
+CF: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+######## cmd_copy
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copy2
+CF: 3 difference(s); accepted 1 x a file under test in a listing; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+   information step 16 'T:DIR BIG*.*': reference ('DIR_FILE', ('BIG2', 'DAT', '49618', (1984, 1, 1))) / subject ('DIR_FILE', ('BIG2', 'DAT', '49362', (1984, 1, 1)))
+   effect      drive A's disk: BIG2.DAT: reference (49618, 0, 2081, 0, 'a865285e443d0bdffaf9db2d26fc3358d0679e498725dfe3eece1e532c38f27c') / subject (49362, 0, 2081, 0, '4a69a34d6ef9dd8546d151a37988886ff52e875f22d40ca03fb3b0a27eabe2a6')
+M2: 3 difference(s); accepted 1 x a file under test in a listing; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+   information step 16 'T:DIR BIG*.*': reference ('DIR_FILE', ('BIG2', 'DAT', '49618', (2026, 12, 1))) / subject ('DIR_FILE', ('BIG2', 'DAT', '49362', (2026, 12, 1)))
+   effect      drive A's disk: BIG2.DAT: reference (49618, 0, 23937, 20524, 'a865285e443d0bdffaf9db2d26fc3358d0679e498725dfe3eece1e532c38f27c') / subject (49362, 0, 23937, 20523, '4a69a34d6ef9dd8546d151a37988886ff52e875f22d40ca03fb3b0a27eabe2a6')
+######## cmd_datewidth
+CF: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+######## cmd_delren
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_dir
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CF: 3 difference(s); accepted 1 x own wording
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', ())
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+M2: 3 difference(s); accepted 1 x own wording
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+######## cmd_edit
+CF: AGREE; accepted 22 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 22 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CF: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+######## cmd_more
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_date
+CF: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+######## cmd_open_files
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_misc
+CF: 1 difference(s); accepted 5 x free bytes: the files under test; accepted 1 x own wording
+   information step 69 'Q:BASIC HI': reference ('basic-screen', '23430 Bytes free') / subject ('basic-screen', '23230 Bytes free')
+M2: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_wp
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_progenv
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_reload_drive
+CF: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+######## cmd_type
+CF: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+######## session_ctrl
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_errors
+CF: 3 difference(s)
+   calls       command lines: 7 BUFIN calls against 8
+M2: 1 difference(s); accepted 2 x a file under test in a listing; accepted 3 x free bytes: the files under test; accepted 1 x own wording
+######## session_reload
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## m4_movedms.sh cmd_copy2 session_errors: Microsoft's pair, claim 200, against its own answers unmoved
+cmd_copy2 CF: 3 difference(s): step 16 BIG2.DAT 49362 bytes against 49618 (sha256 4a69a34d...), as ours moved
+cmd_copy2 M2: 3 difference(s): step 16 BIG2.DAT 49362 bytes against 49618 (sha256 4a69a34d...), as ours moved
+session_errors CF: AGREE
+session_errors M2: AGREE

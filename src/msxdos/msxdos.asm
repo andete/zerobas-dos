@@ -10,10 +10,52 @@
         org TPA
 
 start:  di                      ; (session_probe --trace: a label here)
-        ld sp,SYSSTK            ; our own stack at once
-        push bc                 ; our length
+        ld sp,TMPSTK            ; a stack in the TPA until we know where we go: SYSSTK may be the disk ROM's RAM now
         ld a,(F340)             ; the disk ROM's warm flag: 0 after its own cold start, non-zero when its CALL SYSTEM
         ld (wflag),a            ; starts us again (m1_f346_20261215.out: Microsoft's start reads and writes it)
+        ld a,(7)                ; where MSX-DOS was before (a warm start: COMMAND.COM's cells are there)
+        ld (oldb),a
+        ld hl,0F1C9h            ; Microsoft's registers (rom-surface.md, the start calls), BC = our length
+        call R4030              ; HL = the bottom of the disk ROM's RAM
+gotfl:                          ; (m4_claim.sh: HL here is the floor)
+    if defined STKPAINT
+        ld (floor),hl
+    endif
+        ld a,h                  ; k, the pages we sit below $D606: our end at the highest $xx80 not above HL, at most
+        cp RESEND0/256          ; RESEND0, as Microsoft's (D-M4RELOC, m4_claim_20261216.out)
+        jr c,below
+        jr nz,place
+        ld a,l
+        cp RESEND0 and 0FFh
+        jr nc,place
+below:  ld a,RESEND0/256
+        sub h
+        ld b,a
+        ld a,l
+        cp RESEND0 and 0FFh     ; carry: L below $80, one page more
+        ld a,b
+        adc a,0
+        cp KMAX+1
+        jp nc,nomem
+        call relocate           ; every address of ours below in this file k pages lower (tools/reloc.py)
+place:  ld sp,SYSSTK            ; our own stack
+        ld a,(wflag)            ; a warm start where MSX-DOS sat elsewhere (($0007) as found, a plausible base):
+        or a                    ; COMMAND.COM's cells to here first, before the resident part covers the old ones --
+        jr z,cells              ; Microsoft's COMMAND.COM comes back warm after such a move (m4_mmafter_20261216.out)
+        ld a,(oldb)
+        ld b,a
+        cp r_base/256
+        jr z,cells
+        cp TPAEND0/256+1
+        jr nc,cells
+        cp TPAEND0/256-KMAX
+        jr c,cells
+        ld h,b                  ; the cells never overlap: 194 bytes, moved a page or more
+        ld l,CK_START and 0FFh
+        ld de,CK_START
+        ld bc,CELLEND+1-CK_START
+        ldir
+cells:
         ld hl,resimg            ; the resident part to $D606, but for COMMAND.COM's cells, which a warm start keeps
         ld de,r_base
         ld bc,CK_START-r_base
@@ -45,18 +87,11 @@ start:  di                      ; (session_probe --trace: a label here)
         ld (hl),0E5h
         ldir
     endif
-        call r_p0in             ; page 0
-        pop bc
-        ld hl,0F1C9h            ; Microsoft's registers (rom-surface.md, the start calls)
-        call R4030              ; HL = the bottom of the disk ROM's RAM
     if defined STKPAINT
-        ld (r_vend+1),hl        ; kept for the trace: $DC19-$DC1A, inside the first handler text ("Unsupported
-                                ; media type"), which this measuring build gives up
+        ld hl,(floor)           ; kept for the trace: $DC19-$DC1A, inside the first handler text ("Unsupported
+        ld (r_vend+1),hl        ; media type"), which this measuring build gives up
     endif
-        ld de,RESEND
-        or a
-        sbc hl,de
-        jr c,nomem              ; it reaches into our part
+        call r_p0in             ; page 0
         ld hl,r_base
         ld de,RESEND
         call R50A9              ; IX = drive B's DPB (the warm boot calls it again)
@@ -68,9 +103,10 @@ start:  di                      ; (session_probe --trace: a label here)
         or a
         ld a,1                  ; the flag set: BASIC's CALL SYSTEM is allowed and comes back warm, and the disk ROM's
         ld (F340),a             ; BASIC start asks no date (the value ours; any non-zero, by effect: m1_basic_20261215.out)
-        jp nz,r_load            ; warm: no banner, COMMAND.COM's cells as they are (its warm flag too), COMMAND.COM
-                                ; loaded again, as Microsoft's does after CALL SYSTEM (handover_20261214.out)
-        ld hl,CK_START          ; COMMAND.COM's cells: all zero (cold start, no batch, nothing registered)
+        jp nz,r_load            ; warm: no banner, COMMAND.COM's cells as they are (its warm flag too; moved with us
+                                ; above), COMMAND.COM loaded again, as Microsoft's does after CALL SYSTEM
+                                ; (handover_20261214.out)
+        ld hl,CK_START          ; cold: COMMAND.COM's cells all zero (cold start, no batch, nothing registered)
         ld de,CK_START+1
         ld bc,CELLEND-CK_START
         ld (hl),0
@@ -80,9 +116,12 @@ start:  di                      ; (session_probe --trace: a label here)
         call r_disp
         jp r_load               ; COMMAND.COM, entered at $0100
 
+
+; nomem: the disk ROM's RAM leaves less than KMAX pages: nothing of ours is placed yet; the message through the disk
+; ROM's own BDOS for Disk BASIC ($F37D), then stop
 nomem:  ld de,memtxt
         ld c,9
-        call r_disp
+        call F37D
 stop:   di
         halt
         jr stop
@@ -143,9 +182,18 @@ sswt:   ld a,b
 sswe:
 
 wflag:  db 0                    ; $F340 as the start found it
+oldb:   db 0                    ; ($0007) as the start found it
+    if defined STKPAINT
+floor:  dw 0
+    endif
+
+        include "../inc/reloc.inc"
 
 banner: db 13, 10, "MSX-DOS version 1.03", 13, 10, "zerobas-dos, BSD-2-Clause", 13, 10, "$"
-memtxt: db "MSXDOS.SYS: the disk ROM's RAM reaches into ours", 13, 10, "$"
+memtxt: db "MSXDOS.SYS: not enough memory", 13, 10, "$"
 
 resimg: incbin "../../build/resident.bin"
 rtimg:  incbin "../../build/restext.bin"
+        ds 128
+TMPSTK:                         ; the start's stack until it is placed
+reltab: incbin "../../build/msxdos.rel" ; the relocation table, last: tools/reloc.py

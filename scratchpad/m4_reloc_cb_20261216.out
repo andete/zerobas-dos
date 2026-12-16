@@ -1,0 +1,27 @@
+Result: rc=0, all 13 CI scripts agree on C-BIOS 0.34's disk machine (CBDOS_v0_34) with the relocatable build, unmoved.
+######## cmd_batch
+CB: AGREE; accepted 1 x own wording
+######## cmd_copy2
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_datewidth
+CB: AGREE; accepted 1 x own wording
+######## cmd_delren
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_dir
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_edit
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 13 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CB: AGREE; accepted 1 x own wording
+######## cmd_open_date
+CB: AGREE; accepted 1 x own wording
+######## cmd_open_files
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_type
+CB: AGREE; accepted 1 x own wording
+######## session_reload
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording

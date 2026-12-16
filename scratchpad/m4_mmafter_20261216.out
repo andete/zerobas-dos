@@ -1,0 +1,13 @@
+Result: corpus program 3 (the memory manager) on the NMS 8250 now runs the same under both ours as under Microsoft's pair: both start at $D606 / $DC80, both start again $500 lower after its CALL SYSTEM ($50A9 with HL = $D106, DE = $D780), both come back warm -- the same calls from that $50A9 to the first BUFIN (SELDSK, the prompt; no banner, no AUTOEXEC.BAT): ours carries COMMAND.COM's cells from the old place to the new --, both make one function 00h call after its 6Bh call, and both come back to the prompt. Before relocation ours stopped at the start's floor check and looped in function 00h (m4_mm_20261216.out); a first relocating build that cleared the cells after a move started COMMAND.COM cold there (STROUT, FOPEN), unlike Microsoft's.
+######## M2, microsoft (rc 0)
+  $50A9: base D606 end DC80
+  $50A9: base D106 end D780
+  function 00h calls after 6Bh: 1
+  calls from the second $50A9 to the first BUFIN (a cold COMMAND.COM: STROUT, FOPEN of AUTOEXEC.BAT): ROM 50A9 C=0E C=02 C=02 C=19 C=02 C=02 C=0A
+  last prompt: yes
+######## M2, ours (rc 0)
+  $50A9: base D606 end DC80
+  $50A9: base D106 end D780
+  function 00h calls after 6Bh: 1
+  calls from the second $50A9 to the first BUFIN (a cold COMMAND.COM: STROUT, FOPEN of AUTOEXEC.BAT): ROM 50A9 C=0E C=02 C=02 C=19 C=02 C=02 C=0A
+  last prompt: yes

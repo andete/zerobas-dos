@@ -4,27 +4,35 @@
 ; Addresses our COMMAND.COM works with (docs/build-design.md section 4), each from the page that measured it.
 
 ; ---- our memory ----
-CBASE    equ 0C300h     ; the shell's code and constants: the area registered with MSXDOS.SYS (checked after
+; Every address here is for MSX-DOS at ($0006) = $D606 less SHIFT: the build assembles the shell and the loader again
+; one and two pages lower (--equ RSHIFT, tools/reloc.py); the loader moves the shell by ($0006), as Microsoft's
+; COMMAND.COM moves with MSXDOS.SYS (D-M4RELOC, m4_cmdplace_20261216.out)
+    if defined RSHIFT
+SHIFT    equ RSHIFT
+    else
+SHIFT    equ 0
+    endif
+CBASE    equ 0C300h-SHIFT     ; the shell's code and constants: the area registered with MSXDOS.SYS (checked after
                         ; every program); the build checks that it ends below VARBASE (Makefile). $C300: COPY's
                         ; buffer ends at $C2FF, as Microsoft's (COPY.md)
 ; VARBASE: the variables, right after the code -- defined in shell.asm after c_end (an EQU on a label not yet seen
 ; came out 0 under pasmo 0.5.3, Ubuntu's: m3_pasmo053_20261216.out)
-STKTOP   equ 0D600h     ; our own stack top, set before the first $0005 call (entered with SP = $DC00, a BDOS
+STKTOP   equ 0D600h-SHIFT     ; our own stack top, set before the first $0005 call (entered with SP = $DC00, a BDOS
                         ; call from there does not return under Microsoft's MSXDOS.SYS)      [shell.md]
-PROGSP   equ 0D529h     ; a program's SP, $0000 on top: its RET is the warm boot   [program-environment.md]
+PROGSP   equ 0D529h-SHIFT     ; a program's SP, $0000 on top: its RET is the warm boot   [program-environment.md]
 
 ; ---- MSXDOS.SYS's cells for COMMAND.COM (shell.md) ----
-CK_START equ 0D613h     ; the registered start: where MSXDOS.SYS re-enters after a passing check
-CK_LEN   equ 0D615h     ; its length in words (11 or more: entered by a jump)
-CK_SUM   equ 0D617h     ; the 16-bit sum of its little-endian words
-BATCHF   equ 0D619h     ; a batch file is running
-WARMF    equ 0D61Ah     ; COMMAND.COM's warm flag: 0, start as at power-on (banner, date prompt)
+CK_START equ 0D613h-SHIFT     ; the registered start: where MSXDOS.SYS re-enters after a passing check
+CK_LEN   equ 0D615h-SHIFT     ; its length in words (11 or more: entered by a jump)
+CK_SUM   equ 0D617h-SHIFT     ; the 16-bit sum of its little-endian words
+BATCHF   equ 0D619h-SHIFT     ; a batch file is running
+WARMF    equ 0D61Ah-SHIFT     ; COMMAND.COM's warm flag: 0, start as at power-on (banner, date prompt)
 ; the rest of the batch block, $D61B-$D6D4 (batch.md): ours, laid out as we like but for the FCB, where Microsoft's
 ; keeps its own (m2_slice4_20261216.out: its batch reads go through $D62F)
-BLAST    equ 0D61Bh     ; the last byte a batch line read (at the file's end: CR, then LF)
-BBYTE    equ 0D61Ch     ; the DMA a batch line is read into, one byte at a time
-BFCB     equ 0D62Fh     ; the batch file's FCB (37 bytes): opened again for every line, its random record the place
-BARGS    equ 0D654h     ; the line that started it, to its CR (128 bytes, to $D6D3): %0-%9 are its words
+BLAST    equ 0D61Bh-SHIFT     ; the last byte a batch line read (at the file's end: CR, then LF)
+BBYTE    equ 0D61Ch-SHIFT     ; the DMA a batch line is read into, one byte at a time
+BFCB     equ 0D62Fh-SHIFT     ; the batch file's FCB (37 bytes): opened again for every line, its random record the place
+BARGS    equ 0D654h-SHIFT     ; the line that started it, to its CR (128 bytes, to $D6D3): %0-%9 are its words
 
 ; ---- page 0 (program-environment.md) ----
 BDOS     equ 0005h

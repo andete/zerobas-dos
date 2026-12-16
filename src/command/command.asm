@@ -11,6 +11,11 @@
 
         org TPA
 
+        ld a,(7)                ; k, the pages MSX-DOS sits below $D606: we move with it, as Microsoft's COMMAND.COM
+        ld b,a                  ; (D-M4RELOC, m4_cmdplace_20261216.out); every address of ours below in this file
+        ld a,0D6h               ; k pages lower (tools/reloc.py)
+        sub b
+        call nz,relocate
         ld sp,STKTOP            ; our own stack before anything (shell.md)
         ld hl,image
         ld de,CBASE
@@ -69,4 +74,7 @@ reg1:   ld a,(hl)
 t_banner: db 13, 10, "COMMAND version 1.08", 13, 10, 13, 10, "$"
 t_auto: db "AUTOEXEC", 13
 
+        include "../inc/reloc.inc"
+
 image:  incbin "../../build/shell.bin"
+reltab: incbin "../../build/command.rel" ; the relocation table, last: tools/reloc.py

@@ -496,7 +496,7 @@ ld_z:   ld (de),a
         ld de,TPA
         call sdm1
         ld de,LDFCB
-        ld hl,0D500h
+        ld hl,TPAEND-106h       ; $D500 unmoved, as Microsoft's (rom-surface.md); its count moves with ($0006)
         ld c,27h
         call r_disp             ; RDBLK: HL = the bytes read
         push hl
@@ -643,7 +643,7 @@ cf_pg   equ VARS+16
 dpba    equ VARS+17
 cf_jp   equ VARS+21             ; JP nn, the JP written at the start
     if defined FCBX
-FCBBUF  equ 0DB30h              ; m1_fcbexp.sh only
+FCBBUF  equ 0DB30h-SHIFT        ; m1_fcbexp.sh only
     else
 FCBBUF  equ LDFCB               ; the FCB copy the ROM works on (Microsoft's lies at $DA40): the reload's FCB, whose
                           ; own FOPEN / RDBLK then copy it onto itself

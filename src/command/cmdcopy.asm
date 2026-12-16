@@ -16,7 +16,7 @@
 CP_A    equ 1                   ; a mode: text
 CP_B    equ 2                   ; binary
 CP_MAX  equ 8                   ; sources at most
-CP_END  equ 0C2FFh              ; the buffer: $0100 up to here (COPY.md, "How it runs")
+CP_END  equ CBASE-1             ; the buffer: $0100 up to just below the shell, $C2FF unmoved (COPY.md, "How it runs"); it moves with it (D-M4RELOC)
 CP_HDR  equ 45                  ; a target's header in it: its FCB (37 bytes), CP_DEND, CP_FLG
 CP_DEND equ 37                  ;   where its bytes end, once ended
 CP_FLG  equ 39                  ;   bit 0 made, bit 1 ended
