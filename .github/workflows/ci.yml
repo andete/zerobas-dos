@@ -34,8 +34,8 @@ jobs:
       - name: Install tclsh, pasmo and openMSX's build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y tcl pasmo g++ make libsdl2-dev libsdl2-ttf-dev libglew-dev libao-dev libogg-dev \
-            libtheora-dev libxml2-dev libvorbis-dev tcl-dev libpng-dev zlib1g-dev
+          sudo apt-get install -y tcl pasmo g++ make cmake libfreetype-dev libglew-dev libao-dev libogg-dev \
+            libtheora-dev libxml2-dev libvorbis-dev tcl-dev libpng-dev zlib1g-dev libasound2-dev
       - name: openMSX at the pinned commit (pins/openmsx.pin), cached
         id: omsx
         uses: actions/cache@v4
@@ -45,6 +45,17 @@ jobs:
       - name: Build openMSX (on a cache miss)
         if: steps.omsx.outputs.cache-hit != 'true'
         run: |
+          # SDL3 and SDL3_ttf, which this openMSX needs and Ubuntu 24.04 does not package: the versions its own
+          # build/packages.py names, from libsdl.org's release tags, into the same cached prefix
+          P="$HOME/openmsx-inst"
+          git clone -q --depth 1 -b release-3.4.18 https://github.com/libsdl-org/SDL.git "$RUNNER_TEMP/SDL"
+          cmake -S "$RUNNER_TEMP/SDL" -B "$RUNNER_TEMP/SDL/b" -DCMAKE_INSTALL_PREFIX="$P" -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/SDL/b" -j"$(nproc)" && cmake --install "$RUNNER_TEMP/SDL/b"
+          git clone -q --depth 1 -b release-3.2.2 https://github.com/libsdl-org/SDL_ttf.git "$RUNNER_TEMP/SDL_ttf"
+          cmake -S "$RUNNER_TEMP/SDL_ttf" -B "$RUNNER_TEMP/SDL_ttf/b" -DCMAKE_INSTALL_PREFIX="$P" -DCMAKE_PREFIX_PATH="$P" \
+            -DCMAKE_BUILD_TYPE=Release -DSDLTTF_VENDORED=OFF -DSDLTTF_HARFBUZZ=OFF -DSDLTTF_PLUTOSVG=OFF
+          cmake --build "$RUNNER_TEMP/SDL_ttf/b" -j"$(nproc)" && cmake --install "$RUNNER_TEMP/SDL_ttf/b"
+          export PKG_CONFIG_PATH="$P/lib/pkgconfig:$P/lib/x86_64-linux-gnu/pkgconfig" LD_LIBRARY_PATH="$P/lib"
           c=$(grep -v '^#' pins/openmsx.pin | head -1)
           git clone -q https://github.com/openMSX/openMSX.git "$RUNNER_TEMP/openMSX"
           cd "$RUNNER_TEMP/openMSX" && git checkout -q "$c"
@@ -53,6 +64,8 @@ jobs:
       - name: Show openMSX
         run: |
           echo "OPENMSX=$HOME/openmsx-inst/bin/openmsx" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$HOME/openmsx-inst/lib" >> "$GITHUB_ENV"
+          export LD_LIBRARY_PATH="$HOME/openmsx-inst/lib"
           "$HOME/openmsx-inst/bin/openmsx" -v | head -1
       - name: C-BIOS 0.34's disk machine (CBDOS_v0_34), built from its public repository
         run: |
