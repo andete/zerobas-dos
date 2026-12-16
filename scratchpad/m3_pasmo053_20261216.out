@@ -1,0 +1,9 @@
+Result: pasmo 0.5.3 (Ubuntu's, CI's static job) assembled our COMMAND.COM to other bytes than 0.5.5: 452 bytes of address words, every variable's address $D42C lower -- VARBASE equ c_end, in command.inc, included before c_end exists, came out 0 under 0.5.3 (0.5.5 settles it on its second pass). VARBASE is now defined in shell.asm after c_end: both pasmos give the same bytes, 0.5.5's unchanged. Before the move (HEAD 2026-12-16): COMMAND.COM 0.5.5 sha256 67d43afdecfe, 0.5.3 f674f69ba359 (CI's). After:
+pasmo 055: Pasmo v. 0.5.5 (C) 2004-2021 Julian Albo
+   MSXDOS.SYS 1719 bytes, sha256 283037f12a3c1acc
+   COMMAND.COM 4550 bytes, sha256 67d43afdecfee7c6
+pasmo 053: Pasmo v. 0.5.3 (C) 2004-2005 Julian Albo
+   MSXDOS.SYS 1719 bytes, sha256 283037f12a3c1acc
+   COMMAND.COM 4550 bytes, sha256 67d43afdecfee7c6
+MSXDOS.SYS: 0 bytes differ
+COMMAND.COM: 0 bytes differ

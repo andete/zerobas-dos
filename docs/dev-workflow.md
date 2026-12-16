@@ -118,8 +118,9 @@ have lasting value"):
   [cb_base.sh](../probes/dos/runs/cb_base.sh): zerobas's boot sector, no byte of Microsoft's; session_probe `--base cb`).
   With both files ours on it the test disk is never opened, so `SUBJECT_CB=1 subject.sh` runs in CI.
 - **Three runs.** On commit: `make check` (seconds). On push: GitHub CI ([ci.yml](../.github/workflows/ci.yml)) runs
-  `make check`, then (as zerobas's CI: Ubuntu's openMSX, pasmo 0.5.5 built from its source -- Ubuntu's 0.5.3 assembles
-  our COMMAND.COM to other bytes) builds C-BIOS 0.34's disk machine from its public repository and replays the C-BIOS answers in
+  `make check` and builds our files with Ubuntu's pasmo 0.5.3; then (as zerobas's CI: Ubuntu's openMSX, pasmo 0.5.5 built
+  from its source) checks that 0.5.5 gives the same bytes -- an EQU on a label not yet seen came out 0 under 0.5.3
+  ([m3_pasmo053_20261216.out](../scratchpad/m3_pasmo053_20261216.out)), so define a symbol after what it names -- builds C-BIOS 0.34's disk machine from its public repository and replays the C-BIOS answers in
   [ci_scripts.txt](../tests/recorded_cb/ci_scripts.txt) against our two files (the others: D-M3CBIOS). By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
   recorded answer that no longer holds is found.
 

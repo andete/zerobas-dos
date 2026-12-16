@@ -400,6 +400,8 @@ t_bat:  db "BAT"
         endif
 c_end:
 CKWORDS equ (c_end-CBASE)/2
+VARBASE equ c_end               ; variables, buffers and our stack, right after the code: not checked, so they may
+                                ; change (the build keeps 160 bytes for the stack below STKTOP) [build-design.md 4]
 
 ; ---- variables (VARBASE: not checked) -----------------------------------------------------------------------------
 linebuf equ VARBASE             ; BUFIN: maximum, count, 127 characters and our CR

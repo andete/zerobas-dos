@@ -12,6 +12,8 @@ on:
 jobs:
   static:
     runs-on: ubuntu-latest
+    outputs:
+      dos: ${{ steps.dos.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
       - name: Install tclsh and pasmo
@@ -23,24 +25,30 @@ jobs:
           pasmo --version || true
       - name: make check
         run: make check
-      - name: make dos (our MSXDOS.SYS and COMMAND.COM)
-        run: make dos && ls -l build/MSXDOS.SYS build/COMMAND.COM
+      - name: make dos (our MSXDOS.SYS and COMMAND.COM, with Ubuntu's pasmo 0.5.3)
+        id: dos
+        run: |
+          make dos && ls -l build/MSXDOS.SYS build/COMMAND.COM
+          echo "sha=$(cat build/MSXDOS.SYS build/COMMAND.COM | sha256sum | cut -c1-64)" >> "$GITHUB_OUTPUT"
 
   replay:
     runs-on: ubuntu-latest
     needs: static
     steps:
       - uses: actions/checkout@v4
-      # As zerobas's CI: Ubuntu's openMSX, and pasmo 0.5.5 from its source -- Ubuntu's 0.5.3 assembles our
-      # COMMAND.COM to other bytes (the same size; 2026-12-16: every replayed script hung after its first command)
+      # As zerobas's CI: Ubuntu's openMSX, and pasmo 0.5.5 from its source. Our files must come out the same under
+      # both pasmos (an EQU on a label not yet seen came out 0 under 0.5.3, 2026-12-16): the next step compares.
       - name: Install tclsh and openMSX, and pasmo 0.5.5 from its source
         run: |
           sudo apt-get update && sudo apt-get install -y tcl openmsx && openmsx -v | head -1
           curl -sSfL -o /tmp/pasmo.tgz https://pasmo.speccy.org/bin/pasmo-0.5.5.tar.gz && sha256sum /tmp/pasmo.tgz
           tar -C /tmp -xzf /tmp/pasmo.tgz && (cd /tmp/pasmo-0.5.5 && ./configure -q && make -s && sudo make -s install)
           pasmo 2>&1 | head -1
-      - name: Our two files' hashes
-        run: make -s dos && sha256sum build/MSXDOS.SYS build/COMMAND.COM
+      - name: Our two files, the same bytes under pasmo 0.5.5 as under Ubuntu's 0.5.3 (the static job)
+        run: |
+          make -s dos && sha256sum build/MSXDOS.SYS build/COMMAND.COM
+          h=$(cat build/MSXDOS.SYS build/COMMAND.COM | sha256sum | cut -c1-64)
+          [ "$h" = "${{ needs.static.outputs.dos }}" ] || { echo "pasmo 0.5.5 $h, 0.5.3 ${{ needs.static.outputs.dos }}"; exit 1; }
       - name: C-BIOS 0.34's disk machine (CBDOS_v0_34), built from its public repository
         run: |
           mkdir -p ~/.openMSX/share/machines        # openMSX's user folder: a fresh runner has none yet

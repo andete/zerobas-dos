@@ -7,8 +7,8 @@
 CBASE    equ 0C300h     ; the shell's code and constants: the area registered with MSXDOS.SYS (checked after
                         ; every program); the build checks that it ends below VARBASE (Makefile). $C300: COPY's
                         ; buffer ends at $C2FF, as Microsoft's (COPY.md)
-VARBASE  equ c_end      ; variables, buffers and our stack, right after the code: not checked, so they may change
-                        ; (the build checks that 128 bytes are left for the stack below STKTOP) [build-design.md 4]
+; VARBASE: the variables, right after the code -- defined in shell.asm after c_end (an EQU on a label not yet seen
+; came out 0 under pasmo 0.5.3, Ubuntu's: m3_pasmo053_20261216.out)
 STKTOP   equ 0D600h     ; our own stack top, set before the first $0005 call (entered with SP = $DC00, a BDOS
                         ; call from there does not return under Microsoft's MSXDOS.SYS)      [shell.md]
 PROGSP   equ 0D529h     ; a program's SP, $0000 on top: its RET is the warm boot   [program-environment.md]
