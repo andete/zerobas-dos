@@ -1,0 +1,133 @@
+Result: BASIC's CLEAR does not move MSX-DOS: with HIMEM at $DC00, $D800 and $C000 each CALL SYSTEM restarts Microsoft's MSXDOS.SYS with $50A9 HL = $D606, DE = $DC80, and both pairs come back to A> on the NMS 8250 (the move in m4_mm_20261216.out comes from the disk ROM's RAM, not from HIMEM).
+######## M2, microsoft (rc 0)
+CL t=10.0587 ROM 4030 C=80 DE=0000 AF=0142 B=09 HL=F1C9 IX=F197 IY=C0AB SP=8FFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+CL t=10.1097 ROM 50A9 C=00 DE=DC80 AF=C340 B=00 HL=D606 IX=F197 IY=C0AB SP=DBFE AF2=FF54 BC2=00FC DE2=0003 HL2=00A2
+CL t=11.9416 0005 C=0A DE=D356 AF=8044 B=C4 HL=A500 IX=F197 IY=DC5B SP=D527 AF2=FF54 BC2=00FC DE2=0003 HL2=00A2
+CL t=14.0812 0005 C=0A DE=D356 AF=8044 B=C4 HL=A500 IX=F459 IY=DC5B SP=D527 AF2=FF54 BC2=00FC DE2=0003 HL2=00A2
+-- step 0: 'Q:BASIC'  (t=21.3 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 1: 'Q:CLEAR 200,&HDC00'  (t=24.8 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+CL t=26.6095 ROM 4030 C=80 DE=0000 AF=0142 B=09 HL=F1C9 IX=F197 IY=C0AB SP=8FFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+CL t=26.6267 ROM 50A9 C=00 DE=DC80 AF=C340 B=00 HL=D606 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+-- step 2: 'Q:CALL SYSTEM'  (t=27.8 s)
+   |  CLEAR 200,&HDC00
+   |  Ok
+   |  CALL SYSTEM
+CL t=27.8000 0005 C=0A DE=D356 AF=8044 B=C4 HL=A500 IX=F197 IY=DC5B SP=D527 AF2=FF54 BC2=00FC DE2=0003 HL2=00A2
+-- step 3: 'P:'  (t=28.5 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+-- step 4: 'Q:BASIC'  (t=31.8 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 5: 'Q:CLEAR 200,&HD800'  (t=35.3 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+CL t=37.0773 ROM 4030 C=80 DE=0000 AF=0142 B=09 HL=F1C9 IX=F197 IY=C0AB SP=8FFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+CL t=37.0945 ROM 50A9 C=00 DE=DC80 AF=C340 B=00 HL=D606 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+-- step 6: 'Q:CALL SYSTEM'  (t=38.3 s)
+   |  CLEAR 200,&HD800
+   |  Ok
+   |  CALL SYSTEM
+-- step 7: 'P:'  (t=39.0 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+-- step 8: 'Q:BASIC'  (t=42.3 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 9: 'Q:CLEAR 200,&HC000'  (t=45.8 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+CL t=47.5848 ROM 4030 C=80 DE=0000 AF=0142 B=09 HL=F1C9 IX=F197 IY=C0AB SP=8FFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+CL t=47.6020 ROM 50A9 C=00 DE=DC80 AF=C340 B=00 HL=D606 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+-- step 10: 'Q:CALL SYSTEM'  (t=48.8 s)
+   |  CLEAR 200,&HC000
+   |  Ok
+   |  CALL SYSTEM
+-- step 11: 'P:'  (t=49.5 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+-- step 11: 'P:'  (t=50.3 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+######## M2, ours (rc 0)
+CL t=10.0446 ROM 4030 C=B9 DE=0051 AF=FF48 B=06 HL=F1C9 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+CL t=10.0446 ROM 50A9 C=B9 DE=DC80 AF=FF02 B=06 HL=D606 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+TR LOAD
+CL t=11.9426 0005 C=0A DE=D42C AF=0044 B=C4 HL=DCFF IX=F197 IY=DC5B SP=D5FA AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+CL t=14.0814 0005 C=0A DE=D42C AF=0044 B=C4 HL=D42C IX=F459 IY=8F5B SP=D5FA AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+-- step 0: 'Q:BASIC'  (t=21.3 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 1: 'Q:CLEAR 200,&HDC00'  (t=24.8 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+CL t=26.5954 ROM 4030 C=B9 DE=0051 AF=FF48 B=06 HL=F1C9 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+CL t=26.5955 ROM 50A9 C=B9 DE=DC80 AF=FF02 B=06 HL=D606 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+TR LOAD
+CL t=27.5575 0005 C=0A DE=D42C AF=0044 B=C4 HL=21FF IX=F197 IY=DC5B SP=D5FA AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+-- step 2: 'Q:CALL SYSTEM'  (t=29.8 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+-- step 3: 'P:'  (t=30.5 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+-- step 4: 'Q:BASIC'  (t=33.8 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 5: 'Q:CLEAR 200,&HD800'  (t=37.3 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+CL t=39.1359 ROM 4030 C=B9 DE=0051 AF=FF48 B=06 HL=F1C9 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+CL t=39.1360 ROM 50A9 C=B9 DE=DC80 AF=FF02 B=06 HL=D606 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+TR LOAD
+-- step 6: 'Q:CALL SYSTEM'  (t=42.3 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+-- step 7: 'P:'  (t=43.0 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+-- step 8: 'Q:BASIC'  (t=46.3 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+-- step 9: 'Q:CLEAR 200,&HC000'  (t=49.8 s)
+   |  Ok
+   |  .
+   |  color  auto   goto   list   run
+CL t=51.6326 ROM 4030 C=B9 DE=0051 AF=FF48 B=06 HL=F1C9 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+CL t=51.6326 ROM 50A9 C=B9 DE=DC80 AF=FF02 B=06 HL=D606 IX=F197 IY=C0AB SP=DBFE AF2=FFAC BC2=FFC0 DE2=F3AE HL2=FCC8
+TR LOAD
+-- step 10: 'Q:CALL SYSTEM'  (t=54.8 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+-- step 11: 'P:'  (t=55.5 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.
+-- step 11: 'P:'  (t=56.3 s)
+   |  Ok
+   |  CALL SYSTEM
+   |  A>.

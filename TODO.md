@@ -22,6 +22,7 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 
 - [ ] **THE SWAP MATRIX'S REFERENCE TRANSCRIPTS (D-P0BASELINE).** -> [D-P0BASELINE](todo/open/D-P0BASELINE.md) <!-- item:open/D-P0BASELINE -->
 - [ ] **NINE RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).** -> [D-M3CBIOS](todo/open/D-M3CBIOS.md) <!-- item:open/D-M3CBIOS -->
+- [ ] **MSX-DOS MOVES DOWN WHEN THE DISK ROM'S RAM STARTS LOWER; OURS IS FIXED AT `$D606` (D-M4RELOC).** -> [D-M4RELOC](todo/open/D-M4RELOC.md) <!-- item:open/D-M4RELOC -->
 
 - [x] **PROVENANCE CHECK ON ZEROBAS'S KERNEL ABI SPEC BEFORE CONTRACT B RELIES ON IT (D-KABIPROV).** -> [D-KABIPROV](todo/done/D-KABIPROV.md) <!-- item:done/D-KABIPROV -->
 - [x] **CF-3300: THE PAGE-0 WRABS BRIDGE IS NOT A PAGE-3 DATA CELL -- CODE AREAS NEXT, PENDING A RULING (D-ABSCODE,...** -> [D-ABSCODE](todo/done/D-ABSCODE.md) <!-- item:done/D-ABSCODE -->

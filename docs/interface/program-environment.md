@@ -32,12 +32,12 @@ function 00h; both return to COMMAND.COM (function 00h published `[P]`; measured
 | `$0000`-`$00FF` | the system scratch area, used "for exchanging data with other programs" | `[P 1.3]` |
 | `$0000` | the warm boot: a jump there returns to COMMAND.COM | `[P 4]` `[M]` |
 | `$0005` | the BDOS entry, function in C | `[P 4]` |
-| `($0006)` | the TPA's end; MSXDOS.SYS lies above it. `$D606` on all three machines | `[P 1.3]` `[M]` |
+| `($0006)` | the TPA's end; MSXDOS.SYS lies above it. `$D606` on all three machines after a plain boot. **Not fixed: MSXDOS.SYS places itself below the disk ROM's RAM.** After a corpus program (a memory manager, NMS 8250) lowered the disk ROM's RAM and went through BASIC's CALL SYSTEM, `$4030` answered `$D7D8` (under ours, the same moment) and Microsoft's start called `$50A9` with HL = `$D106`, DE = `$D780` -- `$500` lower than its `$D606` / `$DC80` -- and COMMAND.COM ran `$500` lower too (SP `$D029`, IY `$D75B`, its BUFIN buffer `$CE56`); the move is whole pages (`$D7D8` alone would allow `$4A8`). BASIC's `CLEAR` (HIMEM `$DC00`, `$D800`, `$C000`) does not move it ([m4_reloc_20261216.out](../../scratchpad/m4_reloc_20261216.out)). zerobas measured the disk ROMs moving the `$4030` value (`$F34B`) down by exactly N when a cartridge claims N bytes before them, so a plain boot on a machine with such a cartridge moves it too `[A]` (the placement rule beyond this one point not measured) | `[P 1.3]` `[M]` `[M [m4_mm_20261216.out](../../scratchpad/m4_mm_20261216.out)]` |
 | `$005C`, `$006C` | the first two parameters as FCBs (drive, name, extension) | `[P 2.4]` `[M]` |
 | `$0080` | the command tail `[M]`; the default DMA `[P 2.4]` `[M]` (a program's SFIRST with no SETDTA writes there, also after a program that moved it: [blockers_20261214.out](../../scratchpad/blockers_20261214.out)) | |
 | `$0100` | load and call address | `[P 2.4]` `[M]` |
 | registers at entry | AF = `$0044`, BC = `$581A`, DE = `$0080`, HL = `$0000`, IX = `$F195` / `$F196` / `$F197` (drive A's DPB address on each ROM, as ALLOC returns it: [rom-surface.md](rom-surface.md)), IY = `$DA40`; the same when the program runs from a batch file (all three; [args_20261203.out](../../scratchpad/args_20261203.out)). One program (ARGS.COM) run from `A>`: other sizes, a run from `B>` or after `DIR B:` (drive A's DPB, or the current drive's?) not tried `[A]` | `[M]` |
-| SP | `$D529`, with `$0000` on top: a RET goes to the warm boot. (Fixed, or `($0006)` - `$DD`: every machine has `($0006)` = `$D606`, not separated `[A]`) | `[M]` |
+| SP | `$D529`, with `$0000` on top: a RET goes to the warm boot. (`($0006)` - `$DD`: `$D029` when MSX-DOS sat `$500` lower, [m4_mm_20261216.out](../../scratchpad/m4_mm_20261216.out)) | `[M]` |
 | interrupts, slots | on; port A8h = FFh (slot 3 in all four pages). The secondary-slot column (pg0 reads `$FFFF` without checking EXPTBL) reads 00 (CF-3300: all in 3-0) and AAh (NMS 8250: all in 3-2), where slot 3 is expanded; on the HBD-F1 slot 3 is **not expanded** (bootin's EXPTBL check), so its 0Fh is RAM contents, not a slot register | `[M]` `[M [bootin_now_20261214.out](../../scratchpad/bootin_now_20261214.out)]` |
 
 **After a previous program** (it moved the DMA to `$9000`, wrote its own bytes into `$0003`-`$0007`, and ended by RET
@@ -182,7 +182,7 @@ not compare it `[A]`.
 - Disk errors on drive B, other than "Not ready" / "Write protect", and in functions other than RDABS / FOPEN; lower-case
   a / r / i answers `[A]`.
 - Ctrl-P echo after a program that switched it on `[A]`.
-- SP fixed or `($0006)` - `$DD`; a .COM larger than the TPA `[A]`.
+- A .COM larger than the TPA `[A]`.
 - FCB bytes +12..+35 after the parse; SFIRST / SNEXT / WRRND / WRZER copy-back; successful RDSEQ / RDRND; multi-record
   RDBLK / WRBLK; error returns `[A]`.
 - VERSION's DE: the probe set only E, and D held 00h (from the entry DE) before the `$0005` call and the high byte of

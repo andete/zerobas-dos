@@ -34,8 +34,10 @@
       [m4_corpus_20261216.out](../../scratchpad/m4_corpus_20261216.out)): four agree on both, a fifth but for when one
       picture caught a restart. Fixed: a function past the table (31h-FFh) now answers as Microsoft's, A = B = 0, DE and HL
       kept ([m4_fn6b_20261216.out](../../scratchpad/m4_fn6b_20261216.out)). **For Joost:** the memory manager
-      (0396e87a00) runs on the CF-3300 but on the NMS 8250, under ours, loops calling function 00h after its 6Bh / 6Ch --
-      it reads every jump-table word `$D606`-`$D657` (27 entries; ours has 2) and is entered with SP in MSXDOS.SYS's
-      area: the `$D606` + 3n question above, still "decide later"; matching it means 27 entries whose unpublished targets
-      would each be measured first. The memory scanner (56a173e4c6) never returns under Microsoft's and returns under
+      (0396e87a00) runs on the CF-3300 but on the NMS 8250, under ours, loops calling function 00h after its 6Bh / 6Ch.
+      ➕ 2026-12-16, measured ([m4_mm_20261216.out](../../scratchpad/m4_mm_20261216.out)): not a jump table (the "27
+      entries" were a 3-byte-stride read across COMMAND.COM's cells; at most four jumps fit below `$D613`) and not the
+      program's internals: it lowers the disk ROM's RAM and goes through BASIC's CALL SYSTEM; `$4030` then answers
+      `$D7D8`, Microsoft's MSXDOS.SYS and COMMAND.COM move `$500` down (`$50A9` HL = `$D106`), ours fails its floor
+      check and dies. A gap of ours in plain MSX-DOS behaviour: D-M4RELOC. The memory scanner (56a173e4c6) never returns under Microsoft's and returns under
       ours: it reads the kernel area's bytes, which are necessarily ours -- not supportable, documented.

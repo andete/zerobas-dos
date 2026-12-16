@@ -29,6 +29,12 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 ZB_CALLS=1 (environment) every call into $0005 / $F37D, with either MSXDOS.SYS: the caller's C, DE and the time --
               lines "CL ..." (the interface crossing only); always recorded into answers (ZB_NOCALLS=1: not)
 ZB_REGS=1    (environment) the calls' lines carry every other register too (AF B HL IX IY SP, the alternate set)
+ZB_TRACE_WRITES=FROM (with --trace) from emulated second FROM, every write into our resident part ($D606-$DC7F) by code
+              not ours: the address, the writer's class (rom / page0 / tpa / high RAM) and the time -- lines "TR WR ..."
+ZB_TRACE_START=FROM:ADDR,...  (with --trace) breakpoints in OUR MSXDOS.SYS's start at $0100, from second FROM on (a
+              FROM after our file was read there, e.g. by CALL SYSTEM's RDBLK): SP, registers, IFF -- "TR ... START"
+ZB_ROMENTRY="SLOT:ADDR,..."  (environment) the registers as control arrives at de-facto disk-ROM entries (contract B,
+              e.g. "3 3:4030,50A9" on the NMS 8250) while page 1 shows that slot: "CL ... ROM 50A9 ..."
 ZB_CALSLT=1  (environment) calls into the page-0 CALSLT ($001C: IX the target, IY the slot) and CALLF ($0030) while
               page 0 is RAM: "CL ... CALSLT IX=xxxx IY=xxxx" (ruling 2026-12-03: a call into the BIOS)
 ZB_PCSAMPLE=1 (environment) at each step's picture, the PC, the four pages' slots and IFF -- refused unless both files
@@ -238,6 +244,26 @@ def trace_tcl(out):
                            f'{{ trsay "{l} P0 not RAM" }} else {{ set d {{}}; for {{set a 0}} {{$a < 92}} {{incr a}} '
                            '{ if {[cap::byte $a] != $::p0s($a)} { lappend d [format %04X $a] } }; '
                            f'trsay "{l} P0 changed: [expr {{[llength $d] ? $d : {{none}}}}]" }}'))
+    wr = []
+    if os.environ.get("ZB_TRACE_START"):               # FROM:ADDR,ADDR,... -- breakpoints in OUR MSXDOS.SYS's start
+        # (at $0100, msxdos.asm), active from emulated second FROM on: the caller picks a FROM after our file was read
+        # to $0100 (e.g. CALL SYSTEM's RDBLK), so no other code is under them; SP, the registers and IFF
+        frm, addrs = os.environ["ZB_TRACE_START"].split(":")
+        for a in addrs.split(","):
+            wr.append(f'debug set_bp 0x{int(a, 16):04X} {{[machine_info time] >= {float(frm)}}} '
+                      f'{{trsay [format "START {int(a, 16):04X} SP=%04X AF=%04X BC=%04X DE=%04X HL=%04X IFF=%s t=%.4f" '
+                      '[reg sp] [reg af] [reg bc] [reg de] [reg hl] [reg iff] [machine_info time]]}')
+    if os.environ.get("ZB_TRACE_WRITES"):              # who writes OUR resident part (r_base..RESEND), not our own code:
+        # from emulated second ZB_TRACE_WRITES on, every write: the address, the writer's class (rom / page0 / tpa /
+        # high: where the writing code is) and the time -- addresses of our memory only, never a value nor the PC
+        frm = float(os.environ["ZB_TRACE_WRITES"])
+        wr = [f'debug set_watchpoint write_mem {{{t["r_base"]} {t["RESEND"] - 1}}} '
+              f'{{([reg pc] < {t["r_base"]} || [reg pc] >= {t["RESEND"]}) && [machine_info time] >= {frm}}} '
+              '{ set p [reg pc]; '
+              'if {[get_selected_slot [expr {$p >> 14}]] ne [get_selected_slot 3] && $p < 0xC000} { set c rom } '
+              'elseif {$p < 0x100} { set c page0 } '
+              f'elseif {{$p < {t["r_base"]}}} {{ set c tpa }} else {{ set c high }}; '
+              'trsay [format "WR %04X %s t=%.4f" $::wp_last_address $c [machine_info time]] }']
     if "r_fend" in t and "SYSSTK" in t:                # the deepest our stack has been (a STKPAINT build paints E5h)
         bps = [(l, (f'set ::zb_a {t["r_fend"]}; while {{$::zb_a < {t["SYSSTK"]} && [cap::byte $::zb_a] == 229}} '
                     '{incr ::zb_a}; '
@@ -245,7 +271,7 @@ def trace_tcl(out):
                     '{incr ::zb_b}; '
                     f'trsay [format "WBOOT SP=%04X STK low=%04X slack first written=%04X floor=%04X" [reg sp] $::zb_a $::zb_b '
                     f'[expr {{[cap::byte {t["r_vend"] + 1}] + 256 * [cap::byte {t["r_vend"] + 2}]}}]]') if l == "r_wboot" else c) for l, c in bps]
-    return "\n".join([say] + [f"debug set_bp {t[l]} {{{ours}}} {{{c}}}" for l, c in bps if l in t])
+    return "\n".join([say] + wr + [f"debug set_bp {t[l]} {{{ours}}} {{{c}}}" for l, c in bps if l in t])
 
 
 def calls_tcl(out):
@@ -261,8 +287,13 @@ def calls_tcl(out):
              '[expr {[reg bc] & 255}] [reg de] [reg af] [expr {[reg bc] >> 8}] [reg hl] [reg ix] [reg iy] [reg sp] '
              '[reg af2] [reg bc2] [reg de2] [reg hl2]]')
     extra = []
+    if os.environ.get("ZB_ROMENTRY"):              # SLOT:ADDR,... de-facto disk-ROM entries (contract B, e.g. "3 3:4030,50A9"):
+        slot, addrs = os.environ["ZB_ROMENTRY"].split(":")      # the registers as control arrives, while page 1 shows
+        for a in addrs.split(","):                              # that slot (the disk ROM's, given per machine) --
+            extra.append(f'debug set_bp 0x{int(a, 16):04X} {{[get_selected_slot 1] eq {{{slot}}}}} '   # the call's
+                         f'{{clsay "ROM {int(a, 16):04X} {c}"}}')                           # crossing only
     if os.environ.get("ZB_CALSLT"):               # ruling 2026-12-03: a call into the BIOS is an external interface: its
-        extra = ['debug set_bp 0x001C {[get_selected_slot 0] eq [get_selected_slot 3]} '      # target (IX) and slot (IY),
+        extra += ['debug set_bp 0x001C {[get_selected_slot 0] eq [get_selected_slot 3]} '      # target (IX) and slot (IY),
                  '{clsay [format "CALSLT IX=%04X IY=%04X" [reg ix] [reg iy]]}',              # at page 0's published
                  'debug set_bp 0x0030 {[get_selected_slot 0] eq [get_selected_slot 3]} '      # entries while page 0 is
                  '{clsay "CALLF"}']                                                            # RAM (MSX2 TH appendix)
