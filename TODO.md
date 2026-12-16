@@ -28,3 +28,7 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 - [x] **CF-3300: THE PAGE-0 WRABS BRIDGE IS NOT A PAGE-3 DATA CELL -- CODE AREAS NEXT, PENDING A RULING (D-ABSCODE,...** -> [D-ABSCODE](todo/done/D-ABSCODE.md) <!-- item:done/D-ABSCODE -->
 
 - [ ] **ADAPT THE TOOLS COPIED FROM ZEROBAS AS EACH IS FIRST USED (D-TOOLADAPT).** -> [D-TOOLADAPT](todo/open/D-TOOLADAPT.md) <!-- item:open/D-TOOLADAPT -->
+
+## Release — the first public release (2026-12-16)
+
+- [ ] **THE DOCS REVIEW BEFORE THE FIRST PUBLIC RELEASE: SIX REVIEWERS' FINDINGS (D-DOCREVIEW).** -> [D-DOCREVIEW](todo/open/D-DOCREVIEW.md) <!-- item:open/D-DOCREVIEW -->
