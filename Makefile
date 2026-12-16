@@ -9,7 +9,7 @@ PASMO ?= pasmo
 
 .DELETE_ON_ERROR:
 
-.PHONY: all dos check audit-citations temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test capture-live transplant-selftest
+.PHONY: all dos release check audit-citations temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test capture-live transplant-selftest
 
 all: check dos
 
@@ -53,6 +53,9 @@ build/COMMAND.COM: src/command/command.asm src/inc/reloc.inc tools/reloc.py buil
 	@printf '\0\0' > build/command.rel
 	cd src/command && $(PASMO) command.asm ../../$@ ../../build/command.sym > ../../build/command.log 2>&1 || { cat ../../build/command.log; exit 1; }
 	$(PYTHON) -u tools/reloc.py command
+
+release: dos
+	$(PYTHON) -u tools/make_release.py
 
 check: temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test audit-citations
 

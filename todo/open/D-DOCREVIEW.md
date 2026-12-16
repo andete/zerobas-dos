@@ -80,3 +80,9 @@
       the maintainer only); D's items in the pages' Open lists. Found on the way: m4_floor's result line named
       `$DD08` for the NMS 8250 (erratum added: `$DD09`); build-design's "our files take 3 March" for the NMS 8250's
       `DATE 3/3/85` was stale (ours shows 3 January there too, as Microsoft's).
+      ➕ 2026-12-16, the release zip: `make release` ([make_release.py](../../tools/make_release.py)) writes
+      build/release/zerobas-dos-msxdos1-0.1-preview.zip -- MSXDOS.SYS, COMMAND.COM, a bootable 720 KB disk (zerobas's
+      blank base plus our two files, nothing of Microsoft's), README.TXT (MSX-DOS 1, not MSX-DOS 2 / Nextor),
+      LICENSE.TXT; reproducible (fixed stamps). The disk boots on the four references and C-BIOS
+      ([release_boot_20261216.out](../../scratchpad/release_boot_20261216.out)). Left: making the repository public
+      and publishing the release (the maintainer's go).

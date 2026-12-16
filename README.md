@@ -53,6 +53,10 @@ Build the two files (see below), or take them from a release. Copy `MSXDOS.SYS` 
 1 boot disk, in place of Microsoft's. A boot disk is one formatted by an MSX (Disk BASIC's `CALL FORMAT`, or
 MSX-DOS's `FORMAT`). Boot from it.
 
+A release zip (`zerobas-dos-msxdos1-<version>.zip`) holds the two files and a ready bootable 720 KB disk image
+with nothing of Microsoft's on it; `make release` builds it into `build/release/`
+([make_release.py](tools/make_release.py)).
+
 To try it in openMSX on C-BIOS with zerobas's disk ROM, with nothing of Microsoft's:
 
 ```bash

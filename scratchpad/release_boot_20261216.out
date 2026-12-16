@@ -1,0 +1,62 @@
+Result: the release disk (make release, zerobas-dos-msxdos1-0.1-preview.dsk) is the probe's --base cb both-ours disk but for the two entries' date and time (6 bytes); that disk boots to A> on the CF-3300, the VG-8020 + HBD-F1, the NMS 8250, the NMS 8255 and C-BIOS 0.34 + zerobas's disk ROM, and DIR, MODE 40, DIR run on each, no timeouts. (The '.' after A> is the cursor cell; C-BIOS shows none, cb_cursor_20261216.out.)
+release disk vs the probe's --base cb disk: 6 bytes differ, all in the two entries' date / time
+######## CF
+   |A>DIR
+   |MSXDOS   SYS    2180
+   |COMMAND  COM    5152
+   |       2 files   720896 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2180
+   |COMMAND  COM    5152
+   |       2 files   720896 bytes free
+   |A>.
+timeouts: 0
+######## HB
+   |A>DIR
+   |MSXDOS   SYS    2180
+   |COMMAND  COM    5152
+   |       2 files   720896 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2180
+   |COMMAND  COM    5152
+   |       2 files   720896 bytes free
+   |A>.
+timeouts: 0
+######## M2
+   |A>DIR
+   |MSXDOS   SYS    2180
+   |COMMAND  COM    5152
+   |       2 files   720896 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2180
+   |COMMAND  COM    5152
+   |       2 files   720896 bytes free
+   |A>.
+timeouts: 0
+######## M5
+   |A>DIR
+   |MSXDOS   SYS    2180
+   |COMMAND  COM    5152
+   |       2 files   720896 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2180
+   |COMMAND  COM    5152
+   |       2 files   720896 bytes free
+   |A>.
+timeouts: 0
+######## CB
+   |A>DIR
+   |MSXDOS   SYS    2180
+   |COMMAND  COM    5152
+   |       2 files   720896 bytes free
+   |A>
+   |A>DIR
+   |MSXDOS   SYS    2180
+   |COMMAND  COM    5152
+   |       2 files   720896 bytes free
+   |A>
+timeouts: 0
