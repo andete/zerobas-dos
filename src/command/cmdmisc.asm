@@ -65,3 +65,18 @@ pause:  ld de,t_pause
 
 t_badpar: db "Invalid parameter$"
 t_pause:  db "Strike a key when ready $"
+
+; ---- BASIC and FORMAT: handed to the disk ROM (BASIC.md, FORMAT.md; rom-surface.md route 2) --------------------------
+; Both as Microsoft's: the disk ROM into page 1 by its RAM routine $F368, then its entry. The tail at $0080 and the
+; FCBs at $005C / $006C are set as for any command (docmd); BASIC's file name reaches the ROM there -- the ROM reads
+; nothing of ours but the stack (m2_basic_20261216.out: HL = $D06E at Microsoft's jump is not read).
+; BASIC: a jump to $4022, no return (CALL SYSTEM reloads MSXDOS.SYS).
+basic:  call DROMON
+        jp DRBASIC
+
+; FORMAT: a call of $4025 with HL = $0100 and BC = $C200 as Microsoft's (which of them the ROM reads is not measured:
+; the TPA up to COPY's buffer); the ROM runs the whole dialogue and comes back to the prompt
+format: call DROMON
+        ld hl,TPA
+        ld bc,0C200h
+        jp DRFMT

@@ -307,8 +307,9 @@ COMMAND.COM's own code makes no ROM call except for two commands, the same on th
 | BASIC | `$F368`, then a jump to **`$4022`** in the disk ROM | HL = `$D06E`, SP = `$D529`; also BC = `$C909`, DE = `$D347`, IX = `$F45E`, IY = `$DC5B` |
 | FORMAT | `$F368`, then **`$4025`** in the disk ROM, which runs the whole dialogue | HL = `$0100`, SP = `$D527`; also BC = `$C200`, DE = `$D347`, IX = `$F45F`, IY = `$DC5B` |
 
-Which of these registers the ROM reads is not measured (one value each); HL = `$D06E` for BASIC is presumably the
-command line, not separated `[A]`. FORMAT's `$4025` is reached with SP two lower than BASIC's `$4022`: it may be a
+Which of these registers the ROM reads is not measured (one value each). For BASIC, HL = `$D06E` is the same for
+every line and **not read**: the ROM reads no address of COMMAND.COM's memory but its stack, and the file name is in
+the tail at `$0080` (and the FCBs), which COMMAND.COM has written first `[M [m2_basic_20261216.out](../../scratchpad/m2_basic_20261216.out)]`. FORMAT's `$4025` is reached with SP two lower than BASIC's `$4022`: it may be a
 CALL, and what happens when FORMAT ends was not traced (the run stops at "Strike a key when ready") `[A]`.
 
 BASIC's `CALL SYSTEM` comes back through the boot sector, entered again at `$C01E` (HL = `$F323`, DE = `$F368`),

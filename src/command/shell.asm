@@ -157,6 +157,10 @@ cmdtab: db "DIR",0
         dw pause
         db "REM",0
         dw rem
+        db "BASIC",0
+        dw basic
+        db "FORMAT",0
+        dw format
         db 0
 
 ; chdrive: "X:" alone selects drive X -- SELDSK and nothing more -- if it is there, else "Invalid drive
@@ -426,6 +430,20 @@ dta     equ TAIL                ; the internal commands' DMA, $0080-$00FF: SFIRS
                                 ; entry, TYPE's 128 bytes (the tail is read before: DIR's switches)
 srcfcb  equ dirfcb+37           ; TYPE, DEL, REN, COPY: the source FCB (37 bytes)
 dstfcb  equ srcfcb+37           ; COPY: the target FCB
+; DIR's and DATE / TIME's own variables: in COPY's target FCB, which nothing else uses (22 bytes of 37)
+dflags  equ dstfcb              ; DIR: bit 0 /W, bit 1 /P
+dcount  equ dflags+1            ; DIR: files listed
+drows   equ dcount+2            ; DIR: rows since the last pause
+dcol    equ drows+1             ; DIR /W: 0 or 1, the column
+dyear   equ dcol+1              ; a date to show: the year (a byte when two digits), its digits (2 / 4),
+dyw     equ dyear+2
+dday    equ dyw+1               ; the day and, next to it, the month (GDATE's E, D stored as one word)
+dmon    equ dday+1
+dtd     equ dmon+1              ; DATE / TIME: the descriptor in use
+dnums   equ dtd+2               ; DATE: the three numbers as parsed
+tnums   equ dnums+6             ; TIME: the hours, minutes, seconds as parsed
+cmdword equ tnums+3             ; the command's name, upper-cased, 0-ended (14 bytes): read only before the command
+                                ; runs, so in COPY's target FCB too (to its byte 36)
 cpsrc   equ dstfcb+37           ; COPY: the sources, a pointer and a mode each (CP_MAX)
 cpn     equ cpsrc+3*CP_MAX      ; how many
 cptgt   equ cpn+1               ; the target's pointer (0: none) and mode
@@ -448,21 +466,14 @@ cpwh    equ cpfiles+2           ; cpwrite: this header, its end, its length
 cpwe    equ cpwh+2
 cpwl    equ cpwe+2
 cprr    equ cpwl+2              ; a random record kept over FOPEN (4)
-ndrv    equ cprr+4              ; the number of drives, from the prompt's SELDSK FFh
-cmdword equ ndrv+1             ; the command's name, upper-cased, 0-ended
-cmdpos  equ cmdword+14          ; where the name starts in linebuf
+cmdpos  equ cprr+4              ; where the name starts in linebuf
 tailpos equ cmdpos+2            ; where its tail starts
-num32   equ tailpos+2           ; a 32-bit number to print
-numbuf  equ num32+4             ; its digits
-dflags  equ numbuf+12           ; DIR: bit 0 /W, bit 1 /P
-dcount  equ dflags+1            ; DIR: files listed
-drows   equ dcount+2            ; DIR: rows since the last pause
-dcol    equ drows+1             ; DIR /W: 0 or 1, the column
-dyear   equ dcol+1              ; a date to show: the year (a byte when two digits), its digits (2 / 4),
-dyw     equ dyear+2
-dday    equ dyw+1               ; the day and, next to it, the month (GDATE's E, D stored as one word)
-dmon    equ dday+1
-dtd     equ dmon+1              ; DATE / TIME: the descriptor in use
-dnums   equ dtd+2               ; DATE: the three numbers as parsed
-tnums   equ dnums+6             ; TIME: the hours, minutes, seconds as parsed
-varend  equ tnums+3               ; (the build checks that it stays 128 bytes below STKTOP: Makefile)
+varend  equ tailpos+2
+; in COMMAND.COM's block at $D619-$D6D4 (kept by MSXDOS.SYS; batch.md), the bytes between the batch file's last
+; byte read (BBYTE) and its FCB (BFCB): free, so the drive count and the number printer's cells live there
+ndrv    equ BBYTE+1             ; the number of drives, from the prompt's SELDSK FFh
+num32   equ ndrv+1              ; a 32-bit number to print
+numbuf  equ num32+4             ; its digits (10 at most)
+        if numbuf+10 > BFCB
+        .error "the variables in COMMAND.COM's block reach the batch FCB"
+        endif               ; (the build checks that it stays 128 bytes below STKTOP: Makefile)

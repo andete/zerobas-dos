@@ -117,7 +117,7 @@ dfr1:   add hl,bc
         call prs
         ld b,1
         jr dfr3
-dfr2:   call newl               ; on a line of its own
+dfr2:   call crlf               ; on a line of its own: CR LF even at a row's start (cmd_open_misc, width 1)
         ld b,8
 dfr3:   call dec32
         ld de,t_free
@@ -142,6 +142,14 @@ dentry: ld hl,dta+1
         ld a,(dflags)
         and 1
         jr nz,dwide
+        ld a,(CSRX)             ; the size only when the cursor is not at a row's start and 8 columns are left on
+        cp 2                    ; its row (m2_dirnarrow_20261216.out: widths 1-21; at 12 the name ends a row)
+        jr c,de1
+        ld c,a
+        ld a,(LINLEN)
+        sub c
+        cp 7
+        jr c,de1
         ld hl,(dta+29)          ; the size
         ld (num32),hl
         ld hl,(dta+31)

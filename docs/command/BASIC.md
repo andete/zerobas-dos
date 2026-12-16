@@ -40,7 +40,13 @@ is to hand over, with the file's name when given `[P]` `[A: how the name is hand
 
 ## Open
 
-- How the file name reaches BASIC (HL = `$D06E` at the jump to `$4022`) `[A]`.
+- Under our COMMAND.COM on the NMS 8250 / 8255 the prompt after `CALL SYSTEM` is on the screen one step sooner than
+  under Microsoft's (cmd_basic: the same screens and calls, a timing; [m2_slice5_judge_20261216.out](../../scratchpad/m2_slice5_judge_20261216.out)) `[A]`.
+
+- (Settled 2026-12-16: the file name reaches BASIC in the tail at `$0080` -- and the FCBs at `$005C` / `$006C` --
+  which COMMAND.COM fills first as for any command; the ROM reads none of COMMAND.COM's memory but its stack, so
+  HL = `$D06E` is not read `[M [m2_basic_20261216.out](../../scratchpad/m2_basic_20261216.out)]`. Which of the two,
+  the tail or the FCB, the ROM reads is not measured: both are set.)
 - `CALL SYSTEM` with MSXDOS.SYS or COMMAND.COM missing from the disk `[A]`.
 - A binary (`BSAVE`) file, a drive prefix (that run typed it inside BASIC) `[A]`.
 - The screen mode and width BASIC starts in, and what DOS shows after `CALL SYSTEM` from SCREEN 2 `[A]`.

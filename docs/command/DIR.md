@@ -52,6 +52,13 @@ The same widths gave the same layout on all three machines. The machines differ 
 the CF-3300 starts at 29 (its 32-cell screen with the BIOS's margin; no time column, split count line -- `MODE 32` sets 32, which lays out the same), the VG-8020 + HBD-F1 and the NMS 8250 at 36 or more `[M]` (corrected 2026-12-13)
 (the exact start width is the machine's, not COMMAND.COM's `[P]`).
 
+**The size column at narrow widths** `[M [m2_dirnarrow_20261216.out](../../scratchpad/m2_dirnarrow_20261216.out),
+cmd_open_misc]`: after the 12-character name and extension, the size is shown only when the cursor is not at the
+start of a row and at least 8 columns are left on its row -- widths 21, 20, 11 and 10 show it, 19 down to 13, 12 (the
+name ends a row exactly) and 9 down to 1 do not (CF-3300, the NMS 8250 in cmd_open_misc). The line is then ended by
+the row rule above; the count's line (below width 34) is ended by CR LF always, even at a row's start (width 1).
+Whether a date is shown after a size at these widths is not measured (the file had none) `[A]`.
+
 The date's form follows `$F30E` (0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY; [phase0-surface.md](../phase0-surface.md)):
 
 | machine | `$F30E` | date shown | |
@@ -78,6 +85,6 @@ one of the three bits `[A]`.
 
 ## Open
 
-- `DIR /W` at 80 columns (MSX2 `MODE 80`); widths below 32 `[A]`.
+- `DIR /W` at 80 columns (MSX2 `MODE 80`); widths 22-31, and the date at widths below 32 `[A]`.
 - Date format 2 (DD-MM-YY): no machine measured has it `[A]`.
 - An entry with attribute 10h, or 02h / 04h / 08h together (see above) `[A]`.
