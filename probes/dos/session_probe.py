@@ -39,6 +39,8 @@ ZB_FCB=1     (environment) an SFIRST call's line (C = 11h) carries the 37 bytes 
               (ruling 2026-12-16: the FCB an SFIRST passes, recorded at the crossing; spec-plan.md)
 ZB_CHPUT=1   (environment) also every character printed through the BIOS's CHPUT entry $00A2, with the cursor
               (CSRY $F3DC, CSRX $F3DD) before it: "CL ... CHPUT A=xx Y=n X=n"
+--corpus NAME.EXT=PATH  (repeatable) a file that is NOT ours (a corpus program, M4) on the disk copy: added before
+              the guard's list, so no step may show it; its bytes are never printed (corpus_diff.py reads no log)
 --keep-blank PATH keeps the image a D:blank step's FORMAT wrote (e.g. to boot a stand-in from a disk a ROM formatted)
   X:stop      press CTRL+STOP for 0.2 s through the keyboard matrix (row 6 bit 1, row 7 bit 4; MSX TDB): the BIOS's
               break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
@@ -533,6 +535,11 @@ def main():
         TRACE_CMD = ({l.split()[0]: int(l.split()[2].rstrip("H"), 16) for l in open(sym) if " EQU " in l.replace("\t", " ")},
                      open(os.path.join(os.path.dirname(sym), "COMMAND.COM"), "rb").read())
         del args[i:i + 2]
+    corpus = []
+    while "--corpus" in args:                       # NAME.EXT=PATH: a file not ours, guarded like the oracle's
+        i = args.index("--corpus")
+        corpus.append(args[i + 1].split("=", 1))
+        del args[i:i + 2]
     if "--keep-blank" in args:                     # copy the image a D:blank / FORMAT step wrote to PATH (one machine)
         i = args.index("--keep-blank")
         keep_blank = args[i + 1]
@@ -587,6 +594,8 @@ def main():
                     fat12_add(img, *name.split("."), open(os.path.join(subject, name), "rb").read())
         else:
             img = bytearray(open(DOS, "rb").read())    # a copy: the original is never attached
+        for name, path in corpus:                      # not ours: on before the guard's list is taken
+            fat12_add(img, *name.upper().split("."), open(path, "rb").read())
         shown = bytes(img)                             # the guard's list of files that are not ours
         ours = add_files(img, files)
         if subject:

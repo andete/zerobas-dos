@@ -255,9 +255,9 @@ r_bdos: ld (usrsp),sp
         ei
         ret
 
-d_none: xor a                   ; not a function: A = 0, HL = 0
-        ld h,a
-        ld l,a
+d_none: xor a                   ; not a function (31h-FFh): A = B = 0, F = 44h, DE and HL kept, as Microsoft's
+        ld b,a                  ; (m4_fn6b_20261216.out; a memory manager calls the MSX-DOS 2 6Bh / 6Ch)
+        ld hl,(rg_hl)
         ret
 
 ; r_disp: one function, on our stack. Every function ends up in the disk ROM: at its de-facto entry (by RET after

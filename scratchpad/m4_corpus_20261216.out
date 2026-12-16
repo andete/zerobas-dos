@@ -1,0 +1,64 @@
+Result: M4's first run -- the seven D-P0CORPUS programs under Microsoft's pair and both ours (corpus_diff.py, outcomes only). Four agree on the CF-3300 and NMS 8250 (ids 34923a7ed8, a17938d4c9, f17e1c3480, 5384b29126); 7be643fc6f too but one CF picture (the same calls, its restart included: when the picture caught the restart). Found and fixed on the way: a function past the table returned B kept, HL=0 under ours (m4_fn6b_20261216.out). Left, for Joost: 0396e87a00 (a memory manager) runs on the CF-3300 but on the NMS 8250 calls function 00h in a loop after 6Bh / 6Ch under ours -- it reads every jump-table address word $D606-$D657 (27 entries) and enters itself with SP in MSXDOS.SYS's area: the deferred $D606+3n question; 56a173e4c6 (a memory scanner, reads $D606-$FFFF and loops) never returns under Microsoft's, returns at the Enter under ours: it depends on the kernel area's bytes. This run is after the fix (the same verdicts as before it).
+7 programs (corpus_pick_20261203.out); machines CF M2; Microsoft's pair the reference
+
+## program 1: id 34923a7ed8, 8704 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1, unclassified x2, own-program-output x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2, unclassified x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 2: id a17938d4c9, 128 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 3: id 0396e87a00, 7680 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: basic-screen x5, BANNER_COPYRIGHT x1, unclassified x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: 4 difference(s)
+      Microsoft's steps showed -- 0: basic-screen x3, BANNER_COPYRIGHT x1, unclassified x3; 3: PROMPT x4, BAD_COMMAND x1; 4: nothing new; 5: nothing new
+      calls, microsoft: 0: 09 0F 0E:FF 02*2 19 02*2 0A 02 19 02*2 0A 02 1A 11 0F 09 1A 27 1A 6B 6C | 1: 0E:FF 02*2 19 02*2 0A 02 19 02*2 0A 02 1A 11 09 0E:FF 02*2 19 02*2 0A | 2: 02 19 02*2 0A | 3:  | 4:  | 5: 
+      calls, ours: 0: 09 0F 0E:FF 02*2 19 02*2 0A 02 19 02*2 0A 02 1A 11 0F 09 1A 27 1A 6B 6C 00*19 | 1:  | 2:  | 3:  | 4:  | 5: 
+      information step 0: reference (basic-screen, ...) / subject (own-program-output, ...)
+      information step 3: reference (PROMPT, ...) / subject (nothing)
+      calls       command lines: 3 BUFIN calls against 7
+      stream      command lines: 3 BUFIN calls against 7
+
+## program 4: id 56a173e4c6, 128 bytes
+   CF: 4 difference(s)
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: unclassified x20, own-program-output x2, DIR_NAMES x1; 4: nothing new; 5: nothing new
+      calls, microsoft: 0: 09 0F 09 2A 02*12 09 0A 02*2 0E:FF 02*2 19 02*2 0A 02 1A 11 0F 09 1A 27 1A | 1:  | 2:  | 3:  | 4:  | 5: 
+      calls, ours: 0: 09 0F 09 2A 02*12 09 0A 02*2 0E:FF 02*2 19 02*2 0A 02 1A 11 0F 09 1A 27 1A | 1:  | 2:  | 3:  | 4: 0E:FF 02*2 19 02*2 0A 02 19 02*2 0A | 5: 
+      information step 3: reference (unclassified, ...) / subject (nothing)
+      information step 4: reference (nothing) / subject (PROMPT, ...)
+      calls       command lines: 5 BUFIN calls against 3
+      stream      command lines: 5 BUFIN calls against 3
+   M2: 3 difference(s)
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+      calls, microsoft: 0: 09 0F 0E:FF 02*2 19 02*2 0A 02 19 02*2 0A 02 1A 11 0F 09 1A 27 1A | 1:  | 2:  | 3:  | 4:  | 5: 
+      calls, ours: 0: 09 0F 0E:FF 02*2 19 02*2 0A 02 19 02*2 0A 02 1A 11 0F 09 1A 27 1A | 1:  | 2:  | 3:  | 4: 0E:FF 02*2 19 02*2 0A 02 19 02*2 0A | 5: 
+      information step 4: reference (nothing) / subject (PROMPT, ...)
+      calls       command lines: 5 BUFIN calls against 3
+      stream      command lines: 5 BUFIN calls against 3
+
+## program 5: id f17e1c3480, 142 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2, unclassified x1, DIR_NAME x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3, unclassified x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 6: id 5384b29126, 40960 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 7: id 7be643fc6f, 128 bytes
+   CF: 1 difference(s)
+      Microsoft's steps showed -- 0: unclassified x1, BANNER_COPYRIGHT x1; 3: nothing new; 4: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1; 5: nothing new
+      calls, microsoft: 0: 09 0F 09 2A 02*12 09 0A 02*2 0E:FF 02*2 19 02*2 0A 02 1A 11 0F 09 1A 27 1A | 1:  | 2:  | 3:  | 4: 09 0F 09 2A 02*12 09 0A | 5: 
+      calls, ours: 0: 09 0F 09 2A 02*12 09 0A 02*2 0E:FF 02*2 19 02*2 0A 02 1A 11 0F 09 1A 27 1A | 1:  | 2:  | 3:  | 4: 09 0F 09 2A 02*12 09 0A | 5: 
+      information step 0: reference (unclassified, ...) / subject (BANNER_DOS, ((v, ...),))
+   M2: AGREE
+      Microsoft's steps showed -- 0: DIR_NAMES x24; 3: nothing new; 4: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 5: nothing new

@@ -1,0 +1,37 @@
+Result: $0005 with a function past MSX-DOS 1's table (31h, 6Bh, 6Ch, 6Fh, FFh), entered A=5Ah B=11h DE=2233h HL=4455h: Microsoft's MSXDOS.SYS returns A=00 B=00 F=44, DE and HL kept, on the CF-3300 and NMS 8250, with SP in the TPA or at $DB95 alike. Ours returned B kept and HL=0000 (d_none, never measured); fixed to Microsoft's answer, the run below is after the fix. Before the fix (same program): ours 'T 31 0044 11 2233 0000' on both machines. Found by M4: a corpus memory manager (id 0396e87a00) calls 6Bh / 6Ch. Columns: T = stack in the TPA, S = SP $DB95; function; AF; B; DE; HL.
+######## CF, microsoft
+-- step 1: 'S:'  (t=26.3 s)
+   |  T 31 0044 00 2233 4455
+   |  T 6B 0044 00 2233 4455
+   |  T 6C 0044 00 2233 4455
+   |  T 6F 0044 00 2233 4455
+   |  T FF 0044 00 2233 4455
+   |  S 6B 0044 00 2233 4455
+   |  S 6C 0044 00 2233 4455
+######## CF, ours
+-- step 1: 'S:'  (t=26.5 s)
+   |  T 31 0044 00 2233 4455
+   |  T 6B 0044 00 2233 4455
+   |  T 6C 0044 00 2233 4455
+   |  T 6F 0044 00 2233 4455
+   |  T FF 0044 00 2233 4455
+   |  S 6B 0044 00 2233 4455
+   |  S 6C 0044 00 2233 4455
+######## M2, microsoft
+-- step 1: 'S:'  (t=25.5 s)
+   |  T 31 0044 00 2233 4455
+   |  T 6B 0044 00 2233 4455
+   |  T 6C 0044 00 2233 4455
+   |  T 6F 0044 00 2233 4455
+   |  T FF 0044 00 2233 4455
+   |  S 6B 0044 00 2233 4455
+   |  S 6C 0044 00 2233 4455
+######## M2, ours
+-- step 1: 'S:'  (t=25.8 s)
+   |  T 31 0044 00 2233 4455
+   |  T 6B 0044 00 2233 4455
+   |  T 6C 0044 00 2233 4455
+   |  T 6F 0044 00 2233 4455
+   |  T FF 0044 00 2233 4455
+   |  S 6B 0044 00 2233 4455
+   |  S 6C 0044 00 2233 4455

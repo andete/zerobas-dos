@@ -1,0 +1,6 @@
+# M4 / D-P0CORPUS: what $0005 answers for a function past the table (31h, 6Bh, 6Ch, 6Fh, FFh), with the stack in the TPA and at $DB95
+# (a corpus program's own stack, recorded by address). FN.COM: m4_fn6b.asm; run by m4_fn6b.sh, under Microsoft's
+# pair and both ours.
+F:FN.COM=0e31cd23010e6bcd23010e6ccd23010e6fcd23010effcd23010e6bcd38010e6cc338013e5432dd017932de01cd5801cd0500cd6701c378013e5332dd017932de01ed73df013195dbcd5801cd0500cd6701ed7bdf01c378013ade014f3e5a0611113322215544c922e601ed53e401f5e122e1017832e301c93add01cdb2013e20cdb2013ade01cdc7013e20cdb2012ae101cdb8013ae301cdc7013e20cdb2012ae401cdb8012ae601cdb8013e0dcdb2013e0a5f0e02c30500e57ccdc701e17dcdc7013e20c3b201f50f0f0f0fcdd001f1e60fc630fe3a3802c607c3b2010000000000000000000000
+Q:FN
+S:
