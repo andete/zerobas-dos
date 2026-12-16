@@ -59,28 +59,6 @@ bufin:  ld hl,linebuf
         ld (hl),13
         ret
 
-; register: the checked area's start, length in words and sum into MSXDOS.SYS's cells (shell.md)
-register:
-        ld hl,CBASE
-        ld (CK_START),hl
-        ld bc,CKWORDS
-        ld (CK_LEN),bc
-        ld de,0
-reg1:   ld a,(hl)
-        inc hl
-        add a,e
-        ld e,a
-        ld a,(hl)
-        inc hl
-        adc a,d
-        ld d,a
-        dec bc
-        ld a,b
-        or c
-        jr nz,reg1
-        ld (CK_SUM),de
-        ret
-
 ; ---- one command line --------------------------------------------------------------------------------------------
 docmd:  ld hl,linebuf+2
         call skipsp
@@ -425,10 +403,11 @@ CKWORDS equ (c_end-CBASE)/2
 ; ---- variables (VARBASE: not checked) -----------------------------------------------------------------------------
 linebuf equ VARBASE             ; BUFIN: maximum, count, 127 characters and our CR
 cmdfcb  equ linebuf+130         ; the FCB a .COM is loaded with
-dirfcb  equ cmdfcb+37           ; DIR's and COPY's search FCB (an FCB: 37 bytes, the most the BDOS writes)
+dirfcb  equ FCB1                ; DIR's and COPY's search FCB: the default FCB at $005C, theirs after the parse (its
+                                ; byte 36 is the DMA's first: a search writes neither)
 dta     equ TAIL                ; the internal commands' DMA, $0080-$00FF: SFIRST / SNEXT's drive byte and 32-byte
                                 ; entry, TYPE's 128 bytes (the tail is read before: DIR's switches)
-srcfcb  equ dirfcb+37           ; TYPE, DEL, REN, COPY: the source FCB (37 bytes)
+srcfcb  equ cmdfcb+37           ; TYPE, DEL, REN, COPY: the source FCB (37 bytes)
 dstfcb  equ srcfcb+37           ; COPY: the target FCB
 ; DIR's and DATE / TIME's own variables: in COPY's target FCB, which nothing else uses (22 bytes of 37)
 dflags  equ dstfcb              ; DIR: bit 0 /W, bit 1 /P
@@ -474,6 +453,7 @@ varend  equ tailpos+2
 ndrv    equ BBYTE+1             ; the number of drives, from the prompt's SELDSK FFh
 num32   equ ndrv+1              ; a 32-bit number to print
 numbuf  equ num32+4             ; its digits (10 at most)
-        if numbuf+10 > BFCB
+dtflag  equ numbuf+10           ; DATE: the last line stopped parsing past a digit (m2_datequirk)
+        if dtflag+1 > BFCB
         .error "the variables in COMMAND.COM's block reach the batch FCB"
         endif               ; (the build checks that it stays 128 bytes below STKTOP: Makefile)

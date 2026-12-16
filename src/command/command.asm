@@ -44,6 +44,28 @@ cold1:  ld a,(CLOCKF)           ; a clock: no date prompt (shell.md)
         call z,dprompt
         jp warm
 
+; register: the checked area's start, length in words and sum into MSXDOS.SYS's cells (shell.md)
+register:
+        ld hl,CBASE
+        ld (CK_START),hl
+        ld bc,CKWORDS
+        ld (CK_LEN),bc
+        ld de,0
+reg1:   ld a,(hl)
+        inc hl
+        add a,e
+        ld e,a
+        ld a,(hl)
+        inc hl
+        adc a,d
+        ld d,a
+        dec bc
+        ld a,b
+        or c
+        jr nz,reg1
+        ld (CK_SUM),de
+        ret
+
 t_banner: db 13, 10, "COMMAND version 1.08", 13, 10, 13, 10, "$"
 t_auto: db "AUTOEXEC", 13
 

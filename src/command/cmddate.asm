@@ -10,13 +10,13 @@
 ; line that does not parse, or values the BDOS refuses, give "Invalid date" / "Invalid time" and the question again.
 ; The two share this loop through a descriptor: what shows the current one, what parses and sets, the two texts.
 dprompt:
-        ld hl,ddesc             ; the cold start: no argument
-        ld (dtd),hl
+        ld hl,ddesc             ; the cold start: as DATE with no argument
+        call dtcmd0
         jr dtshow
 date:   ld hl,ddesc
         jr dtcmd
 time:   ld hl,tdesc
-dtcmd:  ld (dtd),hl
+dtcmd:  call dtcmd0
         ld hl,(tailpos)
         call skipsp
         ld a,(hl)
@@ -31,13 +31,34 @@ dtask:  ld a,4                  ; CR LF "Enter new ...: ", BUFIN, CR LF (its cal
         ld hl,linebuf+2
         ld a,(hl)
         cp 13
-        ret z                   ; Enter: kept
+        jr nz,dtset
+        ld a,(dtflag)           ; Enter: kept -- but not after a date that stopped at one of two places (dparse;
+        or a                    ; m2_datequirk): Microsoft's then goes on as from there with values never set
+        ret z
+        ld b,a
+        xor a
+        ld (dtflag),a
+        djnz dtq1               ; 2, no year digit: straight to SDATE
+        ld a,(DATFMT)           ; 1, no separator after the first field: as if the second ended the line -- the
+        or a                    ; year first: no day, a line that does not parse, no call; the year last: GDATE
+        jr z,dtbad              ; for it
+        ld c,F_GDATE
+        call BDOS
+dtq1:   ld de,0                 ; SDATE with no month and day, which the BDOS refuses (Microsoft's: DE = D30D or
+        ld c,F_SDATE            ; D355, left over)
+        call BDOS
+        jr dtbad
 dtset:  ld a,2                  ; parse and set: Z when the BDOS took it
         call dtjump
         ret z
-        ld a,6                  ; CR LF "Invalid ..."
+dtbad:  ld a,6                  ; CR LF "Invalid ..."
         call dttext
         jr dtask
+
+dtcmd0: ld (dtd),hl              ; the descriptor; no line that stopped parsing yet
+        xor a
+        ld (dtflag),a
+        ret
 
 dtjump: call dtword             ; the descriptor's routine at A, entered with HL kept
         ex de,hl
@@ -169,10 +190,19 @@ dpa3:   push de
         inc hl
         ex de,hl
         pop bc
-        jr c,nzret
+        jr nc,dpa3a
+        ld a,b                  ; no digit here: no line; on the third field when it is the year (3-3- on format 1),
+        cp 2                    ; the next empty answer goes to SDATE (dtask)
+        jr nz,nzret
+        ld a,c
+        or a
+        jr z,nzret
+        ld a,2
+        jr dsyn
+dpa3a:
         ld a,b
         cp 2
-        jr z,dpa5
+        jr z,dpa5               ; after the third field the rest is not read
         ld a,(hl)
         inc hl
         cp '-'
@@ -180,9 +210,21 @@ dpa3:   push de
         cp '/'
         jr z,dpa4
         cp '.'
-        jr nz,nzret
+        jr z,dpa4
+        dec b                   ; after the second field anything else: the year is missing -- taken from GDATE
+        jr nz,dsyna             ; when it comes last (3-3 on format 1), a line that does not parse when it comes
+        ld a,c                  ; first (85-3 on format 0)
+        or a
+        jr z,nzret
+        ld c,F_GDATE
+        call BDOS
+        ld (dnums+4),hl
+        jr dpa5
 dpa4:   inc b
         jr dpa2
+dsyna:  ld a,1                  ; after the first field anything else: no line, and the next empty answer is not
+dsyn:   ld (dtflag),a           ; "kept" (dtask; m2_datequirk)
+        jr nzret
 dpa5:   ld hl,(dnums)
         ld de,(dnums+2)
         ld bc,(dnums+4)

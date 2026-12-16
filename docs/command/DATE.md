@@ -55,10 +55,30 @@ reach the BDOS and are refused there; a line that does not parse (`2001-3-3` on 
 CR LF `Invalid date`, CR LF `Enter new date: `, BUFIN; an empty answer keeps the date. The same loop is the cold
 start's date prompt.
 
+### A missing year, and what a line that stops leaves behind `[M [m2_datequirk_20261216.out](../../scratchpad/m2_datequirk_20261216.out), cmd_open_date]`
+
+When the year comes last (format 1), a line that ends after the second field -- or goes on with anything but a
+separator (`3-3x`, and `3-123`: the day takes two digits) -- **takes the year from GDATE**: GDATE, then SDATE with the
+current year. When the year comes first (format 0), such a line (`85-3`) does not parse.
+
+Two places where a line can stop parsing **leave a state behind**, and the next empty answer is then not "kept":
+
+| the line stops | year last (format 1) | year first (format 0) |
+| --- | --- | --- |
+| no digit at all (`x`) | nothing left | nothing left |
+| after the first field, no separator (`3`, `3x`, `2001-3-3`; `85`, `85x`, `12345`) | the empty answer: GDATE, then SDATE with a month and day never set (DE = `D30D`), refused | the empty answer: "Invalid date", no call |
+| no digit for the second field (`3-`, `85-`) | nothing left | nothing left |
+| no digit for the third field (`3-3-`, `3-3-x`; `85-3-`) | the empty answer: SDATE with values never set (DE = `D355`, HL = `F459`), no GDATE, refused | nothing left |
+
+Either way "Invalid date" and the question again follow, and the Enter after that keeps the date. The same as
+the command's argument and as an answer. Ours does the same calls with DE = 0 -- a month the BDOS refuses as surely
+-- in place of the values left over in Microsoft's memory.
+
 ## Open
 
-- On the format-1 machines, the Enter after a refused `2001-3-3` calls GDATE, then SDATE with DE = `D30D` (refused:
-  "Invalid date" again) where an Enter elsewhere keeps the date with no call (cmd_open_date). Not reproduced by ours.
+- Format 2 (DD-MM-YY), on no machine we have: taken as format 1 -- the year last -- for the two rules above `[A]`.
+- Whether the state of a line that stopped survives the end of the command (Ctrl-C at the question, then DATE and
+  an empty answer) `[A]`; ours clears it at every DATE and TIME.
 
 - The NMS 8250's `3/3/85` → 3 January; date format 2 (no machine measured has it) `[A]`.
 - Whether `DATE` on the NMS 8250 writes the clock chip or only DOS's date `[A]`.
