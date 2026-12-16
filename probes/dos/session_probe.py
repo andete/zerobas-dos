@@ -26,6 +26,9 @@ A script is a list of steps, one per argument after --steps (or a file with one 
               those in ZB_TRACE_CMD: SP and the registers, lines "TC ..."; only while the label's bytes are the file's
 ZB_CALLS=1 (environment) every call into $0005 / $F37D, with either MSXDOS.SYS: the caller's C, DE and the time --
               lines "CL ..." (the interface crossing only); always recorded into answers (ZB_NOCALLS=1: not)
+ZB_REGS=1    (environment) the calls' lines carry every other register too (AF B HL IX IY SP, the alternate set)
+ZB_FCB=1     (environment) an SFIRST call's line (C = 11h) carries the 37 bytes of the FCB at DE: "FCB=<hex>"
+              (ruling 2026-12-16: the FCB an SFIRST passes, recorded at the crossing; spec-plan.md)
 ZB_CHPUT=1   (environment) also every character printed through the BIOS's CHPUT entry $00A2, with the cursor
               (CSRY $F3DC, CSRX $F3DD) before it: "CL ... CHPUT A=xx Y=n X=n"
 --keep-blank PATH keeps the image a D:blank step's FORMAT wrote (e.g. to boot a stand-in from a disk a ROM formatted)
@@ -243,6 +246,12 @@ def calls_tcl(out):
     say = (f"proc clsay {{m}} {{ set f [open {{{out}}} a]; puts $f [format \"CL t=%.4f %s\" [machine_info time] $m]; "
            "close $f }")
     c = '[format "C=%02X DE=%04X" [expr {[reg bc] & 255}] [reg de]]'
+    if os.environ.get("ZB_REGS"):                 # the other registers at the crossing too (a measuring script)
+        c = ('[format "C=%02X DE=%04X AF=%04X B=%02X HL=%04X IX=%04X IY=%04X SP=%04X AF2=%04X BC2=%04X DE2=%04X HL2=%04X" '
+             '[expr {[reg bc] & 255}] [reg de] [reg af] [expr {[reg bc] >> 8}] [reg hl] [reg ix] [reg iy] [reg sp] '
+             '[reg af2] [reg bc2] [reg de2] [reg hl2]]')
+    if os.environ.get("ZB_FCB"):                  # ruling 2026-12-16: the 37 bytes of the FCB an SFIRST call passes
+        c += " FCB=[cap::fcbarg]"                   # (C = 11h, at DE), at the $0005 / $F37D crossing only (capture.tcl)
     lines = [say, f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
              f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}']
     # every character the console prints, at the BIOS's published CHPUT entry ($00A2, MSX2 TH) while page 0 is the

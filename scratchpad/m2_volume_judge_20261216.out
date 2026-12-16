@@ -1,0 +1,142 @@
+######## cmd_dir
+CF: 1 difference(s); accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+   calls       step 0 'T:DIR T1.TXT': after out: reference 0F out 2A out / subject 2A out
+HB: 1 difference(s); accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+   calls       step 0 'T:DIR T1.TXT': after out: reference 0F out 2A out / subject 2A out
+M2: 1 difference(s); accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+   calls       step 0 'T:DIR T1.TXT': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+M5: 1 difference(s); accepted 1 x a file under test in a listing; accepted 9 x free bytes: the files under test
+   calls       step 0 'T:DIR T1.TXT': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+######## cmd_reload_drive
+CF: 1 difference(s)
+   calls       step 0 'Q:B:': after out: reference 0F out 2A out / subject 2A out
+HB: 1 difference(s)
+   calls       step 0 'Q:B:': after out: reference 0F out 2A out / subject 2A out
+M2: 1 difference(s)
+   calls       step 0 'Q:B:': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+M5: 1 difference(s)
+   calls       step 0 'Q:B:': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+######## cmd_edit
+CF: 1 difference(s); accepted 22 x free bytes: the files under test
+   calls       step 0 'T:DIR T2.TXT': after out: reference 0F out 2A out / subject 2A out
+HB: 1 difference(s); accepted 22 x free bytes: the files under test
+   calls       step 0 'T:DIR T2.TXT': after out: reference 0F out 2A out / subject 2A out
+M2: 1 difference(s); accepted 22 x free bytes: the files under test
+   calls       step 0 'T:DIR T2.TXT': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+M5: 1 difference(s); accepted 22 x free bytes: the files under test
+   calls       step 0 'T:DIR T2.TXT': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+######## cmd_progenv
+CF: 1 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'T:PROGENV 1': after out: reference 0F out 2A out / subject 2A out
+HB: 1 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   calls       step 0 'T:PROGENV 1': after out: reference 0F out 2A out / subject 2A out
+M2: 1 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'T:PROGENV 1': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+M5: 1 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'T:PROGENV 1': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+######## cmd_type
+CF: 1 difference(s)
+   calls       step 0 'T:TYPE T1.TXT': after out: reference 0F out 2A out / subject 2A out
+HB: 1 difference(s)
+   calls       step 0 'T:TYPE T1.TXT': after out: reference 0F out 2A out / subject 2A out
+M2: 1 difference(s)
+   calls       step 0 'T:TYPE T1.TXT': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+M5: 1 difference(s)
+   calls       step 0 'T:TYPE T1.TXT': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+######## cmd_delren
+CF: 1 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'T:COPY T1.TXT D1.TMP': after out: reference 0F out 2A out / subject 2A out
+HB: 1 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'T:COPY T1.TXT D1.TMP': after out: reference 0F out 2A out / subject 2A out
+M2: 1 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'T:COPY T1.TXT D1.TMP': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+M5: 1 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'T:COPY T1.TXT D1.TMP': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+######## session_reload
+CF: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+   calls       step 0 'T:FN0': after out: reference 0F out 2A out / subject 2A out
+HB: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+   calls       step 0 'T:FN0': after out: reference 0F out 2A out / subject 2A out
+M2: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+   calls       step 0 'T:FN0': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+M5: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+   calls       step 0 'T:FN0': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+######## cmd_copy
+CF: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+   calls       step 0 'T:COPY T1.TXT C1.TXT': after out: reference 0F out 2A out / subject 2A out
+HB: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+   calls       step 0 'T:COPY T1.TXT C1.TXT': after out: reference 0F out 2A out / subject 2A out
+M2: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x a time stamp within STAMP_SLACK (the disk's rule): DIR's time column; accepted 1 x free bytes: the files under test
+   calls       step 0 'T:COPY T1.TXT C1.TXT': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+M5: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x a time stamp within STAMP_SLACK (the disk's rule): DIR's time column; accepted 1 x free bytes: the files under test
+   calls       step 0 'T:COPY T1.TXT C1.TXT': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+######## cmd_copy2
+CF: 1 difference(s); accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+   calls       step 0 'T:COPY E0.TXT E1.TXT': after out: reference 0F out 2A out / subject 2A out
+HB: 1 difference(s); accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+   calls       step 0 'T:COPY E0.TXT E1.TXT': after out: reference 0F out 2A out / subject 2A out
+M2: 1 difference(s); accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+   calls       step 0 'T:COPY E0.TXT E1.TXT': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+M5: 1 difference(s); accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+   calls       step 0 'T:COPY E0.TXT E1.TXT': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+######## cmd_open_wp
+CF: 6 difference(s)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+   calls       command lines: 10 BUFIN calls against 9
+   stream      command lines: 10 BUFIN calls against 9
+HB: 6 difference(s)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+   calls       command lines: 10 BUFIN calls against 9
+   stream      command lines: 10 BUFIN calls against 9
+M2: 6 difference(s)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+   calls       command lines: 10 BUFIN calls against 9
+   stream      command lines: 10 BUFIN calls against 9
+M5: 6 difference(s)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+   calls       command lines: 10 BUFIN calls against 9
+   stream      command lines: 10 BUFIN calls against 9
+######## cmd_twodrive
+M5: 9 difference(s); accepted 1 x free bytes: the files under test
+   information step 28 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 30 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 32 'U:ready': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 37 'T:DIR B:': reference ('FILE_NOT_FOUND', ()) / subject ('BAD_COMMAND', ())
+   calls       step 0 'T:DIR B:': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+   calls       step 36 'P:': after out: reference 0E:FF out 19 out / subject 1A 11 out 0E:FF out 19
+   stream      step 36 'P:': line 1: reference '{1B}x5{0D}Drive name? (A,B) B{0D}{0A}1 - Single Side{0D}{0A}...' / subject 'Bad command or file name{0D}{0A}{0D}{0A}A>'
+   stream      step 37 'T:DIR B:': line 0: reference 'DIR B:{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>' / subject 'B2xDIR B:{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>'
+######## cmd_drive
+CF: 4 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', ())
+   calls       step 0 'T:SD': after out: reference 0F out 2A out / subject 2A out
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+HB: 4 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 0 'T:SD': after out: reference 0F out 2A out / subject 2A out
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+M2: 4 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 0 'T:SD': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+M5: 4 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 0 'T:SD': after out: reference 0F 0E:FF out 19 out / subject 0E:FF out 19 out
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'

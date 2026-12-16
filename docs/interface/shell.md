@@ -143,14 +143,14 @@ the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-1
 The screens can not show item 4's empty rows (the screen reader keeps no empty row:
 [absbuf_probe.py](../../probes/dos/absbuf_probe.py) `screen_text`) nor items 2 and 6; since 2026-12-15 every answer
 records the console stream, and the comparator judges it exactly ([dev-workflow.md](../dev-workflow.md)). Our
-COMMAND.COM does all of the above since 2026-12-15 but item 9's FOPEN (slice 4); what it still differs in:
+COMMAND.COM does all of the above since 2026-12-15 but item 9's FOPEN (slice 4); the bare DIR's search agrees since
+2026-12-16 ([m2_volume_judge_20261216.out](../../scratchpad/m2_volume_judge_20261216.out)):
 
-- **A bare DIR on the test disk** (`DIR`, `DIR /W`, `DIR /P`): Microsoft's SFIRST returns an entry it does not show,
-  then SNEXT returns LIST; ours gets LIST from SFIRST. Directory slot 0 of that disk is a volume label (host-side,
-  by kind only). No FCB of ours returns it: not the extent byte, not the drive byte, not bytes 13-14 (`[M
-  [m2_sfall_20261215.out](../../scratchpad/m2_sfall_20261215.out)]`, `[M
-  [m2_sfvol_20261215.out](../../scratchpad/m2_sfvol_20261215.out)]`); what Microsoft's FCB holds there is not read
-  (its memory). Open; the listing is the same, the calls differ.
+- (Closed 2026-12-16.) **A bare DIR on the test disk** called SFIRST, then SNEXT, before its first name; ours did not:
+  Microsoft's DIR searches with bit 7 of the FCB's drive byte, which returns the volume label too, and passes over
+  it ([DIR.md](../command/DIR.md)). Found by elimination -- not the registers, the DMA, a SELDSK before, an
+  extended FCB, nor the FCB parsed for a program (m2_sfall, m2_sfvol, m2_volume to m2_volume5) -- and then by its
+  FCB recorded at the call (ruling 2026-12-16, m2_volfcb); ours does the same since.
 
 ## Open
 

@@ -1,0 +1,74 @@
+######## microsoft
+D:file=/tmp/zerobas-dos/m2_volume/V0.dsk
+D:file=/tmp/zerobas-dos/m2_volume/V0.dsk
+T:DIR                  calls: 02 09 1A 11 1A 12 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}
+T:DIR /W               calls: 02 09 1A 11 1A 12 02*13 1A 12 02*14 1A 12 02*13 1A 12 02*10 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR /W{0D}{0A}{1B}x5{0D}A        TXT    B        TXT{0D}{0A}SFALL    COM    {0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}{0A}A>{BUFIN}
+T:DIR *.*              calls: 02 09 1A 11 1A 12 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR *.*{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free
+T:DIR ????????.???     calls: 02 09 1A 11 1A 12 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR ????????.???{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 b
+T:SFALL                calls: 02 1A 11 0F 09 1A 27 1A*2 02*5 11 02*13 12 02*13 12 02*13 12 02*18 11 02*16 11 02*4 12 02*16 11 02*13 0E:FF 02
+                       stream: SFALL{0D}{0A}{1B}y5{0D}E00{0D}{0A}00 00 08 41{0D}{0A}00 00 08 42{0D}{0A}00 00 FA 53{0D}{0A}FF 00 FA 53{0D}{0A}E3F{0D}{0A}FF 20 08 41{0D}{0A}B{0D}{0A}F
+D:file=/tmp/zerobas-dos/m2_volume/V1.dsk
+T:DIR                  calls: 02 09 1A 11 02*22 1A 12 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}
+T:DIR /W               calls: 02 09 1A 11 02*13 1A 12 1A 12 02*14 1A 12 02*13 1A 12 02*10 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR /W{0D}{0A}{1B}x5{0D}A        TXT    B        TXT{0D}{0A}SFALL    COM    {0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}{0A}A>{BUFIN}
+T:DIR *.*              calls: 02 09 1A 11 02*22 1A 12 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR *.*{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free
+T:DIR ????????.???     calls: 02 09 1A 11 02*22 1A 12 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR ????????.???{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 b
+T:SFALL                calls: 02 1A 11 0F 09 1A 27 1A*2 02*5 11 02*13 12 02*13 12 02*13 12 02*18 11 02*16 11 02*4 12 02*16 11 02*13 0E:FF 02
+                       stream: SFALL{0D}{0A}{1B}y5{0D}E00{0D}{0A}00 00 08 41{0D}{0A}00 00 08 42{0D}{0A}00 00 FA 53{0D}{0A}FF 00 FA 53{0D}{0A}E3F{0D}{0A}FF 20 08 41{0D}{0A}B{0D}{0A}F
+D:file=/tmp/zerobas-dos/m2_volume/NV.dsk
+T:DIR                  calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}
+T:DIR /W               calls: 02 09 1A 11 02*13 1A 12 02*14 1A 12 02*13 1A 12 02*10 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR /W{0D}{0A}{1B}x5{0D}A        TXT    B        TXT{0D}{0A}SFALL    COM    {0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}{0A}A>{BUFIN}
+T:DIR *.*              calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR *.*{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free
+T:DIR ????????.???     calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02*3 1B 02*8 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR ????????.???{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 b
+T:SFALL                calls: 02 1A 11 0F 09 1A 27 1A*2 02*5 11 02*13 12 02*13 12 02*13 12 02*18 11 02*16 11 02*4 12 02*16 11 02*13 0E:FF 02
+                       stream: SFALL{0D}{0A}{1B}y5{0D}E00{0D}{0A}00 00 08 41{0D}{0A}00 00 08 42{0D}{0A}00 00 FA 53{0D}{0A}FF 00 FA 53{0D}{0A}E3F{0D}{0A}FF 20 08 41{0D}{0A}B{0D}{0A}F
+T:SFALL                calls: 
+                       stream: 
+######## ours
+D:file=/tmp/zerobas-dos/m2_volume/V0.dsk
+D:file=/tmp/zerobas-dos/m2_volume/V0.dsk
+T:DIR                  calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}
+T:DIR /W               calls: 02 09 1A 11 02*12 09 1A 12 02*14 1A 12 02*12 09 1A 12 02*10 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR /W{0D}{0A}{1B}x5{0D}A        TXT    B        TXT{0D}{0A}SFALL    COM    {0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}{0A}A>{BUFIN}
+T:DIR *.*              calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR *.*{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free
+T:DIR ????????.???     calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR ????????.???{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 b
+T:SFALL                calls: 02 1A 11 0F 09 1A 27 1A*2 02*5 11 02*13 12 02*13 12 02*13 12 02*18 11 02*16 11 02*4 12 02*16 11 02*13 0E:FF 02
+                       stream: SFALL{0D}{0A}{1B}y5{0D}E00{0D}{0A}00 00 08 41{0D}{0A}00 00 08 42{0D}{0A}00 00 FA 53{0D}{0A}FF 00 FA 53{0D}{0A}E3F{0D}{0A}FF 20 08 41{0D}{0A}B{0D}{0A}F
+D:file=/tmp/zerobas-dos/m2_volume/V1.dsk
+T:DIR                  calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}
+T:DIR /W               calls: 02 09 1A 11 02*12 09 1A 12 02*14 1A 12 02*12 09 1A 12 02*10 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR /W{0D}{0A}{1B}x5{0D}A        TXT    B        TXT{0D}{0A}SFALL    COM    {0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}{0A}A>{BUFIN}
+T:DIR *.*              calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR *.*{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free
+T:DIR ????????.???     calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR ????????.???{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 b
+T:SFALL                calls: 02 1A 11 0F 09 1A 27 1A*2 02*5 11 02*13 12 02*13 12 02*13 12 02*18 11 02*16 11 02*4 12 02*16 11 02*13 0E:FF 02
+                       stream: SFALL{0D}{0A}{1B}y5{0D}E00{0D}{0A}00 00 08 41{0D}{0A}00 00 08 42{0D}{0A}00 00 FA 53{0D}{0A}FF 00 FA 53{0D}{0A}E3F{0D}{0A}FF 20 08 41{0D}{0A}B{0D}{0A}F
+D:file=/tmp/zerobas-dos/m2_volume/NV.dsk
+T:DIR                  calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}
+T:DIR /W               calls: 02 09 1A 11 02*12 09 1A 12 02*14 1A 12 02*12 09 1A 12 02*10 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR /W{0D}{0A}{1B}x5{0D}A        TXT    B        TXT{0D}{0A}SFALL    COM    {0D}{0A}       3 files{0D}{0A}  727040 bytes free{0D}{0A}A>{BUFIN}
+T:DIR *.*              calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR *.*{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 bytes free
+T:DIR ????????.???     calls: 02 09 1A 11 02*22 1A 12 02*22 1A 12 02*22 1A 12 02*8 09 02 1B 02*10 09 0E:FF 02*2 19 02*2 0A
+                       stream: DIR ????????.???{0D}{0A}{1B}x5{0D}A        TXT       8{0D}{0A}B        TXT       8{0D}{0A}SFALL    COM     250{0D}{0A}       3 files{0D}{0A}  727040 b
+T:SFALL                calls: 02 1A 11 0F 09 1A 27 1A*2 02*5 11 02*13 12 02*13 12 02*13 12 02*18 11 02*16 11 02*4 12 02*16 11 02*13 0E:FF 02
+                       stream: SFALL{0D}{0A}{1B}y5{0D}E00{0D}{0A}00 00 08 41{0D}{0A}00 00 08 42{0D}{0A}00 00 FA 53{0D}{0A}FF 00 FA 53{0D}{0A}E3F{0D}{0A}FF 20 08 41{0D}{0A}B{0D}{0A}F
+T:SFALL                calls: 
+                       stream: 

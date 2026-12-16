@@ -66,7 +66,18 @@ cmd_copy2, 2026-12-15) `[M]`.
 Hidden (02h) and system (04h) files are not listed, not counted, and not found by TYPE, COPY or DEL; a read-only file
 (01h) is listed `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]`.
 
+How DIR gets there (its calls): it searches with **bit 7 of the FCB's drive byte set** (`80h`, or `80h` + the drive),
+which makes SFIRST / SNEXT return every entry -- the volume label, hidden and system files too -- and passes over
+each entry whose attribute has 02h, 04h or 08h, with no output (the label's attribute is 28h). So on a disk with a
+label, a bare `DIR` calls SFIRST (the label), then SNEXT for the first file it shows; a hidden file between two
+listed ones costs an SNEXT. Measured on disks of ours (a label, a hidden, a system, a read-only file): Microsoft's
+DIR and DIR /W, its FCB recorded at the SFIRST call (ruling 2026-12-16) `[M
+[m2_volfcb_20261216.out](../../scratchpad/m2_volfcb_20261216.out), [m2_sfattr_20261216.out](../../scratchpad/m2_sfattr_20261216.out)]`.
+Attributes 10h (a directory) and combinations of 02h / 04h / 08h were not tried: ours passes over any entry with
+one of the three bits `[A]`.
+
 ## Open
 
 - `DIR /W` at 80 columns (MSX2 `MODE 80`); widths below 32 `[A]`.
 - Date format 2 (DD-MM-YY): no machine measured has it `[A]`.
+- An entry with attribute 10h, or 02h / 04h / 08h together (see above) `[A]`.

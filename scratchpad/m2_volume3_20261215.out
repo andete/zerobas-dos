@@ -1,0 +1,62 @@
+######## microsoft
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    if s['step'].startswith('T:'): print(s['step']); print('  '+t.split('{0D}',1)[1].replace('{0D}{0A}','\n  '))
+                                                                ~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+T:SFVOL3
+  {0A}{1B}y5{0D}FF {00}FF
+  002020202020202020202020000000000020
+  202020202020202020200000000000000000
+  
+  A>{BUFIN}
+T:SFVOL3 *.*
+  {0A}{1B}y5{0D}00 A00
+  003F3F3F3F3F3F3F3F3F3F3F000000000020
+  202020202020202020200000000000000000
+  
+  A>{BUFIN}
+T:SFVOL3 A*.*
+  {0A}{1B}y5{0D}00 A00
+  00413F3F3F3F3F3F3F3F3F3F000000000020
+  202020202020202020200000000000000000
+  
+  A>{BUFIN}
+T:SFVOL3 ????????.???
+  {0A}{1B}y5{0D}00 A00
+  003F3F3F3F3F3F3F3F3F3F3F000000000020
+  202020202020202020200000000000000000
+  
+  A>{BUFIN}
+T:SFVOL3 ????????.???
+######## ours
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    if s['step'].startswith('T:'): print(s['step']); print('  '+t.split('{0D}',1)[1].replace('{0D}{0A}','\n  '))
+                                                                ~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+T:SFVOL3
+  {0A}{1B}y5{0D}FF {00}FF
+  002020202020202020202020000000000020
+  202020202020202020200000000000000000
+  
+  A>{BUFIN}
+T:SFVOL3 *.*
+  {0A}{1B}y5{0D}00 A00
+  003F3F3F3F3F3F3F3F3F3F3F000000000020
+  202020202020202020200000000000000000
+  
+  A>{BUFIN}
+T:SFVOL3 A*.*
+  {0A}{1B}y5{0D}00 A00
+  00413F3F3F3F3F3F3F3F3F3F000000000020
+  202020202020202020200000000000000000
+  
+  A>{BUFIN}
+T:SFVOL3 ????????.???
+  {0A}{1B}y5{0D}00 A00
+  003F3F3F3F3F3F3F3F3F3F3F000000000020
+  202020202020202020200000000000000000
+  
+  A>{BUFIN}
+T:SFVOL3 ????????.???

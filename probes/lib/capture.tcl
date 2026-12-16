@@ -226,3 +226,12 @@ proc cap::changed {name} {
     }
     return $out
 }
+
+# cap::fcbarg -- ruling 2026-12-16 (Joost: "Yes, record the FCB"; docs/spec-plan.md): the 37 bytes of the FCB an
+# SFIRST call passes (C = 11h, at DE), read at the $0005 / $F37D crossing, as its registers are. Only there: called
+# when C is not 11h it returns "" and reads nothing. The answer is the bytes in hex, upper case.
+proc cap::fcbarg {} {
+    if {([reg bc] & 255) != 0x11} { return "" }
+    binary scan [debug read_block memory [reg de] 37] H* h
+    return [string toupper $h]
+}

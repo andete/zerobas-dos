@@ -45,6 +45,9 @@ dfc1:   ld (de),a
         ld a,(dirfcb)
         inc a
         jp z,baddrv             ; a drive that is not there (cmd_drive)
+        dec a                   ; the search with bit 7 of the drive byte set, as Microsoft's DIR: every entry, the
+        or 80h                  ; volume label, hidden and system files too (m2_volfcb); they are not shown (below)
+        ld (dirfcb),a
         ld de,dta
         ld c,F_SETDTA
         call BDOS
@@ -58,9 +61,9 @@ dfc1:   ld (de),a
 dl1:    call BDOS
         inc a
         jr z,dl3
-        ld a,(dta+12)
-        and 6
-        jr nz,dl2               ; hidden or system
+        ld a,(dta+13)           ; the attribute (the search's DMA +13: m2_sfattr)
+        and 0Eh
+        jr nz,dl2               ; hidden, system or the volume label: not shown (m2_sfattr)
         call dentry
         ld hl,(dcount)
         inc hl
@@ -95,6 +98,7 @@ dl4:    ld a,(dcol)             ; DIR /W: an unfinished row
         ld a,'s'
         call nz,pch
         ld a,(dirfcb)           ; ... and the free bytes: free clusters x sectors a cluster x sector size
+        and 7Fh                 ; (the drive, without the search's bit 7)
         ld e,a
         ld c,F_ALLOC
         call BDOS
