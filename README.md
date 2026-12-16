@@ -81,13 +81,19 @@ build assembles each file at three addresses and appends a table of the bytes th
 make check
 ```
 
-This runs the static checks: the temp root, the TODO index, doc links, the message catalogue, the comparator and
-the capture library.
+This runs the static checks: the temp root, the TODO index, doc links, the message catalogue, the comparator, the
+capture library (it needs `tclsh`) and the citation audit.
 
 ## Testing against the reference
 
 The probes in [probes/dos/](probes/dos/) run openMSX (headless, each run with a private openMSX home). They need:
-- the reference machines' ROMs installed in openMSX;
+- openMSX (CI uses Ubuntu's package; the recordings were made with a 22.0 development build) and `tclsh`;
+- the reference machines' ROMs installed in openMSX: `National_CF-3300`, `Philips_NMS_8250`, `Philips_NMS_8255`,
+  and `Philips_VG_8020_HBDF1`, a machine file from the zerobas project (the VG-8020 with a Sony HBD-F1), placed in
+  openMSX's user `share/machines`;
+- for the C-BIOS runs, a checkout of [C-BIOS](https://github.com/cbios/cbios) beside this one (or `CBIOS_REPO`),
+  from which [cbios_machine.py](probes/dos/cbios_machine.py) builds the disk machine; for zerobas's own machine,
+  a zerobas checkout beside this one (or `ZEROBAS_REPO`);
 - for anything that runs Microsoft's files, a disk image with MSX-DOS 1.03 / COMMAND 1.08, given in `DOSDISK`. The
   probes attach copies only.
 
@@ -130,6 +136,13 @@ their bytes as code, and never follow or record a program counter inside them.
   Probes capture those ranges as hashes only; see [docs/spec-plan.md](docs/spec-plan.md) section "Clean-room
   hazards".
 - No Microsoft file, and no disk image holding one, is ever committed (`.gitignore` refuses `*.dsk`).
+
+## Contributing
+
+Code is written by the maintainer only, for now: the clean-room rule above has to hold for every line, and there is
+no process yet for checking that for others. Reports are very welcome: a program that behaves differently under
+zerobas-dos than under Microsoft's MSX-DOS 1, a difference on real hardware, or an error in the docs. Please open an
+issue, with the machine (or emulator and machine) and the exact commands.
 
 ## Documentation
 

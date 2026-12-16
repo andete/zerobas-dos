@@ -3,17 +3,17 @@ Copyright (c) 2026 Joost Yervante Damad
 SPDX-License-Identifier: BSD-2-Clause
 -->
 
-> **Copied from zerobas** (`docs/allowed-sources.md` at commit `3b64ff46f`, 2026-12-03). zerobas-dos takes it over as is and adapts it as
-> this project diverges, which is accepted. Links into zerobas's own tree do not resolve here; read them in zerobas.
-
 # Allowed-sources catalogue (rated)
 
-This is the **detailed, per-document** companion to the allowed-sources policy in
-[`../README.md`](../README.md) (the firewall: the governing test + the category
-list) and the per-component logs ([`../disk/PROVENANCE.md`](https://github.com/andete/zerobas/blob/main/disk/PROVENANCE.md),
-[`../basic/PROVENANCE.md`](https://github.com/andete/zerobas/blob/main/basic/PROVENANCE.md),
-[`../tape/PROVENANCE.md`](https://github.com/andete/zerobas/blob/main/tape/PROVENANCE.md)). The README states the rules; this
-file rates the concrete documents and maps each to the **MSX generation(s)** it serves.
+Adapted from zerobas's `docs/allowed-sources.md` (commit `3b64ff46f`, 2026-12-03): its rules are kept as they were;
+the scope and the file names are this repository's.
+
+This is the **detailed, per-document** companion to the clean-room rule in
+[`../README.md`](../README.md) ("The clean-room rule": the firewall and the category list). The README states the
+rules; this file rates the concrete documents and maps each to the **MSX generation(s)** it serves. Where each line
+of our code got its facts is written in the code's comments, which cite the pages in
+[`command/`](command/README.md), [`interface/`](interface/README.md) and [`build-design.md`](build-design.md), and
+they cite their evidence; [`clean-room-audit.md`](clean-room-audit.md) is how that chain is checked.
 
 ## The one governing test
 
@@ -33,9 +33,9 @@ conditions). The firewall's strength is exactly this separation: **high
 information-quality can never promote an inadmissible source** — "but the Red Book
 is *accurate*" is a non-argument.
 
-Verifying that the shipped asm actually *honoured* this catalogue is a separate,
-on-demand audit — see [`clean-room-audit.md`](clean-room-audit.md) (the paper-trail
-and full-verify-trail checks). Note especially: a provenance breach is invisible
+Verifying that the shipped asm actually *honoured* this catalogue is a separate
+audit — see [`clean-room-audit.md`](clean-room-audit.md): its mechanical floor runs in
+`make check`; the paper-trail and full-verify-trail checks are run by reviewers, on demand. Note especially: a provenance breach is invisible
 to probe execution (forbidden-sourced bytes that happen to be correct pass every
 probe), so the cheap read-only paper-trail check — not running the probes — is the
 one that catches an inadmissible-source violation.
@@ -64,9 +64,9 @@ that keeps it clean:
 
 `1` MSX1 · `2` MSX2 · `2+` MSX2+ · `R` Turbo-R · `all` every gen · `disk`
 disk-equipped machines · `ext` extension-cartridge hardware (not a built-in part
-of any generation — present only when the cartridge is). zerobas is **MSX1-scoped
-today**; the `2`/`2+`/`R`/`ext` rows are catalogued for *future* work and are not in
-scope until the charter says so.
+of any generation — present only when the cartridge is). zerobas-dos covers **MSX1
+and MSX2 running MSX-DOS 1**; the `2+`/`R`/`ext` rows are catalogued as zerobas rated
+them and are not in this project's scope (nor is MSX-DOS 2).
 
 ---
 
@@ -94,11 +94,11 @@ launder around, the chip *is* the reference.
 
 | Source | Q | Adm | Gen | Scope / caveat |
 |--------|:-:|:---:|-----|----------------|
-| **MB8877A datasheet** (Fujitsu) | A | Clean | disk | the CF-3300's **actual** FDC (WD179x-family-compatible) — the **primary** for the FDC register interface. *(Audit: reconcile the "WD2793" naming in disk.asm / disk-PROVENANCE; register interface identical, behaviour unaffected — oracle-validated byte-identical to the CF-3300.)* |
-| **WD2793 FDC datasheet** (Western Digital) | A | Clean | disk | **secondary / compatibility cross-check** — the WD179x-family reference the driver was first written against; no longer "the chip" now the real FDC (MB8877A) is pinned |
+| **MB8877A datasheet** (Fujitsu) | A | Clean | disk | the CF-3300's **actual** FDC (WD179x-family-compatible) — the **primary** for the FDC register interface. zerobas-dos drives no FDC (the disk ROM does); the row stands for reading disk behaviour at that interface (zerobas's disk ROM drives it) |
+| **WD2793 FDC datasheet** (Western Digital) | A | Clean | disk | **secondary / compatibility cross-check** — the WD179x-family reference zerobas's disk driver was first written against; not the CF-3300's chip (MB8877A) |
 | **ECMA-107** | A | Clean | disk | **primary** FAT12 on-disk structures — vendor-neutral, no licence shadow |
 | **Microsoft FAT specification** | A | Clean | disk | corroboration only; defer to ECMA-107 (the MS doc carries a long-filename patent penumbra, irrelevant to short-name FAT12 but not worth standing near) |
-| **MSX-DOS 2.20 specs** (ASCII: Program / Function / Command / System) | B | Scoped | 2·2+·R | the DOS2 *function* interface only — **not** the DOS1 in-ROM kernel; does **not** unblock the `$4030` DOS-boot wall (disk/docs/provider-oracle-scope.md §8.12) |
+| **MSX-DOS 2.20 specs** (ASCII: Program / Function / Command / System) | B | Scoped | 2·2+·R | the DOS2 *function* interface only — **not** the DOS1 in-ROM kernel, and **not** a source for the disk-ROM entries MSXDOS.SYS calls (`$4030`, `$50A9`, …): those are measured black-box ([`rom-surface.md`](interface/rom-surface.md); contract B in [`spec-plan.md`](spec-plan.md)) |
 | **Nextor Driver Development Guide** | C | Conditional | disk (DOS) | the documented DPB / driver contract **only where it is corroborated by an official ASCII handbook** (the DPB layout is). Nextor's ABI is itself partly RE'd from the original disk ROM → Nextor-*only* internals not in any official spec are ✗; never Nextor code |
 
 ## System handbooks (official ASCII platform docs)
@@ -109,7 +109,7 @@ interface the original conforms to, never the protected implementation behind it
 | Source | Q | Adm | Gen | Scope / caveat |
 |--------|:-:|:---:|-----|----------------|
 | **MSX Technical Data Book** (ASCII / Microsoft) | B | Scoped | 1 | the official **MSX1** hardware + software spec — the gen-1 counterpart of the MSX2 TH (the "MSX1 handbook"). Published BIOS entry points + sysvars; never treat an incidental internal detail as spec. grauw `resources/system/msxtech.pdf` |
-| **MSX2 Technical Handbook** (ASCII; Konamiman's public English translation) | B | Scoped | 1·2 | the practical anchor. **B, not A**: documents the *standard interface* with **known gaps** — it omits the disk-ROM `$4022+` kernel region. That omission is the documented **edge of the map**: it is *why* `$4030` is walled, not a deficiency to route around |
+| **MSX2 Technical Handbook** (ASCII; Konamiman's public English translation) | B | Scoped | 1·2 | the practical anchor. **B, not A**: documents the *standard interface* with **known gaps** — it omits the disk-ROM `$4022+` kernel region. That omission is the documented **edge of the map**: no document fills it in. The entries past it that MSXDOS.SYS calls (`$4030`, `$50A9`, …) come from this project's own black-box oracle only — their callers' registers and their answers, measured by calling them ([`rom-surface.md`](interface/rom-surface.md); contract B in [`spec-plan.md`](spec-plan.md)) |
 | **MSX-BASIC reference** — Tech Data Book software section + a manufacturer **MSX-BASIC Programming Reference Manual** (e.g. Sony, Internet Archive) | B | Scoped | 1 | the user-visible *language* contract (keywords, functions, errors, file formats) — not interpreter internals. Pins the previously-vague "public MSX-BASIC language reference" |
 | **MSX Datapack** (ASCII) | B | Scoped | 1 | comprehensive official reference; Japanese-only (translation caveat) — stay on the interface line |
 | **MSX2 Datapack** (ASCII) | B | Scoped | 2 | as above, Japanese |
@@ -119,7 +119,7 @@ interface the original conforms to, never the protected implementation behind it
 
 | Source | Q | Adm | Gen | Scope / caveat |
 |--------|:-:|:---:|-----|----------------|
-| **This project's own black-box oracle** | A | **Clean *iff* black-box** | 1 (current ref machines) | observed input→output behaviour. Gold standard — *the discipline is the methodology*: inputs in, outputs out, never read/disassemble a reference ROM or proprietary binary (BIOS, BASIC ROM, disk-ROM, MSXDOS.SYS, COMMAND.COM). The instant you disassemble, it flips to ✗ |
+| **This project's own black-box oracle** | A | **Clean *iff* black-box** | 1·2 (the reference machines: CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255) | observed input→output behaviour. Gold standard — *the discipline is the methodology*: inputs in, outputs out, never read/disassemble a reference ROM or proprietary binary (BIOS, BASIC ROM, disk-ROM, MSXDOS.SYS, COMMAND.COM). The instant you disassemble, it flips to ✗ |
 | **National CF-3300 schematic** (open hardware) | B | Clean | 1 | FDC wiring / register-window facts — hardware = facts, not code; **still to pin** — lead: MSX service-manual repos (hansotten file-hunter "Manuals and Guides", elektrotanya). The FDC is the Fujitsu **MB8877A** |
 | **C-BIOS source** (BSD-2) | B | Conditional | 1·2 | a **peer clean-room reimplementation**, not an authority. Use for *facts* (published sysvar addresses / memory map) only. The binding condition is **clean-room independence** (we don't lift its code/expression even though BSD-2 would permit it, so our reimplementation stays our own), not the licence |
 | **openMSX source** (GPL) | C | Conditional | all | hardware *register / port facts* only. **GPL is the binding condition**: code/expression must never enter this BSD-2-Clause tree — only non-copyrightable facts, and even those are corroboration (openMSX's model is itself partly RE'd) cross-checked against the datasheet |
@@ -131,7 +131,7 @@ interface the original conforms to, never the protected implementation behind it
 
 | Source | Q | Adm | Gen | Scope / caveat |
 |--------|:-:|:---:|-----|----------------|
-| **Open-sourced third-party MSX software** (demos, homebrew, games released under an open licence by their authors) | **C (low)** | Conditional | any (per the target) | Categorically **safer** than the BIOS/BASIC ROM — it is *application* code on top of the platform, **not** the reference implementation zerobas reimplements, so reading it is not "reading the thing we clone." Usable **only** as a non-authoritative *worked example* of how a **documented public hardware interface** (VDP / PSG / MSX-AUDIO registers, BIOS-entry usage) is exercised — to corroborate the A-grade datasheet/oracle, never to replace them. **Hard conditions, all required:** (1) **author's original work only** — if it embeds anything lifted from a proprietary ROM (BIOS font, BASIC token tables, ripped routines / sound / graphics data), that part is forbidden exactly as the ROM is; (2) **techniques/facts, not code** — understand it, write our own; honour its licence; never copy source; (3) **not for BIOS / BASIC / DOS *behaviour*** — a demo does not document those interfaces and the oracle is both better and safer there |
+| **Open-sourced third-party MSX software** (demos, homebrew, games released under an open licence by their authors) | **C (low)** | Conditional | any (per the target) | Categorically **safer** than the BIOS/BASIC ROM — it is *application* code on top of the platform, **not** the reference implementation zerobas-dos reimplements, so reading it is not "reading the thing we clone." Usable **only** as a non-authoritative *worked example* of how a **documented public hardware interface** (VDP / PSG / MSX-AUDIO registers, BIOS-entry usage) is exercised — to corroborate the A-grade datasheet/oracle, never to replace them. **Hard conditions, all required:** (1) **author's original work only** — if it embeds anything lifted from a proprietary ROM (BIOS font, BASIC token tables, ripped routines / sound / graphics data), that part is forbidden exactly as the ROM is; (2) **techniques/facts, not code** — understand it, write our own; honour its licence; never copy source; (3) **not for BIOS / BASIC / DOS *behaviour*** — a demo does not document those interfaces and the oracle is both better and safer there |
 
 ---
 

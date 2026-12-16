@@ -5,21 +5,23 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # Phase 0, measurement 2 — the surface of contracts A to D (D-P0SURFACE)
 
-> The reader-facing pages built from these notes: [interface/](interface/README.md). This page stays the lab record.
+These are the phase-0 lab notes, kept as measured then (2026-12-03 and the days after); the current description of
+contracts A to D is the interface pages, [interface/](interface/README.md), built from these notes and measured
+further since. A later finding that overturns a conclusion here is noted where it stands.
 
-> **In progress** (2026-12-03). Published facts from the MSX2 Technical Handbook (ASCII 1987; the public English text
-> by Nestor Soriano, 1997), chapter 3 "MSX-DOS", cited `[P §]`. Measured facts cite their run `[M file]`; open ones
-> are `[A]`. Evidence: [bootin_20261203.out](../scratchpad/bootin_20261203.out),
-> [bootin_slide_20261203.out](../scratchpad/bootin_slide_20261203.out), the zerobas runs
-> [bootin_report_20261203.out](../scratchpad/bootin_report_20261203.out),
-> [bootin_zb_20261203.out](../scratchpad/bootin_zb_20261203.out) / [bootin_zb2_20261203.out](../scratchpad/bootin_zb2_20261203.out),
-> [msxstart_20261203.out](../scratchpad/msxstart_20261203.out), [absbridge_v8.out](../scratchpad/absbridge_v8.out),
-> [commandcom_CF_20261203.out](../scratchpad/commandcom_CF_20261203.out), [commandcom_HBM2_20261203.out](../scratchpad/commandcom_HBM2_20261203.out),
-> [cells_CF_20261203.out](../scratchpad/cells_CF_20261203.out), [cells_HBM2_20261203.out](../scratchpad/cells_HBM2_20261203.out),
-> [cells3_CF_20261203.out](../scratchpad/cells3_CF_20261203.out), [regshell_CF_20261203.out](../scratchpad/regshell_CF_20261203.out),
-> and [phase0-f37d.md](phase0-f37d.md). Probe: [bootin.asm](../probes/dos/bootin.asm) +
-> [bootin_probe.py](../probes/dos/bootin_probe.py): on a copy of the oracle disk, Microsoft's MSXDOS.SYS is replaced by
-> ours, so the disk ROM and the disk's own boot sector start it.
+Published facts from the MSX2 Technical Handbook (ASCII 1987; the public English text
+by Nestor Soriano, 1997), chapter 3 "MSX-DOS", cited `[P §]`. Measured facts cite their run `[M file]`; open ones
+are `[A]`. Evidence: [bootin_20261203.out](../scratchpad/bootin_20261203.out),
+[bootin_slide_20261203.out](../scratchpad/bootin_slide_20261203.out), the zerobas runs
+[bootin_report_20261203.out](../scratchpad/bootin_report_20261203.out),
+[bootin_zb_20261203.out](../scratchpad/bootin_zb_20261203.out) / [bootin_zb2_20261203.out](../scratchpad/bootin_zb2_20261203.out),
+[msxstart_20261203.out](../scratchpad/msxstart_20261203.out), [absbridge_v8.out](../scratchpad/absbridge_v8.out),
+[commandcom_CF_20261203.out](../scratchpad/commandcom_CF_20261203.out), [commandcom_HBM2_20261203.out](../scratchpad/commandcom_HBM2_20261203.out),
+[cells_CF_20261203.out](../scratchpad/cells_CF_20261203.out), [cells_HBM2_20261203.out](../scratchpad/cells_HBM2_20261203.out),
+[cells3_CF_20261203.out](../scratchpad/cells3_CF_20261203.out), [regshell_CF_20261203.out](../scratchpad/regshell_CF_20261203.out),
+and [phase0-f37d.md](phase0-f37d.md). Probe: [bootin.asm](../probes/dos/bootin.asm) +
+[bootin_probe.py](../probes/dos/bootin_probe.py): on a copy of the oracle disk, Microsoft's MSXDOS.SYS is replaced by
+ours, so the disk ROM and the disk's own boot sector start it.
 
 ## Contract A — boot-in: disk ROM + boot sector → MSXDOS.SYS
 
@@ -103,7 +105,9 @@ timer routines' addresses differ, and those are reached from the BIOS's interrup
 **The CF-3300 question (phase0-f37d.md rule 18) is not answered by `$4030` + `$50A9`:** our stand-in calling both, with
 Microsoft's registers, before putting RAM in page 1, still hangs on every absolute sector call `[M
 [absbridge_v8.out](../scratchpad/absbridge_v8.out)]`. The remaining candidates (`$4462`, `$5604`, what `$F37D` leads to
-after a DOS boot) take arguments that point into Microsoft's kernel `[A]`.
+after a DOS boot) take arguments that point into Microsoft's kernel `[A]`. (Later resolved, 2026-12-15: the hang was
+our stand-in's own slot routines leaving SLTTBL stale, [phase0-f37d.md](phase0-f37d.md) rule 18; none of these
+candidates was needed.)
 
 ## `$0005` under MSX-DOS: MSXDOS.SYS's dispatch into the disk ROM's BDOS
 
@@ -297,10 +301,12 @@ So, for mixing:
 - **Microsoft's COMMAND.COM on our MSXDOS.SYS** needs: `$0005`; our kernel's cells at `$D613`-`$D63B` and `$DBFE`-`$DBFF`
   with the meanings above; the warm path `$0000` → check `$C300`-`$D345` → enter `$C300`, or reload and
   enter `$0100`; and the disk-ROM cells `$F23B`, `$F30E`, `$F338` as the ROM keeps them `[M]`. The cells' meanings are
-  the next measurement `[A]`.
+  the next measurement `[A]`. (Measured since: COMMAND.COM's cells reach `$D6D4`, its batch area;
+  [shell.md](interface/shell.md).)
 - **Our COMMAND.COM on Microsoft's MSXDOS.SYS** registers its own resident area and checksum at `$D613`-`$D618`, keeps
   the batch flag at `$D619`, and re-enters at the address MSXDOS.SYS jumps to after a passing check (`$C300` for
-  Microsoft's: how that address is chosen is open) `[A]`.
+  Microsoft's: how that address is chosen is open) `[A]`. (Since: it is the start COMMAND.COM registers in
+  `$D613`-`$D614`, [shell.md](interface/shell.md).)
 
 ## Contract D — MSXDOS.SYS and COMMAND.COM (published part)
 
@@ -312,7 +318,9 @@ So, for mixing:
 | first boot: AUTOEXEC.BAT runs as a batch file | `[P 1.3]` |
 | disk errors: "Abort, Retry, Ignore?", keys A, R, I; "Bad FAT" | `[P 2.1]` |
 
-## Open
+## Open (as of phase 0)
+
+Each point below was measured later or carried into an interface page's Open list ([interface/](interface/README.md)).
 
 - **What MSXDOS.SYS's start sets** (page 1 RAM, `$0005`, `$0006`, page 0) beyond its ROM calls above `[A]`; and on the
   CF-3300, which of them its ROM needs for `$F37D` from a full-RAM environment (rule 18) `[A]`.

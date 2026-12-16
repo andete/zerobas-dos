@@ -10,6 +10,8 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 
 ## Phase 0 — measure before any code
 
+*Phase 0 led into the code: M1-M3 are done (docs/build-design.md §5). The open items below stayed under this heading as they were filed; they are current work.*
+
 - [x] **MASK THE REFERENCE'S CODE IN RAM BEFORE ANY CAPTURE (D-P0MASK, 2026-12-03).** -> [D-P0MASK](todo/done/D-P0MASK.md) <!-- item:done/D-P0MASK -->
 
 - [x] **WHAT THE DISK ROM'S OWN $F37D ANSWERS WITH NO MSXDOS.SYS LOADED (D-P0F37D, decides contract B).** -> [D-P0F37D](todo/done/D-P0F37D.md) <!-- item:done/D-P0F37D -->
@@ -20,7 +22,7 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 
 - [ ] **WHICH CORPUS PROGRAMS USE MORE THAN $0005 AND PAGE 0 (D-P0CORPUS).** -> [D-P0CORPUS](todo/open/D-P0CORPUS.md) <!-- item:open/D-P0CORPUS -->
 
-- [ ] **THE SWAP MATRIX'S REFERENCE TRANSCRIPTS (D-P0BASELINE).** -> [D-P0BASELINE](todo/open/D-P0BASELINE.md) <!-- item:open/D-P0BASELINE -->
+- [x] **THE SWAP MATRIX'S REFERENCE TRANSCRIPTS (D-P0BASELINE).** -> [D-P0BASELINE](todo/done/D-P0BASELINE.md) <!-- item:done/D-P0BASELINE -->
 - [ ] **NINE RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).** -> [D-M3CBIOS](todo/open/D-M3CBIOS.md) <!-- item:open/D-M3CBIOS -->
 - [ ] **MSX-DOS MOVES DOWN WHEN THE DISK ROM'S RAM STARTS LOWER; OURS NOW MOVES TOO (D-M4RELOC).** -> [D-M4RELOC](todo/open/D-M4RELOC.md) <!-- item:open/D-M4RELOC -->
 

@@ -5,13 +5,37 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `PAUSE` and `REM`
 
-> **Spec:** DRAFT 1 (2026-12-03). CF-3300, COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out),
-> [cmd_batch_20261203.out](../../scratchpad/cmd_batch_20261203.out)).
+`PAUSE` waits for a key, so a batch file can stop until the user is ready. `REM` does nothing: it is a comment line
+in a batch file. Both take any text after the command name, which is not printed.
 
-## Specification
+## Usage
+
+`PAUSE [<comment>]`, `REM [<comment>]`
+
+```
+A>PAUSE look here
+Strike a key when ready x
+A>REM anything at all
+A>
+```
+
+(the `x` is the key pressed, echoed) `[M]`
+
+## What happens
 
 | case | what happens | |
 | --- | --- | --- |
-| `PAUSE look here` | "Strike a key when ready" (the comment is not printed again); any key continues | `[M]` |
-| Ctrl-C at that prompt (in a batch file) | `^C`, then "Terminate batch file (Y/N)?"; `Y` ends the batch, `N` goes on with the next line ([batch.md](batch.md)) | `[M]` |
+| `PAUSE look here` | "Strike a key when ready" (the comment is not printed again); any key continues, and is echoed | `[M]` |
+| Ctrl-C at that prompt (in a batch file) | `^C`, then "Terminate batch file (Y/N)?"; `Y` ends the batch, `N` goes on with the next line ([batch.md](batch.md); the `N` case landed on the VG-8020 + HBD-F1 and the NMS 8250, the CF-3300 run's Ctrl-C came too early) | `[M]` |
 | `REM anything` | nothing | `[M]` |
+
+## Open
+
+- `PAUSE` typed at the prompt (outside a batch file), answered with Ctrl-C `[A]`.
+
+---
+
+Measured on: the National CF-3300, whose screens this page quotes, with Microsoft's MSX-DOS 1.03 / COMMAND.COM 1.08
+([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out),
+[cmd_batch_20261203.out](../../scratchpad/cmd_batch_20261203.out)); both runs also cover the Philips VG-8020 + HBD-F1
+and NMS 8250.

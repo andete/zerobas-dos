@@ -5,8 +5,26 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # zerobas-dos — spec plan
 
-How the behaviour of `MSXDOS.SYS` and `COMMAND.COM` is specified before any code is written: what is specified,
-against which references, to what exactness, and which measurements size the job. Rulings are Joost's, 2026-12-02.
+How the behaviour of `MSXDOS.SYS` and `COMMAND.COM` was to be specified before any code was written: what is
+specified, against which references, to what exactness, and which measurements size the job. Rulings are Joost's,
+2026-12-02 and later (dated); they still bind.
+
+## How this turned out (2026-12-16)
+
+The plan below is kept as it was written; two parts of it were replaced as the work went.
+
+- **The acceptance bar is the recorded-answer comparator**, not pages that go FINAL with rules files. Scripted
+  sessions were run under Microsoft's MSXDOS.SYS and COMMAND.COM on the reference machines and their answers recorded
+  ([tests/recorded/](../tests/recorded/)); our files are judged against those answers by
+  [compare_recorded.py](../tools/compare_recorded.py), by the exactness levels of the rulings below ([dev-workflow.md](dev-workflow.md),
+  "Test strategy", adopted 2026-12-13). No `*_rules.py` file was written. The pages in [command/](command/README.md) and
+  [interface/](interface/README.md) are reference descriptions of Microsoft's behaviour, each sentence with its
+  evidence tag; the interface pages had three review passes ([spec-completeness.md](spec-completeness.md)), none of
+  them taken to FINAL.
+- **The code did not wait for every open point.** The build started on 2026-12-14 (M0), when the completeness map's
+  rows were measured; the `[A]` points left on the pages were measured as each milestone met them. M1, M2 and M3 are
+  done, M4 (the corpus differential test) has had its first runs ([build-design.md](build-design.md) section 5,
+  [README.md](../README.md)).
 
 ## Purpose and scope
 
@@ -16,7 +34,8 @@ COMMAND 1.08. With zerobas's disk ROM, that gives a bootable MSX-DOS 1 disk with
 - **Clean room:** see [README.md](../README.md), [allowed-sources.md](allowed-sources.md) and
   [clean-room-audit.md](clean-room-audit.md).
 - **Generations:** MSX1 and MSX2, both running MSX-DOS 1.
-- **References:** National CF-3300 (primary), Philips VG-8020 + NMS 1200, and openMSX's MSX2 machines. The disk ROM is
+- **References:** National CF-3300 (primary), Philips VG-8020 + HBD-F1, Philips NMS 8250 and NMS 8255 (MSX2); the
+  VG-8020 + NMS 1200 was the first second MSX1 reference, until openMSX's extension bug for it was found (rule 6). The disk ROM is
   a separate axis: the reference's own ROM, and zerobas's ([pins/zerobas.pin](../pins/zerobas.pin)).
 
 ## The five contracts
@@ -41,7 +60,7 @@ contract C.
 | | Contract | Between | What gets specified |
 | --- | --- | --- | --- |
 | A | Boot-in | boot sector + disk ROM → MSXDOS.SYS | load address, entry registers, the work area it may rely on, size limit. Microsoft's boot sector and zerobas FORMAT's must both load it. |
-| B | ROM surface | MSXDOS.SYS → disk ROM | which ROM entries it calls, with their register contracts. Open until Phase 0. |
+| B | ROM surface | MSXDOS.SYS → disk ROM | which ROM entries it calls, with their register contracts. Open until Phase 0; decided 2026-12-03 (rulings below). |
 | C | Program environment | MSXDOS.SYS → any .COM | `$0005` for every function; page 0 (`$0000`, `$0005`/`$0006`, slot routines `$000C`–`$0024`, `$0030`, `$0038`, FCBs at `$005C`/`$006C`, `$0080`); registers and memory at entry; warm boot; ^C / ^S / ^P; `$0A` line editing; the `$F368` table |
 | D | Shell loading | MSXDOS.SYS ↔ COMMAND.COM | loading and reloading COMMAND.COM, the "insert DOS disk" path, the cold/warm flag (`$F340`), what triggers AUTOEXEC.BAT |
 | E | User | COMMAND.COM → user | each internal command, parsing, batch files and `%1`–`%9`, AUTOEXEC.BAT, wildcards, the prompt, errors and the keys they accept |
@@ -74,7 +93,7 @@ be presentation.
 | Generations | MSX1 and MSX2. |
 | Corpus scan | May record where a third-party .COM program jumps outside its TPA, and which kernel-RAM addresses it touches. It records addresses only, never values (zerobas's game-internal-addresses precedent). |
 | Programs that peek into the kernel | Decided per address, once the corpus scan shows whether any exist. **Criteria (2026-12-03):** an address or behaviour a program relies on is honoured only when (1) the program depends on it -- its behaviour changes when the cell does not match, not a read in passing; (2) it holds on every reference machine (CF-3300, VG-8020 + HBD-F1, NMS 8250): a program that works only on some relied on one machine's accident, and gets no more than the references give it; (3) honouring it fits the budget (the kernel within Microsoft's size, `$0006` not lower) and constrains nothing else. A case failing any test is documented as not supported, with the reason and the evidence -- never patched in quietly. |
-| When the code may start (2026-12-03) | Once the completeness map ([spec-completeness.md](spec-completeness.md)) has no open row except those Joost deferred. Dependencies nobody can name in advance are left to the corpus differential test: real programs run under our MSXDOS.SYS / COMMAND.COM and under Microsoft's, their outcomes (screen, files written) compared; every divergence becomes a measured row and a page update, judged by the criteria above. D-P0CORPUS turns into that standing test once there is an MSXDOS.SYS of ours to run. |
+| When the code may start (2026-12-03) | Once the completeness map ([spec-completeness.md](spec-completeness.md)) has no open row except those Joost deferred. Dependencies nobody can name in advance are left to the corpus differential test: real programs run under our MSXDOS.SYS / COMMAND.COM and under Microsoft's, their outcomes (screen, files written) compared; every divergence becomes a measured row and a page update, judged by the criteria above. D-P0CORPUS turns into that standing test once there is an MSXDOS.SYS of ours to run. **What happened:** the code started on 2026-12-14 with the map's rows measured and the pages' `[A]` points still open; the corpus test is milestone M4 (How this turned out, above). |
 | Contract B | **Decided 2026-12-03: the de-facto disk-ROM entries Microsoft's MSXDOS.SYS itself calls** (`$4030`, `$50A9`, `$4462`, `$5604`, `$47B2`, `$402D`, `$5454`, plus DSKIO / DSKCHG), taken from our own trace on three vendors' ROMs ([phase0-surface.md](phase0-surface.md)), each entry's contract measured black-box by calling it. Why: mixing ROMs, MSXDOS.SYS and COMMAND.COM needs exactly what every ROM that runs Microsoft's MSXDOS.SYS provides; the published-only route ([phase0-f37d.md](phase0-f37d.md)) fails on the CF-3300. zerobas's spec is not the source; zerobas's ROM is one more ROM in the matrix. |
 | Transplanting state between emulated machines (2026-12-03) | Allowed: a probe may copy bytes between two machines inside one openMSX process, even bytes Microsoft's or a ROM's code wrote, as long as they never leave the emulator (no file, no output). Only addresses and outcomes are recorded. |
 | Transplanting code areas (2026-12-03) | Allowed: the same diff / transplant may include code areas (hooks, the inter-slot routines in RAM, Microsoft's resident kernel), so a machine may end up running Microsoft's code; the bytes still never leave the emulator. |
@@ -92,7 +111,9 @@ be presentation.
 ## Acceptance backbone: the swap matrix
 
 Each of the three parts can be swapped on its own, so every contract gets tested from both sides. On one machine that
-gives 8 configurations; the NMS 1200 and the MSX2 machines repeat the set.
+gives 8 configurations; the other reference machines repeat the set. As run (M1-M3): the reference rows on the four
+reference machines; the zerobas rows on C-BIOS 0.34's disk machine, which carries zerobas's disk ROM (Microsoft's pair
+recorded there, ours replayed in CI: [dev-workflow.md](dev-workflow.md), "The C-BIOS answers").
 
 | MSXDOS.SYS | COMMAND.COM | Disk ROM | What it shows |
 | --- | --- | --- | --- |
@@ -110,8 +131,10 @@ bug is in. Corpus programs also run in the "ours / ours" rows, scored against "M
 
 ## How the spec pages work
 
-[spec-method.md](spec-method.md) carries over. Each page is the user documentation and the specification at once,
-and every rule it states is checked by code against measured cases.
+The plan, as written: [spec-method.md](spec-method.md) carries over. Each page is the user documentation and the
+specification at once, and every rule it states is checked by code against measured cases. (As it turned out: the
+pages and their evidence tags, the message catalogue and the reviews happened; the rules files and the FINAL gate did
+not -- the recorded answers and the comparator took their place, How this turned out, above.)
 
 - **Pages.** One concept page each for contracts A to D (C may split by area: page 0, console, warm boot). One page
   per internal command for E, plus concept pages for parsing, batch files and errors.
@@ -130,8 +153,9 @@ and every rule it states is checked by code against measured cases.
 
 ## Clean-room hazards
 
-In zerobas the reference code lived in ROM, which probes never captured; here it lives in RAM. The resident kernel
-sits at `$D606`–`$DD0E` on the CF-3300, COMMAND.COM sits in the TPA, and both are on every disk image.
+In zerobas the reference code lived in ROM, which probes never captured; here it lives in RAM. Microsoft's resident
+kernel sits at `$D606`–`$DC7F` on the CF-3300 (`$067A` bytes; the disk ROM's RAM starts at `$DD0E`), lower by whole
+pages when the disk ROM needs more RAM; COMMAND.COM sits in the TPA, and both are on every disk image.
 
 - **Masking in the probe library.** Captures replace the kernel range and COMMAND.COM's image with a hash. The library
   enforces this, so it does not depend on discipline: [capture.tcl](../probes/lib/capture.tcl) returns only cells a
@@ -142,17 +166,21 @@ sits at `$D606`–`$DD0E` on the CF-3300, COMMAND.COM sits in the TPA, and both 
   `callseq` and game catalogue do. We never record a PC inside reference code, and never print decoded instructions
   there.
 - **The ROM contract already mapped.** zerobas's `disk/docs/spec-diskrom-kernel.md` records reference caller PCs and
-  call chains through the ROM (§1.3). If contract B builds on that surface, a provenance check comes first.
+  call chains through the ROM (§1.3). If contract B builds on that surface, a provenance check comes first. (It does
+  not: contract B was measured on our own, and the check, D-KABIPROV, was closed as not needed.)
 
 ## Phase 0: measurements that size the job
 
-No code until these four results are in. Together they turn "how big is this" into a count of contract items, each
-tagged `[P]` or `[A]`.
+The plan was: no code until these four results are in. Together they turn "how big is this" into a count of
+contract items, each tagged `[P]` or `[A]`. What came of each: 1 and 2 are done ([phase0-f37d.md](phase0-f37d.md),
+[phase0-surface.md](phase0-surface.md)); 3 became the corpus differential test, M4 (D-P0CORPUS); 4 became the
+recorded answers ([tests/recorded/](../tests/recorded/), D-P0BASELINE).
 
 1. **The ROM's own `$F37D` (decides contract B).** Under DOS, `$F37D` may point into Microsoft's RAM kernel, so
    zerobas's "answers the same as `$0005`" may be measuring MSXDOS.SYS. Instead: boot a data disk into BASIC (no
    MSXDOS.SYS loaded) and call the ROM's `$F37D` for every function, including `$0A` line input and console I/O with
-   RAM in pages 0 and 1. On the CF-3300, the NMS 1200, zerobas's ROM and an MSX2 DOS 1 ROM.
+   RAM in pages 0 and 1. On the CF-3300, the NMS 1200 (then the planned second MSX1 reference), zerobas's ROM and an
+   MSX2 DOS 1 ROM.
 2. **Surface inventory.** Every cell and entry in contracts A to D: page 0, the `$F368` table, entry registers,
    warm-boot paths, how COMMAND.COM is loaded and reloaded, the cold/warm flag. Each marked `[P]` or `[A]`.
 3. **Corpus dependency scan.** The disk corpus on Microsoft's files, watching jumps and memory accesses from TPA code
@@ -164,12 +192,23 @@ Then Joost gets the job size: contract items per page, programs needing kernel i
 
 ## Order of work
 
+As planned:
+
 1. Scaffold the repo, and add RAM masking to the probe library before any capture (both done 2026-12-03).
 2. Phase 0, measurements 1 to 4.
 3. Size report to Joost, with contract B decided on the `$F37D` evidence.
 4. Spec pages and rules for A, C and D (MSXDOS.SYS), reviewed until FINAL. Then build.
 5. Spec pages for E (COMMAND.COM), one internal command at a time, with the message catalogue. Then build.
 
-Still open for Joost: contract B (after measurement 1); which kernel-peeking addresses to support (after the scan);
-whether the NMS 1200 and MSX2 rows join the swap matrix from the start; the provenance check on zerobas's kernel ABI
-spec before contract B relies on it.
+As done: steps 1 to 3 as planned (contract B decided 2026-12-03). The interface pages (A to D) and the command pages
+(E) were written from measurements and the interface pages reviewed three times; the build then went by milestones
+-- M1 our MSXDOS.SYS, M2 our COMMAND.COM, M3 both ours, M4 the corpus -- each slice scored by the comparator against
+the recorded answers ([build-design.md](build-design.md) section 5).
+
+The points this plan left open for Joost, and how each was settled:
+- contract B: decided 2026-12-03, on the de-facto entries (rulings above);
+- which kernel-peeking addresses to support: the criteria were ruled 2026-12-03; the jump table at `$D606` is kept,
+  `$D700`-`$D702` wait for the corpus test ([build-design.md](build-design.md) section 7a, D-P0CORPUS);
+- the NMS 1200 and MSX2 rows in the swap matrix: the MSX2 machines (NMS 8250, NMS 8255) are references from the
+  start; the NMS 1200 was dropped for openMSX's extension bug, the VG-8020 + HBD-F1 taking its place;
+- the provenance check on zerobas's kernel ABI spec: not needed, as contract B does not rely on it (D-KABIPROV).

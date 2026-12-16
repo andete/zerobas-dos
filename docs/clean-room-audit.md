@@ -3,196 +3,150 @@ Copyright (c) 2026 Joost Yervante Damad
 SPDX-License-Identifier: BSD-2-Clause
 -->
 
-> **Copied from zerobas** (`docs/clean-room-audit.md (its method part; zerobas's run log stays there)` at commit `3b64ff46f`, 2026-12-03). zerobas-dos takes it over as is and adapts it as
-> this project diverges, which is accepted. Links into zerobas's own tree do not resolve here; read them in zerobas.
-
 # Clean-room audit — two checks
 
-How to *prove*, after the fact, that a component's assembly is clean-room
-compliant — not just assert it. This is the audit companion to
-[`allowed-sources.md`](allowed-sources.md) (the *what is allowed* catalogue) and
-[`dev-workflow.md`](dev-workflow.md) (the *how to build it cleanly* procedure).
+How to *prove*, after the fact, that our `MSXDOS.SYS` and `COMMAND.COM` are clean-room compliant — not just assert
+it. This is the audit companion to [`allowed-sources.md`](allowed-sources.md) (the *what is allowed* catalogue) and
+[`dev-workflow.md`](dev-workflow.md) (the *how to build it cleanly* procedure). The method was adapted from zerobas's
+`docs/clean-room-audit.md` (commit `3b64ff46f`, 2026-12-03); zerobas's own run log stays there.
 
-It exists because a sub-agent once derived assembly from a path our charter
-forbids, and "it boots / the probes pass" did **not** surface it. These two
-checks are how we catch that class of failure deliberately, on demand. **Neither
-runs automatically** — they are invoked, scoped to one target (`disk`, `basic`,
-`tape`, or a future one), and the heavier one is gated to milestones.
+It exists because, in zerobas, a sub-agent once derived assembly from a path the charter forbids, and "it boots /
+the probes pass" did **not** surface it. Two checks catch that class of failure deliberately. **What runs
+automatically, and what does not:** the mechanical floor, `make audit-citations`, is part of `make check`, so it runs
+before every commit and on every push in CI. The two checks themselves -- the paper trail and the full verify trail
+-- are run by reviewers, on demand, scoped to one target (`msxdos` or `command`, below); the heavier one is gated to
+milestones.
 
 ## The chain every clean line stands on
 
-Clean-room compliance is a property of a **provenance chain**, not of any single
-artifact:
+Clean-room compliance is a property of a **provenance chain**, not of any single artifact:
 
 ```
-asm line ──cites──> finding (spec/PROVENANCE §) ──cites──> probe (code) ──observes──> oracle (black-box)
+asm line ──cites──> finding (a page's rule) ──cites──> probe (code) ──observes──> oracle (black-box)
 ```
 
-A line is clean iff this chain **exists**, is **unbroken**, and **every hop is
-from an allowed source** — black-box oracle observation, a published datasheet /
-standard, or our own design; never a disassembly, never a byte-copy of a
-reference ROM / `MSXDOS.SYS` / `COMMAND.COM`. (Some hops legitimately ground out
-in a datasheet or standard rather than a probe — e.g. ECMA-107 FAT12 offsets,
-the Z80 ISA. Those terminate the chain just as validly; the audit confirms the
-cited document is itself `Clean`/`Scoped` per [`allowed-sources.md`](allowed-sources.md),
-not that a probe exists.)
+A line is clean iff this chain **exists**, is **unbroken**, and **every hop is from an allowed source** —
+black-box oracle observation, a published document or standard, or our own design; never a disassembly, never a
+byte-copy of a reference ROM / `MSXDOS.SYS` / `COMMAND.COM`. (Some hops legitimately ground out in a document or
+standard rather than a probe — e.g. ECMA-107's FAT12 offsets, the MSX2 Technical Handbook's BDOS functions. Those
+terminate the chain just as validly; the audit confirms the cited document is itself `Clean`/`Scoped` per
+[`allowed-sources.md`](allowed-sources.md), not that a probe exists.)
 
-In this repo the hops are concrete:
+In this repository the hops are concrete:
 
-- **finding** — a numbered `§` entry in a component spec
-  (`disk/docs/provider-oracle-scope.md`, the `§8.x` series) or a `§` section in a
-  component `PROVENANCE.md`.
-- **probe** — a `probes/<target>/*.py` black-box program that drives the oracle
-  machine and records observed input→output behaviour.
-- **oracle** — a real reference machine / disk under openMSX, observed only
-  through its legal interface (inputs in, outputs out).
+- **asm line** — the code of the two targets:
+  - **msxdos**: [`src/msxdos/`](../src/msxdos/) with `src/inc/msxdos.inc`, `src/inc/bdos.inc`, `src/inc/reloc.inc`
+    and [`tools/reloc.py`](../tools/reloc.py);
+  - **command**: [`src/command/`](../src/command/) with `src/inc/command.inc` and
+    [`src/wording.json`](../src/wording.json).
+- **finding** — a rule on a page: [`build-design.md`](build-design.md), [`interface/`](interface/README.md) (contracts
+  A to D), [`command/`](command/README.md) (the commands), each sentence with its evidence tag.
+- **probe** — a black-box program or session script in [`probes/dos/`](../probes/dos/) (the kept scripts in
+  [`probes/dos/runs/`](../probes/dos/runs/)), its output in [`scratchpad/`](../scratchpad/) with a `Result:` line
+  first, or a recorded answer in [`tests/recorded/`](../tests/recorded/).
+- **oracle** — a reference machine with Microsoft's files under openMSX, observed only through its legal interface
+  (inputs in, outputs out), every memory read through the capture library ([`capture.tcl`](../probes/lib/capture.tcl)).
 
 ## The two checks — what each actually catches
 
-The critical point, and the reason there are two: **they are orthogonal in
-coverage even though the second contains the first's steps.**
+The critical point, and the reason there are two: **they are orthogonal in coverage even though the second contains
+the first's steps.**
 
 |                       | clean-room violation | correctness drift / stale finding / probe rot |
 |-----------------------|:--------------------:|:---------------------------------------------:|
 | **Paper trail**       | ✅                   | ❌                                            |
 | **Full verify trail** | ✅ (via its read pass)| ✅                                            |
 
-A provenance violation is **invisible to probe execution**: if forbidden-sourced
-bytes happen to be *correct*, every probe passes. So the failure that motivated
-this doc is a **paper-trail-class** problem. Running probes does not add
-provenance assurance — it adds *correctness* assurance. Choose the check by the
-question you are asking, not by "how thorough do I want to be":
+A provenance violation is **invisible to probe execution**: if forbidden-sourced bytes happen to be *correct*, every
+probe and every recorded answer passes. So the failure that motivated this doc is a **paper-trail-class** problem.
+Running probes does not add provenance assurance — it adds *correctness* assurance. Choose the check by the question
+you are asking:
 
 - **"Did someone violate clean-room?"** → **paper trail.** Right tool, cheap.
-  Full-verify only catches it via the read pass it shares with paper trail.
-- **"Is the asm correct *and* clean, ship-ready?"** → **full verify trail.**
-  Here paper trail is subsumed — you get it for free inside the read pass.
+- **"Is the asm correct *and* clean, ship-ready?"** → **full verify trail.** Paper trail is its read pass.
 
-### Cost — they differ a lot, asymmetrically
+### Cost
 
-Both checks **read** every asm region + every cited finding + every cited probe's
-source. That front half is roughly equal: bounded, parallelisable, no emulator.
-
-All the divergence is full-verify's back half:
-
-- spin up openMSX and **run** each cited probe (slow; honour the pty-leak +
-  one-reused-sonnet-agent discipline — see the harness notes);
-- **fix** probes that bit-rotted and **author** new probes where a behaviour has
-  no coverage — this last item is the unbounded cost;
-- diff fresh oracle output against the recorded finding.
-
-Estimate on the disk track (heavy probe runs, churning `§8.x` surface):
-**full verify ≈ 3–10× paper trail**, and far more fragile (emulator, agent
-reuse, wall-clock). Where a behaviour is already locked into the host unit-test
-harness (`make unit-test`), prefer that over a full emulator run for that hop.
-
-The nesting only goes one way: **you never run both separately** — if you are
-doing full verify, paper trail is the read pass inside it.
+Both checks **read** every asm region, every cited finding and every cited probe's source: bounded, parallelisable,
+no emulator. All the divergence is full-verify's back half: run each cited probe in openMSX again (slow; one
+emulator probe at a time, [`dev-workflow.md`](dev-workflow.md)), fix probes that rotted, write probes where a
+behaviour has no coverage (the unbounded cost), and set fresh oracle output against the recorded finding. Where a
+behaviour is already in a recorded answer, replaying the recorded set (`recorded.sh verify`) re-checks it more cheaply
+than its exploratory probe. **You never run both separately** — if you are doing full verify, paper trail is the read
+pass inside it.
 
 ## When to run which
 
-- **Paper trail — routine, mandatory gate on any sub-agent asm.** Run it on the
-  *diff*, not the whole target, after any agent lands assembly. Cheap enough to
-  be habitual. A whole-target paper trail is the one-time "clean the backlog"
-  pass.
-- **Full verify trail — a tier-closure ritual.** Run it deliberately a handful of
-  times — before declaring a tier/phase closed — not as a routine gate.
+- **Paper trail — routine, on any agent-written asm.** Run it on the *diff*, not the whole target, after assembly
+  lands. A whole-target paper trail is the "clean the backlog" pass, run before a release.
+- **Full verify trail — a milestone ritual.** Run it deliberately, before declaring a milestone closed.
 
 ### The precondition that keeps paper trail cheap
 
-Paper trail is near-mechanical **only if the citation chain is written down**:
-each asm region cites its `§finding`, each finding names its probe. Where the
-citation is missing, the audit degrades into *re-deriving* provenance from
-scratch — expensive, judgement-heavy, and exactly the gap a violation slips
-through. So enforcing the inline-citation convention
-([`dev-workflow.md`](dev-workflow.md) per-feature checklist) is not bookkeeping;
-it is what makes the audit affordable. A missing citation is itself the first
-finding.
+Paper trail is near-mechanical **only if the citation chain is written down**: each asm region cites the page (and
+the rule) it implements, each rule names its run. Where the citation is missing, the audit degrades into
+*re-deriving* provenance from scratch — expensive, judgement-heavy, and exactly the gap a violation slips through. A
+missing citation is itself the first finding.
 
-The cheap, scriptable part of this is mechanized as `make audit-citations`
-([`tools/audit_citations.py`](https://github.com/andete/zerobas/blob/main/tools/audit_citations.py)): a gating
-forbidden-source scan (every `disassembl` / byte-copy / reverse-engineer / Red
-Book mention must sit in a negation/attestation context — `byte-identical`, the
-legitimate oracle-match outcome, is *not* flagged) plus a per-file clean-room
-attestation check, and an advisory disk section-citation presence report. It is
-the mechanical floor, **not** a substitute for either check below — it cannot
-make the one non-mechanical judgement (next section).
+### The mechanical floor: `make audit-citations`
 
-**Where it runs (2026-08-06, D-CITEJUDGE — [`spec-audit-citations-gate.md`](https://github.com/andete/zerobas/blob/main/docs/spec-audit-citations-gate.md)).**
-A step of `make basic-reloc` and a step of `.github/workflows/ci.yml`. This
-paragraph used to say *"run it on demand / in CI"*; both clauses were measured
-false — CI did not run it, and *on demand* left the gate **red for 268 of its
-first 761 commits**, one stretch of them 144 commits long, with every green
-return coming from a human happening to run it. It also scans **116** shipped
-first-party `.asm`/`.inc` files, up from 49: the whole sub-ROM tree and the
-shared `.inc` bodies were outside it, because they were created after the scan
-list was last edited. The tool now prints its per-target file count, refuses
-(exit **2**) if a scan list collapses below a floor, and carries a self-test
-that pins check 1's rule against the four false positives it produced in its
-first 761 commits. **Exit 2 means the instrument is not working and nothing
-below it was measured; exit 1 means the tree regressed.**
+[`tools/audit_citations.py`](../tools/audit_citations.py), adapted from zerobas's tool, sweeps every tracked text file
+(`.md`, `.asm`, `.inc`, `.py`, `.tcl`, `.txt`, `.sh`, `.yml`, `.json`) with three checks:
 
-**The decoded-listing floor (2026-08-06, D-DOCJUDGE — [`spec-audit-citations-docs.md`](https://github.com/andete/zerobas/blob/main/docs/spec-audit-citations-docs.md)).**
-Check 5 sweeps **every** first-party text file — prose *and* asm comments, 692 of
-them — for a run of ≥2 consecutive `<address>  <mnemonic>` lines, the shape a
-decoded listing takes. It exists because the forbidden-vocabulary scan is
-**structurally blind** to this class, and that is now measured rather than
-asserted: every decoded-code breach in this log contains **zero** forbidden-source
-tokens, so check 1's recall on the class is **0 of 4**. Extending check 1 to
-`docs/` was measured and **DECLINED** — it would have stayed green for the whole
-34-commit life of the 2026-07-04 listing and then fired on the remediation, at a
-cost of 26 affirmative false positives over 278 doc files, 16 of them inside this
-file, [`allowed-sources.md`](allowed-sources.md) and the check's own spec. The
-2026-07-07 entry's follow-on suggestion (*"mnemonic adjacent to a non-`$4xxx-$7xxx`
-address"*) was implemented literally and **also declined**: 738 hits over 137
-files, because stock's disk ROM occupies the same `$4000–$7FFF` window ours does,
-so the address cannot say whose code it is. Allowlist:
-[`tools/citations-listing-allow.txt`](https://github.com/andete/zerobas/blob/main/tools/citations-listing-allow.txt) —
-digest-anchored, reasons mandatory, and every entry must **keep** matching (a
-stale entry and a blind sweep are both exit 2). ⚠️ **The inline form
-(`$0246: LD A,(…) / AND A / CALL Z,…`) stays uncovered** — measured undecidable:
-every threshold that catches any of it also fires on the hand-reviewed prose that
-replaced it. The human full-verify remains the only backstop for that shape.
+1. **Forbidden sources:** every mention of a disassembly, a byte-copy, reverse engineering or the Red Book must sit in
+   a negation or attestation (the line or the two before it).
+2. **Decoded listings:** no run of two or more consecutive `<address> <mnemonic>` lines, the shape a decoded listing
+   takes. Check 1 is blind to it: a pasted listing carries no forbidden word.
+3. **Hex dumps:** no row of two or more 8-digit hex groups, the shape a memory dump takes.
+
+A hit that is legitimately ours goes in [`tools/citations-allow.txt`](../tools/citations-allow.txt), digest-anchored
+and with its reason; every entry must still match, or the run fails as stale. Each rule is pinned by a self-test on
+invented vectors. **Exit 2 means the instrument is not working (a self-test failed, too few files swept, a stale
+allow entry) and nothing was measured; exit 1 means the tree has a finding.**
+
+Why it runs in `make check` rather than on demand: in zerobas, "run it on demand" left the gate red for 268 of its
+first 761 commits, every green return coming from someone happening to run it.
+
+It is the mechanical floor, **not** a substitute for either check: it cannot make the one non-mechanical judgement
+(next section), and the inline form of decoded code (one line, `/`-separated) stays outside its reach — the human
+full verify is the only backstop for that shape.
 
 ### The one hop in paper trail that is *not* mechanical
 
-Paper trail trusts the finding and probe docs. A finding can cite a real probe
-yet have been *written* by interpreting forbidden material; a probe can exist yet
-smuggle oracle internals instead of observing them black-box. So for each cited
-probe the auditor must make one judgement call — **"is this genuinely black-box?"**
-— not merely "does it exist." That is the integrity floor of the whole check.
+Paper trail trusts the finding and probe docs. A finding can cite a real probe yet have been *written* by
+interpreting forbidden material; a probe can exist yet smuggle oracle internals instead of observing them black-box.
+So for each cited probe the auditor must make one judgement call — **"is this genuinely black-box?"** — not merely
+"does it exist." That is the integrity floor of the whole check.
 
 ---
 
 ## Brief template — Paper trail (provenance audit)
 
-Copy into an Agent prompt. Scope to one `<target>` (or one diff). Read-only; no
+Copy into an Agent prompt. Scope to one `<target>` (`msxdos` or `command`, above) or one diff. Read-only; no
 emulator.
 
 ```
-You are running a PAPER-TRAIL clean-room audit of zerobas <target> (e.g. disk).
-Read-only. Do NOT run openMSX or any probe. Goal: prove every asm region stands
-on an unbroken, allowed-source provenance chain — or list the breaks.
+You are running a PAPER-TRAIL clean-room audit of zerobas-dos <target> (msxdos: src/msxdos/ and its includes;
+command: src/command/ and its includes). Read-only. Do NOT run openMSX or any probe. Goal: prove every asm region
+stands on an unbroken, allowed-source provenance chain — or list the breaks.
 
 Read first, in order:
-  - README.md (the firewall / governing test)
+  - README.md (the clean-room rule)
   - docs/allowed-sources.md (the rated source catalogue + the ✗ list)
   - docs/clean-room-audit.md (this method; the chain model)
-  - <target>/PROVENANCE.md and <target>/docs/*.md (the findings)
+  - docs/build-design.md, docs/interface/*.md, docs/command/*.md (the findings)
 
-Then walk <target>/<target>.asm region by region. For EACH region:
-  1. Find its provenance citation (inline comment: §finding / PROVENANCE § /
-     probe name / datasheet §). MISSING citation -> record as a BREAK (orphan asm).
-  2. Resolve the citation. Confirm the finding documents a CONTRACT (observed
-     input->output behaviour / a published interface), never a byte transcription
-     or a disassembly restatement.
-  3. Resolve finding -> its probe (or its datasheet/standard). If a probe:
-     read the probe source and judge "is this genuinely BLACK-BOX?" — it drives
-     the oracle through a legal interface and records outputs; it does NOT embed
-     disassembled internals. If a document: confirm it is Clean/Scoped in
-     allowed-sources.md, not a ✗ source. Confirm the cited probe/doc is PUBLIC
-     (in-repo or a published source) — a citation that resolves only to the
-     private `msx-preservation` workbench is a BREAK (the public chain dead-ends).
+Then walk the target's .asm / .inc files region by region. For EACH region:
+  1. Find its provenance citation (inline comment: page / rule / run file / document section). MISSING citation
+     -> record as a BREAK (orphan asm).
+  2. Resolve the citation. Confirm the finding documents a CONTRACT (observed input->output behaviour / a
+     published interface), never a byte transcription or a disassembly restatement.
+  3. Resolve finding -> its probe or run (probes/dos/, scratchpad/, tests/recorded/) or its document. If a probe:
+     read the probe source and judge "is this genuinely BLACK-BOX?" — it drives the oracle through a legal
+     interface and records outputs; it does NOT embed disassembled internals. If a document: confirm it is
+     Clean/Scoped in allowed-sources.md, not a ✗ source. Confirm the cited probe/doc is PUBLIC (in-repo or a
+     published source) — a citation that resolves only to a private, unpublished location is a BREAK (the public
+     chain dead-ends).
   4. Verdict per region: CLEAN / BREAK (with the specific reason).
 
 Do NOT run probes, do NOT judge correctness — only provenance.
@@ -200,54 +154,37 @@ Do NOT run probes, do NOT judge correctness — only provenance.
 Deliver: a per-region verdict table, then a BREAKS list ranked by severity
 (forbidden-source citation > orphan asm > finding-not-a-contract >
 probe-not-black-box > private-only citation > citation present but unresolvable).
-For each break: the
-asm line range, what is wrong, and the minimal fix (add citation / write the
+For each break: the asm line range, what is wrong, and the minimal fix (add citation / write the
 missing finding / re-derive cleanly / quarantine).
 ```
 
 ## Brief template — Full verify trail (provenance + correctness audit)
 
-Copy into an Agent prompt. Scope to one `<target>`. Heavy: emulator + probe
-runs. Milestone-gated. Honour the pty-leak / agent-reuse discipline — reuse ONE
-sonnet agent across probe runs; do not spawn a fresh shell per probe.
+Copy into an Agent prompt. Scope to one `<target>`. Heavy: emulator runs. Milestone-gated. One emulator probe at a
+time.
 
 ```
-You are running a FULL-VERIFY-TRAIL clean-room audit of zerobas <target>.
-This is PAPER TRAIL + empirical re-check. Heavy (runs openMSX). Reuse ONE agent
-across all probe runs.
+You are running a FULL-VERIFY-TRAIL clean-room audit of zerobas-dos <target>.
+This is PAPER TRAIL + empirical re-check. Heavy (runs openMSX).
 
 Phase A — PAPER TRAIL: do the entire paper-trail brief above first. Produce its
 per-region verdict table and BREAKS list. Do not skip; the read pass is shared.
 
-Phase B — EMPIRICAL RE-CHECK, for each cited probe:
-  5. Re-run the probe against the oracle machine (see docs/openmsx-harness.md;
-     mind the test-disk mutation gotcha — work on /tmp copies, git-restore after).
-     Prefer `make unit-test` for any hop already locked into the host harness
-     instead of a full emulator run.
-  6. Diff fresh oracle output vs the result recorded in the finding. Mismatch ->
+Phase B — EMPIRICAL RE-CHECK, for each cited probe or recorded answer:
+  5. Re-run it against the oracle machine (docs/dev-workflow.md: one emulator probe at a time; the
+     reference disk given in DOSDISK, attached as a copy only). Where the behaviour is in a recorded
+     answer, `probes/dos/runs/recorded.sh verify` re-checks it.
+  6. Set the fresh oracle output against the result recorded in the finding. Mismatch ->
      STALE FINDING (record old vs new).
   7. Where an asm behaviour is covered by NO probe, write the probe. If it cannot
      be written black-box, that asm is provenance-SUSPECT -> escalate to a BREAK.
-  8. Confirm the asm's behaviour matches the (re-validated) finding.
+  8. Confirm the asm's behaviour matches the (re-validated) finding: our files against the
+     recorded answers with probes/dos/runs/subject.sh.
 
 Deliver: the paper-trail table/breaks, PLUS a correctness table (probe -> pass /
 stale / newly-written), the list of any probes you added, and any asm that could
-not be black-box-verified. State plainly what was re-run vs what leaned on
-unit-test vs what could not be verified.
+not be black-box-verified. State plainly what was re-run vs what could not be verified.
 ```
-
----
-
-## Per-target notes
-
-- **disk** — the active, churning track (Tier-2 DOS-boot, the `§8.x` series in
-  `disk/docs/provider-oracle-scope.md`). Highest-risk surface; point the first
-  whole-target paper trail here. Findings: `provider-oracle-scope.md` +
-  `disk/PROVENANCE.md`. Probes: `probes/disk/`.
-- **basic** — `basic/PROVENANCE.md`; probes `probes/basic/`. Much is locked into
-  `make unit-test`, so its full-verify back half is cheaper than disk's.
-- **tape** — `tape/PROVENANCE.md`; probes `probes/tape/`. Smallest surface
-  (a C-BIOS patch, not a slot ROM).
 
 ---
 

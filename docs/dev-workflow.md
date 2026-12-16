@@ -5,8 +5,8 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # zerobas-dos dev workflow
 
-The working rules, taken over from zerobas (its `docs/dev-workflow.md` holds their history). They will grow here as
-this project finds its own.
+The working rules. They were taken over from zerobas (its `docs/dev-workflow.md` holds their history) and have grown
+here since: the reference machines, the recorded answers and the comparator are this project's own.
 
 ## Every run
 
@@ -55,7 +55,7 @@ One file per item, as in zerobas: `todo/open/<id>.md`, a stub line in [TODO.md](
 | Role | openMSX machine |
 | --- | --- |
 | Primary MSX1 + its own disk ROM | `National_CF-3300` |
-| Second MSX1 disk reference | `Philips_VG_8020` with `-ext Philips_NMS_1200` |
+| Second MSX1 disk reference (the first plan) | `Philips_VG_8020` with `-ext Philips_NMS_1200`: replaced by the HBD-F1 machine below; openMSX's NMS 1200 extension had a bug (fixed upstream in 6f9fe7250, [phase0-f37d.md](phase0-f37d.md) rule 6) |
 | zerobas's disk ROM | machines of our own at the tag in [pins/zerobas.pin](../pins/zerobas.pin): `ZBDOS_<commit>` ([zb_machine.py](../probes/dos/zb_machine.py), zerobas's machine) and `CBDOS_v0_34` ([cbios_machine.py](../probes/dos/cbios_machine.py), C-BIOS's release disk machine, the same disk ROM); never zerobas's live `C-BIOS_MSX1_EU_REPACK_DISK`, which its builds rewrite |
 | MSX1 reference (Sony disk interface) | `Philips_VG_8020_HBDF1` (zerobas's machine file: the VG-8020 with a Sony HBD-F1) |
 | MSX2 reference | `Philips_NMS_8250` (one drive, a clock chip) |
@@ -92,7 +92,7 @@ have lasting value"):
 - **What earns a place.** A script tests behaviour that stays true -- a command's effect, the error class and the keys
   it takes, an edge case -- and waits on markers (`P:`, `U:`), never on time. Exploratory runs stay in
   `scratchpad/` as evidence; they are not tests.
-- **How our code will be compared.** Our files run as the subject, never replayed; the reference side comes from
+- **How our code is compared.** Our files run as the subject, never replayed; the reference side comes from
   the recorded answers, so no reference ROM and no Microsoft file is needed. [compare_recorded.py](../tools/compare_recorded.py)
   judges a subject's answer by the exactness levels of [spec-plan.md](spec-plan.md), not by equal screens: the disk
   afterwards exact (MSXDOS.SYS and COMMAND.COM excepted); per group of steps -- the snapshots (`K:` `W:` `D:` `B:`)
@@ -139,6 +139,9 @@ have lasting value"):
 These came from zerobas at commit `7a5c56c5` (tag `cbios-disk-rom-1`, the first pin) and are adapted as they are
 first used: `probes/lib/` (omsx_preflight, probe_tmp, probe_refcache), `probes/dos/` (the DOS session harness,
 `fat12_add`, the file-write probe), and `tools/` (gate_wt, todo_items, todo_inventory, check_todo_citations,
-spec_rules, spec_live, check_temp_root, make_dos_boot_disk, openmsx_paths, docs_tier). Until a tool is adapted it
-may still name zerobas paths, machines or modules that this repo does not have (`spec_live`, `gate_wt` and
-`probe_refcache` in particular).
+spec_rules, spec_live, check_temp_root, make_dos_boot_disk, openmsx_paths, docs_tier). In use here: omsx_preflight,
+probe_tmp, the session harness, `fat12_add`, todo_items, check_temp_root, openmsx_paths. Not used:
+`spec_rules` and `spec_live` (zerobas's executable page rules; here the recorded answers and the comparator took
+their place, [spec-method.md](spec-method.md)), and `gate_wt`, `docs_tier`, `probe_refcache`, `todo_inventory`,
+`check_todo_citations`, `make_dos_boot_disk`, which no make target or probe calls. Those still name zerobas paths, machines or modules
+that this repo does not have ([D-TOOLADAPT](../todo/open/D-TOOLADAPT.md)).

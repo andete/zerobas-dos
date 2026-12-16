@@ -3,18 +3,29 @@ Copyright (c) 2026 Joost Yervante Damad
 SPDX-License-Identifier: BSD-2-Clause
 -->
 
-# What has to be known before the code is written — the completeness map
+# What had to be known before the code was written — the completeness map
 
 Joost, 2026-12-03: "ideally we should have enough information to be able to write all the code just based on it,
-with minimal iteration." This page lists every behaviour MSXDOS.SYS and COMMAND.COM must have, with its state:
+with minimal iteration." This page lists every behaviour MSXDOS.SYS and COMMAND.COM must have, with its state.
+
+**How this turned out (2026-12-16).** The map did its job: every row below was measured, or deferred by Joost, before
+the build started on 2026-12-14; what stayed open sat in the pages' Open lists. Two parts of the plan were replaced. The acceptance bar is the recorded-answer
+comparator ([compare_recorded.py](../tools/compare_recorded.py) against Microsoft's answers recorded on the reference
+machines, [tests/recorded/](../tests/recorded/); [dev-workflow.md](dev-workflow.md), "Test strategy"), not spec pages
+with rules files taken to FINAL: the pages in [interface/](interface/README.md) and [command/](command/README.md) are
+reference descriptions of Microsoft's behaviour, and no rules file was written. And the `[A]` points left on those
+pages were measured as each milestone needed them, not before the code ([build-design.md](build-design.md) section 5).
+The rows' states below are as of the build's start, updated where a later run changed them.
+
+The states:
 
 - **P** published (MSX2 Technical Handbook, cited on the spec pages);
 - **M** measured, black-box, on the references (cited);
 - **open** not yet known well enough to code from: each names the probe that will close it.
 
-The work is done when no row says open; then each contract gets its spec page with rules files
-([spec-method.md](spec-method.md)) and the build follows. Reader pages: [interface/](interface/README.md) (A to D, DRAFT 1
-each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-surface.md) (A, C, D),
+The plan was: the work is done when no row says open; then each contract gets its spec page with rules files
+([spec-method.md](spec-method.md)) and the build follows. Reader pages: [interface/](interface/README.md) (A to D),
+[command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-surface.md) (A, C, D),
 [phase0-f37d.md](phase0-f37d.md) (B's background).
 
 ## MSXDOS.SYS
@@ -47,7 +58,7 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 | C2 | start: banner, date prompt, AUTOEXEC.BAT on a cold start only | P / M (sessions) | phase0-surface D |
 | C3 | the prompt `A>`, default drive, changing drive (`B:`) | M ([command-line.md](command/command-line.md)) | |
 | C4 | the command line: parsing, separators, upper-casing, `$005C` / `$006C` / `$0080` filled | M (25 lines, three machines) | phase0-surface C |
-| C5 | internal commands: BASIC COPY DATE DEL DIR FORMAT MODE PAUSE REM REN TIME TYPE VERIFY | M (three machines compared step by step: [docs/command/](command/README.md), DRAFT 2; machine differences are the date format, the screen width and the clock) / open: each page's open list (BASIC and FORMAT DRAFT 1) | session scripts `runs/cmd_*.txt` |
+| C5 | internal commands: BASIC COPY DATE DEL DIR FORMAT MODE PAUSE REM REN TIME TYPE VERIFY | M (the reference machines compared step by step: [docs/command/](command/README.md); machine differences are the date format, the screen width and the clock) / open: each page's open list | session scripts `runs/cmd_*.txt` |
 | C6 | external commands: search order, `.COM` vs `.BAT`, drive prefixes, "Bad command or file name" | M (prefixes, the error; a .COM before a .BAT of the same name) | session probe |
 | C7 | batch files: `%0`-`%9`, nesting (a batch calling a batch does not return), PAUSE, Ctrl-C during a batch | M (three machines: [batch.md](command/batch.md); nesting confirmed) | `runs/cmd_batch.txt`, `cmd_more.txt` |
 | C8 | template editing at the command line (the special keys) | M (every key of MSX2 TH tables 3.5-3.7, three machines: [command-line.md](command/command-line.md)) | `runs/cmd_edit.txt` |
@@ -60,12 +71,15 @@ each), [command/](command/README.md) (E); lab notes: [phase0-surface.md](phase0-
 
 | # | behaviour | state | where / how it closes |
 | --- | --- | --- | --- |
-| X1 | every row above on CF-3300, VG-8020 + HBD-F1, NMS 8250 (and the MSX2 set) | M (every measured row on the CF-3300, VG-8020 + HBD-F1 and NMS 8250; the recorded answers hold all three) | each probe runs on all three |
-| X2 | zerobas's ROM: boots our MSXDOS.SYS | M: cbios-disk-rom-4 starts our stand-in from a disk it formatted (SP / IX / IY of its own; `$0005` does not return there) and answers `$4030`, `$50A9`, FOPEN ([boot-in.md](interface/boot-in.md), [rom-surface.md](interface/rom-surface.md)); commit 91afb407d failed on our first call out (bootwatch) | zerobas's side |
-| X3 | VG-8020 + NMS 1200: does not boot this oracle disk in openMSX -- **resolved 2026-12-15**: openMSX's extension bug (6f9fe7250); with the corrected file it boots ([nms1200_fix_boot_20261215.out](../scratchpad/nms1200_fix_boot_20261215.out)) | M | the installed openMSX corrected by hand the same day (that one line), and the oracle disk boots there with no overlay ([nms1200_installed_20261215.out](../scratchpad/nms1200_installed_20261215.out)); left: record the answers there |
+| X1 | every row above on CF-3300, VG-8020 + HBD-F1, NMS 8250 (and the MSX2 set) | M (every measured row on the CF-3300, VG-8020 + HBD-F1 and NMS 8250; the recorded answers hold these and the NMS 8255) | each probe runs on all of them |
+| X2 | zerobas's ROM: boots our MSXDOS.SYS | M: cbios-disk-rom-4 starts our stand-in from a disk it formatted (SP / IX / IY of its own; `$0005` does not return there) and answers `$4030`, `$50A9`, FOPEN ([boot-in.md](interface/boot-in.md), [rom-surface.md](interface/rom-surface.md)); commit 91afb407d failed on our first call out (bootwatch). Since M3 (2026-12-16) our two files boot and run on C-BIOS 0.34's disk machine, which carries zerobas's disk ROM: 13 of 22 recorded scripts agree there, replayed in CI (D-M3CBIOS) | zerobas's side |
+| X3 | VG-8020 + NMS 1200 (the first plan's second MSX1 reference): does not boot this oracle disk in openMSX -- **resolved 2026-12-15**: openMSX's extension bug (6f9fe7250); with the corrected file it boots ([nms1200_fix_boot_20261215.out](../scratchpad/nms1200_fix_boot_20261215.out)) | M | the installed openMSX corrected by hand the same day (that one line), and the oracle disk boots there with no overlay ([nms1200_installed_20261215.out](../scratchpad/nms1200_installed_20261215.out)); no answers recorded there: the VG-8020 + HBD-F1 is the second MSX1 reference |
 | X4 | programs that need more than the published surface | deferred (Joost 2026-12-03: decide later; criteria in spec-plan.md) | D-P0CORPUS |
 
 ## Review passes (spec-method §6)
+
+The interface pages' review history; none of the passes was clean, and the pages did not go FINAL (How this turned
+out, above).
 
 | pass | pages | reviewers | result |
 | --- | --- | --- | --- |

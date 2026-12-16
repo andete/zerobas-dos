@@ -5,31 +5,54 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # COMMAND.COM — the commands
 
-One page per internal command, each the user documentation and the specification at once (as zerobas's pages; the
-method: [spec-method.md](../spec-method.md)). Everything is measured black-box on Microsoft's COMMAND.COM 1.08 /
-MSXDOS.SYS 1.03, or cited from the MSX2 Technical Handbook (ch.3); open points are marked `[A]`.
+What each of COMMAND.COM's built-in commands does, one page each. The pages describe **MSX-DOS 1.03 with
+COMMAND.COM 1.08** as measured on Microsoft's files. zerobas-dos's COMMAND.COM matches them; where it differs, the
+page says so in a line starting "zerobas-dos:", and the [README](../../README.md#state-a-preview) lists the known
+differences. Its messages use Microsoft's wording, except the copyright line under the start-up banner, which is
+our own.
 
-| page | state |
+The pages have been measured on emulated machines only; zerobas-dos has not yet run on a real MSX.
+
+| page | what |
 | --- | --- |
-| [The command line](command-line.md): prompt, drives, unknown commands | DRAFT 2 |
-| [Batch files](batch.md) | DRAFT 2 |
-| [COPY](COPY.md) | DRAFT 2 |
-| [DATE](DATE.md) | DRAFT 2 |
-| [DEL / ERASE](DEL.md) | DRAFT 2 |
-| [DIR](DIR.md) | DRAFT 2 |
-| [MODE](MODE.md) | DRAFT 2 |
-| [PAUSE and REM](PAUSE_REM.md) | DRAFT 2 |
-| [REN / RENAME](REN.md) | DRAFT 2 |
-| [TIME](TIME.md) | DRAFT 2 |
-| [TYPE](TYPE.md) | DRAFT 2 |
-| [VERIFY](VERIFY.md) | DRAFT 2 |
-| [BASIC](BASIC.md) | DRAFT 1 |
-| [Messages](messages.md): the catalogue of message classes (C12) | DRAFT 1 |
-| [FORMAT](FORMAT.md) | DRAFT 1 |
+| [The command line](command-line.md) | the prompt, editing a line, changing drive, running programs |
+| [Batch files](batch.md) | `.BAT` files, `%1`-`%9`, AUTOEXEC.BAT |
+| [BASIC](BASIC.md) | going to Disk BASIC |
+| [COPY](COPY.md) | copying and joining files |
+| [DATE](DATE.md) | showing and setting the date |
+| [DEL / ERASE](DEL.md) | deleting files |
+| [DIR](DIR.md) | listing files |
+| [FORMAT](FORMAT.md) | formatting a disk |
+| [MODE](MODE.md) | the screen width |
+| [PAUSE and REM](PAUSE_REM.md) | waiting for a key; comments |
+| [REN / RENAME](REN.md) | renaming files |
+| [TIME](TIME.md) | showing and setting the time |
+| [TYPE](TYPE.md) | showing a file |
+| [VERIFY](VERIFY.md) | the verify switch |
+| [Messages](messages.md) | every message, when it appears and which keys it then takes |
 
-Every script ran on three machines: the National CF-3300 (MSX1, date format 0, 32 columns at start), the Philips
-VG-8020 + HBD-F1 (MSX1, date format 1, wider at start) and the Philips NMS 8250 (MSX2, date format 1, clock). The
-runs are compared step by step with [session_compare.py](../../probes/dos/session_compare.py)
-([compare_20261203.out](../../scratchpad/compare_20261203.out)). Apart from timing, the only differences are: the date's
-form and DATE's input order (the date format), DIR's layout (the screen width), the date prompt at a cold start and
-the stamps on written files (the clock). Each page says which. Page state: DRAFT until the review of spec-method.md §6.
+## Reading the pages
+
+Each page starts with what the command does and how to use it. A part headed **Implementation notes** follows for
+people writing a DOS: how the reference does it, call by call. **Open** lists what has not been measured.
+
+The tags after a statement say where it comes from:
+- `[M]` measured on Microsoft's MSX-DOS 1.03, usually with a link to the run;
+- `[P]` published in the MSX2 Technical Handbook (chapter 3);
+- `[A]` not measured yet: an assumption, or an open question.
+
+## The machines
+
+The behaviour was measured on four machines in [openMSX](https://openmsx.org):
+- the National CF-3300 (MSX1, date format YY-MM-DD, 29 columns at start);
+- the Philips VG-8020 with the HBD-F1 drive (MSX1, date format MM-DD-YY, 36 columns or more at start);
+- the Philips NMS 8250 (MSX2, MM-DD-YY, with a clock);
+- the NMS 8255 (its two-drive sibling).
+
+The early runs were compared step by step across the first three
+([compare_20261203.out](../../scratchpad/compare_20261203.out)). Apart from timing, they differ only in:
+- the date's form and DATE's input order (the date format);
+- DIR's layout (the screen width);
+- the date prompt at a cold start, and the dates on written files (the clock).
+
+Each page says which of these applies.

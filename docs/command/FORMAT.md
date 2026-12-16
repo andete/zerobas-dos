@@ -5,32 +5,36 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `FORMAT` — format a disk
 
-> **Spec:** DRAFT 1 (2026-12-03). National CF-3300, Philips VG-8020 + HBD-F1, Philips NMS 8250; COMMAND.COM 1.08. Runs:
-> [cmd_format_20261203.out](../../scratchpad/cmd_format_20261203.out) (choice 2),
-> [cmd_format2_20261203.out](../../scratchpad/cmd_format2_20261203.out) (Ctrl-C, wrong keys, an unformatted disk, choice 1),
-> [cmd_format3_20261203.out](../../scratchpad/cmd_format3_20261203.out), [cmd_format4_20261203.out](../../scratchpad/cmd_format4_20261203.out)
-> (the CF-3300's choices 3 and 4); scripts `cmd_format*.txt` in [runs/](../../probes/dos/runs/). The disk formatted is
-> an all-zero 720 KB image of ours; afterwards only its BPB fields, the FAT's first three bytes and its directory are
-> read, never the boot code the format writes.
-
-## Summary
-
 `FORMAT` asks for the drive, then shows **the disk ROM's own list of formats** (so the list differs per machine), waits
 for a key, formats the disk in that drive and says "Format complete". Ctrl-C at either question stops it with
 "Aborted". A wrong drive letter is asked again; a choice not in the list is refused only after the key, with
 "Bad parameter", and nothing is written.
 
-## Specification
+The whole dialogue -- the questions, the list, the formatting and the messages -- comes from the machine's disk ROM,
+not from COMMAND.COM: COMMAND.COM only starts it `[M]` (Implementation notes). So it looks different from machine to
+machine, under Microsoft's MSX-DOS 1.03 and under zerobas-dos alike (cmd_format and cmd_format2 agree on all four machines:
+[m3_both_judge2_20261216.out](../../scratchpad/m3_both_judge2_20261216.out)).
+
+## Usage
 
 Form `[P]`: `FORMAT` (MSX2 Technical Handbook ch.3 2.2).
 
-### Who runs it
+On the National CF-3300, choosing 2 (`A`, `2`, then any key) `[M]`:
 
-COMMAND.COM hands the whole command to the disk ROM: it calls `$F368` (page 1 to the disk ROM) and jumps to **`$4025`**
-in the disk ROM, with HL = `$0100`, and does nothing more; the question, the list, the key, the formatting and the
-messages that follow are the disk ROM's. The same on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 `[M [handover_20261214.out](../../scratchpad/handover_20261214.out)]`.
+```
+A>FORMAT
+Drive name? (A,B) A
+1 - 1 side
+2 - 2 sides
+3 - 1 side, double track
+4 - 2 sides,double track
+? 2
+Strike a key when ready
+Format complete
+A>
+```
 
-### The dialogue
+## What happens
 
 | step | what happens | |
 | --- | --- | --- |
@@ -65,8 +69,8 @@ starting with the media byte and `FF FF` `[M]`:
 | HBD-F1 and NMS 8250, 1 | 720 | 1 | F8h | 2 | 112 | 2 | 360 KB | `[M]` |
 | HBD-F1 and NMS 8250, 2 | 1440 | 2 | F9h | 2 | 112 | 3 | 720 KB | `[M]` |
 
-The layout is the disk ROM's (DSKFMT, MSX2 TH disk ROM entries `[P]`); COMMAND.COM asks the drive and hands over
-`[A: how]`. On the new disk `DIR` says `File not found` `[M]`.
+The layout is the disk ROM's (DSKFMT, MSX2 Technical Handbook disk ROM entries `[P]`). On the new disk `DIR` says
+`File not found` `[M]`.
 
 ### Drive B on a two-drive machine `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]`
 
@@ -82,13 +86,36 @@ On the NMS 8255, `FORMAT`, `B`, `2` and a key format the disk in drive B with no
 | CF-3300 | "Disk error reading drive A" / "Abort, Retry, Ignore?"; another letter is echoed and the question asked again; `R` retries (the same error); `A` ends the command |
 | VG-8020 + HBD-F1, NMS 8250 | "Unsupported media type error reading drive A", back at `A>` with no question |
 
+## Implementation notes
+
+For implementers: how the reference does it, as measured.
+
+### Who runs it
+
+COMMAND.COM hands the whole command to the disk ROM: it calls `$F368` (page 1 to the disk ROM) and jumps to **`$4025`**
+in the disk ROM, with HL = `$0100`, and does nothing more; the question, the list, the key, the formatting and the
+messages that follow are the disk ROM's. The same on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 `[M [handover_20261214.out](../../scratchpad/handover_20261214.out)]`.
+
 ## Open
 
 - The CF-3300's choice 4 under openMSX with a 720 KB image: the emulated drive, or the ROM `[A]`.
 - `B` on a one-drive machine (the "insert diskette for drive B" path), a write-protected disk `[A]`.
-- (Settled: COMMAND.COM jumps to the disk ROM's `$4025`; the whole dialogue is the ROM's.) Which ROM routines `$4025` uses (CHOICE / DSKFMT, as zerobas measured for `CALL FORMAT`)
-  (zerobas measured `CALL FORMAT` driving CHOICE and DSKFMT on the CF-3300) `[A]`.
+- A lower-case drive letter (`a`) at "Drive name?" `[A]`.
+- A key other than a digit at the "?" prompt `[A]`.
+- Which ROM routines `$4025` uses: CHOICE / DSKFMT, as zerobas measured `CALL FORMAT` driving them on the CF-3300
+  `[A]`. (Settled: COMMAND.COM jumps to the disk ROM's `$4025`; the whole dialogue is the ROM's.)
 
 ## Related
 
 [README.md](README.md), [DIR.md](DIR.md), [rom-surface.md](../interface/rom-surface.md).
+
+---
+
+Measured on: National CF-3300, Philips VG-8020 + HBD-F1, Philips NMS 8250 (and the NMS 8255 for drive B), with
+Microsoft's MSX-DOS 1.03 / COMMAND.COM 1.08. Runs:
+[cmd_format_20261203.out](../../scratchpad/cmd_format_20261203.out) (choice 2),
+[cmd_format2_20261203.out](../../scratchpad/cmd_format2_20261203.out) (Ctrl-C, wrong keys, an unformatted disk, choice 1),
+[cmd_format3_20261203.out](../../scratchpad/cmd_format3_20261203.out), [cmd_format4_20261203.out](../../scratchpad/cmd_format4_20261203.out)
+(the CF-3300's choices 3 and 4); scripts `cmd_format*.txt` in [runs/](../../probes/dos/runs/). The disk formatted is
+an all-zero 720 KB image of ours; afterwards only its BPB fields, the FAT's first three bytes and its directory are
+read, never the boot code the format writes.

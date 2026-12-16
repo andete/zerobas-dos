@@ -8,7 +8,8 @@ SPDX-License-Identifier: BSD-2-Clause
 MSXDOS.SYS sits between four neighbours, and COMMAND.COM adds a fifth, the user. Each boundary has its own page.
 Every row is published (`[P]`, MSX2 Technical Handbook ch.3), measured black-box on the references (`[M]`, with the
 run cited), or open (`[A]`). The references are Microsoft's MSXDOS.SYS 1.03 and COMMAND.COM 1.08 on the National
-CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250. The method: [spec-plan.md](../spec-plan.md),
+CF-3300, the Philips VG-8020 + HBD-F1, the Philips NMS 8250 and (for the recorded answers) the NMS 8255; our
+own files also run on C-BIOS with zerobas's disk ROM. The method: [spec-plan.md](../spec-plan.md),
 [spec-method.md](../spec-method.md); the lab notes: [phase0-surface.md](../phase0-surface.md),
 [phase0-f37d.md](../phase0-f37d.md).
 
@@ -25,17 +26,19 @@ CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250. The method: [spe
    Boot sector                   Disk ROM
 ```
 
-| | page | state |
-| --- | --- | --- |
-| A | [Boot-in](boot-in.md): how the disk ROM starts MSXDOS.SYS | DRAFT 1 |
-| B | [The ROM surface](rom-surface.md): `$F37D`, and the de-facto entries Microsoft's MSXDOS.SYS uses | DRAFT 1 |
-| C | [The program environment](program-environment.md): page 0, `$0005`, FCBs, the tail, keys, disk errors | DRAFT 1 |
-| D | [MSXDOS.SYS and COMMAND.COM](shell.md): the checksum registration, re-entry, reload, shared cells | DRAFT 1 |
-| E | [The commands](../command/README.md) | DRAFT 1-2 |
+| | page |
+| --- | --- |
+| A | [Boot-in](boot-in.md): how the disk ROM starts MSXDOS.SYS |
+| B | [The ROM surface](rom-surface.md): `$F37D`, and the de-facto entries Microsoft's MSXDOS.SYS uses |
+| C | [The program environment](program-environment.md): page 0, `$0005`, FCBs, the tail, keys, disk errors |
+| D | [MSXDOS.SYS and COMMAND.COM](shell.md): the checksum registration, re-entry, reload, shared cells |
+| E | [The commands](../command/README.md) |
 
 ## The address map
 
 Every address the pages name, in one list. "Who" is who provides it.
+
+**The addresses from `$C300` to `$DC80` are for MSX-DOS at `($0006)` = `$D606`, the usual case.** When the disk ROM's RAM starts lower (a cartridge or a program that claims RAM), MSXDOS.SYS and COMMAND.COM sit whole pages lower, and all of these addresses move down by the same pages: `$D606` becomes `$D506`, `$D406`, ... ([program-environment.md](program-environment.md), [shell.md](shell.md)). A program takes the top of its memory from `($0006)`.
 
 | address | what | who | page |
 | --- | --- | --- | --- |

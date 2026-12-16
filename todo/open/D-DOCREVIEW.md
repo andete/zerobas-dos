@@ -60,11 +60,12 @@
         machine file is zerobas's), C-BIOS / zerobas checkouts, the reference disk (DOSDISK) and what needs it, the
         evidence conventions (Result: line, kept scripts) (R6).
 
-      **C. Needs a ruling.**
-      - C1 who may contribute under the clean-room rule (someone who has read a disassembly?), and an attestation (R6).
-      - C2 state that the recorded-answer comparator, not FINAL pages and rules files, became the acceptance bar
-        (spec-plan / spec-method / spec-completeness say otherwise) (R6).
-      - C3 what replaces the DRAFT n banners (R1, R6).
+      **C. Rulings (the user, 2026-12-16).**
+      - C1 contributors: **code by the maintainer only for now**; issues and reports welcome; revisit later (R6).
+      - C2 **the recorded-answer comparator is the acceptance bar**: the pages are reference descriptions of
+        Microsoft's behaviour; spec-plan / spec-method / spec-completeness are to say so (R6).
+      - C3 **the DRAFT n banners go**, the review history stays in git (R1, R6).
+      - B3 (usage-first command pages): **before the release**.
 
       **D. New measurements -- open items, not release blockers.** COPY's switch scope and a text source without
       Ctrl-Z; MODE 276 / 32X / 33; TIME 123 / 13p; VERIFY on / ONX; REN with a wildcard onto an existing name, and a
@@ -72,3 +73,10 @@
       FORMAT with a lower-case drive; AUTOEXEC's cold start; HL = B,A and $F306 = 01h for every function on all
       three ROMs; the relocation rule on the HBD-F1; IX at entry as the last ROM call's residue; a 31h-FEh sweep;
       $50A9's HL with three drives (R2, R3, R5). Each goes into its page's open list.
+      ➕ 2026-12-16, the fixes: A1-A16, A18 and B1-B6 done (the command pages usage-first with Implementation notes
+      and a provenance footer; command/README.md for users with the [M]/[P]/[A] legend; boot-in.md's ordered start;
+      program-environment.md's rely-on table; COPY's onto-itself warning; README's setup list and Contributing);
+      C1-C3 applied (no DRAFT banners on the user and interface pages; the comparator as the acceptance bar; code by
+      the maintainer only); D's items in the pages' Open lists. Found on the way: m4_floor's result line named
+      `$DD08` for the NMS 8250 (erratum added: `$DD09`); build-design's "our files take 3 March" for the NMS 8250's
+      `DATE 3/3/85` was stale (ours shows 3 January there too, as Microsoft's).

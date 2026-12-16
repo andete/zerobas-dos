@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # The ROM surface — what MSXDOS.SYS uses in the disk ROM (contract B)
 
-> **Spec:** DRAFT 1 (2026-12-03), review passes 1 and 2 (2026-12-14) applied. Two routes, both measured on the National CF-3300, the Philips VG-8020 + HBD-F1 and
+> **Sources:** Two routes, both measured on the National CF-3300, the Philips VG-8020 + HBD-F1 and
 > the Philips NMS 8250 (and, for `$F37D`, the VG-8020 + NMS 1200 and zerobas's disk ROM). The published route:
 > [phase0-f37d.md](../phase0-f37d.md) (probe [f37dx.asm](../../probes/dos/f37dx.asm)). The de-facto route: Microsoft's
 > MSXDOS.SYS's calls into the ROMs, recorded as calls on an external interface by ruling 2026-12-03
@@ -318,7 +318,7 @@ DE = `$DC80`; COMMAND.COM is entered at `$0100` with BC = HL = `$1980`, SP = `$D
 Whether `$50A9`, FOPEN and RDBLK are called again is not in the record (the probe does not watch them) `[M
 [handover_20261214.out](../../scratchpad/handover_20261214.out)]` `[A]`.
 
-**`$50A9` at every warm boot.** Microsoft's warm boot calls `$F368`, then `$50A9` directly with HL = `$D606` (the
+**`$50A9` at every warm boot.** Microsoft's warm boot calls `$F368`, then `$50A9` directly with HL = `$D606` (its base: lower by whole pages when MSX-DOS sits lower; the
 registers otherwise whatever the program or the error left: DE = `$0080` / `$0009`, BC = `$001A` / `$0101`), then
 `$F36B`, before COMMAND.COM's first BDOS call -- after a program's RET and after a disk error's Abort alike (NMS 8250,
 booted from a write-protected disk, three runs) `[M [m1_wp_20261215.out](../../scratchpad/m1_wp_20261215.out)]`.
@@ -345,8 +345,8 @@ every call the ROM made into our page-0 services `[M [startcall_20261203.out](..
 
 | entry | inputs (Microsoft's) | what it does | |
 | --- | --- | --- | --- |
-| `$4030` | BC = `$0980`, HL = `$F1C9` | returns **HL = a fixed address per machine**: `$DD0E` CF-3300, `$DD08` VG-8020 + HBD-F1, `$DD09` NMS 8250, the same with BC = `$0100` / `$1234` and HL = `$E000`, measured in one configuration each (one boot disk, one interface); BC comes back as given and DE = 0 -- called with DE = 0, so kept and cleared are not separated, and the input A / F were not logged `[A]`; changes no RAM in pages 0, 2, 3; calls no page-0 service. **It lies at or below every RAM address the disk ROM writes** (table below), and Microsoft's code passes `$DC80` to `$50A9` as DE, presumably the end of its resident part `[A]`: the bottom of the disk ROM's RAM under DOS `[M]` `[A: that this is its meaning]` | `[M]` |
-| `$50A9` | HL = `$D606`, DE = `$DC80` | returns **DE = IX = drive B's DPB** (`$F1AA` / `$F1AB` / `$F1AC`: the IX that ALLOC returns for drive B; drive A's is the boot's IX, 21 bytes lower, the size of the published DPB `[P MSX2 TH ch.3]`) and HL = `$F359` on all three, A = 0, Z set, whatever HL and DE are (every machine measured has exactly two logical drives, so "drive B's" and "the last drive's" are not separated `[A]`); changes no RAM; no page-0 service. Microsoft's code passes that IX on to FOPEN next. **HL = `$F359` is the next free slot of the drive table**: read under the 2026-12-03 ruling, `$F357`-`$F358` hold drive B's DPB address (`$F1AA` / `$F1AB` / `$F1AC`) and `$F359`-`$F35A` hold `0000` (no drive C on these one-drive machines) `[M [startcall_20261203.out](../../scratchpad/startcall_20261203.out)]`; that drive A's address sits at `$F355` follows the pattern, not read `[A]` | `[M]` |
+| `$4030` | BC = `$0980`, HL = `$F1C9` | returns, **at MSXDOS.SYS's start, HL = a fixed address per machine**: `$DD0E` CF-3300, `$DD08` VG-8020 + HBD-F1, `$DD09` NMS 8250, the same with BC = `$0100` / `$1234` and HL = `$E000`, measured in one configuration each (one boot disk, one interface); BC comes back as given and DE = 0 -- called with DE = 0, so kept and cleared are not separated, and the input A / F were not logged `[A]`; changes no RAM in pages 0, 2, 3; calls no page-0 service. **It lies at or below every RAM address the disk ROM writes** (table below), and Microsoft's code passes `$DC80` to `$50A9` as DE, presumably the end of its resident part `[A]`: the bottom of the disk ROM's RAM under DOS `[M]` `[A: that this is its meaning]` (called from a program under MSX-DOS it answers `$DD44` on the NMS 8250, so the answer depends on the state, not only the machine `[M [m4_floor_20261216.out](../../scratchpad/m4_floor_20261216.out)]`; a cartridge claiming RAM lowers it, see program-environment.md) | `[M]` |
+| `$50A9` | HL = `$D606`, DE = `$DC80` | returns **DE = IX = drive B's DPB** (`$F1AA` / `$F1AB` / `$F1AC`: the IX that ALLOC returns for drive B; drive A's is the boot's IX, 21 bytes lower, the size of the published DPB `[P MSX2 TH ch.3]`) and HL = `$F359` on all three, A = 0, Z set, whatever HL and DE are (every machine measured has exactly two logical drives, so "drive B's" and "the last drive's" are not separated `[A]`); changes no RAM when the ROM holds no unwritten sector (at a warm boot it writes one back: below); no page-0 service. Microsoft's code passes that IX on to FOPEN next. **HL = `$F359` is the next free slot of the drive table**: read under the 2026-12-03 ruling, `$F357`-`$F358` hold drive B's DPB address (`$F1AA` / `$F1AB` / `$F1AC`) and `$F359`-`$F35A` hold `0000` (no drive C on these one-drive machines) `[M [startcall_20261203.out](../../scratchpad/startcall_20261203.out)]`; that drive A's address sits at `$F355` follows the pattern, not read `[A]` | `[M]` |
 | `$4462` | HL = `$CE3C`, DE = an FCB, IX = `$F1AA` | FOPEN: A = 00h; the FCB gets COMMAND.COM's size (`$1980`), date, time and directory fields; 11 of the 12 bytes `$F2B8`-`$F2C3` change (the name), and on the CF-3300 `$F1BF`-`$F1C0` and `$F3F6` (the NMS 8250: `$F1C1`-`$F1C2`, `$F3F7`; the HBD-F1: no `$F1xx` cell), `$FC9E`-`$FCA2` too; it returns IX = `$F195` (drive A's DPB; given `$F1AA`), IY = `$EC55`, BC = `$FFFA`, so the caller's registers are not kept; it called DSKCHG with drive A's DPB though given drive B's IX (the drive presumably from the FCB, not separated) `[A]`; called with BC = `$000F` and IX = `$F1AA` on all three, not Microsoft's BC = 0 and per-machine IX, so whether FOPEN reads C or IX is not measured `[A]`; calls DSKCHG (`$4013`) in the disk ROM's slot through CALSLT; interrupts come back **on** | `[M]` |
 | `$5604` | HL = `$DC5C`, DE = `$F2B9` | **copies 11 bytes from (HL) to (DE), upper-casing letters** (`abcdefghtxt` → `ABCDEFGHTXT`; `?` copied as is; the byte after the 11 untouched); returns HL + 11, DE + 11, BC = `$0300`; one disk-ROM work cell (`$F30C`) changed in some cases. Only a-z and `?` were tested (bytes 7Bh-FFh not), and steps 15 and 17 may test nothing (the buffers were not reset after steps 14 and 16). Called inside FOPEN, not by MSXDOS.SYS | `[M]` |
 | `$402D` | HL = `$0100` | **does not jump to HL**: returns **A = the disk ROM's slot ID** (87h / 81h / 8Fh), C = 80h + the disk ROM's primary slot, HL = that primary slot's SLTTBL entry (`$FCC5` + slot `[P MSX2 TH appendix 4]`: `$FCC8` / `$FCC6` / `$FCC8`), B = DE = 0 (called with DE = 0); the same with HL = any address; no RAM, no page-0 service. All three disk ROMs sit in expanded slots, so "80h + primary" and "A AND 83h" are not separated. Called inside RDBLK, not by MSXDOS.SYS | `[M]` |
@@ -387,7 +387,7 @@ that everything from `$4030`'s HL up belongs to the disk ROM `[A]`.
 
 So the de-facto start calls are small: two that hand back addresses (`$4030`: the bottom of the disk ROM's RAM;
 `$50A9`: drive B's DPB), FOPEN and RDBLK, and two page-1 switches that **need a working page-0 ENASLT**. None of
-`$4030`, `$50A9` changes RAM in pages 0, 2, 3 when called like this; page 1 shows the ROM throughout, so a write there
+`$4030`, `$50A9` changes RAM in pages 0, 2, 3 when called like this at the start (a warm boot's `$50A9` can write a pending sector back: below); page 1 shows the ROM throughout, so a write there
 would not be seen `[A]`. Making `$4030` and `$50A9` with Microsoft's registers before putting RAM in page 1 does
 **not** remove the CF-3300's absolute-sector hang (rule 18) `[M [absbridge_v8.out](../../scratchpad/absbridge_v8.out)]`,
 nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and the HBD-F1 work with and without it)
@@ -396,6 +396,7 @@ nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and th
 
 ## Open
 
+- `$50A9`'s HL with three or more logical drives (every machine measured has two) `[A]`.
 - Whether the area below drive B's FAT buffer is the disk ROM's RAM code (not examined, by the clean-room rule) `[A]`.
 - `$5604`'s work cell `$F30C`, and its A result (41h / 61h) `[A]`.
 - FDEL's entry `[A]`. (The FCB copy at `$DA40` goes back whole, 37 bytes, after every FCB function: [program-environment.md](program-environment.md).)
@@ -406,7 +407,7 @@ nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and th
   its differences at `$5604` and `$402D` are inside FOPEN / RDBLK, so they are not ours; ALLOC on drive B's IX / IY
   differs; also `$F368` / `$F36B` write SLTTBL `$FCC8`, `$50A9` writes `$F242` and `$F33E`-`$F346`, FOPEN returns
   interrupts off and IX = `$DC5B`, SETDTA returns A = DFh `[M]`.
-- The functions without a measured entry (00h, 03h-05h, 07h, 08h, 0Ah, 1Ch-20h, 25h, 29h) `[A]`.
+- The functions without a measured entry (00h, 1Ch-20h, 25h, 29h) `[A]`.
 - IY through route 2; which registers survive `$F36B` with non-zero values; interrupts after a route-2 call `[A]`.
 - The disk-error handler: which failure gives FEh / FFh ("Bad FAT"); the codes 21h-FDh; lower-case and other keys
   at the question; what a broken chain's extra records read `[A]`. CRC and record-not-found errors are measured

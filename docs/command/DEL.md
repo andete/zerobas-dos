@@ -5,34 +5,58 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `DEL` / `ERASE` — delete files
 
-> **Spec:** DRAFT 2 (2026-12-03). CF-3300, VG-8020 + HBD-F1, NMS 8250 the same apart from DIR's layout and the dates shown ([compare_20261203.out](../../scratchpad/compare_20261203.out)); COMMAND.COM 1.08 ([cmd_delren_20261203.out](../../scratchpad/cmd_delren_20261203.out), script
-> [cmd_delren.txt](../../probes/dos/runs/cmd_delren.txt)).
+`DEL` deletes the files that match a name; `ERASE` is the same command. Wildcards delete several files at once;
+`DEL *.*` asks first.
 
-## Specification
+## Usage
+
+```
+A>DEL <file spec>
+A>ERASE <file spec>
+```
+
+| typed at `A>` | what you see | |
+| --- | --- | --- |
+| `DEL D1.TMP` | nothing: the file is gone | `[M]` |
+| `DEL NOSUCH.TMP` | `File not found` | `[M]` |
+| `DEL *.*` | `Are you sure (Y/N)?`; `N` deletes nothing | `[M]` |
+
+## What happens
 
 | case | what happens | |
 | --- | --- | --- |
 | `DEL D1.TMP` | deleted, nothing printed | `[M]` |
 | `ERASE D2.TMP` | the same command | `[M]` `[P]` |
 | `DEL NOSUCH.TMP` | `File not found` | `[M]` |
-| `DEL *.*` | "Are you sure (Y/N)?"; `N` deletes nothing | `[M]` `[P]` |
+| `DEL C?.TXT` | deletes every match, no question (VG-8020 + HBD-F1; the CF-3300's run typed it too early) | `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]` |
+| `DEL *.*` | "Are you sure (Y/N)?"; the key is echoed; `N` deletes nothing; `Y` deletes every file DIR shows (hidden and system files stay); another key: the question again on the next row | `[M]` `[P]` `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]` |
+| `n` in lower case | taken as `N` (a lower-case `y` not measured) | `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
+| a read-only file (attribute 01h) | deleted, no message | `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]` |
+| a hidden or system file | `File not found` | `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]` |
+| a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; one `A` ends it | `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
+| a drive that is not there (`DEL C:X`) | `Invalid drive specification` | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
+| `DEL B:...` on a two-drive machine (NMS 8255) | works on drive B's disk | `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]` |
 
-### More cases `[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]`
+## Implementation notes
 
-| case | |
-| --- | --- |
-| `DEL C?.TXT` | deletes every match, no question (VG-8020 + HBD-F1; the CF-3300's run typed it too early) |
-| `DEL *.*` | "Are you sure (Y/N)?"; another key is echoed and the question asked again; `N` deletes nothing; `Y` deletes every file DIR shows (hidden and system files stay) |
-| a read-only file (attribute 01h) | deleted, no message |
-| a hidden or system file | `File not found` |
-| `n` in lower case | taken as `N` (a lower-case `y` not measured) `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
-| a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; one `A` ends it `[M [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)]` |
+For implementers: how the reference does it, as measured.
 
-The question's key is echoed; after `N` nothing more (the prompt's CR LF follows: `(Y/N)? N{0D}{0A}A>`), after `Y`
-a CR LF and the files go, after another key a CR LF and the question again (the stream of cmd_delren, cmd_copy2,
-cmd_open_files). A drive that is not there: `Invalid drive specification`, no call (cmd_drive).
+- The question's stream: the key is echoed; after `N` nothing more (the prompt's CR LF follows:
+  `(Y/N)? N{0D}{0A}A>`), after `Y` a CR LF and the files go, after another key a CR LF and the question again
+  `[M]` ([cmd_delren_20261203.out](../../scratchpad/cmd_delren_20261203.out),
+  [cmd_copy2.json](../../tests/recorded/cmd_copy2.json),
+  [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)).
+- A drive that is not there: `Invalid drive specification` with no disk call
+  `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]`.
 
 ## Open
 
 - Retry and Ignore on a write-protected disk for DEL `[A]`.
 
+---
+
+Measured on: the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250, the same apart from DIR's
+layout and the dates shown (compared step by step: [compare_20261203.out](../../scratchpad/compare_20261203.out)), with
+Microsoft's COMMAND.COM 1.08 ([cmd_delren_20261203.out](../../scratchpad/cmd_delren_20261203.out), script
+[cmd_delren.txt](../../probes/dos/runs/cmd_delren.txt)); [cmd_copy2.json](../../tests/recorded/cmd_copy2.json) and
+[cmd_drive.json](../../tests/recorded/cmd_drive.json) also on the NMS 8255.

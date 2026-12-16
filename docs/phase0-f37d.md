@@ -5,23 +5,27 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # Phase 0, measurement 1 — the disk ROM's own `$F37D`, with no MSXDOS.SYS (D-P0F37D, D-P0ABSBUF, D-ABSBRIDGE)
 
-> **Measured** 2026-12-03 on five disk ROMs: National CF-3300; Philips VG-8020 with a Philips NMS 1200 and with a
-> Sony HBD-F1 (zerobas's `Philips_VG_8020_HBDF1` machine); zerobas's disk ROM (C-BIOS_MSX1_EU_REPACK_DISK as
-> installed on this machine); Philips NMS 8250 (MSX2). Evidence: [f37d_all_20261203.out](../scratchpad/f37d_all_20261203.out)
-> (the final run, all five), the CF-3300 runs that built the probe up ([run 1](../scratchpad/f37d_CF_run1.out) …
-> [run 11](../scratchpad/f37d_CF_run11.out)), [f37d_vgm2_buf3.out](../scratchpad/f37d_vgm2_buf3.out),
-> [f37d_M2_20261203.out](../scratchpad/f37d_M2_20261203.out), and under Microsoft's MSX-DOS
-> [absbuf_20261203.out](../scratchpad/absbuf_20261203.out) / [absbuf_HB_20261203.out](../scratchpad/absbuf_HB_20261203.out).
-> D-ABSBRIDGE: [transplant_CF_20261203.out](../scratchpad/transplant_CF_20261203.out),
-> [transplant_CF_wide.out](../scratchpad/transplant_CF_wide.out), [transplant_CF_code_coarse.out](../scratchpad/transplant_CF_code_coarse.out),
-> [transplant_CF_kernel.out](../scratchpad/transplant_CF_kernel.out), [transplant_CF_all.out](../scratchpad/transplant_CF_all.out),
-> [absbridge_v5_ram.out](../scratchpad/absbridge_v5_ram.out), [absbridge_20261203.out](../scratchpad/absbridge_20261203.out),
-> [absbridge_stack512.out](../scratchpad/absbridge_stack512.out), [absbridge_v5.out](../scratchpad/absbridge_v5.out),
-> [absbridge_v5_traps.out](../scratchpad/absbridge_v5_traps.out).
-> Probes: [f37dx.asm](../probes/dos/f37dx.asm) + [f37d_probe.py](../probes/dos/f37d_probe.py);
-> [absbuf.asm](../probes/dos/absbuf.asm) + [absbuf_probe.py](../probes/dos/absbuf_probe.py);
-> [absbridge.asm](../probes/dos/absbridge.asm) + [absbridge_probe.py](../probes/dos/absbridge_probe.py); the page-0
-> services both `$F37D` probes share: [p0svc.inc](../probes/dos/p0svc.inc).
+These are the phase-0 lab notes, kept as measured then; the current description of the ROM surface (contract B)
+is [rom-surface.md](interface/rom-surface.md) in [interface/](interface/README.md). A later finding that overturns a
+rule here is noted at the rule.
+
+Measured 2026-12-03 on five disk ROMs: National CF-3300; Philips VG-8020 with a Philips NMS 1200 and with a
+Sony HBD-F1 (zerobas's `Philips_VG_8020_HBDF1` machine); zerobas's disk ROM (C-BIOS_MSX1_EU_REPACK_DISK as
+installed on this machine); Philips NMS 8250 (MSX2). Evidence: [f37d_all_20261203.out](../scratchpad/f37d_all_20261203.out)
+(the final run, all five), the CF-3300 runs that built the probe up ([run 1](../scratchpad/f37d_CF_run1.out) …
+[run 11](../scratchpad/f37d_CF_run11.out)), [f37d_vgm2_buf3.out](../scratchpad/f37d_vgm2_buf3.out),
+[f37d_M2_20261203.out](../scratchpad/f37d_M2_20261203.out), and under Microsoft's MSX-DOS
+[absbuf_20261203.out](../scratchpad/absbuf_20261203.out) / [absbuf_HB_20261203.out](../scratchpad/absbuf_HB_20261203.out).
+D-ABSBRIDGE: [transplant_CF_20261203.out](../scratchpad/transplant_CF_20261203.out),
+[transplant_CF_wide.out](../scratchpad/transplant_CF_wide.out), [transplant_CF_code_coarse.out](../scratchpad/transplant_CF_code_coarse.out),
+[transplant_CF_kernel.out](../scratchpad/transplant_CF_kernel.out), [transplant_CF_all.out](../scratchpad/transplant_CF_all.out),
+[absbridge_v5_ram.out](../scratchpad/absbridge_v5_ram.out), [absbridge_20261203.out](../scratchpad/absbridge_20261203.out),
+[absbridge_stack512.out](../scratchpad/absbridge_stack512.out), [absbridge_v5.out](../scratchpad/absbridge_v5.out),
+[absbridge_v5_traps.out](../scratchpad/absbridge_v5_traps.out).
+Probes: [f37dx.asm](../probes/dos/f37dx.asm) + [f37d_probe.py](../probes/dos/f37d_probe.py);
+[absbuf.asm](../probes/dos/absbuf.asm) + [absbuf_probe.py](../probes/dos/absbuf_probe.py);
+[absbridge.asm](../probes/dos/absbridge.asm) + [absbridge_probe.py](../probes/dos/absbridge_probe.py); the page-0
+services both `$F37D` probes share: [p0svc.inc](../probes/dos/p0svc.inc).
 
 ## Answer
 
@@ -210,14 +214,20 @@ works and CF V4 still fails as in rule 13 `[M absbridge_20261203 vs absbridge_st
 | **published only**: `$0005` → `$F37D` | page-0 CALLF, CALSLT, ENASLT (pages 0-2), `$0038` → BIOS; code and stack in page 3 while calling; for `$2F` / `$30` a page-3 bounce buffer | all rows on all five ROMs; the bounce case is "buffer in page 3", which worked in every state (rule 15). Without the bounce: NMS 8250 fine after the ROM's DOS boot (rule 11), CF-3300 page-0 writes hang (rule 12) |
 | **the de-facto kernel entries** (`$4030`, `$50A9`, `$47B2`, `$5454`, … as zerobas's ROM implements them) | those entries' contracts, from zerobas's spec, after the provenance check D-KABIPROV | Microsoft's MSXDOS.SYS calls the same entries with the same registers on three vendors' ROMs ([phase0-surface.md](phase0-surface.md)) |
 
+**Decided 2026-12-03** ([spec-plan.md](spec-plan.md), rulings, "Contract B"): the second option, with one change from
+the row above -- each entry's contract is measured black-box on the references' ROMs by calling it, not taken from
+zerobas's spec; zerobas's ROM is one more ROM in the matrix, so the provenance check D-KABIPROV was closed as not
+needed. The result is [rom-surface.md](interface/rom-surface.md).
+
 The page-0 services the first option needs are contract C anyway (zerobas measured that programs call `$000C` …
 `$0030` under DOS). So the published-only route adds no new surface; it moves the BDOS work into the ROM.
 
-## Open
+## Open (as of phase 0)
 
 - **What Microsoft's MSXDOS.SYS does at its start that the CF-3300's ROM needs after a DOS boot** (rules 12, 16-18)
   `[A]`: not memory state the transplant can carry. Next: measure MSXDOS.SYS's start black-box (its calls into the ROM,
-  their registers) under D-P0SURFACE.
+  their registers) under D-P0SURFACE. (Resolved 2026-12-15, rule 18: nothing of Microsoft's start was needed; the hang
+  was our stand-in's slot routines leaving SLTTBL stale.)
 - Absolute sectors with the buffer in **page 1 or 2** from E3 were not tried `[A]`; RDBLK / WRBLK at `$4000` returned
   on all five `[M E3 rows 21, 27]`.
 - zerobas's ROM was the machine installed here, not rebuilt from [pins/zerobas.pin](../pins/zerobas.pin) `[A]`.

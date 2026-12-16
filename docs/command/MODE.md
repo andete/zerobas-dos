@@ -5,17 +5,38 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `MODE` — set the screen width
 
-> **Spec:** DRAFT 2 (2026-12-03). CF-3300, VG-8020 + HBD-F1, NMS 8250; COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out),
-> [cmd_width_20261203.out](../../scratchpad/cmd_width_20261203.out), [cmd_width2_20261203.out](../../scratchpad/cmd_width2_20261203.out)).
+`MODE <n>` sets the screen's line width to n columns, up to 40. The screen is cleared and later output (DIR's
+layout, DATE's year) follows the new width.
 
-## Specification
+## Usage
+
+`MODE <width>`
+
+```
+A>MODE 40
+A>MODE 32
+A>MODE 80
+Invalid parameter
+A>MODE
+Invalid parameter
+```
+
+All `[M]` on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250.
+
+## What happens
 
 | case | what happens | |
 | --- | --- | --- |
-| `MODE 29`-`MODE 39`, `MODE 40` | accepted; the line width is the number given (the CF-3300 itself starts at 29); DATE's year shows two digits up to 29, four from 30 ([DATE.md](DATE.md)) `[M]` | `[M]` |
-| `MODE 32`, `MODE 40`, `MODE 33`-`MODE 39` | accepted, back at the prompt; the new width shows in the next output (e.g. `DIR`'s layout, [DIR.md](DIR.md)) | `[M]` |
-| `MODE 20`, `MODE 1` | accepted: the text that follows wraps at that width (at 1, one character per line) `[M [cmd_open_misc_20261203.out](../../scratchpad/cmd_open_misc_20261203.out)]` | `[M]` |
+| `MODE 29` to `MODE 40` | accepted, back at the prompt; the line width is the number given (the CF-3300 itself starts at 29); the new width shows in the next output (e.g. `DIR`'s layout, [DIR.md](DIR.md)); DATE's year shows two digits at 29, four from 30 ([DATE.md](DATE.md)) | `[M]` |
+| `MODE 1` to `MODE 21` | accepted: the text that follows wraps at that width (at 1, one character per line) `[M [cmd_open_misc_20261203.out](../../scratchpad/cmd_open_misc_20261203.out), [m2_dirnarrow_20261216.out](../../scratchpad/m2_dirnarrow_20261216.out)]` | `[M]` |
 | `MODE 0`, `MODE 41`, `MODE 80`, `MODE` with no number | `Invalid parameter`, on the MSX2 (NMS 8250) as on the MSX1 machines | `[M]` |
+
+Up to 32 columns the screen is SCREEN 1, above 32 SCREEN 0 (as traced for `MODE 20`, `MODE 32` and `MODE 40`); either
+way it is cleared `[M]`.
+
+## Implementation notes
+
+For implementers: how the reference does it, as measured.
 
 ### What it does `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out)]`
 
@@ -23,7 +44,19 @@ No `$0005` call: `MODE n` with n up to 32 writes the width into LINL32 (`$F3AF`)
 above 32 into LINL40 (`$F3AE`) and INITXT (`$006C`, SCREEN 0) -- both through page 0's CALSLT, so the screen is
 cleared and LINLEN follows. The CF-3300 runs DOS in SCREEN 1 at 29 columns (LINL40 39, LINL32 29, LINLEN 29, SCRMOD
 1): `MODE 32` keeps SCREEN 1 at 32, `MODE 40` goes to SCREEN 0 at 40; the same calls on the VG-8020 + HBD-F1.
+Traced: `MODE 32`, `MODE 20`, `MODE 40`.
 
 ## Open
 
-- The screen state afterwards (screen mode, width, cleared?), widths below 32; whether COMMAND.COM 1.08 has any way to 80 columns on an MSX2 `[A]`.
+- Whether `MODE 33` to `MODE 39` take the SCREEN 0 path as `MODE 40` does (the threshold is traced only at 32 and 40)
+  `[A]`.
+- Whether COMMAND.COM 1.08 has any way to 80 columns on an MSX2 `[A]`.
+- `MODE 22` to `MODE 28` (not tried) `[A]`.
+- `MODE 276`: whether a number above 255 wraps (to 20) or is refused `[A]`.
+- `MODE 32X` (trailing characters) and `MODE  32` (two spaces) `[A]`.
+
+---
+
+Measured on: National CF-3300, Philips VG-8020 + HBD-F1, Philips NMS 8250, with Microsoft's MSX-DOS 1.03 /
+COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out),
+[cmd_width_20261203.out](../../scratchpad/cmd_width_20261203.out), [cmd_width2_20261203.out](../../scratchpad/cmd_width2_20261203.out)).

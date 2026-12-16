@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # The program environment — what a .COM program gets (contract C)
 
-> **Spec:** DRAFT 1 (2026-12-03), review passes 1 and 2 (2026-12-14) applied. Published: MSX2 Technical Handbook ch.3 §1.3, §2.4, §4 `[P]`. Measured under
+> **Sources:** Published: MSX2 Technical Handbook ch.3 §1.3, §2.4, §4 `[P]`. Measured under
 > Microsoft's MSXDOS.SYS 1.03 / COMMAND.COM 1.08 on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips
 > NMS 8250, the same on all three except where a row says otherwise ([args_20261203.out](../../scratchpad/args_20261203.out) for 25 command
 > lines, probe [args.asm](../../probes/dos/args.asm) + [args_probe.py](../../probes/dos/args_probe.py);
@@ -25,6 +25,18 @@ function 00h; both return to COMMAND.COM (function 00h published `[P]`; measured
 
 ## Specification
 
+### In short: what a program may rely on
+
+| rely on | do not rely on |
+| --- | --- |
+| `$0005` for every DOS call, function in C `[P]` | a fixed address for anything of MSX-DOS's own: take the top of memory from `($0006)` -- it is `$D606` after a plain boot, lower when a cartridge or a program claims RAM |
+| `($0006)` as the top of its memory, `$0100` as its load and entry address `[P]` | the register values at entry other than SP's `$0000` on top: they are measured, not published |
+| the FCBs at `$005C` / `$006C` and the tail at `$0080` `[P]` | the tail at `$0080` after the first disk call: `$0080` is also the default DMA, so copy the tail first |
+| RET (with the stack it was given) or function 00h to end `[P]` | memory above `($0006)`, and the cells MSX-DOS keeps there |
+| the MSX slot routines in page 0 (`$000C`, `$0014`, `$001C`, `$0024`, `$0030`) `[P]` | interrupts after a slot routine: RDSLT, WRSLT, CALSLT, CALLF and ENASLT on page 3's slot returned with them off (below); enable them again if needed |
+| functions 00h-30h as published in the MSX2 Technical Handbook `[P]` | the answers to functions past 30h, or to the unpublished disk-ROM entries |
+
+
 ### Memory and entry
 
 | item | value | |
@@ -32,11 +44,11 @@ function 00h; both return to COMMAND.COM (function 00h published `[P]`; measured
 | `$0000`-`$00FF` | the system scratch area, used "for exchanging data with other programs" | `[P 1.3]` |
 | `$0000` | the warm boot: a jump there returns to COMMAND.COM | `[P 4]` `[M]` |
 | `$0005` | the BDOS entry, function in C | `[P 4]` |
-| `($0006)` | the TPA's end; MSXDOS.SYS lies above it. `$D606` on all three machines after a plain boot. **Not fixed: MSXDOS.SYS places itself below the disk ROM's RAM.** After a corpus program (a memory manager, NMS 8250) lowered the disk ROM's RAM and went through BASIC's CALL SYSTEM, `$4030` answered `$D7D8` (under ours, the same moment) and Microsoft's start called `$50A9` with HL = `$D106`, DE = `$D780` -- `$500` lower than its `$D606` / `$DC80` -- and COMMAND.COM ran `$500` lower too (SP `$D029`, IY `$D75B`, its BUFIN buffer `$CE56`); the move is whole pages (`$D7D8` alone would allow `$4A8`). BASIC's `CLEAR` (HIMEM `$DC00`, `$D800`, `$C000`) does not move it ([m4_reloc_20261216.out](../../scratchpad/m4_reloc_20261216.out)). zerobas measured the disk ROMs moving the `$4030` value (`$F34B`) down by exactly N when a cartridge claims N bytes before them, so a plain boot on a machine with such a cartridge moves it too `[A]` (not measured at boot: see the rule next). **The rule, measured at power-on with a cartridge of ours claiming N = 0-473 bytes before the disk ROM, on the CF-3300 and the NMS 8250:** MSXDOS.SYS's end is the highest `$xx80` not above `$4030`'s answer, at most `$DC80`; its base and COMMAND.COM (stack, buffer) move down by the same whole pages: an answer of `$DC80` keeps `$D606`, `$DC7F`-`$DB80` gives `$D506`, `$DB7F` gives `$D406` ([m4_claim_20261216.out](../../scratchpad/m4_claim_20261216.out)); a claim of 143 bytes or more on the CF-3300 (138 on the NMS 8250) already moves it. Writing the disk ROM's cell `$F34B` directly does not: BASIC and CALL SYSTEM build it again ([m4_floor_20261216.out](../../scratchpad/m4_floor_20261216.out)). A program should take the top of its memory from `($0006)`, never assume `$D606` | `[P 1.3]` `[M]` `[M [m4_mm_20261216.out](../../scratchpad/m4_mm_20261216.out)]` |
+| `($0006)` | the TPA's end; MSXDOS.SYS lies above it. `$D606` on all three machines after a plain boot. **Not fixed: MSXDOS.SYS places itself below the disk ROM's RAM.** After a corpus program (a memory manager, NMS 8250) lowered the disk ROM's RAM and went through BASIC's CALL SYSTEM, `$4030` answered `$D7D8` (under ours, the same moment) and Microsoft's start called `$50A9` with HL = `$D106`, DE = `$D780` -- `$500` lower than its `$D606` / `$DC80` -- and COMMAND.COM ran `$500` lower too (SP `$D029`, IY `$D75B`, its BUFIN buffer `$CE56`); the move is whole pages (`$D7D8` alone would allow `$4A8`). BASIC's `CLEAR` (HIMEM `$DC00`, `$D800`, `$C000`) does not move it ([m4_reloc_20261216.out](../../scratchpad/m4_reloc_20261216.out)). zerobas measured the disk ROMs moving the `$4030` value (`$F34B`) down by exactly N when a cartridge claims N bytes before them, so a plain boot on a machine with such a cartridge moves it too `[A]` (not measured at boot: see the rule next). **The rule, measured at power-on with a cartridge of ours claiming N = 0-473 bytes before the disk ROM, on the CF-3300 and the NMS 8250:** MSXDOS.SYS's end is the highest `$xx80` not above `$4030`'s answer, at most `$DC80`; its base and COMMAND.COM (stack, buffer) move down by the same whole pages: an answer of `$DC80` keeps `$D606`, `$DC7F`-`$DB80` gives `$D506`, `$DB7F` gives `$D406` ([m4_claim_20261216.out](../../scratchpad/m4_claim_20261216.out)); a claim of 143 bytes or more on the CF-3300 already moves it; on the NMS 8250, 137 keeps it and 142 moves it (138, from its floor `$DD09` less N, was not run itself). On the CF-3300 the start's `$50A9` was not caught, so its base's move is read from COMMAND.COM's stack and buffer and from ($0006) at `A>` ([m4_cmdplace_20261216.out](../../scratchpad/m4_cmdplace_20261216.out)). The VG-8020 + HBD-F1 was not run `[A]`. **zerobas-dos does the same**, by the same rule, down to 25 pages (Microsoft's: 27); past that, its start stops with "not enough memory" ([m4_kmax_20261216.out](../../scratchpad/m4_kmax_20261216.out)). Writing the disk ROM's cell `$F34B` directly does not: BASIC and CALL SYSTEM build it again ([m4_floor_20261216.out](../../scratchpad/m4_floor_20261216.out)). A program should take the top of its memory from `($0006)`, never assume `$D606` | `[P 1.3]` `[M]` `[M [m4_mm_20261216.out](../../scratchpad/m4_mm_20261216.out)]` |
 | `$005C`, `$006C` | the first two parameters as FCBs (drive, name, extension) | `[P 2.4]` `[M]` |
 | `$0080` | the command tail `[M]`; the default DMA `[P 2.4]` `[M]` (a program's SFIRST with no SETDTA writes there, also after a program that moved it: [blockers_20261214.out](../../scratchpad/blockers_20261214.out)) | |
 | `$0100` | load and call address | `[P 2.4]` `[M]` |
-| registers at entry | AF = `$0044`, BC = `$581A`, DE = `$0080`, HL = `$0000`, IX = `$F195` / `$F196` / `$F197` (drive A's DPB address on each ROM, as ALLOC returns it: [rom-surface.md](rom-surface.md)), IY = `$DA40`; the same when the program runs from a batch file (all three; [args_20261203.out](../../scratchpad/args_20261203.out)). One program (ARGS.COM) run from `A>`: other sizes, a run from `B>` or after `DIR B:` (drive A's DPB, or the current drive's?) not tried `[A]` | `[M]` |
+| registers at entry | AF = `$0044`, BC = `$581A`, DE = `$0080`, HL = `$0000`, IX = `$F195` / `$F196` / `$F197` (drive A's DPB address on each ROM, as ALLOC returns it: [rom-surface.md](rom-surface.md)), IY = `$DA40`; the same when the program runs from a batch file (all three; [args_20261203.out](../../scratchpad/args_20261203.out)). With MSX-DOS one or two pages down, IY at COMMAND.COM's warm entry is `$D940` / `$D840` ([m4_cmdplace_20261216.out](../../scratchpad/m4_cmdplace_20261216.out)): it moves with `($0006)`; a program's IY there was not recorded `[A]`. One program (ARGS.COM) run from `A>`: other sizes, a run from `B>` or after `DIR B:` (drive A's DPB, or the current drive's?) not tried `[A]` | `[M]` |
 | SP | `$D529`, with `$0000` on top: a RET goes to the warm boot. (`($0006)` - `$DD`: `$D029` when MSX-DOS sat `$500` lower, [m4_mm_20261216.out](../../scratchpad/m4_mm_20261216.out)) | `[M]` |
 | interrupts, slots | on; port A8h = FFh (slot 3 in all four pages). The secondary-slot column (pg0 reads `$FFFF` without checking EXPTBL) reads 00 (CF-3300: all in 3-0) and AAh (NMS 8250: all in 3-2), where slot 3 is expanded; on the HBD-F1 slot 3 is **not expanded** (bootin's EXPTBL check), so its 0Fh is RAM contents, not a slot register | `[M]` `[M [bootin_now_20261214.out](../../scratchpad/bootin_now_20261214.out)]` |
 
@@ -170,6 +182,10 @@ not compare it `[A]`.
 
 ## Open
 
+- HL = B, A and `$F306` = 01h for every function, on all three ROMs (measured for a few functions, mostly on the NMS 8250) `[A]`.
+- The function numbers past the table between 31h and FEh other than those tried (31h, 6Bh, 6Ch, 6Fh): a full sweep `[A]`.
+- IX at a program's entry: drive A's DPB, or whatever the last ROM call left (a run after `DIR B:` would separate them) `[A]`.
+- The relocation rule (MSX-DOS moving down with a cartridge's claim) on the VG-8020 + HBD-F1 `[A]`.
 - A slot routine switching to another slot `[A]`.
 - I on a write: the same write or the next `[A]`.
 - The CP/M BIOS jump table (published as existing, "not normally used") `[P]`: none until a program needs one

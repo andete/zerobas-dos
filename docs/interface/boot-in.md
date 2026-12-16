@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # Boot-in — how the disk ROM starts MSXDOS.SYS (contract A)
 
-> **Spec:** DRAFT 1 (2026-12-03), review passes 1 and 2 (2026-12-14) applied. Published procedure: MSX2 Technical Handbook ch.3 §1.3 `[P]`. Measured with a
+> **Sources:** Published procedure: MSX2 Technical Handbook ch.3 §1.3 `[P]`. Measured with a
 > MSXDOS.SYS of ours put on a copy of the oracle disk in place of Microsoft's, so the machine's own disk ROM and the
 > disk's own boot sector start it, on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250
 > ([bootin_now_20261214.out](../../scratchpad/bootin_now_20261214.out), made by the kept probe [bootin.asm](../../probes/dos/bootin.asm) +
@@ -14,7 +14,7 @@ SPDX-License-Identifier: BSD-2-Clause
 > came from an earlier build of the probe, 6,493 bytes, and agree with it except the length and the `$0005` call's
 > A / HL (the probe's own values, which changed with the build); the slide file has a record for the CF-3300 only; the machine
 > keys CF / HB / M2 / M5 / VG are the openMSX machines of [absbuf_probe.py](../../probes/dos/absbuf_probe.py)). Every
-> register record is of our probe file, not of Microsoft's MSXDOS.SYS, which was never captured at entry `[A]`. The lab notes:
+> register record in the tables is of our probe file. Microsoft's MSXDOS.SYS was recorded at its entry too, by the COMMAND.COM probe (ENTRY1 in [kcells_20261214.out](../../scratchpad/kcells_20261214.out) and [m4_cmdplace_20261216.out](../../scratchpad/m4_cmdplace_20261216.out), on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250): BC = HL = `$0980`, its own length (2,432 bytes), DE = `0000`, SP = `$F51F`, IX = `$F195` / `$F196` / `$F197` -- as for ours `[M]`. The lab notes:
 > [phase0-surface.md](../phase0-surface.md) "Contract A".
 
 ## Summary
@@ -116,12 +116,34 @@ with Microsoft's file or ours -- whether this is the reference or the openMSX co
   [standin_zb_watch123_20261203.out](../../scratchpad/standin_zb_watch123_20261203.out)]`. Microsoft's MSXDOS.SYS
   boots there. Reported to zerobas.
 
+## One start that works: zerobas-dos's order
+
+This page and [rom-surface.md](rom-surface.md) give the parts: what the start is handed, and which calls it may
+make. zerobas-dos's MSXDOS.SYS puts them in this order, which boots on the four reference machines and on C-BIOS
+with zerobas's disk ROM. Each step's reasons and sources are in [build-design.md](../build-design.md) §3.2.
+
+1. `DI`, and a temporary stack in the TPA at once (where the resident part's stack goes may still be the disk ROM's RAM).
+2. Read the disk ROM's warm flag `$F340` and keep it.
+3. Call `$4030`; place the resident part so that its end is the highest `$xx80` not above the answer (at most
+   `$DC80`), patching its addresses when that is lower; too low: "not enough memory", stop.
+4. Move to the resident part's stack. Warm (BASIC's CALL SYSTEM) with MSX-DOS moved since: carry COMMAND.COM's
+   cells to the new place first. Copy the resident part up; install page 0 (the slot routines, `$0005`, `$0038`).
+5. Call `$50A9` (HL = the resident part's base, DE = its end); set the handler pointers `$F323` and `$F325`; write
+   `$F340` non-zero.
+6. Cold (the flag was 0): clear COMMAND.COM's cells and print the banner. Warm: keep the cells, print nothing.
+7. Load COMMAND.COM through the BDOS (FOPEN, set the DMA to `$0100`, RDBLK with a record size of 1 and a count
+   that stops below the resident part), and enter it at `$0100` with BC = HL = its length and SP at the resident
+   part's stack top. No COMMAND.COM: the reload prompt ([shell.md](shell.md)).
+
+Every BDOS call here goes through the resident part's own dispatcher, as a program's calls do
+([rom-surface.md](rom-surface.md)).
+
 ## Open
 
 - The largest MSXDOS.SYS the boot sector loads; whether it ever reads past `$C000` `[A]`.
 - Which of the start's settings the CF-3300's ROM needs before `$F37D` works from a full-RAM page 0
   ([rom-surface.md](rom-surface.md)) `[A]`.
-- Microsoft's MSXDOS.SYS's own entry state (all records are of our probe file); the NMS 8255 with the oracle disk `[A]`.
+- Microsoft's MSXDOS.SYS's entry beyond its registers (the registers are recorded: kcells, m4_cmdplace): page 0, the slots, the interrupt state at its entry; the NMS 8255 with the oracle disk `[A]`.
 - Steps 3 and 5 of the procedure (under 64 KB; no MSXDOS.SYS: Disk BASIC) `[A]`.
 - The rest of page 0 at entry (`$0000`, the RST vectors, `$0038`) and the interrupt mode; interrupts after an early
   `$F37D` call `[A]`.

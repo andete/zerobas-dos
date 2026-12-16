@@ -34,7 +34,7 @@ CLASSES = [
     ("TIME_INVALID", "COMMAND.COM", r"Invalid time", "", "a time refused: TIME_ENTER follows"),
     # ---- commands ----
     ("BAD_COMMAND", "COMMAND.COM", r"Bad command or file name", "", "neither an internal command nor a .COM / .BAT"),
-    ("FILE_NOT_FOUND", "COMMAND.COM", r"File not found", "", "no file matches (DIR, TYPE, COPY, DEL, BASIC's own too)"),
+    ("FILE_NOT_FOUND", "COMMAND.COM", r"File not found", "", "no file matches (DIR, TYPE, COPY, DEL; after BASIC NAME, BASIC prints its own)"),
     ("FILES_COPIED", "COMMAND.COM", r"(?P<n>\d+) files? copied", "", "COPY's count"),
     ("DIR_COUNT", "COMMAND.COM", r"(?P<n>\d+) files?(?: +(?P<free>\d+) bytes free)?", "",
      "DIR's count (and the free bytes on the same line from width 34)"),
@@ -43,12 +43,12 @@ CLASSES = [
     ("INVALID_DRIVE", "COMMAND.COM", r"Invalid drive specification(?P<werr>Write error)?(?: +(?P<n>\d+) files? copied)?", "",
      "a drive that is not there (below SELDSK FFh's count): X: alone, X:PROG, DIR, TYPE, DEL, REN's first name, COPY's "
      "any name (then COPY's count on the same row; the first COPY after a program also \"Write error\": cmd_drive)"),
-    ("INVALID_PARAMETER", "COMMAND.COM", r"Invalid parameter", "", "MODE outside 1-40, or no number"),
+    ("INVALID_PARAMETER", "COMMAND.COM", r"Invalid parameter", "", "MODE outside 1-40 or no number; VERIFY with no or another word than ON / OFF"),
     ("BAD_PARAMETER", "the disk ROM (FORMAT, $4025)", r"Bad parameter", "", "FORMAT: a choice not in the ROM's list"),
     ("DEL_ALL", "COMMAND.COM", r"Are you sure \(Y/N\)\?(?P<key>.*)", "Y deletes, N keeps, other keys ask again",
      "DEL *.*"),
     ("PAUSE", "COMMAND.COM", r"Strike a key when ready(?P<key>.*)", "any key; Ctrl-C in a batch: BATCH_TERMINATE",
-     "PAUSE, DIR /P's full screen, FORMAT before it starts"),
+     "PAUSE, DIR /P's full screen (FORMAT's own, after its choice, is the disk ROM's)"),
     ("BATCH_TERMINATE", "MSXDOS.SYS (its Ctrl-C handler)", r"Terminate batch file \(Y/N\)\?(?P<key>.*)",
      "Y or y ends, N or n goes on, other keys ask again", "Ctrl-C inside a batch file"),
     ("BREAK", "COMMAND.COM / the BDOS", r"(?P<before>.*?)\^C", "", "Ctrl-C (or CTRL+STOP) taken: the command ends"),
