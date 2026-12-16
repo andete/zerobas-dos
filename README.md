@@ -3,10 +3,14 @@ Copyright (c) 2026 Joost Yervante Damad
 SPDX-License-Identifier: BSD-2-Clause
 -->
 
-# zerobas-dos
+# zerobas-dos: an open-source MSX-DOS 1
 
-A clean-room, open-source `MSXDOS.SYS` and `COMMAND.COM` for MSX computers, compatible with MSX-DOS 1.03 and
-COMMAND 1.08.
+A clean-room, open-source `MSXDOS.SYS` and `COMMAND.COM` for MSX computers, compatible with **MSX-DOS 1** (1.03, with
+COMMAND 1.08).
+
+**This is MSX-DOS 1, not MSX-DOS 2.** It has no subdirectories, no memory mapper support and no DOS2 function
+calls. It is not a replacement for MSX-DOS 2 or Nextor. It is the small DOS that runs on any MSX with a disk drive,
+MSX1 included, in the 64 KB of RAM MSX-DOS 1 needs.
 
 It is a companion to [zerobas](https://github.com/andete/zerobas), a clean-room MSX1 BASIC and disk ROM. With
 zerobas's disk ROM, these two files make a bootable MSX-DOS 1 system with no Microsoft bytes anywhere. They also run
