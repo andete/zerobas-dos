@@ -31,10 +31,29 @@ jobs:
     needs: static
     steps:
       - uses: actions/checkout@v4
-      - name: Install tclsh, pasmo and openMSX
-        run: sudo apt-get update && sudo apt-get install -y tcl pasmo openmsx
+      - name: Install tclsh, pasmo and openMSX's build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tcl pasmo g++ make libsdl2-dev libsdl2-ttf-dev libglew-dev libao-dev libogg-dev \
+            libtheora-dev libxml2-dev libvorbis-dev tcl-dev libpng-dev zlib1g-dev
+      - name: openMSX at the pinned commit (pins/openmsx.pin), cached
+        id: omsx
+        uses: actions/cache@v4
+        with:
+          path: ~/openmsx-inst
+          key: openmsx-${{ runner.os }}-${{ hashFiles('pins/openmsx.pin') }}
+      - name: Build openMSX (on a cache miss)
+        if: steps.omsx.outputs.cache-hit != 'true'
+        run: |
+          c=$(grep -v '^#' pins/openmsx.pin | head -1)
+          git clone -q https://github.com/openMSX/openMSX.git "$RUNNER_TEMP/openMSX"
+          cd "$RUNNER_TEMP/openMSX" && git checkout -q "$c"
+          ./configure
+          make -j"$(nproc)" install INSTALL_BASE="$HOME/openmsx-inst"
       - name: Show openMSX
-        run: openmsx -v | head -1
+        run: |
+          echo "OPENMSX=$HOME/openmsx-inst/bin/openmsx" >> "$GITHUB_ENV"
+          "$HOME/openmsx-inst/bin/openmsx" -v | head -1
       - name: C-BIOS 0.34's disk machine (CBDOS_v0_34), built from its public repository
         run: |
           mkdir -p ~/.openMSX/share/machines        # openMSX's user folder: a fresh runner has none yet

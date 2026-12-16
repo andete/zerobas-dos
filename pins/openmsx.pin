@@ -1,0 +1,6 @@
+# openMSX, the emulator the recorded answers were made with: RELEASE_22_0-342-gf3c8a65bc (github.com/openMSX/openMSX).
+# CI builds this commit (ci.yml, replay; cached by this file's hash): Ubuntu's openMSX 21.0 ran our files on C-BIOS 0.34's
+# disk machine differently (every replayed script hung after its first command, 2026-12-16), so the emulator is pinned
+# as the ROMs are.
+# commit
+f3c8a65bc
