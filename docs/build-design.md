@@ -245,7 +245,7 @@ Bounds the code must meet, from the measurements: the resident part sits below `
 COMMAND.COM 1.08's); the whole file is loaded at a reload whatever its size, so the size is ours (Microsoft's: 6,528
 bytes, its checked area `$C300`-`$D345`). The commands' remaining `[A]` points (about 25, most in BASIC, FORMAT, DATE)
 are measured when their slice needs them, as M1 did. When M2 is done, the M1 and M2 halves are run together as M3's
-first step (both ours) on the four references, before the C-BIOS recording.
+first step (both ours) on the four references, before the C-BIOS recording. **Done 2026-12-16:** all 24 recorded scripts agree but cmd_basic on the MSX2 and cmd_drive (as in the one-file rows) and two timings of this row's own -- keys typed during a listing, a screen caught mid-scroll ([m3_both_judge_20261216.out](../scratchpad/m3_both_judge_20261216.out)).
 
 ## 6. To measure early in M1 (small, but the code depends on them)
 

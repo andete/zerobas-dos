@@ -19,6 +19,7 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 --base PATH boots from a copy of another image with Microsoft's MSXDOS.SYS / COMMAND.COM copied onto it
 --subject DIR puts the MSXDOS.SYS and / or COMMAND.COM found in DIR (ours, e.g. build/) on the disk copy in place of
               Microsoft's (deleted, then added as new files); the one not in DIR stays Microsoft's (the swap matrix)
+              ZB_KEEPDATE=1: ours get the replaced entries' time and date (DIR rows as long as the reference's)
 --trace SYM (with --subject) breakpoints on labels of OUR MSXDOS.SYS's resident part (SYM: its pasmo symbol file,
               build/resident.sym): each BDOS call's C / DE / SP, A / HL after the ROM, and the warm boot, the load,
               the disk-error handler -- lines "TR ..." in the output. Our own code only: no PC of anyone else's
@@ -467,6 +468,24 @@ def first_difference(want, got):
     return None
 
 
+def entry_stamp(img, name, stamp=None):
+    """A root-directory entry's time and date (bytes 22-25): read, or written when STAMP is given. Directory
+    metadata only, never a byte of a file: so our files under test list with a row as long as the reference's."""
+    p = DC.bpb(img)
+    for i in range(p["root_entries"]):
+        off = p["root_off"] + 32 * i
+        if img[off] in (0, 0xE5):
+            continue
+        e = img[off:off + 11]
+        if e[0:8].decode("latin-1").rstrip() + "." + e[8:11].decode("latin-1").rstrip() != name:
+            continue
+        if stamp is None:
+            return bytes(img[off + 22:off + 26])
+        img[off + 22:off + 26] = stamp
+        return stamp
+    return None
+
+
 def main():
     args = sys.argv[1:]
     steps, files = [], []
@@ -545,8 +564,11 @@ def main():
             for name in ("MSXDOS.SYS", "COMMAND.COM"):
                 f = os.path.join(subject, name)
                 if os.path.exists(f):
+                    stamp = entry_stamp(img, name)     # ZB_KEEPDATE=1: the replaced entry's time and date kept
                     delete_file(img, name)
                     fat12_add(img, *name.split("."), open(f, "rb").read())
+                    if os.environ.get("ZB_KEEPDATE") == "1" and stamp:
+                        entry_stamp(img, name, stamp)
                     ours.append(name)                  # ours: its bytes may be shown
         guard_contents(steps, ours)
         open(dsk, "wb").write(img)
