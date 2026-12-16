@@ -14,8 +14,6 @@ SHIFT    equ 0
     endif
 TPAEND0  equ 0D606h     ; ($0006) unmoved
 RESEND0  equ 0DC80h     ; the end of our part unmoved: the start compares $4030's answer with it (never moved)
-KMAX     equ 40h        ; the most pages we move down (MSX-DOS at $9606, COMMAND.COM's shell at $8300); fewer
-                        ; left: not enough memory. Ours: Microsoft's lowest not measured
 TPAEND   equ 0D606h-SHIFT     ; ($0006), the BDOS entry: our resident part starts here      [program-environment.md]
 CK_START equ 0D613h-SHIFT     ; checksum: start of the registered area, the re-entry address  [shell.md]
 CK_LEN   equ 0D615h-SHIFT     ;           its length in words
@@ -46,6 +44,7 @@ R4030    equ 4030h      ; returns HL = the bottom of the disk ROM's RAM
 R50A9    equ 50A9h      ; HL = $D606, DE = $DC80: returns IX = DE = drive B's DPB
 
 ; ---- BIOS (MSX2 Technical Handbook appendix 1 / 4) ----
+CLPRIM   equ 0F38Ch     ; the BIOS's RAM inter-slot call for a primary slot (MSX work area, zerobas sysvars.inc)
 EXPTBL   equ 0FCC1h     ; the main ROM's slot
 
 ; ---- page 0 (program-environment.md) ----

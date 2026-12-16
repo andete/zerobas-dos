@@ -7,6 +7,10 @@
 
         include "../../build/resident.sym"
 
+KMAX    equ (p3code+SHIFT-0C000h)/256 ; the most pages we move down: our slot routines (p3code up) stay in page 3,
+                                ; where they may switch page 2. Fewer left: not enough memory. Microsoft's runs down to
+                                ; 27 pages, ours to 25 (this, KMAX); from 28 neither boots (m4_kmax_20261216.out)
+
         org TPA
 
 start:  di                      ; (session_probe --trace: a label here)
@@ -117,11 +121,33 @@ cells:
         jp r_load               ; COMMAND.COM, entered at $0100
 
 
-; nomem: the disk ROM's RAM leaves less than KMAX pages: nothing of ours is placed yet; the message through the disk
-; ROM's own BDOS for Disk BASIC ($F37D), then stop
-nomem:  ld de,memtxt
-        ld c,9
-        call F37D
+; nomem: the disk ROM's RAM leaves us more than KMAX pages down: nothing of ours is placed, page 0 is not ours yet.
+; The message through the main ROM's CHPUT ($00A2), called by the BIOS's CLPRIM ($F38C, MSX work area: A = the
+; new $A8, IX the target, the old $A8 on the stack above the return address, AF' the callee's AF -- zerobas's
+; spec-sub2-p0cb.md, from C-BIOS's source) with page 0 on the main ROM's primary slot (EXPTBL); our stack in page
+; 2, below any such floor, as page 0 goes away under the call. Interrupts stay off. ($F37D at this point printed
+; nothing: m4_kmax_20261216.out.)
+nomem:  di
+        ld sp,0C000h
+        ld hl,memtxt
+nm1:    ld a,(hl)
+        cp '$'
+        jr z,stop
+        push hl
+        call nmch
+        pop hl
+        inc hl
+        jr nm1
+nmch:   ex af,af'               ; the character, as CHPUT's A
+        in a,(0A8h)
+        push af                 ; the $A8 to come back to
+        and 0FCh
+        ld b,a
+        ld a,(EXPTBL)
+        and 3
+        or b                    ; page 0: the main ROM's primary slot
+        ld ix,00A2h
+        jp CLPRIM
 stop:   di
         halt
         jr stop

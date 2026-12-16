@@ -1734,6 +1734,176 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "Philips_VG_8020_HBDF1",
    "steps": [
     {
@@ -2033,7 +2203,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B)",
       "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) C",
@@ -2043,6 +2212,7 @@
       "  ? 9",
       "  Strike a key when ready",
       "  Bad parameter",
+      "  A>DIR",
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
@@ -2194,12 +2364,10 @@
     },
     {
      "screen": [
-      "  ? 9",
       "  Strike a key when ready",
       "  Bad parameter",
       "  A>DIR",
       "  Unsupported media type error reading",
-      "  drive A",
       "  drive A",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
@@ -2470,15 +2638,15 @@
     "",
     "DIR{0D}{0A}{1B}x5{0D}{0D}{0A}Unsupported media type error reading drive A{0D}{0A}{0D}{0A}A>{BUFIN}",
     "FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
-    "A{0D}{0A}{0D}{0A}1 - Single sided, 9 sectors{0D}{0A}2 - Double sided, 9 sectors{0D}{0A}",
-    "{0D}{0A}? ",
+    "A{0D}{0A}{0D}{0A}1 - Single sided, 9 sectors{0D}{0A}2 - Double sided, 9 sectors{0D}{0A}{0D}{0A}",
+    "? ",
     "1{0D}{0A}Strike a key when ready ",
     "",
     "{0D}{0A}Aborted{0D}{0A}A>{BUFIN}",
     "",
     "FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
-    "A{0D}{0A}{0D}{0A}1 - Single sided, 9 sectors{0D}{0A}2 - Double sided, 9 sectors{0D}{0A}",
-    "{0D}{0A}? ",
+    "A{0D}{0A}{0D}{0A}1 - Single sided, 9 sectors{0D}{0A}2 - Double sided, 9 sectors{0D}{0A}{0D}{0A}",
+    "? ",
     "1{0D}{0A}Strike a key when ready ",
     "",
     "",

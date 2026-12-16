@@ -38,6 +38,8 @@ ZB_ROMENTRY="SLOT:ADDR,..."  (environment) the registers as control arrives at d
               e.g. "3 3:4030,50A9" on the NMS 8250) while page 1 shows that slot: "CL ... ROM 50A9 ..."
 ZB_IRQ=FROM:TO (environment) between emulated seconds FROM and TO, the time of every interrupt taken at the $0038
               vector, whatever page 0 shows: "CL IRQ t=..." (gaps: interrupts off; typed keys are held 1/15 s)
+ZB_POLLS=1   (environment) each poll of a T: / P: / S: wait: "CL ... POLL same=N atprompt=0|1 crc=... csr=y,x" (a poll
+              while page 3 is off its usual slot is taken again 2 ms later, not counted, ZB_POLLS or not)
 ZB_CART=PATH (environment) a cartridge image of ours in the first cartridge slot (e.g. m4_claim.asm, D-M4RELOC)
 ZB_CALSLT=1  (environment) calls into the page-0 CALSLT ($001C: IX the target, IY the slot) and CALLF ($0030) while
               page 0 is RAM: "CL ... CALSLT IX=xxxx IY=xxxx" (ruling 2026-12-03: a call into the BIOS)
@@ -385,10 +387,10 @@ def build(steps, out, dsk, clock=False, dskb=None):
         "proc step {} {",
         "  incr ::i",
         "  if {$::i >= [llength $::acts]} { if {$::final} { exit }; set ::final 1; set ::last {}; set ::same 0;"
-        " set ::waited 0; set ::waitmode prompt; incr ::i -1; after time 0.25 stable; return }",
+        " set ::waited 0; set ::lag 0; set ::waitmode prompt; incr ::i -1; after time 0.25 stable; return }",
         "  lassign [lindex $::acts $::i] act w",
         "  if {$act ne {}} { eval $act }",
-        "  if {$w in {stable prompt until}} { set ::waitmode $w; set ::last {}; set ::same 0; set ::waited 0; after time 0.25 stable } else {",
+        "  if {$w in {stable prompt until}} { set ::waitmode $w; set ::last {}; set ::same 0; set ::waited 0; set ::lag 0; after time 0.25 stable } else {",
         "    after time $w { shot $::i; step } } }",
         # back at the A> prompt (cursor at column 3 of a row reading "A>", the published CSRY / CSRX cells) and
         # steady for 0.5 s; any other prompt: the screen unchanged for 8 s; 60 s at most
@@ -410,16 +412,28 @@ def build(steps, out, dsk, clock=False, dskb=None):
         "    if {$row ne {}} { set last [string trim $row] } }",
         "  return $last }",
         "proc stable {} {",
+        # a poll while page 3 is off its usual slot (a slot switch in progress: the disk ROM's reads, SSW) reads $FF for
+        # the screen's cells and the cursor's -- it is taken again 2 ms later, not counted (cmd_open_files on the
+        # VG-8020 + HBD-F1: such a poll put P: one batch prompt later, m4_kmax_20261216.out; likely also the 32-column
+        # read below)
+        # the polls after it keep their times (a shifted grid moved the K: screens recorded on the VG-8020)
+        "  if {$::p3 ne {} && [get_selected_slot 3] ne $::p3} { set ::lag [expr {$::lag + 0.002}];"
+        " after time 0.002 stable; return }",
         "  incr ::waited",
         "  set s [cap::screen]",
         "  if {$s eq $::last} { incr ::same } else { set ::same 0; set ::last $s }",
+    ] + ([  # ZB_POLLS=1: each poll of a wait -- the screen's checksum, how often unchanged, the cursor cells
+        '  clsay [format "POLL same=%d atprompt=%d crc=%08X csr=%d,%d" $::same [atprompt] [zlib crc32 $s] '
+        '[cap::byte 0xF3DC] [cap::byte 0xF3DD]]',
+    ] if os.environ.get("ZB_POLLS") else []) + [
         "  if {($::waitmode eq {prompt} && $::same >= 2 && [atprompt]) || ($::waitmode eq {stable} && $::same >= 8)",
         # U: a picture at another width than the last one only when two polls agree (the HBD-F1 once read a 40-column
         # screen as 32 columns for one poll: cmd_misc, cmd_progenv under our COMMAND.COM); the usual case unchanged
         "      || ($::waitmode eq {until} && [string match \"*$::want\" [lastline]] && ([lindex $s 0] == $::lastw || $::same >= 1))",
         "      || $::waited > 240} { if {$::waited > 240} { shot \"$::i TIMEOUT\" } else { shot $::i }; step; return }",
-        "  after time 0.25 stable }",
-        'after time 14 { type "\\r"; after time 4 step }',
+        "  set d [expr {0.25 - $::lag}]; set ::lag 0; after time $d stable }",
+        'set ::p3 {}; set ::lag 0',
+        'after time 14 { set ::p3 [get_selected_slot 3]; type "\\r"; after time 4 step }',
         "after time 900 exit", ""])
 
 

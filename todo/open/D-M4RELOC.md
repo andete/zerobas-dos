@@ -36,5 +36,13 @@
          such a gap was timing alone, under ours moved the Enter
          ([m4_keyloss_20261216.out](../../scratchpad/m4_keyloss_20261216.out)). The script now answers by keys (K:D,
          K:I, P:), re-recorded; both ours agree unmoved and moved, and the NMS 8250 / 8255 difference at that step is gone.
-      5. Open: `nomem` (more than KMAX = `$40` pages) runs before anything of ours is placed and prints through the
-         disk ROM's `$F37D`: not tried on a machine (needs a claim of ~16 KB); Microsoft's lowest placement not measured.
+      5. 2026-12-16, the depth ([m4_kmax_20261216.out](../../scratchpad/m4_kmax_20261216.out)): from about 28 pages
+         down (a claim of ~7000 bytes) neither pair boots -- the machine stops before MSX-DOS. At 23 pages ours placed
+         itself right but COMMAND.COM never came: our slot routines, then just above COMMAND.COM's cells, were in page
+         2 and switched it away under themselves. ✅ Moved to the top of our code; KMAX (25) now follows from where
+         they start, and past it the start stops with its message through CLPRIM / CHPUT (✅ shown on both machines;
+         `$F37D` printed nothing). Ours matches Microsoft's down to 25 pages on both machines.
+         **Open:** Microsoft's also runs at 26 and 27 pages (claims of ~6.6-6.9 KB); ours stops there. At 27 pages only
+         `$C000`-`$C180` of ours is in page 3, which our stack and variables already fill: reaching it means a smaller
+         page-3 core of the slot routines (only what runs while page 2 is switched) -- a redesign, for a claim few
+         cartridges make.

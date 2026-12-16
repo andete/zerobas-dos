@@ -17,236 +17,6 @@ t_dk:   db "Dis", "k"+80h
         ds CK_START-$, 0
         ds CELLEND+1-CK_START, 0  ; $D613-$D6D4: COMMAND.COM's cells (start writes them)
 
-; ---- the slot routines (MSX2 TH appendix 1), run from page 3 so they may switch pages 0-2 ----
-
-; sswx: SSW, then the new register value into SLTTBL ($FCC5 + the primary slot, MSX2 TH appendix 4): the BIOS keeps
-; its copy of each expanded slot's register there and restores from it, so it must follow every change of ours
-; (m1_warm_20261215.out: without it the CF-3300 lost page 0 in a program's STROUT). Clobbers A, E.
-sx:     and 3                   ; sx: A = the slot (expanded), H = A8h now, C = the page's mask, D = its new bits:
-        rrca                    ; B := A8h with page 3 on the slot's primary, C := the mask's complement, then sswx
-        rrca
-        ld b,a
-        ld a,h
-        and 3Fh
-        or b
-        ld b,a
-        ld a,c
-        cpl
-        ld c,a
-sswx:   call SSW
-        push hl
-        ld a,l
-        and c
-        or d
-        ld e,a
-        ld a,b
-        rlca
-        rlca
-        and 3
-        add a,0C5h
-        ld l,a
-        ld h,0FCh
-        ld (hl),e
-        pop hl
-        ret
-
-; RDSLT: A = slot, HL = address; returns A = the byte. WRSLT: the same, E = the byte. Interrupts off.
-rdslt:  push hl
-        ld hl,rdh
-        jr rw
-wrslt:  push hl
-        ld hl,wrh
-rw:     di
-        ld (cf_slot),a
-        ld (cf_jp+1),hl
-        pop hl
-        ld a,h
-        ld (cf_pg),a
-        jr cf_core
-rdh:    ld a,(hl)
-        ret
-wrh:    ld (hl),e
-        ret
-
-; CALLF: RST 30h / DB slot / DW address; on into CALSLT with IY high = the slot, IX = the address (IX and IY not
-; kept, as the BIOS's CALLF does not keep them, MSX2 TH appendix 1)
-callf:  ex (sp),hl
-        push af
-        push de
-        ld a,(hl)
-        ld iyh,a
-        inc hl
-        ld e,(hl)
-        inc hl
-        ld d,(hl)
-        inc hl
-        push de
-        pop ix
-        pop de
-        pop af
-        ex (sp),hl
-
-; CALSLT: IY high = slot, IX = address
-cslt:   di
-        ld (cf_jp+1),ix
-        push af
-        ld a,ixh
-        ld (cf_pg),a
-        ld a,iyh
-        ld (cf_slot),a
-        pop af
-        ; fall through
-
-; cf_core: cf_slot, cf_pg (an address high byte: its page is switched) and cf_jp set; registers the caller's;
-; (sp) = where to return. A target in page 3 runs where it is. The page and the slot's register come back as they
-; were for this page's bits only.
-cf_core:
-        push af
-        ld a,(cf_pg)
-        cp 0C0h
-        jr c,cf_sw
-        pop af
-        jp cf_jp
-cf_sw:  pop af
-        call cf_sv
-        ld a,(cf_pg)
-        call sela
-        push hl                 ; H = A8h before, L = the register before
-        push bc                 ; C = the page's mask
-        ld a,(cf_slot)
-        push af
-        call cf_rg
-        call cf_jp
-        di
-        call cf_sv
-        pop af                  ; the slot
-        pop bc
-        pop hl
-        bit 7,a
-        jr z,cf_nr
-        push hl
-        push bc
-        ld e,a
-        ld a,l
-        and c
-        ld d,a                  ; this page's bits as they were
-        in a,(0A8h)
-        ld h,a
-        ld a,e
-        call sx
-        pop bc
-        pop hl
-cf_nr:  in a,(0A8h)
-        ld b,a
-        ld a,c
-        cpl
-        and b
-        ld b,a
-        ld a,h
-        and c
-        or b
-        out (0A8h),a
-cf_rg:  ld hl,(cf_af)               ; the registers, from cf_*
-        push hl
-        pop af
-        ld bc,(cf_bc)
-        ld de,(cf_de)
-        ld hl,(cf_hl)
-        ret
-cf_sv:  ld (cf_hl),hl            ; the registers, to cf_*
-        ld (cf_bc),bc
-        ld (cf_de),de
-        push af
-        pop hl
-        ld (cf_af),hl
-        ret
-
-; ENASLT: A = slot, H bits 7-6 = the page; selects it and leaves it. Page 3 (where we run) is left as it is.
-enslt:  di
-        push hl
-        push de
-        push bc
-        push af
-        ld (cf_slot),a
-        ld a,h
-        cp 0C0h
-        call c,sela
-        pop af
-        pop bc
-        pop de
-        pop hl
-        ret
-
-; sel: switch page B (0-2) to the slot in cf_slot (MSX2 TH slot id: bit 7 expanded, bits 3-2 secondary, 1-0
-; primary). Returns H = A8h before, L = the slot's secondary register before (expanded slots only), C = the page's
-; bits in A8h / the secondary register. Clobbers AF, B, DE.
-sela:   rlca                    ; sela: A = an address's high byte, its page
-        rlca
-        and 3
-        ld b,a
-sel:    ld a,(cf_slot)
-        ld e,a
-        and 3
-        ld d,a                  ; the primary << 2p
-        ld a,e
-        rrca
-        rrca
-        and 3
-        ld e,a                  ; the secondary << 2p
-        ld c,3                  ; the mask << 2p
-        sla b
-        inc b                   ; B = 2p + 1: 2p single shifts
-        jr sel0
-sel1:   sla c
-        sla d
-        sla e
-sel0:   djnz sel1
-        in a,(0A8h)
-        ld h,a
-        ld a,(cf_slot)
-        bit 7,a
-        jr z,sel2
-        push bc
-        push de
-        ld d,e
-        call sx                 ; L = the register before
-        pop de
-        pop bc
-sel2:   ld a,c
-        cpl
-        and h
-        or d
-        out (0A8h),a
-        ret
-
-; $0038: the BIOS's own interrupt handler, through CALSLT to the main ROM's $0038
-; The main ROM's handler runs with page 0 switched to the ROM: a stack in page 0 (a program may put it there) would be
-; under the ROM while it pushes. Below $4000 we move to our own stack first: no BDOS call is under way then (r_bdos
-; runs on SYSSTK, in page 3), and an interrupt nested in the ROM's handler finds SP in page 3 and stays where it is.
-intr:   push af
-        push hl
-        ld hl,0
-        add hl,sp
-        ld a,h
-        cp 40h
-        jr nc,i_stay
-        ld sp,SYSSTK
-i_stay: push hl                 ; SP as it was, on whichever stack we are on now
-        push ix
-        push iy
-        ld a,(EXPTBL)
-        ld iyh,a
-        ld ix,0038h
-        call cslt
-        pop iy
-        pop ix
-        pop hl
-        ld sp,hl
-        pop hl
-        pop af
-        ei
-        ret
-
 ; ---- $0005: the BDOS, function in C (build-design 3.3) ----
 r_bdos: ld (usrsp),sp
         ld sp,SYSSTK
@@ -616,6 +386,239 @@ pstr:   ld a,(hl)
         inc hl
         rla
         jr nc,pstr
+        ret
+
+; ---- the slot routines (MSX2 TH appendix 1), run from page 3 so they may switch pages 0-2: the top of our code, so
+; they stay in page 3 when MSX-DOS moves down (D-M4RELOC: at 23 pages down, $BF06, the lowest code is in page 2;
+; nothing below switches page 2). p3code: the lowest address that must stay at $C000 or above (KMAX, msxdos.asm) ----
+p3code:
+
+; sswx: SSW, then the new register value into SLTTBL ($FCC5 + the primary slot, MSX2 TH appendix 4): the BIOS keeps
+; its copy of each expanded slot's register there and restores from it, so it must follow every change of ours
+; (m1_warm_20261215.out: without it the CF-3300 lost page 0 in a program's STROUT). Clobbers A, E.
+sx:     and 3                   ; sx: A = the slot (expanded), H = A8h now, C = the page's mask, D = its new bits:
+        rrca                    ; B := A8h with page 3 on the slot's primary, C := the mask's complement, then sswx
+        rrca
+        ld b,a
+        ld a,h
+        and 3Fh
+        or b
+        ld b,a
+        ld a,c
+        cpl
+        ld c,a
+sswx:   call SSW
+        push hl
+        ld a,l
+        and c
+        or d
+        ld e,a
+        ld a,b
+        rlca
+        rlca
+        and 3
+        add a,0C5h
+        ld l,a
+        ld h,0FCh
+        ld (hl),e
+        pop hl
+        ret
+
+; RDSLT: A = slot, HL = address; returns A = the byte. WRSLT: the same, E = the byte. Interrupts off.
+rdslt:  push hl
+        ld hl,rdh
+        jr rw
+wrslt:  push hl
+        ld hl,wrh
+rw:     di
+        ld (cf_slot),a
+        ld (cf_jp+1),hl
+        pop hl
+        ld a,h
+        ld (cf_pg),a
+        jr cf_core
+rdh:    ld a,(hl)
+        ret
+wrh:    ld (hl),e
+        ret
+
+; CALLF: RST 30h / DB slot / DW address; on into CALSLT with IY high = the slot, IX = the address (IX and IY not
+; kept, as the BIOS's CALLF does not keep them, MSX2 TH appendix 1)
+callf:  ex (sp),hl
+        push af
+        push de
+        ld a,(hl)
+        ld iyh,a
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push de
+        pop ix
+        pop de
+        pop af
+        ex (sp),hl
+
+; CALSLT: IY high = slot, IX = address
+cslt:   di
+        ld (cf_jp+1),ix
+        push af
+        ld a,ixh
+        ld (cf_pg),a
+        ld a,iyh
+        ld (cf_slot),a
+        pop af
+        ; fall through
+
+; cf_core: cf_slot, cf_pg (an address high byte: its page is switched) and cf_jp set; registers the caller's;
+; (sp) = where to return. A target in page 3 runs where it is. The page and the slot's register come back as they
+; were for this page's bits only.
+cf_core:
+        push af
+        ld a,(cf_pg)
+        cp 0C0h
+        jr c,cf_sw
+        pop af
+        jp cf_jp
+cf_sw:  pop af
+        call cf_sv
+        ld a,(cf_pg)
+        call sela
+        push hl                 ; H = A8h before, L = the register before
+        push bc                 ; C = the page's mask
+        ld a,(cf_slot)
+        push af
+        call cf_rg
+        call cf_jp
+        di
+        call cf_sv
+        pop af                  ; the slot
+        pop bc
+        pop hl
+        bit 7,a
+        jr z,cf_nr
+        push hl
+        push bc
+        ld e,a
+        ld a,l
+        and c
+        ld d,a                  ; this page's bits as they were
+        in a,(0A8h)
+        ld h,a
+        ld a,e
+        call sx
+        pop bc
+        pop hl
+cf_nr:  in a,(0A8h)
+        ld b,a
+        ld a,c
+        cpl
+        and b
+        ld b,a
+        ld a,h
+        and c
+        or b
+        out (0A8h),a
+cf_rg:  ld hl,(cf_af)               ; the registers, from cf_*
+        push hl
+        pop af
+        ld bc,(cf_bc)
+        ld de,(cf_de)
+        ld hl,(cf_hl)
+        ret
+cf_sv:  ld (cf_hl),hl            ; the registers, to cf_*
+        ld (cf_bc),bc
+        ld (cf_de),de
+        push af
+        pop hl
+        ld (cf_af),hl
+        ret
+
+; ENASLT: A = slot, H bits 7-6 = the page; selects it and leaves it. Page 3 (where we run) is left as it is.
+enslt:  di
+        push hl
+        push de
+        push bc
+        push af
+        ld (cf_slot),a
+        ld a,h
+        cp 0C0h
+        call c,sela
+        pop af
+        pop bc
+        pop de
+        pop hl
+        ret
+
+; sel: switch page B (0-2) to the slot in cf_slot (MSX2 TH slot id: bit 7 expanded, bits 3-2 secondary, 1-0
+; primary). Returns H = A8h before, L = the slot's secondary register before (expanded slots only), C = the page's
+; bits in A8h / the secondary register. Clobbers AF, B, DE.
+sela:   rlca                    ; sela: A = an address's high byte, its page
+        rlca
+        and 3
+        ld b,a
+sel:    ld a,(cf_slot)
+        ld e,a
+        and 3
+        ld d,a                  ; the primary << 2p
+        ld a,e
+        rrca
+        rrca
+        and 3
+        ld e,a                  ; the secondary << 2p
+        ld c,3                  ; the mask << 2p
+        sla b
+        inc b                   ; B = 2p + 1: 2p single shifts
+        jr sel0
+sel1:   sla c
+        sla d
+        sla e
+sel0:   djnz sel1
+        in a,(0A8h)
+        ld h,a
+        ld a,(cf_slot)
+        bit 7,a
+        jr z,sel2
+        push bc
+        push de
+        ld d,e
+        call sx                 ; L = the register before
+        pop de
+        pop bc
+sel2:   ld a,c
+        cpl
+        and h
+        or d
+        out (0A8h),a
+        ret
+
+; $0038: the BIOS's own interrupt handler, through CALSLT to the main ROM's $0038
+; The main ROM's handler runs with page 0 switched to the ROM: a stack in page 0 (a program may put it there) would be
+; under the ROM while it pushes. Below $4000 we move to our own stack first: no BDOS call is under way then (r_bdos
+; runs on SYSSTK, in page 3), and an interrupt nested in the ROM's handler finds SP in page 3 and stays where it is.
+intr:   push af
+        push hl
+        ld hl,0
+        add hl,sp
+        ld a,h
+        cp 40h
+        jr nc,i_stay
+        ld sp,SYSSTK
+i_stay: push hl                 ; SP as it was, on whichever stack we are on now
+        push ix
+        push iy
+        ld a,(EXPTBL)
+        ld iyh,a
+        ld ix,0038h
+        call cslt
+        pop iy
+        pop ix
+        pop hl
+        ld sp,hl
+        pop hl
+        pop af
+        ei
         ret
 
 t_er:   db " erro", "r"+80h
