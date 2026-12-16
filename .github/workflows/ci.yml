@@ -49,7 +49,7 @@ jobs:
           # build/packages.py names, from libsdl.org's release tags, into the same cached prefix
           P="$HOME/openmsx-inst"
           git clone -q --depth 1 -b release-3.4.18 https://github.com/libsdl-org/SDL.git "$RUNNER_TEMP/SDL"
-          cmake -S "$RUNNER_TEMP/SDL" -B "$RUNNER_TEMP/SDL/b" -DCMAKE_INSTALL_PREFIX="$P" -DCMAKE_BUILD_TYPE=Release
+          cmake -S "$RUNNER_TEMP/SDL" -B "$RUNNER_TEMP/SDL/b" -DCMAKE_INSTALL_PREFIX="$P" -DCMAKE_BUILD_TYPE=Release -DSDL_UNIX_CONSOLE_BUILD=ON
           cmake --build "$RUNNER_TEMP/SDL/b" -j"$(nproc)" && cmake --install "$RUNNER_TEMP/SDL/b"
           git clone -q --depth 1 -b release-3.2.2 https://github.com/libsdl-org/SDL_ttf.git "$RUNNER_TEMP/SDL_ttf"
           cmake -S "$RUNNER_TEMP/SDL_ttf" -B "$RUNNER_TEMP/SDL_ttf/b" -DCMAKE_INSTALL_PREFIX="$P" -DCMAKE_PREFIX_PATH="$P" \
