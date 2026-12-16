@@ -29,6 +29,8 @@ ZB_CALLS=1 (environment) every call into $0005 / $F37D, with either MSXDOS.SYS: 
 ZB_REGS=1    (environment) the calls' lines carry every other register too (AF B HL IX IY SP, the alternate set)
 ZB_CALSLT=1  (environment) calls into the page-0 CALSLT ($001C: IX the target, IY the slot) and CALLF ($0030) while
               page 0 is RAM: "CL ... CALSLT IX=xxxx IY=xxxx" (ruling 2026-12-03: a call into the BIOS)
+ZB_STACK=1   (environment) at every BUFIN call, the address ranges of $D400-$D5FF that changed since the last one:
+              lines "STK {from to} ..." (cap::changed: addresses only) -- where our COMMAND.COM's stack reached
 ZB_FCB=1     (environment) an SFIRST call's line (C = 11h) carries the 37 bytes of the FCB at DE: "FCB=<hex>"
               (ruling 2026-12-16: the FCB an SFIRST passes, recorded at the crossing; spec-plan.md)
 ZB_CHPUT=1   (environment) also every character printed through the BIOS's CHPUT entry $00A2, with the cursor
@@ -260,6 +262,10 @@ def calls_tcl(out):
                  '{clsay "CALLF"}']                                                            # RAM (MSX2 TH appendix)
     if os.environ.get("ZB_FCB"):                  # ruling 2026-12-16: the 37 bytes of the FCB an SFIRST call passes
         c += " FCB=[cap::fcbarg]"                   # (C = 11h, at DE), at the $0005 / $F37D crossing only (capture.tcl)
+    if os.environ.get("ZB_STACK"):                # which addresses of $D400-$D5FF changed between two BUFIN calls (C = 0Ah):
+        extra.append('cap::snap stk 0xD400 0xD600')   # our shell's variables and stack -- addresses only, never a value
+        extra.append('debug set_bp 0x0005 {[get_selected_slot 0] eq [get_selected_slot 3] && ([reg bc] & 255) == 10} '
+                     '{clsay "STK [cap::changed stk]"; cap::snap stk 0xD400 0xD600}')   # (cap::snap / cap::changed)
     lines = [say] + extra + [f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
              f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}']
     # every character the console prints, at the BIOS's published CHPUT entry ($00A2, MSX2 TH) while page 0 is the

@@ -1,0 +1,117 @@
+Result: our COMMAND.COM's stack, lowest address changed at or above varend per script: at most 114 bytes but under FORMAT (MODE through the BIOS's INITXT on the NMS 8250), 34 with Microsoft's MSXDOS.SYS and 88 with ours for most commands; FORMAT -- the disk ROM's dialogue, on our stack -- about 98 / 124 bytes on the CF-3300 and 154 on the NMS 8250 (to $D566), past the 128 kept free, over COPY's variables and cmdpos / tailpos, dead while it runs. The 128 cannot shrink; FORMAT's depth is now a build check against the line buffer.
+
+######## Microsoft's MSXDOS.SYS, our COMMAND.COM (every script)
+cmd_dir            CF  BUFIN   15  stack reached D5DE (34 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_dir            M2  BUFIN   15  stack reached D5D8 (40 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_type           CF  BUFIN    9  stack reached D5F2 (14 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_type           M2  BUFIN    9  stack reached D5E8 (24 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_copy           CF  BUFIN   17  stack reached D5DE (34 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_copy           M2  BUFIN   17  stack reached D5DE (34 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_copy2          CF  BUFIN   22  stack reached D5DE (34 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D578 D579 D57A D57B D57C D57D D57E D57F
+cmd_copy2          M2  BUFIN   22  stack reached D5DE (34 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D578 D579 D57A D57B D57C D57D D57E D57F
+cmd_delren         CF  BUFIN   16  stack reached D5DE (34 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_delren         M2  BUFIN   16  stack reached D5EA (22 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_misc           CF  BUFIN   34  stack reached D5C4 (60 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_misc           M2  BUFIN   34  stack reached D592 (110 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_batch          CF  BUFIN    4  stack reached D5E4 (28 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_batch          M2  BUFIN    8  stack reached D5E4 (28 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_format         CF  BUFIN    5  stack reached D5A4 (92 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_format         M2  BUFIN    5  stack reached D5A4 (92 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_format2        CF  BUFIN   10  stack reached D59E (98 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_format2        M2  BUFIN    9  stack reached D580 (128 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D578 D579 D57A D57B D57C D57D D57E D57F
+cmd_basic          CF  BUFIN    6  stack reached D5EE (18 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_basic          M2  BUFIN    6  stack reached D5E0 (32 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_open_date      CF  BUFIN   66  stack reached D5EA (22 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_open_date      M2  BUFIN   66  stack reached D5E8 (24 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_open_misc      CF  BUFIN   50  stack reached D5C4 (60 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_open_misc      M2  BUFIN   50  stack reached D592 (110 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_open_files     CF  BUFIN   22  stack reached D5DE (34 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_open_files     M2  BUFIN   22  stack reached D5DE (34 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_open_wp        CF  BUFIN    8  stack reached D5A0 (96 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_open_wp        M2  BUFIN    8  stack reached D580 (128 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D578 D579 D57A D57B D57C D57D D57E D57F
+cmd_reload_drive   CF  BUFIN    6  stack reached D5EE (18 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_reload_drive   M2  BUFIN    6  stack reached D5F0 (16 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_progenv        CF  BUFIN   16  stack reached D5DE (34 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_progenv        M2  BUFIN   16  stack reached D5EA (22 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_datewidth      CF  BUFIN   13  stack reached D5C0 (64 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_datewidth      M2  BUFIN   13  stack reached D592 (110 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_edit           CF  BUFIN   26  stack reached D5DE (34 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_edit           M2  BUFIN   26  stack reached D5E0 (32 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_more           CF  BUFIN   13  stack reached D5E8 (24 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_more           M2  BUFIN   13  stack reached D5E4 (28 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+session_ctrl       CF  BUFIN    6  stack reached D5DE (34 bytes)  changed just below varend: D57C D57D D57E D57F
+session_ctrl       M2  BUFIN    6  stack reached D5DE (34 bytes)  changed just below varend: D57C D57D D57E D57F
+session_reload     CF  BUFIN    7  stack reached D5EA (22 bytes)  changed just below varend: D57C D57D D57E D57F
+session_reload     M2  BUFIN    7  stack reached D5E0 (32 bytes)  changed just below varend: D57C D57D D57E D57F
+session_errors     CF  BUFIN    7  stack reached D5DE (34 bytes)  changed just below varend: D57C D57D D57E D57F
+session_errors     M2  BUFIN    7  stack reached D5DE (34 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_drive          CF  BUFIN   19  stack reached D5EA (22 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_drive          M2  BUFIN   19  stack reached D5EC (20 bytes)  changed just below varend: D57C D57D D57E D57F
+
+######## both ours (BOTH=1, every script)
+cmd_dir            CF  BUFIN   15  stack reached D5A8 (88 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_dir            M2  BUFIN   15  stack reached D5AA (86 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_type           CF  BUFIN    9  stack reached D5B4 (76 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_type           M2  BUFIN    9  stack reached D5B2 (78 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_copy           CF  BUFIN   17  stack reached D5AC (84 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_copy           M2  BUFIN   17  stack reached D5A0 (96 bytes)  changed just below varend: D570 D572 D573 D574 D575 D576 D57C D57D D57E D57F
+cmd_copy2          CF  BUFIN   22  stack reached D5AA (86 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D578 D579 D57A D57B D57C D57D D57E D57F
+cmd_copy2          M2  BUFIN   22  stack reached D5AC (84 bytes)  changed just below varend: D570 D572 D573 D574 D575 D576 D577 D578 D579 D57A D57C D57D D57E D57F
+cmd_delren         CF  BUFIN   16  stack reached D5AC (84 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_delren         M2  BUFIN   16  stack reached D5B0 (80 bytes)  changed just below varend: D570 D572 D573 D574 D575 D576 D57C D57D D57E D57F
+cmd_misc           CF  BUFIN   34  stack reached D5B2 (78 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_misc           M2  BUFIN   34  stack reached D58E (114 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_batch          CF  BUFIN    4  stack reached D5B0 (80 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_batch          M2  BUFIN    8  stack reached D5B0 (80 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_format         CF  BUFIN    5  stack reached D584 (124 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_format         M2  BUFIN    5  stack reached D588 (120 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_format2        CF  BUFIN   10  stack reached D584 (124 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_format2        M2  BUFIN    9  stack reached D580 (128 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D578 D579 D57A D57B D57C D57D D57E D57F
+cmd_basic          CF  BUFIN    6  stack reached D5B4 (76 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_basic          M2  BUFIN    6  stack reached D5AC (84 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_open_date      CF  BUFIN   66  stack reached D5B0 (80 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_open_date      M2  BUFIN   66  stack reached D5B0 (80 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_open_misc      CF  BUFIN   50  stack reached D5AC (84 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_open_misc      M2  BUFIN   50  stack reached D58E (114 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_open_files     CF  BUFIN   22  stack reached D5AC (84 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_open_files     M2  BUFIN   22  stack reached D5AC (84 bytes)  changed just below varend: D570 D572 D573 D574 D575 D576 D57C D57D D57E D57F
+cmd_open_wp        CF  BUFIN    8  stack reached D59A (102 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_open_wp        M2  BUFIN    8  stack reached D580 (128 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D578 D579 D57A D57B D57C D57D D57E D57F
+cmd_reload_drive   CF  BUFIN    6  stack reached D5E2 (30 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_reload_drive   M2  BUFIN    6  stack reached D5BE (66 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_progenv        CF  BUFIN   16  stack reached D5B8 (72 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_progenv        M2  BUFIN   16  stack reached D5BE (66 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_datewidth      CF  BUFIN   13  stack reached D5B4 (76 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_datewidth      M2  BUFIN   13  stack reached D58E (114 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_edit           CF  BUFIN   26  stack reached D5AC (84 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_edit           M2  BUFIN   26  stack reached D5AC (84 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_more           CF  BUFIN   13  stack reached D5AE (82 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D57C D57D D57E D57F
+cmd_more           M2  BUFIN   13  stack reached D5B0 (80 bytes)  changed just below varend: D570 D572 D573 D574 D575 D576 D57C D57D D57E D57F
+session_ctrl       CF  BUFIN    6  stack reached D5AC (84 bytes)  changed just below varend: D57C D57D D57E D57F
+session_ctrl       M2  BUFIN    6  stack reached D5A8 (88 bytes)  changed just below varend: D57C D57D D57E D57F
+session_reload     CF  BUFIN    7  stack reached D5B4 (76 bytes)  changed just below varend: D57C D57D D57E D57F
+session_reload     M2  BUFIN    7  stack reached D5AE (82 bytes)  changed just below varend: D57C D57D D57E D57F
+session_errors     CF  BUFIN    7  stack reached D5AA (86 bytes)  changed just below varend: D57C D57D D57E D57F
+session_errors     M2  BUFIN    7  stack reached D5A8 (88 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_drive          CF  BUFIN   19  stack reached D5B4 (76 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_drive          M2  BUFIN   19  stack reached D5B0 (80 bytes)  changed just below varend: D57C D57D D57E D57F
+
+######## with the deep lines' ranges: Microsoft's MSXDOS.SYS
+cmd_format2        CF  BUFIN   10  stack reached D59E (98 bytes)  changed just below varend: D57C D57D D57E D57F
+      line 8: D57E-D57E D59E-D5A3 D5D0-D5D2 D5D4-D5D4 D5D6-D5D6 D5E8-D5E8 D5EA-D5EA D5EC-D5F3
+cmd_format2        M2  BUFIN    9  stack reached D580 (128 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D578 D579 D57A D57B D57C D57D D57E D57F
+      line 6: D566-D5AF D5B1-D5CC D5CE-D5CE D5D0-D5E0 D5E2-D5E2 D5E5-D5F3
+      line 7: D56A-D56A D56C-D579 D57C-D57C D57E-D585 D587-D58A D58C-D590 D592-D594 D596-D5C5 D5C7-D5CA D5CC-D5D2 D5D4-D5E2 D5E5-D5F3
+cmd_misc           CF  BUFIN   34  stack reached D5C4 (60 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_misc           M2  BUFIN   34  stack reached D592 (110 bytes)  changed just below varend: D57C D57D D57E D57F
+      line 20: D592-D5F3
+
+######## with the deep lines' ranges: both ours
+cmd_format2        CF  BUFIN   10  stack reached D584 (124 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_format2        M2  BUFIN    9  stack reached D580 (128 bytes)  changed just below varend: D570 D571 D572 D573 D574 D575 D576 D577 D578 D579 D57A D57B D57C D57D D57E D57F
+      line 4: D59E-D5D0 D5D2-D5DC D5DE-D5DE D5E1-D5EC D5EE-D5F3
+      line 6: D566-D590 D592-D592 D594-D5AB D5AD-D5C3 D5C6-D5C8 D5CA-D5CA D5CC-D5DC D5DE-D5DE D5E1-D5EC D5EE-D5F3
+      line 7: D56C-D56C D56E-D576 D578-D582 D584-D5AA D5AC-D5B1 D5B4-D5BD D5C8-D5CE D5D0-D5D2 D5D4-D5F5
+cmd_misc           CF  BUFIN   34  stack reached D5B2 (78 bytes)  changed just below varend: D57C D57D D57E D57F
+cmd_misc           M2  BUFIN   34  stack reached D58E (114 bytes)  changed just below varend: D57C D57D D57E D57F
+      line 20: D58E-D5CE D5D0-D5D6 D5D8-D5D9 D5DB-D5F3
