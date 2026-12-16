@@ -32,7 +32,9 @@ from disk_probe_bdos import fat12_add  # noqa: E402
 
 OMSX = os.environ.get("OPENMSX") or shutil.which("openmsx") or "/opt/homebrew/bin/openmsx"
 PASMO = os.environ.get("PASMO") or shutil.which("pasmo") or "pasmo"
-DOS = os.environ.get("DOSDISK") or os.path.expanduser("~/Documents/msx/msx/disks/test.dsk")
+# the reference disk (MSX-DOS 1.03 / COMMAND 1.08), from $DOSDISK only; never attached itself, only copies of it. Unset:
+# opening it fails naming the variable. Runs with both files ours on a --base disk never open it (CI has none).
+DOS = os.environ.get("DOSDISK") or "$DOSDISK (unset: the path of an MSX-DOS 1.03 / COMMAND 1.08 disk image)"
 MACHINES = {
     "CF": ["-machine", "National_CF-3300"],
     "VG": ["-machine", "Philips_VG_8020", "-ext", "Philips_NMS_1200"],

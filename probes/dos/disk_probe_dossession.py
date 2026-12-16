@@ -7,7 +7,7 @@ Joost 2026-11-23 (the order "3, 2, 1"): MSX-DOS's commands are an INTEGRATION su
 COMMAND.COM and MSXDOS.SYS are Microsoft's, loaded from the user's disk; zerobas supplies the disk ROM, the BDOS
 and the boot, and every command reaches the disk through them.
 
-Both machines boot a private copy of the reference DOS disk (test.dsk: MSX-DOS 1.03 / COMMAND 1.08) with one known
+Both machines boot a private copy of the reference DOS disk ($DOSDISK: MSX-DOS 1.03 / COMMAND 1.08) with one known
 text file added (HELLO.TXT), answer the date prompt, then type each step of SESSION and snapshot after it: the
 text screen (the current mode's name table) and the cursor. After the session the disk image the machine wrote is
 read back -- the root directory (name, extension, attribute, size, date and time) and every file's bytes -- and compared too.
@@ -38,7 +38,7 @@ import dos_capture                                  # noqa: E402
 from disk_probe_bdos import fat12_add               # noqa: E402  (reuse, don't duplicate)
 
 OMSX = os.environ.get("OPENMSX") or shutil.which("openmsx") or "/opt/homebrew/bin/openmsx"
-DOS = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Documents/msx/msx/disks/test.dsk")
+DOS = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("DOSDISK", "$DOSDISK (unset)")
 MACHINES = (("CF", "National_CF-3300"), ("ZB", "C-BIOS_MSX1_EU_REPACK_DISK"))
 # 💽 docs/disk/port-readiness.md gap 3 (2026-11-26): DOSSESSION_ZB_MACHINE swaps zerobas's side for another host --
 # CBIOS2_CUR_MSX1_EU_NOBASIC_DISK (tools/install_cbios_msx2.py) is the C-BIOS port's: a C-BIOS checkout's own build,

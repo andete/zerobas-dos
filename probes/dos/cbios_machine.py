@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 import probe_tmp  # noqa: E402
 import openmsx_paths  # noqa: E402
 
-CBIOS = os.environ.get("CBIOS_REPO") or os.path.expanduser("~/projects/cbios")   # CI: a clone of github.com/cbios/cbios
+CBIOS = os.environ.get("CBIOS_REPO") or os.path.join(os.path.dirname(REPO), "cbios")   # CI: a clone of github.com/cbios/cbios
 
 
 def run(cmd, cwd, timeout=900):

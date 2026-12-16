@@ -6,7 +6,7 @@
 # WD2793's registers reachable in page 2 as well as page 1, `mem size 0x8000`). The installed openMSX still has the
 # old file, so this runs on an overlay user share (OPENMSX_USER_DATA): links to every entry of the user's share, and
 # an extensions/ holding the corrected Philips_NMS_1200.xml from the openMSX checkout (OPENMSX_SRC, default
-# ~/projects/openmsx). Nothing installed is changed.
+# ../openmsx beside this repo). Nothing installed is changed.
 #   bash probes/dos/runs/nms1200_fix.sh [f37d] [boot]      default: both
 #   f37d  rule 6: f37d E3 on the VG-8020 + NMS 1200, without and with --sltsync   -> scratchpad/nms1200_fix_20261215.out
 #   boot  rule 10 / X3: does the oracle disk now boot MSX-DOS there (bootwatch --oracle, then a session: P:, DIR)
@@ -15,7 +15,7 @@
 #              outside the repo): the boot session with no overlay      -> scratchpad/nms1200_installed_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
-SRC=${OPENMSX_SRC:-$HOME/projects/openmsx}
+SRC=${OPENMSX_SRC:-$(cd "$(dirname "$0")/../../../.." && pwd)/openmsx}
 U=$HOME/.openMSX/share
 O="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/nms1200_share"
 rm -rf "$O"; mkdir -p "$O/extensions"

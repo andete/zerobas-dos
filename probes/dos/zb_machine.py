@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 import probe_tmp  # noqa: E402
 import openmsx_paths  # noqa: E402
 
-ZEROBAS = os.path.expanduser("~/projects/zerobas")
+ZEROBAS = os.environ.get("ZEROBAS_REPO") or os.path.join(os.path.dirname(REPO), "zerobas")   # a zerobas checkout beside this one
 ROMS = ["build/zerobas-main-eu.rom", "build/disk.rom", "build/sub.rom"]
 
 
