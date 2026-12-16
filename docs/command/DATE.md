@@ -45,7 +45,20 @@ start ([command-line.md](command-line.md)) `[M]`. The date stamps files written 
 On the NMS 8250, `3/3/85` set **3 January 1985** (shown `Thu  1-03-1985`) in both runs, while `3.3.85` set 3 March;
 the VG-8020 + HBD-F1 set 3 March for both `[M]`; the cause is open `[A]`.
 
+### How it is set: the fields, then the BDOS `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out), the calls of cmd_misc and cmd_open_date]`
+
+COMMAND.COM reads three numbers in the machine's order with `-`, `/` or `.` between them -- a month or a day two
+digits at most, the year four (so `3-3-2001` on the CF-3300 is day 20, and on format 1 `2001-3-3` stops at the
+month's third digit) -- and leaves the rest of the line unread. A year below 100 becomes 1980-2079. Then SDATE
+(2Bh: HL the year, D the month, E the day) **judges the values**: `85-2-30`, `13-13-13` and the other machine's order
+reach the BDOS and are refused there; a line that does not parse (`2001-3-3` on format 1) never calls it. Either way:
+CR LF `Invalid date`, CR LF `Enter new date: `, BUFIN; an empty answer keeps the date. The same loop is the cold
+start's date prompt.
+
 ## Open
+
+- On the format-1 machines, the Enter after a refused `2001-3-3` calls GDATE, then SDATE with DE = `D30D` (refused:
+  "Invalid date" again) where an Enter elsewhere keeps the date with no call (cmd_open_date). Not reproduced by ours.
 
 - The NMS 8250's `3/3/85` → 3 January; date format 2 (no machine measured has it) `[A]`.
 - Whether `DATE` on the NMS 8250 writes the clock chip or only DOS's date `[A]`.

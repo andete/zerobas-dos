@@ -131,10 +131,12 @@ the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-1
    any name of a COPY -- is `Invalid drive specification`, before any file is touched (COPY: then its count, `0 files
    copied`, on the same row; REN's second name is not checked: `REN X C:Y` is a Rename error). Recorded: cmd_drive
    on the four references.
-6. **A program** (`FN0`): SETDTA, SFIRST (not found: `Bad command or file name`), FOPEN, then STROUT of `ESC y5` CR -- the cursor on again -- then SETDTA to
+6. **A program** (`FN0`): SETDTA, SFIRST of `FN0.???` (the first `.COM` or `.BAT` in the directory wins, others
+   passed with SNEXT; none: `Bad command or file name`; [command-line.md](../command/command-line.md)), FOPEN, then STROUT of `ESC y5` CR -- the cursor on again -- then SETDTA to
    `$0100`, **one** random block read (27h), SETDTA `$0080`, and the program runs.
 9. **The cold start:** COMMAND.COM's banner is CR LF, `COMMAND version 1.08`, CR LF, CR LF (one STROUT); then an FOPEN
-   (AUTOEXEC.BAT, batch files: slice 4); then the date prompt -- `Current date is ` by STROUT, the date by CONOUT,
+   (AUTOEXEC.BAT: when it opens, it runs as a batch file in place of the date prompt; [batch.md](../command/batch.md)
+   for how a batch line is read); then the date prompt -- `Current date is ` by STROUT, the date by CONOUT,
    CR LF `Enter new date: ` by STROUT, BUFIN, **CR LF** (not LF alone) -- or, with a clock, straight to the prompt.
 7. **DIR** sets the DMA again before every SNEXT, and calls SNEXT only for a name with wildcards; DIR /W prints each
    entry after the SNEXT that finds the next one (16 characters for the left one, 12 and CR LF for the right one).
@@ -143,7 +145,7 @@ the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-1
 The screens can not show item 4's empty rows (the screen reader keeps no empty row:
 [absbuf_probe.py](../../probes/dos/absbuf_probe.py) `screen_text`) nor items 2 and 6; since 2026-12-15 every answer
 records the console stream, and the comparator judges it exactly ([dev-workflow.md](../dev-workflow.md)). Our
-COMMAND.COM does all of the above since 2026-12-15 but item 9's FOPEN (slice 4); the bare DIR's search agrees since
+COMMAND.COM does all of the above since 2026-12-15 (item 9's FOPEN and batch files since 2026-12-16); the bare DIR's search agrees since
 2026-12-16 ([m2_volume_judge_20261216.out](../../scratchpad/m2_volume_judge_20261216.out)):
 
 - (Closed 2026-12-16.) **A bare DIR on the test disk** called SFIRST, then SNEXT, before its first name; ours did not:

@@ -14,5 +14,5 @@ SPDX-License-Identifier: BSD-2-Clause
 | `VERIFY ON`, `VERIFY OFF` | accepted, nothing printed | `[M]` |
 | `VERIFY` alone, `VERIFY XYZ` | `Invalid parameter` (no display of the state) | `[M]` |
 
-The setting is the BDOS's verify flag (function 2Eh); writes behave the same either way on the CF-3300 (zerobas's
+The setting is the BDOS's verify flag (function 2Eh, E = 1 for ON, 0 for OFF `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out)]`); writes behave the same either way on the CF-3300 (zerobas's
 measurements, [phase0-f37d.md](../phase0-f37d.md) background) `[A]`.

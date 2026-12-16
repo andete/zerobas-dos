@@ -15,7 +15,7 @@ SPDX-License-Identifier: BSD-2-Clause
 | cold start, no AUTOEXEC.BAT, no clock (CF-3300, VG-8020 + HBD-F1) | the banner, then "Current date is ..." / "Enter new date:" ([DATE.md](DATE.md)), then `A>` | `[M]` |
 | cold start, no AUTOEXEC.BAT, clock (NMS 8250) | the banner, then `A>` straight away: no date prompt | `[M]` |
 | a line longer than the screen width | wraps (the CF-3300's 29-column lines wrap "Not ready error reading drive A" before the `A`) | `[M]` |
-| a .COM and a .BAT of the same name (`SAME`) | the .COM runs `[M [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]` | `[M]` |
+| a .COM and a .BAT of the same name | **the one first in the directory runs**: the search is SFIRST of `NAME.???` (its FCB recorded, ruling 2026-12-16) and takes the first `.COM` or `.BAT` it finds, passing others with SNEXT (`XT.TXT` before `XT.COM`: one SNEXT, then XT.COM runs); `XB.BAT` before `XB.COM` ran the batch file, `SAME.COM` before `SAME.BAT` the program `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out), [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]`. A name with only other extensions is not measured `[A]` | `[M]` |
 | a name that is neither an internal command nor a .COM / .BAT file | `Bad command or file name` | `[M]` |
 | `B:` | the prompt becomes `B>`; the first disk access on B: of a one-drive machine asks "Insert diskette for drive B: / and strike a key when ready" | `[M]` |
 | `B:` on a two-drive machine (NMS 8255) | `B>`; B: is its own drive: no "insert diskette" swaps; with drive B empty, "Not ready error reading drive B" / "Abort, Retry, Ignore?" `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]` | `[M]` |

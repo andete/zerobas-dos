@@ -125,4 +125,4 @@ Grouped by the script that will measure them on Microsoft's files (recorded, as 
 - The date typed at the cold-start prompt and "Invalid date" ([DATE.md:19](command/DATE.md:19)).
 - The batch state `$D619` / `$D61B`-`$D6D4` ([batch.md](command/batch.md)).
 
-All slice 4 ([build-design.md](build-design.md) 5.1).
+All slice 4 ([build-design.md](build-design.md) 5.1): **done 2026-12-16** ([m2_slice4_judge_20261216.out](../scratchpad/m2_slice4_judge_20261216.out)).

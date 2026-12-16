@@ -5,7 +5,7 @@
 ; bytes from CBASE to c_end are the area registered with MSXDOS.SYS (shell.md): code and constants only. Variables,
 ; buffers and the stack are above it (VARBASE), unchecked.
 ;   c_warm   the registered start: MSXDOS.SYS re-enters here after a program (passing check), a Ctrl-C, an Abort
-;   c_start  from the loader: power-on and every reload
+;   warm     from the loader (command.asm), after the cold start's banner, AUTOEXEC.BAT and date prompt there
 
         include "../inc/command.inc"
 
@@ -13,19 +13,6 @@
 
 c_warm: jp warm                 ; (MSXDOS.SYS enters the registered start by a jump, SP = $DC00)
 
-c_start:
-        ld sp,STKTOP
-        call register           ; at our start and after every reload, as Microsoft's (shell.md)
-        ld a,(WARMF)
-        or a
-        jr nz,warm              ; a reload: straight to the prompt
-        inc a
-        ld (WARMF),a            ; non-zero: warm from now on
-        ld de,t_banner
-        call prs
-        ld a,(CLOCKF)           ; a clock: no date prompt (shell.md)
-        or a
-        call z,dprompt
 warm:   ld sp,STKTOP
 
 ; ---- the prompt (shell.md "Around a command line") ----------------------------------------------------------
@@ -49,9 +36,13 @@ prompt2:
         call docmd
         jr prompt
 
-; getline: BUFIN into linebuf (keeping its contents: the template), then a line feed after BUFIN's carriage return;
-; the line is ended with CR in the buffer. bufin: the same without the line feed (the date prompt's CR LF instead)
+; getline: the next line of a batch file (bline), or BUFIN into linebuf (keeping its contents: the template), then a
+; line feed after BUFIN's carriage return; the line is ended with CR in the buffer. bufin: the same without the line
+; feed (the date prompt's CR LF instead)
 getline:
+        ld a,(BATCHF)
+        or a
+        jp nz,bline
         call bufin
         ld a,10
         jp pch
@@ -154,6 +145,18 @@ cmdtab: db "DIR",0
         dw ren
         db "COPY",0
         dw copy
+        db "DATE",0
+        dw date
+        db "TIME",0
+        dw time
+        db "VERIFY",0
+        dw verify
+        db "MODE",0
+        dw mode
+        db "PAUSE",0
+        dw pause
+        db "REM",0
+        dw rem
         db 0
 
 ; chdrive: "X:" alone selects drive X -- SELDSK and nothing more -- if it is there, else "Invalid drive
@@ -191,26 +194,47 @@ extern: ld hl,(cmdpos)          ; the name (and its drive) into an FCB of ours, 
         ld a,(cmdfcb+1)
         cp ' '
         jp z,badcmd
-        ld hl,t_com
-        ld de,cmdfcb+9
-        ld bc,3
-        ldir
-        xor a                   ; as Microsoft's calls it (shell.md): SETDTA, SFIRST (none: Bad command), FOPEN,
-        ld (cmdfcb+12),a        ; the cursor on (ESC y5, CR), SETDTA $0100, one RDBLK of bytes up to us, SETDTA
-        ld de,dta               ; $0080 (a .BAT comes with batch files, build-design 5.1 slice 4)
+        ld a,'?'                ; as Microsoft's calls it (shell.md, m2_slice4): SETDTA, SFIRST of NAME.??? -- the
+        ld (cmdfcb+9),a         ; first entry in the directory that is a .COM or a .BAT wins, others are passed
+        ld (cmdfcb+10),a        ; with SNEXT (none: Bad command) -- FOPEN, the cursor on (ESC y5, CR); a .COM:
+        ld (cmdfcb+11),a        ; SETDTA $0100, one RDBLK of bytes up to us, SETDTA $0080; a .BAT: its first line
+        xor a
+        ld (cmdfcb+12),a
+        ld de,TPA               ; the search's DMA: $0100, where the program goes ($0080 holds its tail)
         ld c,F_SETDTA
         call BDOS
-        ld de,cmdfcb
         ld c,F_SFIRST
+ext1:   ld de,cmdfcb
         call BDOS
         inc a
         jp z,badcmd
+        ld hl,TPA+9
+        ld de,t_com
+        call cmp3
+        jr z,ext2
+        ld hl,TPA+9
+        ld de,t_bat
+        call cmp3
+        jr z,ext2
+        ld c,F_SNEXT
+        jr ext1
+ext2:   ld hl,TPA+1             ; the entry found
+        ld de,cmdfcb+1
+        ld bc,11
+        ldir
         ld de,cmdfcb
         ld c,F_FOPEN
         call BDOS
         inc a
         jp z,badcmd
+        ld a,(cmdfcb+9)
+        cp 'B'
+        jr nz,ext3
+        call batini             ; a batch file: from its first line on, at the prompt
         ld de,t_curon
+        call prs
+        jp prompt
+ext3:   ld de,t_curon
         call prs
         ld de,TPA
         ld c,F_SETDTA
@@ -237,21 +261,156 @@ extern: ld hl,(cmdpos)          ; the name (and its drive) into an FCB of ours, 
 badcmd: ld de,t_badcmd
         jp prs
 
+; cmp3: Z if the 3 bytes at HL are those at DE
+cmp3:   ld b,3
+cmp31:  ld a,(de)
+        cp (hl)
+        ret nz
+        inc hl
+        inc de
+        djnz cmp31
+        ret
+
+rem:    ret
+
+; ---- batch files (batch.md; the calls of cmd_batch / cmd_more and m2_slice4) ----------------------------------------
+; batini: cmdfcb (open) becomes the batch file, read from its start; the line that started it (from cmdpos) kept for
+; %0-%9; the batch flag set (MSXDOS.SYS's Ctrl-C asks "Terminate batch file" while it is)
+batini: ld hl,cmdfcb
+        ld de,BFCB
+        ld bc,12
+        ldir
+        ld b,25
+        xor a
+bti1:   ld (de),a
+        inc de
+        djnz bti1
+        ld hl,(cmdpos)
+        ld de,BARGS
+        ld b,127
+bti2:   ld a,(hl)
+        ld (de),a
+        inc hl
+        inc de
+        cp 13
+        jr z,bti3
+        djnz bti2
+        ld a,13
+        ld (de),a
+bti3:   ld a,1
+        ld (BATCHF),a
+        ret
+
+; bline: the batch file's next line into linebuf as Microsoft's reads it: FOPEN of the batch FCB (its random record
+; keeps the place; FOPEN sets the record size, so 1 again), SETDTA, then one RDBLK of one byte and its CONOUT at a
+; time, to the line feed. %0-%9 give the words of the line that started it, %% a '%', '%' before anything else
+; is dropped with it. At the file's end a CR and a line feed are given (two reads) and the batch is over.
+bline:  ld de,BFCB
+        ld c,F_FOPEN
+        call BDOS
+        ld hl,1
+        ld (BFCB+14),hl
+        ld de,BBYTE
+        ld c,F_SETDTA
+        call BDOS
+        ld hl,linebuf+2
+bln1:   call bread
+        cp '%'
+        jr nz,bln2
+        call bread
+        cp '%'
+        jr z,bln2
+        sub '0'
+        cp 10
+        jr nc,bln1
+        call barg
+        jr bln1
+bln2:   call bstore
+        cp 10
+        jr nz,bln1
+        dec hl                  ; the line ends with its CR
+        ld (hl),13
+        ret
+
+; bread: the batch file's next byte in A (HL kept); at its end CR, then LF, and the batch flag cleared
+bread:  push hl
+        ld hl,1
+        ld de,BFCB
+        ld c,F_RDBLK
+        call BDOS
+        pop hl
+        or a
+        ld a,(BBYTE)
+        jr z,brd1
+        xor a
+        ld (BATCHF),a
+        ld a,(BLAST)
+        cp 13
+        ld a,10
+        jr z,brd1
+        ld a,13
+brd1:   ld (BLAST),a
+        ret
+
+; barg: word A (0-9) of the line that started the batch file -- words are separated by spaces -- shown and stored
+barg:   ld de,BARGS
+        ld b,a
+bag1:   ld a,(de)
+        cp ' '
+        jr nz,bag2
+        inc de
+        jr bag1
+bag2:   ld a,b
+        or a
+        jr z,bag4
+bag3:   ld a,(de)
+        cp 13
+        ret z
+        inc de
+        cp ' '
+        jr nz,bag3
+        dec b
+        jr bag1
+bag4:   ld a,(de)
+        cp 13
+        ret z
+        cp ' '
+        ret z
+        call bstore
+        inc de
+        jr bag4
+
+; bstore: show A and store it at HL, HL on (A kept); a line longer than the buffer keeps its last place
+bstore: call pch
+        push de
+        push af
+        ex de,hl
+        ld hl,-(linebuf+129)
+        add hl,de
+        ex de,hl
+        jr c,bst1
+        ld (hl),a
+        inc hl
+bst1:   pop af
+        pop de
+        ret
+
         include "cmdparse.asm"
         include "cmddir.asm"
         include "cmdfile.asm"
         include "cmdcopy.asm"
         include "cmddate.asm"
+        include "cmdmisc.asm"
         include "cmdutil.asm"
 
 ; ---- texts ('$' ends each: STROUT) --------------------------------------------------------------------------------
-t_banner: db 13, 10, "COMMAND version 1.08", 13, 10, 13, 10, "$"
 t_badcmd: db "Bad command or file name", 13, 10, "$"
 t_nofile: db "File not found$"
 t_baddrv: db "Invalid drive specification$"
 t_curoff: db 27, "x5", 13, "$"
 t_curon:  db 27, "y5", 13, "$"
 t_com:  db "COM"
+t_bat:  db "BAT"
 
         if ($-CBASE) and 1      ; a whole number of words
         db 0
@@ -262,11 +421,12 @@ CKWORDS equ (c_end-CBASE)/2
 ; ---- variables (VARBASE: not checked) -----------------------------------------------------------------------------
 linebuf equ VARBASE             ; BUFIN: maximum, count, 127 characters and our CR
 cmdfcb  equ linebuf+130         ; the FCB a .COM is loaded with
-dirfcb  equ cmdfcb+40           ; DIR's search FCB
-dta     equ dirfcb+40           ; DIR's DMA: SFIRST / SNEXT put the drive byte and the 32-byte entry there
-srcfcb  equ dta+128             ; TYPE, DEL, REN, COPY: the source FCB (37 bytes)
-dstfcb  equ srcfcb+40           ; COPY: the target FCB
-cpsrc   equ dstfcb+40           ; COPY: the sources, a pointer and a mode each (CP_MAX)
+dirfcb  equ cmdfcb+37           ; DIR's and COPY's search FCB (an FCB: 37 bytes, the most the BDOS writes)
+dta     equ TAIL                ; the internal commands' DMA, $0080-$00FF: SFIRST / SNEXT's drive byte and 32-byte
+                                ; entry, TYPE's 128 bytes (the tail is read before: DIR's switches)
+srcfcb  equ dirfcb+37           ; TYPE, DEL, REN, COPY: the source FCB (37 bytes)
+dstfcb  equ srcfcb+37           ; COPY: the target FCB
+cpsrc   equ dstfcb+37           ; COPY: the sources, a pointer and a mode each (CP_MAX)
 cpn     equ cpsrc+3*CP_MAX      ; how many
 cptgt   equ cpn+1               ; the target's pointer (0: none) and mode
 cptmode equ cptgt+2
@@ -302,4 +462,7 @@ dyear   equ dcol+1              ; a date to show: the year (a byte when two digi
 dyw     equ dyear+2
 dday    equ dyw+1               ; the day and, next to it, the month (GDATE's E, D stored as one word)
 dmon    equ dday+1
-varend  equ dmon+1               ; (the build checks that it stays 128 bytes below STKTOP: Makefile)
+dtd     equ dmon+1              ; DATE / TIME: the descriptor in use
+dnums   equ dtd+2               ; DATE: the three numbers as parsed
+tnums   equ dnums+6             ; TIME: the hours, minutes, seconds as parsed
+varend  equ tnums+3               ; (the build checks that it stays 128 bytes below STKTOP: Makefile)

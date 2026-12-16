@@ -1,0 +1,787 @@
+######## cmd_dir
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 9 x free bytes: the files under test
+######## cmd_type
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_copy
+CF: 21 difference(s)
+   information step 11 'T:COPY T1.TXT CON': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 15 'P:': reference ('FILES_COPIED', (('n', '1'),)) / subject ('own-file-content', 'ABC')
+   information step 16 'T:TYPE C6.TXT': reference ('own-file-content', 'ABC') / subject ('FILE_NOT_FOUND', ())
+   information step 17 'T:DIR C*.* ': reference ('DIR_FILE', ('C1', 'TXT', '9', None)) / subject ('DIR_COUNT', (('n', '1'),))
+   effect      drive A's disk: B1.DAT: reference (5, 32, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject (3, 0, 2081, 0, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca')
+   effect      drive A's disk: C1.TXT: reference (9, 0, 0, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject None
+   effect      drive A's disk: C2.TXT: reference (23, 0, 2081, 0, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject None
+   effect      drive A's disk: C3.DAT: reference (20, 0, 2081, 0, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65449801191e4560e7') / subject None
+   effect      drive A's disk: C4.DAT: reference (3, 0, 2081, 0, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject None
+   effect      drive A's disk: C5.DAT: reference (5, 0, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject None
+   effect      drive A's disk: C6.TXT: reference (6, 0, 2081, 0, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2686e15e9529dbd') / subject None
+   effect      drive A's disk: T1.BAK: reference (15, 0, 2081, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (28, 0, 2081, 0, '45d4c9513ecbecc5300ee70cc77239f250e64c33edce3fb8a123aa73c7f6ecaf')
+   effect      drive A's disk: T2.BAK: reference (9, 0, 2081, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject None
+   effect      drive A's disk: T2.TXT: reference (9, 32, 0, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject (9, 0, 2081, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f')
+   calls       step 16 'T:TYPE C6.TXT': after out 1A 0F: reference 27 out 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 17 'T:DIR C*.* ': after out 1A 12 out: reference 1A 12 out 1A 12 out / subject 1B out 0E:FF out 19 out
+   stream      step 11 'T:COPY T1.TXT CON': line 1: reference '{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}...' / subject '{1B}x5{0D}       1 file copied{0D}{0A}A>'
+   stream      step 15 'P:': line 3: reference '       1 file copied{0D}{0A}A>' / subject 'ABC{0D}{0A}       1 file copied{0D}{0A}A>'
+   stream      step 16 'T:TYPE C6.TXT': line 1: reference '{1B}x5{0D}ABC{0D}{0A}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+HB: 21 difference(s)
+   information step 11 'T:COPY T1.TXT CON': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 15 'P:': reference ('FILES_COPIED', (('n', '1'),)) / subject ('own-file-content', 'ABC')
+   information step 16 'T:TYPE C6.TXT': reference ('own-file-content', 'ABC') / subject ('FILE_NOT_FOUND', ())
+   information step 17 'T:DIR C*.* ': reference ('DIR_FILE', ('C1', 'TXT', '9', None)) / subject ('DIR_COUNT', (('n', '1'),))
+   effect      drive A's disk: B1.DAT: reference (5, 32, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject (3, 0, 2081, 0, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca')
+   effect      drive A's disk: C1.TXT: reference (9, 0, 0, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject None
+   effect      drive A's disk: C2.TXT: reference (23, 0, 2081, 0, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject None
+   effect      drive A's disk: C3.DAT: reference (20, 0, 2081, 0, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65449801191e4560e7') / subject None
+   effect      drive A's disk: C4.DAT: reference (3, 0, 2081, 0, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject None
+   effect      drive A's disk: C5.DAT: reference (5, 0, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject None
+   effect      drive A's disk: C6.TXT: reference (6, 0, 2081, 0, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2686e15e9529dbd') / subject None
+   effect      drive A's disk: T1.BAK: reference (15, 0, 2081, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (28, 0, 2081, 0, '45d4c9513ecbecc5300ee70cc77239f250e64c33edce3fb8a123aa73c7f6ecaf')
+   effect      drive A's disk: T2.BAK: reference (9, 0, 2081, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject None
+   effect      drive A's disk: T2.TXT: reference (9, 32, 0, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject (9, 0, 2081, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f')
+   calls       step 16 'T:TYPE C6.TXT': after out 1A 0F: reference 27 out 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 17 'T:DIR C*.* ': after out 1A 12 out: reference 1A 12 out 1A 12 out / subject 1B out 0E:FF out 19 out
+   stream      step 11 'T:COPY T1.TXT CON': line 1: reference '{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}...' / subject '{1B}x5{0D}       1 file copied{0D}{0A}A>'
+   stream      step 15 'P:': line 3: reference '       1 file copied{0D}{0A}A>' / subject 'ABC{0D}{0A}       1 file copied{0D}{0A}A>'
+   stream      step 16 'T:TYPE C6.TXT': line 1: reference '{1B}x5{0D}ABC{0D}{0A}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+M2: 21 difference(s)
+   information step 11 'T:COPY T1.TXT CON': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 15 'P:': reference ('FILES_COPIED', (('n', '1'),)) / subject ('own-file-content', 'ABC')
+   information step 16 'T:TYPE C6.TXT': reference ('own-file-content', 'ABC') / subject ('FILE_NOT_FOUND', ())
+   information step 17 'T:DIR C*.* ': reference ('DIR_FILE', ('C1', 'TXT', '9', None)) / subject ('DIR_COUNT', (('n', '1'),))
+   effect      drive A's disk: B1.DAT: reference (5, 32, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject (3, 0, 23937, 20508, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca')
+   effect      drive A's disk: C1.TXT: reference (9, 0, 0, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject None
+   effect      drive A's disk: C2.TXT: reference (23, 0, 23937, 20504, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject None
+   effect      drive A's disk: C3.DAT: reference (20, 0, 23937, 20508, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65449801191e4560e7') / subject None
+   effect      drive A's disk: C4.DAT: reference (3, 0, 23937, 20513, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject None
+   effect      drive A's disk: C5.DAT: reference (5, 0, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject None
+   effect      drive A's disk: C6.TXT: reference (6, 0, 23937, 20528, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2686e15e9529dbd') / subject None
+   effect      drive A's disk: T1.BAK: reference (15, 0, 23937, 20520, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (28, 0, 23937, 20517, '45d4c9513ecbecc5300ee70cc77239f250e64c33edce3fb8a123aa73c7f6ecaf')
+   effect      drive A's disk: T2.BAK: reference (9, 0, 23937, 20521, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject None
+   effect      drive A's disk: T2.TXT: reference (9, 32, 0, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject (9, 0, 23937, 20518, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f')
+   calls       step 16 'T:TYPE C6.TXT': after out 1A 0F: reference 27 out 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 17 'T:DIR C*.* ': after out 1A 12 out: reference 1A 12 out 1A 12 out / subject 1B out 0E:FF out 19 out
+   stream      step 11 'T:COPY T1.TXT CON': line 1: reference '{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}...' / subject '{1B}x5{0D}       1 file copied{0D}{0A}A>'
+   stream      step 15 'P:': line 3: reference '       1 file copied{0D}{0A}A>' / subject 'ABC{0D}{0A}       1 file copied{0D}{0A}A>'
+   stream      step 16 'T:TYPE C6.TXT': line 1: reference '{1B}x5{0D}ABC{0D}{0A}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+M5: 21 difference(s)
+   information step 11 'T:COPY T1.TXT CON': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 15 'P:': reference ('FILES_COPIED', (('n', '1'),)) / subject ('own-file-content', 'ABC')
+   information step 16 'T:TYPE C6.TXT': reference ('own-file-content', 'ABC') / subject ('FILE_NOT_FOUND', ())
+   information step 17 'T:DIR C*.* ': reference ('DIR_FILE', ('C1', 'TXT', '9', None)) / subject ('DIR_COUNT', (('n', '1'),))
+   effect      drive A's disk: B1.DAT: reference (5, 32, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject (3, 0, 23937, 20508, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca')
+   effect      drive A's disk: C1.TXT: reference (9, 0, 0, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject None
+   effect      drive A's disk: C2.TXT: reference (23, 0, 23937, 20504, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject None
+   effect      drive A's disk: C3.DAT: reference (20, 0, 23937, 20508, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65449801191e4560e7') / subject None
+   effect      drive A's disk: C4.DAT: reference (3, 0, 23937, 20513, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject None
+   effect      drive A's disk: C5.DAT: reference (5, 0, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject None
+   effect      drive A's disk: C6.TXT: reference (6, 0, 23937, 20528, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2686e15e9529dbd') / subject None
+   effect      drive A's disk: T1.BAK: reference (15, 0, 23937, 20520, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (28, 0, 23937, 20517, '45d4c9513ecbecc5300ee70cc77239f250e64c33edce3fb8a123aa73c7f6ecaf')
+   effect      drive A's disk: T2.BAK: reference (9, 0, 23937, 20521, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject None
+   effect      drive A's disk: T2.TXT: reference (9, 32, 0, 0, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject (9, 0, 23937, 20518, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f')
+   calls       step 16 'T:TYPE C6.TXT': after out 1A 0F: reference 27 out 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 17 'T:DIR C*.* ': after out 1A 12 out: reference 1A 12 out 1A 12 out / subject 1B out 0E:FF out 19 out
+   stream      step 11 'T:COPY T1.TXT CON': line 1: reference '{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}...' / subject '{1B}x5{0D}       1 file copied{0D}{0A}A>'
+   stream      step 15 'P:': line 3: reference '       1 file copied{0D}{0A}A>' / subject 'ABC{0D}{0A}       1 file copied{0D}{0A}A>'
+   stream      step 16 'T:TYPE C6.TXT': line 1: reference '{1B}x5{0D}ABC{0D}{0A}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+######## cmd_copy2
+CF: 33 difference(s)
+   information step 1 'T:COPY T1.TXT CON.TXT': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 10 'T:COPY BIG.DAT BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / subject ('FILE_NOT_FOUND', ())
+   information step 11 'T:DIR BIG*.*': reference ('DIR_FILE', ('BIG', 'DAT', '65536', (1984, 1, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 12 'T:COPY BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / subject ('FILE_NOT_FOUND', ())
+   information step 13 'T:DIR E*.*': reference ('DIR_FREE', (('free', '251904'),)) / subject ('DIR_FREE', (('free', '323584'),))
+   information step 14 'T:DIR C*.*': reference ('DIR_FILE', ('C1', 'TXT', '16', (1984, 1, 1))) / subject ('DIR_COUNT', (('n', '1'),))
+   information step 15 'T:DIR *.CAT': reference ('DIR_FILE', ('T1', 'CAT', '23', (1984, 1, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 16 'T:DIR BIG*.*': reference ('DIR_FILE', ('BIG', 'DAT', '65536', (1984, 1, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 24 'T:DIR T*.TXT': reference ('DIR_FILE', ('T1', 'TXT', '15', None)) / subject ('DIR_FILE', ('T1', 'TXT', '23', (1984, 1, 1)))
+   effect      drive A's disk: B1.DAT: reference (5, 32, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject (3, 0, 2081, 0, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca')
+   effect      drive A's disk: BIG.DAT: reference (65536, 0, 2081, 0, 'ee68f4a00f13ab16203cb1452352f0372cd1c0ef6b8badf097ad10b78148d563') / subject None
+   effect      drive A's disk: BIG2.DAT: reference (49618, 0, 2081, 0, 'a865285e443d0bdffaf9db2d26fc3358d0679e498725dfe3eece1e532c38f27c') / subject None
+   effect      drive A's disk: C1.TXT: reference (16, 0, 2081, 0, '0c5b8ce9bb678be8c220575909f8d947cc9e90c2aa45d41b498b7faca9dda25d') / subject None
+   effect      drive A's disk: C2.DAT: reference (2, 0, 2081, 0, '38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153') / subject None
+   effect      drive A's disk: C3.DAT: reference (3, 0, 2081, 0, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject None
+   effect      drive A's disk: MSXBUNSE.ROM: reference (32768, 0, 11665, 41275, '1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d') / subject (82386, 0, 2081, 0, '89a305817ba0ac9bf3b23d3db37a7a2a8cb608b937ef6f1344dea9638be6f8d3')
+   effect      drive A's disk: T1.CAT: reference (23, 0, 2081, 0, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 32, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (23, 0, 2081, 0, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb')
+   calls       step 10 'T:COPY BIG.DAT BIG2.DAT': after out 1A 11: reference 0F 1A 27 16 1A 26 / subject out 0E:FF out 19 out
+   calls       step 11 'T:DIR BIG*.*': after out 1A 11 out: reference 1A 12 out 1A 12 out / subject 0E:FF out 19 out
+HB: 33 difference(s)
+   information step 1 'T:COPY T1.TXT CON.TXT': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 10 'T:COPY BIG.DAT BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / subject ('FILE_NOT_FOUND', ())
+   information step 11 'T:DIR BIG*.*': reference ('DIR_FILE', ('BIG', 'DAT', '65536', (1984, 1, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 12 'T:COPY BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / subject ('FILE_NOT_FOUND', ())
+   information step 13 'T:DIR E*.*': reference ('DIR_FREE', (('free', '251904'),)) / subject ('DIR_FREE', (('free', '323584'),))
+   information step 14 'T:DIR C*.*': reference ('DIR_FILE', ('C1', 'TXT', '16', (1984, 1, 1))) / subject ('DIR_COUNT', (('n', '1'),))
+   information step 15 'T:DIR *.CAT': reference ('DIR_FILE', ('T1', 'CAT', '23', (1984, 1, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 16 'T:DIR BIG*.*': reference ('DIR_FILE', ('BIG', 'DAT', '65536', (1984, 1, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 24 'T:DIR T*.TXT': reference ('DIR_FILE', ('T1', 'TXT', '15', None)) / subject ('DIR_FILE', ('T1', 'TXT', '23', (1984, 1, 1)))
+   effect      drive A's disk: B1.DAT: reference (5, 32, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject (3, 0, 2081, 0, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca')
+   effect      drive A's disk: BIG.DAT: reference (65536, 0, 2081, 0, 'ee68f4a00f13ab16203cb1452352f0372cd1c0ef6b8badf097ad10b78148d563') / subject None
+   effect      drive A's disk: BIG2.DAT: reference (49618, 0, 2081, 0, 'a865285e443d0bdffaf9db2d26fc3358d0679e498725dfe3eece1e532c38f27c') / subject None
+   effect      drive A's disk: C1.TXT: reference (16, 0, 2081, 0, '0c5b8ce9bb678be8c220575909f8d947cc9e90c2aa45d41b498b7faca9dda25d') / subject None
+   effect      drive A's disk: C2.DAT: reference (2, 0, 2081, 0, '38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153') / subject None
+   effect      drive A's disk: C3.DAT: reference (3, 0, 2081, 0, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject None
+   effect      drive A's disk: MSXBUNSE.ROM: reference (32768, 0, 11665, 41275, '1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d') / subject (82386, 0, 2081, 0, '89a305817ba0ac9bf3b23d3db37a7a2a8cb608b937ef6f1344dea9638be6f8d3')
+   effect      drive A's disk: T1.CAT: reference (23, 0, 2081, 0, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 32, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (23, 0, 2081, 0, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb')
+   calls       step 10 'T:COPY BIG.DAT BIG2.DAT': after out 1A 11: reference 0F 1A 27 16 1A 26 / subject out 0E:FF out 19 out
+   calls       step 11 'T:DIR BIG*.*': after out 1A 11 out: reference 1A 12 out 1A 12 out / subject 0E:FF out 19 out
+M2: 33 difference(s)
+   information step 1 'T:COPY T1.TXT CON.TXT': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 10 'T:COPY BIG.DAT BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / subject ('FILE_NOT_FOUND', ())
+   information step 11 'T:DIR BIG*.*': reference ('DIR_FILE', ('BIG', 'DAT', '65536', (2026, 12, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 12 'T:COPY BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / subject ('FILE_NOT_FOUND', ())
+   information step 13 'T:DIR E*.*': reference ('DIR_FREE', (('free', '251904'),)) / subject ('DIR_FREE', (('free', '323584'),))
+   information step 14 'T:DIR C*.*': reference ('DIR_FILE', ('C1', 'TXT', '16', (2026, 12, 1))) / subject ('DIR_COUNT', (('n', '1'),))
+   information step 15 'T:DIR *.CAT': reference ('DIR_FILE', ('T1', 'CAT', '23', (2026, 12, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 16 'T:DIR BIG*.*': reference ('DIR_FILE', ('BIG', 'DAT', '65536', (2026, 12, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 24 'T:DIR T*.TXT': reference ('DIR_FILE', ('T1', 'TXT', '15', None)) / subject ('DIR_FILE', ('T1', 'TXT', '23', (2026, 12, 1)))
+   effect      drive A's disk: B1.DAT: reference (5, 32, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject (3, 0, 23937, 20503, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca')
+   effect      drive A's disk: BIG.DAT: reference (65536, 0, 23937, 20524, 'ee68f4a00f13ab16203cb1452352f0372cd1c0ef6b8badf097ad10b78148d563') / subject None
+   effect      drive A's disk: BIG2.DAT: reference (49618, 0, 23937, 20524, 'a865285e443d0bdffaf9db2d26fc3358d0679e498725dfe3eece1e532c38f27c') / subject None
+   effect      drive A's disk: C1.TXT: reference (16, 0, 23937, 20496, '0c5b8ce9bb678be8c220575909f8d947cc9e90c2aa45d41b498b7faca9dda25d') / subject None
+   effect      drive A's disk: C2.DAT: reference (2, 0, 23937, 20499, '38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153') / subject None
+   effect      drive A's disk: C3.DAT: reference (3, 0, 23937, 20503, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject None
+   effect      drive A's disk: MSXBUNSE.ROM: reference (32768, 0, 11665, 41275, '1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d') / subject (82386, 0, 23937, 20524, '89a305817ba0ac9bf3b23d3db37a7a2a8cb608b937ef6f1344dea9638be6f8d3')
+   effect      drive A's disk: T1.CAT: reference (23, 0, 23937, 20507, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 32, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (23, 0, 23937, 20507, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb')
+   calls       step 10 'T:COPY BIG.DAT BIG2.DAT': after out 1A 11: reference 0F 1A 27 16 1A 26 / subject out 0E:FF out 19 out
+   calls       step 11 'T:DIR BIG*.*': after out 1A 11 out: reference 1A 12 out 1A 12 out / subject 0E:FF out 19 out
+M5: 33 difference(s)
+   information step 1 'T:COPY T1.TXT CON.TXT': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 10 'T:COPY BIG.DAT BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / subject ('FILE_NOT_FOUND', ())
+   information step 11 'T:DIR BIG*.*': reference ('DIR_FILE', ('BIG', 'DAT', '65536', (2026, 12, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 12 'T:COPY BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / subject ('FILE_NOT_FOUND', ())
+   information step 13 'T:DIR E*.*': reference ('DIR_FREE', (('free', '251904'),)) / subject ('DIR_FREE', (('free', '323584'),))
+   information step 14 'T:DIR C*.*': reference ('DIR_FILE', ('C1', 'TXT', '16', (2026, 12, 1))) / subject ('DIR_COUNT', (('n', '1'),))
+   information step 15 'T:DIR *.CAT': reference ('DIR_FILE', ('T1', 'CAT', '23', (2026, 12, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 16 'T:DIR BIG*.*': reference ('DIR_FILE', ('BIG', 'DAT', '65536', (2026, 12, 1))) / subject ('FILE_NOT_FOUND', ())
+   information step 24 'T:DIR T*.TXT': reference ('DIR_FILE', ('T1', 'TXT', '15', None)) / subject ('DIR_FILE', ('T1', 'TXT', '23', (2026, 12, 1)))
+   effect      drive A's disk: B1.DAT: reference (5, 32, 0, 0, 'aec94494529f5df2890259346faaacefb8b50e335faecdda58087a538e0c0489') / subject (3, 0, 23937, 20503, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca')
+   effect      drive A's disk: BIG.DAT: reference (65536, 0, 23937, 20524, 'ee68f4a00f13ab16203cb1452352f0372cd1c0ef6b8badf097ad10b78148d563') / subject None
+   effect      drive A's disk: BIG2.DAT: reference (49618, 0, 23937, 20524, 'a865285e443d0bdffaf9db2d26fc3358d0679e498725dfe3eece1e532c38f27c') / subject None
+   effect      drive A's disk: C1.TXT: reference (16, 0, 23937, 20496, '0c5b8ce9bb678be8c220575909f8d947cc9e90c2aa45d41b498b7faca9dda25d') / subject None
+   effect      drive A's disk: C2.DAT: reference (2, 0, 23937, 20499, '38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153') / subject None
+   effect      drive A's disk: C3.DAT: reference (3, 0, 23937, 20503, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject None
+   effect      drive A's disk: MSXBUNSE.ROM: reference (32768, 0, 11665, 41275, '1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d') / subject (82386, 0, 23937, 20524, '89a305817ba0ac9bf3b23d3db37a7a2a8cb608b937ef6f1344dea9638be6f8d3')
+   effect      drive A's disk: T1.CAT: reference (23, 0, 23937, 20507, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 32, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (23, 0, 23937, 20507, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb')
+   calls       step 10 'T:COPY BIG.DAT BIG2.DAT': after out 1A 11: reference 0F 1A 27 16 1A 26 / subject out 0E:FF out 19 out
+   calls       step 11 'T:DIR BIG*.*': after out 1A 11 out: reference 1A 12 out 1A 12 out / subject 0E:FF out 19 out
+######## cmd_delren
+CF: 17 difference(s)
+   information step 3 'T:DEL D1.TMP': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 5 'T:ERASE D2.TMP': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 9 'T:REN *.TMP *.OLD': reference ('PROMPT', 'A') / subject ('RENAME_ERROR', ())
+   information step 10 'T:RENAME D3.OLD D3.NEW': reference ('PROMPT', 'A') / subject ('RENAME_ERROR', ())
+   information step 14 'T:DIR D*.*': reference ('DIR_FILE', ('D3', 'NEW', '15', None)) / subject ('DIR_COUNT', (('n', '2'),))
+   effect      drive A's disk: D3.NEW: reference (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 32, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67')
+   calls       step 3 'T:DEL D1.TMP': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 5 'T:ERASE D2.TMP': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 9 'T:REN *.TMP *.OLD': after out 17: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 10 'T:RENAME D3.OLD D3.NEW': after out 17: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 14 'T:DIR D*.*': after out 1A 12 out: reference 1A 12 out 1B out 0E:FF / subject 1B out 0E:FF out 19 out
+   stream      step 3 'T:DEL D1.TMP': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 5 'T:ERASE D2.TMP': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 9 'T:REN *.TMP *.OLD': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}Rename error{0D}{0A}A>'
+   stream      step 10 'T:RENAME D3.OLD D3.NEW': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}Rename error{0D}{0A}A>'
+   stream      step 14 'T:DIR D*.*': line 1: reference '6DUMP     BIN   16391 02-10-16D3       NEW      15{0D}{0A}  ...' / subject '6DUMP     BIN   16391 02-10-16       2 files{0D}{0A}  374784...'
+HB: 17 difference(s)
+   information step 3 'T:DEL D1.TMP': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 5 'T:ERASE D2.TMP': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 9 'T:REN *.TMP *.OLD': reference ('PROMPT', 'A') / subject ('RENAME_ERROR', ())
+   information step 10 'T:RENAME D3.OLD D3.NEW': reference ('PROMPT', 'A') / subject ('RENAME_ERROR', ())
+   information step 14 'T:DIR D*.*': reference ('DIR_FILE', ('D3', 'NEW', '15', None)) / subject ('DIR_COUNT', (('n', '2'),))
+   effect      drive A's disk: D3.NEW: reference (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 32, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67')
+   calls       step 3 'T:DEL D1.TMP': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 5 'T:ERASE D2.TMP': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 9 'T:REN *.TMP *.OLD': after out 17: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 10 'T:RENAME D3.OLD D3.NEW': after out 17: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 14 'T:DIR D*.*': after out 1A 12 out: reference 1A 12 out 1B out 0E:FF / subject 1B out 0E:FF out 19 out
+   stream      step 3 'T:DEL D1.TMP': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 5 'T:ERASE D2.TMP': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 9 'T:REN *.TMP *.OLD': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}Rename error{0D}{0A}A>'
+   stream      step 10 'T:RENAME D3.OLD D3.NEW': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}Rename error{0D}{0A}A>'
+   stream      step 14 'T:DIR D*.*': line 3: reference 'D3       NEW      15{0D}{0A}       3 files   371712 bytes fr...' / subject '       2 files   374784 bytes free{0D}{0A}A>'
+M2: 17 difference(s)
+   information step 3 'T:DEL D1.TMP': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 5 'T:ERASE D2.TMP': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 9 'T:REN *.TMP *.OLD': reference ('PROMPT', 'A') / subject ('RENAME_ERROR', ())
+   information step 10 'T:RENAME D3.OLD D3.NEW': reference ('PROMPT', 'A') / subject ('RENAME_ERROR', ())
+   information step 14 'T:DIR D*.*': reference ('DIR_FILE', ('D3', 'NEW', '15', None)) / subject ('DIR_COUNT', (('n', '2'),))
+   effect      drive A's disk: D3.NEW: reference (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 32, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67')
+   calls       step 3 'T:DEL D1.TMP': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 5 'T:ERASE D2.TMP': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 9 'T:REN *.TMP *.OLD': after out 17: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 10 'T:RENAME D3.OLD D3.NEW': after out 17: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 14 'T:DIR D*.*': after out 1A 12 out: reference 1A 12 out 1B out 0E:FF / subject 1B out 0E:FF out 19 out
+   stream      step 3 'T:DEL D1.TMP': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 5 'T:ERASE D2.TMP': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 9 'T:REN *.TMP *.OLD': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}Rename error{0D}{0A}A>'
+   stream      step 10 'T:RENAME D3.OLD D3.NEW': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}Rename error{0D}{0A}A>'
+   stream      step 14 'T:DIR D*.*': line 3: reference 'D3       NEW      15{0D}{0A}       3 files   371712 bytes fr...' / subject '       2 files   374784 bytes free{0D}{0A}A>'
+M5: 17 difference(s)
+   information step 3 'T:DEL D1.TMP': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 5 'T:ERASE D2.TMP': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 9 'T:REN *.TMP *.OLD': reference ('PROMPT', 'A') / subject ('RENAME_ERROR', ())
+   information step 10 'T:RENAME D3.OLD D3.NEW': reference ('PROMPT', 'A') / subject ('RENAME_ERROR', ())
+   information step 14 'T:DIR D*.*': reference ('DIR_FILE', ('D3', 'NEW', '15', None)) / subject ('DIR_COUNT', (('n', '2'),))
+   effect      drive A's disk: D3.NEW: reference (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject None
+   effect      drive A's disk: T1.TXT: reference (15, 32, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67')
+   calls       step 3 'T:DEL D1.TMP': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 5 'T:ERASE D2.TMP': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 9 'T:REN *.TMP *.OLD': after out 17: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 10 'T:RENAME D3.OLD D3.NEW': after out 17: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 14 'T:DIR D*.*': after out 1A 12 out: reference 1A 12 out 1B out 0E:FF / subject 1B out 0E:FF out 19 out
+   stream      step 3 'T:DEL D1.TMP': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 5 'T:ERASE D2.TMP': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 9 'T:REN *.TMP *.OLD': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}Rename error{0D}{0A}A>'
+   stream      step 10 'T:RENAME D3.OLD D3.NEW': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}Rename error{0D}{0A}A>'
+   stream      step 14 'T:DIR D*.*': line 3: reference 'D3       NEW      15{0D}{0A}       3 files   371712 bytes fr...' / subject '       2 files   374784 bytes free{0D}{0A}A>'
+######## cmd_misc
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_batch
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_format
+CF: 11 difference(s)
+   information step 0 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 2 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 4 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 8 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 9 'T:DIR': reference ('FILE_NOT_FOUND', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Disk'), ('op', 'reading')))
+   information step 12 'T:DIR T1.TXT': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DISK_ERROR_ASK', ())
+   calls       step 7 'W:150': after out: reference 0E:FF out 19 out / subject 1A 11 out 0E:FF out 19
+   calls       step 12 'T:DIR T1.TXT': after out 1A 11 out: reference 1B out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 7 'W:150': line 1: reference '{1B}x5{0D}Drive name? (A,B) A{0D}{0A}{0D}{0A}1 - 1 side{0D}{...' / subject 'Bad command or file name{0D}{0A}{0D}{0A}A>'
+   stream      step 9 'T:DIR': line 0: reference 'DIR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>' / subject 'A2xDIR{0D}{0A}{0D}{0A}Disk error reading drive A{0D}{0A}Abor...'
+   stream      step 12 'T:DIR T1.TXT': line 0: reference 'DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}    ...' / subject 'R T1.TXT{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>'
+HB: 9 difference(s); accepted 1 x free bytes: the files under test
+   information step 0 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 2 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 4 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 8 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 9 'T:DIR': reference ('FILE_NOT_FOUND', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   calls       step 7 'W:150': after out: reference 0E:FF out 19 out / subject 1A 11 out 0E:FF out 19
+   calls       step 9 'T:DIR': after out 1A 11: reference out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 7 'W:150': line 1: reference '{1B}x5{0D}Drive name? (A,B) A{0D}{0A}{0D}{0A}1 - Single side...' / subject 'Bad command or file name{0D}{0A}{0D}{0A}A>'
+   stream      step 9 'T:DIR': line 0: reference 'DIR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>' / subject 'A2xDIR{0D}{0A}{0D}{0A}Unsupported media type error reading d...'
+M2: 9 difference(s); accepted 1 x free bytes: the files under test
+   information step 0 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 2 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 4 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 8 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 9 'T:DIR': reference ('FILE_NOT_FOUND', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   calls       step 7 'W:150': after out: reference 0E:FF out 19 out / subject 1A 11 out 0E:FF out 19
+   calls       step 9 'T:DIR': after out 1A 11: reference out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 7 'W:150': line 1: reference '{1B}x5{0D}Drive name? (A,B) A{0D}{0A}1 - Single Side{0D}{0A}...' / subject 'Bad command or file name{0D}{0A}{0D}{0A}A>'
+   stream      step 9 'T:DIR': line 0: reference 'DIR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>' / subject 'A2xDIR{0D}{0A}{0D}{0A}Unsupported media type error reading d...'
+M5: 9 difference(s); accepted 1 x free bytes: the files under test
+   information step 0 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 2 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 4 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 8 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 9 'T:DIR': reference ('FILE_NOT_FOUND', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   calls       step 7 'W:150': after out: reference 0E:FF out 19 out / subject 1A 11 out 0E:FF out 19
+   calls       step 9 'T:DIR': after out 1A 11: reference out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 7 'W:150': line 1: reference '{1B}x5{0D}Drive name? (A,B) A{0D}{0A}1 - Single Side{0D}{0A}...' / subject 'Bad command or file name{0D}{0A}{0D}{0A}A>'
+   stream      step 9 'T:DIR': line 0: reference 'DIR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>' / subject 'A2xDIR{0D}{0A}{0D}{0A}Unsupported media type error reading d...'
+######## cmd_format2
+CF: 15 difference(s)
+   information step 0 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 2 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+   information step 3 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 5 'S:': reference ('FORMAT_DRIVE', ()) / subject (nothing)
+   information step 7 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 9 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 11 'S:': reference ('BAD_PARAMETER', ()) / subject (nothing)
+   information step 21 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Disk'), ('op', 'reading')))
+   information step 23 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject ('PROMPT', 'A')
+   information step 25 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 27 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 28 'T:DIR': reference ('FILE_NOT_FOUND', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Disk'), ('op', 'reading')))
+   information step 31 'T:DIR T1.TXT': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DISK_ERROR_ASK', ())
+   calls       command lines: 12 BUFIN calls against 11
+   stream      command lines: 12 BUFIN calls against 11
+HB: 18 difference(s)
+   information step 0 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 2 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+   information step 3 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 5 'S:': reference ('FORMAT_DRIVE', ()) / subject (nothing)
+   information step 7 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 9 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 11 'S:': reference ('BAD_PARAMETER', ()) / subject (nothing)
+   information step 14 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 16 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 18 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 20 'S:': reference ('FORMAT_ABORTED', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   information step 21 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 23 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 25 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 27 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 28 'T:DIR': reference ('FILE_NOT_FOUND', ()) / subject ('BAD_COMMAND', ())
+   calls       command lines: 12 BUFIN calls against 10
+   stream      command lines: 12 BUFIN calls against 10
+M2: 18 difference(s)
+   information step 0 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 2 'S:': reference ('FORMAT_ABORTED', ()) / subject ('PROMPT', 'A')
+   information step 3 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 5 'S:': reference ('FORMAT_DRIVE', ()) / subject (nothing)
+   information step 7 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 9 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 11 'S:': reference ('BAD_PARAMETER', ()) / subject (nothing)
+   information step 14 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   information step 16 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 18 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 20 'S:': reference ('FORMAT_ABORTED', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   information step 21 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   information step 23 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 25 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 27 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 28 'T:DIR': reference ('FILE_NOT_FOUND', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   calls       command lines: 12 BUFIN calls against 10
+   stream      command lines: 12 BUFIN calls against 10
+M5: 18 difference(s)
+   information step 0 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 2 'S:': reference ('FORMAT_ABORTED', ()) / subject ('PROMPT', 'A')
+   information step 3 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 5 'S:': reference ('FORMAT_DRIVE', ()) / subject (nothing)
+   information step 7 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 9 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 11 'S:': reference ('BAD_PARAMETER', ()) / subject (nothing)
+   information step 14 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   information step 16 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 18 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 20 'S:': reference ('FORMAT_ABORTED', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   information step 21 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   information step 23 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 25 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 27 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 28 'T:DIR': reference ('FILE_NOT_FOUND', ()) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   calls       command lines: 12 BUFIN calls against 10
+   stream      command lines: 12 BUFIN calls against 10
+######## cmd_basic
+CF: 12 difference(s)
+   information step 0 'Q:BASIC': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BANNER_DOS', (('v', '1.03'),))
+   information step 1 'Q:PRINT FRE(0)': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 2 'Q:PRINT HEX$(PEEK(&HFC4A)+256*PEEK(&HFC4B))': reference (nothing) / subject ('unclassified', '*PEEK(&HFC4B))')
+   information step 3 'Q:FILES': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 4 'Q:CALL SYSTEM': reference ('basic-screen', 'IDEFDISK.COM COMMAND .COM') / subject ('BAD_COMMAND', ())
+   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 6 'T:BASIC HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 7 'Q:BASIC NOFILE.BAS': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BAD_COMMAND', ())
+   information step 8 'Q:CALL SYSTEM': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BAD_COMMAND', ())
+   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   calls       command lines: 12 BUFIN calls against 7
+   stream      command lines: 12 BUFIN calls against 7
+HB: 10 difference(s)
+   information step 0 'Q:BASIC': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BANNER_DOS', (('v', '1.03'),))
+   information step 1 'Q:PRINT FRE(0)': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 2 'Q:PRINT HEX$(PEEK(&HFC4A)+256*PEEK(&HFC4B))': reference (nothing) / subject ('unclassified', 'FC4B))')
+   information step 3 'Q:FILES': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 4 'Q:CALL SYSTEM': reference ('basic-screen', 'IDEFDISK.COM COMMAND .COM') / subject ('BAD_COMMAND', ())
+   information step 6 'T:BASIC HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 7 'Q:BASIC NOFILE.BAS': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BAD_COMMAND', ())
+   information step 8 'Q:CALL SYSTEM': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BAD_COMMAND', ())
+   calls       command lines: 12 BUFIN calls against 7
+   stream      command lines: 12 BUFIN calls against 7
+M2: 12 difference(s)
+   information step 0 'Q:BASIC': reference ('basic-screen', 'MSX BASIC version 2.1') / subject ('BANNER_DOS', (('v', '1.03'),))
+   information step 1 'Q:PRINT FRE(0)': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 2 'Q:PRINT HEX$(PEEK(&HFC4A)+256*PEEK(&HFC4B))': reference (nothing) / subject ('unclassified', 'FC4B))')
+   information step 3 'Q:FILES': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 4 'Q:CALL SYSTEM': reference ('basic-screen', 'IDEFDISK.COM COMMAND .COM') / subject ('BAD_COMMAND', ())
+   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 6 'T:BASIC HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 7 'Q:BASIC NOFILE.BAS': reference ('basic-screen', 'MSX BASIC version 2.1') / subject ('BAD_COMMAND', ())
+   information step 8 'Q:CALL SYSTEM': reference ('basic-screen', 'MSX BASIC version 2.1') / subject ('BAD_COMMAND', ())
+   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   calls       command lines: 12 BUFIN calls against 7
+   stream      command lines: 12 BUFIN calls against 7
+M5: 12 difference(s)
+   information step 0 'Q:BASIC': reference ('basic-screen', 'MSX BASIC version 2.1') / subject ('BANNER_DOS', (('v', '1.03'),))
+   information step 1 'Q:PRINT FRE(0)': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 2 'Q:PRINT HEX$(PEEK(&HFC4A)+256*PEEK(&HFC4B))': reference (nothing) / subject ('unclassified', 'FC4B))')
+   information step 3 'Q:FILES': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 4 'Q:CALL SYSTEM': reference ('basic-screen', 'IDEFDISK.COM COMMAND .COM') / subject ('BAD_COMMAND', ())
+   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 6 'T:BASIC HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 7 'Q:BASIC NOFILE.BAS': reference ('basic-screen', 'MSX BASIC version 2.1') / subject ('BAD_COMMAND', ())
+   information step 8 'Q:CALL SYSTEM': reference ('basic-screen', 'MSX BASIC version 2.1') / subject ('BAD_COMMAND', ())
+   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   calls       command lines: 12 BUFIN calls against 7
+   stream      command lines: 12 BUFIN calls against 7
+######## cmd_open_date
+CF: AGREE
+HB: 6 difference(s)
+   information step 26 'P:': reference ('DATE_INVALID', ()) / subject ('PROMPT', 'A')
+   information step 27 'Q:DATE': reference ('DATE_INVALID', ()) / subject ('DATE_CURRENT', (('date', (1985, 3, 3)), ('dow', 'Sun')))
+   calls       step 25 'K:\\r': after out: reference 2A 2B out / subject 0E:FF out 19 out
+   calls       step 27 'Q:DATE': after out: reference (end) / subject 2A out
+   stream      step 25 'K:\\r': line 2: reference 'Invalid date{0D}{0A}Enter new date: ' / subject 'A>'
+   stream      step 27 'Q:DATE': line 0: reference 'DATE{0D}{0D}{0A}{0D}{0A}Invalid date{0D}{0A}Enter new date: ' / subject 'DATE{0D}{0A}{1B}x5{0D}Current date is Sun  3-03-1985{0D}{0A}...'
+M2: 6 difference(s)
+   information step 26 'P:': reference ('DATE_INVALID', ()) / subject ('PROMPT', 'A')
+   information step 27 'Q:DATE': reference ('DATE_INVALID', ()) / subject ('DATE_CURRENT', (('date', (1985, 3, 3)), ('dow', 'Sun')))
+   calls       step 25 'K:\\r': after out: reference 2A 2B out / subject 0E:FF out 19 out
+   calls       step 27 'Q:DATE': after out: reference (end) / subject 2A out
+   stream      step 25 'K:\\r': line 2: reference 'Invalid date{0D}{0A}Enter new date: ' / subject 'A>'
+   stream      step 27 'Q:DATE': line 0: reference 'DATE{0D}{0D}{0A}{0D}{0A}Invalid date{0D}{0A}Enter new date: ' / subject 'DATE{0D}{0A}{1B}x5{0D}Current date is Sun  3-03-1985{0D}{0A}...'
+M5: 6 difference(s)
+   information step 26 'P:': reference ('DATE_INVALID', ()) / subject ('PROMPT', 'A')
+   information step 27 'Q:DATE': reference ('DATE_INVALID', ()) / subject ('DATE_CURRENT', (('date', (1985, 3, 3)), ('dow', 'Sun')))
+   calls       step 25 'K:\\r': after out: reference 2A 2B out / subject 0E:FF out 19 out
+   calls       step 27 'Q:DATE': after out: reference (end) / subject 2A out
+   stream      step 25 'K:\\r': line 2: reference 'Invalid date{0D}{0A}Enter new date: ' / subject 'A>'
+   stream      step 27 'Q:DATE': line 0: reference 'DATE{0D}{0D}{0A}{0D}{0A}Invalid date{0D}{0A}Enter new date: ' / subject 'DATE{0D}{0A}{1B}x5{0D}Current date is Sun  3-03-1985{0D}{0A}...'
+######## cmd_open_misc
+CF: 5 difference(s)
+   information step 69 'Q:BASIC HI': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BAD_COMMAND', ())
+   information step 71 'Q:BASIC A:HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 73 'T:DIR T1.TXT': reference (nothing) / subject ('DIR_FILE', ('T1', 'TXT', '8', None))
+   calls       command lines: 54 BUFIN calls against 51
+   stream      command lines: 54 BUFIN calls against 51
+HB: 5 difference(s)
+   information step 69 'Q:BASIC HI': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BAD_COMMAND', ())
+   information step 71 'Q:BASIC A:HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 73 'T:DIR T1.TXT': reference (nothing) / subject ('DIR_FILE', ('T1', 'TXT', '8', None))
+   calls       command lines: 54 BUFIN calls against 51
+   stream      command lines: 54 BUFIN calls against 51
+M2: 5 difference(s)
+   information step 69 'Q:BASIC HI': reference ('basic-screen', 'MSX BASIC version 2.1') / subject ('BAD_COMMAND', ())
+   information step 71 'Q:BASIC A:HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 73 'T:DIR T1.TXT': reference (nothing) / subject ('DIR_FILE', ('T1', 'TXT', '8', None))
+   calls       command lines: 54 BUFIN calls against 51
+   stream      command lines: 54 BUFIN calls against 51
+M5: 5 difference(s)
+   information step 69 'Q:BASIC HI': reference ('basic-screen', 'MSX BASIC version 2.1') / subject ('BAD_COMMAND', ())
+   information step 71 'Q:BASIC A:HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 73 'T:DIR T1.TXT': reference (nothing) / subject ('DIR_FILE', ('T1', 'TXT', '8', None))
+   calls       command lines: 54 BUFIN calls against 51
+   stream      command lines: 54 BUFIN calls against 51
+######## cmd_open_files
+CF: 11 difference(s); accepted 1 x a file under test in a listing; accepted 2 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 7 'T:COPY T1.TXT CON': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 12 'T:DIR *.TXT': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DIR_FILE', ('T1', 'TXT', '16', (1984, 1, 1)))
+   information step 20 'S:': reference ('PROMPT', 'A') / subject ('own-file-content', 'SECOND')
+   information step 21 'T:DEL C?.TXT': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 28 'T:DIR T*.*': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DIR_FILE', ('T1', 'TXT', '16', (1984, 1, 1)))
+   calls       step 12 'T:DIR *.TXT': after out 1A 12 out: reference 1A 12 out 1A 12 out / subject 1B out 0E:FF out 19 out
+   calls       step 21 'T:DEL C?.TXT': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   stream      step 7 'T:COPY T1.TXT CON': line 1: reference '{1B}x5{0D}HELLO{0D}{0A}       1 file copied{0D}{0A}A>' / subject '{1B}x5{0D}       1 file copied{0D}{0A}A>'
+   stream      step 12 'T:DIR *.TXT': line 1: reference '000 03-04-14T1       TXT       8{0D}{0A}T2       TXT       9...' / subject '000 03-04-14T1       TXT      16 84-01-01T2       TXT       ...'
+   stream      step 21 'T:DEL C?.TXT': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 28 'T:DIR T*.*': line 1: reference '{1B}x5{0D}T1       TXT       8{0D}{0A}T2       TXT       9{0...' / subject '{1B}x5{0D}T1       TXT      16 84-01-01T2       TXT       9{...'
+HB: 11 difference(s); accepted 1 x a file under test in a listing; accepted 2 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 7 'T:COPY T1.TXT CON': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 12 'T:DIR *.TXT': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DIR_FILE', ('T1', 'TXT', '16', (1984, 1, 1)))
+   information step 19 'P:': reference ('PROMPT', 'A') / subject ('own-file-content', 'SECOND')
+   information step 21 'T:DEL C?.TXT': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 28 'T:DIR T*.*': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DIR_FILE', ('T1', 'TXT', '16', (1984, 1, 1)))
+   calls       step 12 'T:DIR *.TXT': after out 1A 12 out: reference 1A 12 out 1A 12 out / subject 1B out 0E:FF out 19 out
+   calls       step 21 'T:DEL C?.TXT': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   stream      step 7 'T:COPY T1.TXT CON': line 1: reference '{1B}x5{0D}HELLO{0D}{0A}       1 file copied{0D}{0A}A>' / subject '{1B}x5{0D}       1 file copied{0D}{0A}A>'
+   stream      step 12 'T:DIR *.TXT': line 2: reference 'T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}C7  ...' / subject 'T1       TXT      16  1-01-84{0D}{0A}T2       TXT       9{0D...'
+   stream      step 21 'T:DEL C?.TXT': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 28 'T:DIR T*.*': line 1: reference '{1B}x5{0D}T1       TXT       8{0D}{0A}T2       TXT       9{0...' / subject '{1B}x5{0D}T1       TXT      16  1-01-84{0D}{0A}T2       TXT ...'
+M2: 11 difference(s); accepted 1 x a file under test in a listing; accepted 2 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 7 'T:COPY T1.TXT CON': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 12 'T:DIR *.TXT': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DIR_FILE', ('T1', 'TXT', '16', (2026, 12, 1)))
+   information step 20 'S:': reference ('PROMPT', 'A') / subject ('own-file-content', 'SECOND')
+   information step 21 'T:DEL C?.TXT': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 28 'T:DIR T*.*': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DIR_FILE', ('T1', 'TXT', '16', (2026, 12, 1)))
+   calls       step 12 'T:DIR *.TXT': after out 1A 12 out: reference 1A 12 out 1A 12 out / subject 1B out 0E:FF out 19 out
+   calls       step 21 'T:DEL C?.TXT': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   stream      step 7 'T:COPY T1.TXT CON': line 1: reference '{1B}x5{0D}HELLO{0D}{0A}       1 file copied{0D}{0A}A>' / subject '{1B}x5{0D}       1 file copied{0D}{0A}A>'
+   stream      step 12 'T:DIR *.TXT': line 2: reference 'T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}C7  ...' / subject 'T1       TXT      16 12-01-26 10:00a{0D}{0A}T2       TXT    ...'
+   stream      step 21 'T:DEL C?.TXT': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 28 'T:DIR T*.*': line 1: reference '{1B}x5{0D}T1       TXT       8{0D}{0A}T2       TXT       9{0...' / subject '{1B}x5{0D}T1       TXT      16 12-01-26 10:00a{0D}{0A}T2    ...'
+M5: 11 difference(s); accepted 1 x a file under test in a listing; accepted 2 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 7 'T:COPY T1.TXT CON': reference ('own-file-content', 'HELLO') / subject ('FILES_COPIED', (('n', '1'),))
+   information step 12 'T:DIR *.TXT': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DIR_FILE', ('T1', 'TXT', '16', (2026, 12, 1)))
+   information step 20 'S:': reference ('PROMPT', 'A') / subject ('own-file-content', 'SECOND')
+   information step 21 'T:DEL C?.TXT': reference ('PROMPT', 'A') / subject ('FILE_NOT_FOUND', ())
+   information step 28 'T:DIR T*.*': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DIR_FILE', ('T1', 'TXT', '16', (2026, 12, 1)))
+   calls       step 12 'T:DIR *.TXT': after out 1A 12 out: reference 1A 12 out 1A 12 out / subject 1B out 0E:FF out 19 out
+   calls       step 21 'T:DEL C?.TXT': after out 13: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   stream      step 7 'T:COPY T1.TXT CON': line 1: reference '{1B}x5{0D}HELLO{0D}{0A}       1 file copied{0D}{0A}A>' / subject '{1B}x5{0D}       1 file copied{0D}{0A}A>'
+   stream      step 12 'T:DIR *.TXT': line 2: reference 'T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}C7  ...' / subject 'T1       TXT      16 12-01-26 10:00a{0D}{0A}T2       TXT    ...'
+   stream      step 21 'T:DEL C?.TXT': line 1: reference '{1B}x5{0D}{0D}{0A}A>' / subject '{1B}x5{0D}File not found{0D}{0A}A>'
+   stream      step 28 'T:DIR T*.*': line 1: reference '{1B}x5{0D}T1       TXT       8{0D}{0A}T2       TXT       9{0...' / subject '{1B}x5{0D}T1       TXT      16 12-01-26 10:00a{0D}{0A}T2    ...'
+######## cmd_open_wp
+CF: 10 difference(s)
+   information step 9 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('PROMPT', 'A')
+   information step 11 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 13 'Q:DEL T1.TXT': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('BAD_COMMAND', ())
+   information step 15 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+   calls       command lines: 10 BUFIN calls against 9
+   stream      command lines: 10 BUFIN calls against 9
+HB: 12 difference(s)
+   information step 2 'Q:COPY T1.TXT W1.TXT': reference (nothing) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing')))
+   information step 3 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject (nothing)
+   information step 9 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('PROMPT', 'A')
+   information step 11 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 13 'Q:DEL T1.TXT': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('BAD_COMMAND', ())
+   information step 15 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+   calls       command lines: 10 BUFIN calls against 9
+   stream      command lines: 10 BUFIN calls against 9
+M2: 12 difference(s)
+   information step 2 'Q:COPY T1.TXT W1.TXT': reference (nothing) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing')))
+   information step 3 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject (nothing)
+   information step 9 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('PROMPT', 'A')
+   information step 11 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 13 'Q:DEL T1.TXT': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('BAD_COMMAND', ())
+   information step 15 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+   calls       command lines: 10 BUFIN calls against 9
+   stream      command lines: 10 BUFIN calls against 9
+M5: 12 difference(s)
+   information step 2 'Q:COPY T1.TXT W1.TXT': reference (nothing) / subject ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing')))
+   information step 3 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject (nothing)
+   information step 9 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('PROMPT', 'A')
+   information step 11 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 13 'Q:DEL T1.TXT': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('BAD_COMMAND', ())
+   information step 15 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'S:': reference ('FORMAT_ABORTED', ()) / subject ('BAD_COMMAND', ())
+   calls       command lines: 10 BUFIN calls against 9
+   stream      command lines: 10 BUFIN calls against 9
+######## cmd_reload_drive
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_progenv
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+######## cmd_datewidth
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_edit
+CF: AGREE; accepted 22 x free bytes: the files under test
+HB: AGREE; accepted 22 x free bytes: the files under test
+M2: AGREE; accepted 22 x free bytes: the files under test
+M5: AGREE; accepted 22 x free bytes: the files under test
+######## cmd_more
+CF: 6 difference(s)
+   information step 8 'S:': reference ('BREAK', ()) / subject ('FILES_COPIED', (('n', '1'),))
+   information step 16 'S:': reference ('FILES_COPIED', (('n', '1'),)) / subject (nothing)
+   information step 18 'S:': reference ('PROMPT', 'A') / subject ('BREAK', ())
+   effect      drive A's disk: T1.TXT: reference (6, 32, 0, 0, '739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae') / subject (6, 0, 0, 0, '739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae')
+   calls       command lines: 13 BUFIN calls against 14
+   stream      command lines: 13 BUFIN calls against 14
+HB: 8 difference(s)
+   information step 6 'S:': reference (nothing) / subject ('FILES_COPIED', (('n', '1'),))
+   information step 8 'S:': reference ('BREAK', ()) / subject ('own-program-output', 'T')
+   information step 11 'S:': reference (nothing) / subject ('FILES_COPIED', (('n', '1'),))
+   information step 13 'S:': reference ('BREAK', ()) / subject ('own-program-output', 'T')
+   information step 18 'S:': reference ('own-program-output', 'T') / subject ('PROMPT', 'A')
+   effect      drive A's disk: T1.TXT: reference (6, 32, 0, 0, '739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae') / subject (6, 0, 0, 0, '739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae')
+   calls       command lines: 16 BUFIN calls against 14
+   stream      command lines: 16 BUFIN calls against 14
+M2: 8 difference(s)
+   information step 6 'S:': reference (nothing) / subject ('FILES_COPIED', (('n', '1'),))
+   information step 8 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+   information step 11 'S:': reference (nothing) / subject ('FILES_COPIED', (('n', '1'),))
+   information step 13 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+   information step 18 'S:': reference ('own-program-output', 'T') / subject ('PROMPT', 'A')
+   effect      drive A's disk: T1.TXT: reference (6, 32, 0, 0, '739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae') / subject (6, 0, 0, 0, '739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae')
+   calls       command lines: 16 BUFIN calls against 14
+   stream      command lines: 16 BUFIN calls against 14
+M5: 8 difference(s)
+   information step 6 'S:': reference (nothing) / subject ('FILES_COPIED', (('n', '1'),))
+   information step 8 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+   information step 11 'S:': reference (nothing) / subject ('FILES_COPIED', (('n', '1'),))
+   information step 13 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+   information step 18 'S:': reference ('own-program-output', 'T') / subject ('PROMPT', 'A')
+   effect      drive A's disk: T1.TXT: reference (6, 32, 0, 0, '739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae') / subject (6, 0, 0, 0, '739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae')
+   calls       command lines: 16 BUFIN calls against 14
+   stream      command lines: 16 BUFIN calls against 14
+######## cmd_twodrive
+M5: 29 difference(s)
+   information step 3 'T:DIR B:': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DIR_COUNT', (('n', '1'),))
+   information step 5 'Q:DIR': reference ('DIR_FILE', ('T1', 'TXT', '8', None)) / subject ('DIR_COUNT', (('n', '1'),))
+   information step 8 'Q:DIR B1.TXT': reference ('DIR_FILE', ('B1', 'TXT', '13', None)) / subject ('FILE_NOT_FOUND', ())
+   information step 9 'Q:REN B:T1.TXT T2.TXT': reference ('PROMPT', 'A') / subject ('RENAME_ERROR', ())
+   information step 11 'Q:DIR B:': reference ('DIR_FILE', ('T2', 'TXT', '8', None)) / subject ('FILE_NOT_FOUND', ())
+   information step 28 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('BAD_COMMAND', ())
+   information step 30 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 32 'U:ready': reference ('PAUSE', ()) / subject (nothing)
+   information step 36 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   information step 37 'T:DIR B:': reference ('FILE_NOT_FOUND', ()) / subject ('BAD_COMMAND', ())
+   information step 39 'T:DIR B:': reference ('DIR_FILE', ('T2', 'TXT', '8', None)) / subject ('FILE_NOT_FOUND', ())
+   effect      drive A's disk: B1.TXT: reference (13, 0, 0, 0, '9238f997e9c105e4718627ab2d9a0cb77be2020c613650b8d5ad2cefce5bb5a3') / subject None
+   effect      drive A's disk: T1.TXT: reference (8, 32, 0, 0, '764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9') / subject (8, 0, 0, 0, '764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9')
+   effect      drive B's disk: T2.TXT: reference (8, 0, 0, 0, '764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9') / subject None
+   calls       step 3 'T:DIR B:': after out 1A 12 out: reference 1A 12 out 1B out 0E:FF / subject 1B out 0E:FF out 19 out
+   calls       step 5 'Q:DIR': after out 1A 12 out: reference 1A 12 out 1B out 0E:FF / subject 1B out 0E:FF out 19 out
+   calls       step 8 'Q:DIR B1.TXT': after out 1A 11 out: reference 1B out 0E:FF out 19 out / subject 0E:FF out 19 out
+   calls       step 9 'Q:REN B:T1.TXT T2.TXT': after out 17: reference 0E:FF out 19 out / subject out 0E:FF out 19 out
+   calls       step 11 'Q:DIR B:': after out 1A 11 out: reference 1A 12 out 1B out 0E:FF / subject 0E:FF out 19 out
+   calls       step 36 'P:': after out: reference 0E:FF out 19 out / subject 1A 11 out 0E:FF out 19
+######## session_ctrl
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_reload
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+######## session_errors
+CF: AGREE; accepted 2 x a file under test in a listing; accepted 3 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 2 x free bytes: the files under test
+M2: AGREE; accepted 2 x a file under test in a listing; accepted 3 x free bytes: the files under test
+M5: AGREE; accepted 2 x a file under test in a listing; accepted 3 x free bytes: the files under test
+######## cmd_drive
+CF: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', ())
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+HB: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+M2: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+M5: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+
+
+######## re-judged after the FCB fix (cmdfcb and dirfcb apart again)
+
+######## cmd_dir
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 9 x free bytes: the files under test
+######## cmd_copy
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+######## cmd_copy2
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test
+######## cmd_delren
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+######## cmd_open_files
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+######## cmd_more
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_misc
+CF: 5 difference(s)
+   information step 69 'Q:BASIC HI': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BAD_COMMAND', ())
+   information step 71 'Q:BASIC A:HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 73 'T:DIR T1.TXT': reference (nothing) / subject ('DIR_FILE', ('T1', 'TXT', '8', None))
+   calls       command lines: 54 BUFIN calls against 51
+   stream      command lines: 54 BUFIN calls against 51
+HB: 5 difference(s)
+   information step 69 'Q:BASIC HI': reference ('basic-screen', 'MSX BASIC version 1.0') / subject ('BAD_COMMAND', ())
+   information step 71 'Q:BASIC A:HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 73 'T:DIR T1.TXT': reference (nothing) / subject ('DIR_FILE', ('T1', 'TXT', '8', None))
+   calls       command lines: 54 BUFIN calls against 51
+   stream      command lines: 54 BUFIN calls against 51
+M2: 5 difference(s)
+   information step 69 'Q:BASIC HI': reference ('basic-screen', 'MSX BASIC version 2.1') / subject ('BAD_COMMAND', ())
+   information step 71 'Q:BASIC A:HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 73 'T:DIR T1.TXT': reference (nothing) / subject ('DIR_FILE', ('T1', 'TXT', '8', None))
+   calls       command lines: 54 BUFIN calls against 51
+   stream      command lines: 54 BUFIN calls against 51
+M5: 5 difference(s)
+   information step 69 'Q:BASIC HI': reference ('basic-screen', 'MSX BASIC version 2.1') / subject ('BAD_COMMAND', ())
+   information step 71 'Q:BASIC A:HI.BAS': reference (nothing) / subject ('BAD_COMMAND', ())
+   information step 73 'T:DIR T1.TXT': reference (nothing) / subject ('DIR_FILE', ('T1', 'TXT', '8', None))
+   calls       command lines: 54 BUFIN calls against 51
+   stream      command lines: 54 BUFIN calls against 51
+######## cmd_open_date
+CF: AGREE
+HB: 6 difference(s)
+   information step 26 'P:': reference ('DATE_INVALID', ()) / subject ('PROMPT', 'A')
+   information step 27 'Q:DATE': reference ('DATE_INVALID', ()) / subject ('DATE_CURRENT', (('date', (1985, 3, 3)), ('dow', 'Sun')))
+   calls       step 25 'K:\\r': after out: reference 2A 2B out / subject 0E:FF out 19 out
+   calls       step 27 'Q:DATE': after out: reference (end) / subject 2A out
+   stream      step 25 'K:\\r': line 2: reference 'Invalid date{0D}{0A}Enter new date: ' / subject 'A>'
+   stream      step 27 'Q:DATE': line 0: reference 'DATE{0D}{0D}{0A}{0D}{0A}Invalid date{0D}{0A}Enter new date: ' / subject 'DATE{0D}{0A}{1B}x5{0D}Current date is Sun  3-03-1985{0D}{0A}...'
+M2: 6 difference(s)
+   information step 26 'P:': reference ('DATE_INVALID', ()) / subject ('PROMPT', 'A')
+   information step 27 'Q:DATE': reference ('DATE_INVALID', ()) / subject ('DATE_CURRENT', (('date', (1985, 3, 3)), ('dow', 'Sun')))
+   calls       step 25 'K:\\r': after out: reference 2A 2B out / subject 0E:FF out 19 out
+   calls       step 27 'Q:DATE': after out: reference (end) / subject 2A out
+   stream      step 25 'K:\\r': line 2: reference 'Invalid date{0D}{0A}Enter new date: ' / subject 'A>'
+   stream      step 27 'Q:DATE': line 0: reference 'DATE{0D}{0D}{0A}{0D}{0A}Invalid date{0D}{0A}Enter new date: ' / subject 'DATE{0D}{0A}{1B}x5{0D}Current date is Sun  3-03-1985{0D}{0A}...'
+M5: 6 difference(s)
+   information step 26 'P:': reference ('DATE_INVALID', ()) / subject ('PROMPT', 'A')
+   information step 27 'Q:DATE': reference ('DATE_INVALID', ()) / subject ('DATE_CURRENT', (('date', (1985, 3, 3)), ('dow', 'Sun')))
+   calls       step 25 'K:\\r': after out: reference 2A 2B out / subject 0E:FF out 19 out
+   calls       step 27 'Q:DATE': after out: reference (end) / subject 2A out
+   stream      step 25 'K:\\r': line 2: reference 'Invalid date{0D}{0A}Enter new date: ' / subject 'A>'
+   stream      step 27 'Q:DATE': line 0: reference 'DATE{0D}{0D}{0A}{0D}{0A}Invalid date{0D}{0A}Enter new date: ' / subject 'DATE{0D}{0A}{1B}x5{0D}Current date is Sun  3-03-1985{0D}{0A}...'
+######## cmd_drive
+CF: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', ())
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+HB: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+M2: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+M5: 3 difference(s)
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'

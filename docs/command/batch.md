@@ -23,6 +23,17 @@ SPDX-License-Identifier: BSD-2-Clause
 | `%%` / `%` before a non-digit (`[%]`) | `%` / both characters dropped (`[%]` → `[`) | `[M]` |
 | AUTOEXEC.BAT | run at a cold start in place of the date prompt | `[P]` `[M]` (the probes start that way) |
 
+### How a line is read `[M the calls of cmd_batch and cmd_more; [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out)]`
+
+A batch file starts like a program -- the search finds `NAME.BAT` ([command-line.md](command-line.md)), FOPEN, the
+cursor on (`ESC y5`) -- and then every line comes at the prompt in place of BUFIN: the prompt as always (SELDSK FFh,
+CR LF, CURDRV, `A>`), then **FOPEN of the batch file's FCB** (`$D62F`, in the batch block; its random record keeps
+the place), SETDTA, and **one RDBLK of one byte, then its CONOUT, at a time**, to the line feed: the line shows as it
+is read, CR LF included. `%n` is shown as the word it gives, after its two reads. At the file's end the reads give a
+CR, then a line feed (two RDBLKs, each shown): an empty line, the batch is over, and the next prompt is the empty
+line's (CURDRV, `A>`, BUFIN; no SELDSK). No FCLOSE. Ctrl-C's "Terminate batch file (Y/N)?" is MSXDOS.SYS's; after
+`N` the batch goes on with the next line, at the prompt.
+
 ## Open
 
 - Ctrl-C during a command inside a batch; a `%` at the line's end `[A]`.

@@ -7,7 +7,8 @@
 CBASE    equ 0C300h     ; the shell's code and constants: the area registered with MSXDOS.SYS (checked after
                         ; every program); the build checks that it ends below VARBASE (Makefile). $C300: COPY's
                         ; buffer ends at $C2FF, as Microsoft's (COPY.md)
-VARBASE  equ 0D300h     ; variables, buffers and our stack: not checked, so they may change   [build-design.md 4]
+VARBASE  equ c_end      ; variables, buffers and our stack, right after the code: not checked, so they may change
+                        ; (the build checks that 128 bytes are left for the stack below STKTOP) [build-design.md 4]
 STKTOP   equ 0D600h     ; our own stack top, set before the first $0005 call (entered with SP = $DC00, a BDOS
                         ; call from there does not return under Microsoft's MSXDOS.SYS)      [shell.md]
 PROGSP   equ 0D529h     ; a program's SP, $0000 on top: its RET is the warm boot   [program-environment.md]
@@ -18,6 +19,12 @@ CK_LEN   equ 0D615h     ; its length in words (11 or more: entered by a jump)
 CK_SUM   equ 0D617h     ; the 16-bit sum of its little-endian words
 BATCHF   equ 0D619h     ; a batch file is running
 WARMF    equ 0D61Ah     ; COMMAND.COM's warm flag: 0, start as at power-on (banner, date prompt)
+; the rest of the batch block, $D61B-$D6D4 (batch.md): ours, laid out as we like but for the FCB, where Microsoft's
+; keeps its own (m2_slice4_20261216.out: its batch reads go through $D62F)
+BLAST    equ 0D61Bh     ; the last byte a batch line read (at the file's end: CR, then LF)
+BBYTE    equ 0D61Ch     ; the DMA a batch line is read into, one byte at a time
+BFCB     equ 0D62Fh     ; the batch file's FCB (37 bytes): opened again for every line, its random record the place
+BARGS    equ 0D654h     ; the line that started it, to its CR (128 bytes, to $D6D3): %0-%9 are its words
 
 ; ---- page 0 (program-environment.md) ----
 BDOS     equ 0005h
@@ -32,6 +39,14 @@ CLOCKF   equ 0F338h     ; non-zero: a clock, no date prompt at the cold start   
 LINLEN   equ 0F3B0h     ; the line width                                    [MSX2 TH appendix 4]
 CRTCNT   equ 0F3B1h     ; the screen's rows
 CSRX     equ 0F3DDh     ; the cursor's column, 1 = the left edge
+LINL40   equ 0F3AEh     ; the width SCREEN 0 starts with (INITXT)            [MSX2 TH appendix 4]
+LINL32   equ 0F3AFh     ; the width SCREEN 1 starts with (INIT32)
+EXPTBL   equ 0FCC1h     ; the main ROM's slot (its first byte)
+
+; ---- the BIOS (MSX2 Technical Handbook ch.2 appendix 1), called through page 0's CALSLT under DOS ----
+CALSLT   equ 001Ch      ; call IX in slot IYH (MSXDOS.SYS's page 0)
+INITXT   equ 006Ch      ; SCREEN 0, the width LINL40, the screen cleared
+INIT32   equ 006Fh      ; SCREEN 1, the width LINL32, the screen cleared
 
 ; ---- BDOS functions (MSX2 Technical Handbook ch.3 4) ----
 F_CONIN  equ 01h
@@ -54,3 +69,7 @@ F_ALLOC  equ 1Bh
 F_WRBLK  equ 26h
 F_RDBLK  equ 27h
 F_GDATE  equ 2Ah
+F_SDATE  equ 2Bh        ; HL the year, D the month, E the day: A = 0, or FFh refused
+F_GTIME  equ 2Ch        ; H the hour, L the minutes, D the seconds, E the hundredths
+F_STIME  equ 2Dh        ; the same in: A = 0, or FFh refused
+F_SETVF  equ 2Eh        ; E = 0 verify off, else on

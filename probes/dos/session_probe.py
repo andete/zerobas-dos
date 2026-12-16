@@ -27,6 +27,8 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 ZB_CALLS=1 (environment) every call into $0005 / $F37D, with either MSXDOS.SYS: the caller's C, DE and the time --
               lines "CL ..." (the interface crossing only); always recorded into answers (ZB_NOCALLS=1: not)
 ZB_REGS=1    (environment) the calls' lines carry every other register too (AF B HL IX IY SP, the alternate set)
+ZB_CALSLT=1  (environment) calls into the page-0 CALSLT ($001C: IX the target, IY the slot) and CALLF ($0030) while
+              page 0 is RAM: "CL ... CALSLT IX=xxxx IY=xxxx" (ruling 2026-12-03: a call into the BIOS)
 ZB_FCB=1     (environment) an SFIRST call's line (C = 11h) carries the 37 bytes of the FCB at DE: "FCB=<hex>"
               (ruling 2026-12-16: the FCB an SFIRST passes, recorded at the crossing; spec-plan.md)
 ZB_CHPUT=1   (environment) also every character printed through the BIOS's CHPUT entry $00A2, with the cursor
@@ -250,9 +252,15 @@ def calls_tcl(out):
         c = ('[format "C=%02X DE=%04X AF=%04X B=%02X HL=%04X IX=%04X IY=%04X SP=%04X AF2=%04X BC2=%04X DE2=%04X HL2=%04X" '
              '[expr {[reg bc] & 255}] [reg de] [reg af] [expr {[reg bc] >> 8}] [reg hl] [reg ix] [reg iy] [reg sp] '
              '[reg af2] [reg bc2] [reg de2] [reg hl2]]')
+    extra = []
+    if os.environ.get("ZB_CALSLT"):               # ruling 2026-12-03: a call into the BIOS is an external interface: its
+        extra = ['debug set_bp 0x001C {[get_selected_slot 0] eq [get_selected_slot 3]} '      # target (IX) and slot (IY),
+                 '{clsay [format "CALSLT IX=%04X IY=%04X" [reg ix] [reg iy]]}',              # at page 0's published
+                 'debug set_bp 0x0030 {[get_selected_slot 0] eq [get_selected_slot 3]} '      # entries while page 0 is
+                 '{clsay "CALLF"}']                                                            # RAM (MSX2 TH appendix)
     if os.environ.get("ZB_FCB"):                  # ruling 2026-12-16: the 37 bytes of the FCB an SFIRST call passes
         c += " FCB=[cap::fcbarg]"                   # (C = 11h, at DE), at the $0005 / $F37D crossing only (capture.tcl)
-    lines = [say, f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
+    lines = [say] + extra + [f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
              f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}']
     # every character the console prints, at the BIOS's published CHPUT entry ($00A2, MSX2 TH) while page 0 is the
     # BIOS: always (the "stream" of an answer); ZB_CHPUT=1 adds the cursor before each, for a measuring script

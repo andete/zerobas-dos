@@ -3,7 +3,8 @@
 ;
 ; COMMAND.COM -- the loader (docs/build-design.md section 4). MSXDOS.SYS loads the whole file at $0100 and enters it
 ; there, at power-on and at every reload. The loader sets our own stack, copies the shell (shell.asm, assembled for
-; CBASE on its own; its symbols included here) to CBASE and starts it. After a program, MSXDOS.SYS re-enters the
+; CBASE on its own; its symbols included here) to CBASE, registers it, and at power-on does the cold start -- the
+; banner, AUTOEXEC.BAT or the date prompt -- here, outside the checked area, before the shell's prompt. After a program, MSXDOS.SYS re-enters the
 ; shell at CBASE itself while the registered area still sums right; this loader runs only when the file is loaded.
 
         include "../../build/shell.sym"
@@ -15,6 +16,35 @@
         ld de,CBASE
         ld bc,c_end-CBASE
         ldir
-        jp c_start
+        call register           ; at our start and after every reload, as Microsoft's (shell.md)
+        ld a,(WARMF)
+        or a
+        jp nz,warm              ; a reload: straight to the prompt
+        inc a
+        ld (WARMF),a            ; non-zero: warm from now on
+        ld de,t_banner
+        call prs
+        ld hl,t_auto            ; AUTOEXEC.BAT: run in place of the date prompt (batch.md; shell.md: the FOPEN after
+        ld (cmdpos),hl          ; the banner); its %0 is AUTOEXEC
+        ld de,cmdfcb
+        call pfcb
+        ld hl,t_bat
+        ld de,cmdfcb+9
+        ld bc,3
+        ldir
+        ld de,cmdfcb
+        ld c,F_FOPEN
+        call BDOS
+        inc a
+        jr z,cold1
+        call batini
+        jp warm
+cold1:  ld a,(CLOCKF)           ; a clock: no date prompt (shell.md)
+        or a
+        call z,dprompt
+        jp warm
+
+t_banner: db 13, 10, "COMMAND version 1.08", 13, 10, 13, 10, "$"
+t_auto: db "AUTOEXEC", 13
 
 image:  incbin "../../build/shell.bin"

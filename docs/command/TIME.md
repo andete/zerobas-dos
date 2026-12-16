@@ -26,6 +26,15 @@ SPDX-License-Identifier: BSD-2-Clause
 
 The same on the three machines; without a clock the next `TIME` still shows `12:00:00.00a` `[M]`.
 
+### How it is set `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out), the calls of cmd_misc and cmd_open_misc]`
+
+COMMAND.COM reads the hours, then `:` and the minutes, then `:` and the seconds -- two digits each -- then an
+optional `a` or `p` (`12:00a` is hour 0, `1:30p` hour 13, `12p` stays 12), and nothing more: a `.` anywhere
+(`7.30`, `23:59:59.99`, `7:30:15.5`) does not parse and never calls the BDOS. Then STIME (2Dh: H the hours, L the
+minutes, D the seconds, E = 0) judges the values: `24` and `7:60` reach it and are refused. Either way: CR LF
+`Invalid time`, CR LF `Enter new time: `, BUFIN. `TIME` alone shows `Current time is` and GTIME's h:mm:ss.cc with
+`a` / `p`, the hour space-padded, 12 for 0.
+
 ## Open
 
 - `TIME 7` then ` 7:01:00.00a` in the first run: here `TIME 7:30` read back ` 7:30:03.00a` 8 s later, so the clock runs from the minute set; whether seconds can be set at all (`h:m:s` without hundredths) `[A]`.

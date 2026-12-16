@@ -2,12 +2,69 @@
 ; SPDX-License-Identifier: BSD-2-Clause
 ;
 ; Dates and times as shown (docs/command/DATE.md, DIR.md): the order by the date format ($F30E), DATE's year with
-; four digits from width 30 (LINLEN), DIR's with two. Included by shell.asm. Setting the date: slice 4.
+; four digits from width 30 (LINLEN), DIR's with two; DATE and TIME. Included by shell.asm.
 
-; dprompt: the cold start's date prompt, "Current date is" + weekday + date, "Enter new date:"; Enter keeps it
-; (a typed date: DATE, build-design 5.1 slice 4)
+; DATE [date], TIME [time], and the cold start's date prompt (DATE.md, TIME.md; their calls in the references and
+; m2_slice4_20261216.out). With an argument it is set at once; without one the current one is shown and asked for,
+; and an empty answer keeps it. Microsoft's parses the fields and leaves the values to the BDOS: SDATE / STIME; a
+; line that does not parse, or values the BDOS refuses, give "Invalid date" / "Invalid time" and the question again.
+; The two share this loop through a descriptor: what shows the current one, what parses and sets, the two texts.
 dprompt:
-        ld de,t_curdate
+        ld hl,ddesc             ; the cold start: no argument
+        ld (dtd),hl
+        jr dtshow
+date:   ld hl,ddesc
+        jr dtcmd
+time:   ld hl,tdesc
+dtcmd:  ld (dtd),hl
+        ld hl,(tailpos)
+        call skipsp
+        ld a,(hl)
+        cp 13
+        jr nz,dtset
+dtshow: xor a                   ; "Current ... is" and the value
+        call dtjump
+dtask:  ld a,4                  ; CR LF "Enter new ...: ", BUFIN, CR LF (its calls: 09 0A 02*2)
+        call dttext
+        call bufin
+        call crlf
+        ld hl,linebuf+2
+        ld a,(hl)
+        cp 13
+        ret z                   ; Enter: kept
+dtset:  ld a,2                  ; parse and set: Z when the BDOS took it
+        call dtjump
+        ret z
+        ld a,6                  ; CR LF "Invalid ..."
+        call dttext
+        jr dtask
+
+dtjump: call dtword             ; the descriptor's routine at A, entered with HL kept
+        ex de,hl
+        push de
+        ret
+dttext: call dtword
+        ex de,hl
+        jp prs
+dtword: push hl                 ; HL = the word at offset A of the descriptor, DE = the old HL
+        ld hl,(dtd)
+        add a,l
+        ld l,a
+        adc a,h
+        sub l
+        ld h,a
+        ld a,(hl)
+        inc hl
+        ld h,(hl)
+        ld l,a
+        pop de
+        ret
+
+ddesc:  dw dshow, dparse, t_newdate, t_baddate
+tdesc:  dw tshow, tparse, t_newtime, t_badtime
+
+; dshow: "Current date is" + the weekday + the date; the year four digits from width 30, two below (DATE.md)
+dshow:  ld de,t_curdate
         call prs
         ld c,F_GDATE            ; HL = the year, D = the month, E = the day, A = the weekday (0 = Sunday)
         call BDOS
@@ -24,11 +81,11 @@ dprompt:
         ld b,3
         call pstrn
         call pspace
-        ld a,4                  ; four digits from width 30, two below (DATE.md)
+        ld a,4
         ld (dyw),a
         ld a,(LINLEN)
         cp 30
-        jr nc,dp1
+        jp nc,pdfmt
         ld a,2
         ld (dyw),a
         ld hl,(dyear)
@@ -36,15 +93,221 @@ dprompt:
         add hl,de
         ld a,l
         cp 100
-        jr c,dp0
+        jr c,dsh1
         sub 100
-dp0:    ld (dyear),a
-dp1:    call pdfmt
-        call crlf
-        ld de,t_newdate
+dsh1:   ld (dyear),a
+        jp pdfmt
+
+; tshow: "Current time is" + h:mm:ss.cc and a / p, the hour space-padded (12:00:00.00a at midnight)
+tshow:  ld de,t_curtime
         call prs
-        call bufin
-        jp crlf                 ; CR LF after the date's BUFIN (its calls: 0A 02*2)
+        ld c,F_GTIME
+        call BDOS
+        push de                 ; the seconds, the hundredths
+        push hl                 ; the hour, the minutes
+        ld a,h
+        call phour              ; D = 'a' or 'p'
+        pop hl
+        ld a,l
+        call pcolz
+        pop hl
+        push de
+        push hl
+        ld a,h
+        call pcolz
+        ld a,'.'
+        call pch
+        pop hl
+        ld a,l
+        call p2z
+        pop de
+        ld a,d
+        jp pch
+pcolz:  push af                 ; ':' and A as two digits
+        ld a,':'
+        call pch
+        pop af
+p2z:    ld c,'0'
+        jp pnum2
+
+; phour: the hour A (0-23) on a 12-hour clock, space-padded; D = 'a' or 'p' (B, C used)
+phour:  ld d,'a'
+        cp 12
+        jr c,ph1
+        ld d,'p'
+        sub 12
+ph1:    or a
+        jr nz,ph2
+        ld a,12
+ph2:    ld c,' '
+        jp pnum2
+
+; dparse: HL the text -> three numbers in the machine's order (format 0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY), '-', '/'
+; or '.' between them; a month or day takes two digits at most, the year four; after the last field the rest is
+; not read (on the CF-3300, 3-3-2001 is 2003-03-20). A year below 100 is 1980-2079. Then SDATE: Z if it took it
+; (m2_slice4: HL the year, D the month, E the day)
+dparse: ld a,(DATFMT)
+        ld c,0                  ; where the year is
+        or a
+        jr z,dpa1
+        ld c,2
+dpa1:   ld de,dnums
+        ld b,0
+dpa2:   push bc
+        ld a,b
+        cp c
+        ld a,2
+        jr nz,dpa3
+        ld a,4
+dpa3:   push de
+        call getnum             ; BC, carry if no digit
+        pop de
+        ex de,hl
+        ld (hl),c
+        inc hl
+        ld (hl),b
+        inc hl
+        ex de,hl
+        pop bc
+        jr c,nzret
+        ld a,b
+        cp 2
+        jr z,dpa5
+        ld a,(hl)
+        inc hl
+        cp '-'
+        jr z,dpa4
+        cp '/'
+        jr z,dpa4
+        cp '.'
+        jr nz,nzret
+dpa4:   inc b
+        jr dpa2
+dpa5:   ld hl,(dnums)
+        ld de,(dnums+2)
+        ld bc,(dnums+4)
+        ld a,(DATFMT)
+        or a
+        jr z,dpa7               ; Y M D
+        dec a
+        jr nz,dpa6
+        ld d,l                  ; M D Y
+        jr dpa8
+dpa6:   ld d,e                  ; D M Y
+        ld e,l
+dpa8:   ld h,b
+        ld l,c
+        jr dpa9
+dpa7:   ld d,e
+        ld e,c
+dpa9:   ld a,h                  ; a year below 100: 80-99 the 1900s, 0-79 the 2000s
+        or a
+        jr nz,dpa11
+        ld a,l
+        cp 100
+        jr nc,dpa11
+        ld bc,1900
+        cp 80
+        jr nc,dpa10
+        ld bc,2000
+dpa10:  add hl,bc
+dpa11:  ld c,F_SDATE
+bdosz:  call BDOS
+        or a
+        ret
+nzret:  or 1
+        ret
+
+; tparse: HL the text -> the hours, then ':' the minutes, then ':' the seconds (two digits each), then 'a' or 'p'
+; (12a is 0, 1p is 13), then the end; anything else -- '.' and hundredths -- does not parse (TIME.md). Then STIME:
+; Z if it took it (m2_slice4: H the hours, L the minutes, D the seconds, E = 0)
+tparse: ld de,tnums
+        xor a
+        ld (de),a
+        inc de
+        ld (de),a
+        inc de
+        ld (de),a
+        ld de,tnums
+        ld b,3
+tpa1:   push bc
+        push de
+        ld a,2
+        call getnum
+        pop de
+        ld a,c
+        ld (de),a
+        inc de
+        pop bc
+        jr c,nzret
+        ld a,(hl)
+        cp ':'
+        jr nz,tpa2
+        inc hl
+        djnz tpa1
+        jr nzret
+tpa2:   ld de,(tnums)           ; E the hours, D the minutes
+        call upcase
+        cp 'A'
+        jr nz,tpa3
+        ld a,e
+        cp 12
+        jr nz,tpa5
+        ld e,0
+        jr tpa5
+tpa3:   cp 'P'
+        jr nz,tpa6
+        ld a,e
+        cp 12
+        jr nc,tpa5
+        add a,12
+        ld e,a
+tpa5:   inc hl
+        ld a,(hl)
+tpa6:   cp 13
+        jr z,tpa7
+        cp ' '
+        jr nz,nzret
+tpa7:   ld h,e
+        ld l,d
+        ld a,(tnums+2)
+        ld d,a
+        ld e,0
+        ld c,F_STIME
+        jr bdosz
+
+; getnum: up to A decimal digits at HL -> BC, HL past them; carry if there was none (DE kept)
+getnum: push de
+        ld e,a
+        ld d,0
+        ld bc,0
+gnm1:   ld a,(hl)
+        sub '0'
+        cp 10
+        jr nc,gnm2
+        push hl
+        ld h,b
+        ld l,c
+        add hl,hl
+        ld b,h
+        ld c,l
+        add hl,hl
+        add hl,hl
+        add hl,bc
+        ld c,a
+        ld b,0
+        add hl,bc
+        ld b,h
+        ld c,l
+        pop hl
+        inc hl
+        inc d
+        dec e
+        jr nz,gnm1
+gnm2:   ld a,d
+        pop de
+        cp 1
+        ret
 
 ; pdirdate: the directory date word HL as DIR shows it (a two-digit year)
 pdirdate:
@@ -131,20 +394,9 @@ pdirtime:
         rrca
         rrca
         and 1Fh
-        ld d,'a'
-        cp 12
-        jr c,pdt1
-        ld d,'p'
-        sub 12
-pdt1:   or a
-        jr nz,pdt2
-        ld a,12
-pdt2:   push de
-        ld c,' '
-        call pnum2
+        call phour
         ld a,':'
         call pch
-        pop de
         pop hl
         push de
         ld a,h                  ; the minutes: bits 5-10
@@ -166,5 +418,9 @@ pdt2:   push de
         jp pch
 
 t_curdate: db "Current date is $"
-t_newdate: db "Enter new date: $"
+t_newdate: db 13, 10, "Enter new date: $"
+t_baddate: db 13, 10, "Invalid date$"
+t_curtime: db "Current time is $"
+t_newtime: db 13, 10, "Enter new time: $"
+t_badtime: db 13, 10, "Invalid time$"
 t_days: db "SunMonTueWedThuFriSat"
