@@ -1,0 +1,5 @@
+Result: no cursor at MSX-DOS's A> on C-BIOS 0.34's disk machine (zerobas's disk ROM) under Microsoft's MSXDOS.SYS + COMMAND.COM nor under ours; on the NMS 8250 both pairs show one ("A>." -- the "." is the cursor). So it is the ROM side, not ours: reported to zerobas.
+microsoft CB: Enter new date:/A>/
+microsoft M2: A>/A>./
+ours CB: Enter new date:/A>/
+ours M2: A>/A>./
