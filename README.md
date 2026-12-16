@@ -5,19 +5,109 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # zerobas-dos
 
-A clean-room, open-source `MSXDOS.SYS` and `COMMAND.COM`, compatible with MSX-DOS 1.03 and COMMAND 1.08.
+A clean-room, open-source `MSXDOS.SYS` and `COMMAND.COM` for MSX computers, compatible with MSX-DOS 1.03 and
+COMMAND 1.08.
 
 It is a companion to [zerobas](https://github.com/andete/zerobas), a clean-room MSX1 BASIC and disk ROM. With
-zerobas's disk ROM, these two files make a bootable MSX-DOS 1 disk with no Microsoft bytes anywhere on it. They are
-also meant to run on a stock MSX1 or MSX2 with its own disk ROM.
+zerobas's disk ROM, these two files make a bootable MSX-DOS 1 system with no Microsoft bytes anywhere. They also run
+on a stock MSX1 or MSX2 with its own disk ROM.
 
-**State:** the specification phase. Nothing is built yet. The plan is [docs/spec-plan.md](docs/spec-plan.md); the
-pickup list is [TODO.md](TODO.md). The documentation is a deliverable of its own: the commands are documented in
-[docs/command/](docs/command/README.md), the interfaces (boot-in, the ROM surface, the program environment, the shell,
-with an address map) in [docs/interface/](docs/interface/README.md); the lab notes behind them are
-[docs/phase0-surface.md](docs/phase0-surface.md) and [docs/phase0-f37d.md](docs/phase0-f37d.md); what is still open is in
-[docs/spec-completeness.md](docs/spec-completeness.md). How the code will be built: [docs/build-design.md](docs/build-design.md)
-(DRAFT).
+## State: a preview
+
+It boots, the command interpreter works, and programs start and return. Each half also works alongside Microsoft's
+other file: our `MSXDOS.SYS` under Microsoft's `COMMAND.COM`, and our `COMMAND.COM` on Microsoft's `MSXDOS.SYS`.
+
+How that is known: scripted sessions (commands, batch files, disk errors, BASIC and back, FORMAT, program start)
+are recorded under Microsoft's two files and replayed under ours. The comparison is step by step: screen, the calls
+crossing the BDOS, the disk afterwards. All of this runs in [openMSX](https://openmsx.org) on four machines:
+- National CF-3300 (MSX1);
+- Philips VG-8020 with the HBD-F1 drive (MSX1);
+- Philips NMS 8250 and NMS 8255 (MSX2).
+
+[C-BIOS](https://github.com/cbios/cbios) 0.34 with zerobas's disk ROM is a fifth machine. On every push, CI
+replays the scripts that agree there.
+
+Known limits of this preview:
+- **Not yet run on a real MSX.** Everything so far is emulated. The first real-hardware test is planned for spring
+  2027.
+- On C-BIOS with zerobas's disk ROM, 9 of the 22 recorded scripts still differ
+  ([D-M3CBIOS](todo/open/D-M3CBIOS.md)). Five of these trace to the disk ROM (reported to zerobas), three are
+  timing, and one is the `COPY` difference below.
+- A cartridge can take RAM from the disk ROM, which moves MSX-DOS down. Ours follows down to 25 pages, where
+  Microsoft's reaches 27; past that, ours stops with "not enough memory" ([D-M4RELOC](todo/open/D-M4RELOC.md)).
+- Three small differences from Microsoft's remain:
+  - on MSX2, after `CALL SYSTEM` from BASIC, the prompt comes back sooner (the same screens);
+  - `COPY` from a drive that does not exist: Microsoft's adds "Write error" after "Invalid drive specification",
+    ours does not;
+  - a leading space in one batch-file case on the VG-8020.
+- Only a handful of real programs have been run under it so far (5 of 7 behave as under Microsoft's). Wider program
+  testing is the next step ([D-P0CORPUS](todo/open/D-P0CORPUS.md)).
+
+## Using it
+
+Build the two files (see below), or take them from a release. Copy `MSXDOS.SYS` and `COMMAND.COM` onto an MSX-DOS
+1 boot disk, in place of Microsoft's. A boot disk is one formatted by an MSX (Disk BASIC's `CALL FORMAT`, or
+MSX-DOS's `FORMAT`). Boot from it.
+
+To try it in openMSX on C-BIOS with zerobas's disk ROM, with nothing of Microsoft's:
+
+```bash
+make dos && python3 -u probes/dos/runs/cb_desk.py
+```
+
+This needs the C-BIOS disk machine installed in openMSX
+([cbios_machine.py](probes/dos/cbios_machine.py) builds it).
+
+The commands are documented one page each in [docs/command/](docs/command/README.md). What a program may rely on
+(the BDOS at `$0005`, page 0, `($0006)`) is in [docs/interface/](docs/interface/README.md).
+
+## Building
+
+You need `pasmo` (0.5.3 or newer), `python3` and `make`.
+
+```bash
+make dos
+```
+
+This writes `build/MSXDOS.SYS` and `build/COMMAND.COM`. Both relocate themselves when MSX-DOS has to sit lower: the
+build assembles each file at three addresses and appends a table of the bytes that move
+([tools/reloc.py](tools/reloc.py)).
+
+```bash
+make check
+```
+
+This runs the static checks: the temp root, the TODO index, doc links, the message catalogue, the comparator and
+the capture library.
+
+## Testing against the reference
+
+The probes in [probes/dos/](probes/dos/) run openMSX (headless, each run with a private openMSX home). They need:
+- the reference machines' ROMs installed in openMSX;
+- for anything that runs Microsoft's files, a disk image with MSX-DOS 1.03 / COMMAND 1.08, given in `DOSDISK`. The
+  probes attach copies only.
+
+None of this is part of the repository. The recorded answers are in [tests/recorded/](tests/recorded/) and
+[tests/recorded_cb/](tests/recorded_cb/). The scripts are in [probes/dos/runs/](probes/dos/runs/), and their
+outputs, each with a `Result:` line first, are in [scratchpad/](scratchpad/).
+
+```bash
+DOSDISK=/path/to/msxdos103.dsk bash probes/dos/runs/recorded.sh verify
+```
+
+This replays Microsoft's files against the recordings, which checks the probe itself.
+
+```bash
+SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" DOSDISK=/path/to/msxdos103.dsk bash probes/dos/runs/subject.sh cmd_dir
+```
+
+This runs our two files through the same script.
+
+```bash
+SUBJECT_CB=1 bash probes/dos/runs/subject.sh $(grep -v "^#" tests/recorded_cb/ci_scripts.txt)
+```
+
+This is what CI runs: our two files on C-BIOS, with no Microsoft file needed.
 
 ## The clean-room rule
 
@@ -25,26 +115,29 @@ Microsoft's `MSXDOS.SYS` and `COMMAND.COM`, and every reference ROM, are **oracl
 inputs and outputs: screen, RAM, registers, disk-image contents, I/O traffic. We never disassemble them, never read
 their bytes as code, and never follow or record a program counter inside them.
 
-- What counts as an allowed source: [docs/allowed-sources.md](docs/allowed-sources.md). In short: the published
-  MSX-DOS / BDOS interface (the MSX2 Technical Handbook and the MSX Technical Data Book), ECMA-107 for FAT12,
-  and our own black-box measurements. Never a disassembly, the MSX Red Book, or community reverse-engineering
-  compilations.
+- What counts as an allowed source: [docs/allowed-sources.md](docs/allowed-sources.md). In short:
+  - the published MSX-DOS / BDOS interface (the MSX2 Technical Handbook and the MSX Technical Data Book);
+  - ECMA-107 for FAT12;
+  - our own black-box measurements.
+
+  Never a disassembly, the MSX Red Book, or community reverse-engineering compilations.
 - How the paper trail is audited: [docs/clean-room-audit.md](docs/clean-room-audit.md).
 - **Here, the reference code lives in RAM** (the resident kernel and COMMAND.COM's image) and on every disk image.
   Probes capture those ranges as hashes only; see [docs/spec-plan.md](docs/spec-plan.md) section "Clean-room
   hazards".
 - No Microsoft file, and no disk image holding one, is ever committed (`.gitignore` refuses `*.dsk`).
 
-## Build
+## Documentation
 
-Nothing to build yet. The toolchain will be the same as zerobas's: `pasmo` (0.5.3 or newer), `python3` and
-`openMSX` for the probes.
-
-```bash
-make check
-```
-
-runs the static checks that exist today (temp root, TODO index, doc links, the capture library).
+- [docs/command/](docs/command/README.md): the commands, for users.
+- [docs/interface/](docs/interface/README.md): boot-in, the ROM surface, the program environment, the shell, with
+  an address map, for programmers.
+- [docs/build-design.md](docs/build-design.md): how the code is built, the memory layout and the milestones.
+- [docs/spec-plan.md](docs/spec-plan.md): the plan and the rulings.
+- [docs/phase0-surface.md](docs/phase0-surface.md) and [docs/phase0-f37d.md](docs/phase0-f37d.md): the lab notes
+  behind them.
+- [docs/spec-completeness.md](docs/spec-completeness.md): what is still open.
+- [TODO.md](TODO.md): the work list.
 
 ## Licence
 
