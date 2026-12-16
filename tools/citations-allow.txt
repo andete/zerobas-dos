@@ -1,0 +1,4 @@
+# tools/audit_citations.py's allow list: check path digest reason. Each entry must still match (a stale one fails).
+forbidden docs/allowed-sources.md f003c0777fd1 the "Forbidden (never a source)" list itself: the Red Book is named as forbidden
+forbidden docs/allowed-sources.md c521018fc36a the "Forbidden (never a source)" list itself: any disassembly is forbidden
+forbidden docs/allowed-sources.md fce85944eccd the "Forbidden (never a source)" list itself: community reverse-engineering compilations
