@@ -60,6 +60,8 @@
     [],
     [],
     [],
+    [],
+    [],
     [
      "02*22",
      "1A",
@@ -82,18 +84,37 @@
      "02*2",
      "0A"
     ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
     [],
     [
      "02",
+     "09",
+     "1A",
+     "0F"
+    ],
+    [
+     "0E:FF",
+     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [],
     [],
-    [],
     [
      "02",
+     "09",
      "1A",
      "11",
      "09",
@@ -373,6 +394,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DIR",
@@ -388,14 +412,35 @@
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? IMSXDOS   SYS    2432",
+      "  Ignore?"
+     ],
+     "step": "K:D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DIR",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? RMSXDOS   SYS",
       "  COMMAND  COM    6528",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>.X"
+      "  A>DIR",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? I",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? DAbort, Retry,",
+      "  Ignore? I"
      ],
-     "step": "T:DIR SDR.TXT",
-     "timeout": true
+     "step": "K:I",
+     "timeout": false
     },
     {
      "screen": [
@@ -418,16 +463,67 @@
       "  COMMAND  COM    6528",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>.X"
+      "  A>"
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Enter new date:",
+      "  A>DIR",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  COMMAND  COM    6528",
+      "  LONG     TXT   11201",
+      "         3 files   708608 bytes free",
+      "  A>DIR",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? I",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? DAbort, Retry,",
+      "  Ignore? IMSXDOS   SYS    2432",
+      "  COMMAND  COM    6528",
+      "  LONG     TXT   11201",
+      "         3 files   708608 bytes free",
+      "  A>DIR SDR.TXT",
+      "  File not found",
+      "  A>"
+     ],
+     "step": "T:DIR SDR.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Enter new date:",
+      "  A>DIR",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? R",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  COMMAND  COM    6528",
+      "  LONG     TXT   11201",
+      "         3 files   708608 bytes free",
+      "  A>DIR",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? I",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? DAbort, Retry,",
+      "  Ignore? IMSXDOS   SYS    2432",
+      "  COMMAND  COM    6528",
+      "  LONG     TXT   11201",
+      "         3 files   708608 bytes free",
+      "  A>DIR SDR.TXT",
+      "  File not found",
+      "  A>"
      ],
      "step": "D:eject",
      "timeout": false
     },
     {
      "screen": [
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
@@ -444,17 +540,17 @@
       "  COMMAND  COM    6528",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>.XTYPE LONG.TXT",
-      "  A>"
+      "  A>DIR SDR.TXT",
+      "  File not found",
+      "  A>TYPE LONG.TXT",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore?"
      ],
      "step": "Q:TYPE LONG.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
@@ -471,17 +567,18 @@
       "  COMMAND  COM    6528",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>.XTYPE LONG.TXT",
-      "  A>A"
+      "  A>DIR SDR.TXT",
+      "  File not found",
+      "  A>TYPE LONG.TXT",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>"
      ],
      "step": "K:A",
      "timeout": false
     },
     {
      "screen": [
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
@@ -498,17 +595,18 @@
       "  COMMAND  COM    6528",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>.XTYPE LONG.TXT",
-      "  A>A"
+      "  A>DIR SDR.TXT",
+      "  File not found",
+      "  A>TYPE LONG.TXT",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>"
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
@@ -525,17 +623,18 @@
       "  COMMAND  COM    6528",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>.XTYPE LONG.TXT",
-      "  A>A"
+      "  A>DIR SDR.TXT",
+      "  File not found",
+      "  A>TYPE LONG.TXT",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>"
      ],
      "step": "D:main",
      "timeout": false
     },
     {
      "screen": [
-      "  A>DIR",
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? RMSXDOS   SYS",
       "  COMMAND  COM    6528",
@@ -550,9 +649,13 @@
       "  COMMAND  COM    6528",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>.XTYPE LONG.TXT",
-      "  A>ADIR SDR.TXT",
-      "  Bad command or file name",
+      "  A>DIR SDR.TXT",
+      "  File not found",
+      "  A>TYPE LONG.TXT",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DIR SDR.TXT",
+      "  File not found",
       "  A>"
      ],
      "step": "T:DIR SDR.TXT",
@@ -560,9 +663,6 @@
     },
     {
      "screen": [
-      "  A>DIR",
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? RMSXDOS   SYS",
       "  COMMAND  COM    6528",
@@ -577,9 +677,13 @@
       "  COMMAND  COM    6528",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>.XTYPE LONG.TXT",
-      "  A>ADIR SDR.TXT",
-      "  Bad command or file name",
+      "  A>DIR SDR.TXT",
+      "  File not found",
+      "  A>TYPE LONG.TXT",
+      "  Not ready error reading drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DIR SDR.TXT",
+      "  File not found",
       "  A>"
      ],
      "step": "T:DIR SDR.TXT",
@@ -599,13 +703,16 @@
     "I{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
     "",
-    "DAbort, Retry, Ignore? IMSXDOS   SYS    2432{0D}{0A}COMMAND  COM    6528{0D}{0A}LONG     TXT   11201{0D}{0A}       3 files   708608 bytes free{0D}{0A}A>{BUFIN}.X",
+    "DAbort, Retry, Ignore? ",
+    "I",
+    "MSXDOS   SYS    2432{0D}{0A}COMMAND  COM    6528{0D}{0A}LONG     TXT   11201{0D}{0A}       3 files   708608 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR SDR.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
     "",
-    "TYPE LONG.TXT{0D}{0A}A>{BUFIN}",
-    "A",
+    "TYPE LONG.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "A{0D}{0A}A>{BUFIN}",
     "",
     "",
-    "DIR SDR.TXT{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR SDR.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
     ""
    ]
   }
@@ -624,6 +731,9 @@
   "K:I",
   "S:",
   "D:main",
+  "K:D",
+  "K:I",
+  "P:",
   "T:DIR SDR.TXT",
   "D:eject",
   "Q:TYPE LONG.TXT",

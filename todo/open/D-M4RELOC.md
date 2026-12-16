@@ -30,10 +30,11 @@
          unmoved but for the cartridge's own 200 bytes in BASIC's "Bytes free", cmd_copy2's partial copy 256 bytes
          shorter -- as Microsoft's pair moved, same size and contents -- and the item below
          ([m4_movedset_20261216.out](../../scratchpad/m4_movedset_20261216.out)).
-      4. Open: session_errors on the CF-3300, both ours moved (not either alone, not unmoved, not Microsoft's moved):
-         `DIR SDR.TXT`, typed while the listing after an Ignore runs, is not taken at the prompt until the next keys
-         come (a timeout, then one command line fewer). The same step already differs for both ours unmoved on the
-         NMS 8250 / 8255 (the typed-ahead line arrives garbled): read as the same typeahead-during-our-listing
-         difference, shifted by the move's timing; not traced to its cause.
+      4. ✅ 2026-12-16, session_errors on the CF-3300, both ours moved (a timeout at step 12): not ours. The step typed
+         "DIR SDR.TXT" into the disk-error question asked again after the Ignore (D a wrong key, I the Ignore), the rest
+         ahead into a listing whose disk reads keep interrupts off up to 221 ms -- under every pair; which key fell into
+         such a gap was timing alone, under ours moved the Enter
+         ([m4_keyloss_20261216.out](../../scratchpad/m4_keyloss_20261216.out)). The script now answers by keys (K:D,
+         K:I, P:), re-recorded; both ours agree unmoved and moved, and the NMS 8250 / 8255 difference at that step is gone.
       5. Open: `nomem` (more than KMAX = `$40` pages) runs before anything of ours is placed and prints through the
          disk ROM's `$F37D`: not tried on a machine (needs a claim of ~16 KB); Microsoft's lowest placement not measured.

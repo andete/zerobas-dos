@@ -1,0 +1,24 @@
+Result: not a relocation bug and not ours -- session_errors' step 12 typed into the disk-error question. After the Ignore the next read fails too (the disk still out) and the question comes again; "DIR SDR.TXT" was typed into it: D a wrong key (asked again), I the Ignore, the rest typed ahead while the listing reads the disk back in. Under every pair, Microsoft's moved and unmoved included, the prompt shows "R SDR.TXT" (the D and I went to the question). The disk ROM's reads keep interrupts off for up to 221 ms; openMSX's type holds a key 1/15 s whatever the MSX does, so a key down in such a gap is never scanned. The gaps fall alike under all four (below); which key lands in one is timing alone: under both ours moved, the Enter (gap 39.539+200 ms), so BUFIN waited and the step timed out; on the NMS 8250 / 8255 both ours lost other keys at the same step (the old known difference). Fixed in the script: after the disk is back, K:D (a wrong key: asked again), K:I, P:, then DIR SDR.TXT at the prompt. Re-recorded and verified on the four references and on C-BIOS (CBDOS_v0_34); both ours agree on the four unmoved and on the CF-3300 / NMS 8250 moved one page; each file ours alone agrees on the four; on C-BIOS ours differs from step 3 as before (zerobas's disk-error handler, D-M3CBIOS). Below: m4_keyloss.sh on the script as it was.
+######## CF, microsoft-moved
+-- step 11: 'D:main'  (t=38.6 s)
+-- step 12: 'T:DIR SDR.TXT'  (t=46.6 s)
+  640 interrupts 38.51-46.99 s; longest gap 221 ms at 45.362; 11 gaps over 67 ms: 39.432+151 39.584+200 39.826+84 41.418+112 42.837+126 43.671+112 44.472+132 44.906+203 45.110+221 45.362+221 45.583+221
+   |  A>R SDR.TXT
+   |  A>.
+######## CF, ours-moved
+-- step 11: 'D:main'  (t=38.6 s)
+-- step 12: 'T:DIR SDR.TXT' TIMEOUT  (t=98.9 s)
+  647 interrupts 38.51-46.99 s; longest gap 200 ms at 39.539; 7 gaps over 67 ms: 39.416+123 39.539+200 39.783+83 41.386+100 42.837+80 43.656+83 44.458+102
+   |  A>R SDR.TXT.
+######## CF, ours-unmoved
+-- step 11: 'D:main'  (t=38.6 s)
+-- step 12: 'T:DIR SDR.TXT'  (t=46.6 s)
+  626 interrupts 38.51-46.99 s; longest gap 221 ms at 45.332; 11 gaps over 67 ms: 39.433+121 39.553+200 39.800+80 41.403+97 42.854+78 43.654+98 44.472+101 44.890+189 45.079+221 45.332+221 45.557+216
+   |  A>R SDR.TXT
+   |  A>.
+######## CF, microsoft-unmoved
+-- step 11: 'D:main'  (t=38.4 s)
+-- step 12: 'T:DIR SDR.TXT'  (t=46.4 s)
+  640 interrupts 38.51-46.99 s; longest gap 221 ms at 45.160; 11 gaps over 67 ms: 39.182+199 39.383+199 39.623+84 41.201+127 42.636+123 43.471+110 44.272+130 44.689+218 44.907+221 45.160+221 45.381+221
+   |  A>R SDR.TXT
+   |  A>.

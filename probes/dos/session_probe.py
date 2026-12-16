@@ -36,6 +36,8 @@ ZB_TRACE_START=FROM:ADDR,...  (with --trace) breakpoints in OUR MSXDOS.SYS's sta
               registers, IFF -- "TR ... START"
 ZB_ROMENTRY="SLOT:ADDR,..."  (environment) the registers as control arrives at de-facto disk-ROM entries (contract B,
               e.g. "3 3:4030,50A9" on the NMS 8250) while page 1 shows that slot: "CL ... ROM 50A9 ..."
+ZB_IRQ=FROM:TO (environment) between emulated seconds FROM and TO, the time of every interrupt taken at the $0038
+              vector, whatever page 0 shows: "CL IRQ t=..." (gaps: interrupts off; typed keys are held 1/15 s)
 ZB_CART=PATH (environment) a cartridge image of ours in the first cartridge slot (e.g. m4_claim.asm, D-M4RELOC)
 ZB_CALSLT=1  (environment) calls into the page-0 CALSLT ($001C: IX the target, IY the slot) and CALLF ($0030) while
               page 0 is RAM: "CL ... CALSLT IX=xxxx IY=xxxx" (ruling 2026-12-03: a call into the BIOS)
@@ -300,6 +302,10 @@ def calls_tcl(out):
                  '{clsay [format "CALSLT IX=%04X IY=%04X" [reg ix] [reg iy]]}',              # at page 0's published
                  'debug set_bp 0x0030 {[get_selected_slot 0] eq [get_selected_slot 3]} '      # entries while page 0 is
                  '{clsay "CALLF"}']                                                            # RAM (MSX2 TH appendix)
+    if os.environ.get("ZB_IRQ"):                  # FROM:TO -- the time of every interrupt taken at the published vector
+        frm, to = os.environ["ZB_IRQ"].split(":")   # $0038 (whatever page 0 shows): when interrupts were on, nothing of
+        extra.append(f'debug set_bp 0x0038 {{[machine_info time] >= {float(frm)} && '   # the code there (D-M4RELOC 4)
+                     f'[machine_info time] <= {float(to)}}} {{clsay [format "IRQ t=%.4f" [machine_info time]]}}')
     if os.environ.get("ZB_FCB"):                  # ruling 2026-12-16: the 37 bytes of the FCB an SFIRST call passes
         c += " FCB=[cap::fcbarg]"                   # (C = 11h, at DE), at the $0005 / $F37D crossing only (capture.tcl)
     if os.environ.get("ZB_STACK"):                # which addresses of $D400-$D5FF changed between two BUFIN calls (C = 0Ah):
