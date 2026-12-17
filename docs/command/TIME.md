@@ -34,6 +34,7 @@ On the Philips NMS 8250 (clock), `TIME 7:30` and a later `TIME` shows ` 7:30:03.
 | `TIME 12:34:56`, `TIME 7` | accepted; with no clock (CF-3300, VG-8020 + HBD-F1) the next `TIME` still shows 12:00:00.00a | `[M]` `[P]` |
 | NMS 8250 (clock) | `TIME` shows the clock's time, e.g. ` 2:04:55.00p` (12-hour, hour space-padded, `a`/`p`); after `TIME 7`, a later `TIME` showed ` 7:01:00.00a`: the time was set and the clock runs on | `[M]` |
 | `TIME 25:00` | "Invalid time" and "Enter new time:" again | `[M]` |
+| an answer longer than 12 characters | the first 12 are taken; each key more rings the bell and is not shown (`1234567890ABCDEFGHIJ` → `1234567890AB`) | `[M [date_answer_20261217.out](../../scratchpad/date_answer_20261217.out)]` |
 
 ### Accepted forms `[M [cmd_open_misc_20261203.out](../../scratchpad/cmd_open_misc_20261203.out)]`
 
@@ -57,7 +58,7 @@ COMMAND.COM reads the hours, then `:` and the minutes, then `:` and the seconds 
 optional `a` or `p` (`12:00a` is hour 0, `1:30p` hour 13, `12p` stays 12), and nothing more: a `.` anywhere
 (`7.30`, `23:59:59.99`, `7:30:15.5`) does not parse and never calls the BDOS. Then STIME (2Dh: H the hours, L the
 minutes, D the seconds, E = 0) judges the values: `24` and `7:60` reach it and are refused. Either way: CR LF
-`Invalid time`, CR LF `Enter new time: `, BUFIN. `TIME` alone shows `Current time is` and GTIME's h:mm:ss.cc with
+`Invalid time`, CR LF `Enter new time: `, BUFIN (room for 12 characters, as DATE's). `TIME` alone shows `Current time is` and GTIME's h:mm:ss.cc with
 `a` / `p`, the hour space-padded, 12 for 0. The seconds are passed on: `TIME 12:34:56` calls STIME with H = 12,
 L = 34, D = 56 (`DE = 3800`, `HL = 0C22`, on the CF-3300 and the VG-8020 + HBD-F1).
 

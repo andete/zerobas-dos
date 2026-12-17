@@ -26,15 +26,16 @@ dtshow: xor a                   ; "Current ... is" and the value
         call dtjump
 dtask:  ld a,4                  ; CR LF "Enter new ...: ", BUFIN, CR LF (its calls: 09 0A 02*2)
         call dttext
-        call bufin
+        ld a,12                 ; an answer of 12 characters at most: the ROM's BUFIN rings the bell for more
+        call bufinn             ; (Microsoft's, date_answer_20261217.out)
         call crlf
         ld hl,linebuf+2
         ld a,(hl)
         cp 13
         jr nz,dtset
-        ld a,(dtflag)           ; Enter: kept -- but not after a date that stopped at one of two places (dparse;
-        or a                    ; m2_datequirk): Microsoft's then goes on as from there with values never set
-        ret z
+dtkept: ld a,(dtflag)           ; Enter: kept -- but not after a date that stopped at one of two places (dparse;
+        or a                    ; m2_datequirk): Microsoft's then goes on as from there with values never set. The
+        ret z                   ; same after an answer that was taken (dtset; date_answer_20261217.out)
         ld b,a
         xor a
         ld (dtflag),a
@@ -50,7 +51,8 @@ dtq1:   ld de,0                 ; SDATE with no month and day, which the BDOS re
         jr dtbad
 dtset:  ld a,2                  ; parse and set: Z when the BDOS took it
         call dtjump
-        ret z
+        jr z,dtkept             ; taken -- but after a line that stopped, Microsoft's then goes on as for an empty
+                                ; answer: the date stays set, "Invalid date" and the question again
 dtbad:  ld a,6                  ; CR LF "Invalid ..."
         call dttext
         jr dtask

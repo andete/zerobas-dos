@@ -1,4 +1,5 @@
-# The recorded C-BIOS answers CI replays (ci.yml, replay): the scripts on which our two files agree there (m3_cbios_judge_20261216.out).
+# The recorded C-BIOS answers CI replays (ci.yml, replay): the scripts on which our two files agree there (m3_cbios_judge_20261216.out;
+# cmd_open_misc since the date answer's fix, date_regress_20261217.out).
 # The others are D-M3CBIOS's.
 cmd_batch
 cmd_copy2
@@ -11,5 +12,6 @@ cmd_format2
 cmd_misc
 cmd_open_date
 cmd_open_files
+cmd_open_misc
 cmd_type
 session_reload

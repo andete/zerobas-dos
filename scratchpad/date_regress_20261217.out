@@ -1,0 +1,245 @@
+Result: after the date / time answer fix (12-character BUFIN; a spoiled next answer, date_answer_20261217.out), both ours: on the four references all 24 scripts as before or better -- cmd_basic on the MSX2 and cmd_drive differ, as in m3_both_judge2_20261216.out; cmd_misc (HB) and session_errors (M2 / M5), timing there, agree this run. On C-BIOS 0.34 + zerobas's disk ROM 16 of 22 agree (13 before): cmd_open_misc now agrees by the fix (added to ci_scripts.txt); cmd_more and session_ctrl agree this run, but their difference is timing (D-M3CBIOS), so they stay out of CI. Still differing: cmd_copy, cmd_open_wp, cmd_progenv, cmd_reload_drive, session_errors (zerobas's side) and cmd_drive (COPY's stale Write error).
+
+#### both ours, the four references (SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" subject.sh, all of tests/recorded/)
+######## cmd_basic
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: 4 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording
+   information step 4 'Q:CALL SYSTEM': reference (nothing) / subject ('PROMPT', 'A')
+   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 8 'Q:CALL SYSTEM': reference (nothing) / subject ('PROMPT', 'A')
+   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
+M5: 4 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording
+   information step 4 'Q:CALL SYSTEM': reference (nothing) / subject ('PROMPT', 'A')
+   information step 5 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 8 'Q:CALL SYSTEM': reference (nothing) / subject ('PROMPT', 'A')
+   information step 9 'P:': reference ('PROMPT', 'A') / subject (nothing)
+######## cmd_batch
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_copy
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copy2
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_datewidth
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_delren
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_dir
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 9 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CF: 3 difference(s); accepted 1 x own wording
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', ())
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+HB: 3 difference(s); accepted 1 x own wording
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+M2: 3 difference(s); accepted 1 x own wording
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+M5: 3 difference(s); accepted 1 x own wording
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+######## cmd_edit
+CF: AGREE; accepted 22 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 22 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 22 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 22 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_more
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_date
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_open_files
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_misc
+CF: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_wp
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_progenv
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_reload_drive
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_twodrive
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_type
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## session_ctrl
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_errors
+CF: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 3 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## session_reload
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+#### both ours, C-BIOS (SUBJECT_CB=1 subject.sh, all of tests/recorded_cb/)
+######## cmd_batch
+CB: AGREE; accepted 1 x own wording
+######## cmd_copy
+CB: 5 difference(s)
+   information step 15 'P:': reference ('BAD_COMMAND', ()) / subject (nothing)
+   information step 17 'T:DIR C*.* ': reference ('DIR_FILE', ('C6', 'TXT', '15', None)) / subject ('DIR_FILE', ('C6', 'TXT', '15', (2001, 84, 1)))
+   effect      drive A's disk: C6.TXT: reference (15, 0, 0, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 2081, 0, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67')
+   calls       command lines: 18 BUFIN calls against 19
+   stream      command lines: 18 BUFIN calls against 19
+######## cmd_copy2
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_datewidth
+CB: AGREE; accepted 1 x own wording
+######## cmd_delren
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_dir
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CB: 3 difference(s); accepted 1 x own wording
+   information step 9 'T:COPY C:X Y': reference ('INVALID_DRIVE', (('werr', 'Write error'),)) / subject ('INVALID_DRIVE', (('n', '0'),))
+   calls       step 9 'T:COPY C:X Y': after out: reference 0F out 0E:FF out 19 out / subject 0E:FF out 19 out
+   stream      step 9 'T:COPY C:X Y': line 1: reference '0D}Invalid drive specificationWrite error{0D}{0A}       0 fi...' / subject '0D}Invalid drive specification       0 files copied{0D}{0A}A...'
+######## cmd_edit
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 13 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CB: AGREE; accepted 1 x own wording
+######## cmd_more
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_date
+CB: AGREE; accepted 1 x own wording
+######## cmd_open_files
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_misc
+CB: AGREE; accepted 5 x free bytes: the files under test; accepted 2 x own wording
+######## cmd_open_wp
+CB: 14 difference(s)
+   information step 5 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject (nothing)
+   information step 7 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('DATE_CURRENT', (('date', (2001, 1984, 1)), ('dow', 'Sun')))
+   information step 9 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 13 'Q:DEL T1.TXT': reference ('BAD_COMMAND', ()) / subject ('DATE_INVALID', ())
+   information step 19 'Q:REN T1.TXT T9.TXT': reference ('BAD_COMMAND', ()) / subject ('DATE_INVALID', ())
+   information step 29 'T:DIR T*.TXT': reference ('BAD_COMMAND', ()) / subject ('DATE_INVALID', ())
+   information step 30 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / subject ('DATE_INVALID', ())
+   information step 32 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / subject (nothing)
+   information step 34 'S:': reference ('SWAP_KEY', ()) / subject (nothing)
+   information step 36 'S:': reference (nothing) / subject ('PROMPT', 'A')
+   information step 37 'P:': reference ('FORMAT_DONE', ()) / subject (nothing)
+   effect      drive A's disk: T1.TXT: reference None / subject (8, 32, 0, 0, '764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9')
+   calls       command lines: 10 BUFIN calls against 9
+   stream      command lines: 10 BUFIN calls against 9
+######## cmd_progenv
+CB: 20 difference(s)
+   information steps: 70 steps against 83
+   information step 14 'S:': reference ('own-program-output', 'R=03') / subject ('BREAK', ())
+   information step 37 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 39 'S:': reference (nothing) / subject ('unclassified', '.k...>=.HZ.!fF..D*..')
+   information step 40 'P:': reference (nothing) / subject ('unclassified', 'x....YE..f.wS.}C.....<S..y.> :..G..R')
+   information step 42 'U:E': reference ('own-program-output', 'E') / subject ('unclassified', '.R>(.}C......R%..R<0.=._*`.~#fo....W')
+   information step 45 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / subject ('own-program-output', '....................................')
+   information step 47 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 49 'S:': reference (nothing) / subject ('own-program-output', '....................................')
+   information step 50 'P:': reference (nothing) / subject ('unclassified', '..............\\...')
+   information step 52 'U:E': reference ('own-program-output', 'E') / subject ('basic-screen', '..[!')
+   information step 55 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / subject ('own-program-output', '....................................')
+   information step 58 'S:': reference ('PROMPT', 'A') / subject ('own-program-output', '....................................')
+   information step 59 'P:': reference (nothing) / subject ('own-program-output', '....................................')
+   information step 61 'U:E': reference (nothing) / subject ('own-program-output', 'R=')
+   information step 64 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / subject ('unclassified', 'my. .";...>....\\G..Lx.*;..')
+   information step 67 'S:': reference ('PROMPT', 'A') / subject ('own-program-output', '....................................')
+   information step 70 'U:E': reference ('own-program-output', 'E') / subject ('own-program-output', '........')
+   calls       command lines: 11 BUFIN calls against 17
+   stream      command lines: 11 BUFIN calls against 17
+######## cmd_reload_drive
+CB: 6 difference(s); accepted 1 x own wording
+   information step 1 'Q:A:TINY': reference ('SWAP_DISK', (('drive', 'B'),)) / subject ('own-program-output', 'T')
+   information step 4 'U:when ready': reference (nothing) / subject ('SWAP_DISK', (('drive', 'B'),))
+   information step 6 'U:B>': reference ('own-program-output', 'T') / subject ('PROMPT', 'B')
+   calls       step 6 'U:B>': after out 1A 11: reference out 0E:FF out 19 out / subject 0F out 1A 27 1A 0E:FF
+   stream      step 5 'K:x': line 1: reference '{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key...' / subject '{1B}y5{0D}T{0D}{0A}B>'
+   stream      step 6 'U:B>': line 0: reference 'BER{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}B>' / subject 'A:CLOBBER{0D}{0A}{1B}y5{0D}{0D}{0A}Insert diskette for drive...'
+######## cmd_type
+CB: AGREE; accepted 1 x own wording
+######## session_ctrl
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_errors
+CB: 11 difference(s)
+   information step 3 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / subject (nothing)
+   information step 6 'P:': reference ('DIR_FILE', ('COMMAND', 'COM', '6528', None)) / subject (nothing)
+   information step 8 'Q:DIR': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / subject (nothing)
+   information step 10 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / subject (nothing)
+   information step 14 'P:': reference ('DIR_FILE', ('COMMAND', 'COM', '6528', None)) / subject (nothing)
+   information step 15 'T:DIR SDR.TXT': reference ('FILE_NOT_FOUND', ()) / subject (nothing)
+   information step 17 'Q:TYPE LONG.TXT': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / subject (nothing)
+   information step 19 'P:': reference ('PROMPT', 'A') / subject (nothing)
+   information step 21 'T:DIR SDR.TXT': reference ('FILE_NOT_FOUND', ()) / subject (nothing)
+   calls       command lines: 3 BUFIN calls against 8
+   stream      command lines: 3 BUFIN calls against 8
+######## session_reload
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording

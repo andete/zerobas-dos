@@ -1,7 +1,7 @@
-- [ ] **NINE RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).**
+- [ ] **EIGHT RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).**
       🎚️ TIER 2 — M3 ([build-design.md](../../docs/build-design.md) 5). Filed 2026-12-16.
       Microsoft's answers on C-BIOS 0.34 (zerobas's disk ROM) are recorded ([tests/recorded_cb/](../../tests/recorded_cb/),
-      [recorded_cb.sh](../../probes/dos/runs/recorded_cb.sh)); our two files agree on 13 of 22 scripts there, which CI replays
+      [recorded_cb.sh](../../probes/dos/runs/recorded_cb.sh)); our two files agree on 13 of 22 scripts there (14 since 2026-12-17, cmd_open_misc below), which CI replays
       ([ci_scripts.txt](../../tests/recorded_cb/ci_scripts.txt)). The other nine
       ([m3_cbios_judge_20261216.out](../../scratchpad/m3_cbios_judge_20261216.out)):
       **zerobas's side, the disk-error handler** -- session_errors, cmd_open_wp, cmd_progenv: zerobas calls DISKVE's
@@ -28,3 +28,11 @@
       cmd_open_misc: only where a picture splits the stream (`BASIC A:HI.B` / `.BAS`). **Left:** cmd_drive, COPY's stale
       Write error (COPY.md), as on the references; making cmd_more / session_ctrl timing-proof means recording their
       answers again on all five machines.
+      ➕ 2026-12-17, cmd_open_misc was not timing: `BASIC A:HI.B` is Microsoft's 12-character answer at the start's
+      date prompt (C-BIOS reboots on `BASIC HI`, so the typed-ahead line lands there). Measured on the CF-3300 and the
+      VG-8020 + HBD-F1 ([date_answer_20261217.out](../../scratchpad/date_answer_20261217.out),
+      [date_answer.sh](../../probes/dos/runs/date_answer.sh)): DATE's / TIME's answer takes 12 characters, the ROM's BUFIN
+      rings the bell past that; and a line that leaves a state spoils the next answer whatever it is (a valid date is
+      set, then "Invalid date"), not only an empty one (DATE.md). Both fixed in our COMMAND.COM (cmddate.asm). All recorded
+      scripts again ([date_regress_20261217.out](../../scratchpad/date_regress_20261217.out)): the references as before; on
+      C-BIOS cmd_open_misc agrees (into CI), 16 of 22 this run (cmd_more and session_ctrl by timing, kept out of CI).

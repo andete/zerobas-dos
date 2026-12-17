@@ -46,8 +46,9 @@ getline:
         call bufin
         ld a,10
         jp pch
-bufin:  ld hl,linebuf
-        ld (hl),127
+bufin:  ld a,127                 ; a command line: 127 characters
+bufinn: ld hl,linebuf           ; A characters at most
+        ld (hl),a
         ex de,hl
         ld c,F_BUFIN
         call BDOS

@@ -41,6 +41,7 @@ On the Philips VG-8020 + HBD-F1 and NMS 8250 (month first, MM-DD-YY) the date is
 | `DATE 2-3-85`, format 1 | sets it (back at the prompt) | `[M]` |
 | `DATE 2-3-85` on format 0, `DATE 85-02-03` on format 1, `DATE 13-13-13` | "Invalid date" and "Enter new date:" again; Enter keeps the old date | `[M]` |
 | NMS 8250 (clock) | `DATE` shows the clock's date (the host's date under openMSX) | `[M]` |
+| an answer longer than 12 characters | the first 12 are taken; each key more rings the bell and is not shown (`85-3-3XXXXXXXXX` → `85-3-3XXXXXX`, taken) | `[M [date_answer_20261217.out](../../scratchpad/date_answer_20261217.out)]` |
 
 The input's order follows the machine's date format: YY-MM-DD on the CF-3300, MM-DD-YY on the two Philips
 machines. The MSX2 Technical Handbook's `<month>-<day>-<year>` example is format 1's order, refused on the CF-3300
@@ -73,9 +74,11 @@ the year comes last (format 1), a line that ends after the second field -- or go
 (`3-3x`, and `3-123`: the day takes two digits) -- keeps the current year. When the year comes first (format 0), such
 a line (`85-3`) is `Invalid date`.
 
-**A refused line can spoil the next empty answer.** After some refused lines (below, and in Implementation notes),
-the Enter at the "Enter new date:" that follows is not "keep the date" but another "Invalid date" and the question
-again; the Enter after that keeps the date. On format 1: a line that stops after the first field with no separator
+**A refused line can spoil the next answer.** After some refused lines (below, and in Implementation notes),
+the answer to the "Enter new date:" that follows gets another "Invalid date" and the question again, whatever it
+is: an Enter does not keep the date, and a valid date **is set** but still called invalid (`12345`, then `85-3-3`:
+"Invalid date", and the next `DATE` shows 85-03-03 `[M [date_answer_20261217.out](../../scratchpad/date_answer_20261217.out)]`).
+The answer after that behaves normally. On format 1: a line that stops after the first field with no separator
 (`3`, `3x`, `2001-3-3`), or that has no digit for the year (`3-3-`, `3-3-x`). On format 0: a line that stops after the
 first field (`85`, `85x`, `12345`) `[M]`. The same as the command's argument and as an answer.
 
@@ -111,6 +114,16 @@ Two places where a line can stop parsing **leave a state behind**, and the next 
 
 Either way "Invalid date" and the question again follow, and the Enter after that keeps the date. The same as
 the command's argument and as an answer.
+
+The state is used by the next answer whatever it is `[M [date_answer_20261217.out](../../scratchpad/date_answer_20261217.out)]`.
+A valid answer is parsed and set first (SDATE, taken), and then the calls of the table's empty answer follow: on
+format 1 after `3`, GDATE and a refused SDATE; after `3-3-`, a refused SDATE; on format 0 after `12345`, no call.
+Then "Invalid date" and the question again.
+
+The answer is read by BUFIN with room for 12 characters: the disk ROM's BUFIN rings the bell (CHPUT 07h) for each
+key past that and does not echo it `[M [date_answer_20261217.out](../../scratchpad/date_answer_20261217.out)]`. The
+cold start's date prompt is the same question (the C-BIOS recording of cmd_open_misc echoes `BASIC A:HI.B` for a
+typed-ahead `BASIC A:HI.BAS`).
 
 zerobas-dos: ours makes the same calls with values of its own in place of those left over in Microsoft's memory --
 DE = 0 (a month the BDOS refuses as surely) for every leftover, and for the third-field stop (`3-3-`, `3-3-x`) also

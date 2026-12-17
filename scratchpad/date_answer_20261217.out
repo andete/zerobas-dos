@@ -1,0 +1,698 @@
+Result: the answer to DATE's / TIME's question (and the start's date prompt) is read with a 12-character BUFIN: Microsoft's echoes 12 characters and rings the bell (CHPUT 07h) for each one more -- 17 bells on the CF-3300 for 3 + 8 + 3 + 3 extra; a valid date with more after it is still taken (85-3-3XXXXXX: back at the prompt); the start's date prompt the same (the C-BIOS recording of cmd_open_misc: BASIC A:HI.B). A line that leaves a state (12345 on format 0; 3 and 3-3- on format 1) spoils the NEXT answer whatever it is, not only an empty one: a valid date there is set (SDATE taken; the next DATE shows it), then Microsoft's goes on as for an empty answer (format 1: GDATE + a refused SDATE after 3, a refused SDATE after 3-3-; format 0: no call) and says Invalid date. Our COMMAND.COM before this run: no 12-character limit (no bell) and the valid answer kept; after the fix (cmddate.asm: bufinn with 12, dtset into dtkept) the screens and the call order (DE / HL each side's own) are the same on the CF-3300 and the VG-8020 + HBD-F1, 17 bells each. Explains D-M3CBIOS's cmd_open_misc difference (BASIC A:HI.B at C-BIOS's start prompt).
+
+######## CF reference
+      C=2A DE=D2C4 HL=C924
+      C=0A DE=D347 HL=C924
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=A500
+-- step 0: 'S:'  (t=20.3 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>.
+      C=2A DE=D2C4 HL=C924
+      C=0A DE=D347 HL=C924
+-- step 1: 'Q:DATE'  (t=22.8 s)
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 84-01-01
+      C=0A DE=D347 HL=C924
+-- step 2: 'Q:1234567890ABCDE'  (t=26.0 s)
+   |  A>DATE
+   |  Current date is Sun 84-01-01
+   |  Enter new date: 1234567890AB
+   |  Invalid date
+      C=0A DE=D347 HL=C924
+-- step 3: 'K:\\r'  (t=26.3 s)
+   |  Enter new date: 1234567890AB
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=4404
+-- step 4: 'K:\\r'  (t=26.6 s)
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date:
+-- step 5: 'P:'  (t=27.4 s)
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date:
+      C=2C DE=D2F7 HL=C924
+      C=0A DE=D347 HL=C924
+-- step 6: 'Q:TIME'  (t=29.9 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+      C=0A DE=D347 HL=C924
+-- step 7: 'Q:1234567890ABCDEFGHIJ'  (t=33.6 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: 1234567890AB
+   |  Invalid time
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=5404
+-- step 8: 'K:\\r'  (t=33.9 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time: 1234567890AB
+   |  Invalid time
+   |  Enter new time:
+      C=19 DE=D3D8 HL=5404
+      C=0A DE=D356 HL=5404
+-- step 9: 'K:\\r'  (t=34.2 s)
+   |  Enter new time: 1234567890AB
+   |  Invalid time
+   |  Enter new time:
+   |  A>
+-- step 10: 'P:'  (t=35.0 s)
+   |  Enter new time: 1234567890AB
+   |  Invalid time
+   |  Enter new time:
+   |  A>
+      C=2A DE=D2C4 HL=C924
+      C=0A DE=D347 HL=C924
+-- step 11: 'Q:DATE'  (t=37.7 s)
+   |  Enter new time:
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 84-01-01
+      C=0A DE=D347 HL=C924
+-- step 12: 'Q:12345'  (t=40.5 s)
+   |  A>DATE
+   |  Current date is Sun 84-01-01
+   |  Enter new date: 12345
+   |  Invalid date
+      C=2B DE=0303 HL=07C1
+      C=0A DE=D347 HL=C924
+-- step 13: 'Q:85-3-3'  (t=43.2 s)
+   |  Enter new date: 12345
+   |  Invalid date
+   |  Enter new date: 85-3-3
+   |  Invalid date
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=4404
+-- step 14: 'K:\\r'  (t=43.5 s)
+   |  Invalid date
+   |  Enter new date: 85-3-3
+   |  Invalid date
+   |  Enter new date:
+      C=19 DE=D3D8 HL=4404
+      C=0A DE=D356 HL=4404
+-- step 15: 'K:\\r'  (t=43.8 s)
+   |  Enter new date: 85-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+-- step 16: 'P:'  (t=44.6 s)
+   |  Enter new date: 85-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+      C=2A DE=D2C4 HL=C924
+      C=0A DE=D347 HL=C924
+-- step 17: 'Q:DATE'  (t=47.3 s)
+   |  Enter new date:
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+      C=2B DE=0303 HL=07C1
+      C=0E DE=00FF HL=0100
+      C=19 DE=00FF HL=D502
+      C=0A DE=D356 HL=4404
+-- step 18: 'Q:85-3-3XXXXXXXXX'  (t=51.1 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date: 85-3-3XXXXXX
+      C=19 DE=D3D8 HL=4404
+      C=0A DE=D356 HL=4404
+-- step 19: 'K:\\r'  (t=51.4 s)
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date: 85-3-3XXXXXX
+   |  A>
+-- step 20: 'P:'  (t=52.1 s)
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date: 85-3-3XXXXXX
+   |  A>
+      C=2C DE=D2F7 HL=C924
+      C=0A DE=D347 HL=C924
+-- step 21: 'Q:TIME'  (t=54.9 s)
+   |  Enter new date: 85-3-3XXXXXX
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+      C=0A DE=D347 HL=C924
+-- step 22: 'Q:1:2XXXXXXXXXXXX'  (t=58.9 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: 1:2XXXXXXXXX
+   |  Invalid time
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=5404
+-- step 23: 'K:\\r'  (t=59.2 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time: 1:2XXXXXXXXX
+   |  Invalid time
+   |  Enter new time:
+-- step 24: 'P:'  (t=59.9 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time: 1:2XXXXXXXXX
+   |  Invalid time
+   |  Enter new time:
+      C=2A DE=D2C4 HL=C924
+      C=0A DE=D347 HL=C924
+-- step 25: 'Q:DATE'  (t=62.7 s)
+   |  Invalid time
+   |  Enter new time:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=4404
+-- step 26: 'K:\\r'  (t=63.0 s)
+   |  Enter new time:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+-- step 27: 'P:'  (t=63.7 s)
+   |  Enter new time:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+-- step 27: 'P:'  (t=64.5 s)
+   |  Enter new time:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+bells (CHPUT A=07): 17
+######## CF build
+      C=2A DE=D214 HL=CF79
+      C=0A DE=D430 HL=D227
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 0: 'S:'  (t=20.3 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>.
+      C=2A DE=D214 HL=D436
+      C=0A DE=D430 HL=D227
+-- step 1: 'Q:DATE'  (t=22.8 s)
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun 84-01-01
+      C=0A DE=D430 HL=D227
+-- step 2: 'Q:1234567890ABCDE'  (t=26.0 s)
+   |  A>DATE
+   |  Current date is Sun 84-01-01
+   |  Enter new date: 1234567890AB
+   |  Invalid date
+      C=0A DE=D430 HL=D227
+-- step 3: 'K:\\r'  (t=26.3 s)
+   |  Enter new date: 1234567890AB
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 4: 'K:\\r'  (t=26.6 s)
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date:
+-- step 5: 'P:'  (t=27.4 s)
+   |  Invalid date
+   |  Enter new date:
+   |  Invalid date
+   |  Enter new date:
+      C=2C DE=D247 HL=D436
+      C=0A DE=D430 HL=D25A
+-- step 6: 'Q:TIME'  (t=30.1 s)
+   |  Invalid date
+   |  Enter new date:
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+      C=0A DE=D430 HL=D25A
+-- step 7: 'Q:1234567890ABCDEFGHIJ'  (t=33.9 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: 1234567890AB
+   |  Invalid time
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 8: 'K:\\r'  (t=34.2 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time: 1234567890AB
+   |  Invalid time
+   |  Enter new time:
+      C=19 DE=D430 HL=D432
+      C=0A DE=D430 HL=D430
+-- step 9: 'K:\\r'  (t=34.5 s)
+   |  Enter new time: 1234567890AB
+   |  Invalid time
+   |  Enter new time:
+   |  A>
+-- step 10: 'P:'  (t=35.2 s)
+   |  Enter new time: 1234567890AB
+   |  Invalid time
+   |  Enter new time:
+   |  A>
+      C=2A DE=D214 HL=D436
+      C=0A DE=D430 HL=D227
+-- step 11: 'Q:DATE'  (t=38.0 s)
+   |  Enter new time:
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 84-01-01
+      C=0A DE=D430 HL=D227
+-- step 12: 'Q:12345'  (t=40.7 s)
+   |  A>DATE
+   |  Current date is Sun 84-01-01
+   |  Enter new date: 12345
+   |  Invalid date
+      C=2B DE=0303 HL=07C1
+      C=0A DE=D430 HL=D227
+-- step 13: 'Q:85-3-3'  (t=43.5 s)
+   |  Enter new date: 12345
+   |  Invalid date
+   |  Enter new date: 85-3-3
+   |  Invalid date
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 14: 'K:\\r'  (t=43.8 s)
+   |  Invalid date
+   |  Enter new date: 85-3-3
+   |  Invalid date
+   |  Enter new date:
+      C=19 DE=D430 HL=D432
+      C=0A DE=D430 HL=D430
+-- step 15: 'K:\\r'  (t=44.1 s)
+   |  Enter new date: 85-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+-- step 16: 'P:'  (t=44.8 s)
+   |  Enter new date: 85-3-3
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+      C=2A DE=D214 HL=D436
+      C=0A DE=D430 HL=D227
+-- step 17: 'Q:DATE'  (t=47.6 s)
+   |  Enter new date:
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+      C=2B DE=0303 HL=07C1
+      C=0E DE=00FF HL=0100
+      C=19 DE=00FF HL=D502
+      C=0A DE=D430 HL=00FF
+-- step 18: 'Q:85-3-3XXXXXXXXX'  (t=51.3 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date: 85-3-3XXXXXX
+      C=19 DE=D430 HL=D432
+      C=0A DE=D430 HL=D430
+-- step 19: 'K:\\r'  (t=51.6 s)
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date: 85-3-3XXXXXX
+   |  A>
+-- step 20: 'P:'  (t=52.4 s)
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date: 85-3-3XXXXXX
+   |  A>
+      C=2C DE=D247 HL=D436
+      C=0A DE=D430 HL=D25A
+-- step 21: 'Q:TIME'  (t=55.1 s)
+   |  Enter new date: 85-3-3XXXXXX
+   |  A>
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+      C=0A DE=D430 HL=D25A
+-- step 22: 'Q:1:2XXXXXXXXXXXX'  (t=59.1 s)
+   |  A>TIME
+   |  Current time is 12:00:00.00a
+   |  Enter new time: 1:2XXXXXXXXX
+   |  Invalid time
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 23: 'K:\\r'  (t=59.4 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time: 1:2XXXXXXXXX
+   |  Invalid time
+   |  Enter new time:
+-- step 24: 'P:'  (t=60.2 s)
+   |  Current time is 12:00:00.00a
+   |  Enter new time: 1:2XXXXXXXXX
+   |  Invalid time
+   |  Enter new time:
+      C=2A DE=D214 HL=D436
+      C=0A DE=D430 HL=D227
+-- step 25: 'Q:DATE'  (t=62.9 s)
+   |  Invalid time
+   |  Enter new time:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 26: 'K:\\r'  (t=63.2 s)
+   |  Enter new time:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+-- step 27: 'P:'  (t=64.0 s)
+   |  Enter new time:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+-- step 27: 'P:'  (t=64.7 s)
+   |  Enter new time:
+   |  A>DATE
+   |  Current date is Sun 85-03-03
+   |  Enter new date:
+bells (CHPUT A=07): 17
+######## HB reference
+      C=2A DE=D2C4 HL=C924
+      C=0A DE=D347 HL=C924
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=A500
+-- step 0: 'S:'  (t=20.3 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>.
+      C=19 DE=D3D8 HL=A500
+      C=0A DE=D356 HL=A500
+-- step 1: 'K:\\r'  (t=20.6 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>
+-- step 2: 'P:'  (t=21.3 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>
+      C=2A DE=D2C4 HL=C924
+      C=0A DE=D347 HL=C924
+-- step 3: 'Q:DATE'  (t=23.8 s)
+   |  Enter new date:
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+      C=0A DE=D347 HL=C924
+-- step 4: 'Q:3'  (t=26.1 s)
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date: 3
+   |  Invalid date
+      C=2B DE=0303 HL=07C1
+      C=2A DE=0000 HL=0101
+      C=2B DE=0000 HL=07C1
+      C=0A DE=D347 HL=C924
+-- step 5: 'Q:3-3-85'  (t=28.8 s)
+   |  Enter new date: 3
+   |  Invalid date
+   |  Enter new date: 3-3-85
+   |  Invalid date
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=4404
+-- step 6: 'K:\\r'  (t=29.1 s)
+   |  Invalid date
+   |  Enter new date: 3-3-85
+   |  Invalid date
+   |  Enter new date:
+      C=19 DE=D3D8 HL=4404
+      C=0A DE=D356 HL=4404
+-- step 7: 'K:\\r'  (t=29.4 s)
+   |  Enter new date: 3-3-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+-- step 8: 'P:'  (t=30.2 s)
+   |  Enter new date: 3-3-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+      C=2A DE=D2C4 HL=C924
+      C=0A DE=D347 HL=C924
+-- step 9: 'Q:DATE'  (t=32.7 s)
+   |  Enter new date:
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=4404
+-- step 10: 'K:\\r'  (t=33.0 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+-- step 11: 'P:'  (t=33.7 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+      C=2A DE=D2C4 HL=C924
+      C=0A DE=D347 HL=C924
+-- step 12: 'Q:DATE'  (t=36.5 s)
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+      C=0A DE=D347 HL=C924
+-- step 13: 'Q:3-3-'  (t=39.2 s)
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date: 3-3-
+   |  Invalid date
+      C=2B DE=0304 HL=07C1
+      C=2B DE=0007 HL=07C1
+      C=0A DE=D347 HL=C924
+-- step 14: 'Q:3-4-85'  (t=42.0 s)
+   |  Enter new date: 3-3-
+   |  Invalid date
+   |  Enter new date: 3-4-85
+   |  Invalid date
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=4404
+-- step 15: 'K:\\r'  (t=42.3 s)
+   |  Invalid date
+   |  Enter new date: 3-4-85
+   |  Invalid date
+   |  Enter new date:
+      C=19 DE=D3D8 HL=4404
+      C=0A DE=D356 HL=4404
+-- step 16: 'K:\\r'  (t=42.6 s)
+   |  Enter new date: 3-4-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+-- step 17: 'P:'  (t=43.3 s)
+   |  Enter new date: 3-4-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+      C=2A DE=D2C4 HL=C924
+      C=0A DE=D347 HL=C924
+-- step 18: 'Q:DATE'  (t=46.1 s)
+   |  Enter new date:
+   |  A>
+   |  A>DATE
+   |  Current date is Mon  3-04-1985
+      C=0E DE=D3FF HL=D349
+      C=19 DE=D3FF HL=D502
+      C=0A DE=D356 HL=4404
+-- step 19: 'K:\\r'  (t=46.4 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Mon  3-04-1985
+   |  Enter new date:
+-- step 20: 'P:'  (t=47.1 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Mon  3-04-1985
+   |  Enter new date:
+-- step 20: 'P:'  (t=47.9 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Mon  3-04-1985
+   |  Enter new date:
+bells (CHPUT A=07): 0
+######## HB build
+      C=2A DE=D214 HL=CF79
+      C=0A DE=D430 HL=D227
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 0: 'S:'  (t=20.3 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>.
+      C=19 DE=D430 HL=D432
+      C=0A DE=D430 HL=D430
+-- step 1: 'K:\\r'  (t=20.6 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>
+-- step 2: 'P:'  (t=21.3 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>
+      C=2A DE=D214 HL=D436
+      C=0A DE=D430 HL=D227
+-- step 3: 'Q:DATE'  (t=24.1 s)
+   |  Enter new date:
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+      C=0A DE=D430 HL=D227
+-- step 4: 'Q:3'  (t=26.6 s)
+   |  A>DATE
+   |  Current date is Sun  1-01-1984
+   |  Enter new date: 3
+   |  Invalid date
+      C=2B DE=0303 HL=07C1
+      C=2A DE=0007 HL=0100
+      C=2B DE=0000 HL=07C1
+      C=0A DE=D430 HL=D227
+-- step 5: 'Q:3-3-85'  (t=29.3 s)
+   |  Enter new date: 3
+   |  Invalid date
+   |  Enter new date: 3-3-85
+   |  Invalid date
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 6: 'K:\\r'  (t=29.6 s)
+   |  Invalid date
+   |  Enter new date: 3-3-85
+   |  Invalid date
+   |  Enter new date:
+      C=19 DE=D430 HL=D432
+      C=0A DE=D430 HL=D430
+-- step 7: 'K:\\r'  (t=29.9 s)
+   |  Enter new date: 3-3-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+-- step 8: 'P:'  (t=30.7 s)
+   |  Enter new date: 3-3-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+      C=2A DE=D214 HL=D436
+      C=0A DE=D430 HL=D227
+-- step 9: 'Q:DATE'  (t=33.2 s)
+   |  Enter new date:
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 10: 'K:\\r'  (t=33.5 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+-- step 11: 'P:'  (t=34.2 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+      C=2A DE=D214 HL=D436
+      C=0A DE=D430 HL=D227
+-- step 12: 'Q:DATE'  (t=37.0 s)
+   |  Current date is Sun  3-03-1985
+   |  Enter new date:
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+      C=0A DE=D430 HL=D227
+-- step 13: 'Q:3-3-'  (t=39.7 s)
+   |  A>DATE
+   |  Current date is Sun  3-03-1985
+   |  Enter new date: 3-3-
+   |  Invalid date
+      C=2B DE=0304 HL=07C1
+      C=2B DE=0000 HL=0100
+      C=0A DE=D430 HL=D227
+-- step 14: 'Q:3-4-85'  (t=42.5 s)
+   |  Enter new date: 3-3-
+   |  Invalid date
+   |  Enter new date: 3-4-85
+   |  Invalid date
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 15: 'K:\\r'  (t=42.8 s)
+   |  Invalid date
+   |  Enter new date: 3-4-85
+   |  Invalid date
+   |  Enter new date:
+      C=19 DE=D430 HL=D432
+      C=0A DE=D430 HL=D430
+-- step 16: 'K:\\r'  (t=43.1 s)
+   |  Enter new date: 3-4-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+-- step 17: 'P:'  (t=43.8 s)
+   |  Enter new date: 3-4-85
+   |  Invalid date
+   |  Enter new date:
+   |  A>
+      C=2A DE=D214 HL=D436
+      C=0A DE=D430 HL=D227
+-- step 18: 'Q:DATE'  (t=46.6 s)
+   |  Enter new date:
+   |  A>
+   |  A>DATE
+   |  Current date is Mon  3-04-1985
+      C=0E DE=D4FF HL=D432
+      C=19 DE=D4FF HL=D502
+      C=0A DE=D430 HL=D4FF
+-- step 19: 'K:\\r'  (t=46.9 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Mon  3-04-1985
+   |  Enter new date:
+-- step 20: 'P:'  (t=47.6 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Mon  3-04-1985
+   |  Enter new date:
+-- step 20: 'P:'  (t=48.4 s)
+   |  A>
+   |  A>DATE
+   |  Current date is Mon  3-04-1985
+   |  Enter new date:
+bells (CHPUT A=07): 0
