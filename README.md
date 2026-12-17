@@ -49,7 +49,8 @@ Known limits of this preview:
 
 ## Using it
 
-Build the two files (see below), or take them from a release. Copy `MSXDOS.SYS` and `COMMAND.COM` onto an MSX-DOS
+Build the two files (see below), or take them from a
+[release](https://github.com/andete/zerobas-dos/releases). Copy `MSXDOS.SYS` and `COMMAND.COM` onto an MSX-DOS
 1 boot disk, in place of Microsoft's. A boot disk is one formatted by an MSX (Disk BASIC's `CALL FORMAT`, or
 MSX-DOS's `FORMAT`). Boot from it.
 

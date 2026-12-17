@@ -33,4 +33,4 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 
 ## Release — the first public release (2026-12-16)
 
-- [ ] **THE DOCS REVIEW BEFORE THE FIRST PUBLIC RELEASE: SIX REVIEWERS' FINDINGS (D-DOCREVIEW).** -> [D-DOCREVIEW](todo/open/D-DOCREVIEW.md) <!-- item:open/D-DOCREVIEW -->
+- [x] **THE DOCS REVIEW BEFORE THE FIRST PUBLIC RELEASE: SIX REVIEWERS' FINDINGS (D-DOCREVIEW).** -> [D-DOCREVIEW](todo/done/D-DOCREVIEW.md) <!-- item:done/D-DOCREVIEW -->

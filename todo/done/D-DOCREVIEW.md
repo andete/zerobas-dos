@@ -1,4 +1,4 @@
-- [ ] **THE DOCS REVIEW BEFORE THE FIRST PUBLIC RELEASE: SIX REVIEWERS' FINDINGS (D-DOCREVIEW).**
+- [x] **THE DOCS REVIEW BEFORE THE FIRST PUBLIC RELEASE: SIX REVIEWERS' FINDINGS (D-DOCREVIEW).**
       🎚️ TIER 1 — release prep (paths, README, audit, **docs**, release). Filed 2026-12-16.
       Six fresh read-only reviewers, 2026-12-16 (spec-method.md §6 roles, plus two for the release):
       R1 the command pages as a new MSX user; R2 the command pages as test writer; R3 boot-in + rom-surface as
@@ -84,5 +84,7 @@
       build/release/zerobas-dos-msxdos1-0.1-preview.zip -- MSXDOS.SYS, COMMAND.COM, a bootable 720 KB disk (zerobas's
       blank base plus our two files, nothing of Microsoft's), README.TXT (MSX-DOS 1, not MSX-DOS 2 / Nextor),
       LICENSE.TXT; reproducible (fixed stamps). The disk boots on the four references and C-BIOS
-      ([release_boot_20261216.out](../../scratchpad/release_boot_20261216.out)). Left: making the repository public
-      and publishing the release (the maintainer's go).
+      ([release_boot_20261216.out](../../scratchpad/release_boot_20261216.out)). ➕ 2026-12-16, published (the
+      maintainer's go): the repository is public; tag v0.1-preview on 8baf6bc; GitHub prerelease
+      https://github.com/andete/zerobas-dos/releases/tag/v0.1-preview with the zip (an anonymous download matches
+      sha256 034388e1...790bf). Closed.
