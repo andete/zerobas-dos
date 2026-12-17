@@ -55,7 +55,7 @@ for s in "$@"; do
   echo "######## $s"
   python3 tools/compare_recorded.py --wording src/wording.json $rec/$s.json $T/$s.json $machines > $T/$s.cmp 2>&1
   cat $T/$s.cmp
-  grep -qE "difference|error|Traceback" $T/$s.cmp && rc=1
+  grep -qE "difference|[Ee]rror:|Traceback" $T/$s.cmp && rc=1
 done
 exit $rc
 
