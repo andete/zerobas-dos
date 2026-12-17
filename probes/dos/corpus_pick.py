@@ -27,7 +27,7 @@ sys.path.insert(0, HERE)
 import probe_tmp  # noqa: E402
 import dos_capture as DC  # noqa: E402
 
-KEEP = ("OUT", "IN", "BDOS", "RET", "TRD", "TWR", "KRD", "OPEN")
+KEEP = ("OUT", "IN", "BDOS", "RET", "TRD", "TWR", "KRD", "HRD", "HJP", "OPEN")
 PHASES = ("tiny", "dir")                          # the program typed, then a bare Enter
 
 
@@ -56,7 +56,7 @@ def trace(key, extra):
             phase = s.split()[2]
         elif phase in PHASES and s.split(" ", 1)[0] in KEEP:
             tag, _, rest = s.partition(" ")
-            items = [x for x in rest.split() if x != "-"] if tag in ("TRD", "TWR", "KRD") else [rest]
+            items = [x for x in rest.split() if x != "-"] if tag in ("TRD", "TWR", "KRD", "HRD") else [rest]
             got.setdefault((phase, tag), set()).update(items)
     return got, p.returncode
 

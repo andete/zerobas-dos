@@ -19,6 +19,10 @@ Per phase it records:
   IN    each move from outside into the TPA that is not a return: the target (where MSXDOS.SYS enters COMMAND.COM);
   TRD / TWR  addresses outside the TPA (page 0, from TPA top up) that TPA code reads / writes;
   KRD   TPA addresses that code outside the TPA reads (where MSXDOS.SYS looks, e.g. its checksum).
+  HRD   with ZB_HRD=LO (hex, environment; M4 2026-12-17): TPA addresses from LO up to TPA top that TPA code
+        below LO reads -- where a program looks into COMMAND.COM's resident part (addresses only; with LO above the
+        program, COMMAND.COM's own reads are left out); and HJP: moves of control from below LO into LO..TPA top that
+        are not returns (target, the registers of the first).
 --kcells (build-design blockers, 2026-12-14) adds, from MSXDOS.SYS's own entry (the first arrival at $0100) on:
   KCRD / KCWR  addresses in $0000-$0007 ($0000-$005B with --kcells-p0), $D613-$D6FF (2026-12-15: COMMAND.COM's
         batch area reaches $D6D4), $F323-$F326 (and each --kc LO-HI range) that MSXDOS.SYS's own code reads / writes (code on
@@ -93,7 +97,7 @@ proc wclass {} {
 proc reset_phase {} {
   array unset ::kcrd; array unset ::kcwr; array unset ::fw; array set ::kcrd {}; array set ::kcwr {}; array set ::fw {}
   array unset ::out; array unset ::outr; array unset ::bdos; array unset ::rets; array unset ::in
-  array unset ::trd; array unset ::twr; array unset ::krd; array unset ::inr; array set ::inr {}
+  array unset ::trd; array unset ::twr; array unset ::krd; array unset ::hrd; array set ::hrd {}; array unset ::hjp; array set ::hjp {}; array unset ::hjpr; array set ::hjpr {}; array unset ::inr; array set ::inr {}
   array set ::out {}; array set ::outr {}; array set ::bdos {}; array set ::rets {}; array set ::in {}
   array set ::trd {}; array set ::twr {}; array set ::krd {} }
 proc poke {ph} {
@@ -107,7 +111,8 @@ proc flush_phase {} {
   foreach k [lsort -integer [array names ::bdos]] { say "BDOS [format %%02X $k] x$::bdos($k)" }
   foreach k [lsort [array names ::rets]] { say "RET $k x$::rets($k)" }
   foreach k [lsort [array names ::in]] { say "IN $k x$::in($k) $::inr($k)" }
-  foreach {n a} {TRD trd TWR twr KRD krd} { say "$n [lsort -integer [array names ::$a]]" }
+  foreach k [lsort [array names ::hjp]] { say "HJP $k x$::hjp($k) $::hjpr($k)" }
+  foreach {n a} {TRD trd TWR twr KRD krd HRD hrd} { say "$n [lsort -integer [array names ::$a]]" }
   if {$::kcells} {
     foreach {n a} {KCRD kcrd KCWR kcwr} { say "$n [lsort -integer [array names ::$a]]" }
     say "FW [lsort [array names ::fw]]" }
@@ -136,6 +141,7 @@ proc at0100 {} {
   debug set_watchpoint read_mem [list $::top 0xFFFF] {[tpacode]} {set ::trd($::wp_last_address) 1}
   debug set_watchpoint write_mem [list $::top 0xFFFF] {[tpacode]} {set ::twr($::wp_last_address) 1}
   debug set_watchpoint read_mem [list 0x0100 [expr {$::top - 1}]] {![tpacode] && [ramacc]} {set ::krd($::wp_last_address) 1}
+  if {$::hrdlo} { debug set_watchpoint read_mem [list $::hrdlo [expr {$::top - 1}]] {[tpacode] && [reg pc] < $::hrdlo} {set ::hrd($::wp_last_address) 1} }
   set ::phase start
   after time 4 { flush_phase; set ::phase date; poke date; type "\r" }
   after time 8 { flush_phase; set ::phase tiny; poke tiny; type "$::cmd(tiny)\r" }
@@ -168,12 +174,20 @@ proc trk {} {
       set key [format %%04X $pc]
       if {![info exists ::in($key)]} { set ::in($key) 0; set ::inr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X IX=%%04X IY=%%04X SP=%%04X from=%%s pSP=%%04X last: %%s" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] $sp $::prevk $::prevsp [join $::hist " "]] }
       incr ::in($key) } }
-  set ::prevk $k; set ::prevsp $sp
+  if {$::hrdlo && $k eq "tpa" && $pc >= $::hrdlo && $::prevpc < $::hrdlo && $::prevpc >= 0x100 && $sp != $::prevsp + 2} {
+    # HJP (with ZB_HRD): control from TPA code below LO to LO..TPA top, not by a return -- the target and the registers
+    # of the first, as OUT records a move out of the TPA (a corpus program running on into COMMAND.COM's part)
+    set key [format %%04X $pc]
+    if {![info exists ::hjp($key)]} { set ::hjp($key) 0; set ::hjpr($key) [format "AF=%%04X BC=%%04X DE=%%04X HL=%%04X SP=%%04X" [reg af] [reg bc] [reg de] [reg hl] $sp] }
+    incr ::hjp($key) }
+  set ::prevk $k; set ::prevsp $sp; set ::prevpc $pc
   return 0 }
+set ::prevpc 0
 set ::hist {}
 set ::retin %(retin)s
 set ::kcells %(kcells)s
 set ::p0top %(p0top)s
+set ::hrdlo %(hrdlo)s
 set ::dfloor %(dfloor)s
 array set ::fw {}
 if {$::kcells} { foreach r {{0xF323 0xF326} %(fwr)s} { debug set_watchpoint write_mem $r {} {set ::fw([format %%04X-%%s $::wp_last_address [wclass]]) 1} } }
@@ -282,7 +296,7 @@ def main():
             cart = ["-cart", rom]
             print(f"claim {claim}: floor ${floor:04X}, MSXDOS.SYS expected ${shift:04X} lower")
         script = probe_tmp.tmp(f"cc_{key}.tcl")
-        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "kcells": kcells, "p0top": p0top, "fwr": " ".join(fwr), "kcr": " ".join(kcr), "dfloor": "0x%04X" % floor, "base": "0x%04X" % (0xD606 - shift),
+        open(script, "w").write("set throttle off\n" + DC.tcl_prelude() + TCL % {"log": log, "retin": retin, "kcells": kcells, "p0top": p0top, "hrdlo": "0x" + os.environ.get("ZB_HRD", "0"), "fwr": " ".join(fwr), "kcr": " ".join(kcr), "dfloor": "0x%04X" % floor, "base": "0x%04X" % (0xD606 - shift),
                                                                             "cells": "0x%04X 0x%04X" % (0xD613 - shift, 0xD6FF - shift), "pokes": " ".join(pokes),
                                                                             "cmds": " ".join("%s {%s}" % kv for kv in cmds.items())})
         t0 = time.time()

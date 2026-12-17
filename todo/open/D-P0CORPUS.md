@@ -58,4 +58,13 @@
       [m4_slt.sh](../../probes/dos/runs/m4_slt.sh)): Microsoft's RDSLT / WRSLT / ENASLT give back AF, BC, DE by one rule on
       the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 (rom-surface.md). Joost: match them if possible. An
       implementation of the rule (slfix / slpm, ENASLT rewritten) ends the resident part at `$DB93`, 95 bytes past
-      CODEEND (`$DB34`, with the stack's 20-byte margin below SYSSTK), so it is not in. Open: free those bytes, or leave it.
+      CODEEND (`$DB34`, with the stack's 20-byte margin below SYSSTK), so it is not in. Joost 2026-12-17: not supported -- documented (rom-surface.md,
+      program-environment.md); the published interface lets these entries change those registers.
+      ➕ 2026-12-17, the other two of the sweep's eight broken by the entry fix, a81ca47f78 and f4013fdb11 (one program
+      twice): it calls `$C500` at once under both pairs -- inside COMMAND.COM's part of the TPA, where a binary meant for
+      BASIC expects another loaded routine. Microsoft's COMMAND.COM has code there that ends it quietly; ours has DIR's
+      summary ([m4_c500_20261217.out](../../scratchpad/m4_c500_20261217.out); found with commandcom_probe's new ZB_HRD
+      record, HRD / HJP). Nothing else at entry differs ([m4_alt_20261217.out](../../scratchpad/m4_alt_20261217.out)).
+      Joost 2026-12-17: not supported, like the slot entries' registers -- it depends on COMMAND.COM's code at a fixed
+      address. So the eight runs: two depend on leftover memory (028acc981c, a6ab2937e6), 9a606d001a calls RST 08h (the
+      slot entries' registers), and these two call `$C500`: none left for ours to fix.

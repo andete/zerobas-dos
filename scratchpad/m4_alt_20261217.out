@@ -1,0 +1,25 @@
+Result: at a program's entry the main registers are the same under both pairs, bare or with arguments (AF 0044, BC 581A, DE 0080, HL 0000), and so are I (00) and IFF (on). The alternate set is the same for the first program after boot (CF FFAC FFC0 F304 FCC8; HB F724 F740 F3F0 FCC6; M2 FFAC FFC0 F3AE FCC8: what the ROM left); after a program, ours still holds what that program left in it, Microsoft's holds fresh values (HB: F754 00FC 0003 00A2; CF and M2: the same as the first). Runs: ALT twice bare, then ALT X.Y, ALT B:, ALT Z:Q; lines deduplicated.
+
+#### bash probes/dos/runs/m4_alt.sh (M AF BC DE HL; X AF' BC' DE' HL' I IFF2)
+######## CF, microsoft
+M 0044 581A 0080 0000
+X FFAC FFC0 F304 FCC8 00 1
+######## CF, ours
+M 0044 581A 0080 0000
+X FFAC FFC0 F304 FCC8 00 1
+X 0044 581A 0080 0044 00 1
+######## HB, microsoft
+M 0044 581A 0080 0000
+X F724 F740 F3F0 FCC6 00 1
+X F754 00FC 0003 00A2 00 1
+######## HB, ours
+M 0044 581A 0080 0000
+X F724 F740 F3F0 FCC6 00 1
+X 0044 581A 0080 0044 00 1
+######## M2, microsoft
+M 0044 581A 0080 0000
+X FFAC FFC0 F3AE FCC8 00 1
+######## M2, ours
+M 0044 581A 0080 0000
+X FFAC FFC0 F3AE FCC8 00 1
+X 0044 581A 0080 0044 00 1

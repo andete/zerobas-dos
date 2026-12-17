@@ -1,0 +1,18 @@
+Result: a81ca47f78 and f4013fdb11 (identical behaviour, 4096 bytes each) call $C500 at once, on both sides (AF=0040 BC=581A DE=0080 HL=0000 SP=D525): an address inside COMMAND.COM's part of the TPA, where a binary meant for BASIC expects another loaded routine. Microsoft's COMMAND.COM has code there that ends it without output; ours has DIR's summary, so it prints 'files / bytes free' rows and takes further command lines. Before 2026-12-17's entry fix ours ended it at once too (AF decided an earlier branch). Nothing else differs: the same main, alternate (first program after boot) and I/IFF registers (m4_alt_20261217.out), memory to $BFFF filled alike still differs (CORPUS_FILL 00,00 / FF,FF), no read of $C000-TPA top by the program and no read outside the TPA before the call. Not supported: it depends on COMMAND.COM's code at a fixed address (Joost 2026-12-17).
+
+#### ZB_HRD=C000 CORPUS_FULL=1 CORPUS_NOBASE=1 CORPUS_BOTH=1 corpus_trace.py CF (a81ca47f78; HRD: reads of $C000-TPA top by code below $C000; HJP: moves of control from below $C000 to $C000-TPA top, not returns -- the target and the first one's registers)
+1 programs; machines CF; only lines one side has and the other not
+## id a81ca47f78, 4096 bytes, CF
+   tiny BDOS both: 0F x1; 11 x1; 1A x3; 27 x1
+   tiny BDOS microsoft only: 02 x5; 09 x1; 0A x1; 0E x1; 19 x1
+   tiny BDOS ours only: 02 x20; 09 x3; 1B x1
+   tiny HJP  both: C500 x1 AF=0040 BC=581A DE=0080 HL=0000 SP=D525
+   tiny HJP  ours only: C5AC x2 AF=0313 BC=581A DE=0080 HL=C570 SP=D525; C5C3 x3 AF=2462 BC=0006 DE=8000 HL=C57C SP=D525; C5D6 x3 AF=0162 BC=0006 DE=8000 HL=C57C SP=D525; C656 x1 AF=1B4A BC=0007 DE=8000 HL=C58B SP=D525; C7D1 x1 AF=0D4A BC=581A DE=0081 HL=C570 SP=D525
+   tiny OUT  ours only: 0038-interrupt x11
+   tiny TRD  microsoft only: $D619; $F23B
+   tiny TRD  ours only: $0000; $005C; $0080-$0081; $D61E-$D627; $F3B0; $F3DD
+   tiny TWR  both: $005C-$007C; $0080-$0081
+   tiny TWR  microsoft only: $F23B
+   tiny TWR  ours only: $D61E-$D627
+
+#### CORPUS_FILL=00,00 and FF,FF (the same fill on both sides), CF: 4 and 5 differences; CORPUS_SELF=1 CORPUS_FILL=00,FF: 1 difference (the disk's FILL.COM only)
