@@ -55,15 +55,15 @@ Known limits:
 - **It has not run on a real MSX yet.** The first test on real hardware is planned for spring 2027.
 - Few real programs have been tried so far: 5 of 7 behave as they do under Microsoft's DOS. Testing more programs
   is next ([D-P0CORPUS](todo/open/D-P0CORPUS.md)).
-- On C-BIOS with zerobas's disk ROM, 8 of the 22 test sessions still differ, most of them because of the disk ROM
+- On C-BIOS with zerobas's disk ROM, 7 of the 22 test sessions still differ, most of them because of the disk ROM
   ([D-M3CBIOS](todo/open/D-M3CBIOS.md)).
 - A cartridge that takes RAM from the disk ROM pushes MSX-DOS lower in memory. Microsoft's DOS copes with up to 27
   pages (256 bytes each) of this, ours with 25; beyond that ours stops with "not enough memory"
   ([D-M4RELOC](todo/open/D-M4RELOC.md)).
 - Three small differences from Microsoft's remain:
   - on MSX2, after `CALL SYSTEM` from BASIC, the prompt comes back a little sooner;
-  - `COPY` from a drive that does not exist: Microsoft's shows "Write error" after "Invalid drive specification",
-    ours does not;
+  - `COPY` from a drive that does not exist, the first time after the start: Microsoft's shows "Write error" after
+    "Invalid drive specification" (it reads leftover memory), ours does not;
   - one batch-file case on the VG-8020 shows an extra leading space.
 
 Problems found on real hardware or with real programs are very welcome; see [Contributing](#contributing).

@@ -22,6 +22,9 @@ exactness levels of docs/spec-plan.md, not by equal screens.
                   bytes it frees; a line our files word their own way (src/wording.json); in a line with Ctrl-C /
                   Ctrl-S / CTRL+STOP, how much was printed before the key took (one place, printed text: cut_short)
 
+COPY's stale "Write error" (COPY.md: Microsoft's first COPY after its load meeting a drive not there, acting on what
+the load left at $0100) is accepted at every level as a known difference, counted by its reason (2026-12-17, Joost).
+
 Snapshot steps (K: W: D: B:, which wait a set time) are judged together with the marker step (T: P: Q: S: U:)
 that ends them: what a snapshot caught is timing. In a group that types Ctrl-C or Ctrl-S, how far a listing (DIR's
 rows, a file's lines) got before the key took is timing too, there and in the group just before it (a U: step that
@@ -266,7 +269,7 @@ def call_segments(ans):
     return segs
 
 
-def calls_diffs(ref, sub):
+def calls_diffs(ref, sub, accepted=None):
     """the calls into $0005, command line by command line: the same functions in the same order (DE not compared:
     addresses are each program's own; SELDSK's drive is). A command line during which Ctrl-C / Ctrl-S was typed or
     CTRL+STOP pressed is not judged: how far it got is timing. Answers recorded before calls were: nothing to judge"""
@@ -277,9 +280,19 @@ def calls_diffs(ref, sub):
     if len(rs) != len(ss):
         return [("calls", "command lines", f"{len(ss)} BUFIN calls against {len(rs)}")]
     out = []
-    for (a, b, rc), (_, _, sc) in zip(rs, ss):
+    texts = [x[2] for x in stream_segments(ref)] if "stream" in ref else []
+    for n, ((a, b, rc), (_, _, sc)) in enumerate(zip(rs, ss)):
         if any(ctrl_key(steps[j]["step"]) or steps[j]["step"] == "X:stop" for j in range(a, min(b, len(steps) - 1) + 1)):
             continue
+        if rc != sc and "0F" in rc and n < len(texts) and STALE_TEXT in texts[n]:
+            k = rc.index("0F")                      # COPY's stale Write error: its FOPEN, between two console runs
+            rc2 = rc[:k] + rc[k + 1:]
+            if k > 0 and k < len(rc2) and rc2[k - 1] == rc2[k] == "out":
+                del rc2[k]
+            if rc2 == sc:
+                if accepted is not None:
+                    accepted.append(STALE)
+                continue
         if rc != sc:
             k = next((j for j in range(min(len(rc), len(sc))) if rc[j] != sc[j]), min(len(rc), len(sc)))
             out.append(("calls", f"step {min(b, len(steps) - 1)} {steps[min(b, len(steps) - 1)]['step']!r}",
@@ -289,6 +302,9 @@ def calls_diffs(ref, sub):
 
 
 CRLF = "{0D}{0A}"
+STALE = "COPY's stale Write error (Microsoft's leftover memory: COPY.md)"
+STALE_TEXT = "Invalid drive specificationWrite error" + CRLF   # the reference's; ours never says it (2026-12-17, Joost:
+                                                            # accepted as a known difference)
 
 
 def stream_segments(ans):
@@ -401,6 +417,9 @@ def stream_diffs(ref, sub, machine, wording=None, accepted=None):
         if rt == st:
             continue
         why = []
+        if STALE_TEXT in rt and STALE_TEXT not in st:
+            rt = rt.replace(STALE_TEXT, "Invalid drive specification")
+            why.append(STALE)
         for reason, fn in (("a file under test in a listing", own_file_rows),
                            ("free bytes: the files under test", lambda x, y: free_bytes(x, y, deltas)),
                            ("own wording", lambda x, y: own_wording(x, y, wording)),
@@ -425,6 +444,24 @@ def stream_diffs(ref, sub, machine, wording=None, accepted=None):
     return out
 
 
+def copy_count(xs, stale):
+    """COPY's "Invalid drive specification" with its count on the same row or the next: one form (presentation);
+    with stale, the reference's stale "Write error" dropped too. Returns the items and how many were dropped"""
+    out, n = [], 0
+    for x in xs:
+        if x[0] == "INVALID_DRIVE" and x[1]:
+            g = dict(x[1])
+            if "werr" in g and stale:
+                n += 1
+                del g["werr"]
+            out.append(("INVALID_DRIVE", tuple(sorted((k, v) for k, v in g.items() if k != "n"))))
+            if "n" in g:
+                out.append(("FILES_COPIED", (("n", g["n"]),)))
+            continue
+        out.append(x)
+    return out, n
+
+
 def compare(ref, sub, machine, wording=None, accepted=None):
     """the differences between a reference answer and a subject's, as (level, where, what); the exceptions the
     stream accepted, by reason, into `accepted`"""
@@ -444,7 +481,11 @@ def compare(ref, sub, machine, wording=None, accepted=None):
                                                         # in that group and in the one before it (a U: picture)
             a = [x for x in a if not listing(x)]
             b = [x for x in b if not listing(x)]
-        if not same(a, b) and (ca or cb) and g + 1 < min(len(rs), len(ss)) and same(a + rs[g + 1][2], b + ss[g + 1][2]):
+        b, _ = copy_count(b, False)
+        a, stale = copy_count(a, not any(x[0] == "INVALID_DRIVE" and "werr" in dict(x[1]) for x in b))
+        if stale and accepted is not None and same(a, b):
+            accepted.extend([STALE] * stale)
+        if not same(a, b) and (ca or cb) and g + 1 < min(len(rs), len(ss)) and same(a + copy_count(rs[g + 1][2], True)[0], b + copy_count(ss[g + 1][2], False)[0]):
             skip = True                     # a screen caught mid-print: this group and the next judged together
             continue
         if not same(a, b):
@@ -458,7 +499,7 @@ def compare(ref, sub, machine, wording=None, accepted=None):
         for name in sorted(set(ra) | set(sa)):
             if not same_file(ra.get(name), sa.get(name)):
                 diffs.append(("effect", label, f"{name}: reference {ra.get(name)} / subject {sa.get(name)}"))
-    return diffs + calls_diffs(ref, sub) + stream_diffs(ref, sub, machine, wording, accepted)
+    return diffs + calls_diffs(ref, sub, accepted) + stream_diffs(ref, sub, machine, wording, accepted)
 
 
 def main():

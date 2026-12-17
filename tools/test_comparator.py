@@ -248,6 +248,28 @@ def dir_row(name, ext):
     return sub, changed
 
 
+DRIVE = json.load(open(os.path.join(ROOT, "tests", "recorded", "cmd_drive.json")))["machines"]["CF"]
+
+
+def no_stale(count=None):
+    """cmd_drive's first COPY C:X Y without Microsoft's stale "Write error" (COPY.md), as ours answers it: the
+    screens' two rows joined, the FOPEN and the text gone; with count, also another number of files copied"""
+    def rows(rs):
+        out, i = [], 0
+        while i < len(rs):
+            if rs[i].endswith("Invalid drive specificationWr") and i + 1 < len(rs) and rs[i + 1].strip() == "ite error":
+                out.append(rs[i][:-2])
+                i += 2
+                continue
+            out.append(rs[i])
+            i += 1
+        return [r.replace("         0 files copied", f"         {count} files copied") for r in out] if count else out
+    sub, a = rows_map(DRIVE, rows)
+    sub, b = calls_map(sub, first_only("0F", None), {9})
+    sub, c = stream_sub(sub, 9, "Write error{0D}{0A}", "")
+    return sub, a and b and c
+
+
 def case_cases():
     w = {"FILE_NOT_FOUND": r"No such file"}
     yield "A1 the reference against itself", (copy.deepcopy(REF), True), None, True
@@ -296,6 +318,8 @@ def case_cases():
     yield "A20 a file shown one line shorter before Ctrl-C took (timing, session_ctrl)", stream_sub(SCTRL, 12, "LINE 0004 OF THE LONG FILE{0D}{0A}", ""), None, True, SCTRL
     yield "D22 an extra line break in a line with Ctrl-C (no timing)", stream_sub(DIRREC, 12, "^C{0D}{0A}A>", "^C{0D}{0A}{0D}{0A}A>"), None, False, DIRREC
     yield "D23 DIR's time for a file whose stamps are the same on both disks (NMS 8250, cmd_copy)", stream_sub(COPYM2, 17, "10:00a", "10:02a"), None, False, COPYM2
+    yield "A21 COPY's stale Write error not said, no FOPEN (cmd_drive: accepted, COPY.md)", no_stale(), None, True, DRIVE
+    yield "D24 the same, and another count of files copied (cmd_drive)", no_stale(1), None, False, DRIVE
     yield "D8 a smaller MSXDOS.SYS and DIR's free bytes 2048 higher", both(
         disk_map(REF, lambda e: dict(e, size=e["size"] - 1024) if e["name"] == "MSXDOS.SYS" else e)[0], free_plus(2048)), None, False
 

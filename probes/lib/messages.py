@@ -42,7 +42,7 @@ CLASSES = [
     ("RENAME_ERROR", "COMMAND.COM", r"Rename error", "", "REN: the new name exists or the file is missing"),
     ("INVALID_DRIVE", "COMMAND.COM", r"Invalid drive specification(?P<werr>Write error)?(?: +(?P<n>\d+) files? copied)?", "",
      "a drive that is not there (below SELDSK FFh's count): X: alone, X:PROG, DIR, TYPE, DEL, REN's first name, COPY's "
-     "any name (then COPY's count on the same row; the first COPY after a program also \"Write error\": cmd_drive)"),
+     "any name (then COPY's count on the same row; the first COPY after COMMAND.COM loads also \"Write error\", from leftover memory: COPY.md)"),
     ("INVALID_PARAMETER", "COMMAND.COM", r"Invalid parameter", "", "MODE outside 1-40 or no number; VERIFY with no or another word than ON / OFF"),
     ("BAD_PARAMETER", "the disk ROM (FORMAT, $4025)", r"Bad parameter", "", "FORMAT: a choice not in the ROM's list"),
     ("DEL_ALL", "COMMAND.COM", r"Are you sure \(Y/N\)\?(?P<key>.*)", "Y deletes, N keeps, other keys ask again",

@@ -1,7 +1,7 @@
-- [ ] **EIGHT RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).**
+- [ ] **SEVEN RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).**
       🎚️ TIER 2 — M3 ([build-design.md](../../docs/build-design.md) 5). Filed 2026-12-16.
       Microsoft's answers on C-BIOS 0.34 (zerobas's disk ROM) are recorded ([tests/recorded_cb/](../../tests/recorded_cb/),
-      [recorded_cb.sh](../../probes/dos/runs/recorded_cb.sh)); our two files agree on 13 of 22 scripts there (14 since 2026-12-17, cmd_open_misc below), which CI replays
+      [recorded_cb.sh](../../probes/dos/runs/recorded_cb.sh)); our two files agree on 13 of 22 scripts there (15 since 2026-12-17: cmd_open_misc and cmd_drive, below), which CI replays
       ([ci_scripts.txt](../../tests/recorded_cb/ci_scripts.txt)). The other nine
       ([m3_cbios_judge_20261216.out](../../scratchpad/m3_cbios_judge_20261216.out)):
       **zerobas's side, the disk-error handler** -- session_errors, cmd_open_wp, cmd_progenv: zerobas calls DISKVE's
@@ -40,5 +40,5 @@
       [copy_stale.sh](../../probes/dos/runs/copy_stale.sh)): only the first COPY after COMMAND.COM was loaded, and only
       with the TPA past the last program still holding what the load left there (after six programs of ours that
       overwrite `$0100`-`$0184`: no FOPEN, no message). Microsoft's bytes decide it, so the search stops; ours does not
-      reproduce it (COPY.md). Open: whether the comparator should accept it as a known difference (the maintainer's
-      call).
+      reproduce it (COPY.md). Joost 2026-12-17: the comparator accepts it, counted by its reason; cmd_drive then agrees
+      on all five machines and joins CI ([copy_accept_20261217.out](../../scratchpad/copy_accept_20261217.out)).

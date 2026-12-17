@@ -122,7 +122,8 @@ FOPEN of the buffer's FCB at `$0100` and says `Write error` before the count (`I
 
 So Microsoft's COPY acts on bytes its own load left at `$0100` and beyond: a stale-memory effect, not something a
 program can rely on. Measuring further would mean inferring Microsoft's bytes, so it stops there.
-zerobas-dos: our COPY does not reproduce that `Write error`; the comparator reports it as a difference.
+zerobas-dos: our COPY does not reproduce that `Write error`; the comparator accepts it as a known difference, counted
+by its reason ([copy_accept_20261217.out](../../scratchpad/copy_accept_20261217.out)).
 
 ## Open
 

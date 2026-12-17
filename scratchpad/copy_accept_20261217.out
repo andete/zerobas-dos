@@ -1,0 +1,32 @@
+Result: the comparator accepts COPY's stale Write error (COPY.md; Joost 2026-12-17) at every level, counted by its reason: cmd_drive with both ours AGREEs on the CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255 and C-BIOS (3 accepted each: information, calls, stream). Every other C-BIOS answer of date_regress_20261217.out judged again: unchanged. test_comparator: A21 (accepted) and D24 (another count still differs) pass. cmd_drive joins ci_scripts.txt.
+
+#### both ours, the four references (subject.sh cmd_drive)
+######## cmd_drive
+CF: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+HB: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+M2: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+M5: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+
+#### C-BIOS, every recorded answer judged again
+cmd_batch          CB: AGREE; accepted 1 x own wording
+cmd_copy           CB: 5 difference(s)
+cmd_copy2          CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+cmd_datewidth      CB: AGREE; accepted 1 x own wording
+cmd_delren         CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_dir            CB: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+cmd_drive          Traceback (most recent call last):
+cmd_edit           CB: AGREE; accepted 1 x a file under test in a listing; accepted 13 x free bytes: the files under test; accepted 1 x own wording
+cmd_format         CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_format2        CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_misc           CB: AGREE; accepted 1 x own wording
+cmd_more           CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_open_date      CB: AGREE; accepted 1 x own wording
+cmd_open_files     CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_misc      CB: AGREE; accepted 5 x free bytes: the files under test; accepted 2 x own wording
+cmd_open_wp        CB: 14 difference(s)
+cmd_progenv        CB: 20 difference(s)
+cmd_reload_drive   CB: 6 difference(s); accepted 1 x own wording
+cmd_type           CB: AGREE; accepted 1 x own wording
+session_ctrl       CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+session_errors     CB: 11 difference(s)
+session_reload     CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
