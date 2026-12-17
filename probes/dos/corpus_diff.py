@@ -18,7 +18,10 @@ in the temporary folder and are not read here beyond the comparator's verdict.
     CORPUS_IDS=id,id,...  only those programs;  CORPUS_DETAIL=1  the comparator's rows, every text blanked
     CORPUS_ALL=1  every .COM program of the corpus instead (the sweep, 2026-12-17, Joost: "Sweep, then pick"): each
                   distinct program once (by id), numbered in id order; CORPUS_FROM=N starts at number N (to resume).
-                  Ends with a summary: how many agree, differ, or could not be judged, and the differing ids
+                  Ends with a summary: how many agree, differ, or could not be judged, and the differing ids;
+                  "differ, first move into COMMAND.COM / page 0" (a subset of differ): our side's first move out
+                  of the program (session_probe ZB_FIRSTMOVE, ours only) went into COMMAND.COM's part of the TPA or
+                  page 0 outside its published entries, where the program had put nothing itself
     CORPUS_FILL=AA,BB  before the program, a program of ours (FILL.COM) fills $0200-$BFFF with byte AA in the
                   reference's session and BB in the other's (with CORPUS_SELF: does the program depend on memory it
                   did not load -- leftovers, as COPY's stale Write error? COPY.md)
@@ -87,6 +90,26 @@ def blank_texts(line):
     return re.sub(r'"(?:[^"\\]|\\.)*"', "...", line)
 
 
+# A program whose control first leaves its own code for COMMAND.COM's part of the TPA, or for page 0 outside the
+# published entries, without having put code there itself, relies on what lies there -- Microsoft's code or ours: a
+# piece a loader puts beside another, a BASIC binary, a utility written against COMMAND.COM 1.08's insides
+# (2026-12-17, Joost: flag them; m4_c500_20261217.out)
+FOREIGN = ("TPATOP", "P0")
+FOREIGN_KEY = "differ, first move into COMMAND.COM / page 0"
+
+
+def first_move(log):
+    """the FM line our side's session said (session_probe ZB_FIRSTMOVE): '<class> <address>', or None"""
+    try:
+        for line in open(log):
+            i = line.find(" FM ")
+            if line.startswith("CL ") and i > 0:
+                return line[i + 4:].split(" AF=")[0].strip()      # "<class> <address>"
+    except OSError:
+        pass
+    return None
+
+
 def verdict(cmp_text):
     """the comparator's output reduced to kinds and step numbers (CORPUS_DETAIL=1: the rows, texts blanked)"""
     lines = cmp_text.splitlines()
@@ -139,7 +162,7 @@ def main():
     if os.environ.get("CORPUS_FILL"):
         src += f"; CORPUS_FILL {os.environ['CORPUS_FILL']}: memory filled first"
     print(f"{len(progs)} programs ({src}); machines {' '.join(keys)}; Microsoft's pair the reference", flush=True)
-    tally = {"AGREE": [], "differ": [], "not judged": []}
+    tally = {"AGREE": [], "differ": [], "not judged": [], FOREIGN_KEY: []}
     for n, pid, size in progs:
         if pid not in found:
             print(f"\n## program {n}: id {pid} -- not found in the corpus")
@@ -167,9 +190,14 @@ def main():
                     cmd += ["--corpus", f"FILL.COM={fills[who]}"]
                 if who == "ours" and not os.environ.get("CORPUS_SELF"):
                     cmd[4:4] = ["--subject", os.path.join(T, "ours")]
-                with open(os.path.join(T, f"p{n}_{key}_{who}.log"), "w") as log:
+                env = dict(os.environ)
+                env.pop("ZB_FIRSTMOVE", None)
+                if who == "ours" and not os.environ.get("CORPUS_SELF"):
+                    env["ZB_FIRSTMOVE"] = "1"                    # where the program first goes (ours only)
+                logf = os.path.join(T, f"p{n}_{key}_{who}.log")
+                with open(logf, "w") as log:
                     try:
-                        rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=300).returncode
+                        rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=300, env=env).returncode
                     except subprocess.TimeoutExpired:     # the session itself hung: not judged, the sweep goes on
                         rc = "timeout"
                 if rc or not os.path.exists(ans[who]):
@@ -181,8 +209,11 @@ def main():
                                     os.path.join(REPO, "src", "wording.json"), ans["microsoft"], ans["ours"], key],
                                    capture_output=True, text=True)
                 head, rows = verdict(c.stdout + c.stderr)
-                print(f"   {head}")
+                fm = first_move(os.path.join(T, f"p{n}_{key}_ours.log"))
+                print(f"   {head}" + (f"   [first move: {fm}]" if fm else ""))
                 tally["AGREE" if head.endswith("AGREE") else "differ"].append(f"{n}:{pid}:{key}")
+                if not head.endswith("AGREE") and fm and fm.split()[0] in FOREIGN:
+                    tally[FOREIGN_KEY].append(f"{n}:{pid}:{key}")
                 print("      Microsoft's steps showed -- " + "; ".join(shown_kinds(ans["microsoft"], key, None)))
                 if os.environ.get("CORPUS_DETAIL") and rows:       # the calls into $0005 per step, both pairs
                     for who in ("microsoft", "ours"):

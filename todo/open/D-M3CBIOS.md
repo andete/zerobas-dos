@@ -56,3 +56,8 @@
       after its answer (0.34 too; never on the four references, where ours agrees) -- reported to zerobas's inbox; and
       cmd_progenv's PROGENV 4 (DIRIO polled, Ctrl-C) gives R=FF under ours after PROGENV 2 and 3, R=03 alone: ours to
       look at. The fixes reach C-BIOS's own machine with the next disk-ROM tag; CI stays on 0.34 until then.
+      ➕ 2026-12-17, zerobas d11245c65 (its `$5183` prints the CR LF Microsoft's handler calls it for):
+      session_errors and cmd_open_wp agree ([m3_zbfix2_20261217.out](../../scratchpad/m3_zbfix2_20261217.out)). Left on
+      zerobas's side: none, once the next disk-ROM tag reaches C-BIOS. Left on ours: cmd_progenv's PROGENV 4 (R=FF).
+      zerobas's Retry repeats the transfer (Microsoft's ROMs retry with media byte 0 and fail, code 0Ch / 0Dh): a
+      deliberate difference of theirs; our handler prints from the code it gets, so it shows the right text either way.

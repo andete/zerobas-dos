@@ -1,0 +1,11 @@
+Result: zerobas d11245c65 ($5183 prints CR LF, as the CF-3300's disk ROM), machine ZBDOS_d11245c65, Microsoft's pair recorded there and both ours judged against it: session_errors and cmd_open_wp AGREE; cmd_progenv differs only at step 14 (PROGENV 4, DIRIO polled + Ctrl-C: R=FF under ours, R=03 under Microsoft's -- ours to look at).
+
+#### ZB_REV=d11245c65 bash probes/dos/runs/m3_zbfix.sh session_errors cmd_open_wp cmd_progenv
+zerobas d11245c65: machine ZBDOS_d11245c65
+######## session_errors
+CB: AGREE; accepted 2 x a file under test in a listing; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_wp
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_progenv
+CB: 1 difference(s); accepted 1 x own wording; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 14 'S:': reference ('own-program-output', 'R=03') / subject ('BREAK', ())

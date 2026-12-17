@@ -68,3 +68,10 @@
       Joost 2026-12-17: not supported, like the slot entries' registers -- it depends on COMMAND.COM's code at a fixed
       address. So the eight runs: two depend on leftover memory (028acc981c, a6ab2937e6), 9a606d001a calls RST 08h (the
       slot entries' registers), and these two call `$C500`: none left for ours to fix.
+      ➕ 2026-12-17, **the first-move flag** (Joost: "these are not really .com files" -- "Add the flag"): corpus_diff
+      now says per run where ours sees the program first leave its own memory (session_probe's ZB_FIRSTMOVE, ours only:
+      interrupts skipped, code the program moved up itself counted as its own) and counts apart the differing runs whose
+      first move goes into COMMAND.COM's part of the TPA or into page 0 at no published entry
+      ([m4_fm_20261217.out](../../scratchpad/m4_fm_20261217.out)): 108 of the 214 differing runs, 59 programs --
+      binaries not written for MSX-DOS, not supported (program-environment.md). The flag marks a suspect: 11 agreeing
+      runs move there too (an overlay read in by BDOS is not seen as the program's own).

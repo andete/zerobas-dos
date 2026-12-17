@@ -36,6 +36,8 @@ ZB_TRACE_START=FROM:ADDR,...  (with --trace) breakpoints in OUR MSXDOS.SYS's sta
               registers, IFF -- "TR ... START"
 ZB_ROMENTRY="SLOT:ADDR,..."  (environment) the registers as control arrives at de-facto disk-ROM entries (contract B,
               e.g. "3 3:4030,50A9" on the NMS 8250) while page 1 shows that slot: "CL ... ROM 50A9 ..."
+ZB_FIRSTMOVE=1 (environment) where the first program's control first leaves $0100-$BFFF: "CL ... FM <class> <address>"
+              (FIRSTMOVE_TCL; corpus_diff's ours-side sessions)
 ZB_IRQ=FROM:TO (environment) between emulated seconds FROM and TO, the time of every interrupt taken at the $0038
               vector, whatever page 0 shows: "CL IRQ t=..." (gaps: interrupts off; typed keys are held 1/15 s)
 ZB_POLLS=1   (environment) each poll of a T: / P: / S: wait: "CL ... POLL same=N atprompt=0|1 crc=... csr=y,x" (a poll
@@ -281,6 +283,42 @@ def trace_tcl(out):
     return "\n".join([say] + wr + [f"debug set_bp {t[l]} {{{ours}}} {{{c}}}" for l, c in bps if l in t])
 
 
+# ZB_FIRSTMOVE=1: at a program's entry ($0100 with page 0 RAM and SP = $D529, as COMMAND.COM starts a program) the
+# program is followed, instruction by instruction, until control first leaves $0100-$BFFF -- interrupts ($0038 until
+# SP is back; also where IFF went off on the way out: the condition may not see $0038 itself) not counted -- and that move is said once: "CL ... FM <class> <address> AF=.. SP=..", the class one of
+# OWN (an address the program wrote itself while followed: its own code moved up or into page 0), BDOS ($0005, $F37D), P0ENTRY (page 0's published entries $000C $0014 $001C $0024 $0030), END ($0000), P0 (any other page-0
+# address), TPATOP ($C000 up to ($0006): COMMAND.COM's part of the TPA), HIGH (($0006) and up); "FM NONE" after 5 s of
+# the program's own code. For corpus_diff's ours-side sessions (our files: nothing of Microsoft's is followed); the
+# move is a crossing out of the program, recorded as OUT records one.
+FIRSTMOVE_TCL = r"""
+set ::fm_on 0; set ::fm_isr 0; set ::fm_t 0; set ::fm_c ""; set ::fm_iff 0; array set ::fm_w {}
+proc fm_say {cls pc} {
+  clsay [format "FM %s %04X AF=%04X SP=%04X W=%d IFF=%d/%d TOS=%04X" $cls $pc [reg af] [reg sp] [array size ::fm_w] \
+    $::fm_iff [expr {[reg iff] & 1}] [cap::word [reg sp]]]
+  set ::fm_on 0; catch { debug remove_condition $::fm_c } }
+proc fm_step {} {
+  if {!$::fm_on} { return 0 }
+  set pc [reg pc]
+  if {$::fm_isr} { if {[reg sp] >= $::fm_isr} { set ::fm_isr 0 } ; return 0 }
+  if {$pc >= 0x0100 && $pc < 0xC000} {
+    set ::fm_iff [expr {[reg iff] & 1}]
+    if {[machine_info time] > $::fm_t + 5} { clsay "FM NONE"; set ::fm_on 0; catch { debug remove_condition $::fm_c } }
+    return 0 }
+  # an interrupt taken: at $0038, or wherever the condition first sees it (IFF went off on the way out of the program)
+  if {$pc == 0x0038 || ($::fm_iff && !([reg iff] & 1))} { set ::fm_isr [expr {[reg sp] + 2}]; return 0 }
+  set top [cap::word 6]
+  if {[info exists ::fm_w($pc)]} { fm_say OWN $pc } elseif {$pc == 0x0005 || $pc == 0xF37D} { fm_say BDOS $pc } elseif {$pc == 0} {
+    fm_say END $pc } elseif {[lsearch -exact -integer {12 20 28 36 48} $pc] >= 0} {
+    fm_say P0ENTRY $pc } elseif {$pc < 0x0100} { fm_say P0 $pc } elseif {$pc < $top} { fm_say TPATOP $pc } else {
+    fm_say HIGH $pc }
+  return 0 }
+debug set_bp 0x0100 {[get_selected_slot 0] eq [get_selected_slot 3] && [reg sp] == 0xD529} {
+  if {!$::fm_on && $::fm_c eq ""} { set ::fm_on 1; set ::fm_t [machine_info time]; set ::fm_c [debug set_condition {[fm_step]} {}]
+    foreach r [list {0x0000 0x00FF} [list 0xC000 [expr {[cap::word 6] - 1}]]] {
+      debug set_watchpoint write_mem $r {$::fm_on && [reg pc] >= 0x0100 && [reg pc] < 0xC000} {set ::fm_w($::wp_last_address) 1} } } }
+"""
+
+
 def calls_tcl(out):
     """ZB_CALLS=1: every call into $0005 and $F37D, whoever's MSXDOS.SYS runs -- the interface crossing only: the
     caller's C and DE and the time, never a PC or a byte of the callee ($0005 only while page 0 is RAM)"""
@@ -304,6 +342,8 @@ def calls_tcl(out):
                  '{clsay [format "CALSLT IX=%04X IY=%04X" [reg ix] [reg iy]]}',              # at page 0's published
                  'debug set_bp 0x0030 {[get_selected_slot 0] eq [get_selected_slot 3]} '      # entries while page 0 is
                  '{clsay "CALLF"}']                                                            # RAM (MSX2 TH appendix)
+    if os.environ.get("ZB_FIRSTMOVE"):            # M4 2026-12-17: where a program's control first leaves $0100-$BFFF
+        extra.append(FIRSTMOVE_TCL)
     if os.environ.get("ZB_IRQ"):                  # FROM:TO -- the time of every interrupt taken at the published vector
         frm, to = os.environ["ZB_IRQ"].split(":")   # $0038 (whatever page 0 shows): when interrupts were on, nothing of
         extra.append(f'debug set_bp 0x0038 {{[machine_info time] >= {float(frm)} && '   # the code there (D-M4RELOC 4)
@@ -634,6 +674,8 @@ def main():
         out = probe_tmp.tmp(f"session_{key}.txt")
         dsk = probe_tmp.tmp(f"session_{key}.dsk")
         both = subject and all(os.path.exists(os.path.join(subject, n)) for n in ("MSXDOS.SYS", "COMMAND.COM"))
+        if os.environ.get("ZB_FIRSTMOVE") and not both:    # a program followed: only with both files ours in memory
+            raise SystemExit("ZB_FIRSTMOVE: only with both files ours (--subject with MSXDOS.SYS and COMMAND.COM)")
         if os.environ.get("ZB_PCSAMPLE") and not (base and both and key in ("CB", "ZB")):
             raise SystemExit("ZB_PCSAMPLE: only with both files ours, on zerobas's ROM (CB / ZB) and a --base disk: "
                              "no Microsoft code is in memory, and the ROM is open source")
