@@ -1,0 +1,44 @@
+Result: Microsoft's TYPE sets the DMA to $0100, opens the FCB, and reads with one random block read (27h) of C200h bytes ($0100 up to $C2FF, COPY's buffer), prints what it read, then reads again: the 60,001-byte B.TXT in two reads (49,664 + 10,337 bytes), the 11,201-byte M.TXT in one. Our TYPE before this run: 128 bytes per read, printing between reads (where a typed Ctrl-C could be lost to a disk read: cmd_more, session_ctrl on C-BIOS); after the fix (cmdfile.asm: TPA, CBASE-TPA) the same calls in the same order (27h, output, 27h, output; DE / HL each side's own, the count the same C200h). The output runs per step differ: printing speed (timing).
+
+######## reference
+-- step 3: 'T:TYPE M.TXT'  
+      out x2
+      C=1A DE=0100 HL=C720
+      C=0F DE=005C HL=5800
+      C=27 DE=005C HL=C200
+      out x15912
+-- step 4: 'T:TYPE B.TXT' TIMEOUT  
+      out x17980
+-- step 5: 'W:60'  
+      out x15772
+      C=27 DE=005C HL=C200
+      out x1833
+-- step 6: 'P:' TIMEOUT  
+      out x8503
+      C=0E DE=29FF HL=0001
+      out x2
+      C=19 DE=29FF HL=D502
+      out x2
+      C=0A DE=D356 HL=540A
+-- step 6: 'P:'  
+######## build
+-- step 3: 'T:TYPE M.TXT'  
+      out x2
+      C=1A DE=0100 HL=C3AF
+      C=0F DE=D4D7 HL=0068
+      C=27 DE=D4D7 HL=C200
+      out x14280
+-- step 4: 'T:TYPE B.TXT' TIMEOUT  
+      out x16266
+-- step 5: 'W:60'  
+      out x16338
+-- step 6: 'P:' TIMEOUT  
+      out x2780
+      C=27 DE=D4D7 HL=C200
+      out x10336
+      C=0E DE=00FF HL=2960
+      out x2
+      C=19 DE=00FF HL=D502
+      out x2
+      C=0A DE=D430 HL=00FF
+-- step 6: 'P:'  

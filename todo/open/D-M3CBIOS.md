@@ -1,7 +1,7 @@
-- [ ] **SEVEN RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).**
+- [ ] **FIVE RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).**
       🎚️ TIER 2 — M3 ([build-design.md](../../docs/build-design.md) 5). Filed 2026-12-16.
       Microsoft's answers on C-BIOS 0.34 (zerobas's disk ROM) are recorded ([tests/recorded_cb/](../../tests/recorded_cb/),
-      [recorded_cb.sh](../../probes/dos/runs/recorded_cb.sh)); our two files agree on 13 of 22 scripts there (15 since 2026-12-17: cmd_open_misc and cmd_drive, below), which CI replays
+      [recorded_cb.sh](../../probes/dos/runs/recorded_cb.sh)); our two files agree on 13 of 22 scripts there (17 since 2026-12-17: cmd_open_misc, cmd_drive, cmd_more and session_ctrl, below), which CI replays
       ([ci_scripts.txt](../../tests/recorded_cb/ci_scripts.txt)). The other nine
       ([m3_cbios_judge_20261216.out](../../scratchpad/m3_cbios_judge_20261216.out)):
       **zerobas's side, the disk-error handler** -- session_errors, cmd_open_wp, cmd_progenv: zerobas calls DISKVE's
@@ -42,3 +42,10 @@
       overwrite `$0100`-`$0184`: no FOPEN, no message). Microsoft's bytes decide it, so the search stops; ours does not
       reproduce it (COPY.md). Joost 2026-12-17: the comparator accepts it, counted by its reason; cmd_drive then agrees
       on all five machines and joins CI ([copy_accept_20261217.out](../../scratchpad/copy_accept_20261217.out)).
+      ➕ 2026-12-17, cmd_more / session_ctrl were not timing alone: Microsoft's TYPE reads one buffer (`$0100`-`$C2FF`, one
+      27h of C200h bytes) and then prints; ours read 128 bytes at a time, printing between reads, where a typed Ctrl-C
+      could be lost to a disk read (the comparator does not judge the calls of a line with Ctrl-C, so it never showed).
+      Ours now reads as Microsoft's ([type_read_20261217.out](../../scratchpad/type_read_20261217.out), TYPE.md). Both
+      scripts then agreed on C-BIOS in four runs of four and join CI; the NMS 8255's cmd_more showed a new scroll-tear
+      form, which the comparator's untorn now drops ([type_regress_20261217.out](../../scratchpad/type_regress_20261217.out)).
+      Left on C-BIOS: the five scripts on zerobas's side.

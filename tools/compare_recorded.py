@@ -173,15 +173,24 @@ def new_items(before, cur):
 
 def untorn(screen, nxt):
     """a screen without its scroll tears: a row caught half-moved shows the start of the row below it (cmd_progenv on
-    the CF-3300: "A>P" over "A>PROGENV 9", or the whole row twice), which the next screen no longer shows above that
-    row (timing: presentation)"""
+    the CF-3300: "A>P" over "A>PROGENV 9", or the whole row twice), or the row below up to some column and the row
+    above from there on -- the row the scroll is copying over the one that was there, which has already moved up
+    (cmd_more on the NMS 8255: "A>TYPE NUL und" between "File not found" and "A>TYPE NUL"); the next screen no
+    longer shows it above that row (timing: presentation)"""
     if nxt is None:
         return screen
     rows, later = [M.clean(r) for r in screen], [M.clean(r) for r in nxt]
+    def half(k):
+        if k == 0:
+            return False
+        a, b, o = screen[k].rstrip(), screen[k + 1].rstrip(), screen[k - 1].rstrip()
+        w = max(len(a), len(b), len(o))
+        a, b, o = a.ljust(w), b.ljust(w), o.ljust(w)
+        return a not in (b, o) and any(a[:c] == b[:c] and a[c:] == o[c:] for c in range(1, w))
     def torn(k):
         a, b = rows[k], rows[k + 1]
         below = [j for j in range(1, len(later)) if later[j] == b]   # b in the next screen, with a row above it
-        return a and b.startswith(a) and below and all(later[j - 1] != a for j in below)
+        return a and (b.startswith(a) or half(k)) and below and all(later[j - 1] != a for j in below)
     return [r for k, r in enumerate(screen) if not (k + 1 < len(rows) and torn(k))]
 
 

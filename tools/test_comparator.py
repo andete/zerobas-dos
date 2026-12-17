@@ -211,6 +211,24 @@ def tear(part):
     return sub, False
 
 
+MOREM5 = json.load(open(os.path.join(ROOT, "tests", "recorded", "cmd_more.json")))["machines"]["M5"]
+
+
+def half_tear():
+    """cmd_more (NMS 8255), the U: screen as ours once showed it: above "A>TYPE NUL", a row caught half-copied -- that
+    row up to column 13, then the row above it ("File not found") from there: "A>TYPE NUL und" """
+    sub = copy.deepcopy(MOREM5)
+    for st in sub["steps"]:
+        rows = st["screen"]
+        k = next((j for j, r in enumerate(rows) if r.strip() == "A>TYPE NUL"), None)
+        if k is not None and k > 0 and st["step"].startswith("U:") and rows[k - 1].strip() == "File not found":
+            w = max(len(rows[k]), len(rows[k - 1]))
+            rows.insert(k, rows[k].ljust(w)[:13] + rows[k - 1].ljust(w)[13:])
+            del rows[0]
+            return sub, True
+    return sub, False
+
+
 def extra_prompt():
     """cmd_progenv (CF-3300): "A>PROGENV 9" twice in every screen that shows it"""
     sub = copy.deepcopy(PROGENV)
@@ -301,6 +319,7 @@ def case_cases():
         lambda r: r.replace("R=03", "R=04")), None, False, PROGENV
     yield "A13 a scroll tear: a prompt row's start above it, once (cmd_progenv)", tear("A>PRO"), None, True, PROGENV
     yield "A14 a scroll tear: a prompt row twice, once (cmd_progenv)", tear("A>PROGENV B"), None, True, PROGENV
+    yield "A22 a scroll tear: a row half-copied over the row that moved up, once (cmd_more, NMS 8255)", half_tear(), None, True, MOREM5
     yield "D13 a prompt row twice in every screen from there on (an extra prompt, cmd_progenv)", extra_prompt(), None, False, PROGENV
     yield "A15 a file's time stamp 2 s later (written later: cmd_copy)", disk_map(REF, lambda e: dict(e, time=e["time"] + 1) if e["name"] == "C2.TXT" else e), None, True
     yield "D14 a file's time stamp 10 s later", disk_map(REF, lambda e: dict(e, time=e["time"] + 5) if e["name"] == "C2.TXT" else e), None, False

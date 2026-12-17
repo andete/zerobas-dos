@@ -6,15 +6,21 @@
 
 ; ---- TYPE: the file's bytes up to a Ctrl-Z or its end ---------------------------------------------------------------
 type:   call fcb1drv
-        ld de,dta               ; the DMA first, then FOPEN and the reads (Microsoft's calls: cmd_copy's TYPE)
-        ld c,F_SETDTA
-        call BDOS
-        call opensrc
+        ld de,TPA               ; the DMA at $0100, then FOPEN, then one random block read of the whole buffer --
+        ld c,F_SETDTA           ; $0100 up to just below the shell, COPY's -- printed, then the next (Microsoft's:
+        call BDOS               ; type_read_20261217.out). No disk read between characters, so a Ctrl-C typed
+        call opensrc            ; while the file is shown is not lost to one
         jr z,nofile
-typ1:   call rdblk              ; HL bytes at dta, Z at the end
+typ1:   ld de,srcfcb
+        ld hl,CBASE-TPA
+        ld c,F_RDBLK
+        call BDOS
+        ld a,h
+        or l
         ret z
-        ld b,l
-        ld hl,dta
+        ld b,h
+        ld c,l
+        ld hl,TPA
 typ2:   ld a,(hl)
         cp 1Ah
         ret z
@@ -26,7 +32,10 @@ typ2:   ld a,(hl)
         pop bc
         pop hl
         inc hl
-        djnz typ2
+        dec bc
+        ld a,b
+        or c
+        jr nz,typ2
         jr typ1
 
 ; fcb1drv: the first parameter's drive not there: "Invalid drive specification" and the command ends (returns to
@@ -55,15 +64,6 @@ opensrc:
         ld (srcfcb+33),hl       ; the random record: 0
         ld (srcfcb+35),hl
         inc a                   ; NZ
-        ret
-
-; rdblk: up to 128 bytes of srcfcb into the DMA (dta); HL = how many, Z if none
-rdblk:  ld de,srcfcb
-        ld hl,128
-        ld c,F_RDBLK
-        call BDOS
-        ld a,h
-        or l
         ret
 
 ; fcbcopy: the drive, name and extension (12 bytes) from HL to DE, the rest of the 37 bytes 0

@@ -49,6 +49,13 @@ For implementers: how the reference does it, as measured.
   `[M [cmd_type.json](../../tests/recorded/cmd_type.json)]`.
 - A drive that is not there: `Invalid drive specification` with no disk call
   `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]`.
+- How it reads `[M [type_read_20261217.out](../../scratchpad/type_read_20261217.out)]`: SETDTA `$0100`, FOPEN of the
+  FCB at `$005C`, then one random block read (27h) of `C200h` bytes -- `$0100` up to `$C2FF`, the buffer COPY uses --
+  and every character of it printed (CONOUT, until a Ctrl-Z), then the next read. A 60,001-byte file takes two reads
+  (49,664 and 10,337 bytes). No disk read comes between the characters of one buffer, so a Ctrl-C typed while a
+  file is shown is taken; one typed while the disk ROM reads can be lost
+  ([m1_ctrlc_w_20261215.out](../../scratchpad/m1_ctrlc_w_20261215.out)).
+  zerobas-dos: the same; before 2026-12-17 ours read 128 bytes at a time.
 
 ## Open
 
