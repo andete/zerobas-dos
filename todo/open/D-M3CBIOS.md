@@ -49,3 +49,10 @@
       scripts then agreed on C-BIOS in four runs of four and join CI; the NMS 8255's cmd_more showed a new scroll-tear
       form, which the comparator's untorn now drops ([type_regress_20261217.out](../../scratchpad/type_regress_20261217.out)).
       Left on C-BIOS: the five scripts on zerobas's side.
+      ➕ 2026-12-17, zerobas's fixes (device names in the FCB functions; the disk-error handler entered with page 1 on
+      RAM) re-run on a machine built from zerobas 9bd48674c, Microsoft's pair recorded there
+      ([m3_zbfix_20261217.out](../../scratchpad/m3_zbfix_20261217.out), [m3_zbfix.sh](../../probes/dos/runs/m3_zbfix.sh)):
+      cmd_copy and cmd_reload_drive agree; Retry comes back. Left: Microsoft's handler on zerobas's ROM ends no row
+      after its answer (0.34 too; never on the four references, where ours agrees) -- reported to zerobas's inbox; and
+      cmd_progenv's PROGENV 4 (DIRIO polled, Ctrl-C) gives R=FF under ours after PROGENV 2 and 3, R=03 alone: ours to
+      look at. The fixes reach C-BIOS's own machine with the next disk-ROM tag; CI stays on 0.34 until then.

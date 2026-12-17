@@ -54,3 +54,8 @@
       ([m4_sweep_entry_20261217.out](../../scratchpad/m4_sweep_entry_20261217.out)): 6 more, 8 fewer (2 leftover
       memory, 3 the slot entries' registers). Tools: corpus_diff's CORPUS_SELF / CORPUS_FILL, commandcom_probe's and
       args_probe's --subject, [corpus_trace.py](../../probes/dos/corpus_trace.py) (the tracer under both pairs).
+      ➕ 2026-12-17, the slot entries' registers ([m4_slt_20261217.out](../../scratchpad/m4_slt_20261217.out),
+      [m4_slt.sh](../../probes/dos/runs/m4_slt.sh)): Microsoft's RDSLT / WRSLT / ENASLT give back AF, BC, DE by one rule on
+      the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 (rom-surface.md). Joost: match them if possible. An
+      implementation of the rule (slfix / slpm, ENASLT rewritten) ends the resident part at `$DB93`, 95 bytes past
+      CODEEND (`$DB34`, with the stack's 20-byte margin below SYSSTK), so it is not in. Open: free those bytes, or leave it.

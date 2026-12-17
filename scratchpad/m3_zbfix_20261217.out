@@ -1,0 +1,39 @@
+Result: D-M3CBIOS on zerobas 9bd48674c (machine ZBDOS_9bd48674c, built by zb_machine.py), Microsoft's pair recorded there and both ours judged against it: cmd_copy and cmd_reload_drive AGREE (the FCB device names and SFIRST's DTA drive byte fixed); session_errors, cmd_open_wp, cmd_progenv no longer hang at Retry but differ: Microsoft's handler on zerobas's ROM loses the line break after its answer ('Ignore? R' runs on into the next output, 'IR=FF'), never seen on the four reference machines, where ours agrees; and cmd_progenv's step 14 (PROGENV 4, DIRIO polled + Ctrl-C) gives R=FF under ours where Microsoft's gives R=03, in three runs of three, on C-BIOS 0.34 as well -- hidden there before behind the Retry hang; alone (PROGENV 4 only, or 2-4) ours gives R=03: open.
+
+#### bash probes/dos/runs/m3_zbfix.sh
+zerobas 9bd48674c: machine ZBDOS_9bd48674c
+######## session_errors
+CB: 5 difference(s); accepted 1 x own wording
+   information step 6 'P:': reference ('DIR_FILE', ('COMMAND', 'COM', '6528', None)) / subject ('DIR_FILE', ('MSXDOS', 'SYS', '2180', None))
+   information step 14 'P:': reference ('DIR_FILE', ('COMMAND', 'COM', '6528', None)) / subject ('DISK_ERROR_ASK', ())
+   stream      step 6 'P:': line 4: reference 'Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore?...' / subject '{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry,...'
+   stream      step 14 'P:': line 4: reference 'Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore?...' / subject '{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry,...'
+   stream      step 18 'K:A': line 4: reference 'A>' / subject '{0D}{0A}A>'
+######## cmd_open_wp
+CB: 1 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording
+   stream      step 8 'K:A': line 4: reference 'Write protect error writing drive A{0D}{0A}Abort, Retry, Ign...' / subject '{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Re...'
+######## cmd_progenv
+CB: 9 difference(s); accepted 1 x own wording; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 14 'S:': reference ('own-program-output', 'R=03') / subject ('BREAK', ())
+   information step 58 'S:': reference ('PROMPT', 'A') / subject ('own-program-output', 'R=FF')
+   information step 67 'S:': reference ('PROMPT', 'A') / subject ('own-program-output', 'R=FF')
+   information step 79 'S:': reference ('PROMPT', 'A') / subject ('own-program-output', 'R=00')
+   stream      step 36 'K:A': line 5: reference 'A>' / subject '{0D}{0A}A>'
+   stream      step 46 'K:A': line 5: reference 'A>' / subject '{0D}{0A}A>'
+   stream      step 57 'K:I': line 4: reference 'Abort, Retry, Ignore? IR=FF{0D}{0A}{0D}{0A}A>' / subject 'Abort, Retry, Ignore? I{0D}{0A}R=FF{0D}{0A}{0D}{0A}A>'
+   stream      step 67 'S:': line 4: reference 'Abort, Retry, Ignore? IR=FF{0D}{0A}{0D}{0A}A>' / subject 'Abort, Retry, Ignore? I{0D}{0A}R=FF{0D}{0A}{0D}{0A}A>'
+   stream      step 78 'K:R': line 5: reference 'Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore?...' / subject '{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry,...'
+######## cmd_copy
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_reload_drive
+CB: AGREE; accepted 1 x own wording
+
+#### 'Ignore?' rows: what follows the answer on the question line (session_errors / cmd_open_wp; +more: further text on that line)
+references CF HB M2 M5 (Microsoft's): Ignore? R / I / A / D, never +more
+C-BIOS 0.34 (Microsoft's): Ignore? D+more, I+more, R+more
+zerobas 9bd48674c (Microsoft's): Ignore? D+more, I+more, R+more
+zerobas 9bd48674c (ours): Ignore? R / I / A / D, never +more
+
+#### cmd_progenv step 14 again: SUBJECT_CB=1 subject.sh (C-BIOS 0.34) and twice on 9bd48674c
+C-BIOS 0.34: information step 14 'S:': reference ('own-program-output', 'R=03') / subject ('BREAK', ())
+9bd48674c run 2, run 3: the same
