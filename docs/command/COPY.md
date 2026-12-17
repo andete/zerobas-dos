@@ -110,10 +110,18 @@ the same under either COMMAND.COM, which ones being timing).
 
 **A drive that is not there** `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]`. Every name's drive --
 each source's and the target's -- is checked first, against the number of drives the prompt's SELDSK FFh answered:
-one not there and nothing is searched or opened. The first such COPY in cmd_drive.json (`COPY C:X Y`, the first COPY
-after programs ran) also makes an FOPEN of the buffer's FCB at `$0100` and says `Write error` before the count
-(`Invalid drive specificationWrite error` / `0 files copied`); the same command later does not. Read as Microsoft's
-COPY acting on what the buffer at `$0100` held from before `[A]`.
+one not there and nothing is searched or opened. The first such COPY in cmd_drive.json (`COPY C:X Y`) also makes an
+FOPEN of the buffer's FCB at `$0100` and says `Write error` before the count (`Invalid drive specificationWrite error`
+/ `0 files copied`); the same command later does not
+`[M [copy_stale_20261217.out](../../scratchpad/copy_stale_20261217.out)]`:
+- only the first COPY after COMMAND.COM was loaded (the start, or again after BASIC and `CALL SYSTEM`); any COPY
+  before it ends that, a good one too; DIR and TYPE do not;
+- it depends on what the TPA holds past the end of the last program: after cmd_drive's 31-byte SD.COM it happens;
+  after six programs of ours that overwrite `$0100`-`$0184` (zeros, or an FCB with drive 0, 1, 2 or 1Eh) it does
+  not, and there is no FOPEN.
+
+So Microsoft's COPY acts on bytes its own load left at `$0100` and beyond: a stale-memory effect, not something a
+program can rely on. Measuring further would mean inferring Microsoft's bytes, so it stops there.
 zerobas-dos: our COPY does not reproduce that `Write error`; the comparator reports it as a difference.
 
 ## Open

@@ -1,0 +1,557 @@
+Result: COPY's stale "Write error" (cmd_drive) on the CF-3300 under Microsoft's files: only the first COPY after COMMAND.COM was loaded (the start, or again after BASIC + CALL SYSTEM) that meets a drive not there makes the FOPEN with DE = $0100 and says Write error; any COPY before it (a good one, or one to a drive not there) ends that, DIR / TYPE do not. Whether it happens depends on bytes at $0100 beyond what our programs write: after SD.COM (31 bytes, cmd_drive's) it does; after any of six programs of ours that overwrite at least $0100-$0184 (37 zeros; drive 1 + X.TXT; drive 1 + T1.TXT; drive 1Eh + T1.TXT; T1.TXT with FFh after; drive 2 + T1.TXT) it does not, and no FOPEN is made. So it reads what COMMAND.COM's own load left in the TPA past those 31 bytes: Microsoft's bytes, so the search stops here (values in the other's memory are not inferred). Ours does not reproduce it; a stale-memory effect, not a rule a program can rely on.
+
+######## s1
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=0F DE=0100
+      C=0E DE=D2FF
+-- step 3: 'T:COPY C:X Y'  
+   |  A>COPY C:X Y
+   |  Invalid drive specificationWr
+   |  ite error
+      C=0E DE=D2FF
+-- step 4: 'T:COPY C:X Y'  
+   |         0 files copied
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=00FF
+      C=0E DE=6EFF
+-- step 5: 'T:SD'  
+   |  Invalid drive specification
+   |       0 files copied
+   |  A>SD
+      C=0E DE=D2FF
+-- step 6: 'T:COPY C:X Y'  
+   |  20
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=6EFF
+-- step 7: 'T:P0'  
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+   |       0 files copied
+      C=0E DE=D2FF
+-- step 8: 'T:COPY C:X Y'  
+   |  A>P0
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=6EFF
+-- step 9: 'T:PX'  
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+   |       0 files copied
+      C=0E DE=D2FF
+-- step 10: 'T:COPY C:X Y'  
+   |  A>PX
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=6EFF
+-- step 11: 'T:PT'  
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+   |       0 files copied
+      C=0E DE=D2FF
+-- step 12: 'T:COPY C:X Y'  
+   |  A>PT
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+-- step 12: 'T:COPY C:X Y'  
+   |  A>PT
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+######## s2
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=6EFF
+-- step 3: 'T:PT'  
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>
+      C=0E DE=D2FF
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PT
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+      C=0E DE=D2FF
+-- step 5: 'T:COPY C:X Y'  
+   |       0 files copied
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+-- step 5: 'T:COPY C:X Y'  
+   |       0 files copied
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+######## s3
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=0F DE=0100
+      C=0E DE=D2FF
+-- step 3: 'T:COPY T1.TXT C:'  
+   |  A>COPY T1.TXT C:
+   |  Invalid drive specificationWr
+   |  ite error
+      C=0E DE=D2FF
+-- step 4: 'T:COPY C:X Y'  
+   |         0 files copied
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+-- step 4: 'T:COPY C:X Y'  
+   |         0 files copied
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+######## s4
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=1A DE=D403
+      C=11 DE=005C
+      C=0F DE=D403
+      C=1A DE=012D
+      C=27 DE=D403
+      C=16 DE=0100
+      C=1A DE=012D
+      C=26 DE=0100
+      C=10 DE=0100
+      C=0E DE=D2FF
+-- step 3: 'T:COPY T1.TXT Z.TXT'  
+   |  Enter new date:
+   |  A>
+   |  A>COPY T1.TXT Z.TXT
+      C=0E DE=D2FF
+-- step 4: 'T:COPY C:X Y'  
+   |         1 file copied
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+-- step 4: 'T:COPY C:X Y'  
+   |         1 file copied
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+######## s5
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=1A DE=D403
+      C=11 DE=005C
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=1A DE=D403
+      C=0E DE=D1FF
+-- step 3: 'T:DIR'  
+   |  RYTHM    BAS    1799 02-03-25
+   |  SIMPLE   BAS     104 02-04-11
+   |        49 files
+      C=1A DE=0100
+      C=0F DE=005C
+      C=27 DE=005C
+      C=0E DE=01FF
+-- step 4: 'T:TYPE T1.TXT'  
+   |        49 files
+   |    367616 bytes free
+   |  A>TYPE T1.TXT
+      C=0F DE=0100
+      C=0E DE=D2FF
+-- step 5: 'T:COPY C:X Y'  
+   |  A>COPY C:X Y
+   |  Invalid drive specificationWr
+   |  ite error
+-- step 5: 'T:COPY C:X Y'  
+   |  A>COPY C:X Y
+   |  Invalid drive specificationWr
+   |  ite error
+######## s6
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=0F DE=0100
+      C=0E DE=D2FF
+-- step 3: 'T:COPY C:X Y'  
+   |  A>COPY C:X Y
+   |  Invalid drive specificationWr
+   |  ite error
+-- step 4: 'Q:BASIC'  
+   |  23430 Bytes free
+   |  Disk BASIC version 1.0
+   |  Ok
+-- step 5: 'Q:CALL SYSTEM'  
+   |  23430 Bytes free
+   |  Disk BASIC version 1.0
+   |  Ok
+      C=0E DE=6EFF
+-- step 6: 'P:'  
+   |  23430 Bytes free
+   |  Disk BASIC version 1.0
+   |  Ok
+      C=0F DE=0100
+      C=0E DE=D2FF
+-- step 7: 'T:COPY C:X Y'  
+   |  A>COPY C:X Y
+   |  Invalid drive specificationWr
+   |  ite error
+-- step 7: 'T:COPY C:X Y'  
+   |  A>COPY C:X Y
+   |  Invalid drive specificationWr
+   |  ite error
+######## s_P0
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=6EFF
+-- step 3: 'T:P0'  
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>
+      C=0E DE=D2FF
+-- step 4: 'T:COPY C:X Y'  
+   |  A>P0
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+-- step 4: 'T:COPY C:X Y'  
+   |  A>P0
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+######## s_PX
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=6EFF
+-- step 3: 'T:PX'  
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>
+      C=0E DE=D2FF
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PX
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PX
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+######## s_PT
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=6EFF
+-- step 3: 'T:PT'  
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>
+      C=0E DE=D2FF
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PT
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PT
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+######## s_PD
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=6EFF
+-- step 3: 'T:PD'  
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>
+      C=0E DE=D2FF
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PD
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PD
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+######## s_PF
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=6EFF
+-- step 3: 'T:PF'  
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>
+      C=0E DE=D2FF
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PF
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PF
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+######## s_PB
+      C=0F DE=D62F
+      C=0E DE=D3FF
+-- step 0: 'S:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 1: 'K:\\r'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+-- step 2: 'P:'  
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+      C=1A DE=D403
+      C=11 DE=D3DE
+      C=0F DE=D403
+      C=1A DE=0100
+      C=27 DE=D403
+      C=1A DE=0080
+      C=0E DE=6EFF
+-- step 3: 'T:PB'  
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>
+      C=0E DE=D2FF
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PB
+   |  A>COPY C:X Y
+   |  Invalid drive specification
+-- step 4: 'T:COPY C:X Y'  
+   |  A>PB
+   |  A>COPY C:X Y
+   |  Invalid drive specification

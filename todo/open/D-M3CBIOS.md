@@ -36,3 +36,9 @@
       set, then "Invalid date"), not only an empty one (DATE.md). Both fixed in our COMMAND.COM (cmddate.asm). All recorded
       scripts again ([date_regress_20261217.out](../../scratchpad/date_regress_20261217.out)): the references as before; on
       C-BIOS cmd_open_misc agrees (into CI), 16 of 22 this run (cmd_more and session_ctrl by timing, kept out of CI).
+      ➕ 2026-12-17, cmd_drive's stale Write error ([copy_stale_20261217.out](../../scratchpad/copy_stale_20261217.out),
+      [copy_stale.sh](../../probes/dos/runs/copy_stale.sh)): only the first COPY after COMMAND.COM was loaded, and only
+      with the TPA past the last program still holding what the load left there (after six programs of ours that
+      overwrite `$0100`-`$0184`: no FOPEN, no message). Microsoft's bytes decide it, so the search stops; ours does not
+      reproduce it (COPY.md). Open: whether the comparator should accept it as a known difference (the maintainer's
+      call).
