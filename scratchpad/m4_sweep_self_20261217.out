@@ -1,0 +1,764 @@
+Result: CORPUS_SELF=1 on the 126 programs that differed (m4_sweep_20261217.out): Microsoft's pair against itself, CF-3300 and NMS 8250 -- all 252 runs AGREE: a session repeats exactly, so every difference in the sweep is ours, none the program's own variation.
+
+126 programs (every distinct .COM of the corpus; CORPUS_SELF: Microsoft's pair against itself); machines CF M2; Microsoft's pair the reference
+
+## program 2: id 017e13ea61, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: own-program-output x24
+   M2: AGREE
+      Microsoft's steps showed -- 
+
+## program 3: id 028acc981c, 640 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x20, own-program-output x2, DIR_NAMES x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 4: id 02a383dee4, 5504 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2, unclassified x1, DATE_ENTER x1; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 5: id 02f753475f, 2341 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 7: id 0396e87a00, 7680 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: basic-screen x5, BANNER_COPYRIGHT x1, unclassified x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: basic-screen x3, BANNER_COPYRIGHT x1, unclassified x3; 3: PROMPT x4, BAD_COMMAND x1; 4: nothing new; 5: nothing new
+
+## program 8: id 0617ffb1fd, 12466 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: unclassified x8; 3: unclassified x2, PROMPT x2; 4: nothing new; 5: nothing new
+
+## program 9: id 063ce56e3b, 5447 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 12: id 099253a838, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: nothing new
+
+## program 14: id 0ce25f5a96, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x20, own-program-output x2, DIR_NAMES x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: nothing new
+
+## program 22: id 170a6d4b6d, 2673 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 23: id 17a386d6ce, 256 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 25: id 1b6226b662, 1664 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: unclassified x20, own-program-output x2, DIR_NAMES x1; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 29: id 1f3ef111f0, 5248 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 31: id 20545bb4f0, 640 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 32: id 20d618378f, 10752 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: own-program-output x24; 3: unclassified x23; 4: unclassified x23; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 35: id 2425238960, 20608 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: PROMPT x2; 4: nothing new; 5: nothing new
+
+## program 38: id 297017e03a, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x20, own-program-output x2, DIR_NAMES x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 39: id 2c3cf9f7c0, 9146 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 40: id 2d0d509613, 6272 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: DIR_COUNT x12, DIR_FREE x11; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: DIR_COUNT x13, DIR_FREE x13; 3: DIR_COUNT x1; 4: DIR_FREE x3, unclassified x16, DIR_COUNT x2; 5: unclassified x2, DIR_COUNT x3, DIR_FREE x2
+
+## program 42: id 2e9de05d44, 1920 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x20, own-program-output x2, DIR_NAMES x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 
+
+## program 43: id 2f0e906117, 2149 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: PROMPT x2; 5: nothing new
+
+## program 44: id 2f45bb4d5a, 9334 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 47: id 30aae859d0, 5248 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 49: id 33480cd4fc, 3893 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 50: id 33b3288e02, 3063 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x20, own-program-output x2, DIR_NAMES x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 
+
+## program 51: id 34543aa685, 2944 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 
+
+## program 53: id 35a4abb1eb, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 55: id 3788031146, 4519 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 56: id 380a949441, 1920 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 57: id 392f4d0d12, 5097 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 2: unclassified x20, own-program-output x2, DIR_NAMES x1
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 58: id 396b7b1a31, 4096 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: PROMPT x2; 5: nothing new
+
+## program 61: id 3ca4c82fc4, 4608 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 
+   M2: AGREE
+      Microsoft's steps showed -- 
+
+## program 63: id 41120808a9, 14166 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 65: id 447ee81385, 2179 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 66: id 45c082696f, 5248 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2, DISK_ERROR x1, DISK_ERROR_ASK x1; 3: DISK_ERROR_ASK x1; 4: nothing new; 5: nothing new
+
+## program 70: id 48dcd3ccd8, 5504 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: own-program-output x24; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: PROMPT x2; 4: nothing new; 5: nothing new
+
+## program 71: id 4a61aacc62, 14972 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 73: id 4b2fb41ba2, 2618 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x2, PROMPT x1; 3: DATE_INVALID x1, DATE_ENTER x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2, DATE_ENTER x1; 3: DATE_INVALID x1, DATE_ENTER x1; 4: nothing new; 5: nothing new
+
+## program 76: id 56a173e4c6, 128 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 2: unclassified x20, own-program-output x2, DIR_NAMES x1
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 77: id 5714fee9b7, 4736 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2, unclassified x1; 3: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3, unclassified x1; 4: nothing new; 5: nothing new
+
+## program 79: id 57597eb5f6, 7714 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: PROMPT x2; 4: nothing new; 5: nothing new
+
+## program 80: id 57c0d3970e, 6272 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: DIR_COUNT x12, DIR_FREE x11; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: DIR_COUNT x13, DIR_FREE x13; 3: DIR_COUNT x1; 4: DIR_FREE x3, unclassified x16, DIR_COUNT x2; 5: unclassified x2, DIR_COUNT x3, DIR_FREE x2
+
+## program 82: id 5f488bb435, 1601 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 83: id 5f956c19ae, 1408 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 
+   M2: AGREE
+      Microsoft's steps showed -- 
+
+## program 85: id 6690fbac9b, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 87: id 6a8081dfec, 1152 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 91: id 6db1a9ec65, 1152 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 94: id 6ffcc3936b, 6144 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: unclassified x20, own-program-output x2, DIR_NAMES x1; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: own-program-output x23; 4: own-program-output x1
+
+## program 96: id 71c597eaab, 5955 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 99: id 7409515d06, 8126 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 104: id 79989fce48, 5248 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 105: id 79aa714454, 53376 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: unclassified x2, PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: unclassified x1, PROMPT x2; 4: nothing new; 5: nothing new
+
+## program 106: id 7a8a444e19, 1664 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: unclassified x20, own-program-output x2, DIR_NAMES x1; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 108: id 7be643fc6f, 128 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x1, BANNER_COPYRIGHT x1; 3: nothing new; 4: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: DIR_NAMES x24; 4: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 5: nothing new
+
+## program 109: id 7e19bd64d9, 674 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: own-program-output x11; 3: nothing new; 4: nothing new; 5: own-program-output x1
+   M2: AGREE
+      Microsoft's steps showed -- 0: unclassified x1, DIR_NAMES x11; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 110: id 7fd05e505a, 384 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 111: id 7fe7605b1c, 707 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: own-program-output x10; 3: nothing new; 4: nothing new; 5: own-program-output x1
+   M2: AGREE
+      Microsoft's steps showed -- 0: unclassified x1, DIR_NAMES x11; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 112: id 800fa5ef3f, 2653 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: DISK_ERROR x1, DISK_ERROR_ASK x2; 4: nothing new; 5: nothing new
+
+## program 114: id 80b0424bbb, 5505 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: nothing new
+
+## program 116: id 83fb768b4e, 11008 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 122: id 8bce1c211b, 6528 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 123: id 8c35523d77, 640 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 124: id 8e88bd6930, 3011 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x20, own-program-output x2, DIR_NAMES x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 125: id 8e9a558daa, 1152 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 127: id 91174bc555, 8809 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 129: id 939ddfdef0, 16391 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 130: id 93b5dcc5d5, 3840 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 131: id 941fe9ab24, 640 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: nothing new
+
+## program 133: id 965c07625f, 3014 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 134: id 96a1c30ffc, 3779 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 137: id 97668890ac, 4096 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: PROMPT x2; 5: nothing new
+
+## program 143: id 9b5d70f527, 5504 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: own-program-output x24; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: PROMPT x2; 4: nothing new; 5: nothing new
+
+## program 144: id 9c78c7bae4, 10752 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: own-program-output x24; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 145: id 9d03906268, 15317 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 147: id 9f00a1fb12, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x22; 3: nothing new; 4: unclassified x1; 5: unclassified x3
+   M2: AGREE
+      Microsoft's steps showed -- 0: unclassified x22; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 151: id a5ed4a35db, 128 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 153: id a6ab2937e6, 4096 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 155: id a9163b4f9c, 10496 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: unclassified x23; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: DIR_NAMES x24; 4: nothing new; 5: nothing new
+
+## program 156: id a9f3d72ff6, 700 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: own-program-output x11; 3: nothing new; 4: nothing new; 5: own-program-output x1
+   M2: AGREE
+      Microsoft's steps showed -- 0: unclassified x1, DIR_NAMES x11; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 157: id ab39de0422, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 160: id ac51c953ce, 14733 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 161: id adcd731228, 2688 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: own-program-output x24; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 162: id ae3e761faf, 22124 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: unclassified x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: unclassified x2; 4: nothing new; 5: nothing new
+
+## program 166: id b2a6529f4b, 2035 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 167: id b2b1127770, 2304 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: unclassified x20, own-program-output x2, DIR_NAMES x1; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 170: id b819ce1d3d, 254 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 171: id bcbd6e478c, 384 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: nothing new
+
+## program 173: id bd4d41ae1d, 4992 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 174: id be8ebfa65d, 5248 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2, DISK_ERROR x1, DISK_ERROR_ASK x1; 3: DISK_ERROR_ASK x1; 4: nothing new; 5: nothing new
+
+## program 175: id be97ebf796, 1232 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: nothing new
+
+## program 176: id bf99481976, 5139 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 177: id bfec548500, 1920 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: own-program-output x24; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: own-program-output x24; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 178: id c04ae9fbb2, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 
+
+## program 179: id c456f66ea8, 5504 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2, unclassified x1, DATE_ENTER x1; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 180: id c682cefcfa, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: unclassified x20, own-program-output x2, DIR_NAMES x1; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 
+
+## program 182: id c81efe6237, 2944 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 183: id c9be04281e, 5248 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 184: id c9f4f9f819, 1408 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x20, own-program-output x2, DIR_NAMES x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 
+
+## program 185: id cb7c773416, 15824 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 186: id cbcec9001d, 5120 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: nothing new
+
+## program 187: id cced7761ef, 2492 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: nothing new
+
+## program 188: id ccfbba802e, 4608 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 
+   M2: AGREE
+      Microsoft's steps showed -- 
+
+## program 189: id d1d4c579cf, 3425 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 191: id d32b1a2b6a, 640 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 193: id d55d7164c3, 8192 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 194: id d6bce39007, 6528 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x3, FILE_NOT_FOUND x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 195: id d769fe8617, 10752 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: own-program-output x24; 3: nothing new; 4: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 196: id d77f5232a2, 1465 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 199: id dc2e8ced55, 1217 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x2, PROMPT x1, own-program-output x1; 3: DATE_INVALID x1, DATE_ENTER x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2, unclassified x1, basic-screen x1, DATE_ENTER x1; 3: DATE_INVALID x1, DATE_ENTER x1; 4: nothing new; 5: nothing new
+
+## program 200: id de1e669f12, 13952 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: own-program-output x24; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: DIR_NAMES x24
+
+## program 202: id dfa799afff, 640 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 203: id e06ab04e22, 1221 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x2, PROMPT x1, own-program-output x1; 3: DATE_INVALID x1, DATE_ENTER x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2, unclassified x1, basic-screen x1, DATE_ENTER x1; 3: DATE_INVALID x1, DATE_ENTER x1; 4: nothing new; 5: nothing new
+
+## program 205: id e51fbcb56b, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: PROMPT x2; 5: nothing new
+
+## program 206: id e64bec401e, 2697 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x1, BANNER_COPYRIGHT x1; 3: nothing new; 4: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: basic-screen x1, unclassified x6; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 207: id e6c9024221, 512 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: own-program-output x24
+
+## program 208: id e80a078e5a, 7397 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x10, DIR_NAMES x1, own-program-output x2; 3: nothing new; 4: PROMPT x2; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: unclassified x6; 3: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x4, unclassified x1; 4: nothing new; 5: nothing new
+
+## program 209: id e91f0e26f7, 6400 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1, RELOAD_KEY x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2, RELOAD_KEY x1; 3: PROMPT x1; 4: nothing new; 5: nothing new
+
+## program 211: id eddd9f4ede, 1296 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 2: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 2: nothing new
+
+## program 212: id f036b25004, 2964 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 213: id f07b3ceb17, 696 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: own-program-output x10; 3: nothing new; 4: nothing new; 5: own-program-output x1
+   M2: AGREE
+      Microsoft's steps showed -- 0: unclassified x1, DIR_NAMES x11; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 217: id f1593893e0, 4992 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## program 220: id f7357a5f32, 5350 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: unclassified x20, own-program-output x2, DIR_NAMES x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: unclassified x2, basic-screen x1
+
+## program 221: id f7ab136f42, 8192 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x2; 3: PROMPT x1; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: PROMPT x2; 4: nothing new; 5: nothing new
+
+## program 225: id fcb7f6a74b, 4377 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 226: id fdf3c97f02, 3435 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: PROMPT x2; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new; 4: nothing new; 5: nothing new
+
+## program 227: id ff9fb9c1b7, 99 bytes
+   CF: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, DATE_CURRENT x1, DATE_ENTER x1, PROMPT x1; 3: nothing new; 4: nothing new; 5: nothing new
+   M2: AGREE
+      Microsoft's steps showed -- 0: BANNER_DOS x1, BANNER_COPYRIGHT x1, BANNER_COMMAND x1, PROMPT x2; 3: nothing new
+
+## summary
+AGREE: 252
+differ: 0
+not judged: 0

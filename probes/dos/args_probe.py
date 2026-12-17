@@ -7,7 +7,7 @@ One boot of an unmodified COPY of the oracle disk plus ARGS.COM (probes/dos/args
 After the date, each command line of LINES is typed; when ARGS's run counter moves, its record at $B000 (its own area)
 is read through capture.tcl: entry registers, SP and the word on its top, IFF, port A8h, ($0006), and $005C-$00FF.
 
-    python3 -u probes/dos/args_probe.py [CF HB M2]
+    python3 -u probes/dos/args_probe.py [CF HB M2]   (--subject DIR: with DIR's MSXDOS.SYS / COMMAND.COM, ours)
 """
 import os
 import shutil
@@ -103,6 +103,11 @@ def main():
         LINES = lines
     elif name != "args":
         LINES = [name.upper()]
+    subject = None
+    if "--subject" in args:          # --subject DIR: ours (DIR's MSXDOS.SYS, COMMAND.COM) in place of Microsoft's
+        i = args.index("--subject")
+        subject = args[i + 1]
+        del args[i:i + 2]
     keys = args or ["CF"]
     com = assemble(name)
     for key in keys:
@@ -111,6 +116,11 @@ def main():
         img = bytearray(open(DOS, "rb").read())          # a copy: the original is never attached
         fat12_add(img, name.upper(), "COM", com)
         fat12_add(img, "ARGB", "BAT", b"ARGS %1 %2 %0\r\n\x1a")
+        if subject:
+            from bootin_probe import delete_file
+            for f in ("MSXDOS.SYS", "COMMAND.COM"):
+                delete_file(img, f)
+                fat12_add(img, *f.split("."), open(os.path.join(subject, f), "rb").read())
         open(dsk, "wb").write(img)
         script = probe_tmp.tmp(f"args_{key}.tcl")
         open(script, "w").write("set throttle off\n" + DC.tcl_prelude(own=[(0xB000, 0xB0C4, "ARGS's record")]) + tcl(log))

@@ -32,6 +32,9 @@ Per phase it records:
   disk ROM's floor (bdosmap's DFLOOR) N lower, and MSXDOS.SYS's base and --kcells' $D613-$D6FF moved down by the
   whole pages the measured rule gives (m4_claim_20261216.out); the TPA top is ($0006) as always.
 
+--subject DIR (M4's corpus, 2026-12-17) boots with DIR's MSXDOS.SYS and COMMAND.COM (ours) in place of Microsoft's on
+  the disk copy: the same lines, from our code, so a corpus program's moves and reads can be set against Microsoft's.
+
     python3 -u probes/dos/commandcom_probe.py [CF HB M2]
 """
 import os
@@ -50,6 +53,7 @@ import dos_capture as DC  # noqa: E402
 from disk_probe_bdos import fat12_add  # noqa: E402
 from absbuf_probe import MACHINES, DOS, OMSX  # noqa: E402
 from bdosmap_probe import DFLOOR  # noqa: E402
+from bootin_probe import delete_file  # noqa: E402
 
 # TINY.COM: ld e,'T' / ld c,2 / call 5 / ret
 TINY = bytes.fromhex("1E540E02CD0500C9")
@@ -238,6 +242,11 @@ def main():
         data = open(val[1:], "rb").read() if val.startswith("@") else val.replace("\\r", "\r").replace("\\n", "\n").encode()
         files.append((name, data))
         del args[i:i + 2]
+    subject = None
+    if "--subject" in args:          # --subject DIR: ours (DIR's MSXDOS.SYS, COMMAND.COM) instead of Microsoft's
+        i = args.index("--subject")
+        subject = args[i + 1]
+        del args[i:i + 2]
     claim = 0
     if "--claim" in args:            # --claim N: a cartridge of ours claims N bytes before the disk ROM (m4_claim.asm,
         i = args.index("--claim")    # D-M4RELOC): MSXDOS.SYS sits whole pages lower, by the measured rule
@@ -253,6 +262,10 @@ def main():
         for name, data in files:
             n, e = name.split(".")
             fat12_add(img, n, e, data)
+        if subject:
+            for name in ("MSXDOS.SYS", "COMMAND.COM"):
+                delete_file(img, name)
+                fat12_add(img, *name.split("."), open(os.path.join(subject, name), "rb").read())
         open(dsk, "wb").write(img)
         floor = int(DFLOOR.get(key, "0xF100"), 16) - claim
         shift = 0

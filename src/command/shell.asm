@@ -239,6 +239,8 @@ ext3:   ld de,t_curon
         ld hl,0
         push hl
         ld de,TAIL
+        ld iy,PROGIY            ; IY and AF as Microsoft's at a program's entry: AF = $0044 (A = 0, Z set), which
+        xor a                   ; corpus programs test (m4_entry_20261217.out); BC, IX are the SETDTA's, as theirs
         ei
         jp TPA
 

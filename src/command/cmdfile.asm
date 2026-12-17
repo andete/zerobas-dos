@@ -24,13 +24,7 @@ typ1:   ld de,srcfcb
 typ2:   ld a,(hl)
         cp 1Ah
         ret z
-        push hl
-        push bc
-        ld e,a
-        ld c,F_CONOUT           ; the console's own handling of tabs and control characters (TYPE.md)
-        call BDOS
-        pop bc
-        pop hl
+        call pch                ; CONOUT: the console's own handling of tabs and control characters (TYPE.md)
         inc hl
         dec bc
         ld a,b

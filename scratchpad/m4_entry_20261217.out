@@ -1,0 +1,16 @@
+Result: the registers a program gets at its entry (ARGS.COM, line "ARGS"), Microsoft's pair and both ours, CF-3300, HB-F1 + HBD-F1, NMS 8250: the same since 2026-12-17. Before, ours gave AF = $0108 and IY = $DC5B (the last SETDTA's leftovers) where Microsoft's gives AF = $0044 and IY = $DA40; the rest was already the same.
+
+######## microsoft
+===== CF
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+===== HB
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+===== M2
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+######## ours
+===== CF
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+===== HB
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F196 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+===== M2
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606

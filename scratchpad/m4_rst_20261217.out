@@ -1,0 +1,38 @@
+Result: page 0's restarts and slot entries, called by a program of ours (m4_rst.asm) with A = 5Ah, BC = 100Ch, DE = 2233h, HL = 4455h, CF-3300 and NMS 8250, Microsoft's pair and both ours: on both sides a call of $0008 / $0010 / $0020 (what RST 08h / 10h / 20h do) answers exactly as RDSLT $000C / WRSLT $0014 / ENASLT $0024 -- the restarts fall into the next entry; $0018 and $0028 do not come back on either. The entries' registers differ: Microsoft's give F = 08h, BC = 0CF3h, and DE = FFFFh / FF33h / AA0Ch (A = FFh / FFh / FBh); ours keep BC and DE (A = FFh / 44h / 5Ah, F = 00h). The same on both machines.
+
+######## CF, microsoft
+d=1: R 08 FF08 0CF3 FFFF 4455 D529
+d=2: R 10 FF08 0CF3 FF33 4455 D529
+d=3: no line: control did not come back
+d=4: R 20 FB08 0CF3 AA0C 4455 D529
+d=5: no line: control did not come back
+d=6: R 0C FF08 0CF3 FFFF 4455 D529
+d=7: R 14 FF08 0CF3 FF33 4455 D529
+d=8: R 24 FB08 0CF3 AA0C 4455 D529
+######## CF, ours
+d=1: R 08 FF00 140C 2233 4455 D529
+d=2: R 10 4400 140C 2233 4455 D529
+d=3: no line: control did not come back
+d=4: R 20 5A00 140C 2233 4455 D529
+d=5: no line: control did not come back
+d=6: R 0C FF00 140C 2233 4455 D529
+d=7: R 14 4400 140C 2233 4455 D529
+d=8: R 24 5A00 140C 2233 4455 D529
+######## M2, microsoft
+d=1: R 08 FF08 0CF3 FFFF 4455 D529
+d=2: R 10 FF08 0CF3 FF33 4455 D529
+d=3: no line: control did not come back
+d=4: R 20 FB08 0CF3 AA0C 4455 D529
+d=5: no line: control did not come back
+d=6: R 0C FF08 0CF3 FFFF 4455 D529
+d=7: R 14 FF08 0CF3 FF33 4455 D529
+d=8: R 24 FB08 0CF3 AA0C 4455 D529
+######## M2, ours
+d=1: R 08 FF00 140C 2233 4455 D529
+d=2: R 10 4400 140C 2233 4455 D529
+d=3: no line: control did not come back
+d=4: R 20 5A00 140C 2233 4455 D529
+d=5: no line: control did not come back
+d=6: R 0C FF00 140C 2233 4455 D529
+d=7: R 14 4400 140C 2233 4455 D529
+d=8: R 24 5A00 140C 2233 4455 D529

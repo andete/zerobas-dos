@@ -41,3 +41,16 @@
       `$D7D8`, Microsoft's MSXDOS.SYS and COMMAND.COM move `$500` down (`$50A9` HL = `$D106`), ours fails its floor
       check and dies. A gap of ours in plain MSX-DOS behaviour: D-M4RELOC. The memory scanner (56a173e4c6) never returns under Microsoft's and returns under
       ours: it reads the kernel area's bytes, which are necessarily ours -- not supportable, documented.
+      ➕ 2026-12-17, **the sweep** (Joost: "Sweep, then pick"): every distinct .COM of the corpus (227) under Microsoft's
+      pair and both ours, CF-3300 and NMS 8250, typed with a bare Enter after ([corpus_diff.py](../../probes/dos/corpus_diff.py)
+      CORPUS_ALL; [m4_sweep_20261217.out](../../scratchpad/m4_sweep_20261217.out)): 242 of 454 runs agree, none hang.
+      Microsoft's pair against itself agrees on every differing one, so each difference is ours
+      ([m4_sweep_self_20261217.out](../../scratchpad/m4_sweep_self_20261217.out)). 55 of the 212 (37 programs) depend on
+      memory they never loaded: their outcome under Microsoft's changes when a program of ours fills `$0200`-`$BFFF` first
+      ([m4_sweep_fill_20261217.out](../../scratchpad/m4_sweep_fill_20261217.out)) -- not supportable, as COPY's stale
+      Write error. Found and fixed: a program's AF and IY at entry ([m4_entry_20261217.out](../../scratchpad/m4_entry_20261217.out)). Found, open: page 0's
+      RDSLT / WRSLT / ENASLT leave BC, DE and F as Microsoft's do not, and programs reach them by RST 08h / 10h / 20h
+      ([m4_rst_20261217.out](../../scratchpad/m4_rst_20261217.out)). After the entry fix 240 agree
+      ([m4_sweep_entry_20261217.out](../../scratchpad/m4_sweep_entry_20261217.out)): 6 more, 8 fewer (2 leftover
+      memory, 3 the slot entries' registers). Tools: corpus_diff's CORPUS_SELF / CORPUS_FILL, commandcom_probe's and
+      args_probe's --subject, [corpus_trace.py](../../probes/dos/corpus_trace.py) (the tracer under both pairs).

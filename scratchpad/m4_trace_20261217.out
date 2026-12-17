@@ -1,0 +1,70 @@
+Result: corpus_trace.py (the tracer under both pairs, addresses only) on four programs that differ without leftover memory: 099253a838 parts before any outside read or call (its entry registers then differed: m4_entry_20261217.out); 20545bb4f0 depends on leftover memory; 9a606d001a calls $0008 (RST 08h) with the same registers on both sides, Microsoft's code reading the stack $D523-$D52A, and goes on differently (m4_rst_20261217.out); a81ca47f78 runs its disk report under ours only.
+
+#### 20545bb4f0, 099253a838 (entry registers not yet fixed)
+2 programs; machines CF; only lines one side has and the other not
+
+## id 20545bb4f0, 640 bytes, CF
+   dir  IN   microsoft only: 0100 x1 AF=0000 BC=0252 DE=01FF HL=60FF IX=F195 IY=DA40 SP=D523 from=page0 pSP=D523 last: kernel/D515/0 kernel/D517/0 kernel/D517/0 kernel/D517/0 kernel/D519/0 kernel/D51B/0 kernel/D51D/0 kernel/D51F/0 kernel/D521/0 kernel/D523/0 kernel/D523/1 page0/D523/0
+   dir  KRD  microsoft only: $D4CD-$D524
+   dir  OUT  microsoft only: 0038-interrupt x20941
+   dir  RET  microsoft only: page0 x1
+   tiny KRD  microsoft only: $D33D-$D341; $D356; $D4D5-$D524
+   tiny KRD  ours only: $4F0F-$4F42; $D425-$D429; $D5F6-$D5F7; $D5FA-$D5FD
+   tiny OUT  microsoft only: 0038-interrupt x1917
+   tiny OUT  ours only: 0038-interrupt x150
+   tiny TWR  ours only: $FF0B-$FF0C
+
+## id 099253a838, 512 bytes, CF
+   dir  KRD  microsoft only: $3107-$312A
+   dir  OUT  microsoft only: 0038-interrupt x2331
+   tiny BDOS microsoft only: 02 x1
+   tiny BDOS ours only: 02 x5
+   tiny KRD  microsoft only: $3107-$312A; $D33D-$D341; $D356; $D51F-$D520
+   tiny KRD  ours only: $D43A; $D4E5-$D528
+   tiny OUT  microsoft only: 0038-interrupt x2496
+   tiny OUT  ours only: 0038-interrupt x41
+   tiny TRD  microsoft only: $0080
+   tiny TRD  ours only: $D61E-$D621
+   tiny TWR  ours only: $D61D-$D621
+
+
+#### 099253a838 with CORPUS_BOTH=1
+1 programs; machines CF; only lines one side has and the other not
+
+## id 099253a838, 512 bytes, CF
+   dir  KRD  microsoft only: $3107-$312A
+   dir  OUT  microsoft only: 0038-interrupt x2331
+   tiny BDOS microsoft only: 02 x1
+   tiny BDOS ours only: 02 x5
+   tiny KRD  microsoft only: $3107-$312A; $D33D-$D341; $D356; $D51F-$D520
+   tiny KRD  ours only: $D43A; $D4E5-$D528
+   tiny OUT  microsoft only: 0038-interrupt x2496
+   tiny OUT  ours only: 0038-interrupt x41
+   tiny TRD  microsoft only: $0080
+   tiny TRD  ours only: $D61E-$D621
+   tiny TWR  ours only: $D61D-$D621
+
+#### a81ca47f78, 9a606d001a, after the entry-register fix
+2 programs; machines CF; only lines one side has and the other not
+
+## id a81ca47f78, 4096 bytes, CF
+   dir  BDOS ours only: 02 x63; 09 x6; 1B x3
+   dir  KRD  ours only: $C0AB-$C0B7; $C0B9-$C0BE; $C0C3; $C0CC-$C0CF; $C8BD-$C8C2; $C8C8-$C8D3; $D483-$D524
+   dir  OUT  ours only: 0038-interrupt x8412; F37D-diskrom-ram x9 AF=0D03 BC=FD0F DE=C0AB HL=8000 IX=F195 IY=E595 SP=D521
+   dir  TRD  ours only: $0000-$00FF; $D61E-$D627; $F3B0; $F3DD
+   dir  TWR  ours only: $D61E-$D627
+   tiny BDOS microsoft only: 02 x5
+   tiny BDOS ours only: 02 x20; 09 x3; 1B x1
+   tiny KRD  microsoft only: $D33D-$D341
+   tiny KRD  ours only: $C8BD-$C8C2; $C8C8-$C8D3; $D423-$D427; $D4B0-$D524; $D5F6-$D5F7; $D5FA-$D5FD
+   tiny OUT  ours only: 0038-interrupt x11
+   tiny TRD  ours only: $0000; $005C; $0080-$0081; $D61E-$D627; $F3B0; $F3DD
+   tiny TWR  ours only: $D61E-$D627
+
+## id 9a606d001a, 4096 bytes, CF
+   tiny BDOS both: 02 x5
+   tiny KRD  microsoft only: $D523-$D52A
+   tiny KRD  ours only: $C0AB; $C0B9-$C0BE; $C0C3; $C0CC-$C0CF; $D437; $D4D9-$D528
+   tiny OUT  both: 0008-page0 x1 AF=0042 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D527
+   tiny OUT  ours only: 0038-interrupt x150; F37D-diskrom-ram x1 AF=0741 BC=5827 DE=C0AB HL=C042 IX=F195 IY=DA40 SP=D525
+   tiny TWR  ours only: $0000

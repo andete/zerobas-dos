@@ -20,6 +20,7 @@ CBASE    equ 0C300h-SHIFT     ; the shell's code and constants: the area registe
 STKTOP   equ 0D600h-SHIFT     ; our own stack top, set before the first $0005 call (entered with SP = $DC00, a BDOS
                         ; call from there does not return under Microsoft's MSXDOS.SYS)      [shell.md]
 PROGSP   equ 0D529h-SHIFT     ; a program's SP, $0000 on top: its RET is the warm boot   [program-environment.md]
+PROGIY   equ 0DA40h-SHIFT     ; a program's IY at entry, as Microsoft's (moves with ($0006))  [program-environment.md]
 
 ; ---- MSXDOS.SYS's cells for COMMAND.COM (shell.md) ----
 CK_START equ 0D613h-SHIFT     ; the registered start: where MSXDOS.SYS re-enters after a passing check

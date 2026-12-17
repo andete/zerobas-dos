@@ -16,6 +16,14 @@ in the temporary folder and are not read here beyond the comparator's verdict.
 
     CORPUS_DIR=... python3 -u probes/dos/corpus_diff.py [MACHINE ...]      (default CF)
     CORPUS_IDS=id,id,...  only those programs;  CORPUS_DETAIL=1  the comparator's rows, every text blanked
+    CORPUS_ALL=1  every .COM program of the corpus instead (the sweep, 2026-12-17, Joost: "Sweep, then pick"): each
+                  distinct program once (by id), numbered in id order; CORPUS_FROM=N starts at number N (to resume).
+                  Ends with a summary: how many agree, differ, or could not be judged, and the differing ids
+    CORPUS_FILL=AA,BB  before the program, a program of ours (FILL.COM) fills $0200-$BFFF with byte AA in the
+                  reference's session and BB in the other's (with CORPUS_SELF: does the program depend on memory it
+                  did not load -- leftovers, as COPY's stale Write error? COPY.md)
+    CORPUS_SELF=1  Microsoft's pair against itself: the "ours" session runs Microsoft's files again, so a difference
+                  is the program's own variation from run to run (timing, a random seed), not ours
 """
 import glob
 import hashlib
@@ -48,7 +56,7 @@ def picked():
 
 
 def corpus_programs(root, want):
-    """{id: (name, bytes)} for the .COM files whose id is wanted, first image first"""
+    """{id: (name, bytes)} for the .COM files whose id is wanted (None: every one), first image first"""
     found = {}
     for p in sorted(glob.glob(os.path.join(root, "*"))):
         if not (os.path.isfile(p) and p.lower().endswith((".dsk", ".di2"))):
@@ -60,11 +68,13 @@ def corpus_programs(root, want):
         except Exception:
             continue
         for n in names:
+            if n == "COMMAND.COM":                      # a file under test, Microsoft's or another's: not a program
+                continue
             data = ents.get(n, {}).get("bytes")
             if data is None:
                 continue
             pid = hashlib.sha256(data).hexdigest()[:10]
-            if pid in want and pid not in found:
+            if (want is None or pid in want) and pid not in found:
                 found[pid] = (n, data)
     return found
 
@@ -106,17 +116,30 @@ def main():
     if not (root and os.path.isdir(root)):
         raise SystemExit("set CORPUS_DIR (never written into the repository)")
     keys = sys.argv[1:] or ["CF"]
-    progs = picked()
+    sweep = bool(os.environ.get("CORPUS_ALL"))
+    if sweep:
+        found = corpus_programs(root, None)
+        progs = [(i + 1, pid, len(found[pid][1])) for i, pid in enumerate(sorted(found))]
+        progs = [p for p in progs if p[0] >= int(os.environ.get("CORPUS_FROM", "1"))]
+    else:
+        progs = picked()
     if os.environ.get("CORPUS_IDS"):
         progs = [p for p in progs if p[1] in os.environ["CORPUS_IDS"].split(",")]
-    found = corpus_programs(root, {p[1] for p in progs})
+    if not sweep:
+        found = corpus_programs(root, {p[1] for p in progs})
     T = probe_tmp.tmp("corpus_diff")
     shutil.rmtree(T, ignore_errors=True)
     os.makedirs(os.path.join(T, "ours"))
     subprocess.run(["make", "-s", "-C", REPO, "dos"], check=True, stdout=subprocess.DEVNULL)
     for f in ("MSXDOS.SYS", "COMMAND.COM"):
         shutil.copy(os.path.join(REPO, "build", f), os.path.join(T, "ours", f))
-    print(f"{len(progs)} programs (corpus_pick_20261203.out); machines {' '.join(keys)}; Microsoft's pair the reference")
+    src = "every distinct .COM of the corpus" if sweep else "corpus_pick_20261203.out"
+    if os.environ.get("CORPUS_SELF"):
+        src += "; CORPUS_SELF: Microsoft's pair against itself"
+    if os.environ.get("CORPUS_FILL"):
+        src += f"; CORPUS_FILL {os.environ['CORPUS_FILL']}: memory filled first"
+    print(f"{len(progs)} programs ({src}); machines {' '.join(keys)}; Microsoft's pair the reference", flush=True)
+    tally = {"AGREE": [], "differ": [], "not judged": []}
     for n, pid, size in progs:
         if pid not in found:
             print(f"\n## program {n}: id {pid} -- not found in the corpus")
@@ -124,21 +147,34 @@ def main():
         name, data = found[pid]
         pf = os.path.join(T, f"p{n}.bin")
         open(pf, "wb").write(data)
-        script = os.path.join(T, f"p{n}.txt")
-        open(script, "w").write(f"Q:{name.rsplit('.', 1)[0]}\nW:4\nK:\\r\nS:\nP:\n")
+        scripts, fills = {}, {}
+        fill = os.environ.get("CORPUS_FILL", "").split(",")
+        for who, fb in zip(("microsoft", "ours"), fill if len(fill) == 2 else ["", ""]):
+            pre = "Q:FILL\nW:1\n" if fb else ""      # the same script both sides: only FILL.COM's byte differs
+            if fb:
+                fills[who] = os.path.join(T, f"fill_{who}.com")
+                open(fills[who], "wb").write(bytes.fromhex(f"21000211010201FFBD36{fb}EDB0C9"))
+            scripts[who] = os.path.join(T, f"p{n}_{who}.txt")
+            open(scripts[who], "w").write(pre + f"Q:{name.rsplit('.', 1)[0]}\nW:4\nK:\\r\nS:\nP:\n")
         print(f"\n## program {n}: id {pid}, {size} bytes")
         for key in keys:
             ans = {}
             for who in ("microsoft", "ours"):
                 ans[who] = os.path.join(T, f"p{n}_{key}_{who}.json")
                 cmd = [sys.executable, "-u", os.path.join(HERE, "session_probe.py"), key,
-                       "--corpus", f"{name}={pf}", "--script", script, "--record", ans[who]]
-                if who == "ours":
+                       "--corpus", f"{name}={pf}", "--script", scripts[who], "--record", ans[who]]
+                if who in fills:                                 # ours, but kept off the screen like the program
+                    cmd += ["--corpus", f"FILL.COM={fills[who]}"]
+                if who == "ours" and not os.environ.get("CORPUS_SELF"):
                     cmd[4:4] = ["--subject", os.path.join(T, "ours")]
                 with open(os.path.join(T, f"p{n}_{key}_{who}.log"), "w") as log:
-                    rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=1800).returncode
+                    try:
+                        rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=300).returncode
+                    except subprocess.TimeoutExpired:     # the session itself hung: not judged, the sweep goes on
+                        rc = "timeout"
                 if rc or not os.path.exists(ans[who]):
                     print(f"   {key}: the {who} session failed (rc {rc})")
+                    tally["not judged"].append(f"{n}:{pid}:{key}")
                     break
             else:
                 c = subprocess.run([sys.executable, os.path.join(REPO, "tools", "compare_recorded.py"), "--wording",
@@ -146,6 +182,7 @@ def main():
                                    capture_output=True, text=True)
                 head, rows = verdict(c.stdout + c.stderr)
                 print(f"   {head}")
+                tally["AGREE" if head.endswith("AGREE") else "differ"].append(f"{n}:{pid}:{key}")
                 print("      Microsoft's steps showed -- " + "; ".join(shown_kinds(ans["microsoft"], key, None)))
                 if os.environ.get("CORPUS_DETAIL") and rows:       # the calls into $0005 per step, both pairs
                     for who in ("microsoft", "ours"):
@@ -153,6 +190,10 @@ def main():
                         print(f"      calls, {who}: " + " | ".join(f"{i}: {' '.join(c)}" for i, c in enumerate(cl)))
                 for r in rows:
                     print(f"      {r}")
+            sys.stdout.flush()
+    print("\n## summary")
+    for k, v in tally.items():
+        print(f"{k}: {len(v)}" + (" -- " + " ".join(v) if v and k != "AGREE" else ""))
     return 0
 
 
