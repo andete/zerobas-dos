@@ -394,7 +394,8 @@ def own_wording(rt, st, wording):
 
 def cut_short(rt, st):
     """a line with Ctrl-C / Ctrl-S / CTRL+STOP: the two differ in one place only, and there in printed text (how far a
-    listing got before the key took) -- not in line breaks alone, which are no timing"""
+    listing got before the key took) -- not in line breaks alone, which are no timing, but for a ^C printed between a
+    line's CR and its LF (where in the line the break took: both ways round in session_ctrl, command_slim_20261218.out)"""
     p = 0
     while p < min(len(rt), len(st)) and rt[p] == st[p]:
         p += 1
@@ -402,6 +403,8 @@ def cut_short(rt, st):
     while q < min(len(rt), len(st)) - p and rt[-1 - q] == st[-1 - q]:
         q += 1
     mid = rt[p:len(rt) - q] + st[p:len(st) - q]
+    if mid == "{0A}" and (rt[p:] if len(rt) > len(st) else st[p:]).startswith("{0A}^C"):
+        return True                     # the break took between a line's CR and its LF: timing too
     return bool(re.sub(r"\{0D\}|\{0A\}", "", mid))
 
 

@@ -115,11 +115,11 @@ def cut_last(garble):
     return sub, False
 
 
-CTRL = json.load(open(os.path.join(ROOT, "tests", "recorded", "session_ctrl.json")))["machines"]["HB"]
+CTRL = json.load(open(os.path.join(ROOT, "tests", "recorded", "session_ctrl.json")))["machines"]["CF"]
 
 
 def ctrl_c(how):
-    """session_ctrl (VG-8020 + HBD-F1): the first "^C" row, from the step that shows it on -- 'over': printed over the
+    """session_ctrl (CF-3300): the first "^C" row, from the step that shows it on -- 'over': printed over the
     start of the row above (a carriage return before it, no line feed); 'gone': removed"""
     sub = copy.deepcopy(CTRL)
     changed = False
@@ -141,15 +141,16 @@ def ctrl_c(how):
 
 
 def later_ctrl_c():
-    """session_ctrl (HBD-F1): Ctrl-C taking one DIR row later -- an extra listing row before the "^C" row"""
+    """session_ctrl (CF-3300): Ctrl-C taking one TYPE row later -- an extra LONG.TXT row before the "^C" row"""
     sub = copy.deepcopy(CTRL)
     changed = False
     for st in sub["steps"]:
         rows = st["screen"]
         k = next((j for j, r in enumerate(rows) if r.strip() == "^C"), None)
-        if k is None or k == 0 or not re.match(r"\s*[A-Z0-9]+ +[A-Z0-9]* +\d+ ", rows[k - 1]):
+        m = re.match(r"\s*LINE (\d{4}) OF THE LONG FILE$", rows[k - 1]) if k else None
+        if m is None:
             continue
-        rows.insert(k, "  ZZZ      BAS     100  1-01-84 12:00a")
+        rows.insert(k, "  LINE %04d OF THE LONG FILE" % (int(m.group(1)) + 1))
         del rows[0]
         changed = True
     return sub, changed
@@ -171,7 +172,7 @@ def snapshot_late():
 
 
 def ctrl_prompt_drive():
-    """session_ctrl (HBD-F1): the prompt after the Ctrl-C shows drive B, not A -- a non-listing item in a group that
+    """session_ctrl (CF-3300): the prompt after the Ctrl-C shows drive B, not A -- a non-listing item in a group that
     types a control key"""
     sub = copy.deepcopy(CTRL)
     changed = False
@@ -310,7 +311,7 @@ def case_cases():
     yield "D9 a screen's last row replaced by text the next screen does not continue (session_reload)", cut_last(True), None, False, RELOAD
     yield "A9 Ctrl-C's ^C printed over the start of the row above (session_ctrl)", ctrl_c("over"), None, True, CTRL
     yield "D10 Ctrl-C's ^C missing (session_ctrl)", ctrl_c("gone"), None, False, CTRL
-    yield "A10 Ctrl-C taking one DIR row later (session_ctrl)", later_ctrl_c(), None, True, CTRL
+    yield "A10 Ctrl-C taking one TYPE row later (session_ctrl)", later_ctrl_c(), None, True, CTRL
     yield "A11 every snapshot step caught later, showing the next marker step's screen (cmd_copy)", snapshot_late(), None, True
     yield "D11 the prompt after Ctrl-C on drive B (session_ctrl)", ctrl_prompt_drive(), None, False, CTRL
     yield "A12 more dots before Ctrl-C took (PROGENV 7's output, cmd_progenv)", progenv_rows(
@@ -334,7 +335,8 @@ def case_cases():
     yield "D20 the cursor not turned off before a command (no ESC x5)", stream_sub(REF, 1, "{1B}x5{0D}", ""), None, False
     yield "D21 a message ending in CR LF of its own (two line breaks)", stream_sub(REF, 9, "File not found{0D}{0A}", "File not found{0D}{0A}{0D}{0A}"), None, False
     yield "A19 COMMAND.COM's own row in DIR's stream (the file under test)", stream_sub(REF, 17, "COMMAND  COM    6528 02-10-16", "COMMAND  COM    6600"), None, True
-    yield "A20 a file shown one line shorter before Ctrl-C took (timing, session_ctrl)", stream_sub(SCTRL, 12, "LINE 0004 OF THE LONG FILE{0D}{0A}", ""), None, True, SCTRL
+    yield "A20 a file shown one line shorter before Ctrl-C took (timing, session_ctrl)", stream_sub(SCTRL, 9, "LINE 0004 OF THE LONG FILE{0D}{0A}", ""), None, True, SCTRL
+    yield "A23 Ctrl-C's ^C between a line's CR and its LF (timing, session_ctrl)", stream_sub(SCTRL, 9, "FILE{0D}{0A}^C", "FILE{0D}^C"), None, True, SCTRL
     yield "D22 an extra line break in a line with Ctrl-C (no timing)", stream_sub(DIRREC, 12, "^C{0D}{0A}A>", "^C{0D}{0A}{0D}{0A}A>"), None, False, DIRREC
     yield "D23 DIR's time for a file whose stamps are the same on both disks (NMS 8250, cmd_copy)", stream_sub(COPYM2, 17, "10:00a", "10:02a"), None, False, COPYM2
     yield "A21 COPY's stale Write error not said, no FOPEN (cmd_drive: accepted, COPY.md)", no_stale(), None, True, DRIVE

@@ -1,0 +1,64 @@
+Result: session_ctrl made race-free after the COMMAND.COM shrink (757dbf8) turned CI red: on C-BIOS the Ctrl-S after DIR's W:0.5 found DIR one row slower than before (the same calls; disk timing from COMMAND.COM's new size) and paused it, where Microsoft's DIR had already ended and the x went to the command line. Now the Ctrl-S lands in TYPE's output (after U:LONG FILE), a first S: lets the boot screen settle, DIR's Ctrl-C after W:0.5 is dropped (DIR may end first; TYPE's Ctrl-C covers a break in output), and compare_recorded.py's cut_short takes a ^C between a line's CR and its LF as timing (it fell both ways round in the first try below). Recorded again with Microsoft's pair on the CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255 and C-BIOS, verified; ours agrees in M1, M2 and M3 (C-BIOS).
+
+#### first try (the Ctrl-S moved only)
+## record
+session_ctrl (14 s, rc 0): recorded into tests/recorded/session_ctrl.json;recorded into tests/recorded/session_ctrl.json;recorded into tests/recorded/session_ctrl.json;recorded into tests/recorded/session_ctrl.json;
+## verify
+session_ctrl (14 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+## record_cb
+session_ctrl (2 s, rc 0): recorded into tests/recorded_cb/session_ctrl.json;
+## verify_cb
+session_ctrl (3 s, rc 0): verify CB: AGREE;
+## M1
+######## session_ctrl
+CF: 1 difference(s); accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 1 'U:LONG FILE': reference ('BANNER_DOS', (('v', '1.03'),)) / subject ('DATE_CURRENT', (('date', (1984, 1, 1)), ('dow', 'Sun')))
+HB: 2 difference(s); accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 1 'U:LONG FILE': reference ('BANNER_DOS', (('v', '1.03'),)) / subject ('BANNER_COMMAND', (('v', '1.08'),))
+   stream      step 12 'K:\\x03': line 4: reference 'LINE 0004 OF THE LONG FILE{0D}{0A}^C{0D}{0A}A>' / subject 'LINE 0004 OF THE LONG FILE^C{0D}{0A}A>'
+M2: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 1 'U:LONG FILE': reference ('BANNER_COMMAND', (('v', '1.08'),)) / subject (nothing)
+M5: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 1 'U:LONG FILE': reference ('BANNER_COMMAND', (('v', '1.08'),)) / subject (nothing)
+## M2
+######## session_ctrl
+CF: 1 difference(s)
+   stream      step 12 'K:\\x03': line 3: reference 'LINE 0003 OF THE LONG FILE{0D}{0A}^C{0D}{0A}A>' / subject 'LINE 0003 OF THE LONG FILE{0D}^C{0D}{0A}A>'
+HB: 1 difference(s)
+   information step 1 'U:LONG FILE': reference ('BANNER_DOS', (('v', '1.03'),)) / subject ('DATE_CURRENT', (('date', (1984, 1, 1)), ('dow', 'Sun')))
+M2: 2 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test
+   information step 1 'U:LONG FILE': reference ('BANNER_COMMAND', (('v', '1.08'),)) / subject ('PROMPT', 'A')
+   stream      step 12 'K:\\x03': line 9: reference 'LINE 0009 OF THE LONG FILE{0D}^C{0D}{0A}A>' / subject 'LINE 0009 OF THE LONG FILE{0D}{0A}^C{0D}{0A}A>'
+M5: 1 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 1 'U:LONG FILE': reference ('BANNER_COMMAND', (('v', '1.08'),)) / subject ('PROMPT', 'A')
+## M3 CB
+######## session_ctrl
+CB: 3 difference(s); accepted 1 x a file under test in a listing; accepted 1 x own wording; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+   information step 1 'U:LONG FILE': reference ('BANNER_DOS', (('v', '1.03'),)) / subject ('BANNER_COMMAND', (('v', '1.08'),))
+   information step 9 'P:': reference ('BREAK', ()) / subject ('DIR_COUNT', (('n', '3'),))
+   information step 11 'U:LONG FILE': reference ('PROMPT', 'A') / subject (nothing)
+
+#### second try (as committed)
+## record
+session_ctrl (14 s, rc 0): recorded into tests/recorded/session_ctrl.json;recorded into tests/recorded/session_ctrl.json;recorded into tests/recorded/session_ctrl.json;recorded into tests/recorded/session_ctrl.json;
+## verify
+session_ctrl (14 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+## record_cb
+session_ctrl (2 s, rc 0): recorded into tests/recorded_cb/session_ctrl.json;
+## verify_cb
+session_ctrl (1 s, rc 0): verify CB: AGREE;
+## M1
+######## session_ctrl
+CF: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+## M2
+######## session_ctrl
+CF: AGREE; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE
+M5: AGREE
+## M3 CB
+######## session_ctrl
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
