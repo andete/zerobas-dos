@@ -105,3 +105,8 @@
       references now agrees on cmd_batch and cmd_open_files too -- two of this morning's findings gone. Left: zerobas's
       D-WPABORT2, D-FMTKEYS, D-BUFINTEMPLATE, CONST's B / H, and the base-disk differences
       ([zb_3b1140630_20261218.out](../../scratchpad/zb_3b1140630_20261218.out)).
+      ➕ 2026-12-18, **cmd_attrs** (new: the FCB functions on hidden, system and read-only files, and the free clusters
+      around FMAKE / COPY over a file -- zerobas's suggested rows; [cmd_attrs_20261218.out](../../scratchpad/cmd_attrs_20261218.out)):
+      ours agrees on the four references and on C-BIOS 0.34, so it joins CI. Microsoft's pair on C-BIOS 0.34 shows
+      zerobas's D-FCBHIDDEN and D-FMAKEFREE (the hidden file opened and renamed with drive byte 0; no cluster back after
+      FMAKE over a file); on 3b1140630 it agrees with the references.

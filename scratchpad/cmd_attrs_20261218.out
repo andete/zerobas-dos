@@ -1,0 +1,1901 @@
+Result: cmd_attrs (new, 2026-12-18; zerobas's D-FCBHIDDEN / D-FMAKEFREE notes; Joost: "Write the script"): the FCB functions and COMMAND.COM on hidden (02h), system (04h) and read-only (01h) files of ours, and the free clusters around FMAKE / COPY over an existing file, by our program FCBT.COM (fcbt.asm, attrs.sh). Microsoft's pair gives the same on the CF-3300, the VG-8020 + HBD-F1, the NMS 8250 and 8255 (recorded, verified): with drive byte 0 a hidden or system file is passed by -- FOPEN, FREN, FDEL FFh, FMAKE a second entry beside it, COMMAND.COM's COPY / REN / TYPE the same -- and with 80h / 81h FOPEN opens it and FDEL deletes it; read-only stops no write, rename or delete, and FMAKE / COPY over it leave attribute 00h; FMAKE over a 4001-byte file gives its 4 clusters back, COPY onto one 4 back and 1 used; SFIRST's DMA has the attribute at +13 (as program-environment.md). Ours agrees: our MSXDOS.SYS (M1), our COMMAND.COM (M2) and both on the four references, both on C-BIOS 0.34 (CB). Microsoft's pair on zerobas's ROM against the references: C-BIOS 0.34's recording finds, opens and renames the hidden file with drive byte 0, cannot delete it with 80h after that, and gives no cluster back after FMAKE (one fewer after the COPY) -- zerobas's D-FCBHIDDEN and D-FMAKEFREE; on zerobas 3b1140630 only FCBT F's absolute counts differ (C-BIOS's boot disk has more room), the changes across FMAKE and COPY the references' (the table at the end).
+
+#### bash probes/dos/runs/attrs.sh     (Microsoft's pair on the four references: the step screens)
+===== CF
+-- step 0: 'T:FCBT S'  (t=24.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>.
+-- step 1: 'T:FCBT O'  (t=33.5 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>.
+-- step 2: 'T:FCBT F'  (t=37.3 s)
+   |  Enter new date:
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>.
+-- step 3: 'T:FCBT B'  (t=43.0 s)
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>.
+-- step 4: 'T:FCBT F'  (t=46.8 s)
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>.
+-- step 5: 'T:COPY T1.ATR BIG2.ATR'  (t=56.8 s)
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>.
+-- step 6: 'T:FCBT F'  (t=60.5 s)
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>.
+-- step 7: 'T:FCBT W'  (t=66.3 s)
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>.
+-- step 8: 'T:FCBT R'  (t=73.0 s)
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>.
+-- step 9: 'T:FCBT D'  (t=79.5 s)
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>.
+-- step 10: 'T:FCBT M'  (t=84.5 s)
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>.
+-- step 11: 'T:FCBT K'  (t=90.0 s)
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>.
+-- step 12: 'T:COPY T1.ATR RO3.ATR'  (t=99.8 s)
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>.
+-- step 13: 'T:COPY T1.ATR SYS.ATR'  (t=108.8 s)
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>.
+-- step 14: 'T:FCBT S'  (t=114.8 s)
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>.
+-- step 15: 'T:REN HID.ATR HY.ATR'  (t=119.8 s)
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>.
+-- step 16: 'T:TYPE HID.ATR'  (t=122.5 s)
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>.
+-- step 17: 'T:DEL SYS.ATR'  (t=127.0 s)
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>.
+-- step 18: 'T:FCBT S'  (t=133.0 s)
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>.
+-- step 19: 'T:FCBT X'  (t=139.3 s)
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>FCBT X
+   |  X:00
+   |  A>.
+-- step 20: 'T:FCBT S'  (t=145.0 s)
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>.
+-- step 21: 'T:DIR *.ATR'  (t=148.3 s)
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>DIR *.ATR
+   |  T1       ATR       8
+   |  HY       ATR       0 84-01-01
+   |  RO2      ATR       0 84-01-01
+   |  RO3      ATR       8
+   |  BIG      ATR       0 84-01-01
+   |  BIG2     ATR       8
+   |         6 files
+   |    370688 bytes free
+   |  A>.
+-- step 21: 'T:DIR *.ATR'  (t=149.0 s)
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>DIR *.ATR
+   |  T1       ATR       8
+   |  HY       ATR       0 84-01-01
+   |  RO2      ATR       0 84-01-01
+   |  RO3      ATR       8
+   |  BIG      ATR       0 84-01-01
+   |  BIG2     ATR       8
+   |         6 files
+   |    370688 bytes free
+   |  A>.
+===== HB
+-- step 0: 'T:FCBT S'  (t=22.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>.
+-- step 1: 'T:FCBT O'  (t=31.0 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>.
+-- step 2: 'T:FCBT F'  (t=33.8 s)
+   |  Enter new date:
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>.
+-- step 3: 'T:FCBT B'  (t=37.3 s)
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>.
+-- step 4: 'T:FCBT F'  (t=40.0 s)
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>.
+-- step 5: 'T:COPY T1.ATR BIG2.ATR'  (t=45.5 s)
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>.
+-- step 6: 'T:FCBT F'  (t=48.5 s)
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>.
+-- step 7: 'T:FCBT W'  (t=52.3 s)
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>.
+-- step 8: 'T:FCBT R'  (t=58.0 s)
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>.
+-- step 9: 'T:FCBT D'  (t=62.5 s)
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>.
+-- step 10: 'T:FCBT M'  (t=66.5 s)
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>.
+-- step 11: 'T:FCBT K'  (t=70.3 s)
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>.
+-- step 12: 'T:COPY T1.ATR RO3.ATR'  (t=76.3 s)
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>.
+-- step 13: 'T:COPY T1.ATR SYS.ATR'  (t=82.3 s)
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>.
+-- step 14: 'T:FCBT S'  (t=87.5 s)
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>.
+-- step 15: 'T:REN HID.ATR HY.ATR'  (t=91.5 s)
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>.
+-- step 16: 'T:TYPE HID.ATR'  (t=94.0 s)
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>.
+-- step 17: 'T:DEL SYS.ATR'  (t=97.0 s)
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>.
+-- step 18: 'T:FCBT S'  (t=102.0 s)
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>.
+-- step 19: 'T:FCBT X'  (t=106.0 s)
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>FCBT X
+   |  X:00
+   |  A>.
+-- step 20: 'T:FCBT S'  (t=111.0 s)
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>.
+-- step 21: 'T:DIR *.ATR'  (t=113.8 s)
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>DIR *.ATR
+   |  T1       ATR       8
+   |  HY       ATR       0  1-01-84
+   |  RO2      ATR       0  1-01-84
+   |  RO3      ATR       8
+   |  BIG      ATR       0  1-01-84
+   |  BIG2     ATR       8
+   |         6 files   370688 bytes free
+   |  A>.
+-- step 21: 'T:DIR *.ATR'  (t=114.5 s)
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>DIR *.ATR
+   |  T1       ATR       8
+   |  HY       ATR       0  1-01-84
+   |  RO2      ATR       0  1-01-84
+   |  RO3      ATR       8
+   |  BIG      ATR       0  1-01-84
+   |  BIG2     ATR       8
+   |         6 files   370688 bytes free
+   |  A>.
+===== M2
+-- step 0: 'T:FCBT S'  (t=23.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>.
+-- step 1: 'T:FCBT O'  (t=32.0 s)
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>.
+-- step 2: 'T:FCBT F'  (t=35.5 s)
+   |  A>
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>.
+-- step 3: 'T:FCBT B'  (t=39.8 s)
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>.
+-- step 4: 'T:FCBT F'  (t=43.5 s)
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>.
+-- step 5: 'T:COPY T1.ATR BIG2.ATR'  (t=50.0 s)
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>.
+-- step 6: 'T:FCBT F'  (t=53.5 s)
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>.
+-- step 7: 'T:FCBT W'  (t=58.0 s)
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>.
+-- step 8: 'T:FCBT R'  (t=64.0 s)
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>.
+-- step 9: 'T:FCBT D'  (t=69.5 s)
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>.
+-- step 10: 'T:FCBT M'  (t=73.8 s)
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>.
+-- step 11: 'T:FCBT K'  (t=78.3 s)
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>.
+-- step 12: 'T:COPY T1.ATR RO3.ATR'  (t=85.0 s)
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>.
+-- step 13: 'T:COPY T1.ATR SYS.ATR'  (t=91.5 s)
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>.
+-- step 14: 'T:FCBT S'  (t=97.0 s)
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>.
+-- step 15: 'T:REN HID.ATR HY.ATR'  (t=101.3 s)
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>.
+-- step 16: 'T:TYPE HID.ATR'  (t=104.0 s)
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>.
+-- step 17: 'T:DEL SYS.ATR'  (t=107.3 s)
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>.
+-- step 18: 'T:FCBT S'  (t=112.8 s)
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>.
+-- step 19: 'T:FCBT X'  (t=117.0 s)
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>FCBT X
+   |  X:00
+   |  A>.
+-- step 20: 'T:FCBT S'  (t=122.5 s)
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>.
+-- step 21: 'T:DIR *.ATR'  (t=125.8 s)
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>DIR *.ATR
+   |  T1       ATR       8
+   |  HY       ATR       0 12-01-26 10:01a
+   |  RO2      ATR       0 12-01-26 10:01a
+   |  RO3      ATR       8
+   |  BIG      ATR       0 12-01-26 10:00a
+   |  BIG2     ATR       8
+   |         6 files   370688 bytes free
+   |  A>.
+-- step 21: 'T:DIR *.ATR'  (t=126.5 s)
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>DIR *.ATR
+   |  T1       ATR       8
+   |  HY       ATR       0 12-01-26 10:01a
+   |  RO2      ATR       0 12-01-26 10:01a
+   |  RO3      ATR       8
+   |  BIG      ATR       0 12-01-26 10:00a
+   |  BIG2     ATR       8
+   |         6 files   370688 bytes free
+   |  A>.
+===== M5
+-- step 0: 'T:FCBT S'  (t=23.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>.
+-- step 1: 'T:FCBT O'  (t=32.0 s)
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>.
+-- step 2: 'T:FCBT F'  (t=35.5 s)
+   |  A>
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>.
+-- step 3: 'T:FCBT B'  (t=39.8 s)
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>.
+-- step 4: 'T:FCBT F'  (t=43.5 s)
+   |  SYS     ATR/00 04
+   |  RO      ATR/00 01
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>.
+-- step 5: 'T:COPY T1.ATR BIG2.ATR'  (t=50.0 s)
+   |  RO2     ATR/00 01
+   |  RO3     ATR/00 01
+   |  BIG     ATR/00 20
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>.
+-- step 6: 'T:FCBT F'  (t=53.5 s)
+   |  BIG2    ATR/00 20
+   |  S:08
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>.
+-- step 7: 'T:FCBT W'  (t=58.0 s)
+   |  A>FCBT O
+   |  HID:FF 00 00
+   |  SYS:FF 00 00
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>.
+-- step 8: 'T:FCBT R'  (t=64.0 s)
+   |  RO :00 00 00
+   |  T1 :00 00 00
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>.
+-- step 9: 'T:FCBT D'  (t=69.5 s)
+   |  A>FCBT F
+   |  F:01 6A
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>.
+-- step 10: 'T:FCBT M'  (t=73.8 s)
+   |  A>FCBT B
+   |  B:00 00
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>.
+-- step 11: 'T:FCBT K'  (t=78.3 s)
+   |  A>FCBT F
+   |  F:01 6E
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>.
+-- step 12: 'T:COPY T1.ATR RO3.ATR'  (t=85.0 s)
+   |  A>COPY T1.ATR BIG2.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>.
+-- step 13: 'T:COPY T1.ATR SYS.ATR'  (t=91.5 s)
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT W
+   |  W:00 00 00
+   |  A>FCBT R
+   |  R:FF 00
+   |  A>FCBT D
+   |  D:FF 00
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>.
+-- step 14: 'T:FCBT S'  (t=97.0 s)
+   |  A>FCBT M
+   |  M:00 00
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>.
+-- step 15: 'T:REN HID.ATR HY.ATR'  (t=101.3 s)
+   |  A>FCBT K
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>.
+-- step 16: 'T:TYPE HID.ATR'  (t=104.0 s)
+   |  K:00 00
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>.
+-- step 17: 'T:DEL SYS.ATR'  (t=107.3 s)
+   |  A>COPY T1.ATR RO3.ATR
+   |         1 file copied
+   |  A>COPY T1.ATR SYS.ATR
+   |         1 file copied
+   |  A>FCBT S
+   |  S:07
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HID     ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>.
+-- step 18: 'T:FCBT S'  (t=112.8 s)
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  SYS     ATR/00 00
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>.
+-- step 19: 'T:FCBT X'  (t=117.0 s)
+   |  S:09
+   |  A>REN HID.ATR HY.ATR
+   |  A>TYPE HID.ATR
+   |  File not found
+   |  A>DEL SYS.ATR
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>FCBT X
+   |  X:00
+   |  A>.
+-- step 20: 'T:FCBT S'  (t=122.5 s)
+   |  HID     ATR/00 02
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:08
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>.
+-- step 21: 'T:DIR *.ATR'  (t=125.8 s)
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>DIR *.ATR
+   |  T1       ATR       8
+   |  HY       ATR       0 12-01-26 10:01a
+   |  RO2      ATR       0 12-01-26 10:01a
+   |  RO3      ATR       8
+   |  BIG      ATR       0 12-01-26 10:00a
+   |  BIG2     ATR       8
+   |         6 files   370688 bytes free
+   |  A>.
+-- step 21: 'T:DIR *.ATR'  (t=126.5 s)
+   |  A>FCBT X
+   |  X:00
+   |  A>FCBT S
+   |  S:06
+   |  T1      ATR/00 20
+   |  SYS     ATR/00 04
+   |  HY      ATR/00 00
+   |  RO2     ATR/00 00
+   |  RO3     ATR/00 00
+   |  BIG     ATR/00 00
+   |  BIG2    ATR/00 00
+   |  S:07
+   |  A>DIR *.ATR
+   |  T1       ATR       8
+   |  HY       ATR       0 12-01-26 10:01a
+   |  RO2      ATR       0 12-01-26 10:01a
+   |  RO3      ATR       8
+   |  BIG      ATR       0 12-01-26 10:00a
+   |  BIG2     ATR       8
+   |         6 files   370688 bytes free
+   |  A>.
+
+#### SUBJECT_FILES="MSXDOS.SYS" subject.sh cmd_attrs
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+#### SUBJECT_FILES="COMMAND.COM" subject.sh cmd_attrs
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+#### SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" subject.sh cmd_attrs
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+#### SUBJECT_CB=1 subject.sh cmd_attrs
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+#### cb_vs_ref.py cmd_attrs (Microsoft's pair on C-BIOS 0.34, tests/recorded_cb)
+######## cmd_attrs: closest CF: 12 difference(s)
+   step 0 'T:FCBT S': reference ('own-program-output', 'S:06') / C-BIOS ('own-program-output', 'S:08')
+   step 1 'T:FCBT O': reference ('own-program-output', 'HID:FF 00 00') / C-BIOS ('own-program-output', 'HID:00 00 00')
+   step 2 'T:FCBT F': reference ('own-program-output', 'F:01 6A') / C-BIOS ('own-program-output', 'F:02 BA')
+   step 4 'T:FCBT F': reference ('own-program-output', 'F:01 6E') / C-BIOS ('own-program-output', 'F:02 BA')
+   step 6 'T:FCBT F': reference ('own-program-output', 'F:01 71') / C-BIOS ('own-program-output', 'F:02 B9')
+   step 8 'T:FCBT R': reference ('own-program-output', 'R:FF 00') / C-BIOS ('own-program-output', 'R:00 00')
+   step 14 'T:FCBT S': reference ('own-program-output', 'S:07') / C-BIOS ('own-program-output', 'S:08')
+   step 18 'T:FCBT S': reference ('own-program-output', 'S:06') / C-BIOS ('own-program-output', 'S:07')
+   step 19 'T:FCBT X': reference ('own-program-output', 'X:00') / C-BIOS ('own-program-output', 'X:FF')
+   step 20 'T:FCBT S': reference ('own-program-output', 'S:06') / C-BIOS ('own-program-output', 'S:07')
+   disk HX.ATR: reference None / C-BIOS (4, 2, '7223ec707084')
+   disk SYS.ATR: reference (4, 4, 'df9db9974733') / C-BIOS None
+#### ZB_REV=3b1140630 m3_zbfix.sh cmd_attrs
+######## cmd_attrs
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+#### cb_vs_ref.py --cb <Microsoft's answer on ZBDOS_3b1140630> cmd_attrs
+######## cmd_attrs: closest CF: 3 difference(s)
+   step 2 'T:FCBT F': reference ('own-program-output', 'F:01 6A') / C-BIOS ('own-program-output', 'F:02 BA')
+   step 4 'T:FCBT F': reference ('own-program-output', 'F:01 6E') / C-BIOS ('own-program-output', 'F:02 BE')
+   step 6 'T:FCBT F': reference ('own-program-output', 'F:01 71') / C-BIOS ('own-program-output', 'F:02 C1')
+
+#### FCBT F per answer (free clusters plus MSXDOS.SYS's and COMMAND.COM's): before, after FMAKE over BIG.ATR, after COPY onto BIG2.ATR
+CF (reference)                   016A 016E 0171   FMAKE: +4   COPY: +3
+HB (reference)                   016A 016E 0171   FMAKE: +4   COPY: +3
+M2 (reference)                   016A 016E 0171   FMAKE: +4   COPY: +3
+M5 (reference)                   016A 016E 0171   FMAKE: +4   COPY: +3
+C-BIOS 0.34 (tests/recorded_cb)  02BA 02BA 02B9   FMAKE: +0   COPY: -1
+zerobas 3b1140630                02BA 02BE 02C1   FMAKE: +4   COPY: +3

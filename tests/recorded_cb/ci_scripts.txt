@@ -1,7 +1,8 @@
 # The recorded C-BIOS answers CI replays (ci.yml, replay): the scripts on which our two files agree there (m3_cbios_judge_20261216.out;
 # cmd_open_misc since the date answer's fix, date_regress_20261217.out; cmd_drive since the comparator accepts
 # COPY's stale Write error, copy_accept_20261217.out; cmd_more and session_ctrl since TYPE reads a whole buffer,
-# type_regress_20261217.out).
+# type_regress_20261217.out;
+# cmd_attrs since it was written, cmd_attrs_20261218.out.)
 # The others are D-M3CBIOS's.
 cmd_batch
 cmd_copy2
@@ -20,3 +21,4 @@ cmd_open_misc
 cmd_type
 session_ctrl
 session_reload
+cmd_attrs

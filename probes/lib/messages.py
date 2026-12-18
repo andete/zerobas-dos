@@ -86,7 +86,9 @@ NON_MESSAGES = [
     ("own-file-content", r"(?:HELLO|WORLD|SECOND|ONE|TWO|ON DRIVE B|AB|LINE \d{4} OF THE LONG FIL?E?|A {7}BCE|"
                          r"12345678 {8}9|HI THERE|R|ABC)"),           # our F: files' text, text typed into COPY CON
     ("own-program-output", r"(?:0005|F37D) [0-9A-F]{2} [0-9A-F]{2} [0-9A-F]{4} [0-9A-F]{4} [0-9A-F]{4}|R=[0-9A-F]{0,2}|"
-                           r"[WETXS]|XXSS|T|\.+|PROGENV n"),          # PROGENV, TINY, our markers, CONOUT's dots
+                           r"[WETXS]|XXSS|T|\.+|PROGENV n|"
+                           r"[A-Z0-9 ]{1,3}:[0-9A-F]{2}(?: [0-9A-F]{2})*|[A-Z0-9]{1,8} +ATR/[0-9A-F]{2} [0-9A-F]{2}"),
+                                                    # PROGENV, TINY, our markers, CONOUT's dots; FCBT (cmd_attrs)
     ("basic-screen", r"MSX BASIC version \d+\.\d+|Copyright 198[36] by Microsoft|\d+ Bytes free|Disk BASIC version "
                      r"\d+\.\d+|Ok|color +auto +goto +list +run|Syntax error|PRINT .*|CALL SYSTEM|BASIC .*|"
                      r"DE7[789]|\d{5}|\S{1,8} *\.\S{0,3}(?: \S{1,8} *\.\S{0,3})?"),   # BASIC's start, our lines, FILES
