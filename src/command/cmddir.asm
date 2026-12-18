@@ -27,15 +27,8 @@ dsw2:   ld a,(dflags)
         or c
         ld (dflags),a
         jr dsw1
-dsw3:   ld hl,FCB1              ; the search FCB: the first parameter, a blank name or extension all '?'
-        ld de,dirfcb
-        ld bc,12
-        ldir
-        ld b,25
-        xor a
-dfc1:   ld (de),a
-        inc de
-        djnz dfc1
+dsw3:   ld de,dirfcb+12         ; the search FCB: the first parameter (dirfcb is FCB1: its first 12 bytes stay), the
+        call fcbz               ; rest 0, a blank name or extension all '?'
         ld hl,dirfcb+1
         ld b,8
         call dqm
@@ -48,17 +41,11 @@ dfc1:   ld (de),a
         dec a                   ; the search with bit 7 of the drive byte set, as Microsoft's DIR: every entry, the
         or 80h                  ; volume label, hidden and system files too (m2_volfcb); they are not shown (below)
         ld (dirfcb),a
-        ld de,dta
-        ld c,F_SETDTA
-        call BDOS
         ld hl,0
         ld (dcount),hl
-        xor a
-        ld (drows),a
-        ld (dcol),a
-        ld de,dirfcb
+        ld (drows),hl           ; drows and dcol
         ld c,F_SFIRST
-dl1:    call BDOS
+dl1:    call dsearch            ; the DMA set before every search, as Microsoft's (its calls: cmd_copy's DIR)
         inc a
         jr z,dl3
         ld a,(dta+13)           ; the attribute (the search's DMA +13: m2_sfattr)
@@ -72,31 +59,16 @@ dl2:    ld hl,dirfcb+1          ; SNEXT only for a name with wildcards (its call
         call haswild
         or a
         jr z,dl3
-        ld de,dta               ; the DMA set again before every SNEXT, as Microsoft's (its calls: cmd_copy's DIR)
-        ld c,F_SETDTA
-        call BDOS
-        ld de,dirfcb
         ld c,F_SNEXT
         jr dl1
 dl3:    ld hl,(dcount)
         ld a,h
         or l
-        jr nz,dl4
-        ld de,t_nofile
-        jp prs
-dl4:    ld a,(dcol)             ; DIR /W: an unfinished row
+        jp z,nofile
+        ld a,(dcol)             ; DIR /W: an unfinished row
         or a
-        call nz,newl
-        ld b,8                  ; "N file(s)" ...
-        call dec16
-        ld de,t_file
-        call prs
-        ld hl,(dcount)
-        dec hl
-        ld a,h
-        or l
-        ld a,'s'
-        call nz,pch
+        call nz,newl            ; (HL kept)
+        call pfiles             ; "N file(s)" ...
         ld a,(dirfcb)           ; ... and the free bytes: free clusters x sectors a cluster x sector size (ALLOC,
                                 ; 1Bh: A sectors a cluster, BC the sector size, HL free clusters -- MSX2 TH ch.3)
         and 7Fh                 ; (the drive, without the search's bit 7)
@@ -135,11 +107,7 @@ dqm1:   ld (hl),'?'
 
 ; dentry: one file, from the DMA
 dentry: ld hl,dta+1
-        ld b,8
-        call pstrn
-        call pspace
-        ld b,3
-        call pstrn
+        call pname
         ld a,(dflags)
         and 1
         jr nz,dwide
@@ -172,15 +140,14 @@ dentry: ld hl,dta+1
         jr z,de1
         call pspace
         call pdirtime
-de1:    call newl
-        jr drow
+        jr de1
 dwide:  ld a,(dcol)             ; DIR /W: two to a row
         xor 1
         ld (dcol),a
-        jr z,dw1
+        jr z,de1
         ld de,t_4sp
         jp prs
-dw1:    call newl
+de1:    call newl
         ; fall into drow
 
 ; drow: a row ended; DIR /P stops when the screen is full
@@ -194,10 +161,7 @@ drow:   ld a,(dflags)
         cp (hl)
         ret nz
         ld (hl),0
-        ld de,t_strike
-        call prs
-        ld c,F_CONIN
-        call BDOS
+        call pause
         jp crlf
 
 t_file: db " file$"

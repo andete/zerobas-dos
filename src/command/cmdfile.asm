@@ -52,11 +52,8 @@ opensrc:
         call BDOS
         inc a
         ret z
-        ld hl,1
-        ld (srcfcb+14),hl       ; the record size: 1
-        dec l
-        ld (srcfcb+33),hl       ; the random record: 0
-        ld (srcfcb+35),hl
+        ld hl,srcfcb            ; the record size 1, the random record 0
+        call fcbrec
         inc a                   ; NZ
         ret
 
@@ -64,7 +61,7 @@ opensrc:
 fcbcopy:
         ld bc,12
         ldir
-        ld b,25
+fcbz:   ld b,25                 ; fcbz: the 25 bytes from DE 0 (A = B = 0)
         xor a
 fcc1:   ld (de),a
         inc de

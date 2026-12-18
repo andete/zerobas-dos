@@ -11,8 +11,7 @@
 
         org CBASE
 
-c_warm: jr warm                 ; (MSXDOS.SYS enters the registered start by a jump, SP = $DC00)
-
+c_warm:                         ; (MSXDOS.SYS enters the registered start by a jump, SP = $DC00)
 warm:   ld sp,STKTOP
 
 ; ---- the prompt (shell.md "Around a command line") ----------------------------------------------------------
@@ -62,8 +61,7 @@ bufinn: ld hl,linebuf           ; A characters at most
 
 ; ---- one command line --------------------------------------------------------------------------------------------
 docmd:  ld hl,linebuf+2
-        call skipsp
-        ld a,(hl)
+        call skipsp             ; (A = the character at HL)
         cp ' '
         jr c,prompt2            ; an empty line, or a name that starts with a control character (m3_ctlname): the
                                 ; prompt again, no new row
@@ -151,18 +149,15 @@ chdrive:
         jp c,badcmd
         ld e,a
         call drvok
-        jr z,baddrv
+        jr c,baddrv
         ld c,F_SELDSK
         jp BDOS
 
 ; drvok: drive E (0 = A) there -- below the number the prompt's SELDSK FFh answered (2 on the one- and two-drive
-; machines: m2_seldsk_20261215.out)? NZ if it is; E kept
+; machines: m2_seldsk_20261215.out)? Carry if it is not; E, HL kept
 drvok:  ld a,(ndrv)
         dec a
         cp e                    ; carry: ndrv - 1 < E, not there
-        sbc a,a                 ; FFh not there, 0 there
-        cpl
-        or a
         ret
 
 baddrv: ld de,t_baddrv
@@ -178,12 +173,11 @@ extern: ld hl,(cmdpos)          ; the name (and its drive) into an FCB of ours, 
         ld a,(cmdfcb+1)
         cp ' '
         jp z,badcmd
-        ld a,'?'                ; as Microsoft's calls it (shell.md, m2_slice4): SETDTA, SFIRST of NAME.??? -- the
-        ld (cmdfcb+9),a         ; first entry in the directory that is a .COM or a .BAT wins, others are passed
-        ld (cmdfcb+10),a        ; with SNEXT (none: Bad command) -- FOPEN, the cursor on (ESC y5, CR); a .COM:
-        ld (cmdfcb+11),a        ; SETDTA $0100, one RDBLK of bytes up to us, SETDTA $0080; a .BAT: its first line
-        xor a
-        ld (cmdfcb+12),a
+        ld hl,3F3Fh             ; as Microsoft's calls it (shell.md, m2_slice4): SETDTA, SFIRST of NAME.??? -- the
+        ld (cmdfcb+9),hl        ; first entry in the directory that is a .COM or a .BAT wins, others are passed
+        ld hl,003Fh             ; with SNEXT (none: Bad command) -- FOPEN, the cursor on (ESC y5, CR); a .COM:
+        ld (cmdfcb+11),hl       ; SETDTA $0100, one RDBLK of bytes up to us, SETDTA $0080; a .BAT: its first line
+                                ; (+12, the extent, 0)
         ld de,TPA               ; the search's DMA: $0100, where the program goes ($0080 holds its tail)
         ld c,F_SETDTA
         call BDOS
@@ -192,11 +186,9 @@ ext1:   ld de,cmdfcb
         call BDOS
         inc a
         jp z,badcmd
-        ld hl,TPA+9
         ld de,t_com
         call cmp3
         jr z,ext2
-        ld hl,TPA+9
         ld de,t_bat
         call cmp3
         jr z,ext2
@@ -213,21 +205,17 @@ ext2:   ld hl,TPA+1             ; the entry found
         jr z,badcmd
         ld a,(cmdfcb+9)
         cp 'B'
-        jr nz,ext3
-        call batini             ; a batch file: from its first line on, at the prompt
+        push af
+        call z,batini           ; a batch file: from its first line on, at the prompt
         ld de,t_curon
         call prs
-        jp prompt
-ext3:   ld de,t_curon
-        call prs
+        pop af
+        jp z,prompt
         ld de,TPA
         ld c,F_SETDTA
         call BDOS
-        ld hl,1
-        ld (cmdfcb+14),hl       ; records of one byte, from the first
-        dec hl
-        ld (cmdfcb+33),hl
-        ld (cmdfcb+35),hl
+        ld hl,cmdfcb            ; records of one byte, from the first
+        call fcbrec
         ld hl,CBASE-TPA
         ld de,cmdfcb
         ld c,F_RDBLK
@@ -247,16 +235,15 @@ ext3:   ld de,t_curon
 badcmd: ld de,t_badcmd
         jp prs
 
-; cmp3: Z if the 3 bytes at HL are those at DE
-cmp3:   ld b,3
+; cmp3: Z if the 3 bytes at TPA+9 (the found entry's extension) are those at DE
+cmp3:   ld hl,TPA+9
+        ld b,3
 cmp31:  ld a,(de)
         cp (hl)
         ret nz
         inc hl
         inc de
         djnz cmp31
-        ret
-
 rem:    ret
 
 ; ---- batch files (batch.md; the calls of cmd_batch / cmd_more and m2_slice4) ----------------------------------------
@@ -264,15 +251,8 @@ rem:    ret
 ; %0-%9; the batch flag set (MSXDOS.SYS's Ctrl-C asks "Terminate batch file" while it is)
 batini: ld hl,cmdfcb
         ld de,BFCB
-        ld bc,12
-        ldir
-        ld b,25
-        xor a
-bti1:   ld (de),a
-        inc de
-        djnz bti1
+        call fcbcopy            ; DE = BFCB+37: BARGS, which follows it (command.inc)
         ld hl,(cmdpos)
-        ld de,BARGS
         ld b,127
 bti2:   ld a,(hl)
         ld (de),a

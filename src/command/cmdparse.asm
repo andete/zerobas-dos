@@ -57,8 +57,7 @@ upcase: cp 'a'
         ret
 
 ; settail: $0080 = the length, then the line from tailpos to its CR as typed, then CR
-settail:
-        ld hl,(tailpos)
+settail:                        ; (HL = tailpos: docmd's)
         ld de,TAIL+1
         ld b,0
 stl1:   ld a,(hl)
@@ -81,14 +80,11 @@ stl2:   ld a,b
 ; a '"' as the first parameter leaves both blank (program-environment.md)
 setfcbs:
         ld de,FCB1
-        call fcbclr
-        ld de,FCB2
-        call fcbclr
-        xor a
-        ld (FCB1+32),a
+        call fcbclr             ; DE = FCB1+16: FCB2
+        call fcbclr             ; DE = FCB1+32, A = 0
+        ld (de),a
         ld hl,(tailpos)
-        call skipargs
-        ld a,(hl)
+        call skipargs           ; (A = the character at HL)
         cp '"'
         ret z
         ld de,FCB1
@@ -136,7 +132,6 @@ ska2:   inc hl
 
 ; pfcbx: skip separators, then parse one parameter into the FCB at DE (already cleared); HL past it
 pfcbx:  call skipargs
-        ld a,(hl)
         cp 13
         ret z
         ; fall into pfcb
@@ -159,13 +154,11 @@ pfcb:   push de
         cp 8
         jr nc,pf0
         push de
-        push hl
         ld e,a
-        call drvok
+        call drvok              ; (HL kept)
         ld a,e
-        pop hl
         pop de
-        jr z,pf0
+        jr c,pf0
         inc a                   ; 1 = A:
         jr pf1
 pf0:    ld a,0FFh
@@ -181,15 +174,11 @@ pf2:    push de
         cp '.'
         ret nz
         inc hl
-        push de
         ex de,hl
         ld bc,9
         add hl,bc
         ex de,hl
-        ld b,3
-        call pfield
-        pop de
-        ret
+        ld b,3                  ; on into pfield (DE past the FCB's extension then: every caller sets it again)
 
 ; pfield: up to B characters at HL into DE until a terminator; '*' fills the rest with '?'; characters past the field
 ; are skipped up to the terminator
@@ -199,11 +188,9 @@ pfield: ld a,(hl)
         cp '*'
         jr z,pfd2
         inc hl
-        ld c,a
-        ld a,b
-        or a
+        inc b
+        dec b
         jr z,pfield             ; the field is full: skip
-        ld a,c
         call upcase
         ld (de),a
         inc de

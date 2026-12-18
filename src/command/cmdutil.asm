@@ -3,6 +3,20 @@
 ;
 ; Output and numbers. Included by shell.asm. A BDOS call keeps no register, so these keep theirs where they say.
 
+; pfiles: "N file" and an 's' unless N (HL) is 1, right-aligned in 8 columns (DIR, COPY)
+pfiles: push hl
+        ld b,8
+        call dec16
+        ld de,t_file
+        call prs
+        pop hl
+        dec hl
+        ld a,h
+        or l
+        ret z
+        ld a,'s'
+        ; fall into pch
+
 ; pch: print A (BC, DE, HL kept)
 pch:    push hl
         push de
@@ -39,6 +53,13 @@ crlf:   ld a,13
 pspace: ld a,' '
         jr pch
 
+; pname: the 8 + 3 characters of a name at HL, a space between; HL past them
+pname:  ld b,8
+        call pstrn
+        call pspace
+        ld b,3
+        ; fall into pstrn
+
 ; pstrn: print B characters from HL; HL past them
 pstrn:  ld a,(hl)
         call pch
@@ -71,11 +92,9 @@ dec16:  ld (num32),hl
 dec32:  push bc
         ld de,numbuf
         ld c,0
-dc1:    push de
-        push bc
-        call div10
+dc1:    push bc
+        call div10              ; (DE kept)
         pop bc
-        pop de
         add a,'0'
         ld (de),a
         inc de
@@ -100,6 +119,16 @@ dc4:    dec de
         call pch
         djnz dc4
         ret
+
+; dsearch: SFIRST / SNEXT (C) for dirfcb, the DMA set to dta first, as Microsoft's DIR and COPY (their calls)
+dsearch:
+        push bc
+        ld de,dta
+        ld c,F_SETDTA
+        call BDOS
+        pop bc
+        ld de,dirfcb
+        jp BDOS
 
 ; div10: num32 divided by 10 in place; A = the remainder
 div10:  ld hl,num32+3

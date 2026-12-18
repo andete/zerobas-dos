@@ -101,7 +101,7 @@ cpp5a:  xor a
 cpp6:   ld a,(cpn)
         or a
         jp z,nofile
-        ld a,(cpn)              ; ---- every drive first, the sources' and the target's: one not there and
+                                ; ---- every drive first, the sources' and the target's: one not there and
         ld b,a                  ; nothing is opened, "0 files copied" (cmd_drive)
         ld hl,cpsrc
 cpv1:   push bc
@@ -139,13 +139,8 @@ cpt1:   ld de,cmdfcb            ; ---- the target's pattern
         inc a
         jp z,cpinv
 cpt2:   ld hl,cmdfcb+1          ; no name: all '?' (the source's)
-        ld a,(hl)
-        cp ' '
-        jr nz,cpt3
         ld b,11
-cpt2a:  ld (hl),'?'
-        inc hl
-        djnz cpt2a
+        call dqm
 cpt3:   ld hl,cmdfcb+1
         call haswild
         ld c,a
@@ -217,7 +212,7 @@ cpf2a:  ex de,hl
         call pfcb
         ld a,(dirfcb)
         inc a
-        jp z,cpnf
+        jp z,nofile             ; no such source: nothing made that was not already written
         ld hl,dirfcb
         call isdev
         jr nz,cpf2b
@@ -225,25 +220,17 @@ cpf2a:  ex de,hl
 cpf2b:  ld hl,dirfcb+1
         call haswild
         ld (cpswild),a
-        ld de,dta
-        ld c,F_SETDTA
-        call BDOS
-        ld de,dirfcb
         ld c,F_SFIRST
-        call BDOS
+        call dsearch
         inc a
-        jp z,cpnf
+        jp z,nofile
 cpf3:   ld a,(dirfcb)           ; this match: the search's drive, the name found
         ld (srcfcb),a
         ld hl,dta+1
         ld de,srcfcb+1
         ld bc,11
         ldir
-        ld b,25
-        xor a
-cpf3a:  ld (de),a
-        inc de
-        djnz cpf3a
+        call fcbz
         ld hl,(cpfiles)
         inc hl
         ld (cpfiles),hl
@@ -251,12 +238,8 @@ cpf3a:  ld (de),a
         ld a,(cpswild)          ; the next match: only for a name with wildcards
         or a
         jr z,cpf9
-        ld de,dta
-        ld c,F_SETDTA
-        call BDOS
-        ld de,dirfcb
         ld c,F_SNEXT
-        call BDOS
+        call dsearch
         inc a
         jr nz,cpf3
 cpf9:   ld hl,cpidx
@@ -273,16 +256,7 @@ cpf9:   ld hl,cpidx
 cpf9b:  call cpwrite            ; the targets
 cpcount:
         ld hl,(cpcnt)           ; "N file(s) copied"
-        ld b,8
-        call dec16
-        ld de,t_file
-        call prs
-        ld hl,(cpcnt)
-        dec hl
-        ld a,h
-        or l
-        ld a,'s'
-        call nz,pch
+        call pfiles
         ld de,t_copied
         jp prs
 
@@ -290,8 +264,6 @@ cpinv:  ld hl,0                 ; a drive not there: the message, no line, "0 fi
         ld (cpcnt),hl
         call baddrv
         jr cpcount
-
-cpnf:   jp nofile               ; no such source: nothing made that was not already written
 
 ; cptmd: A = the target's mode
 cptmd:  ld a,(cptmode)
@@ -309,11 +281,7 @@ cpfile: ld a,(cpone)
         or a
         jr z,cpo1
         ld hl,srcfcb+1
-        ld b,8
-        call pstrn
-        call pspace
-        ld b,3
-        call pstrn
+        call pname
         call crlf
 cpo1:   ld hl,(cpcnt)
         inc hl
@@ -422,11 +390,8 @@ cpread1:
         call BDOS
         inc a
         ret z
-        ld hl,0
-        ld (srcfcb+33),hl
-        ld (srcfcb+35),hl
-cpr0:   ld hl,1
-        ld (srcfcb+14),hl
+        ld hl,srcfcb            ; records of one byte, from record 0
+        call fcbrec
 cpr1:   ld de,(cpout)           ; as much as fits
         ld hl,CP_END
         or a
@@ -434,9 +399,9 @@ cpr1:   ld de,(cpout)           ; as much as fits
         jr nz,cpr2
         call cpwrite            ; full: written out, the source opened again at its record
         ld hl,srcfcb
-        call cpreopen
+        call cpreopen           ; (records of one byte again)
         ret z
-        jr cpr0
+        jr cpr1
 cpr2:   push hl
         ld c,F_SETDTA
         call BDOS
@@ -494,11 +459,7 @@ cpreopen:
         inc a
         ret z
         push hl
-        ld de,14
-        add hl,de
-        ld (hl),1
-        inc hl
-        ld (hl),0
+        call fcbrec             ; its random record: from cprr, below
         pop hl
         ld de,33
         add hl,de
@@ -539,10 +500,8 @@ cpw2:   ld (cpwe),de
         or a
         sbc hl,de
         ld (cpwl),hl
-        ld a,(cpwl)             ; nothing to write: not made, not opened again (m2_copycalls: COPY BIG.DAT onto
-        ld e,a                  ; itself reads nothing after its first buffer, and calls nothing more)
-        ld a,(cpwl+1)
-        or e
+        ld a,h                  ; nothing to write: not made, not opened again (m2_copycalls: COPY BIG.DAT onto
+        or l                    ; itself reads nothing after its first buffer, and calls nothing more)
         jp z,cpw8
         ld hl,(cpwh)
         ld de,CP_FLG
@@ -556,18 +515,7 @@ cpw2:   ld (cpwe),de
         inc a
         jr z,cpw8
         ld hl,(cpwh)
-        ld de,14
-        add hl,de
-        ld (hl),1
-        inc hl
-        ld (hl),0
-        ld de,33-15
-        add hl,de
-        xor a
-        ld b,4
-cpw2a:  ld (hl),a
-        inc hl
-        djnz cpw2a
+        call fcbrec
         jr cpw4
 cpw3:   ld hl,(cpwh)            ; made before: opened again, at its record
         call cpreopen
@@ -580,10 +528,8 @@ cpw4:   ld hl,(cpwh)
         call BDOS
         ld hl,(cpwl)
         ld de,(cpwh)
-        ld c,F_WRBLK
-        ld a,h
-        or l
-        call nz,BDOS
+        ld c,F_WRBLK            ; (cpwl is not 0 here)
+        call BDOS
         ld a,(cpkeep)           ; the date kept? at every close, not only the last (COPY BIG2.DAT onto itself, closed
                                 ; after its first buffer only, keeps BIG's: cmd_copy2)
         or a
@@ -593,21 +539,13 @@ cpw4:   ld hl,(cpwh)
         ld a,h
         or l
         jr nz,cpw5
-        ld hl,(srcfcb+20)       ; the one source's date and time
-        ld de,(cpwh)
-        ex de,hl
+        ld hl,(cpwh)            ; the one source's date and time
         ld bc,20
         add hl,bc
-        ld (hl),e
-        inc hl
-        ld (hl),d
-        inc hl
         ex de,hl
-        ld hl,(srcfcb+22)
-        ex de,hl
-        ld (hl),e
-        inc hl
-        ld (hl),d
+        ld hl,srcfcb+20
+        ld c,4
+        ldir
 cpw5:   ld de,(cpwh)
         ld c,F_FCLOSE
         call BDOS
@@ -625,17 +563,30 @@ cpw9:   ld hl,(cphdr)           ; one not ended goes on: its header to the buffe
 cpw9a:  ld (cpout),de
         ret
 
-; haswild: A = 1 if the 11 characters at HL hold a '?', else 0
+; haswild: A not 0 ('?') if the 11 characters at HL hold a '?', else 0
 haswild:
         ld b,11
 hw1:    ld a,(hl)
         inc hl
         cp '?'
-        jr z,hw2
+        ret z
         djnz hw1
         xor a
         ret
-hw2:    ld a,1
+
+; fcbrec: the FCB at HL: records of one byte (+14 = 1, +15 = 0), random record 0 (+33-36); A = B = 0, D = 0
+fcbrec: ld de,14
+        add hl,de
+        ld (hl),1
+        inc hl
+        ld (hl),0
+        ld e,33-15
+        add hl,de
+        xor a
+        ld b,4
+fcr1:   ld (hl),a
+        inc hl
+        djnz fcr1
         ret
 
 ; isdev: Z if the FCB at HL names a device (CON, PRN, LST, AUX, NUL; the extension not looked at)

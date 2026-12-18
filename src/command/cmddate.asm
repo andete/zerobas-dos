@@ -18,8 +18,7 @@ date:   ld hl,ddesc
 time:   ld hl,tdesc
 dtcmd:  call dtcmd0
         ld hl,(tailpos)
-        call skipsp
-        ld a,(hl)
+        call skipsp             ; (A = the character at HL)
         cp 13
         jr nz,dtset
 dtshow: xor a                   ; "Current ... is" and the value
@@ -104,22 +103,17 @@ dshow:  ld de,t_curdate
         ld b,3
         call pstrn
         call pspace
-        ld a,4
-        ld (dyw),a
         ld a,(LINLEN)
         cp 30
-        jp nc,pdfmt
-        ld a,2
+        jr c,dsh1
+        ld a,4
         ld (dyw),a
-        ld hl,(dyear)
+        jp pdfmt
+dsh1:   ld hl,(dyear)           ; two digits: as DIR's (pdirdate)
         ld de,-1900
         add hl,de
         ld a,l
-        cp 100
-        jr c,dsh1
-        sub 100
-dsh1:   ld (dyear),a
-        jp pdfmt
+        jp pdd0
 
 ; tshow: "Current time is" + h:mm:ss.cc and a / p, the hour space-padded (12:00:00.00a at midnight)
 tshow:  ld de,t_curtime
@@ -182,9 +176,7 @@ dpa2:   push bc
         ld a,2
         jr nz,dpa3
         ld a,4
-dpa3:   push de
-        call getnum             ; BC, carry if no digit
-        pop de
+dpa3:   call getnum             ; BC, carry if no digit (DE kept)
         ex de,hl
         ld (hl),c
         inc hl
@@ -265,20 +257,17 @@ nzret:  or 1
 ; tparse: HL the text -> the hours, then ':' the minutes, then ':' the seconds (two digits each), then 'a' or 'p'
 ; (12a is 0, 1p is 13), then the end; anything else -- '.' and hundredths -- does not parse (TIME.md). Then STIME:
 ; Z if it took it (m2_slice4: H the hours, L the minutes, D the seconds, E = 0)
-tparse: ld de,tnums
+tparse: ld de,tnums+2
         xor a
         ld (de),a
-        inc de
+        dec de
         ld (de),a
-        inc de
+        dec de
         ld (de),a
-        ld de,tnums
         ld b,3
 tpa1:   push bc
-        push de
         ld a,2
-        call getnum
-        pop de
+        call getnum             ; (DE kept)
         ld a,c
         ld (de),a
         inc de
@@ -360,23 +349,17 @@ pdirdate:
         ld a,l
         and 31
         ld (dday),a
-        ld a,l                  ; the month: bits 5-8
-        and 0E0h
-        rlca
-        rlca
-        rlca
-        ld c,a
+        ld b,h
+        add hl,hl               ; the month: bits 5-8, after three shifts H's bits 0-3
+        add hl,hl
+        add hl,hl
         ld a,h
-        and 1
-        add a,a
-        add a,a
-        add a,a
-        or c
+        and 0Fh
         ld (dmon),a
-        ld a,h                  ; the year since 1980: bits 9-15
-        srl a
+        ld a,b                  ; the year since 1980: bits 9-15 (the AND cleared the carry)
+        rra
         add a,80
-        cp 100
+pdd0:   cp 100
         jr c,pdd1
         sub 100
 pdd1:   ld (dyear),a
@@ -387,48 +370,38 @@ pdd1:   ld (dyear),a
 ; pdfmt: dday, dmon, dyear (dyw digits) in the machine's order: 0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY; the first
 ; field of formats 1 and 2 space-padded, the others zero-padded (DIR.md, DATE.md)
 pdfmt:  ld a,(DATFMT)
+        ld hl,(dday)            ; L = the day, H = the month (dmon follows dday)
         or a
         jr z,pf_ymd
         dec a
-        jr z,pf_mdy
-        ld a,(dday)             ; 2: DD-MM-YY
+        jr nz,pf_dmy            ; 2: DD-MM-YY
+        ld a,h                  ; 1: MM-DD-YY, the month first
+        ld h,l
+        ld l,a
+pf_dmy: ld a,l
         ld c,' '
-        call pnum2
-        call pdash
-        ld a,(dmon)
-        ld c,'0'
-        call pnum2
-        call pdash
-        jr pyear
-pf_mdy: ld a,(dmon)
-        ld c,' '
-        call pnum2
-        call pdash
-        ld a,(dday)
-        ld c,'0'
-        call pnum2
-        call pdash
+        call p2d
+        ld a,h
+        call p2d0
         jr pyear
 pf_ymd: call pyear
         call pdash
         ld a,(dmon)
-        ld c,'0'
-        call pnum2
-        call pdash
+        call p2d0
         ld a,(dday)
-        ld c,'0'
-        jp pnum2
+        jp p2z
 
 pyear:  ld a,(dyw)
         cp 4
         jr z,py4
         ld a,(dyear)
-        ld c,'0'
-        jp pnum2
+        jp p2z
 py4:    ld hl,(dyear)
         ld b,4
         jp dec16
 
+p2d0:   ld c,'0'                ; A as two digits (the tens C when 0), then '-' (pnum2 and pch keep HL)
+p2d:    call pnum2
 pdash:  ld a,'-'
         jp pch
 
@@ -446,20 +419,12 @@ pdirtime:
         call pch
         pop hl
         push de
-        ld a,h                  ; the minutes: bits 5-10
-        and 7
-        add a,a
-        add a,a
-        add a,a
-        ld c,a
-        ld a,l
-        and 0E0h
-        rlca
-        rlca
-        rlca
-        or c
-        ld c,'0'
-        call pnum2
+        add hl,hl               ; the minutes: bits 5-10, after three shifts H's bits 0-5
+        add hl,hl
+        add hl,hl
+        ld a,h
+        and 3Fh
+        call p2z
         pop de
         ld a,d
         jp pch
