@@ -1,8 +1,0 @@
-   HB progress trace (last 6 of 11):
-     14.500031428575419 prog=39 done=0 slots=0 X|1 0|3 X|3 X
-     15.000033244448666 prog=44 done=0 slots=0 X|0 X|3 X|3 X
-     16.50004120635444 prog=46 done=0 slots=0 X|0 X|3 X|3 X
-     18.000048330164866 prog=91 done=1 slots=3 X|3 X|3 X|3 X
-     19.50005461587995 prog=93 done=1 slots=3 X|3 X|3 X|3 X
-     21.000062019055495 prog=255 done=255 slots=3 X|3 X|3 X|1 3
-HB: NO READING (timeout; slots 3 X | 3 X | 3 X | 1 3; header ffffffffffffffffffffffffffffffff; record area read as [('N', '0xa000', 8192), ('D', '0xc000', 960)])

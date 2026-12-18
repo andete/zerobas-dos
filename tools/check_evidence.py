@@ -16,16 +16,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXEMPT = {"README.md"}
-# 2026-12-18: older runs nothing cites, kept until Joost decides (delete, or cite where their finding is written);
-# this list only shrinks
-PENDING = {
-    "absbuf_VG_20261203.out", "bootin_128_20261203.out", "bootin_2432_20261203.out", "bootin_inplace_20261203.out",
-    "bootin_small_20261203.out", "dossession_capture_20261203.out", "f37d_CF_refactor.out", "f37d_HBCF_20261203.out",
-    "f37d_HB_20261203.out", "m1_calls_judge_20261215.out", "m1_handlers_20261215.out", "m1_stream_judge_20261215.out",
-    "m2_calls_judge_20261215.out", "m2_stream_judge_20261215.out", "recorded_record_20261213.out",
-    "recorded_verify3_20261213.out", "recorded_verify_fix_20261213.out", "recorded_verify_m5_20261213.out",
-    "recorded_verify_stream_20261215.out",
-}
 
 
 def tracked():
@@ -46,13 +36,13 @@ def main():
         except (IsADirectoryError, FileNotFoundError):
             continue
     blob = "\n".join(text)
-    bad = [n for n in ev if n not in EXEMPT | PENDING and n not in blob]
+    bad = [n for n in ev if n not in EXEMPT and n not in blob]
     if bad:
         print(f"evidence-check: {len(bad)} file(s) under evidence/ cited from nowhere:")
         for n in bad:
             print("   evidence/" + n)
         return 1
-    print(f"evidence-check: {len(ev)} files, each cited" + (f" ({len(PENDING)} pending a decision)" if PENDING else ""))
+    print(f"evidence-check: {len(ev)} files, each cited")
     return 0
 
 

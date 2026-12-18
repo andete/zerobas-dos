@@ -1,3 +1,0 @@
-cmd_edit (4 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;
-cmd_more (4 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;
-cmd_progenv (10 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;
