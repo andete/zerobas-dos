@@ -80,6 +80,7 @@
       again with both sides' BDOS calls. Almost none makes a DOS call of its own under Microsoft's pair; the five that do
       were run alone: two agree alone, one differs only in timing (a reset), one returns through a word at `$D000`
       it never set (COMMAND.COM's memory: not supported), one is D-M4RELOC. No ten real MSX-DOS programs are left to
-      script from this corpus: the pick ends here. Side finding, open for Joost: VERSION (0Ch) returns F = A8h under
+      script from this corpus: the pick ends here. Side finding: VERSION (0Ch) returns F = A8h under
       ours, 44h under Microsoft's, on the CF-3300 and the NMS 8250 ([m4_fn6f_20261218.out](../../scratchpad/m4_fn6f_20261218.out),
-      [m4_fn6f.sh](../../probes/dos/runs/m4_fn6f.sh)); every register of a function past the table matches.
+      [m4_fn6f.sh](../../probes/dos/runs/m4_fn6f.sh)); every register of a function past the table matches. Joost 2026-12-18: leave it documented
+      (program-environment.md).
