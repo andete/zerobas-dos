@@ -90,13 +90,17 @@ have lasting value"):
   output got before a Ctrl-C) are counted and printed with every judgement ("accepted 2 x ..."), never silent.
   Microsoft against itself repeats exactly on all 23 scripts and four machines. `ZB_NOCALLS=1` turns both off.
 - **What earns a place.** A script tests behaviour that stays true -- a command's effect, the error class and the keys
-  it takes, an edge case -- and waits on markers (`P:`, `U:`), never on time. Exploratory runs stay in
-  `scratchpad/` as evidence; they are not tests.
+  it takes, an edge case -- and waits on markers (`P:`, `U:`, `E:`), never on time. A batch file ends at `E:`, not
+  `P:`: COMMAND.COM prints `A>` before reading each batch line, so a prompt wait can return between two lines (cmd_batch
+  ran that way until 2026-12-18; [batch_racefree_20261218.out](../scratchpad/batch_racefree_20261218.out)). A still
+  screen (`Q:`, `S:`) is a marker only where no disk read can follow: a smaller COMMAND.COM loaded within the 2 s
+  where Microsoft's did not (cmd_basic, session_ctrl). Exploratory runs stay in `scratchpad/` as evidence; they are
+  not tests.
 - **How our code is compared.** Our files run as the subject, never replayed; the reference side comes from
   the recorded answers, so no reference ROM and no Microsoft file is needed. [compare_recorded.py](../tools/compare_recorded.py)
   judges a subject's answer by the exactness levels of [spec-plan.md](spec-plan.md), not by equal screens: the disk
   afterwards exact (MSXDOS.SYS and COMMAND.COM excepted); per group of steps -- the snapshots (`K:` `W:` `D:` `B:`)
-  up to and with the next step that waits on a marker (`T:` `P:` `Q:` `S:` `U:`), judged by that step's screen
+  up to and with the next step that waits on a marker (`T:` `P:` `Q:` `S:` `U:` `E:`), judged by that step's screen
   against the group before, so where between two markers a key lands or a screen was caught does not count -- the
   information items it showed -- message classes
   from the catalogue ([messages.md](command/messages.md)) with their arguments, DIR's files / order / sizes / dates /

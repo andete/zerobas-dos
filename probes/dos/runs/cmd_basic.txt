@@ -1,14 +1,15 @@
 # C5 BASIC: to Disk BASIC and back, with and without a program (MSX2 TH ch.3 2.2)
+# (2026-12-18: T:CALL SYSTEM -- wait for the prompt -- not Q: then P:. Q: took its picture after 2 s of still screen,
+# before or after COMMAND.COM was back by its load time alone: our smaller one was back within the 2 s on the NMS
+# 8250 / 8255, Microsoft's was not (command_slim_20261218.out). Answers recorded again.)
 F:T1.TXT="HELLO\r\n\x1a"
 F:HI.BAS="10 PRINT \"HI THERE\"\r\n20 CALL SYSTEM\r\n\x1a"
 Q:BASIC
 Q:PRINT FRE(0)
 Q:PRINT HEX$(PEEK(&HFC4A)+256*PEEK(&HFC4B))
 Q:FILES
-Q:CALL SYSTEM
-P:
+T:CALL SYSTEM
 T:BASIC HI.BAS
 Q:BASIC NOFILE.BAS
-Q:CALL SYSTEM
-P:
+T:CALL SYSTEM
 T:DIR T1.TXT

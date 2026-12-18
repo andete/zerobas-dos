@@ -1,0 +1,56 @@
+Result: cmd_batch and cmd_basic no longer race; both recorded again and agree in every pairing. cmd_batch's recorded answers had not tested what the script says, under Microsoft's files too: COMMAND.COM prints A> before reading each batch line, so T:P1 returned while P1 still ran, and every key after it reached the wrong prompt -- P3 never paused on the NMS 8250 / 8255, its second Ctrl-C was lost on the CF-3300, and P4 never ran on any of the four (Bad command or file name: its first characters typed while P3 still ran and lost (where to, not measured); on the VG-8020 + HBD-F1 our MSXDOS.SYS lost one character fewer, the HB step-11 difference). Now E: (new in session_probe.py: the A> prompt with a bare A> row above it, which COMMAND prints once it finds the batch file's end) and U: on PAUSE's and Ctrl-C's questions; P4 shows its parameters, REM [P4] [A] [I] [%] [, on all four. cmd_basic: T:CALL SYSTEM in place of Q: then P: (Q:'s 2 s of still screen ended before or after COMMAND.COM was back by load time alone; our smaller one was back in time on the NMS 8250 / 8255). Recorded with Microsoft's pair on the CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255 (and C-BIOS for cmd_batch), verified; ours agrees in M1, M2, both ours on the four, and M3 (C-BIOS).
+
+#### cmd_batch: record, verify, record_cb, verify_cb, M1, M2, M3
+## record
+cmd_batch (4 s, rc 0): recorded into tests/recorded/cmd_batch.json;recorded into tests/recorded/cmd_batch.json;recorded into tests/recorded/cmd_batch.json;recorded into tests/recorded/cmd_batch.json;
+## verify
+cmd_batch (9 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+## record_cb
+cmd_batch (3 s, rc 0): recorded into tests/recorded_cb/cmd_batch.json;
+## verify_cb
+cmd_batch (3 s, rc 0): verify CB: AGREE;
+## M1
+######## cmd_batch
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+## M2
+######## cmd_batch
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+## M3 CB
+######## cmd_batch
+CB: AGREE; accepted 1 x own wording
+
+#### cmd_basic: record, verify, M1, M2
+## record
+cmd_basic (5 s, rc 0): recorded into tests/recorded/cmd_basic.json;recorded into tests/recorded/cmd_basic.json;recorded into tests/recorded/cmd_basic.json;recorded into tests/recorded/cmd_basic.json;
+## verify
+cmd_basic (9 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+## M1
+######## cmd_basic
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+## M2
+######## cmd_basic
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+
+#### both ours on the four: SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" subject.sh cmd_basic cmd_batch
+######## cmd_basic
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_batch
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording

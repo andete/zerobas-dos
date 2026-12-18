@@ -16,7 +16,9 @@
      "02*2",
      "19",
      "02*2",
-     "0A",
+     "0A"
+    ],
+    [
      "02",
      "1A",
      "11",
@@ -179,7 +181,9 @@
     [
      "02",
      "1A",
-     "11",
+     "11"
+    ],
+    [
      "0F",
      "09",
      "0E:FF",
@@ -222,11 +226,11 @@
      "02*2",
      "19",
      "02*2",
-     "0F"
+     "0F",
+     "1A",
+     "27"
     ],
     [
-     "1A",
-     "27",
      "02",
      "27",
      "02",
@@ -276,7 +280,9 @@
     [
      "02",
      "1A",
-     "11",
+     "11"
+    ],
+    [
      "09",
      "0E:FF",
      "02*2",
@@ -291,6 +297,7 @@
      "02*2",
      "0A"
     ],
+    [],
     [],
     [],
     [],
@@ -423,6 +430,18 @@
    "steps": [
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>P1"
+     ],
+     "step": "K:P1 T1.TXT T2.TXT\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  Current date is Sun 1984-01-01",
@@ -439,7 +458,27 @@
       "  A>",
       "  A>"
      ],
-     "step": "T:P1 T1.TXT T2.TXT",
+     "step": "E:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>P1 T1.TXT T2.TXT",
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3"
+     ],
+     "step": "K:P3\\r",
      "timeout": false
     },
     {
@@ -460,7 +499,7 @@
       "  A>PAUSE in p3",
       "  Strike a key when ready"
      ],
-     "step": "Q:P3",
+     "step": "U:Strike a key when ready",
      "timeout": false
     },
     {
@@ -505,8 +544,8 @@
       "  A>",
       "  A>"
      ],
-     "step": "S:",
-     "timeout": false
+     "step": "U:Terminate batch file (Y/N)?",
+     "timeout": true
     },
     {
      "screen": [
@@ -556,6 +595,28 @@
     },
     {
      "screen": [
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>YP3"
+     ],
+     "step": "K:P3\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  HELLO",
       "  WORLD",
       "  A>P2 T2.TXT P1",
@@ -574,8 +635,8 @@
       "  Bad command or file name",
       "  A>"
      ],
-     "step": "Q:P3",
-     "timeout": false
+     "step": "U:Strike a key when ready",
+     "timeout": true
     },
     {
      "screen": [
@@ -620,8 +681,8 @@
       "  A>^C",
       "  A>"
      ],
-     "step": "S:",
-     "timeout": false
+     "step": "U:Terminate batch file (Y/N)?",
+     "timeout": true
     },
     {
      "screen": [
@@ -666,7 +727,53 @@
       "  A>^C",
       "  A>N"
      ],
-     "step": "P:",
+     "step": "E:",
+     "timeout": true
+    },
+    {
+     "screen": [
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>YP3",
+      "  Bad command or file name",
+      "  A>^C",
+      "  A>NP4 A"
+     ],
+     "step": "K:P4 A B C D E F G H I J\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>YP3",
+      "  Bad command or file name",
+      "  A>^C",
+      "  A>NP4 A B C D E F G H I J",
+      "  Bad command or file name",
+      "  A>"
+     ],
+     "step": "E:",
      "timeout": true
     },
     {
@@ -689,46 +796,27 @@
       "  Bad command or file name",
       "  A>"
      ],
-     "step": "T:P4 A B C D E F G H I J",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  A>TYPE T2.TXT",
-      "  SECOND",
-      "  A>REM P1 is P1",
-      "  A>",
-      "  A>P3",
-      "  A>PAUSE in p3",
-      "  Strike a key when ready",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
-      "  A>",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>NP4 A B C D E F G H I J",
-      "  Bad command or file name",
-      "  A>"
-     ],
-     "step": "T:P4 A B C D E F G H I J",
+     "step": "E:",
      "timeout": false
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}P1 T1.TXT T2.TXT{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM first{0D}{0A}{1B}x5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>P2 T2.TXT P1{0D}{0A}{1B}y5{0D}{0D}{0A}A>TYPE T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>REM P1 is P1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
-    "P3{0D}{0A}{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}P1 ",
+    "T1.TXT T2.TXT{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM first{0D}{0A}{1B}x5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>P2 T2.TXT P1{0D}{0A}{1B}y5{0D}{0D}{0A}A>TYPE T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>REM P1 is P1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "P3{0D}{0A}",
+    "{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
     "{03}{0D}{0A}A>",
     "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     "Y",
     "",
-    "P3{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "P3{0D}{0A}",
+    "Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
     "^C{0D}{0A}A>{BUFIN}",
     "",
     "N",
     "",
-    "P4 A B C D E F G H I J{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "P4 A",
+    " B C D E F G H I J{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
     ""
    ]
   }
@@ -741,17 +829,21 @@
   "F:P2.BAT=\"TYPE %1\\r\\nREM %2 is %2\\r\\n\"",
   "F:P3.BAT=\"PAUSE in p3\\r\\nTYPE T1.TXT\\r\\n\"",
   "F:P4.BAT=\"REM [%0] [%1] [%9] [%%] [%]\\r\\n\"",
-  "T:P1 T1.TXT T2.TXT",
-  "Q:P3",
+  "K:P1 T1.TXT T2.TXT\\r",
+  "E:",
+  "K:P3\\r",
+  "U:Strike a key when ready",
   "K:\\x03",
-  "S:",
+  "U:Terminate batch file (Y/N)?",
   "K:Y",
   "P:",
-  "Q:P3",
+  "K:P3\\r",
+  "U:Strike a key when ready",
   "K:\\x03",
-  "S:",
+  "U:Terminate batch file (Y/N)?",
   "K:N",
-  "P:",
-  "T:P4 A B C D E F G H I J"
+  "E:",
+  "K:P4 A B C D E F G H I J\\r",
+  "E:"
  ]
 }

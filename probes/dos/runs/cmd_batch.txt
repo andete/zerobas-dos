@@ -1,4 +1,10 @@
 # C7 batch files: parameters, nesting (no return), PAUSE, Ctrl-C in a batch (MSX2 TH ch.3 2.3)
+# (2026-12-18: each step waits for what it acts on -- E: for a batch's end, U: for PAUSE's and Ctrl-C's questions --
+# not T: / Q: / S:. COMMAND prints A> before reading each batch line, so T: returned while P1 still ran, and the
+# keys of the steps after it went to the wrong prompt, under Microsoft's files too: P3 never paused on the NMS
+# 8250 / 8255, its second Ctrl-C was lost on the CF-3300, P4 never ran on any of the four (Bad command or file name),
+# and our MSXDOS.SYS lost one character fewer of it on the VG-8020 (batch_racefree_20261218.out). Answers recorded
+# again.)
 F:T1.TXT="HELLO\r\nWORLD\r\n\x1a"
 F:T2.TXT="SECOND\r\n\x1a"
 F:B1.DAT="AB\x1aCD"
@@ -6,15 +12,19 @@ F:P1.BAT="REM first\r\nTYPE %1\r\nP2 %2 %0\r\nTYPE T2.TXT\r\n"
 F:P2.BAT="TYPE %1\r\nREM %2 is %2\r\n"
 F:P3.BAT="PAUSE in p3\r\nTYPE T1.TXT\r\n"
 F:P4.BAT="REM [%0] [%1] [%9] [%%] [%]\r\n"
-T:P1 T1.TXT T2.TXT
-Q:P3
+K:P1 T1.TXT T2.TXT\r
+E:
+K:P3\r
+U:Strike a key when ready
 K:\x03
-S:
+U:Terminate batch file (Y/N)?
 K:Y
 P:
-Q:P3
+K:P3\r
+U:Strike a key when ready
 K:\x03
-S:
+U:Terminate batch file (Y/N)?
 K:N
-P:
-T:P4 A B C D E F G H I J
+E:
+K:P4 A B C D E F G H I J\r
+E:

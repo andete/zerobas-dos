@@ -152,7 +152,7 @@ LISTING = {"DIR_FILE", "DIR_NAME", "DIR_NAMES", "own-file-content"}    # rows of
 def listing(x):
     """a row of a listing, of a file shown, or of a program's stream of one repeated character (cmd_progenv's dots)"""
     return x[0] in LISTING or (x[0] == "own-program-output" and len(set(x[1])) == 1)
-SYNC = set("TPQSU")                       # steps that wait for a marker; K: W: D: B: are snapshots at a moment
+SYNC = set("TPQSUE")                       # steps that wait for a marker; K: W: D: B: are snapshots at a moment
 CTRL = ("\\x03", "\\x13", "\x03", "\x13")  # Ctrl-C / Ctrl-S typed (as the script writes them, or raw)
 
 

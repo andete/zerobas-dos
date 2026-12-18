@@ -16,7 +16,9 @@
      "02*2",
      "19",
      "02*2",
-     "0A",
+     "0A"
+    ],
+    [
      "02",
      "1A",
      "11",
@@ -28,9 +30,7 @@
      "02*2",
      "0F",
      "1A",
-     "27"
-    ],
-    [
+     "27",
      "02",
      "27",
      "02",
@@ -176,10 +176,14 @@
      "02",
      "19",
      "02*2",
-     "0A",
+     "0A"
+    ],
+    [
      "02",
      "1A",
-     "11",
+     "11"
+    ],
+    [
      "0F",
      "09",
      "0E:FF",
@@ -233,9 +237,7 @@
      "11"
     ],
     [
-     "0F"
-    ],
-    [
+     "0F",
      "09",
      "0E:FF",
      "02*2",
@@ -272,6 +274,8 @@
      "09*2",
      "01"
     ],
+    [],
+    [],
     [
      "0E:FF",
      "02*2",
@@ -279,12 +283,128 @@
      "02*2",
      "0F"
     ],
-    [],
-    [],
     [
      "1A",
-     "27"
-    ]
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "09",
+     "1A",
+     "0F",
+     "27",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02*2",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*3",
+     "02",
+     "27",
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    []
    ],
    "disk": [
     {
@@ -672,6 +792,200 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "P1.BAT",
+     "size": 43
+    },
+    {
+     "name": "P2.BAT",
+     "size": 23
+    },
+    {
+     "name": "P3.BAT",
+     "size": 26
+    },
+    {
+     "name": "P4.BAT",
+     "size": 29
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "National_CF-3300",
    "steps": [
     {
@@ -681,10 +995,50 @@
       "  COMMAND version 1.08",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
+      "  A>P1 ."
+     ],
+     "step": "K:P1 T1.TXT T2.TXT\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
       "  A>P1 T1.TXT T2.TXT",
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
       "  A>."
      ],
-     "step": "T:P1 T1.TXT T2.TXT",
+     "step": "E:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>P1 T1.TXT T2.TXT",
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3"
+     ],
+     "step": "K:P3\\r",
      "timeout": false
     },
     {
@@ -705,7 +1059,7 @@
       "  A>PAUSE in p3",
       "  Strike a key when ready ."
      ],
-     "step": "Q:P3",
+     "step": "U:Strike a key when ready",
      "timeout": false
     },
     {
@@ -749,7 +1103,7 @@
       "  Strike a key when ready ^C",
       "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
@@ -812,28 +1166,7 @@
       "  Terminate batch file (Y/N)? Y",
       "  A>P3"
      ],
-     "step": "Q:P3",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  A>P1 T1.TXT T2.TXT",
-      "  A>REM first",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
-      "  A>P2 T2.TXT P1",
-      "  A>TYPE T2.TXT",
-      "  SECOND",
-      "  A>REM P1 is P1",
-      "  A>",
-      "  A>P3",
-      "  A>PAUSE in p3",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? Y",
-      "  A>P3"
-     ],
-     "step": "K:\\x03",
+     "step": "K:P3\\r",
      "timeout": false
     },
     {
@@ -855,7 +1188,7 @@
       "  A>PAUSE in p3",
       "  Strike a key when ready ."
      ],
-     "step": "S:",
+     "step": "U:Strike a key when ready",
      "timeout": false
     },
     {
@@ -874,7 +1207,51 @@
       "  Terminate batch file (Y/N)? Y",
       "  A>P3",
       "  A>PAUSE in p3",
-      "  Strike a key when ready N",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? ."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? ."
+     ],
+     "step": "U:Terminate batch file (Y/N)?",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
       "  A>"
      ],
      "step": "K:N",
@@ -882,10 +1259,6 @@
     },
     {
      "screen": [
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
-      "  A>P2 T2.TXT P1",
       "  A>TYPE T2.TXT",
       "  SECOND",
       "  A>REM P1 is P1",
@@ -896,18 +1269,19 @@
       "  Terminate batch file (Y/N)? Y",
       "  A>P3",
       "  A>PAUSE in p3",
-      "  Strike a key when ready N",
-      "  A>"
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>."
      ],
-     "step": "P:",
+     "step": "E:",
      "timeout": false
     },
     {
      "screen": [
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
-      "  A>P2 T2.TXT P1",
       "  A>TYPE T2.TXT",
       "  SECOND",
       "  A>REM P1 is P1",
@@ -918,21 +1292,19 @@
       "  Terminate batch file (Y/N)? Y",
       "  A>P3",
       "  A>PAUSE in p3",
-      "  Strike a key when ready N",
-      "  A>"
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>P4 A."
      ],
-     "step": "T:P4 A B C D E F G H I J",
+     "step": "K:P4 A B C D E F G H I J\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
-      "  A>P2 T2.TXT P1",
-      "  A>TYPE T2.TXT",
-      "  SECOND",
-      "  A>REM P1 is P1",
       "  A>",
       "  A>P3",
       "  A>PAUSE in p3",
@@ -940,26 +1312,61 @@
       "  Terminate batch file (Y/N)? Y",
       "  A>P3",
       "  A>PAUSE in p3",
-      "  Strike a key when ready N",
-      "  A>"
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>P4 A B C D E F G H I J",
+      "  A>REM [P4] [A] [I] [%] [",
+      "  A>",
+      "  A>."
      ],
-     "step": "T:P4 A B C D E F G H I J",
+     "step": "E:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>P4 A B C D E F G H I J",
+      "  A>REM [P4] [A] [I] [%] [",
+      "  A>",
+      "  A>."
+     ],
+     "step": "E:",
      "timeout": false
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}P1 T1.TXT T2.TXT{0D}{0A}{1B}y5{0D}{0D}{0A}A>",
-    "REM first{0D}{0A}{1B}x5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>P2 T2.TXT P1{0D}{0A}{1B}y5{0D}{0D}{0A}A>TYPE T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>REM P1 is P1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}P3{0D}{0A}{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}P1 ",
+    "T1.TXT T2.TXT{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM first{0D}{0A}{1B}x5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>P2 T2.TXT P1{0D}{0A}{1B}y5{0D}{0D}{0A}A>TYPE T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>REM P1 is P1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "P3{0D}{0A}",
+    "{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
     "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "Y{0D}{0A}A>{BUFIN}",
     "",
     "P3{0D}{0A}",
-    "",
     "{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "^C{0D}{0A}Terminate batch file (Y/N)? ",
+    "",
     "N{0D}{0A}A>",
-    "",
-    "",
+    "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "P4 A",
+    " B C D E F G H I J{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [P4] [A] [I] [%] [{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -978,7 +1385,9 @@
      "02*2",
      "19",
      "02*2",
-     "0A",
+     "0A"
+    ],
+    [
      "02",
      "1A",
      "11",
@@ -990,9 +1399,7 @@
      "02*2",
      "0F",
      "1A",
-     "27"
-    ],
-    [
+     "27",
      "02",
      "27",
      "02",
@@ -1138,10 +1545,14 @@
      "02",
      "19",
      "02*2",
-     "0A",
+     "0A"
+    ],
+    [
      "02",
      "1A",
-     "11",
+     "11"
+    ],
+    [
      "0F",
      "09",
      "0E:FF",
@@ -1192,7 +1603,9 @@
     [
      "02",
      "1A",
-     "11",
+     "11"
+    ],
+    [
      "0F",
      "09",
      "0E:FF",
@@ -1276,9 +1689,7 @@
      "02*2",
      "19",
      "02*2",
-     "0F"
-    ],
-    [
+     "0F",
      "1A",
      "27",
      "02",
@@ -1286,13 +1697,78 @@
      "02",
      "19",
      "02*2",
-     "0A",
+     "0A"
+    ],
+    [],
+    [
      "02",
      "1A",
      "11",
+     "0F",
      "09",
      "0E:FF",
      "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02*2",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*3",
+     "02",
+     "27",
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -1685,6 +2161,200 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "P1.BAT",
+     "size": 43
+    },
+    {
+     "name": "P2.BAT",
+     "size": 23
+    },
+    {
+     "name": "P3.BAT",
+     "size": 26
+    },
+    {
+     "name": "P4.BAT",
+     "size": 29
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "Philips_VG_8020_HBDF1",
    "steps": [
     {
@@ -1694,10 +2364,50 @@
       "  COMMAND version 1.08",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
+      "  A>P1 T."
+     ],
+     "step": "K:P1 T1.TXT T2.TXT\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
       "  A>P1 T1.TXT T2.TXT",
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
       "  A>."
      ],
-     "step": "T:P1 T1.TXT T2.TXT",
+     "step": "E:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>P1 T1.TXT T2.TXT",
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3"
+     ],
+     "step": "K:P3\\r",
      "timeout": false
     },
     {
@@ -1718,7 +2428,7 @@
       "  A>PAUSE in p3",
       "  Strike a key when ready ."
      ],
-     "step": "Q:P3",
+     "step": "U:Strike a key when ready",
      "timeout": false
     },
     {
@@ -1762,7 +2472,7 @@
       "  Strike a key when ready ^C",
       "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
@@ -1811,6 +2521,27 @@
     },
     {
      "screen": [
+      "  A>P1 T1.TXT T2.TXT",
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3"
+     ],
+     "step": "K:P3\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  A>REM first",
       "  A>TYPE T1.TXT",
       "  HELLO",
@@ -1828,7 +2559,7 @@
       "  A>PAUSE in p3",
       "  Strike a key when ready ."
      ],
-     "step": "Q:P3",
+     "step": "U:Strike a key when ready",
      "timeout": false
     },
     {
@@ -1874,7 +2605,7 @@
       "  Strike a key when ready ^C",
       "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
@@ -1918,13 +2649,16 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  WORLD",
-      "  A>"
+      "  A>",
+      "  A>."
      ],
-     "step": "P:",
+     "step": "E:",
      "timeout": false
     },
     {
      "screen": [
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
@@ -1940,16 +2674,13 @@
       "  HELLO",
       "  WORLD",
       "  A>",
-      "  A> A B C D E F G H I J",
-      "  Bad command or file name",
-      "  A>."
+      "  A>P4 ."
      ],
-     "step": "T:P4 A B C D E F G H I J",
+     "step": "K:P4 A B C D E F G H I J\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
       "  A>P3",
@@ -1964,27 +2695,56 @@
       "  HELLO",
       "  WORLD",
       "  A>",
-      "  A> A B C D E F G H I J",
-      "  Bad command or file name",
+      "  A>P4 A B C D E F G H I J",
+      "  A>REM [P4] [A] [I] [%] [",
+      "  A>",
       "  A>."
      ],
-     "step": "T:P4 A B C D E F G H I J",
+     "step": "E:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>P4 A B C D E F G H I J",
+      "  A>REM [P4] [A] [I] [%] [",
+      "  A>",
+      "  A>."
+     ],
+     "step": "E:",
      "timeout": false
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}P1 T1.TXT T2.TXT{0D}{0A}{1B}y5{0D}{0D}{0A}A>",
-    "REM first{0D}{0A}{1B}x5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>P2 T2.TXT P1{0D}{0A}{1B}y5{0D}{0D}{0A}A>TYPE T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>REM P1 is P1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}P3{0D}{0A}{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}P1 T",
+    "1.TXT T2.TXT{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM first{0D}{0A}{1B}x5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>P2 T2.TXT P1{0D}{0A}{1B}y5{0D}{0D}{0A}A>TYPE T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>REM P1 is P1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "P3{0D}{0A}",
+    "{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
     "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "Y{0D}{0A}A>{BUFIN}",
     "",
-    "P3{0D}{0A}{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "P3{0D}{0A}",
+    "{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
     "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "N{0D}{0A}A>",
-    "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>",
-    "{0D}{0A}A>{BUFIN} A B C D E F G H I J{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "P4 ",
+    "A B C D E F G H I J{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [P4] [A] [I] [%] [{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -2001,7 +2761,9 @@
      "02",
      "19",
      "02*2",
-     "0A",
+     "0A"
+    ],
+    [
      "02",
      "1A",
      "11",
@@ -2013,9 +2775,7 @@
      "02*2",
      "0F",
      "1A",
-     "27"
-    ],
-    [
+     "27",
      "02",
      "27",
      "02",
@@ -2161,33 +2921,53 @@
      "02",
      "19",
      "02*2",
-     "0A",
-     "02",
-     "19",
-     "02*2",
      "0A"
     ],
-    [
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [],
-    [],
     [
      "02",
      "1A",
-     "11",
+     "11"
+    ],
+    [
+     "0F",
      "09",
      "0E:FF",
      "02*2",
      "19",
      "02*2",
-     "0A"
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "09*2",
+     "01"
     ],
+    [],
+    [],
     [
      "0E:FF",
      "02*2",
@@ -2196,15 +2976,175 @@
      "0A"
     ],
     [],
+    [
+     "02",
+     "1A",
+     "11"
+    ],
+    [
+     "0F",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "09*2",
+     "01"
+    ],
     [],
+    [],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F"
+    ],
+    [
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "09",
+     "1A",
+     "0F",
+     "27",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
     [],
     [
      "02",
      "1A",
      "11",
+     "0F",
      "09",
      "0E:FF",
      "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02*2",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*3",
+     "02",
+     "27",
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -2597,6 +3537,200 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "P1.BAT",
+     "size": 43
+    },
+    {
+     "name": "P2.BAT",
+     "size": 23
+    },
+    {
+     "name": "P3.BAT",
+     "size": 26
+    },
+    {
+     "name": "P4.BAT",
+     "size": 29
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "Philips_NMS_8250",
    "steps": [
     {
@@ -2605,10 +3739,30 @@
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  A>",
+      "  A>P1 T."
+     ],
+     "step": "K:P1 T1.TXT T2.TXT\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
       "  A>P1 T1.TXT T2.TXT",
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
       "  A>."
      ],
-     "step": "T:P1 T1.TXT T2.TXT",
+     "step": "E:",
      "timeout": false
     },
     {
@@ -2626,10 +3780,9 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>."
+      "  A>P3"
      ],
-     "step": "Q:P3",
+     "step": "K:P3\\r",
      "timeout": false
     },
     {
@@ -2646,16 +3799,36 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ."
+     ],
+     "step": "U:Strike a key when ready",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  A>",
-      "  A>^C",
-      "  A>."
+      "  A>P1 T1.TXT T2.TXT",
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? ."
      ],
      "step": "K:\\x03",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>P1 T1.TXT T2.TXT",
       "  A>REM first",
@@ -2667,16 +3840,16 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>."
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>P1 T1.TXT T2.TXT",
       "  A>REM first",
@@ -2688,16 +3861,17 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>Y."
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>."
      ],
      "step": "K:Y",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>P1 T1.TXT T2.TXT",
       "  A>REM first",
@@ -2709,33 +3883,13 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>Y."
-     ],
-     "step": "P:",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  A>",
-      "  A>P1 T1.TXT T2.TXT",
-      "  A>REM first",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
-      "  A>P2 T2.TXT P1",
-      "  A>TYPE T2.TXT",
-      "  SECOND",
-      "  A>REM P1 is P1",
-      "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
       "  A>."
      ],
-     "step": "Q:P3",
+     "step": "P:",
      "timeout": false
     },
     {
@@ -2751,20 +3905,62 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3"
+     ],
+     "step": "K:P3\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
       "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>."
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ."
+     ],
+     "step": "U:Strike a key when ready",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? ."
      ],
      "step": "K:\\x03",
      "timeout": false
     },
     {
      "screen": [
-      "  A>",
-      "  A>P1 T1.TXT T2.TXT",
       "  A>REM first",
       "  A>TYPE T1.TXT",
       "  HELLO",
@@ -2774,21 +3970,20 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>."
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
      "screen": [
-      "  A>",
-      "  A>P1 T1.TXT T2.TXT",
-      "  A>REM first",
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  WORLD",
@@ -2797,99 +3992,133 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>N."
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>"
      ],
      "step": "K:N",
      "timeout": false
     },
     {
      "screen": [
-      "  A>",
-      "  A>P1 T1.TXT T2.TXT",
-      "  A>REM first",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
       "  A>P2 T2.TXT P1",
       "  A>TYPE T2.TXT",
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>N."
-     ],
-     "step": "P:",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  A>REM first",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  WORLD",
-      "  A>P2 T2.TXT P1",
-      "  A>TYPE T2.TXT",
-      "  SECOND",
-      "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>NP4 A B C D E F G H I J",
-      "  Bad command or file name",
       "  A>."
      ],
-     "step": "T:P4 A B C D E F G H I J",
+     "step": "E:",
      "timeout": false
     },
     {
      "screen": [
-      "  A>REM first",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
       "  A>P2 T2.TXT P1",
       "  A>TYPE T2.TXT",
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
       "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>NP4 A B C D E F G H I J",
-      "  Bad command or file name",
+      "  A>P4 A."
+     ],
+     "step": "K:P4 A B C D E F G H I J\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>P4 A B C D E F G H I J",
+      "  A>REM [P4] [A] [I] [%] [",
+      "  A>",
       "  A>."
      ],
-     "step": "T:P4 A B C D E F G H I J",
+     "step": "E:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>P4 A B C D E F G H I J",
+      "  A>REM [P4] [A] [I] [%] [",
+      "  A>",
+      "  A>."
+     ],
+     "step": "E:",
      "timeout": false
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}P1 T1.TXT T2.TXT{0D}{0A}{1B}y5{0D}{0D}{0A}A>",
-    "REM first{0D}{0A}{1B}x5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>P2 T2.TXT P1{0D}{0A}{1B}y5{0D}{0D}{0A}A>TYPE T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>REM P1 is P1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
-    "^C{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}P1 T",
+    "1.TXT T2.TXT{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM first{0D}{0A}{1B}x5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>P2 T2.TXT P1{0D}{0A}{1B}y5{0D}{0D}{0A}A>TYPE T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>REM P1 is P1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "P3{0D}{0A}",
+    "{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
-    "Y",
+    "Y{0D}{0A}A>{BUFIN}",
     "",
-    "P3{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "^C{0D}{0A}A>{BUFIN}",
+    "P3{0D}{0A}",
+    "{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
-    "N",
-    "",
-    "P4 A B C D E F G H I J{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "N{0D}{0A}A>",
+    "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "P4 A",
+    " B C D E F G H I J{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [P4] [A] [I] [%] [{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -2906,7 +4135,9 @@
      "02",
      "19",
      "02*2",
-     "0A",
+     "0A"
+    ],
+    [
      "02",
      "1A",
      "11",
@@ -2918,9 +4149,7 @@
      "02*2",
      "0F",
      "1A",
-     "27"
-    ],
-    [
+     "27",
      "02",
      "27",
      "02",
@@ -3066,33 +4295,53 @@
      "02",
      "19",
      "02*2",
-     "0A",
-     "02",
-     "19",
-     "02*2",
      "0A"
     ],
-    [
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [],
-    [],
     [
      "02",
      "1A",
-     "11",
+     "11"
+    ],
+    [
+     "0F",
      "09",
      "0E:FF",
      "02*2",
      "19",
      "02*2",
-     "0A"
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "09*2",
+     "01"
     ],
+    [],
+    [],
     [
      "0E:FF",
      "02*2",
@@ -3101,15 +4350,175 @@
      "0A"
     ],
     [],
+    [
+     "02",
+     "1A",
+     "11"
+    ],
+    [
+     "0F",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "09*2",
+     "01"
+    ],
     [],
+    [],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F"
+    ],
+    [
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "09",
+     "1A",
+     "0F",
+     "27",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
     [],
     [
      "02",
      "1A",
      "11",
+     "0F",
      "09",
      "0E:FF",
      "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02*2",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*2",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*3",
+     "02",
+     "27",
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -3502,6 +4911,200 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "P1.BAT",
+     "size": 43
+    },
+    {
+     "name": "P2.BAT",
+     "size": 23
+    },
+    {
+     "name": "P3.BAT",
+     "size": 26
+    },
+    {
+     "name": "P4.BAT",
+     "size": 29
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "diskb": [],
    "machine": "Philips_NMS_8255",
    "steps": [
@@ -3511,10 +5114,30 @@
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  A>",
+      "  A>P1 T."
+     ],
+     "step": "K:P1 T1.TXT T2.TXT\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
       "  A>P1 T1.TXT T2.TXT",
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
       "  A>."
      ],
-     "step": "T:P1 T1.TXT T2.TXT",
+     "step": "E:",
      "timeout": false
     },
     {
@@ -3532,10 +5155,9 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>."
+      "  A>P3"
      ],
-     "step": "Q:P3",
+     "step": "K:P3\\r",
      "timeout": false
     },
     {
@@ -3552,16 +5174,36 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ."
+     ],
+     "step": "U:Strike a key when ready",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  A>",
-      "  A>^C",
-      "  A>."
+      "  A>P1 T1.TXT T2.TXT",
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? ."
      ],
      "step": "K:\\x03",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>P1 T1.TXT T2.TXT",
       "  A>REM first",
@@ -3573,16 +5215,16 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>."
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>P1 T1.TXT T2.TXT",
       "  A>REM first",
@@ -3594,16 +5236,17 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>Y."
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>."
      ],
      "step": "K:Y",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
       "  A>",
       "  A>P1 T1.TXT T2.TXT",
       "  A>REM first",
@@ -3615,33 +5258,13 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>Y."
-     ],
-     "step": "P:",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  A>",
-      "  A>P1 T1.TXT T2.TXT",
-      "  A>REM first",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
-      "  A>P2 T2.TXT P1",
-      "  A>TYPE T2.TXT",
-      "  SECOND",
-      "  A>REM P1 is P1",
-      "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
       "  A>."
      ],
-     "step": "Q:P3",
+     "step": "P:",
      "timeout": false
     },
     {
@@ -3657,20 +5280,62 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3"
+     ],
+     "step": "K:P3\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
       "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>."
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ."
+     ],
+     "step": "U:Strike a key when ready",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>REM first",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>P2 T2.TXT P1",
+      "  A>TYPE T2.TXT",
+      "  SECOND",
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? ."
      ],
      "step": "K:\\x03",
      "timeout": false
     },
     {
      "screen": [
-      "  A>",
-      "  A>P1 T1.TXT T2.TXT",
       "  A>REM first",
       "  A>TYPE T1.TXT",
       "  HELLO",
@@ -3680,21 +5345,20 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>."
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
      "screen": [
-      "  A>",
-      "  A>P1 T1.TXT T2.TXT",
-      "  A>REM first",
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  WORLD",
@@ -3703,99 +5367,133 @@
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>N."
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>"
      ],
      "step": "K:N",
      "timeout": false
     },
     {
      "screen": [
-      "  A>",
-      "  A>P1 T1.TXT T2.TXT",
-      "  A>REM first",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
       "  A>P2 T2.TXT P1",
       "  A>TYPE T2.TXT",
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>N."
-     ],
-     "step": "P:",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  A>REM first",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  WORLD",
-      "  A>P2 T2.TXT P1",
-      "  A>TYPE T2.TXT",
-      "  SECOND",
-      "  A>REM P1 is P1",
       "  A>",
-      "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>NP4 A B C D E F G H I J",
-      "  Bad command or file name",
       "  A>."
      ],
-     "step": "T:P4 A B C D E F G H I J",
+     "step": "E:",
      "timeout": false
     },
     {
      "screen": [
-      "  A>REM first",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  WORLD",
       "  A>P2 T2.TXT P1",
       "  A>TYPE T2.TXT",
       "  SECOND",
       "  A>REM P1 is P1",
       "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
       "  A>",
-      "  A>^C",
-      "  A>YP3",
-      "  Bad command or file name",
-      "  A>^C",
-      "  A>NP4 A B C D E F G H I J",
-      "  Bad command or file name",
+      "  A>P4 A."
+     ],
+     "step": "K:P4 A B C D E F G H I J\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>P4 A B C D E F G H I J",
+      "  A>REM [P4] [A] [I] [%] [",
+      "  A>",
       "  A>."
      ],
-     "step": "T:P4 A B C D E F G H I J",
+     "step": "E:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>REM P1 is P1",
+      "  A>",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? Y",
+      "  A>P3",
+      "  A>PAUSE in p3",
+      "  Strike a key when ready ^C",
+      "  Terminate batch file (Y/N)? N",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>P4 A B C D E F G H I J",
+      "  A>REM [P4] [A] [I] [%] [",
+      "  A>",
+      "  A>."
+     ],
+     "step": "E:",
      "timeout": false
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}P1 T1.TXT T2.TXT{0D}{0A}{1B}y5{0D}{0D}{0A}A>",
-    "REM first{0D}{0A}{1B}x5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>P2 T2.TXT P1{0D}{0A}{1B}y5{0D}{0D}{0A}A>TYPE T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>REM P1 is P1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
-    "^C{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}P1 T",
+    "1.TXT T2.TXT{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM first{0D}{0A}{1B}x5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>P2 T2.TXT P1{0D}{0A}{1B}y5{0D}{0D}{0A}A>TYPE T2.TXT{0D}{0A}{1B}x5{0D}SECOND{0D}{0A}{0D}{0A}A>REM P1 is P1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "P3{0D}{0A}",
+    "{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
-    "Y",
+    "Y{0D}{0A}A>{BUFIN}",
     "",
-    "P3{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "^C{0D}{0A}A>{BUFIN}",
+    "P3{0D}{0A}",
+    "{1B}y5{0D}{0D}{0A}A>PAUSE in p3{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
-    "N",
-    "",
-    "P4 A B C D E F G H I J{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "N{0D}{0A}A>",
+    "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "P4 A",
+    " B C D E F G H I J{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [P4] [A] [I] [%] [{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     ""
    ]
   }
@@ -3808,17 +5506,21 @@
   "F:P2.BAT=\"TYPE %1\\r\\nREM %2 is %2\\r\\n\"",
   "F:P3.BAT=\"PAUSE in p3\\r\\nTYPE T1.TXT\\r\\n\"",
   "F:P4.BAT=\"REM [%0] [%1] [%9] [%%] [%]\\r\\n\"",
-  "T:P1 T1.TXT T2.TXT",
-  "Q:P3",
+  "K:P1 T1.TXT T2.TXT\\r",
+  "E:",
+  "K:P3\\r",
+  "U:Strike a key when ready",
   "K:\\x03",
-  "S:",
+  "U:Terminate batch file (Y/N)?",
   "K:Y",
   "P:",
-  "Q:P3",
+  "K:P3\\r",
+  "U:Strike a key when ready",
   "K:\\x03",
-  "S:",
+  "U:Terminate batch file (Y/N)?",
   "K:N",
-  "P:",
-  "T:P4 A B C D E F G H I J"
+  "E:",
+  "K:P4 A B C D E F G H I J\\r",
+  "E:"
  ]
 }

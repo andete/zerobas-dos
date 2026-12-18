@@ -10,6 +10,9 @@ A script is a list of steps, one per argument after --steps (or a file with one 
   Q:text      type the text, then Enter; wait for a still screen (2 s): a step that ends at another prompt
   K:text      type the text as is, wait 0.3 s; \r is Enter, \xNN a control key (\x03 Ctrl-C, \x13 Ctrl-S)
   P:          wait for the A> prompt;   S:  wait for a still screen (2 s);   W:seconds  wait
+  E:          wait for the end of a batch file: the A> prompt with a bare "A>" row right above it (COMMAND prints
+              A> before reading each batch line, and again once it finds the file's end; between two lines a disk
+              read follows a single A>, so P: can return while the batch still runs -- cmd_batch, 2026-12-18)
   U:text      wait until the screen's last text line ends with `text` (a program's own marker), 60 s at most; a
               screen at another width than the last picture's must be read twice the same
   B:eject / B:main / B:dos / B:blank   drive B on a two-drive machine (TWO_DRIVES): eject it, insert the session's
@@ -380,6 +383,8 @@ def build(steps, out, dsk, clock=False, dskb=None):
             acts.append(("type " + tcl_text(arg) + "; type \"\\r\"", "stable"))
         elif kind == "P":
             acts.append(("", "prompt"))
+        elif kind == "E":
+            acts.append(("", "batchend"))
         elif kind == "K":
             acts.append(("type " + tcl_text(arg), "0.3"))
         elif kind == "B":
@@ -430,7 +435,7 @@ def build(steps, out, dsk, clock=False, dskb=None):
         " set ::waited 0; set ::lag 0; set ::waitmode prompt; incr ::i -1; after time 0.25 stable; return }",
         "  lassign [lindex $::acts $::i] act w",
         "  if {$act ne {}} { eval $act }",
-        "  if {$w in {stable prompt until}} { set ::waitmode $w; set ::last {}; set ::same 0; set ::waited 0; set ::lag 0; after time 0.25 stable } else {",
+        "  if {$w in {stable prompt until batchend}} { set ::waitmode $w; set ::last {}; set ::same 0; set ::waited 0; set ::lag 0; after time 0.25 stable } else {",
         "    after time $w { shot $::i; step } } }",
         # back at the A> prompt (cursor at column 3 of a row reading "A>", the published CSRY / CSRX cells) and
         # steady for 0.5 s; any other prompt: the screen unchanged for 8 s; 60 s at most
@@ -441,6 +446,15 @@ def build(steps, out, dsk, clock=False, dskb=None):
         "  set row [string range $h [expr {($y-1)*$w*2}] [expr {$y*$w*2-1}]]",
         "  while {[string range $row 0 1] eq {20}} { set row [string range $row 2 end] }",
         "  expr {$x == 3 && [string range $row 0 3] eq \"413e\"} }",
+        # E: at the prompt, and the row above reads "A>" alone (the margin's blanks skipped, trailing blanks allowed)
+        "proc batchend {} {",
+        "  if {![atprompt]} { return 0 }",
+        "  lassign [cap::screen] w h",
+        "  set y [expr {[cap::byte 0xF3DC] - 1}]",
+        "  if {$y < 1} { return 0 }",
+        "  set row [string range $h [expr {($y-1)*$w*2}] [expr {$y*$w*2-1}]]",
+        "  while {[string range $row 0 1] eq {20}} { set row [string range $row 2 end] }",
+        "  regexp {^413e(20)*$} $row }",
         # the screen's last non-blank text line (the name table's cells as characters), trailing blanks dropped
         "proc lastline {} {",
         "  lassign [cap::screen] w h",
@@ -466,7 +480,7 @@ def build(steps, out, dsk, clock=False, dskb=None):
         '  clsay [format "POLL same=%d atprompt=%d crc=%08X csr=%d,%d" $::same [atprompt] [zlib crc32 $s] '
         '[cap::byte 0xF3DC] [cap::byte 0xF3DD]]',
     ] if os.environ.get("ZB_POLLS") else []) + [
-        "  if {($::waitmode eq {prompt} && $::same >= 2 && [atprompt]) || ($::waitmode eq {stable} && $::same >= 8)",
+        "  if {($::waitmode eq {prompt} && $::same >= 2 && [atprompt]) || ($::waitmode eq {batchend} && $::same >= 2 && [batchend]) || ($::waitmode eq {stable} && $::same >= 8)",
         # U: a picture at another width than the last one only when two polls agree (the HBD-F1 once read a 40-column
         # screen as 32 columns for one poll: cmd_misc, cmd_progenv under our COMMAND.COM); the usual case unchanged
         "      || ($::waitmode eq {until} && [string match \"*$::want\" [lastline]] && ([lindex $s 0] == $::lastw || $::same >= 1))",
