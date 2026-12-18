@@ -124,6 +124,11 @@
       0.34 its prompt after the Abort comes a moment later than Microsoft's (one stream difference), so not in CI yet.
       Microsoft's pair on C-BIOS 0.34 and zerobas 3b1140630 writes the next file over the DEL'd one (D-WPDEL before
       its fix); on da6527ab2 it agrees with the references.
+      ➕ 2026-12-18, zerobas 534c8e811 (D-WPFATONCE: COPY over a file on a write-protected disk asked twice): cmd_wpdel
+      gains that row; the references ask once and keep the file; Microsoft's pair on 534c8e811 agrees, and ours with
+      it ([cmd_wpdel2_20261218.out](../../evidence/cmd_wpdel2_20261218.out)). On C-BIOS 0.34 ours stops after that Abort
+      with either file of ours (the disk layout; Microsoft's pair does not): cmd_wpdel waits for CI's ROM to be a
+      current zerobas.
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.

@@ -13,6 +13,12 @@ U:Ignore?
 K:A
 P:
 T:FCBT F
+# still write-protected: COPY over BIG.ATR, Abort (zerobas's D-WPFATONCE: an existing file freed first)
+K:COPY T1.ATR BIG.ATR\r
+U:Ignore?
+K:A
+P:
+T:FCBT F
 # the protection off: the disk back in, another file written, BIG.ATR read back
 D:main
 T:COPY T1.ATR NEW.ATR

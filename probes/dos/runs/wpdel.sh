@@ -2,14 +2,14 @@
 # Copyright (c) 2026 Joost Yervante Damad
 # SPDX-License-Identifier: BSD-2-Clause
 #
-# 2026-12-18 (zerobas's D-WPDEL note; Joost: "Write the test"): DEL of a 4-cluster file on a write-protected disk,
+# 2026-12-18 (zerobas's D-WPDEL note; Joost: "Write the test"; COPY over the file added from zerobas's D-WPFATONCE note): DEL of a 4-cluster file on a write-protected disk,
 # answered Abort; the protection then taken off (the session's disk back in, as a write-protect tab moved), another
 # file written, and the first file read back whole. A DEL that frees the chain in the RAM FAT before its refused
 # directory write would leave the file listed with its clusters free, and the next file would be written over it.
 # FCBT.COM (fcbt.asm, ours) gives the free clusters (F) and BIG.ATR's records and byte sum (C). Writes the session
 # script probes/dos/runs/cmd_wpdel.txt (files of ours only), then, unless --write, runs it on the references.
 #   bash probes/dos/runs/wpdel.sh [--write | MACHINE ...]        (default CF HB M2 M5)
-# Output as committed: evidence/cmd_wpdel_20261218.out (its Result line, this script's screens, then the judging:
+# Output as committed: evidence/cmd_wpdel_20261218.out, with COPY over: evidence/cmd_wpdel2_20261218.out (its Result line, this script's screens, then the judging:
 #   recorded.sh / recorded_cb.sh / subject.sh / cb_vs_ref.py / m3_zbfix.sh on cmd_wpdel)
 set -u
 cd "$(dirname "$0")/../../.."
@@ -30,6 +30,12 @@ T:FCBT F
 # write-protected: DEL BIG.ATR, Abort; the free clusters as the ROM now counts them
 D:ro
 K:DEL BIG.ATR\r
+U:Ignore?
+K:A
+P:
+T:FCBT F
+# still write-protected: COPY over BIG.ATR, Abort (zerobas's D-WPFATONCE: an existing file freed first)
+K:COPY T1.ATR BIG.ATR\r
 U:Ignore?
 K:A
 P:
