@@ -5,12 +5,12 @@ r"""session_probe -- a scripted MSX-DOS session under Microsoft's MSXDOS.SYS / C
 step (completeness map S10-S13, C3, C5-C8). Everything observed is the screen; disks are COPIES of the oracle disk.
 
 A script is a list of steps, one per argument after --steps (or a file with one per line, --script FILE):
-  T:text      type the text, then Enter; wait for the A> prompt (cursor at column 3 of a row reading "A>", the
+  T:text      type the text, then Enter; wait for a drive prompt, A> to H> (cursor at column 3 of a row reading one, the
               published CSRY / CSRX cells, steady 0.5 s; 60 s at most, then the step is marked TIMEOUT)
   Q:text      type the text, then Enter; wait for a still screen (2 s): a step that ends at another prompt
   K:text      type the text as is, wait 0.3 s; \r is Enter, \xNN a control key (\x03 Ctrl-C, \x13 Ctrl-S)
-  P:          wait for the A> prompt;   S:  wait for a still screen (2 s);   W:seconds  wait
-  E:          wait for the end of a batch file: the A> prompt with a bare "A>" row right above it (COMMAND prints
+  P:          wait for the prompt;      S:  wait for a still screen (2 s);   W:seconds  wait
+  E:          wait for the end of a batch file: the prompt with a bare one ("A>") right above it (COMMAND prints
               A> before reading each batch line, and again once it finds the file's end; between two lines a disk
               read follows a single A>, so P: can return while the batch still runs -- cmd_batch, 2026-12-18)
   U:text      wait until the screen's last text line ends with `text` (a program's own marker), 60 s at most; a
@@ -372,7 +372,7 @@ def calls_tcl(out):
 
 
 def build(steps, out, dsk, clock=False, dskb=None):
-    """A Tcl state machine: each step acts, then waits -- T: / P: until the A> prompt, Q: / S: until the screen has not changed for 2 s
+    """A Tcl state machine: each step acts, then waits -- T: / P: until a drive prompt, Q: / S: until the screen has not changed for 2 s
     (60 s at most), K: and D: 0.3 s, W: the given time -- then the screen is saved and the next step starts."""
     acts = []
     for st in steps:
@@ -437,7 +437,7 @@ def build(steps, out, dsk, clock=False, dskb=None):
         "  if {$act ne {}} { eval $act }",
         "  if {$w in {stable prompt until batchend}} { set ::waitmode $w; set ::last {}; set ::same 0; set ::waited 0; set ::lag 0; after time 0.25 stable } else {",
         "    after time $w { shot $::i; step } } }",
-        # back at the A> prompt (cursor at column 3 of a row reading "A>", the published CSRY / CSRX cells) and
+        # back at a drive prompt (cursor at column 3 of a row reading "A>" ... "H>" -- B> since 2026-12-18, the published CSRY / CSRX cells) and
         # steady for 0.5 s; any other prompt: the screen unchanged for 8 s; 60 s at most
         "proc atprompt {} {",
         "  lassign [cap::screen] w h",
@@ -445,8 +445,8 @@ def build(steps, out, dsk, clock=False, dskb=None):
         # the row's text starts after the screen's left margin (the BIOS shows 29 of 32 / 37 of 40 columns): skip blanks
         "  set row [string range $h [expr {($y-1)*$w*2}] [expr {$y*$w*2-1}]]",
         "  while {[string range $row 0 1] eq {20}} { set row [string range $row 2 end] }",
-        "  expr {$x == 3 && [string range $row 0 3] eq \"413e\"} }",
-        # E: at the prompt, and the row above reads "A>" alone (the margin's blanks skipped, trailing blanks allowed)
+        "  expr {$x == 3 && [regexp {^4[1-8]3e} $row]} }",
+        # E: at the prompt, and the row above reads a prompt alone (the margin's blanks skipped, trailing blanks allowed)
         "proc batchend {} {",
         "  if {![atprompt]} { return 0 }",
         "  lassign [cap::screen] w h",
@@ -454,7 +454,7 @@ def build(steps, out, dsk, clock=False, dskb=None):
         "  if {$y < 1} { return 0 }",
         "  set row [string range $h [expr {($y-1)*$w*2}] [expr {$y*$w*2-1}]]",
         "  while {[string range $row 0 1] eq {20}} { set row [string range $row 2 end] }",
-        "  regexp {^413e(20)*$} $row }",
+        "  regexp {^4[1-8]3e(20)*$} $row }",
         # the screen's last non-blank text line (the name table's cells as characters), trailing blanks dropped
         "proc lastline {} {",
         "  lassign [cap::screen] w h",

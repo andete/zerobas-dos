@@ -1,9 +1,11 @@
-# C5 TIME / MODE / TYPE / BASIC edge cases (prediction: TIME accepts h, h:m, h:m:s.cc, refuses 7:60 and 24;
-# MODE accepts 1-40, refuses 0 and 41; TYPE shows a tab as spaces to the next multiple of 8, other control codes raw;
-# BASIC HI runs HI.BAS)
+# C5 TIME / MODE / TYPE edge cases (prediction: TIME accepts h, h:m, h:m:s.cc, refuses 7:60 and 24;
+# MODE accepts 1-40, refuses 0 and 41; TYPE shows a tab as spaces to the next multiple of 8, other control codes raw)
+# (2026-12-18: the BASIC steps moved to cmd_basic. BASIC HI does not run HI.BAS: Disk BASIC adds no .BAS, says File
+# not found and stays at Ok, on every machine, under Microsoft's files too -- the steps after it were typed into BASIC
+# (Syntax error); and C-BIOS has no BASIC: the machine starts again and the steps went into the boot's date
+# question, keys lost by timing (wait_audit_20261218.out). Answers recorded again.)
 F:T1.TXT="HELLO\r\n\x1a"
 F:TAB.TXT="A\tB\x07C\x01D\x7fE\r\n12345678\t9\r\n\x1a"
-F:HI.BAS="10 PRINT \"HI THERE\"\r\n20 CALL SYSTEM\r\n\x1a"
 Q:TIME 7:30
 K:\r
 P:
@@ -73,8 +75,3 @@ K:\r
 P:
 T:DIR T1.TXT
 T:TYPE TAB.TXT
-Q:BASIC HI
-P:
-Q:BASIC A:HI.BAS
-P:
-T:DIR T1.TXT

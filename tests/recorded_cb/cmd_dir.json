@@ -794,7 +794,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready"
      ],
-     "step": "K:x",
+     "step": "K:\\r",
      "timeout": false
     },
     {
@@ -878,7 +878,7 @@
       "  Insert diskette for drive A:",
       "  and strike a key when ready"
      ],
-     "step": "K:x",
+     "step": "K:\\r",
      "timeout": false
     },
     {
@@ -982,10 +982,10 @@
   "K:\\x03",
   "P:",
   "Q:DIR B:T1.TXT",
-  "K:x",
+  "K:\\r",
   "P:",
   "Q:DIR T1.TXT",
-  "K:x",
+  "K:\\r",
   "P:"
  ]
 }

@@ -4,6 +4,9 @@
 # (2026-12-15: COPY's R typed once the question shows (U:), not ahead: whether a key typed ahead survives the disk
 # access is timing -- the CF-3300 took it, the HBD-F1 / NMS 8250 dropped it, and under ours the CF-3300 dropped it
 # once our code's timing moved COPY's FOPEN by one disk rotation (m1_wp_revs_20261215.out). Answers recorded again.)
+# (2026-12-18: DEL and REN ask once, not twice: the script's second A went to the prompt, so REN ran as "AREN" and
+# DIR as "IAADIR" (Bad command or file name, under Microsoft's files too; their P: waits timed out). Each now waits
+# for its question (U:) and answers it once (wait_audit_20261218.out). Answers recorded again.)
 F:T1.TXT="HELLO\r\n\x1a"
 D:ro
 T:DIR T1.TXT
@@ -18,22 +21,16 @@ S:
 K:A
 S:
 P:
-Q:DEL T1.TXT
+K:DEL T1.TXT\r
+U:Ignore?
 K:A
-S:
-K:A
-S:
 P:
-Q:REN T1.TXT T9.TXT
+K:REN T1.TXT T9.TXT\r
+U:Ignore?
 K:I
-S:
-K:A
-S:
-K:A
 S:
 P:
 D:main
-P:
 T:DIR T*.TXT
 Q:FORMAT
 K:A

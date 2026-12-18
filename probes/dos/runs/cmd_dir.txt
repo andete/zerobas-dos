@@ -1,4 +1,7 @@
 # C5 DIR: forms, switches, abbreviations, errors, drive B on one drive (MSX2 TH ch.3 2.2 DIR)
+# (2026-12-18: the swap question is answered by Enter, not x: the NMS 8255 has two drives and asks nothing, so its
+# x went to the prompt, DIR ran as "xDIR" (Bad command or file name, under Microsoft's files too) and its P: waits
+# timed out; Enter at a prompt is an empty command line (wait_audit_20261218.out). Answers recorded again.)
 F:T1.TXT="HELLO\r\nWORLD\r\n\x1a"
 F:T2.TXT="SECOND\r\n\x1a"
 F:B1.DAT="AB\x1aCD"
@@ -17,8 +20,8 @@ S:
 K:\x03
 P:
 Q:DIR B:T1.TXT
-K:x
+K:\r
 P:
 Q:DIR T1.TXT
-K:x
+K:\r
 P:

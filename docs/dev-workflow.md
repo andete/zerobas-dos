@@ -94,8 +94,11 @@ have lasting value"):
   `P:`: COMMAND.COM prints `A>` before reading each batch line, so a prompt wait can return between two lines (cmd_batch
   ran that way until 2026-12-18; [batch_racefree_20261218.out](../scratchpad/batch_racefree_20261218.out)). A still
   screen (`Q:`, `S:`) is a marker only where no disk read can follow: a smaller COMMAND.COM loaded within the 2 s
-  where Microsoft's did not (cmd_basic, session_ctrl). Exploratory runs stay in `scratchpad/` as evidence; they are
-  not tests.
+  where Microsoft's did not (cmd_basic, session_ctrl). A key answers a question only where every machine asks it
+  (the CF-3300 alone asks after DIR on an unformatted disk, the NMS 8255 asks no swap question): elsewhere it
+  goes to the prompt. A step whose wait times out took its picture after 60 s -- check each one
+  ([wait_audit_20261218.out](../scratchpad/wait_audit_20261218.out)). `T:` and `P:` take any drive's prompt, A> to H>.
+  Exploratory runs stay in `scratchpad/` as evidence; they are not tests.
 - **How our code is compared.** Our files run as the subject, never replayed; the reference side comes from
   the recorded answers, so no reference ROM and no Microsoft file is needed. [compare_recorded.py](../tools/compare_recorded.py)
   judges a subject's answer by the exactness levels of [spec-plan.md](spec-plan.md), not by equal screens: the disk

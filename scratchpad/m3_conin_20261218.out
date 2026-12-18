@@ -1,0 +1,15 @@
+Result: on zerobas's disk ROM a Ctrl-C typed while CONIN (01h) waits comes back as a key -- PAUSE in a batch goes on, no ^C, no Terminate batch file question -- under Microsoft's pair, on C-BIOS 0.34 (tests/recorded_cb/cmd_batch.json, cmd_open_files.json, before and after today's re-recording) and on ZBDOS_c51fbd5e6 (below); the four references break there (tests/recorded/cmd_batch.json). Both ours agree with Microsoft's on both ROMs, so it is below MSXDOS.SYS: zerobas's. Reported to zerobas's inbox.
+
+#### ZB_REV=c51fbd5e6 DOSDISK=<the reference disk> bash probes/dos/runs/m3_zbfix.sh cmd_batch
+zerobas c51fbd5e6: machine ZBDOS_c51fbd5e6
+######## cmd_batch
+CB: AGREE; accepted 1 x own wording
+
+#### Microsoft's pair on ZBDOS_c51fbd5e6, steps 2-8 (screen's last two rows; timeout = the marker never came)
+2 K:P3\r  ['  A>', '  A>P3']
+3 U:Strike a key when ready  ['  A>PAUSE in p3', '  Strike a key when ready .']
+4 K:\x03  ['  Strike a key when ready', '  A>']
+5 U:Terminate batch file (Y/N)? timeout ['  A>', '  A>.']
+6 K:Y  ['  A>', '  A>Y.']
+7 P: timeout ['  A>', '  A>Y.']
+8 K:P3\r  ['  A>', '  A>YP3']

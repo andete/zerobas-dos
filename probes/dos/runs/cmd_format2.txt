@@ -1,4 +1,8 @@
 # C5 FORMAT: Ctrl-C at each prompt, wrong keys (drive C, choice 9), the unformatted disk, then choice 1 and DIR on it
+# (2026-12-18: DIR on the unformatted disk asks Abort, Retry, Ignore? on the CF-3300 alone (the others report the
+# error and return): its T: timed out there and the next FORMAT was typed into the question (A aborted, T ran: Bad
+# command or file name), so the CF-3300 never reached FORMAT's Ctrl-C. Now Ctrl-C after it -- the question's abort on
+# the CF-3300, a ^C at the prompt elsewhere (wait_audit_20261218.out). Answers recorded again.)
 F:T1.TXT="HELLO\r\n\x1a"
 Q:FORMAT
 K:\x03
@@ -13,7 +17,11 @@ S:
 K:1
 S:
 D:blank
-T:DIR
+K:DIR\r
+S:
+K:\x03
+S:
+P:
 Q:FORMAT
 K:A
 S:

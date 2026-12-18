@@ -52,6 +52,26 @@
     ],
     [
      "02",
+     "09"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "09",
      "1A",
      "11",
@@ -747,7 +767,45 @@
       "  Disk BASIC version 1.0",
       "  File not found",
       "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "Q:BASIC HI",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 1.0",
+      "  Copyright 1983 by Microsoft",
+      "  23430 Bytes free",
+      "  Disk BASIC version 1.0",
+      "  File not found",
+      "  Ok",
       "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "T:CALL SYSTEM",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 1.0",
+      "  Copyright 1983 by Microsoft",
+      "  23430 Bytes free",
+      "  Disk BASIC version 1.0",
+      "  HI THERE",
+      "  A>."
+     ],
+     "step": "T:BASIC A:HI.BAS",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 1.0",
+      "  Copyright 1983 by Microsoft",
+      "  23430 Bytes free",
+      "  Disk BASIC version 1.0",
+      "  HI THERE",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file",
@@ -763,9 +821,7 @@
       "  Copyright 1983 by Microsoft",
       "  23430 Bytes free",
       "  Disk BASIC version 1.0",
-      "  File not found",
-      "  Ok",
-      "  CALL SYSTEM",
+      "  HI THERE",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file",
@@ -785,6 +841,9 @@
     "BASIC HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
     "BASIC NOFILE.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
     "{0D}{0A}A>{BUFIN}",
+    "BASIC HI{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}A>{BUFIN}",
+    "BASIC A:HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
     "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  373760 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
@@ -832,6 +891,26 @@
      "09"
     ],
     [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
      "0E:FF",
      "02*2",
      "19",
@@ -1535,7 +1614,45 @@
       "  Disk BASIC version 1.0",
       "  File not found",
       "  Ok",
+      "  .",
+      "  color  auto   goto   list   run"
+     ],
+     "step": "Q:BASIC HI",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 1.0",
+      "  Copyright 1983 by Microsoft",
+      "  23431 Bytes free",
+      "  Disk BASIC version 1.0",
+      "  File not found",
+      "  Ok",
       "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "T:CALL SYSTEM",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 1.0",
+      "  Copyright 1983 by Microsoft",
+      "  23431 Bytes free",
+      "  Disk BASIC version 1.0",
+      "  HI THERE",
+      "  A>."
+     ],
+     "step": "T:BASIC A:HI.BAS",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 1.0",
+      "  Copyright 1983 by Microsoft",
+      "  23431 Bytes free",
+      "  Disk BASIC version 1.0",
+      "  HI THERE",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   373760 bytes free",
@@ -1550,9 +1667,7 @@
       "  Copyright 1983 by Microsoft",
       "  23431 Bytes free",
       "  Disk BASIC version 1.0",
-      "  File not found",
-      "  Ok",
-      "  CALL SYSTEM",
+      "  HI THERE",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   373760 bytes free",
@@ -1571,6 +1686,9 @@
     "BASIC HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
     "BASIC NOFILE.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
     "{0D}{0A}A>{BUFIN}",
+    "BASIC HI{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}A>{BUFIN}",
+    "BASIC A:HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
     "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   373760 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
@@ -1616,6 +1734,26 @@
      "09"
     ],
     [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
      "0E:FF",
      "02*2",
      "19",
@@ -2312,7 +2450,42 @@
       "  Disk BASIC version 1.0",
       "  File not found",
       "  Ok",
+      "  .",
+      "  color  auto   goto   list   run"
+     ],
+     "step": "Q:BASIC HI",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 1.0",
+      "  File not found",
+      "  Ok",
       "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "T:CALL SYSTEM",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 1.0",
+      "  HI THERE",
+      "  A>."
+     ],
+     "step": "T:BASIC A:HI.BAS",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 1.0",
+      "  HI THERE",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   373760 bytes free",
@@ -2326,9 +2499,7 @@
       "  MSX BASIC version 2.1",
       "  Copyright 1986 by Microsoft",
       "  Disk BASIC version 1.0",
-      "  File not found",
-      "  Ok",
-      "  CALL SYSTEM",
+      "  HI THERE",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   373760 bytes free",
@@ -2347,6 +2518,9 @@
     "BASIC HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
     "BASIC NOFILE.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
     "{0D}{0A}A>{BUFIN}",
+    "BASIC HI{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}A>{BUFIN}",
+    "BASIC A:HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
     "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   373760 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
@@ -2392,6 +2566,26 @@
      "09"
     ],
     [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
      "0E:FF",
      "02*2",
      "19",
@@ -3089,7 +3283,42 @@
       "  Disk BASIC version 1.0",
       "  File not found",
       "  Ok",
+      "  .",
+      "  color  auto   goto   list   run"
+     ],
+     "step": "Q:BASIC HI",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 1.0",
+      "  File not found",
+      "  Ok",
       "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "T:CALL SYSTEM",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 1.0",
+      "  HI THERE",
+      "  A>."
+     ],
+     "step": "T:BASIC A:HI.BAS",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 1.0",
+      "  HI THERE",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   373760 bytes free",
@@ -3103,9 +3332,7 @@
       "  MSX BASIC version 2.1",
       "  Copyright 1986 by Microsoft",
       "  Disk BASIC version 1.0",
-      "  File not found",
-      "  Ok",
-      "  CALL SYSTEM",
+      "  HI THERE",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   373760 bytes free",
@@ -3124,6 +3351,9 @@
     "BASIC HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
     "BASIC NOFILE.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
     "{0D}{0A}A>{BUFIN}",
+    "BASIC HI{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}A>{BUFIN}",
+    "BASIC A:HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
     "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   373760 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
@@ -3140,6 +3370,9 @@
   "T:BASIC HI.BAS",
   "Q:BASIC NOFILE.BAS",
   "T:CALL SYSTEM",
+  "Q:BASIC HI",
+  "T:CALL SYSTEM",
+  "T:BASIC A:HI.BAS",
   "T:DIR T1.TXT"
  ]
 }

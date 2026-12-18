@@ -932,6 +932,184 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "National_CF-3300",
    "steps": [
     {
@@ -1394,7 +1572,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready"
      ],
-     "step": "K:x",
+     "step": "K:\\r",
      "timeout": false
     },
     {
@@ -1478,7 +1656,7 @@
       "  Insert diskette for drive A:",
       "  and strike a key when ready"
      ],
-     "step": "K:x",
+     "step": "K:\\r",
      "timeout": false
     },
     {
@@ -2493,6 +2671,184 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "Philips_VG_8020_HBDF1",
    "steps": [
     {
@@ -2954,7 +3310,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready"
      ],
-     "step": "K:x",
+     "step": "K:\\r",
      "timeout": false
     },
     {
@@ -3038,7 +3394,7 @@
       "  Insert diskette for drive A:",
       "  and strike a key when ready"
      ],
-     "step": "K:x",
+     "step": "K:\\r",
      "timeout": false
     },
     {
@@ -4051,6 +4407,184 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "Philips_NMS_8250",
    "steps": [
     {
@@ -4511,7 +5045,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready"
      ],
-     "step": "K:x",
+     "step": "K:\\r",
      "timeout": false
     },
     {
@@ -4595,7 +5129,7 @@
       "  Insert diskette for drive A:",
       "  and strike a key when ready"
      ],
-     "step": "K:x",
+     "step": "K:\\r",
      "timeout": false
     },
     {
@@ -5224,12 +5758,23 @@
      "02*2",
      "0A"
     ],
-    [],
+    [
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
     [],
     [
      "02",
+     "09",
      "1A",
      "11",
+     "02*30",
+     "09",
+     "02",
+     "1B",
+     "02*8",
      "09",
      "0E:FF",
      "02*2",
@@ -5237,7 +5782,12 @@
      "02*2",
      "0A"
     ],
-    [],
+    [
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
     [],
     []
    ],
@@ -5593,6 +6143,184 @@
      "sha256": "17dbc0f2e76cfc17b14ca92292a2540a53d9c76c44b2678cb60729bea1b2146f",
      "size": 104,
      "time": 33339
+    }
+   ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
     }
    ],
    "diskb": [],
@@ -6034,7 +6762,6 @@
     },
     {
      "screen": [
-      "  SPLIT1   ASM    6476  4-23-03  6:07p",
       "  SCORES   HIG     540  8-16-99  1:36p",
       "  SPLIT1   COM     674  4-23-03  6:07p",
       "  SPLIT2   ASM    7012  4-23-03  6:07p",
@@ -6057,14 +6784,14 @@
       "  A>^C",
       "  A>DIR B:T1.TXT",
       "  File not found",
-      "  A>x."
+      "  A>",
+      "  A>."
      ],
-     "step": "K:x",
+     "step": "K:\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  SPLIT1   ASM    6476  4-23-03  6:07p",
       "  SCORES   HIG     540  8-16-99  1:36p",
       "  SPLIT1   COM     674  4-23-03  6:07p",
       "  SPLIT2   ASM    7012  4-23-03  6:07p",
@@ -6087,14 +6814,14 @@
       "  A>^C",
       "  A>DIR B:T1.TXT",
       "  File not found",
-      "  A>x."
+      "  A>",
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "  SPLIT2   ASM    7012  4-23-03  6:07p",
       "  SPLIT2   COM     700  4-23-03  6:07p",
       "  SPLIT3   ASM    6751  4-23-03  6:07p",
       "  SPLIT3   COM     696  4-23-03  6:07p",
@@ -6114,8 +6841,10 @@
       "  A>^C",
       "  A>DIR B:T1.TXT",
       "  File not found",
-      "  A>xDIR T1.TXT",
-      "  Bad command or file name",
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT      15",
+      "         1 file   372736 bytes free",
       "  A>."
      ],
      "step": "Q:DIR T1.TXT",
@@ -6123,8 +6852,6 @@
     },
     {
      "screen": [
-      "  SPLIT2   ASM    7012  4-23-03  6:07p",
-      "  SPLIT2   COM     700  4-23-03  6:07p",
       "  SPLIT3   ASM    6751  4-23-03  6:07p",
       "  SPLIT3   COM     696  4-23-03  6:07p",
       "  SPLIT4   ASM    7379  4-23-03  6:07p",
@@ -6143,17 +6870,18 @@
       "  A>^C",
       "  A>DIR B:T1.TXT",
       "  File not found",
-      "  A>xDIR T1.TXT",
-      "  Bad command or file name",
-      "  A>x."
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT      15",
+      "         1 file   372736 bytes free",
+      "  A>",
+      "  A>."
      ],
-     "step": "K:x",
+     "step": "K:\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  SPLIT2   ASM    7012  4-23-03  6:07p",
-      "  SPLIT2   COM     700  4-23-03  6:07p",
       "  SPLIT3   ASM    6751  4-23-03  6:07p",
       "  SPLIT3   COM     696  4-23-03  6:07p",
       "  SPLIT4   ASM    7379  4-23-03  6:07p",
@@ -6172,17 +6900,18 @@
       "  A>^C",
       "  A>DIR B:T1.TXT",
       "  File not found",
-      "  A>xDIR T1.TXT",
-      "  Bad command or file name",
-      "  A>x."
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT      15",
+      "         1 file   372736 bytes free",
+      "  A>",
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "  SPLIT2   ASM    7012  4-23-03  6:07p",
-      "  SPLIT2   COM     700  4-23-03  6:07p",
       "  SPLIT3   ASM    6751  4-23-03  6:07p",
       "  SPLIT3   COM     696  4-23-03  6:07p",
       "  SPLIT4   ASM    7379  4-23-03  6:07p",
@@ -6201,12 +6930,15 @@
       "  A>^C",
       "  A>DIR B:T1.TXT",
       "  File not found",
-      "  A>xDIR T1.TXT",
-      "  Bad command or file name",
-      "  A>x."
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT      15",
+      "         1 file   372736 bytes free",
+      "  A>",
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     }
    ],
    "stream": [
@@ -6225,10 +6957,10 @@
     "^C{0D}{0A}A>{BUFIN}",
     "",
     "DIR B:T1.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
-    "x",
+    "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "x",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT      15{0D}{0A}       1 file   372736 bytes free{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
     ""
    ]
@@ -6253,10 +6985,10 @@
   "K:\\x03",
   "P:",
   "Q:DIR B:T1.TXT",
-  "K:x",
+  "K:\\r",
   "P:",
   "Q:DIR T1.TXT",
-  "K:x",
+  "K:\\r",
   "P:"
  ]
 }

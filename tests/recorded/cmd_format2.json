@@ -63,7 +63,9 @@
     [],
     [],
     [
-     "02",
+     "02"
+    ],
+    [
      "09",
      "1A",
      "11"
@@ -73,16 +75,13 @@
      "02*2",
      "19",
      "02*2",
-     "0A",
-     "02",
-     "1A",
-     "11",
-     "09",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
      "0A"
+    ],
+    [],
+    [],
+    [
+     "02",
+     "09"
     ],
     [],
     [],
@@ -483,6 +482,176 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "National_CF-3300",
    "steps": [
     {
@@ -742,6 +911,30 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive nam",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR"
+     ],
+     "step": "K:DIR\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>FORMAT",
@@ -761,11 +954,19 @@
       "  Disk error reading drive A",
       "  Abort, Retry, Ignore? ."
      ],
-     "step": "T:DIR",
-     "timeout": true
+     "step": "S:",
+     "timeout": false
     },
     {
      "screen": [
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
       "  1 - 1 side",
       "  2 - 2 sides",
       "  3 - 1 side, double track",
@@ -775,22 +976,94 @@
       "  Bad parameter",
       "  A>DIR",
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
+      "  Abort, Retry, Ignore? ^C",
       "  A>."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Disk error reading drive A",
+      "  Abort, Retry, Ignore? ^C",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Disk error reading drive A",
+      "  Abort, Retry, Ignore? ^C",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Disk error reading drive A",
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) ."
      ],
      "step": "Q:FORMAT",
      "timeout": false
     },
     {
      "screen": [
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
       "  1 - 1 side",
+      "  2 - 2 sides",
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
@@ -799,21 +1072,19 @@
       "  Bad parameter",
       "  A>DIR",
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A."
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track"
      ],
      "step": "K:A",
      "timeout": false
     },
     {
      "screen": [
+      "  Drive name? (A,B) A",
       "  1 - 1 side",
       "  2 - 2 sides",
       "  3 - 1 side, double track",
@@ -823,15 +1094,14 @@
       "  Bad parameter",
       "  A>DIR",
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A."
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? ."
      ],
      "step": "S:",
      "timeout": false
@@ -847,15 +1117,15 @@
       "  Bad parameter",
       "  A>DIR",
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1."
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready ."
      ],
      "step": "K:1",
      "timeout": false
@@ -871,15 +1141,15 @@
       "  Bad parameter",
       "  A>DIR",
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1."
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready ."
      ],
      "step": "S:",
      "timeout": false
@@ -894,15 +1164,16 @@
       "  Bad parameter",
       "  A>DIR",
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>."
      ],
      "step": "K:\\x03",
@@ -918,15 +1189,16 @@
       "  Bad parameter",
       "  A>DIR",
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>."
      ],
      "step": "S:",
@@ -941,15 +1213,16 @@
       "  Bad parameter",
       "  A>DIR",
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) ."
      ],
@@ -961,21 +1234,22 @@
       "  Bad parameter",
       "  A>DIR",
       "  Disk error reading drive A",
-      "  Abort,rror reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  Abort, Retry, Ignore? ^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
       "  2 - 2 sides",
-      "  3 - 1 side, double track"
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,d"
      ],
      "step": "K:A",
      "timeout": false
@@ -984,15 +1258,16 @@
      "screen": [
       "  A>DIR",
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -1007,15 +1282,16 @@
     {
      "screen": [
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -1031,15 +1307,16 @@
     {
      "screen": [
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -1055,15 +1332,16 @@
     {
      "screen": [
       "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? F",
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  Abort, Retry, Ignore? ^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -1078,14 +1356,15 @@
     },
     {
      "screen": [
-      "  Abort, Retry, Ignore? O",
-      "  Abort, Retry, Ignore? R",
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -1102,12 +1381,13 @@
     },
     {
      "screen": [
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -1126,12 +1406,13 @@
     },
     {
      "screen": [
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -1150,12 +1431,13 @@
     },
     {
      "screen": [
-      "  Disk error reading drive A",
-      "  Abort, Retry, Ignore? M",
-      "  Abort, Retry, Ignore? A",
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -1174,9 +1456,10 @@
     },
     {
      "screen": [
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -1199,9 +1482,10 @@
     },
     {
      "screen": [
-      "  A>T",
-      "  Bad command or file name",
-      "  A>A1^C",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  Strike a key when ready",
+      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -1237,17 +1521,21 @@
     "{0D}{0A}Bad parameter{0D}{0A}{0D}{0A}A>{BUFIN}",
     "",
     "",
-    "DIR{0D}{0A}{1B}x5{0D}{0D}{0A}Disk error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "F{0D}{0A}Abort, Retry, Ignore? O{0D}{0A}Abort, Retry, Ignore? R{0D}{0A}{0D}{0A}Disk error reading drive A{0D}{0A}Abort, Retry, Ignore? M{0D}{0A}Abort, Retry, Ignore? A{0D}{0A}{0D}{0A}A>{BUFIN}T{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "A",
-    "",
-    "1",
-    "",
+    "DIR{0D}{0A}",
+    "{1B}x5{0D}{0D}{0A}Disk error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
     "^C{0D}{0A}A>{BUFIN}",
+    "",
     "",
     "FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
     "A{0D}{0A}{0D}{0A}1 - 1 side{0D}{0A}2 - 2 sides{0D}{0A}3 - 1 side, double track{0D}{0A}",
     "4 - 2 sides,double track{0D}{0A}{0D}{0A}? ",
+    "1{0D}{0A}Strike a key when ready ",
+    "",
+    "{0D}{0A}Aborted{0D}{0A}A>{BUFIN}",
+    "",
+    "FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
+    "A{0D}{0A}{0D}{0A}1 - 1 side{0D}{0A}2 - 2 sides{0D}{0A}3 - 1 side, double track{0D}{0A}4 - 2 sides,d",
+    "ouble track{0D}{0A}{0D}{0A}? ",
     "1{0D}{0A}Strike a key when ready ",
     "",
     "",
@@ -1321,7 +1609,9 @@
     [],
     [],
     [
-     "02",
+     "02"
+    ],
+    [
      "09",
      "1A",
      "11",
@@ -1331,6 +1621,15 @@
      "02*2",
      "0A"
     ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
     [
      "02",
      "09"
@@ -2156,6 +2455,30 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 -",
+      "  1 - Single sided, 9 sectors",
+      "  2 - Double sided, 9 sectors",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR"
+     ],
+     "step": "K:DIR\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>FORMAT",
@@ -2174,7 +2497,7 @@
       "  drive A",
       "  A>."
      ],
-     "step": "T:DIR",
+     "step": "S:",
      "timeout": false
     },
     {
@@ -2195,6 +2518,78 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
+      "  A>."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single sided, 9 sectors",
+      "  2 - Double sided, 9 sectors",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Unsupported media type error reading",
+      "  drive A",
+      "  A>^C",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single sided, 9 sectors",
+      "  2 - Double sided, 9 sectors",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Unsupported media type error reading",
+      "  drive A",
+      "  A>^C",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single sided, 9 sectors",
+      "  2 - Double sided, 9 sectors",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Unsupported media type error reading",
+      "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) ."
      ],
@@ -2206,6 +2601,7 @@
       "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) C",
+      "  Drive name? (A,B) C",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
       "  2 - Double sided, 9 sectors",
@@ -2213,9 +2609,9 @@
       "  Strike a key when ready",
       "  Bad parameter",
       "  A>DIR",
-      "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2226,7 +2622,6 @@
     },
     {
      "screen": [
-      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) C",
       "  Drive name? (A,B) A",
@@ -2238,6 +2633,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2249,7 +2645,6 @@
     },
     {
      "screen": [
-      "  A>FORMAT",
       "  Drive name? (A,B) C",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2260,6 +2655,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2272,7 +2668,6 @@
     },
     {
      "screen": [
-      "  A>FORMAT",
       "  Drive name? (A,B) C",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2283,6 +2678,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2295,7 +2691,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
       "  2 - Double sided, 9 sectors",
       "  ? 9",
@@ -2304,6 +2699,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2318,7 +2714,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
       "  2 - Double sided, 9 sectors",
       "  ? 9",
@@ -2327,6 +2722,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2349,6 +2745,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2364,13 +2761,14 @@
     },
     {
      "screen": [
-      "  Strike a key when ready",
       "  Bad parameter",
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
+      "  1 - Single sided, 9 sectors",
       "  1 - Single sided, 9 sectors",
       "  2 - Double sided, 9 sectors",
       "  ? 1",
@@ -2386,11 +2784,11 @@
     },
     {
      "screen": [
-      "  Strike a key when ready",
       "  Bad parameter",
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2409,10 +2807,10 @@
     },
     {
      "screen": [
-      "  Bad parameter",
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2432,10 +2830,10 @@
     },
     {
      "screen": [
-      "  Bad parameter",
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2455,10 +2853,10 @@
     },
     {
      "screen": [
-      "  Bad parameter",
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2480,6 +2878,7 @@
      "screen": [
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2501,7 +2900,7 @@
     },
     {
      "screen": [
-      "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2525,7 +2924,7 @@
     },
     {
      "screen": [
-      "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2549,7 +2948,7 @@
     },
     {
      "screen": [
-      "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single sided, 9 sectors",
@@ -2636,10 +3035,14 @@
     "{0D}{0A}Bad parameter{0D}{0A}{0D}{0A}A>{BUFIN}",
     "",
     "",
-    "DIR{0D}{0A}{1B}x5{0D}{0D}{0A}Unsupported media type error reading drive A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR{0D}{0A}",
+    "{1B}x5{0D}{0D}{0A}Unsupported media type error reading drive A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}A>{BUFIN}",
+    "",
+    "",
     "FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
-    "A{0D}{0A}{0D}{0A}1 - Single sided, 9 sectors{0D}{0A}2 - Double sided, 9 sectors{0D}{0A}{0D}{0A}",
-    "? ",
+    "A{0D}{0A}{0D}{0A}1 - Single sided, 9 sectors{0D}{0A}2 - Double sided, 9 sectors{0D}{0A}",
+    "{0D}{0A}? ",
     "1{0D}{0A}Strike a key when ready ",
     "",
     "{0D}{0A}Aborted{0D}{0A}A>{BUFIN}",
@@ -2721,13 +3124,24 @@
      "02",
      "09",
      "1A",
-     "11",
+     "11"
+    ],
+    [
      "0E:FF",
      "02*2",
      "19",
      "02*2",
      "0A"
     ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
     [
      "02",
      "09"
@@ -3129,6 +3543,176 @@
      "sha256": "17dbc0f2e76cfc17b14ca92292a2540a53d9c76c44b2678cb60729bea1b2146f",
      "size": 104,
      "time": 33339
+    }
+   ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
     }
    ],
    "machine": "Philips_NMS_8250",
@@ -3366,6 +3950,28 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single Side",
+      "  2 - Double Side",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR"
+     ],
+     "step": "K:DIR\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  A>",
@@ -3385,7 +3991,7 @@
       "  drive A",
       "  A>."
      ],
-     "step": "T:DIR",
+     "step": "S:",
      "timeout": false
     },
     {
@@ -3406,6 +4012,79 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
+      "  A>."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single Side",
+      "  2 - Double Side",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Unsupported media type error reading",
+      "  drive A",
+      "  A>^C",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single Side",
+      "  2 - Double Side",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Unsupported media type error reading",
+      "  drive A",
+      "  A>^C",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single Side",
+      "  2 - Double Side",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Unsupported media type error reading",
+      "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) ."
      ],
@@ -3429,6 +4108,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3455,6 +4135,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3466,7 +4147,6 @@
     },
     {
      "screen": [
-      "  A>",
       "  A>FORMAT",
       "  Drive name? (A,B)",
       "  Aborted",
@@ -3481,6 +4161,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3493,7 +4174,6 @@
     },
     {
      "screen": [
-      "  A>",
       "  A>FORMAT",
       "  Drive name? (A,B)",
       "  Aborted",
@@ -3508,6 +4188,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3520,7 +4201,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B)",
       "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) C",
@@ -3533,6 +4213,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3547,7 +4228,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B)",
       "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) C",
@@ -3560,6 +4240,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3574,7 +4255,6 @@
     },
     {
      "screen": [
-      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) C",
       "  Drive name? (A,B) A",
@@ -3586,6 +4266,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3601,7 +4282,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B) A",
       "  1 - Single Side",
       "  2 - Double Side",
       "  ? 9",
@@ -3610,6 +4290,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3628,7 +4309,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B) A",
       "  1 - Single Side",
       "  2 - Double Side",
       "  ? 9",
@@ -3637,6 +4317,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3655,7 +4336,6 @@
     },
     {
      "screen": [
-      "  1 - Single Side",
       "  2 - Double Side",
       "  ? 9",
       "  Strike a key when ready",
@@ -3663,6 +4343,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3682,7 +4363,6 @@
     },
     {
      "screen": [
-      "  1 - Single Side",
       "  2 - Double Side",
       "  ? 9",
       "  Strike a key when ready",
@@ -3690,6 +4370,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3709,7 +4390,6 @@
     },
     {
      "screen": [
-      "  1 - Single Side",
       "  2 - Double Side",
       "  ? 9",
       "  Strike a key when ready",
@@ -3717,6 +4397,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3736,11 +4417,11 @@
     },
     {
      "screen": [
-      "  Strike a key when ready",
       "  Bad parameter",
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3765,6 +4446,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3791,6 +4473,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3817,6 +4500,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3840,8 +4524,8 @@
     },
     {
      "screen": [
-      "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3868,8 +4552,8 @@
     },
     {
      "screen": [
-      "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -3909,7 +4593,11 @@
     "{0D}{0A}Bad parameter{0D}{0A}{0D}{0A}A>{BUFIN}",
     "",
     "",
-    "DIR{0D}{0A}{1B}x5{0D}{0D}{0A}Unsupported media type error reading drive A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR{0D}{0A}{1B}x5{0D}",
+    "{0D}{0A}Unsupported media type error reading drive A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}A>{BUFIN}",
+    "",
+    "",
     "FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
     "A{0D}{0A}1 - Single Side{0D}{0A}2 - Double Side{0D}{0A}? ",
     "",
@@ -3994,13 +4682,24 @@
      "02",
      "09",
      "1A",
-     "11",
+     "11"
+    ],
+    [
      "0E:FF",
      "02*2",
      "19",
      "02*2",
      "0A"
     ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
     [
      "02",
      "09"
@@ -4402,6 +5101,176 @@
      "sha256": "17dbc0f2e76cfc17b14ca92292a2540a53d9c76c44b2678cb60729bea1b2146f",
      "size": 104,
      "time": 33339
+    }
+   ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
     }
    ],
    "diskb": [],
@@ -4640,6 +5509,28 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single Side",
+      "  2 - Double Side",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR"
+     ],
+     "step": "K:DIR\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.08",
       "  A>",
@@ -4659,7 +5550,7 @@
       "  drive A",
       "  A>."
      ],
-     "step": "T:DIR",
+     "step": "S:",
      "timeout": false
     },
     {
@@ -4680,6 +5571,79 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
+      "  A>."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single Side",
+      "  2 - Double Side",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Unsupported media type error reading",
+      "  drive A",
+      "  A>^C",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single Side",
+      "  2 - Double Side",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Unsupported media type error reading",
+      "  drive A",
+      "  A>^C",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FORMAT",
+      "  Drive name? (A,B)",
+      "  Aborted",
+      "  A>FORMAT",
+      "  Drive name? (A,B) C",
+      "  Drive name? (A,B) A",
+      "  1 - Single Side",
+      "  2 - Double Side",
+      "  ? 9",
+      "  Strike a key when ready",
+      "  Bad parameter",
+      "  A>DIR",
+      "  Unsupported media type error reading",
+      "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) ."
      ],
@@ -4703,6 +5667,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4729,6 +5694,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4740,7 +5706,6 @@
     },
     {
      "screen": [
-      "  A>",
       "  A>FORMAT",
       "  Drive name? (A,B)",
       "  Aborted",
@@ -4755,6 +5720,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4767,7 +5733,6 @@
     },
     {
      "screen": [
-      "  A>",
       "  A>FORMAT",
       "  Drive name? (A,B)",
       "  Aborted",
@@ -4782,6 +5747,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4794,7 +5760,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B)",
       "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) C",
@@ -4807,6 +5772,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4821,7 +5787,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B)",
       "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) C",
@@ -4834,6 +5799,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4848,7 +5814,6 @@
     },
     {
      "screen": [
-      "  Aborted",
       "  A>FORMAT",
       "  Drive name? (A,B) C",
       "  Drive name? (A,B) A",
@@ -4860,6 +5825,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4875,7 +5841,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B) A",
       "  1 - Single Side",
       "  2 - Double Side",
       "  ? 9",
@@ -4884,6 +5849,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4902,7 +5868,6 @@
     },
     {
      "screen": [
-      "  Drive name? (A,B) A",
       "  1 - Single Side",
       "  2 - Double Side",
       "  ? 9",
@@ -4911,6 +5876,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4929,7 +5895,6 @@
     },
     {
      "screen": [
-      "  1 - Single Side",
       "  2 - Double Side",
       "  ? 9",
       "  Strike a key when ready",
@@ -4937,6 +5902,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4956,7 +5922,6 @@
     },
     {
      "screen": [
-      "  1 - Single Side",
       "  2 - Double Side",
       "  ? 9",
       "  Strike a key when ready",
@@ -4964,6 +5929,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -4983,7 +5949,6 @@
     },
     {
      "screen": [
-      "  1 - Single Side",
       "  2 - Double Side",
       "  ? 9",
       "  Strike a key when ready",
@@ -4991,6 +5956,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -5010,11 +5976,11 @@
     },
     {
      "screen": [
-      "  Strike a key when ready",
       "  Bad parameter",
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -5039,6 +6005,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -5065,6 +6032,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -5091,6 +6059,7 @@
       "  A>DIR",
       "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -5114,8 +6083,8 @@
     },
     {
      "screen": [
-      "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -5142,8 +6111,8 @@
     },
     {
      "screen": [
-      "  Unsupported media type error reading",
       "  drive A",
+      "  A>^C",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - Single Side",
@@ -5183,7 +6152,11 @@
     "{0D}{0A}Bad parameter{0D}{0A}{0D}{0A}A>{BUFIN}",
     "",
     "",
-    "DIR{0D}{0A}{1B}x5{0D}{0D}{0A}Unsupported media type error reading drive A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR{0D}{0A}{1B}x5{0D}",
+    "{0D}{0A}Unsupported media type error reading drive A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}A>{BUFIN}",
+    "",
+    "",
     "FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
     "A{0D}{0A}1 - Single Side{0D}{0A}2 - Double Side{0D}{0A}? ",
     "",
@@ -5221,7 +6194,11 @@
   "K:1",
   "S:",
   "D:blank",
-  "T:DIR",
+  "K:DIR\\r",
+  "S:",
+  "K:\\x03",
+  "S:",
+  "P:",
   "Q:FORMAT",
   "K:A",
   "S:",

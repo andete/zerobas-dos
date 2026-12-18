@@ -455,30 +455,6 @@
      "02*2",
      "0A"
     ],
-    [
-     "02",
-     "09"
-    ],
-    [
-     "09",
-     "0F",
-     "09",
-     "2A",
-     "02*14",
-     "09",
-     "0A"
-    ],
-    [
-     "02*2",
-     "09*2",
-     "0A"
-    ],
-    [],
-    [
-     "02*2",
-     "09*2",
-     "0A"
-    ],
     []
    ],
    "disk": [
@@ -513,14 +489,6 @@
      "sha256": "b8d636b627fb24169a3b5bb6c3170815603e6823362626e54733f92830ec36d5",
      "size": 24,
      "time": 0
-    },
-    {
-     "attr": 32,
-     "date": 0,
-     "name": "HI.BAS",
-     "sha256": "9433a7384d3462ab4754cd7e7356107f1c44ef9ebcc37bf9c23d309955be54d9",
-     "size": 38,
-     "time": 0
     }
    ],
    "disk0": [
@@ -539,10 +507,6 @@
     {
      "name": "TAB.TXT",
      "size": 24
-    },
-    {
-     "name": "HI.BAS",
-     "size": 38
     }
    ],
    "machine": "CBDOS_v0_34",
@@ -1602,7 +1566,7 @@
       "      A>DIR T1.TXT",
       "      T1       TXT       8",
       "             1 file",
-      "        716800 bytes free",
+      "        717824 bytes free",
       "      A>"
      ],
      "step": "T:DIR T1.TXT",
@@ -1640,10 +1604,10 @@
      "screen": [
       "                7",
       "                1",
-      "                6",
+      "                7",
       "                8",
-      "                0",
-      "                0",
+      "                2",
+      "                4",
       "                b",
       "                y",
       "                t",
@@ -1740,10 +1704,10 @@
      "screen": [
       "                7",
       "                1",
-      "                6",
+      "                7",
       "                8",
-      "                0",
-      "                0",
+      "                2",
+      "                4",
       "                b",
       "                y",
       "                t",
@@ -1841,10 +1805,10 @@
      "screen": [
       "                7",
       "                1",
-      "                6",
+      "                7",
       "                8",
-      "                0",
-      "                0",
+      "                2",
+      "                4",
       "                b",
       "                y",
       "                t",
@@ -1889,7 +1853,7 @@
       "A>DIR T1.TXT",
       "T1       TXT       8",
       "       1 file",
-      "  716800 bytes free",
+      "  717824 bytes free",
       "A>"
      ],
      "step": "T:DIR T1.TXT",
@@ -1901,7 +1865,7 @@
       "A>DIR T1.TXT",
       "T1       TXT       8",
       "       1 file",
-      "  716800 bytes free",
+      "  717824 bytes free",
       "A>TYPE TAB.TXT",
       "A       BCE",
       "12345678        9",
@@ -1912,100 +1876,18 @@
     },
     {
      "screen": [
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "......................V0.34.....",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................",
-      "................................"
+      "A>",
+      "A>DIR T1.TXT",
+      "T1       TXT       8",
+      "       1 file",
+      "  717824 bytes free",
+      "A>TYPE TAB.TXT",
+      "A       BCE",
+      "12345678        9",
+      "A>"
      ],
-     "step": "Q:BASIC HI",
+     "step": "T:TYPE TAB.TXT",
      "timeout": false
-    },
-    {
-     "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:"
-     ],
-     "step": "P:",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date: BASIC A:HI.B",
-      "  Invalid date",
-      "  Enter new date:"
-     ],
-     "step": "Q:BASIC A:HI.BAS",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date: BASIC A:HI.B",
-      "  Invalid date",
-      "  Enter new date:"
-     ],
-     "step": "P:",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date: BASIC A:HI.B",
-      "  Invalid date",
-      "  Enter new date: DIR T1.TXT",
-      "  Invalid date",
-      "  Enter new date:"
-     ],
-     "step": "T:DIR T1.TXT",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date: BASIC A:HI.B",
-      "  Invalid date",
-      "  Enter new date: DIR T1.TXT",
-      "  Invalid date",
-      "  Enter new date:"
-     ],
-     "step": "T:DIR T1.TXT",
-     "timeout": true
     }
    ],
    "stream": [
@@ -2060,29 +1942,24 @@
     "MODE 20{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8       1 file{0D}{0A}  716800 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
     "MODE 1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       1 file{0D}{0A}  716800 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
     "MODE 0{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       1 file{0D}{0A}  716800 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
     "MODE 41{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       1 file{0D}{0A}  716800 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
     "MODE 32{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  716800 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
     "TYPE TAB.TXT{0D}{0A}{1B}x5{0D}A       B{07}C{01}D{7F}E{0D}{0A}12345678        9{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "BASIC HI{0D}{0A}{1B}x5{0D}",
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
-    "BASIC A:HI.B{0D}{0D}{0A}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "",
-    "DIR T1.TXT{0D}{0D}{0A}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
     ""
    ]
   }
@@ -2090,7 +1967,6 @@
  "script": [
   "F:T1.TXT=\"HELLO\\r\\n\\x1a\"",
   "F:TAB.TXT=\"A\\tB\\x07C\\x01D\\x7fE\\r\\n12345678\\t9\\r\\n\\x1a\"",
-  "F:HI.BAS=\"10 PRINT \\\"HI THERE\\\"\\r\\n20 CALL SYSTEM\\r\\n\\x1a\"",
   "Q:TIME 7:30",
   "K:\\r",
   "P:",
@@ -2159,11 +2035,6 @@
   "K:\\r",
   "P:",
   "T:DIR T1.TXT",
-  "T:TYPE TAB.TXT",
-  "Q:BASIC HI",
-  "P:",
-  "Q:BASIC A:HI.BAS",
-  "P:",
-  "T:DIR T1.TXT"
+  "T:TYPE TAB.TXT"
  ]
 }

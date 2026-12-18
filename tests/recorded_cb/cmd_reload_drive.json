@@ -32,13 +32,12 @@
      "0F"
     ],
     [],
-    [],
     [
-     "09"
+     "09",
+     "1A",
+     "27"
     ],
     [
-     "1A",
-     "27",
      "1A",
      "02",
      "0E:FF",
@@ -67,9 +66,6 @@
      "02*2",
      "0A"
     ],
-    [],
-    [],
-    [],
     []
    ],
    "disk": [
@@ -136,7 +132,7 @@
       "  A>B:",
       "  B>"
      ],
-     "step": "Q:B:",
+     "step": "T:B:",
      "timeout": false
     },
     {
@@ -151,23 +147,8 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready"
      ],
-     "step": "Q:A:TINY",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>B:",
-      "  B>A:TINY",
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready"
-     ],
-     "step": "S:",
-     "timeout": false
+     "step": "T:A:TINY",
+     "timeout": true
     },
     {
      "screen": [
@@ -194,7 +175,8 @@
       "  A>B:",
       "  B>A:TINY",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  and strike a key when ready",
+      "  ."
      ],
      "step": "U:when ready",
      "timeout": false
@@ -211,7 +193,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "  T",
-      "  B>BER",
+      "  B>OBER",
       "  ."
      ],
      "step": "K:x",
@@ -229,7 +211,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "  T",
-      "  B>BER",
+      "  B>OBER",
       "  Bad command or file name",
       "  B>."
      ],
@@ -248,12 +230,12 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "  T",
-      "  B>BER",
+      "  B>OBER",
       "  Bad command or file name",
       "  B>A:",
       "  A>."
      ],
-     "step": "Q:A:",
+     "step": "T:A:",
      "timeout": false
     },
     {
@@ -268,87 +250,23 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "  T",
-      "  B>BER",
+      "  B>OBER",
       "  Bad command or file name",
       "  B>A:",
       "  A>."
      ],
-     "step": "S:",
+     "step": "T:A:",
      "timeout": false
-    },
-    {
-     "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>B:",
-      "  B>A:TINY",
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready",
-      "  T",
-      "  B>BER",
-      "  Bad command or file name",
-      "  B>A:",
-      "  A>x."
-     ],
-     "step": "K:x",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>B:",
-      "  B>A:TINY",
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready",
-      "  T",
-      "  B>BER",
-      "  Bad command or file name",
-      "  B>A:",
-      "  A>x."
-     ],
-     "step": "S:",
-     "timeout": false
-    },
-    {
-     "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>B:",
-      "  B>A:TINY",
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready",
-      "  T",
-      "  B>BER",
-      "  Bad command or file name",
-      "  B>A:",
-      "  A>x."
-     ],
-     "step": "S:",
-     "timeout": true
     }
    ],
    "stream": [
     "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}B:{0D}{0A}{0D}{0A}B>{BUFIN}",
     "A:TINY{0D}{0A}{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
-    "",
     "{0D}{0A}",
-    "{1B}y",
-    "5{0D}T{0D}{0A}B>{BUFIN}BER{0D}{0A}",
+    "{1B}y5{0D}",
+    "T{0D}{0A}B>{BUFIN}OBER{0D}{0A}",
     "Bad command or file name{0D}{0A}{0D}{0A}B>{BUFIN}",
     "A:{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "x",
-    "",
     ""
    ]
   }
@@ -356,16 +274,12 @@
  "script": [
   "F:CLOBBER.COM=2100003911C0FF19110002B7ED52444D2100023600545D130BEDB0C9",
   "F:TINY.COM=1E540E02CD0500C9",
-  "Q:B:",
-  "Q:A:TINY",
-  "S:",
+  "T:B:",
+  "T:A:TINY",
   "K:A:CLOBBER\\r",
   "U:when ready",
   "K:x",
   "U:B>",
-  "Q:A:",
-  "S:",
-  "K:x",
-  "S:"
+  "T:A:"
  ]
 }

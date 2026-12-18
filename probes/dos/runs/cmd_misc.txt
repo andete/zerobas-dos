@@ -2,10 +2,18 @@
 # (2026-12-15: the last step S:, not P: -- after the x typed at A> no prompt comes, so P: could only time out after
 # 60 s, and on the HBD-F1 that picture once caught the screen laid out at the wrong width under ours, a capture
 # transient that came and went with our code's timing. Answers recorded again.)
+# (2026-12-18: the drive change is B:, then A:, each waited for at its prompt -- T: takes B> since then. The x keys
+# assumed a swap question at B:, which comes only with the first disk access on B: (cmd_dir has it): they went to the
+# B> prompt, DIR ran as "xDIR" (Bad command or file name, under Microsoft's files too), and the P: waits timed out
+# (wait_audit_20261218.out). DATE 85-02-03 is invalid on the machines that read month-day-year (VG-8020, NMS
+# 8250 / 8255): its T: timed out at the question and the next DATE answered it; now Q:, Enter, P:, as DATE 2-3-85.
+# Answers recorded again.)
 Q:DATE
 K:\r
 P:
-T:DATE 85-02-03
+Q:DATE 85-02-03
+K:\r
+P:
 Q:DATE
 K:\r
 P:
@@ -40,12 +48,5 @@ K:x
 P:
 T:REM anything at all
 T:NOSUCH
-Q:B:
-K:x
-P:
-Q:DIR T1.TXT
-K:x
-P:
-Q:A:
-K:x
-S:
+T:B:
+T:A:

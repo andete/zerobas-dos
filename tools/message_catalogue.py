@@ -24,6 +24,18 @@ import messages as M  # noqa: E402
 MACHINES = {"CF": "CF-3300", "HB": "VG-8020 + HBD-F1", "M2": "NMS 8250", "M5": "NMS 8255"}
 
 
+SNAP = ("K:", "W:", "D:", "B:", "X:")   # steps that take their picture at a moment, not at a marker
+
+
+def midprint(t, st, nxt):
+    """a snapshot step (K: W: D: B: X:) caught a row while it was printed: the row is the start of a row on the next
+    step's screen, the cell under the cursor (shown as '.') standing for any one character (wait_audit_20261218.out)"""
+    if not t or st["step"][:2] not in SNAP or not nxt:
+        return False
+    pat = "^" + "".join("." if ch == "." else re.escape(ch) for ch in t)
+    return any(re.match(pat, M.clean(r)) and (len(M.clean(r)) > len(t) or "." in t) for r in nxt[0]["screen"])
+
+
 def scan(rec_dir=None):
     seen = {}              # class -> {"rows": {machine: set(wording)}, "scripts": set()}
     other = {}             # kind -> count
@@ -33,7 +45,7 @@ def scan(rec_dir=None):
         script = os.path.basename(f)[:-5]
         d = json.load(open(f))
         for key, m in d["machines"].items():
-            for st in m["steps"]:
+            for si, st in enumerate(m["steps"]):
                 rows = st["screen"]
                 skip = False
                 for i, r in enumerate(rows):
@@ -56,6 +68,8 @@ def scan(rec_dir=None):
                                 break
                     if c is not None and c[1] == "wrap-tail":
                         tails.add(M.clean(r))
+                    if c is None and midprint(M.clean(r), st, m["steps"][si + 1:si + 2]):
+                        c = ("other", "mid-print", None)
                     if c is None:                               # decided after the scan: a confirmed tail, or not
                         top.setdefault(M.clean(r), set()).add((script, key))
                         continue

@@ -77,6 +77,29 @@
     [],
     [],
     [],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "2E",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
     []
    ],
    "disk": [
@@ -1017,36 +1040,7 @@
       "  Strike a key when ready ^C",
       "  A>V"
      ],
-     "step": "T:VERIFY ON",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  LINE 0387 OF THE LONG FILE",
-      "  LINE 0388 OF THE LONG FILE",
-      "  LINE 0389 OF THE LONG FILE",
-      "  LINE 0390 OF THE LONG FILE",
-      "  LINE 0391 OF THE LONG FILE",
-      "  LINE 0392 OF THE LONG FILE",
-      "  LINE 0393 OF THE LONG FILE",
-      "  LINE 0394 OF THE LONG FILE",
-      "  LINE 0395 OF THE LONG FILE",
-      "  LINE 0396 OF THE LONG FILE",
-      "  LINE 0397 OF THE LONG FILE",
-      "  LINE 0398 OF THE LONG FILE",
-      "  LINE 0399 OF THE LONG FILE",
-      "  LINE 0400 OF THE LONG FILE",
-      "  A>TYPE LONG.TXT",
-      "  LINE 0001 OF THE LONG FILE",
-      "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  LINE 0004 OF THE LONG FILE",
-      "  ^C",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  A>V"
-     ],
-     "step": "K:\\x0e",
+     "step": "K:VERIFY ON\\r",
      "timeout": false
     },
     {
@@ -1075,8 +1069,8 @@
       "  Strike a key when ready ^C",
       "  A>V"
      ],
-     "step": "T:VERIFY OFF",
-     "timeout": true
+     "step": "S:",
+     "timeout": false
     },
     {
      "screen": [
@@ -1102,10 +1096,150 @@
       "  ^C",
       "  A>PAUSE",
       "  Strike a key when ready ^C",
-      "  A>V"
+      "  A>V."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0387 OF THE LONG FILE",
+      "  LINE 0388 OF THE LONG FILE",
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  LINE 0004 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0387 OF THE LONG FILE",
+      "  LINE 0388 OF THE LONG FILE",
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  LINE 0004 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V."
+     ],
+     "step": "K:\\x0e",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  LINE 0004 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>."
+     ],
+     "step": "T:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  LINE 0004 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>VERIFY OFF",
+      "  A>."
      ],
      "step": "T:VERIFY OFF",
-     "timeout": true
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  LINE 0004 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>VERIFY OFF",
+      "  A>."
+     ],
+     "step": "T:VERIFY OFF",
+     "timeout": false
     }
    ],
    "stream": [
@@ -1127,6 +1261,10 @@
     "V",
     "",
     "",
+    "",
+    "",
+    "{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "VERIFY OFF{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -1206,6 +1344,29 @@
     [],
     [],
     [],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "2E",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
     []
    ],
    "disk": [
@@ -2146,36 +2307,7 @@
       "  Strike a key when ready ^C",
       "  A>V"
      ],
-     "step": "T:VERIFY ON",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  LINE 0386 OF THE LONG FILE",
-      "  LINE 0387 OF THE LONG FILE",
-      "  LINE 0388 OF THE LONG FILE",
-      "  LINE 0389 OF THE LONG FILE",
-      "  LINE 0390 OF THE LONG FILE",
-      "  LINE 0391 OF THE LONG FILE",
-      "  LINE 0392 OF THE LONG FILE",
-      "  LINE 0393 OF THE LONG FILE",
-      "  LINE 0394 OF THE LONG FILE",
-      "  LINE 0395 OF THE LONG FILE",
-      "  LINE 0396 OF THE LONG FILE",
-      "  LINE 0397 OF THE LONG FILE",
-      "  LINE 0398 OF THE LONG FILE",
-      "  LINE 0399 OF THE LONG FILE",
-      "  LINE 0400 OF THE LONG FILE",
-      "  A>TYPE LONG.TXT",
-      "  LINE 0001 OF THE LONG FILE",
-      "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  LINE 0004 OF THE LON^C",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  A>V"
-     ],
-     "step": "K:\\x0e",
+     "step": "K:VERIFY ON\\r",
      "timeout": false
     },
     {
@@ -2204,8 +2336,8 @@
       "  Strike a key when ready ^C",
       "  A>V"
      ],
-     "step": "T:VERIFY OFF",
-     "timeout": true
+     "step": "S:",
+     "timeout": false
     },
     {
      "screen": [
@@ -2231,10 +2363,150 @@
       "  LINE 0004 OF THE LON^C",
       "  A>PAUSE",
       "  Strike a key when ready ^C",
-      "  A>V"
+      "  A>V."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0386 OF THE LONG FILE",
+      "  LINE 0387 OF THE LONG FILE",
+      "  LINE 0388 OF THE LONG FILE",
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  LINE 0004 OF THE LON^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0386 OF THE LONG FILE",
+      "  LINE 0387 OF THE LONG FILE",
+      "  LINE 0388 OF THE LONG FILE",
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  LINE 0004 OF THE LON^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V."
+     ],
+     "step": "K:\\x0e",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  LINE 0004 OF THE LON^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>."
+     ],
+     "step": "T:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  LINE 0004 OF THE LON^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>VERIFY OFF",
+      "  A>."
      ],
      "step": "T:VERIFY OFF",
-     "timeout": true
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  LINE 0004 OF THE LON^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>VERIFY OFF",
+      "  A>."
+     ],
+     "step": "T:VERIFY OFF",
+     "timeout": false
     }
    ],
    "stream": [
@@ -2256,6 +2528,10 @@
     "V",
     "",
     "",
+    "",
+    "",
+    "{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "VERIFY OFF{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -2333,6 +2609,29 @@
     [],
     [],
     [],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "2E",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
     []
    ],
    "disk": [
@@ -3264,36 +3563,7 @@
       "  Strike a key when ready ^C",
       "  A>V"
      ],
-     "step": "T:VERIFY ON",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  LINE 0386 OF THE LONG FILE",
-      "  LINE 0387 OF THE LONG FILE",
-      "  LINE 0388 OF THE LONG FILE",
-      "  LINE 0389 OF THE LONG FILE",
-      "  LINE 0390 OF THE LONG FILE",
-      "  LINE 0391 OF THE LONG FILE",
-      "  LINE 0392 OF THE LONG FILE",
-      "  LINE 0393 OF THE LONG FILE",
-      "  LINE 0394 OF THE LONG FILE",
-      "  LINE 0395 OF THE LONG FILE",
-      "  LINE 0396 OF THE LONG FILE",
-      "  LINE 0397 OF THE LONG FILE",
-      "  LINE 0398 OF THE LONG FILE",
-      "  LINE 0399 OF THE LONG FILE",
-      "  LINE 0400 OF THE LONG FILE",
-      "  A>TYPE LONG.TXT",
-      "  LINE 0001 OF THE LONG FILE",
-      "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  ^C",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  A>V"
-     ],
-     "step": "K:\\x0e",
+     "step": "K:VERIFY ON\\r",
      "timeout": false
     },
     {
@@ -3322,8 +3592,8 @@
       "  Strike a key when ready ^C",
       "  A>V"
      ],
-     "step": "T:VERIFY OFF",
-     "timeout": true
+     "step": "S:",
+     "timeout": false
     },
     {
      "screen": [
@@ -3349,10 +3619,150 @@
       "  ^C",
       "  A>PAUSE",
       "  Strike a key when ready ^C",
-      "  A>V"
+      "  A>V."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0386 OF THE LONG FILE",
+      "  LINE 0387 OF THE LONG FILE",
+      "  LINE 0388 OF THE LONG FILE",
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0386 OF THE LONG FILE",
+      "  LINE 0387 OF THE LONG FILE",
+      "  LINE 0388 OF THE LONG FILE",
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V."
+     ],
+     "step": "K:\\x0e",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>."
+     ],
+     "step": "T:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>VERIFY OFF",
+      "  A>."
      ],
      "step": "T:VERIFY OFF",
-     "timeout": true
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>VERIFY OFF",
+      "  A>."
+     ],
+     "step": "T:VERIFY OFF",
+     "timeout": false
     }
    ],
    "stream": [
@@ -3374,6 +3784,10 @@
     "V",
     "",
     "",
+    "",
+    "",
+    "{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "VERIFY OFF{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -3451,6 +3865,29 @@
     [],
     [],
     [],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "2E",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
     []
    ],
    "disk": [
@@ -4383,36 +4820,7 @@
       "  Strike a key when ready ^C",
       "  A>V"
      ],
-     "step": "T:VERIFY ON",
-     "timeout": true
-    },
-    {
-     "screen": [
-      "  LINE 0386 OF THE LONG FILE",
-      "  LINE 0387 OF THE LONG FILE",
-      "  LINE 0388 OF THE LONG FILE",
-      "  LINE 0389 OF THE LONG FILE",
-      "  LINE 0390 OF THE LONG FILE",
-      "  LINE 0391 OF THE LONG FILE",
-      "  LINE 0392 OF THE LONG FILE",
-      "  LINE 0393 OF THE LONG FILE",
-      "  LINE 0394 OF THE LONG FILE",
-      "  LINE 0395 OF THE LONG FILE",
-      "  LINE 0396 OF THE LONG FILE",
-      "  LINE 0397 OF THE LONG FILE",
-      "  LINE 0398 OF THE LONG FILE",
-      "  LINE 0399 OF THE LONG FILE",
-      "  LINE 0400 OF THE LONG FILE",
-      "  A>TYPE LONG.TXT",
-      "  LINE 0001 OF THE LONG FILE",
-      "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  ^C",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  A>V"
-     ],
-     "step": "K:\\x0e",
+     "step": "K:VERIFY ON\\r",
      "timeout": false
     },
     {
@@ -4441,8 +4849,8 @@
       "  Strike a key when ready ^C",
       "  A>V"
      ],
-     "step": "T:VERIFY OFF",
-     "timeout": true
+     "step": "S:",
+     "timeout": false
     },
     {
      "screen": [
@@ -4468,10 +4876,150 @@
       "  ^C",
       "  A>PAUSE",
       "  Strike a key when ready ^C",
-      "  A>V"
+      "  A>V."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0386 OF THE LONG FILE",
+      "  LINE 0387 OF THE LONG FILE",
+      "  LINE 0388 OF THE LONG FILE",
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0386 OF THE LONG FILE",
+      "  LINE 0387 OF THE LONG FILE",
+      "  LINE 0388 OF THE LONG FILE",
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V."
+     ],
+     "step": "K:\\x0e",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0389 OF THE LONG FILE",
+      "  LINE 0390 OF THE LONG FILE",
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>."
+     ],
+     "step": "T:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>VERIFY OFF",
+      "  A>."
      ],
      "step": "T:VERIFY OFF",
-     "timeout": true
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  LINE 0391 OF THE LONG FILE",
+      "  LINE 0392 OF THE LONG FILE",
+      "  LINE 0393 OF THE LONG FILE",
+      "  LINE 0394 OF THE LONG FILE",
+      "  LINE 0395 OF THE LONG FILE",
+      "  LINE 0396 OF THE LONG FILE",
+      "  LINE 0397 OF THE LONG FILE",
+      "  LINE 0398 OF THE LONG FILE",
+      "  LINE 0399 OF THE LONG FILE",
+      "  LINE 0400 OF THE LONG FILE",
+      "  A>TYPE LONG.TXT",
+      "  LINE 0001 OF THE LONG FILE",
+      "  LINE 0002 OF THE LONG FILE",
+      "  LINE 0003 OF THE LONG FILE",
+      "  ^C",
+      "  A>PAUSE",
+      "  Strike a key when ready ^C",
+      "  A>V",
+      "  Bad command or file name",
+      "  A>VERIFY OFF",
+      "  A>."
+     ],
+     "step": "T:VERIFY OFF",
+     "timeout": false
     }
    ],
    "stream": [
@@ -4493,6 +5041,10 @@
     "V",
     "",
     "",
+    "",
+    "",
+    "{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "VERIFY OFF{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     ""
    ]
   }
@@ -4514,8 +5066,12 @@
   "K:\\x03",
   "P:",
   "K:\\x10",
-  "T:VERIFY ON",
+  "K:VERIFY ON\\r",
+  "S:",
+  "X:stop",
+  "S:",
   "K:\\x0e",
+  "T:",
   "T:VERIFY OFF"
  ]
 }

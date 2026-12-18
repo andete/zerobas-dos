@@ -949,7 +949,7 @@
       "  A>B:",
       "  B>."
      ],
-     "step": "Q:B:",
+     "step": "T:B:",
      "timeout": false
     },
     {
@@ -974,7 +974,7 @@
       "         2 files   728064 bytes free",
       "  B>."
      ],
-     "step": "Q:DIR",
+     "step": "T:DIR",
      "timeout": false
     },
     {
@@ -1001,7 +1001,7 @@
       "  B>."
      ],
      "step": "T:COPY B1.TXT A:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
@@ -1027,7 +1027,7 @@
       "  B>A:",
       "  A>."
      ],
-     "step": "Q:A:",
+     "step": "T:A:",
      "timeout": false
     },
     {
@@ -1054,7 +1054,7 @@
       "         1 file   372736 bytes free",
       "  A>."
      ],
-     "step": "Q:DIR B1.TXT",
+     "step": "T:DIR B1.TXT",
      "timeout": false
     },
     {
@@ -1080,7 +1080,7 @@
       "  A>REN B:T1.TXT T2.TXT",
       "  A>."
      ],
-     "step": "Q:REN B:T1.TXT T2.TXT",
+     "step": "T:REN B:T1.TXT T2.TXT",
      "timeout": false
     },
     {
@@ -1106,7 +1106,7 @@
       "  A>DEL B:B1.TXT",
       "  A>."
      ],
-     "step": "Q:DEL B:B1.TXT",
+     "step": "T:DEL B:B1.TXT",
      "timeout": false
     },
     {
@@ -1132,7 +1132,7 @@
       "         1 file   729088 bytes free",
       "  A>."
      ],
-     "step": "Q:DIR B:",
+     "step": "T:DIR B:",
      "timeout": false
     },
     {
@@ -1157,7 +1157,7 @@
       "  A>B:",
       "  B>."
      ],
-     "step": "Q:B:",
+     "step": "T:B:",
      "timeout": false
     },
     {
@@ -1861,15 +1861,15 @@
   "T:TYPE B:B1.TXT",
   "T:COPY T1.TXT B:",
   "T:DIR B:",
-  "Q:B:",
-  "Q:DIR",
+  "T:B:",
+  "T:DIR",
   "T:COPY B1.TXT A:",
-  "Q:A:",
-  "Q:DIR B1.TXT",
-  "Q:REN B:T1.TXT T2.TXT",
-  "Q:DEL B:B1.TXT",
-  "Q:DIR B:",
-  "Q:B:",
+  "T:A:",
+  "T:DIR B1.TXT",
+  "T:REN B:T1.TXT T2.TXT",
+  "T:DEL B:B1.TXT",
+  "T:DIR B:",
+  "T:B:",
   "Q:A:CLOBBER",
   "S:",
   "K:x",

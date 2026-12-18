@@ -69,3 +69,14 @@
       its current ROM; what remains is C-BIOS's next disk-ROM tag, which CI waits for.
       zerobas's Retry repeats the transfer (Microsoft's ROMs retry with media byte 0 and fail, code 0Ch / 0Dh): a
       deliberate difference of theirs; our handler prints from the code it gets, so it shows the right text either way.
+      ➕ 2026-12-18, a new one on zerobas's side, older than the batch markers that showed it
+      ([m3_conin_20261218.out](../../scratchpad/m3_conin_20261218.out)): a Ctrl-C typed while CONIN (01h) waits comes back
+      as a key -- PAUSE in a batch goes on, with no "^C" and no "Terminate batch file" -- on C-BIOS 0.34 and on
+      c51fbd5e6, under Microsoft's pair as under ours; the four references break. The recorded C-BIOS answers hold it
+      (cmd_batch's and cmd_open_files' Terminate / batch-end markers time out there), so CI agrees today and will differ
+      once zerobas's ROM breaks: record those two again then. Reported to zerobas's inbox.
+      ➕ 2026-12-18, another on zerobas's side, older than today's waits that showed it
+      ([wait_audit_20261218.out](../../scratchpad/wait_audit_20261218.out)): FORMAT's choice question takes no
+      out-of-range key -- `9` is not echoed and the next key is the choice, where the references end with "Bad
+      parameter" -- on C-BIOS 0.34 and c51fbd5e6, under Microsoft's pair as under ours; cmd_format2's C-BIOS answer
+      holds it (its later steps land in that format). Reported to zerobas's inbox.
