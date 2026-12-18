@@ -20,7 +20,7 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 
 - [x] **INVENTORY OF CONTRACTS A-D: EVERY CELL AND ENTRY, [P] OR [A] (D-P0SURFACE).** -> [D-P0SURFACE](todo/done/D-P0SURFACE.md) <!-- item:done/D-P0SURFACE -->
 
-- [ ] **WHICH CORPUS PROGRAMS USE MORE THAN $0005 AND PAGE 0 (D-P0CORPUS).** -> [D-P0CORPUS](todo/open/D-P0CORPUS.md) <!-- item:open/D-P0CORPUS -->
+- [x] **WHICH CORPUS PROGRAMS USE MORE THAN $0005 AND PAGE 0 (D-P0CORPUS).** -> [D-P0CORPUS](todo/done/D-P0CORPUS.md) <!-- item:done/D-P0CORPUS -->
 
 - [x] **THE SWAP MATRIX'S REFERENCE TRANSCRIPTS (D-P0BASELINE).** -> [D-P0BASELINE](todo/done/D-P0BASELINE.md) <!-- item:done/D-P0BASELINE -->
 - [ ] **FIVE RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).** -> [D-M3CBIOS](todo/open/D-M3CBIOS.md) <!-- item:open/D-M3CBIOS -->

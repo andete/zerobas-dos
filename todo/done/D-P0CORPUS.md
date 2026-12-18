@@ -1,4 +1,4 @@
-- [ ] **WHICH CORPUS PROGRAMS USE MORE THAN $0005 AND PAGE 0 (D-P0CORPUS).**
+- [x] **WHICH CORPUS PROGRAMS USE MORE THAN $0005 AND PAGE 0 (D-P0CORPUS).**
       🎚️ TIER 2 — Phase 0, measurement 3. Needs D-P0MASK.
       Run the disk corpus on Microsoft's files, watching jumps and memory accesses made from TPA code that land outside
       the TPA (other than `$0005` and `$0000`). Record addresses only, never values (Joost 2026-12-02, after zerobas's
@@ -93,3 +93,12 @@
       or writes the V9938's own ports; [m4_msx2flag_20261218.out](../../scratchpad/m4_msx2flag_20261218.out) checks it
       with a program of ours) marks 9 programs, on both machines alike; only 1 of the 24 that differ on the CF-3300
       alone is among them. MSX2-only programs are not why runs differ on the CF-3300.
+      ✅ 2026-12-18, **closed** (Joost: "Yes"). The three addresses left "decide later" on 2026-12-03 are answered by
+      measurement: `$D606` + 3n is no jump table but a 3-byte-stride read across COMMAND.COM's cells, its cause the
+      move-down of D-M4RELOC (closed, a known limit); the 40 KB program that reads and writes `$D700`-`$D702` agrees under
+      ours on the CF-3300 and the NMS 8250 ([m4_corpus_20261216.out](../../scratchpad/m4_corpus_20261216.out),
+      5384b29126), so there is nothing to honour; `$F347`-`$F348` is the disk ROM's own work area, not MSXDOS.SYS's.
+      M4 ends with the sweep's 126 differing programs at 52 of 252 runs agreeing
+      ([m4_resweep_20261218.out](../../scratchpad/m4_resweep_20261218.out)); every difference is judged -- leftover memory,
+      COMMAND.COM's part of the TPA or page 0 outside its entries, the slot entries' registers, VERSION's flags: not
+      supported, documented (program-environment.md).
