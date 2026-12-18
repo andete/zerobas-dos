@@ -1,0 +1,26 @@
+Result: PROGENV 4 (DIRIO, E = FFh, polled until a key, then Ctrl-C) differs under ours on zerobas's disk ROM (d11245c65) whatever ran before -- alone it ends in BREAK, after PROGENV 2 or 3 it returns R=FF at once; Microsoft's pair gives R=03 every time. Ours sends DIRIO to $5454, the entry the reference ROMs give it (rom-surface.md); there it reads a key when E = FFh (PROGENV 4 agrees on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 in CI). zerobas's $5454 is CONOUT only: E = FFh is written as a character, and the write's Ctrl-C check gives BREAK. zerobas's DIRIO input half is reached only through $F37D. zerobas's to change (D-M3CBIOS); nothing for ours. The 2026-12-17 note that it agreed when run alone does not hold on this ROM.
+
+#### DOSDISK=<the reference disk> bash probes/dos/runs/m3_progenv4.sh   (ZB_REV=d11245c65)
+######## cases 4
+CB: 3 difference(s)
+   information step 3 'S:': reference ('own-program-output', 'R=03') / subject ('BREAK', ())
+   calls       command lines: 5 BUFIN calls against 4
+   stream      command lines: 5 BUFIN calls against 4
+######## cases 2 4
+CB: 4 difference(s)
+   information step 6 'U:W': reference (nothing) / subject ('unclassified', '.R=FF')
+   information step 8 'S:': reference (nothing) / subject ('BREAK', ())
+   calls       command lines: 6 BUFIN calls against 5
+   stream      command lines: 6 BUFIN calls against 5
+######## cases 3 4
+CB: 4 difference(s)
+   information step 6 'U:W': reference (nothing) / subject ('unclassified', '.R=FF')
+   information step 8 'S:': reference ('own-program-output', 'R=03') / subject ('BREAK', ())
+   calls       command lines: 7 BUFIN calls against 6
+   stream      command lines: 7 BUFIN calls against 6
+######## cases 2 3 4
+CB: 4 difference(s)
+   information step 11 'U:W': reference (nothing) / subject ('unclassified', '.R=FF')
+   information step 13 'S:': reference (nothing) / subject ('BREAK', ())
+   calls       command lines: 8 BUFIN calls against 7
+   stream      command lines: 8 BUFIN calls against 7

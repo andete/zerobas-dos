@@ -58,6 +58,11 @@
       look at. The fixes reach C-BIOS's own machine with the next disk-ROM tag; CI stays on 0.34 until then.
       ➕ 2026-12-17, zerobas d11245c65 (its `$5183` prints the CR LF Microsoft's handler calls it for):
       session_errors and cmd_open_wp agree ([m3_zbfix2_20261217.out](../../scratchpad/m3_zbfix2_20261217.out)). Left on
-      zerobas's side: none, once the next disk-ROM tag reaches C-BIOS. Left on ours: cmd_progenv's PROGENV 4 (R=FF).
+      zerobas's side: PROGENV 4, below. Left on ours: none.
+      ➕ 2026-12-18, cmd_progenv's PROGENV 4 is zerobas's ([m3_progenv4_20261218.out](../../scratchpad/m3_progenv4_20261218.out),
+      [m3_progenv4.sh](../../probes/dos/runs/m3_progenv4.sh)): it differs alone too (BREAK), and returns R=FF at once after
+      PROGENV 2 or 3. Ours sends DIRIO to `$5454` (rom-surface.md), which on the references reads a key when E = FFh;
+      zerobas's `$5454` is CONOUT only, so E = FFh is written and the write's Ctrl-C check gives BREAK. Reported to
+      zerobas's inbox.
       zerobas's Retry repeats the transfer (Microsoft's ROMs retry with media byte 0 and fail, code 0Ch / 0Dh): a
       deliberate difference of theirs; our handler prints from the code it gets, so it shows the right text either way.
