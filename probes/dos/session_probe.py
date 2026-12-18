@@ -494,7 +494,8 @@ def build(steps, out, dsk, clock=False, dskb=None):
         # screen as 32 columns for one poll: cmd_misc, cmd_progenv under our COMMAND.COM); the usual case unchanged
         "      || ($::waitmode eq {until} && [string match \"*$::want\" [lastline]] && ([lindex $s 0] == $::lastw || $::same >= 1))",
         "      || $::waited > 240} { if {$::waited > 240} { shot \"$::i TIMEOUT\" } else { shot $::i }; step; return }",
-        "  set d [expr {max(0.0, 0.25 - $::lag)}]; set ::lag 0; after time $d stable }",
+        # (no max(): CI's openMSX 21.0 Tcl has no tcl::mathfunc::max)
+        "  set d [expr {0.25 - $::lag}]; if {$d < 0} { set d 0 }; set ::lag 0; after time $d stable }",
         'set ::p3 {}; set ::lag 0; set ::p3off 0',
         'after time 14 { set ::p3 [get_selected_slot 3]; type "\\r"; after time 4 step }',
         "after time 900 exit", ""])
