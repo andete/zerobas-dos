@@ -26,9 +26,8 @@ r_bdos: ld (usrsp),sp
         ret
 
 d_none: xor a                   ; not a function (31h-FFh): A = B = 0, F = 44h, DE and HL kept, as Microsoft's
-        ld b,a                  ; (m4_fn6b_20261216.out; a memory manager calls the MSX-DOS 2 6Bh / 6Ch)
-        ld hl,(rg_hl)
-        ret
+        ld b,a                  ; (m4_fn6b_20261216.out; a memory manager calls the MSX-DOS 2 6Bh / 6Ch); HL is
+        ret                     ; still the caller's: r_disp has only stored it
 
 ; r_disp: one function, on our stack. Every function ends up in the disk ROM: at its de-facto entry (by RET after
 ; $F368, then $F36B), or through $F37D when its entry was never measured. FCB functions get a copy of the caller's
@@ -277,8 +276,8 @@ ld_z:   ld (de),a
         ld de,0
         ld ix,(dpba)
         ld iy,LDFCB             ; SP = $DC00: r_load is entered with it, every push since popped
-        ld a,1
-        or a                    ; AF = $0100: no flag set
+        xor a
+        inc a                   ; AF = $0100: no flag set (INC keeps the carry XOR cleared)
         ei
         jp TPA
 ld_ask: ld hl,reltxt
@@ -307,15 +306,12 @@ rcall:  ld bc,RAMP1             ; DE called in the disk ROM: $F368, RET to DE, R
 dskerr: push ix
         push iy
         add a,'A'
-        ld d,a
-        ld e,c
-        push de                 ; D = the drive letter, E = the code
-        ld a,d
         ld (t_dl),a             ; the letter in its text
+        push bc                 ; C = the code
         call crlf
-        pop de                  ; (pstr leaves its last character in E)
-        push de
-        ld a,e
+        pop bc
+        push bc
+        ld a,c
         ld hl,t_bf              ; FEh / FFh: "Bad FAT, drive d"
         cp 0FEh
         jr nc,de_dv
@@ -332,18 +328,18 @@ dskerr: push ix
 de_k:   call pstr
         ld hl,t_er
         call pstr
-        pop de
-        push de
+        pop bc
+        push bc
         ld hl,t_rd
-        bit 0,e
+        bit 0,c
         jr z,de_rw
         ld hl,t_wr
 de_rw:  call pstr
         ld hl,t_dv
 de_dv:  call pstr               ; " drive d", CR LF
-        pop de
+        pop bc
+        ld a,c
         ld c,2                  ; Bad FAT and 0Ah: abort, no question
-        ld a,e
         cp 0FEh
         jr nc,de_x
         cp 0Ah
@@ -431,11 +427,10 @@ rdslt:  push hl
 wrslt:  push hl
         ld hl,wrh
 rw:     di
-        ld (cf_slot),a
         ld (cf_jp+1),hl
         pop hl
-        ld a,h
-        ld (cf_pg),a
+        ld (cf_pg-1),hl         ; H into cf_pg (L lands in cf_slot, written next)
+        ld (cf_slot),a
         jr cf_core
 rdh:    ld a,(hl)
         ret
@@ -463,12 +458,8 @@ callf:  ex (sp),hl
 ; CALSLT: IY high = slot, IX = address
 cslt:   di
         ld (cf_jp+1),ix
-        push af
-        ld a,ixh
-        ld (cf_pg),a
-        ld a,iyh
-        ld (cf_slot),a
-        pop af
+        ld (cf_pg-1),ix         ; IX high into cf_pg (its low byte lands in cf_slot, written next)
+        ld (cf_slot-1),iy       ; IY high into cf_slot (its low byte in cf_hl's high byte, not read before cf_sv)
         ; fall through
 
 ; cf_core: cf_slot, cf_pg (an address high byte: its page is switched) and cf_jp set; registers the caller's;

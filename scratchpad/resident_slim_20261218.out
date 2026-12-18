@@ -1,0 +1,43 @@
+Result: the resident part 12 bytes smaller (ends at $DB28, was $DB34; CODEEND $DB34): d_none no longer reloads HL (r_disp has only stored it), CALSLT stores IX / IY by word (A and F untouched), RDSLT / WRSLT store the page by word (WRSLT now gives back A = the slot, was the address's high byte; neither is Microsoft's, rom-surface.md), the disk-error handler keeps the code in C (it now returns B as the ROM gave it), r_load sets AF = $0100 by XOR / INC. M1 (our MSXDOS.SYS, Microsoft's COMMAND.COM) on the CF-3300, VG-8020 + HBD-F1, NMS 8250 and NMS 8255: 27 of 28 runs agree; cmd_batch on the HB differs at step 11 (a stream line cut one character later) -- the same with the unchanged build (SUBJECT_REV=HEAD, below), so not this change.
+
+#### DOSDISK=<the reference disk> bash probes/dos/runs/subject.sh session_errors cmd_open_wp cmd_progenv cmd_reload_drive cmd_batch session_ctrl session_reload
+######## session_errors
+CF: AGREE; accepted 2 x a file under test in a listing; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording
+M2: AGREE; accepted 2 x a file under test in a listing; accepted 1 x own wording
+M5: AGREE; accepted 2 x a file under test in a listing; accepted 1 x own wording
+######## cmd_open_wp
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_progenv
+CF: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_reload_drive
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_batch
+CF: AGREE; accepted 1 x own wording
+HB: 1 difference(s); accepted 1 x own wording
+   stream      step 11 'T:P4 A B C D E F G H I J': line 0: reference ' A B C D E F G H I J{0D}{0A}Bad command or file name{0D}{0A}...' / subject 'A B C D E F G H I J{0D}{0A}Bad command or file name{0D}{0A}{...'
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## session_ctrl
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording; accepted 2 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_reload
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+
+#### SUBJECT_REV=HEAD SUBJECT_MACHINES=HB ... subject.sh cmd_batch (before this change)
+HB: 1 difference(s); accepted 1 x own wording
+   stream      step 11 'T:P4 A B C D E F G H I J': line 0: reference ' A B C D E F G H I J{0D}{0A}Bad command or file name{0D}{0A}...' / subject 'A B C D E F G H I J{0D}{0A}Bad command or file name{0D}{0A}{...'
