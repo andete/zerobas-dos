@@ -110,3 +110,6 @@
       ours agrees on the four references and on C-BIOS 0.34, so it joins CI. Microsoft's pair on C-BIOS 0.34 shows
       zerobas's D-FCBHIDDEN and D-FMAKEFREE (the hidden file opened and renamed with drive byte 0; no cluster back after
       FMAKE over a file); on 3b1140630 it agrees with the references.
+      ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
+      in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
+      D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.
