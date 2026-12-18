@@ -64,5 +64,8 @@
       PROGENV 2 or 3. Ours sends DIRIO to `$5454` (rom-surface.md), which on the references reads a key when E = FFh;
       zerobas's `$5454` is CONOUT only, so E = FFh is written and the write's Ctrl-C check gives BREAK. Reported to
       zerobas's inbox.
+      ➕ 2026-12-18, zerobas c51fbd5e6 (`$5454` with E = FFh reads a key, as the references): cmd_progenv agrees
+      ([m3_zbfix3_20261218.out](../../scratchpad/m3_zbfix3_20261218.out)). Every script left on zerobas's side now agrees on
+      its current ROM; what remains is C-BIOS's next disk-ROM tag, which CI waits for.
       zerobas's Retry repeats the transfer (Microsoft's ROMs retry with media byte 0 and fail, code 0Ch / 0Dh): a
       deliberate difference of theirs; our handler prints from the code it gets, so it shows the right text either way.

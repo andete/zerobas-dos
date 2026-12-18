@@ -1,0 +1,6 @@
+Result: zerobas c51fbd5e6 ($5454 with E = FFh reads a key or 00h, as the reference ROMs' DIRIO), machine ZBDOS_c51fbd5e6, Microsoft's pair recorded there and both ours judged against it: cmd_progenv AGREE -- PROGENV 4 now returns R=03 as under Microsoft's. With d11245c65's session_errors and cmd_open_wp (m3_zbfix2_20261217.out), every script of D-M3CBIOS agrees on zerobas's current ROM.
+
+#### ZB_REV=c51fbd5e6 bash probes/dos/runs/m3_zbfix.sh cmd_progenv
+zerobas c51fbd5e6: machine ZBDOS_c51fbd5e6
+######## cmd_progenv
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
