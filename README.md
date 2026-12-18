@@ -127,7 +127,7 @@ The tests in [probes/dos/](probes/dos/) run openMSX without a window. You need:
 
 None of these are in the repository. The recorded sessions are in [tests/recorded/](tests/recorded/) and
 [tests/recorded_cb/](tests/recorded_cb/), the test scripts in [probes/dos/runs/](probes/dos/runs/), and their
-outputs in [scratchpad/](scratchpad/).
+outputs in [evidence/](evidence/).
 
 Replay Microsoft's files against the recordings (this checks the test setup itself):
 

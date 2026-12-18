@@ -6,7 +6,7 @@
 # probes/dos/rdseq.asm opens a 3-record file of ours and reads it with RDSEQ three times, printing A and its own FCB's
 # bytes 12-36 after each call -- under ours (build/) and under Microsoft's MSXDOS.SYS, one after the other.
 #   bash probes/dos/runs/m1_rdseq.sh [machines]        default M2 (80 columns)
-# Output as committed: scratchpad/m1_rdseq_20261215.out (the build with $F306 set: all three records read)
+# Output as committed: evidence/m1_rdseq_20261215.out (the build with $F306 set: all three records read)
 #
 # The experiments that found the cause, each a build of ours or of rdseq.asm with one change (the finding:
 # rom-surface.md, "$F306"); with the cell left 00h ours read one record and then A = 01h:
@@ -21,7 +21,7 @@
 # more room, msxdos.inc: CODEEND); slice 4 removed them when the dispatcher changed.
 # XING=1 runs Microsoft's side only, through bdosmap_probe.py (rows 1 FOPEN, 2-4 RDSEQ; ruling 2026-12-03): the
 # registers at each entry by RET (SP included), and the addresses MSXDOS.SYS's own code writes from $4030's floor up
-# (the address and the writer's class, never a value). As committed: scratchpad/m1_rdseq_xing_20261215.out
+# (the address and the writer's class, never a value). As committed: evidence/m1_rdseq_xing_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 if [ -n "${XING:-}" ]; then

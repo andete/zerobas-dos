@@ -13,7 +13,7 @@
 # 2. Ours, traced (session_probe --trace) on cmd_open_wp's own COPY steps (keys R I A A), built from 97cd1d6 (no
 #    $50A9 in the warm boot: no second question after the A) and from the working tree.
 #   bash probes/dos/runs/m1_wp.sh [machines]        default M2 (SKIP_MS=1: ours only; REVS="commit ... work")
-# Output as committed: scratchpad/m1_wp_20261215.out
+# Output as committed: evidence/m1_wp_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 NOISE="IX=0038|7900|DDA9|DE92|DF07|DE4F|53A8|00B7|00A2|009C|009F|DE96|hooks"

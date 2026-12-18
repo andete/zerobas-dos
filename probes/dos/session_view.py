@@ -4,7 +4,7 @@
 """session_view -- read a session_probe.py output: per machine and step, only the screen lines that are new since the
 step before (the longest overlap of the two screens is dropped), then the files of ours on the disk afterwards.
 
-    python3 probes/dos/session_view.py scratchpad/cmd_copy_20261203.out [CF]
+    python3 probes/dos/session_view.py evidence/cmd_copy_20261203.out [CF]
 """
 import re
 import sys

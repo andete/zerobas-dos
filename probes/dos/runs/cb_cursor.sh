@@ -6,7 +6,7 @@
 # disk ROM, booted from tests/base/) and on the NMS 8250 (M2): the screen's last two non-blank rows once at A> (the
 # probe answers the date with Return). A cursor shows as "." after the prompt in the screen dump.
 #   make dos && bash probes/dos/runs/cb_cursor.sh
-# Output as committed: scratchpad/cb_cursor_20261216.out
+# Output as committed: evidence/cb_cursor_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/cb_cursor"

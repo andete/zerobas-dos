@@ -6,6 +6,6 @@
       Microsoft's MSX-DOS on both machines (a .COM exerciser, the oracle disk copied), buffer in page 0, 1 and 3.
       ✅ **MEASURED 2026-12-03** ([phase0-f37d.md](../../docs/phase0-f37d.md) rules 6, 7, 10): under Microsoft's MSX-DOS,
       RDABS / WRABS work with the buffer in pages 3, 2, 1 and 0 on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250
-      ([absbuf](../../scratchpad/absbuf_20261203.out)); the oracle disk does not boot on the VG-8020 + NMS 1200 in
+      ([absbuf](../../evidence/absbuf_20261203.out)); the oracle disk does not boot on the VG-8020 + NMS 1200 in
       openMSX. So Microsoft's MSXDOS.SYS bridges the page-0 case our published-services environment fails on (NMS 1200,
       NMS 8250); a page-3 buffer works on all five ROMs. What the bridge is: D-ABSBRIDGE.

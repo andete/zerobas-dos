@@ -5,7 +5,7 @@
 # M4: the registers a program gets at its entry, under Microsoft's pair and both ours (args_probe.py's ARGS.COM, one
 # line "ARGS"): the corpus sweep's divergent programs part before any call or outside read.
 #   bash probes/dos/runs/m4_entry.sh            machines: M4_MACHINES (default CF HB M2)
-# Output as committed: scratchpad/m4_entry_20261217.out
+# Output as committed: evidence/m4_entry_20261217.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_entry"; rm -rf $T; mkdir -p $T/both

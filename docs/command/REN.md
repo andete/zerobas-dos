@@ -32,7 +32,7 @@ A>RENAME <file spec> <new name>
 | `REN *.TMP *.OLD` | every match renamed | `[M]` `[P]` |
 | a drive that is not there on the first name (`REN C:X Y`) | `Invalid drive specification` | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
 | a drive on the new name (`REN X C:Y`, X not on the disk) | `Rename error` | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
-| `REN B:...` on a two-drive machine (NMS 8255) | works on drive B's disk | `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]` |
+| `REN B:...` on a two-drive machine (NMS 8255) | works on drive B's disk | `[M [cmd_twodrive_20261213.out](../../evidence/cmd_twodrive_20261213.out)]` |
 
 ## Implementation notes
 
@@ -50,6 +50,6 @@ For implementers: how the reference does it, as measured.
 ---
 
 Measured on: the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250, the same apart from DIR's
-layout and the dates shown (compared step by step: [compare_20261203.out](../../scratchpad/compare_20261203.out)), with
-Microsoft's COMMAND.COM 1.08 ([cmd_delren_20261203.out](../../scratchpad/cmd_delren_20261203.out));
+layout and the dates shown (compared step by step: [compare_20261203.out](../../evidence/compare_20261203.out)), with
+Microsoft's COMMAND.COM 1.08 ([cmd_delren_20261203.out](../../evidence/cmd_delren_20261203.out));
 [cmd_drive.json](../../tests/recorded/cmd_drive.json) also on the NMS 8255.

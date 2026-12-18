@@ -7,7 +7,7 @@
 # arguments X.Y, B: and Z:Q (an invalid drive), prints the main registers, the alternate registers, I and IFF2 at a program's
 # entry, under Microsoft's pair and both ours, run twice in a row.
 #   bash probes/dos/runs/m4_alt.sh            machines: M4_MACHINES (default CF HB M2)
-# Output as committed: scratchpad/m4_alt_20261217.out
+# Output as committed: evidence/m4_alt_20261217.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_alt"; rm -rf $T; mkdir -p $T/both

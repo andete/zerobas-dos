@@ -41,17 +41,17 @@ On the Philips VG-8020 + HBD-F1 and NMS 8250 (month first, MM-DD-YY) the date is
 | `DATE 2-3-85`, format 1 | sets it (back at the prompt) | `[M]` |
 | `DATE 2-3-85` on format 0, `DATE 85-02-03` on format 1, `DATE 13-13-13` | "Invalid date" and "Enter new date:" again; Enter keeps the old date | `[M]` |
 | NMS 8250 (clock) | `DATE` shows the clock's date (the host's date under openMSX) | `[M]` |
-| an answer longer than 12 characters | the first 12 are taken; each key more rings the bell and is not shown (`85-3-3XXXXXXXXX` → `85-3-3XXXXXX`, taken) | `[M [date_answer_20261217.out](../../scratchpad/date_answer_20261217.out)]` |
+| an answer longer than 12 characters | the first 12 are taken; each key more rings the bell and is not shown (`85-3-3XXXXXXXXX` → `85-3-3XXXXXX`, taken) | `[M [date_answer_20261217.out](../../evidence/date_answer_20261217.out)]` |
 
 The input's order follows the machine's date format: YY-MM-DD on the CF-3300, MM-DD-YY on the two Philips
 machines. The MSX2 Technical Handbook's `<month>-<day>-<year>` example is format 1's order, refused on the CF-3300
 `[M]` `[P]`. **The shown year's digits follow the line width, not the date format**: two digits at width 29, four
 from 30 up -- the CF-3300 shows `84-01-01` at its power-on width 29 and `1984-01-01` after `MODE 30` / `31` / `32` /
-`40`, `84-01-01` again after `MODE 29`; the machines that start wider show four digits throughout `[M [cmd_datewidth_20261213.out](../../scratchpad/cmd_datewidth_20261213.out), [cmd_datewidth2_20261213.out](../../scratchpad/cmd_datewidth2_20261213.out)]`.
+`40`, `84-01-01` again after `MODE 29`; the machines that start wider show four digits throughout `[M [cmd_datewidth_20261213.out](../../evidence/cmd_datewidth_20261213.out), [cmd_datewidth2_20261213.out](../../evidence/cmd_datewidth2_20261213.out)]`.
 A machine with a clock skips the date prompt at a cold start ([command-line.md](command-line.md)) `[M]`. The date
 stamps files written afterwards ([COPY.md](COPY.md)).
 
-### Separators, years, ranges `[M [cmd_open_date_20261203.out](../../scratchpad/cmd_open_date_20261203.out)]`
+### Separators, years, ranges `[M [cmd_open_date_20261203.out](../../evidence/cmd_open_date_20261203.out)]`
 
 | input | CF-3300 (format 0, YY-MM-DD) | VG-8020 + HBD-F1, NMS 8250 (format 1, MM-DD-YY) |
 | --- | --- | --- |
@@ -67,9 +67,9 @@ stamps files written afterwards ([COPY.md](COPY.md)).
 (shown `Thu  1-03-1985`) in both runs, while `3.3.85` set 3 March; the VG-8020 + HBD-F1 set 3 March for both `[M]`.
 This is the reference's behaviour as measured; its cause is open `[A]`.
 zerobas-dos: ours shows the same 3 January on the NMS 8250 -- cmd_open_date agrees with Microsoft's screens on all
-four machines ([m3_both_judge2_20261216.out](../../scratchpad/m3_both_judge2_20261216.out)).
+four machines ([m3_both_judge2_20261216.out](../../evidence/m3_both_judge2_20261216.out)).
 
-**A missing year** `[M [m2_datequirk_20261216.out](../../scratchpad/m2_datequirk_20261216.out), cmd_open_date]`: when
+**A missing year** `[M [m2_datequirk_20261216.out](../../evidence/m2_datequirk_20261216.out), cmd_open_date]`: when
 the year comes last (format 1), a line that ends after the second field -- or goes on with anything but a separator
 (`3-3x`, and `3-123`: the day takes two digits) -- keeps the current year. When the year comes first (format 0), such
 a line (`85-3`) is `Invalid date`.
@@ -77,7 +77,7 @@ a line (`85-3`) is `Invalid date`.
 **A refused line can spoil the next answer.** After some refused lines (below, and in Implementation notes),
 the answer to the "Enter new date:" that follows gets another "Invalid date" and the question again, whatever it
 is: an Enter does not keep the date, and a valid date **is set** but still called invalid (`12345`, then `85-3-3`:
-"Invalid date", and the next `DATE` shows 85-03-03 `[M [date_answer_20261217.out](../../scratchpad/date_answer_20261217.out)]`).
+"Invalid date", and the next `DATE` shows 85-03-03 `[M [date_answer_20261217.out](../../evidence/date_answer_20261217.out)]`).
 The answer after that behaves normally. On format 1: a line that stops after the first field with no separator
 (`3`, `3x`, `2001-3-3`), or that has no digit for the year (`3-3-`, `3-3-x`). On format 0: a line that stops after the
 first field (`85`, `85x`, `12345`) `[M]`. The same as the command's argument and as an answer.
@@ -89,7 +89,7 @@ For implementers: how the reference does it, as measured.
 The date format is the system cell `$F30E` (0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY). The year's digit count follows the
 line width (LINLEN); this page first tied it to the date format and was corrected on 2026-12-13 after cmd_datewidth.
 
-### How it is set: the fields, then the BDOS `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out), the calls of cmd_misc and cmd_open_date]`
+### How it is set: the fields, then the BDOS `[M [m2_slice4_20261216.out](../../evidence/m2_slice4_20261216.out), the calls of cmd_misc and cmd_open_date]`
 
 COMMAND.COM reads three numbers in the machine's order with `-`, `/` or `.` between them -- a month or a day two
 digits at most, the year four (so `3-3-2001` on the CF-3300 is day 20, and on format 1 `2001-3-3` stops at the
@@ -99,7 +99,7 @@ reach the BDOS and are refused there; a line that does not parse (`2001-3-3` on 
 CR LF `Invalid date`, CR LF `Enter new date: `, BUFIN; an empty answer keeps the date. The same loop is the cold
 start's date prompt.
 
-### A missing year, and what a line that stops leaves behind `[M [m2_datequirk_20261216.out](../../scratchpad/m2_datequirk_20261216.out), cmd_open_date]`
+### A missing year, and what a line that stops leaves behind `[M [m2_datequirk_20261216.out](../../evidence/m2_datequirk_20261216.out), cmd_open_date]`
 
 A missing year (format 1) is taken from GDATE: GDATE, then SDATE with the current year.
 
@@ -115,13 +115,13 @@ Two places where a line can stop parsing **leave a state behind**, and the next 
 Either way "Invalid date" and the question again follow, and the Enter after that keeps the date. The same as
 the command's argument and as an answer.
 
-The state is used by the next answer whatever it is `[M [date_answer_20261217.out](../../scratchpad/date_answer_20261217.out)]`.
+The state is used by the next answer whatever it is `[M [date_answer_20261217.out](../../evidence/date_answer_20261217.out)]`.
 A valid answer is parsed and set first (SDATE, taken), and then the calls of the table's empty answer follow: on
 format 1 after `3`, GDATE and a refused SDATE; after `3-3-`, a refused SDATE; on format 0 after `12345`, no call.
 Then "Invalid date" and the question again.
 
 The answer is read by BUFIN with room for 12 characters: the disk ROM's BUFIN rings the bell (CHPUT 07h) for each
-key past that and does not echo it `[M [date_answer_20261217.out](../../scratchpad/date_answer_20261217.out)]`. The
+key past that and does not echo it `[M [date_answer_20261217.out](../../evidence/date_answer_20261217.out)]`. The
 cold start's date prompt is the same question (the C-BIOS recording of cmd_open_misc echoes `BASIC A:HI.B` for a
 typed-ahead `BASIC A:HI.BAS`).
 
@@ -144,5 +144,5 @@ HL = `D454` where Microsoft's has `F459`; refused the same way (m2_datequirk, it
 
 Measured on: National CF-3300 (no clock, date format 0), Philips VG-8020 + HBD-F1 (no clock, date format 1), Philips
 NMS 8250 (clock, date format 1), with Microsoft's MSX-DOS 1.03 / COMMAND.COM 1.08
-([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out), script [cmd_misc.txt](../../probes/dos/runs/cmd_misc.txt);
-the machines compared step by step: [compare_20261203.out](../../scratchpad/compare_20261203.out)).
+([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out), script [cmd_misc.txt](../../probes/dos/runs/cmd_misc.txt);
+the machines compared step by step: [compare_20261203.out](../../evidence/compare_20261203.out)).

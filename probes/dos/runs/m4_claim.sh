@@ -11,7 +11,7 @@
 #                floor), and, with no prompt, whether it reached nomem (only then: our COMMAND.COM, loaded at $0100
 #                too, may run code at that address).
 #   bash probes/dos/runs/m4_claim.sh     machines: M4_MACHINES (default "CF M2"); claims: M4_CLAIMS (decimal)
-# Output as committed: scratchpad/m4_claim_20261216.out (before ours moved), m4_reloc_ours_20261216.out (after)
+# Output as committed: evidence/m4_claim_20261216.out (before ours moved), m4_reloc_ours_20261216.out (after)
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_claim"; rm -rf $T; mkdir -p $T/both

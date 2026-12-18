@@ -9,10 +9,10 @@
 # keeps $4030's floor: "slack first written" is the lowest of those addresses no longer E5h (DD00: none). The session: internal commands, a program's RET, Not ready (our handler: abort,
 # a warm boot), Ctrl-C during DIR, Not ready again answered R twice (the disk out, then back: the ROM retries).
 #   bash probes/dos/runs/stack_depth.sh [machines]      default CF HB M2 M5
-# Output as committed: scratchpad/stack_depth_20261215.out
-#                      scratchpad/stack_depth_s4_20261215.out (slice 4: the code from $D6D5, the new dispatcher)
-#                      scratchpad/stack_depth_wp_20261215.out (slice 4: $50A9 at every warm boot)
-#                      scratchpad/stack_depth_more_20261215.out (slice 4: the Ctrl-C handler waits for CTRL+STOP's release)
+# Output as committed: evidence/stack_depth_20261215.out
+#                      evidence/stack_depth_s4_20261215.out (slice 4: the code from $D6D5, the new dispatcher)
+#                      evidence/stack_depth_wp_20261215.out (slice 4: $50A9 at every warm boot)
+#                      evidence/stack_depth_more_20261215.out (slice 4: the Ctrl-C handler waits for CTRL+STOP's release)
 set -u
 cd "$(dirname "$0")/../../.."
 make -s dos || exit 1

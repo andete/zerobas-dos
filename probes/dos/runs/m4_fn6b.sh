@@ -5,7 +5,7 @@
 # M4: corpus program 3 (id 0396e87a00) hangs under ours on the NMS 8250 after calling 6Bh / 6Ch. FN.COM
 # (m4_fn6b.asm) under Microsoft's pair and both ours: what those calls return, with SP in the TPA and at $DB95.
 #   bash probes/dos/runs/m4_fn6b.sh            machines: M4_MACHINES (default CF M2)
-# Output as committed: scratchpad/m4_fn6b_20261216.out
+# Output as committed: evidence/m4_fn6b_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_fn6b"; rm -rf $T; mkdir -p $T/both

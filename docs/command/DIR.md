@@ -13,7 +13,7 @@ the name: `DIR T1` means `T1.*`, `DIR .TXT` means `*.TXT`, `DIR` alone `*.*`.
 
 Form `[P]`: `DIR [<file spec>] [/W] [/P]` (MSX2 Technical Handbook ch.3 2.2).
 
-At 40 columns (`MODE 40`, on the National CF-3300) `[M [cmd_width_20261203.out](../../scratchpad/cmd_width_20261203.out)]`:
+At 40 columns (`MODE 40`, on the National CF-3300) `[M [cmd_width_20261203.out](../../evidence/cmd_width_20261203.out)]`:
 
 ```
 A>DIR SDR.TXT
@@ -33,7 +33,7 @@ SDR      TXT    3000 03-04-14
 
 On the Philips machines (VG-8020 + HBD-F1, NMS 8250) the date reads month first: `SDR      TXT    3000  4-14-03  8:57p`
 `[M]`. `DIR /W`, names only, two per row (three rows from the middle of a 44-file listing)
-`[M [cmd_dir_20261203.out](../../scratchpad/cmd_dir_20261203.out)]`:
+`[M [cmd_dir_20261203.out](../../evidence/cmd_dir_20261203.out)]`:
 
 ```
 SPLIT3   ASM    SPLIT3   COM
@@ -54,9 +54,9 @@ T1       TXT    T2       TXT
 | `DIR /P` | stops when the screen is full with "Strike a key when ready"; any key continues | `[M]` |
 | no match | `File not found` | `[M]` |
 | `DIR B:...` on a one-drive machine | "Insert diskette for drive B: / and strike a key when ready"; after a key the listing of the same disk; the next access to A: asks for A's disk the same way | `[M]` |
-| `DIR B:` on a two-drive machine (NMS 8255) | the listing of drive B's own disk, no prompt `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]` | `[M]` |
+| `DIR B:` on a two-drive machine (NMS 8255) | the listing of drive B's own disk, no prompt `[M [cmd_twodrive_20261213.out](../../evidence/cmd_twodrive_20261213.out)]` | `[M]` |
 | Ctrl-C during the listing | `^C`, back at the prompt | `[M]` |
-| a row exactly the line width (the CF-3300's 29-column rows with a date) | no empty row after it: the cursor wraps by itself, and a row is ended only when the cursor is not at the start of one (an empty row after each such file scrolls the screen twice as fast: DIR /P then shows half the files above its pause) | `[M [m2_dirp_20261215.out](../../scratchpad/m2_dirp_20261215.out)]` |
+| a row exactly the line width (the CF-3300's 29-column rows with a date) | no empty row after it: the cursor wraps by itself, and a row is ended only when the cursor is not at the start of one (an empty row after each such file scrolls the screen twice as fast: DIR /P then shows half the files above its pause) | `[M [m2_dirp_20261215.out](../../evidence/m2_dirp_20261215.out)]` |
 
 The files, their order (directory order), sizes and dates, the count and the free bytes were the same on all three
 machines; the listing's columns and the date's form differ with the screen width and the machine, as below `[M]`.
@@ -87,7 +87,7 @@ time (`C1       TXT      16  1-01-84`: a file written on the VG-8020 + HBD-F1, n
 `[M]`.
 
 Hidden and system files are not listed, not counted, and not found by TYPE, COPY or DEL; a read-only file is listed
-`[M [cmd_open_files_20261203.out](../../scratchpad/cmd_open_files_20261203.out)]`. The volume label is not listed
+`[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)]`. The volume label is not listed
 either (Implementation notes) `[M]`.
 
 ## Implementation notes
@@ -97,7 +97,7 @@ For implementers: how the reference does it, as measured.
 The date's form follows the system cell `$F30E`. The attributes above: hidden 02h, system 04h, read-only 01h, volume
 label 08h.
 
-**The size column at narrow widths** `[M [m2_dirnarrow_20261216.out](../../scratchpad/m2_dirnarrow_20261216.out),
+**The size column at narrow widths** `[M [m2_dirnarrow_20261216.out](../../evidence/m2_dirnarrow_20261216.out),
 cmd_open_misc]`: after the 12-character name and extension, the size is shown only when the cursor is not at the
 start of a row and at least 8 columns are left on its row -- widths 21, 20, 11 and 10 show it, 19 down to 13, 12 (the
 name ends a row exactly) and 9 down to 1 do not (CF-3300, the NMS 8250 in cmd_open_misc). The line is then ended by
@@ -109,7 +109,7 @@ and passes over each entry whose attribute has 02h, 04h or 08h, with no output (
 a disk with a label, a bare `DIR` calls SFIRST (the label), then SNEXT for the first file it shows; a hidden file
 between two listed ones costs an SNEXT. Measured on disks of ours (a label, a hidden, a system, a read-only file):
 Microsoft's DIR and DIR /W, its FCB recorded at the SFIRST call `[M
-[m2_volfcb_20261216.out](../../scratchpad/m2_volfcb_20261216.out), [m2_sfattr_20261216.out](../../scratchpad/m2_sfattr_20261216.out)]`.
+[m2_volfcb_20261216.out](../../evidence/m2_volfcb_20261216.out), [m2_sfattr_20261216.out](../../evidence/m2_sfattr_20261216.out)]`.
 Attributes 10h (a directory) and combinations of 02h / 04h / 08h were not tried.
 zerobas-dos: ours passes over any entry with one of the three bits `[A]`.
 
@@ -124,8 +124,8 @@ zerobas-dos: ours passes over any entry with one of the three bits `[A]`.
 ---
 
 Measured on: National CF-3300, Philips VG-8020 + HBD-F1 and Philips NMS 8250, with Microsoft's MSX-DOS 1.03 /
-COMMAND.COM 1.08 ([cmd_dir_20261203.out](../../scratchpad/cmd_dir_20261203.out), script
+COMMAND.COM 1.08 ([cmd_dir_20261203.out](../../evidence/cmd_dir_20261203.out), script
 [cmd_dir.txt](../../probes/dos/runs/cmd_dir.txt); the layout against the screen width:
-[cmd_width_20261203.out](../../scratchpad/cmd_width_20261203.out), [cmd_width2_20261203.out](../../scratchpad/cmd_width2_20261203.out);
-the machines compared step by step: [compare_20261203.out](../../scratchpad/compare_20261203.out)); the NMS 8255 for
+[cmd_width_20261203.out](../../evidence/cmd_width_20261203.out), [cmd_width2_20261203.out](../../evidence/cmd_width2_20261203.out);
+the machines compared step by step: [compare_20261203.out](../../evidence/compare_20261203.out)); the NMS 8255 for
 drive B.

@@ -9,7 +9,7 @@
 # rom; diskrom-ram; boot), never a value; and which of them MSXDOS.SYS's own code reads (KCRD), and TPA code (TRD:
 # after CALL SYSTEM that is MSXDOS.SYS's start run again at $0100, and COMMAND.COM).
 #   bash probes/dos/runs/m1_f346.sh [machines]        default CF M2
-# Output as committed: scratchpad/m1_f346_20261215.out
+# Output as committed: evidence/m1_f346_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 for m in ${@:-CF M2}; do

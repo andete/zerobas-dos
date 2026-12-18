@@ -126,7 +126,7 @@ def resolve(citing_rel: str, spelled: str, root=ROOT) -> str | None:
     """Repo-relative path of the file a citation in `citing_rel` names.
 
     ⚠️ RELATIVE FIRST, THEN REPO ROOT. A `../TODO.md` in `docs/` is relative;
-    a bare `TODO.md` in a `scratchpad/` docstring means the repo's TODO.md, not
+    a bare `TODO.md` in a `evidence/` docstring means the repo's TODO.md, not
     a sibling that has never existed. The first cut resolved relative ONLY and
     reddened five citations that were perfectly correct -- the check was wrong
     about the convention, not the repo."""
@@ -271,7 +271,7 @@ def scan(files, root=ROOT):
 # "The four known-bad citations are already repointed" is what makes every flag
 # above a false positive, and the set was not closed: closing the D-TRAPSVC item
 # renamed its block, and the rename exposed TWO citations that had been pointing
-# at it while talking about something else entirely -- scratchpad/evferr_probe.py
+# at it while talking about something else entirely -- evidence/evferr_probe.py
 # (subject: ev_f_err's seven jump sites, really T-52206B in docs/TODO-done.md)
 # and docs/spec-basic-graphics.md (subject: the Phase-3 graphics charter item,
 # really T-E40465 there). Both were repointed in the same commit.

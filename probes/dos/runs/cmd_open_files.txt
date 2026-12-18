@@ -5,7 +5,7 @@
 # typed into it and lost characters on the NMS 8250 / 8255, Microsoft's "EL C?.TXT", "DIC*" included. Answers
 # recorded again; they also record the disk before boot, disk0, for DIR's free bytes after DEL *.*.)
 # (2026-12-18: B1's steps wait on markers -- U: for PAUSE's and Ctrl-C's questions, E: for the batch's end -- not
-# Q: / S: / P: (dev-workflow.md; batch_racefree_20261218.out). The S: after x stays: no disk read follows it. Answers
+# Q: / S: / P: (dev-workflow.md; batch_racefree_20261218.out, batch_markers_20261218.out). The S: after x stays: no disk read follows it. Answers
 # recorded again.)
 F:T1.TXT="HELLO\r\n\x1a"
 F:T2.TXT="SECOND\r\n\x1a"

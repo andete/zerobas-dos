@@ -11,7 +11,7 @@
 # whether the session's last prompt came. Crossings only, never a screen line or a byte of the program (zerobas's
 # corpus rules).
 #   CORPUS_DIR=... bash probes/dos/runs/m4_mmafter.sh       machines: M4_MACHINES (default M2)
-# Output as committed: scratchpad/m4_mmafter_20261216.out
+# Output as committed: evidence/m4_mmafter_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 [ -d "${CORPUS_DIR:-}" ] || { echo "set CORPUS_DIR"; exit 1; }

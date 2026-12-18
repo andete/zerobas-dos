@@ -5,7 +5,7 @@
 # M2 slice 1: SFIRST's DMA layout (probes/dos/sfdump.asm) under Microsoft's pair, on a machine with a clock (the file
 # gets a date and time) and one without. Prediction: drive byte, name, attribute, then the directory entry's own
 # layout (+23 time, +25 date, +27 cluster, +29 size: a 33-byte image, drive byte + 32-byte entry).
-# Output: scratchpad/m2_sfdump_20261215.out
+# Output: evidence/m2_sfdump_20261215.out
 #   bash probes/dos/runs/m2_sfdump.sh [machines]          default M2 CF
 set -u
 cd "$(dirname "$0")/../../.."

@@ -8,7 +8,7 @@
 # on m2_volume's V0 disk (the label in slot 0). Microsoft's pair, then our COMMAND.COM on Microsoft's MSXDOS.SYS.
 # Prediction: the parsed FCB of *.* returns the label, and differs from ours in +12..+35.
 # Result: the parsed FCBs are the same under both COMMAND.COMs, and SFIRST on them returns A.TXT: not the label.
-# Output: scratchpad/m2_volume3_20261215.out
+# Output: evidence/m2_volume3_20261215.out
 #   bash probes/dos/runs/m2_volume3.sh [machine]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

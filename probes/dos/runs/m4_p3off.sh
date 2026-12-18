@@ -9,7 +9,7 @@
 # P3OFF lines (session_probe: page 3 off for 100 ms on end, the slot it shows and the one wanted), timeouts, the SLT
 # lines, whether DIR answered. Registers at the crossing only; no PC.
 #   bash probes/dos/runs/m4_p3off.sh       machines: M4_MACHINES (default "M2 CF HB"); groups: M4_GROUPS (1 2 3 4)
-# Output as committed: scratchpad/m4_p3off_20261218.out
+# Output as committed: evidence/m4_p3off_20261218.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_p3off"; rm -rf $T; mkdir -p $T/both

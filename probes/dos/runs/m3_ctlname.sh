@@ -6,7 +6,7 @@
 # tests/recorded_cb/): what Microsoft's COMMAND.COM 1.08 does with it -- typed through the reference ROM's BUFIN (Ctrl-A,
 # Ctrl-B: no editing key there) and from a batch file. Microsoft's two files on the references (ZB_NOCALLS off: the
 # calls into $0005 printed per step). Our COMMAND.COM: SUBJECT=1 runs the same with ours.
-# Output as committed: scratchpad/m3_ctlname_20261216.out
+# Output as committed: evidence/m3_ctlname_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 sub=""

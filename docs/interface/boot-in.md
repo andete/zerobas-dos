@@ -8,13 +8,13 @@ SPDX-License-Identifier: BSD-2-Clause
 > **Sources:** Published procedure: MSX2 Technical Handbook ch.3 §1.3 `[P]`. Measured with a
 > MSXDOS.SYS of ours put on a copy of the oracle disk in place of Microsoft's, so the machine's own disk ROM and the
 > disk's own boot sector start it, on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250
-> ([bootin_now_20261214.out](../../scratchpad/bootin_now_20261214.out), made by the kept probe [bootin.asm](../../probes/dos/bootin.asm) +
+> ([bootin_now_20261214.out](../../evidence/bootin_now_20261214.out), made by the kept probe [bootin.asm](../../probes/dos/bootin.asm) +
 > [bootin_probe.py](../../probes/dos/bootin_probe.py) in two test orders; the earlier
-> [bootin_20261203.out](../../scratchpad/bootin_20261203.out) / [bootin_slide_20261203.out](../../scratchpad/bootin_slide_20261203.out)
+> [bootin_20261203.out](../../evidence/bootin_20261203.out) / [bootin_slide_20261203.out](../../evidence/bootin_slide_20261203.out)
 > came from an earlier build of the probe, 6,493 bytes, and agree with it except the length and the `$0005` call's
 > A / HL (the probe's own values, which changed with the build); the slide file has a record for the CF-3300 only; the machine
 > keys CF / HB / M2 / M5 / VG are the openMSX machines of [absbuf_probe.py](../../probes/dos/absbuf_probe.py)). Every
-> register record in the tables is of our probe file. Microsoft's MSXDOS.SYS was recorded at its entry too, by the COMMAND.COM probe (ENTRY1 in [kcells_20261214.out](../../scratchpad/kcells_20261214.out) and [m4_cmdplace_20261216.out](../../scratchpad/m4_cmdplace_20261216.out), on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250): BC = HL = `$0980`, its own length (2,432 bytes), DE = `0000`, SP = `$F51F`, IX = `$F195` / `$F196` / `$F197` -- as for ours `[M]`. The lab notes:
+> register record in the tables is of our probe file. Microsoft's MSXDOS.SYS was recorded at its entry too, by the COMMAND.COM probe (ENTRY1 in [kcells_20261214.out](../../evidence/kcells_20261214.out) and [m4_cmdplace_20261216.out](../../evidence/m4_cmdplace_20261216.out), on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250): BC = HL = `$0980`, its own length (2,432 bytes), DE = `0000`, SP = `$F51F`, IX = `$F195` / `$F196` / `$F197` -- as for ours `[M]`. The lab notes:
 > [phase0-surface.md](../phase0-surface.md) "Contract A".
 
 ## Summary
@@ -41,7 +41,7 @@ how it does that in between is not measured `[A]`.
 ### What MSXDOS.SYS finds at `$0100`
 
 With Microsoft's boot sector (the oracle disk); the same on the three machines where no machine is named `[M
-[bootin_now_20261214.out](../../scratchpad/bootin_now_20261214.out)]`. SP, IX and IY are the boot sector's and differ with zerobas
+[bootin_now_20261214.out](../../evidence/bootin_now_20261214.out)]`. SP, IX and IY are the boot sector's and differ with zerobas
 FORMAT's (below):
 
 | item | value | |
@@ -60,7 +60,7 @@ FORMAT's (below):
 | page 1 | **the disk ROM** (slot 3-1 CF-3300, 1 VG-8020 + HBD-F1 -- its disk cartridge; whether slot 1 is expanded was not read (the probe read page 3's slot only) -- 3-3 NMS 8250), from the slot numbers; on machines with one disk interface, so "the disk ROM" and "the boot drive's interface" are not separated `[A]` | `[M]` |
 | RDSLT `$000C` | answers: reads a byte of ours from page 3's slot (another slot not tried) | `[M]` |
 | `$F37D` | answers: VERSION (C = 0Ch) → A = 22h, HL = `$0022`; other functions not tried at this point (bootin.asm calls it on its own stack, not the entry SP). Interrupts after it are not recorded `[A]` | `[M]` |
-| `$0005`-`$0007` | `00 00 00` on the three machines, at entry and after each call: **no BDOS entry yet**. A call there returns, but not as a BDOS: A and HL are the probe's own values from just before the call (A = 03h; HL = `$04DB` with `$0005` second, `$04DA` with it first -- they follow the test order), BC = `$03FC`. The earlier reading (A = 00h, HL = `$0022`, bootin_20261203) is of the earlier build `[M]` | `[M [bootin_now_20261214.out](../../scratchpad/bootin_now_20261214.out)]` |
+| `$0005`-`$0007` | `00 00 00` on the three machines, at entry and after each call: **no BDOS entry yet**. A call there returns, but not as a BDOS: A and HL are the probe's own values from just before the call (A = 03h; HL = `$04DB` with `$0005` second, `$04DA` with it first -- they follow the test order), BC = `$03FC`. The earlier reading (A = 00h, HL = `$0022`, bootin_20261203) is of the earlier build `[M]` | `[M [bootin_now_20261214.out](../../evidence/bootin_now_20261214.out)]` |
 
 The `$0005` call is not a no-op: BC comes back `$03FC` (it went in `$000C`) on every machine, in both builds and
 both boot sectors, so the code past `$0007` in page 0 runs and returns; what it is was not read `[A]`.
@@ -75,21 +75,21 @@ recorded `[A]`.
 ### From a disk zerobas formatted
 
 zerobas's FORMAT (Microsoft's FORMAT under MSX-DOS on the pinned zerobas machine: COMMAND.COM jumps to the disk ROM's
-`$4025` -- [rom-surface.md](rom-surface.md) -- here zerobas's; the output itself shows the FORMAT dialog and the BPB) writes a 720 KB disk with choice 4 (1440 sectors, media F9h) `[M [zbformat_20261214.out](../../scratchpad/zbformat_20261214.out)]`. With our stand-in as
+`$4025` -- [rom-surface.md](rom-surface.md) -- here zerobas's; the output itself shows the FORMAT dialog and the BPB) writes a 720 KB disk with choice 4 (1440 sectors, media F9h) `[M [zbformat_20261214.out](../../evidence/zbformat_20261214.out)]`. With our stand-in as
 its MSXDOS.SYS, **zerobas's boot sector starts it on all four references and on zerobas**, at `$0100`, the whole
 file loaded, BC = HL = its length, interrupts off. On the four references DE = 0, AF = `$0142`, page 1 the disk ROM,
 RDSLT and `$F37D` answer, `$0005` holds zeros -- **but SP = `$C1FE`, IX = `$7A71` / `$7A72` / `$7A73` (not a DPB) and
 IY = `$C04C`**. On zerobas's own machine (cbios-disk-rom-4, the build the output names `ZBDOS_8e3c68c95`; page 1 slot
 3-1, not checked to be its disk ROM `[A]`): SP = `$F072`, IX = `$F195`, DE = 1, F = 44h (zerobas's boot sector: Microsoft's on that machine is not recorded `[A]`); `$F37D`
 answers, `$0005` does not return, RDSLT was not reached, and our record vanished twice before the timeout (entered
-again, or a reset) `[M [zbformat_bootin_20261214.out](../../scratchpad/zbformat_bootin_20261214.out)]`.
+again, or a reset) `[M [zbformat_bootin_20261214.out](../../evidence/zbformat_bootin_20261214.out)]`.
 
 **Microsoft's MSXDOS.SYS boots from that disk too**: with its MSXDOS.SYS and COMMAND.COM copied onto it (image to
 image, never read: `dos_capture.copy_file`), MSX-DOS 1.03 / COMMAND 1.08 start on the CF-3300, the VG-8020 + HBD-F1,
 the NMS 8250, the NMS 8255 and zerobas, and DIR lists the files (716,800 bytes free with the session's files on it;
 on the NMS 8255 two prompt waits timed out and a leftover key gave one "Bad command", not compared with a run on
 Microsoft's disk `[A]`) `[M
-[zbformat_msdos_20261214.out](../../scratchpad/zbformat_msdos_20261214.out)]`. So the different SP / IX / IY do not
+[zbformat_msdos_20261214.out](../../evidence/zbformat_msdos_20261214.out)]`. So the different SP / IX / IY do not
 matter to it, and the swap matrix's two boot sectors, Microsoft's and zerobas FORMAT's, both start Microsoft's files.
 
 **So an MSXDOS.SYS may rely on** the entry at `$0100` and page 1 showing the disk ROM; BC = HL = its length holds
@@ -102,18 +102,18 @@ part is in place is not measured (the boot sector's page `$C000`-`$C1FF` and `$F
 
 ### The machines where it does not start, or not cleanly
 
-- **VG-8020 + NMS 1200** (as first measured; an openMSX extension bug, since corrected: with openMSX 6f9fe7250's file the oracle disk boots MSX-DOS, [nms1200_fix_boot_20261215.out](../../scratchpad/nms1200_fix_boot_20261215.out); the boot-in rows are not measured again `[A]`): under openMSX the oracle disk never reaches MSXDOS.SYS (page 0 becomes RAM, `$0006` stays
+- **VG-8020 + NMS 1200** (as first measured; an openMSX extension bug, since corrected: with openMSX 6f9fe7250's file the oracle disk boots MSX-DOS, [nms1200_fix_boot_20261215.out](../../evidence/nms1200_fix_boot_20261215.out); the boot-in rows are not measured again `[A]`): under openMSX the oracle disk never reaches MSXDOS.SYS (page 0 becomes RAM, `$0006` stays
   0; the MSX logo shows at 3 s and no later screen is recorded; that page 0 is RAM is read from the slot number only),
 with Microsoft's file or ours -- whether this is the reference or the openMSX configuration is open `[A]` `[M bootin_slide;
-  [bootwatch_20261203.out](../../scratchpad/bootwatch_20261203.out)]`.
+  [bootwatch_20261203.out](../../evidence/bootwatch_20261203.out)]`.
 - **zerobas's disk ROM, commit 91afb407d** (the oracle disk; a machine built from that pushed commit,
   [zb_machine.py](../../probes/dos/zb_machine.py)), superseded by cbios-disk-rom-4 (above): the watch runs see our file
   entered at `$0100` -- again every 3.55 s with the `$F37D`, `$0005`, RDSLT order (the CF-3300: once), once with RDSLT
   first, then page 0 shows the main ROM's slot (the CF-3300: RAM); the register-recording runs
-  ([bootin_20261203.out](../../scratchpad/bootin_20261203.out), [bootin_slide_20261203.out](../../scratchpad/bootin_slide_20261203.out))
+  ([bootin_20261203.out](../../evidence/bootin_20261203.out), [bootin_slide_20261203.out](../../evidence/bootin_slide_20261203.out))
   record nothing for zerobas ("NOT ENTERED"; those files do not name the build or the order), so its entry state is not
-  measured `[M [standin_zb_watch_20261203.out](../../scratchpad/standin_zb_watch_20261203.out),
-  [standin_zb_watch123_20261203.out](../../scratchpad/standin_zb_watch123_20261203.out)]`. Microsoft's MSXDOS.SYS
+  measured `[M [standin_zb_watch_20261203.out](../../evidence/standin_zb_watch_20261203.out),
+  [standin_zb_watch123_20261203.out](../../evidence/standin_zb_watch123_20261203.out)]`. Microsoft's MSXDOS.SYS
   boots there. Reported to zerobas.
 
 ## One start that works: zerobas-dos's order

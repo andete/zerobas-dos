@@ -5,7 +5,7 @@
 of D-P0CORPUS run under Microsoft's MSXDOS.SYS / COMMAND.COM and under both of ours, the two answers judged against
 each other by tools/compare_recorded.py (Microsoft's as the reference).
 
-The programs are the ones scratchpad/corpus_pick_20261203.out names by id (sha256 of the program's bytes, first 10
+The programs are the ones evidence/corpus_pick_20261203.out names by id (sha256 of the program's bytes, first 10
 hex digits): each is found again by hashing the .COM files on the corpus's images (CORPUS_DIR, never written into the
 repository), and put on the session's disk copy with session_probe's --corpus (not ours: no step may show it).
 Every session: the program's name typed (Q:), 4 s, a bare Enter, a still screen, then the A> prompt waited for.
@@ -51,7 +51,7 @@ import json  # noqa: E402
 import probe_tmp  # noqa: E402
 import dos_capture as DC  # noqa: E402
 
-PICK = os.path.join(REPO, "scratchpad", "corpus_pick_20261203.out")
+PICK = os.path.join(REPO, "evidence", "corpus_pick_20261203.out")
 
 
 def picked():

@@ -6,10 +6,10 @@
 # one by a jump, whatever the sum or the address). Cases a (short) and e (long, same sum) again, each entry now with
 # the last 12 steps outside the TPA before it: class, SP, IFF ("INT" = page 0's $0038, an interrupt); never a PC.
 # Then g / h: 255 and 256 words (does the word count's high byte decide?); then 9-16, 32, 64, 128 words.
-# Output as committed: scratchpad/entry_int_20261214.out
+# Output as committed: evidence/entry_int_20261214.out
 set -u
 cd "$(dirname "$0")/../../.."
-o=scratchpad/entry_int_20261214.out; : > $o
+o=evidence/entry_int_20261214.out; : > $o
 run() { echo "######## case $1" >> $o; ALGS=3 REGINC="$2" REG_OPTS=--ret-in REG_CUT=2000 bash probes/dos/runs/reg.sh 2>&1 | grep -E "^####|PHASE|IN R?(B000|C300|8000) " >> $o; }
 run "a B000 14" ""
 run "e B000 0823 words, padding 00h" "PADB equ 4152\nPADFILL equ 0\n"

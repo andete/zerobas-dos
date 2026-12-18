@@ -10,7 +10,7 @@
 # then our COMMAND.COM; the calls and the stream per step.
 # Prediction: Microsoft's SFIRST returns the label wherever it is and DIR skips it; on NV the first SFIRST is shown.
 # Result: as predicted: on V0 and V1 Microsoft's DIR has one SNEXT more, where the label is; none on NV. Ours none.
-# Output: scratchpad/m2_volume_20261215.out
+# Output: evidence/m2_volume_20261215.out
 #   bash probes/dos/runs/m2_volume.sh [machine]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

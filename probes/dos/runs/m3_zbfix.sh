@@ -8,7 +8,7 @@
 # (--base cb, as recorded_cb.sh), then both ours judged against that answer (as subject.sh SUBJECT_CB=1). The
 # recordings stay in the temp root; tests/recorded_cb/ (C-BIOS 0.34) is untouched.
 #   bash probes/dos/runs/m3_zbfix.sh [script ...]
-# Output as committed: scratchpad/m3_zbfix_20261217.out
+# Output as committed: evidence/m3_zbfix_20261217.out
 set -u
 cd "$(dirname "$0")/../../.."
 REV=${ZB_REV:-9bd48674c}

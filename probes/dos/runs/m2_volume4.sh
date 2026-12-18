@@ -7,7 +7,7 @@
 # the attribute, the FCB)? probes/dos/sfvol4.asm on m2_volume's V0 disk (the label in slot 0), Microsoft's pair.
 # Prediction: attribute 08h returns the label first; 00h returns A.TXT first.
 # Result: an extended FCB returns nothing, whatever the attribute: the ROM does not take one.
-# Output: scratchpad/m2_volume4_20261215.out
+# Output: evidence/m2_volume4_20261215.out
 #   bash probes/dos/runs/m2_volume4.sh [machine]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

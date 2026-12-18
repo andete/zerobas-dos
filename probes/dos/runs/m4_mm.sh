@@ -13,7 +13,7 @@
 # Part 3, ours: our start at $0100 after CALL SYSTEM read it again (RDBLK at 23.0755 s; ZB_TRACE_START): which of its
 #   steps run (0100 entry, 0142 after page 0, 0149 after $4030, 0151 the floor check passed, 0189 nomem).
 #   CORPUS_DIR=... bash probes/dos/runs/m4_mm.sh       machines: M4_MACHINES (default M2)
-# Output as committed: scratchpad/m4_mm_20261216.out
+# Output as committed: evidence/m4_mm_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 [ -d "${CORPUS_DIR:-}" ] || { echo "set CORPUS_DIR"; exit 1; }

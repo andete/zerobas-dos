@@ -6,7 +6,7 @@
 # keep the registers? Our d_ret saved BC DE HL IX IY around it (then; no longer). Our own code traced: the registers at d_r1 (just
 # before the call, after the pushes) and at d_r2 (just after), on every BDOS call of cmd_type and cmd_copy's first steps.
 #   bash probes/dos/runs/m1_ramp1.sh [machines]       default CF HB M2 M5
-# Output as committed: scratchpad/m1_ramp1_20261215.out
+# Output as committed: evidence/m1_ramp1_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/ramp1"; rm -rf $T; mkdir -p $T/s

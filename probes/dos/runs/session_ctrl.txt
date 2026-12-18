@@ -8,7 +8,7 @@
 # through at 1.5, 1.7, 2.1 s; m1_ctrlc_w_20261215.out). Answers recorded again.)
 # (2026-12-18: the Ctrl-S lands in TYPE's output, after U:LONG FILE -- not DIR's after W:0.5. DIR lists three files and
 # could end before the Ctrl-S, by disk timing alone: on C-BIOS our smaller COMMAND.COM left DIR one row slower, the
-# Ctrl-S paused it, and the x that had gone to the command line under Microsoft's resumed it (command_slim_20261218.out).
+# Ctrl-S paused it, and the x that had gone to the command line under Microsoft's resumed it (command_slim_20261218.out, session_ctrl_racefree_20261218.out).
 # TYPE has read the whole file before it prints. A first S: lets the boot screen settle before it starts; DIR with a
 # Ctrl-C after W:0.5 dropped for the same race (DIR may end first): TYPE's Ctrl-C below covers a break in output.
 # Answers recorded again.)

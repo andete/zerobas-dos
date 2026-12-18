@@ -6,7 +6,7 @@
 # Microsoft's MSXDOS.SYS: probes/dos/progenv.asm's test 1 ("0005 fn A BC DE HL" lines for VERSION, CURDRV, GDATE,
 # GTIME, ALLOC, CONST), on the NMS 8250 (80 columns). EXTRA="--equ RDF=1": ours built with that (resident.asm).
 #   bash probes/dos/runs/m1_regs.sh [machines]
-# Output as committed: scratchpad/m1_regs_20261215.out
+# Output as committed: evidence/m1_regs_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/regs"; rm -rf $T; mkdir -p $T/s

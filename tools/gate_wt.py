@@ -12,7 +12,7 @@ machine XMLs. openMSX reads `$OPENMSX_USER_DATA` as its user share dir (machines
 extensions, settings.xml, systemroms), so the gate worktree gets machines of its OWN
 under the SAME names (tools/openmsx_paths.find_user_share and every site that uses it).
 
-What a run does, in order (the log: scratchpad/gate_wt/<sha>.log, and its last line
+What a run does, in order (the log: evidence/gate_wt/<sha>.log, and its last line
 is the verdict, `GATEWT <sha> GREEN` or `GATEWT <sha> RED: ...`):
   0. the base: the last PUSHED commit (`git merge-base REV @{upstream}`), so every
      unpushed commit up to REV is planned and knifed together;
@@ -21,20 +21,20 @@ is the verdict, `GATEWT <sha> GREEN` or `GATEWT <sha> RED: ...`):
   2. a private share in it: the user share's `machines/` and `extensions/` COPIED with
      this checkout's path rewritten to the worktree's, `settings.xml` copied (the
      user's own is never written), everything else (systemroms, scripts, ...) linked;
-  3. the gate state run_gates keeps under scratchpad/ (gate_last_green.json,
+  3. the gate state run_gates keeps under evidence/ (gate_last_green.json,
      gate_pins/) copied in;
   4. `make repack-machine test-dsk` there (the test disks are generated, untracked);
   5. a commit touching basic/ sub/ disk/: the knives (kwknife --all, --allfn) and the
      tape corpus ($TAPECORPUS_DIR, required), as the loop does before a commit, then `make tiers-md` against the
      re-pinned knives (2026-11-28: the tier sheet is generated from the pin). A TRACKED file they change (the
-     knife pin, the tier sheet) is reported and copied to scratchpad/gate_wt/<sha>.changed/: the
+     knife pin, the tier sheet) is reported and copied to evidence/gate_wt/<sha>.changed/: the
      battery then gates the tree WITH it, and the commit is amended with those exact
      bytes before the push;
   6. the gate: `plan` (default) is pick_gates --run with ZEROBAS_GATE_BASE = REV's
      base; `full` is run_gates --full plus the five excluded suites; `docs` (D-GATEKNIFESKIP (2),
      2026-12-02) is run_gates --docs -- only the units that read prose -- and is REFUSED, before any
      worktree work, unless every path of base..REV passes tools/docs_tier.py's allowlist (docs/**/*.md
-     outside the spec-page trees, todo/{open,done}/*.md, TODO.md, scratchpad/*.md); the refusal names
+     outside the spec-page trees, todo/{open,done}/*.md, TODO.md, evidence/*.md); the refusal names
      each offending path and exits 1, so a code change can never be gated by it;
   7. on green, the gate state copied back (the full-green record is what later
      skips are proven against).
@@ -69,7 +69,7 @@ import omsx_preflight  # noqa: E402
 
 WT = os.path.abspath(os.environ.get("ZEROBAS_GATE_WT")
                      or os.path.join(os.path.dirname(ROOT), "zerobas-gate"))
-OUTDIR = os.path.join(ROOT, "scratchpad", "gate_wt")
+OUTDIR = os.path.join(ROOT, "evidence", "gate_wt")
 # D-GATEKNIFESKIP (2026-11-17): the knives and the tape corpus read only the built ROM images
 # (and their .sym) and their own harness. A pass is remembered by a hash of exactly those, and a
 # commit whose build hashes the same skips them: the same bytes were already knifed. A docs /
@@ -107,8 +107,8 @@ def _selftest() -> int:
         print(f"  {'ok  ' if got == want else 'FAIL'}  {label}: {'FULL' if got else 'SCOPED'}")
     print(f"{len(arms) - bad}/{len(arms)} selftest arms pass")
     return 1 if bad else 0
-KNIFE_HARNESS = ("scratchpad/kwknife.py", "scratchpad/knife_guard.py", "tools/tier_table.py",
-                 "probes/basic/basic_probe_kwsweep.py", "scratchpad/tapecorpus_run.py")
+KNIFE_HARNESS = ("evidence/kwknife.py", "evidence/knife_guard.py", "tools/tier_table.py",
+                 "probes/basic/basic_probe_kwsweep.py", "evidence/tapecorpus_run.py")
 
 
 def knife_key(wt: str) -> str:
@@ -124,7 +124,7 @@ def knife_key(wt: str) -> str:
         h.update(open(f, "rb").read())
     return h.hexdigest()
 LOCK = os.path.join(OUTDIR, "running.pid")
-STATE = ("scratchpad/gate_last_green.json", "scratchpad/gate_pins")
+STATE = ("evidence/gate_last_green.json", "evidence/gate_pins")
 SWEEP_PINS = ("build/sweeps-rom.txt", "build/kwsweep-verdicts.json", "build/kwtime.json", "build/kwram.json")
 REWRITE_DIRS = ("machines", "extensions")
 ROM_TREES = ("basic/", "sub/", "disk/", "tape/", "cbios-repack/")   # = pick_gates.ROM_TREES (D-TAPEPLAN)
@@ -135,7 +135,7 @@ MAIN_ROM_TREES = ("basic/", "sub/", "tape/", "cbios-repack/")
 # demanded three times on 2026-12-02 for basic/fat-prim-body.inc, whose sub-ROM copy went 2026-10-19). Checked at each
 # run: a file listed here that something outside disk/ includes makes the gate refuse (disk_only_check).
 # 2026-12-03: and every other basic/ file only disk/ includes -- e73a5bd1's FULL went RED on "tape corpus" for a
-# carve in basic/fat-delete-body.inc alone (scratchpad/AE_ch_gatewt.out).
+# carve in basic/fat-delete-body.inc alone (evidence/AE_ch_gatewt.out).
 DISK_ONLY_BASIC = ("basic/fat-prim-body.inc", "basic/fat-delete-body.inc", "basic/fatfits-body.inc",
                    "basic/fatio-body.inc", "basic/sv-bsvdisk.inc", "basic/sv-diskwr.inc", "basic/sv-savdisk.inc")
 
@@ -363,15 +363,15 @@ def run(a) -> int:
         key = None
     ran_knives = bool(key)
     if key:
-        for argv, what in ((["python3", "-u", "scratchpad/kwknife.py", "--all"], "knives"),
-                           (["python3", "-u", "scratchpad/kwknife.py", "--allfn"], "fn knives")):
+        for argv, what in ((["python3", "-u", "evidence/kwknife.py", "--all"], "knives"),
+                           (["python3", "-u", "evidence/kwknife.py", "--allfn"], "fn knives")):
             if sh(argv, env, what):
                 fails.append(what)
         if not main_rom:
             say("tape corpus SKIPPED: no main-ROM tree changed (Joost 2026-11-27: the tape corpus only then)")
         elif not env.get("TAPECORPUS_DIR"):
             fails.append("tape corpus (TAPECORPUS_DIR unset)")
-        elif sh(["python3", "-u", "scratchpad/tapecorpus_run.py"], env, "tape corpus"):
+        elif sh(["python3", "-u", "evidence/tapecorpus_run.py"], env, "tape corpus"):
             fails.append("tape corpus")
         # the tier sheet is GENERATED from the knife pin: regenerate it here, against the pin the knives just wrote,
         # so the battery's tiers-md-check sees a consistent pair and the sheet travels back in .changed/ with the pin.

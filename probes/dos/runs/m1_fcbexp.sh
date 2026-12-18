@@ -5,7 +5,7 @@
 # M1 slice 3 experiment: does RDSEQ (warm.asm G 4, dmkerr's fault-free image) stop after one record because the FCB
 # copy shares the reload's FCB ($DC5B)? A build with FCBBUF at $DB30 instead (pasmo --equ FCBX=1; inside the stack
 # reserve, below what the stack was measured to reach -- an experiment, not a layout), CF-3300.
-# Output as committed: scratchpad/m1_fcbexp_20261215.out
+# Output as committed: evidence/m1_fcbexp_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 make -s dos || exit 1

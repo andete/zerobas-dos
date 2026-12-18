@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # contract D: the shared cells by their effect, CF-3300 (X1-X8)
-# Output as committed: scratchpad/cells_CF_20261203.out
-# Run from the repository root:  bash probes/dos/runs/cells.sh > scratchpad/<that file>
+# Output as committed: evidence/cells_CF_20261203.out
+# Run from the repository root:  bash probes/dos/runs/cells.sh > evidence/<that file>
 set -u
 cd "$(dirname "$0")/../../.."
 run() { name=$1; shift; echo "######## $name: $*"; python3 -u probes/dos/commandcom_probe.py CF "$@" 2>&1 | grep -E "^(-- PHASE|   (POKE|IN |RET|KRD|\|))" ; }

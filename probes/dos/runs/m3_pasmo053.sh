@@ -7,7 +7,7 @@
 # files (git ls-files), so build/ is not touched. Prints both files' sizes and hashes under each, and how many
 # bytes differ.
 #   PASMO053=/path/to/pasmo-0.5.3/pasmo bash probes/dos/runs/m3_pasmo053.sh
-# Output as committed: scratchpad/m3_pasmo053_20261216.out
+# Output as committed: evidence/m3_pasmo053_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 : "${PASMO053:?set PASMO053 to the pasmo 0.5.3 binary}"

@@ -423,7 +423,7 @@ def side_output(params: dict) -> str | None:
     a tape recorded with `cassetteplayer new`, a printer log read straight from disk -- needs that file too, and a
     hit cannot recreate it. Until 2026-11-25 such calls missed by accident (their fresh temp path was in the key);
     normalising temp paths (_tmp_paths_by_bytes) made them hit, and cassave / tapebios replayed screens with no
-    tape behind them (scratchpad/AE_speed_cassave2.out, AE_speed_tapebios2.out). So they run live. A printer log
+    tape behind them (evidence/AE_speed_cassave2.out, AE_speed_tapebios2.out). So they run live. A printer log
     returned INSIDE the capture (`screen_printer`) is part of the reading and stays cacheable."""
     text = json.dumps(params.get("prologue") or (), default=str)
     cap = params.get("capture")

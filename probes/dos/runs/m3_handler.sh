@@ -9,7 +9,7 @@
 # session_errors' steps 11-12 (keys typed while the question is printed): a CHSNS that finds a key is followed by a
 # CHGET, and no CHSNS comes before the next characters -- the ROM's console holds that key. (0038, the interrupt
 # through CALSLT, left out.)
-# Output as committed: scratchpad/m3_handler_20261216.out
+# Output as committed: evidence/m3_handler_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 ZB_CALSLT=1 python3 -u probes/dos/session_probe.py ${@:-CF} --steps D:eject Q:DIR K:R W:1 D:main K:I P: \

@@ -11,7 +11,7 @@
 #   P0="labels"  at each of our labels, the page-0 addresses ($0000-$005B) changed since our start (not values)
 #   REV=<commit>  trace that commit's build instead (git archive into the temp folder); VAR=<file> applies a patch of
 #                 probes/dos/runs/ to the working tree's sources first, with CODEEND $DB40 (an experiment's room)
-# Output as committed: scratchpad/m1_ctrlc_20261215.out (0e7d913, the working tree, VAR=m1_ctrlc_nops.patch, then
+# Output as committed: evidence/m1_ctrlc_20261215.out (0e7d913, the working tree, VAR=m1_ctrlc_nops.patch, then
 # VAR=m1_ctrlc_callf37d.patch: $F37D entered by CALL, not JP -- the same)
 set -u
 cd "$(dirname "$0")/../../.."

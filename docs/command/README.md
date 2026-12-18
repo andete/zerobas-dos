@@ -50,7 +50,7 @@ The behaviour was measured on four machines in [openMSX](https://openmsx.org):
 - the NMS 8255 (its two-drive sibling).
 
 The early runs were compared step by step across the first three
-([compare_20261203.out](../../scratchpad/compare_20261203.out)). Apart from timing, they differ only in:
+([compare_20261203.out](../../evidence/compare_20261203.out)). Apart from timing, they differ only in:
 - the date's form and DATE's input order (the date format);
 - DIR's layout (the screen width);
 - the date prompt at a cold start, and the dates on written files (the clock).

@@ -5,7 +5,7 @@
 # The disk-error handler's message table: dvecall.asm calls the handler $F323 points to, as the disk ROM does, with
 # C = 00h-0Fh and a few beyond (A = 0, drive A), then drive B, answering I; then the answers R and A for code 02h.
 # Records what the handler prints and the C / A it returns. Writes probes/dos/runs/cmd_dvecall.txt (DVE.COM inline).
-# Output as committed: scratchpad/dvecall_20261214.out
+# Output as committed: evidence/dvecall_20261214.out
 set -u
 cd "$(dirname "$0")/../../.."
 d=$(mktemp -d /tmp/zerobas-dos/dvecall.XXXXXX)
@@ -21,4 +21,4 @@ one() { printf 'K:\\x08DVE %s %s\\r\nU:Ignore?\nK:%s\nS:\n' "$1" "$2" "$3"; }
   one 02 1 I; one 05 1 I
   one 02 0 R; one 02 0 A
 } > probes/dos/runs/cmd_dvecall.txt
-python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 6 --script probes/dos/runs/cmd_dvecall.txt > scratchpad/dvecall_20261214.out 2>&1
+python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 6 --script probes/dos/runs/cmd_dvecall.txt > evidence/dvecall_20261214.out 2>&1

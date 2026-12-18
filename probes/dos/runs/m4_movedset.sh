@@ -7,7 +7,7 @@
 # the recorded answers of Microsoft's pair unmoved (subject.sh, ZB_CART). What a move may change -- a program's
 # ($0006) -- no recorded script shows; everything else should agree as unmoved (m4_reloc_set_20261216.out).
 #   bash probes/dos/runs/m4_movedset.sh SCRIPT ...     claim: M4_CLAIM; machines: SUBJECT_MACHINES (default CF M2)
-# Output as committed: scratchpad/m4_movedset_20261216.out
+# Output as committed: evidence/m4_movedset_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_movedset"; rm -rf $T; mkdir -p $T

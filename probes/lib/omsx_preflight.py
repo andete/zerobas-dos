@@ -318,7 +318,7 @@ def guarded(cmd):
     is what tools/check_probe_preflight.py looks for.
 
     🔴 D-AUTORUN (2026-10-11): IT ALSO KEEPS openMSX FROM ACTING ON ITS OWN
-    (`isolate`), two ways, both measured (scratchpad/noautorun_diag.out):
+    (`isolate`), two ways, both measured (evidence/noautorun_diag.out):
       * every launch gets `set save_settings_on_exit false`. openMSX SAVES ITS
         SETTINGS ON EXIT, so any `set` a probe made landed in the user's own
         ~/.openMSX/share/settings.xml -- a diagnosis wrote `autoruncassettes
@@ -338,7 +338,7 @@ def guarded(cmd):
         the hook is an execution TRACE on `cassetteplayer` plus one direct
         un-arm -- `-script` runs BEFORE the `-command`s, so an early scripted
         insertion is cleared by the direct call and a later one by the trace
-        (scratchpad/noautorun_diag2.out, variants G H I J). A launch that WANTS
+        (evidence/noautorun_diag2.out, variants G H I J). A launch that WANTS
         autorun (the autorun gate) removes the trace and inserts from an
         `after`, as variant J does."""
     cmd = isolate(cmd)
@@ -408,7 +408,7 @@ AUTORUN_FIX = (
 # stays), and stops -- or gives up after 60 s, so a machine that never asks costs nothing but the polls. Only
 # OUR disk-ROM machines (a reference's prompt is the runner's own business), only with no `-diska` (a runner
 # that mounts a disk already answers the prompt a disk brings), and not when ZEROBAS_DATE_PROMPT=keep (a probe
-# that wants to SEE the prompt, e.g. scratchpad/nodiskhimem_probe.py). A `reset` re-arms it (an execution trace, as
+# that wants to SEE the prompt, e.g. evidence/nodiskhimem_probe.py). A `reset` re-arms it (an execution trace, as
 # UNARM_HOOK's): the machine boots again, with the drive still empty, and asks again (resetboot-acceptance).
 DATE_ANSWER_MACHINES = ("C-BIOS_MSX1_EU_REPACK_DISK", "National_CF-3300_ZEROBASDISK")
 DATE_ANSWER = (

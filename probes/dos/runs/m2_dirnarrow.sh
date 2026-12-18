@@ -7,7 +7,7 @@
 # crossing), as text. Microsoft's pair.
 # Result: the size only when the cursor, after the 12-character name, is not at a row's start and 8 columns are
 # left on its row: widths 21, 20, 11, 10 show it; 19-13, 12 (the name ends a row), 9-1 do not (CF-3300).
-# Output: scratchpad/m2_dirnarrow_20261216.out
+# Output: evidence/m2_dirnarrow_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T=${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m2_dirnarrow; rm -rf $T; mkdir -p $T

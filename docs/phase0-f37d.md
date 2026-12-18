@@ -11,17 +11,18 @@ rule here is noted at the rule.
 
 Measured 2026-12-03 on five disk ROMs: National CF-3300; Philips VG-8020 with a Philips NMS 1200 and with a
 Sony HBD-F1 (zerobas's `Philips_VG_8020_HBDF1` machine); zerobas's disk ROM (C-BIOS_MSX1_EU_REPACK_DISK as
-installed on this machine); Philips NMS 8250 (MSX2). Evidence: [f37d_all_20261203.out](../scratchpad/f37d_all_20261203.out)
-(the final run, all five), the CF-3300 runs that built the probe up ([run 1](../scratchpad/f37d_CF_run1.out) …
-[run 11](../scratchpad/f37d_CF_run11.out)), [f37d_vgm2_buf3.out](../scratchpad/f37d_vgm2_buf3.out),
-[f37d_M2_20261203.out](../scratchpad/f37d_M2_20261203.out), and under Microsoft's MSX-DOS
-[absbuf_20261203.out](../scratchpad/absbuf_20261203.out) / [absbuf_HB_20261203.out](../scratchpad/absbuf_HB_20261203.out).
-D-ABSBRIDGE: [transplant_CF_20261203.out](../scratchpad/transplant_CF_20261203.out),
-[transplant_CF_wide.out](../scratchpad/transplant_CF_wide.out), [transplant_CF_code_coarse.out](../scratchpad/transplant_CF_code_coarse.out),
-[transplant_CF_kernel.out](../scratchpad/transplant_CF_kernel.out), [transplant_CF_all.out](../scratchpad/transplant_CF_all.out),
-[absbridge_v5_ram.out](../scratchpad/absbridge_v5_ram.out), [absbridge_20261203.out](../scratchpad/absbridge_20261203.out),
-[absbridge_stack512.out](../scratchpad/absbridge_stack512.out), [absbridge_v5.out](../scratchpad/absbridge_v5.out),
-[absbridge_v5_traps.out](../scratchpad/absbridge_v5_traps.out).
+installed on this machine); Philips NMS 8250 (MSX2). Evidence: [f37d_all_20261203.out](../evidence/f37d_all_20261203.out)
+(the final run, all five), the CF-3300 runs that built the probe up ([run 1](../evidence/f37d_CF_run1.out),
+[2](../evidence/f37d_CF_run2.out), [3](../evidence/f37d_CF_run3.out), [4](../evidence/f37d_CF_run4.out), [5](../evidence/f37d_CF_run5.out), [6](../evidence/f37d_CF_run6.out), [7](../evidence/f37d_CF_run7.out), [8](../evidence/f37d_CF_run8.out), [9](../evidence/f37d_CF_run9.out) and
+[11](../evidence/f37d_CF_run11.out)), [f37d_vgm2_buf3.out](../evidence/f37d_vgm2_buf3.out),
+[f37d_M2_20261203.out](../evidence/f37d_M2_20261203.out), and under Microsoft's MSX-DOS
+[absbuf_20261203.out](../evidence/absbuf_20261203.out) / [absbuf_HB_20261203.out](../evidence/absbuf_HB_20261203.out).
+D-ABSBRIDGE: [transplant_CF_20261203.out](../evidence/transplant_CF_20261203.out),
+[transplant_CF_wide.out](../evidence/transplant_CF_wide.out), [transplant_CF_code_coarse.out](../evidence/transplant_CF_code_coarse.out),
+[transplant_CF_kernel.out](../evidence/transplant_CF_kernel.out), [transplant_CF_all.out](../evidence/transplant_CF_all.out),
+[absbridge_v5_ram.out](../evidence/absbridge_v5_ram.out), [absbridge_20261203.out](../evidence/absbridge_20261203.out),
+[absbridge_stack512.out](../evidence/absbridge_stack512.out), [absbridge_v5.out](../evidence/absbridge_v5.out),
+[absbridge_v5_traps.out](../evidence/absbridge_v5_traps.out).
 Probes: [f37dx.asm](../probes/dos/f37dx.asm) + [f37d_probe.py](../probes/dos/f37d_probe.py);
 [absbuf.asm](../probes/dos/absbuf.asm) + [absbuf_probe.py](../probes/dos/absbuf_probe.py);
 [absbridge.asm](../probes/dos/absbridge.asm) + [absbridge_probe.py](../probes/dos/absbridge_probe.py); the page-0
@@ -89,9 +90,9 @@ Rules, each with its evidence:
 5. **E3 answers as E1** on every row's A (SETDTA's A aside, which no published output defines) on all five ROMs where
    the row returns `[M E1 vs E3]`, and file data lands in page-0 RAM: RDSEQ leaves SECOND.DAT's record 0 at `$0080`
    `[M run 4 detail]`.
-6. **NMS 1200 and NMS 8250: absolute sectors with a page-0 buffer fail from E3** (**resolved**: the NMS 8250's part was our stale SLTTBL, rule 18; the NMS 1200's was openMSX's NMS 1200 extension, which made the WD2793's registers reachable only in page 1 -- corrected in openMSX 6f9fe7250 (2026-12-13, `mem size 0x8000`); with that file both rows return 00 with and without `--sltsync`, no other row changes `[M [nms1200_fix_20261215.out](../scratchpad/nms1200_fix_20261215.out)]`). The NMS 1200 hangs on RDABS and
+6. **NMS 1200 and NMS 8250: absolute sectors with a page-0 buffer fail from E3** (**resolved**: the NMS 8250's part was our stale SLTTBL, rule 18; the NMS 1200's was openMSX's NMS 1200 extension, which made the WD2793's registers reachable only in page 1 -- corrected in openMSX 6f9fe7250 (2026-12-13, `mem size 0x8000`); with that file both rows return 00 with and without `--sltsync`, no other row changes `[M [nms1200_fix_20261215.out](../evidence/nms1200_fix_20261215.out)]`). The NMS 1200 hangs on RDABS and
    WRABS; the NMS 8250 hung on WRABS in the last three runs and reached `$0005` in its first
-   `[M [f37d_M2_20261203.out](../scratchpad/f37d_M2_20261203.out) row 35]` (a second run showed C = 01h, console input,
+   `[M [f37d_M2_20261203.out](../evidence/f37d_M2_20261203.out) row 35]` (a second run showed C = 01h, console input,
    as an error prompt would; that file was overwritten, so C = 01h is unsaved). With the buffer at `$C400` both return
    00 `[M E3 rows 37, 38]`.
 7. **Under Microsoft's MSX-DOS, RDABS / WRABS work with the buffer in every page** on the CF-3300, the HBD-F1 and the
@@ -101,8 +102,8 @@ Rules, each with its evidence:
    never reaches the ROM, so the table runs it in E2 only.
 9. **Interrupt state after a return differs by ROM**: CF-3300 and HBD-F1 always off; NMS 1200 and NMS 8250 always on;
    zerobas off, on after its console functions `[M E1]`. A program cannot rely on either; MSXDOS.SYS can normalise it.
-10. **Resolved, an openMSX bug** (the same extension fix as rule 6): with the corrected file the oracle disk boots to COMMAND 1.08's date prompt and DIR works `[M [nms1200_fix_boot_20261215.out](../scratchpad/nms1200_fix_boot_20261215.out)]`. As first measured: **in openMSX, the oracle disk does not boot MSX-DOS on the VG-8020 + NMS 1200**: page 0 becomes RAM, then `$0006`
-    stays 0 and the screen blank for 60 s `[M [bootwatch_20261203.out](../scratchpad/bootwatch_20261203.out)]`. So that ROM has no Microsoft-DOS reading.
+10. **Resolved, an openMSX bug** (the same extension fix as rule 6): with the corrected file the oracle disk boots to COMMAND 1.08's date prompt and DIR works `[M [nms1200_fix_boot_20261215.out](../evidence/nms1200_fix_boot_20261215.out)]`. As first measured: **in openMSX, the oracle disk does not boot MSX-DOS on the VG-8020 + NMS 1200**: page 0 becomes RAM, then `$0006`
+    stays 0 and the screen blank for 60 s `[M [bootwatch_20261203.out](../evidence/bootwatch_20261203.out)]`. So that ROM has no Microsoft-DOS reading.
 
 ## D-ABSBRIDGE: where the page-0 sector buffer is bridged
 
@@ -174,13 +175,13 @@ Rules:
     slot 3, so every page-1 switch changed that register; on the NMS 8250 and the HBD-F1 the hang did not appear. The
     stand-in with SLTTBL kept in step (variant 11, p0svc.inc SLTSYNC) reads and writes with the page-3 and the page-0
     buffer on all three machines, where variant 5 hangs as before on the CF-3300 -- predicted from the same bug in our
-    kernel (M1 slice 1), then run `[M [absbridge_slt_20261215.out](../scratchpad/absbridge_slt_20261215.out)]`. Our
+    kernel (M1 slice 1), then run `[M [absbridge_slt_20261215.out](../evidence/absbridge_slt_20261215.out)]`. Our
     MSXDOS.SYS keeps SLTTBL and passes RDABS / WRABS through `$0005` and `$F37D` with buffers in pages 0, 2, 3 on the
-    three machines `[M [absk_20261215.out](../scratchpad/absk_20261215.out)]`. Rules 16 and 17 stand as measured (they
+    three machines `[M [absk_20261215.out](../evidence/absk_20261215.out)]`. Rules 16 and 17 stand as measured (they
     looked for the cause in memory; it was in our routines' bookkeeping).
 
     **Rerun the same day, the other page-0-buffer failures from our environment** (each predicted, old and new side by
-    side `[M [slt_f37d_20261215.out](../scratchpad/slt_f37d_20261215.out), [slt_absbridge_20261215.out](../scratchpad/slt_absbridge_20261215.out)]`):
+    side `[M [slt_f37d_20261215.out](../evidence/slt_f37d_20261215.out), [slt_absbridge_20261215.out](../evidence/slt_absbridge_20261215.out)]`):
 
     | case | as first run | SLTTBL kept |
     | --- | --- | --- |
@@ -196,7 +197,7 @@ Rules:
     the WD2793's registers in page 1 only; Joost's correction (openMSX 6f9fe7250, 2026-12-13) maps them in page 2 as
     well. On an overlay user share holding the corrected file (the installed openMSX untouched), E3 rows 34 and 35 on
     the NMS 1200 return `A=00 HL=0000 DE=0001 BC=0001` without and with `--sltsync`; the other 139 rows are as before
-    `[M [nms1200_fix_20261215.out](../scratchpad/nms1200_fix_20261215.out), run by [nms1200_fix.sh](../probes/dos/runs/nms1200_fix.sh)]`. Rule 6 is void.
+    `[M [nms1200_fix_20261215.out](../evidence/nms1200_fix_20261215.out), run by [nms1200_fix.sh](../probes/dos/runs/nms1200_fix.sh)]`. Rule 6 is void.
 
 The transplant method is checked by `make transplant-selftest` (two C-BIOS machines, our own program, one planted cell
 among 16 noise cells; it must find exactly that cell). Two openMSX facts it relies on, measured on the way: a

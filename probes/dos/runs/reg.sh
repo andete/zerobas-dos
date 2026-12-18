@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # contract D: our block registered with each checksum algorithm (regshell.asm ALG 1-5)
-# Output as committed: scratchpad/regshell_CF_20261203.out / regshell_words_CF_20261203.out
-# Run from the repository root:  bash probes/dos/runs/reg.sh > scratchpad/<that file>
+# Output as committed: evidence/regshell_CF_20261203.out / regshell_words_CF_20261203.out
+# Run from the repository root:  bash probes/dos/runs/reg.sh > evidence/<that file>
 set -u
 cd "$(dirname "$0")/../../.."
 D="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/regbuild"; mkdir -p $D; cp probes/dos/regshell.asm $D/

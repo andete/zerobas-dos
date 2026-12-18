@@ -4,7 +4,7 @@
 #
 # M2 slice 3: the BDOS calls each COPY form makes (ZB_CALLS: the function C and DE at $0005 / $F37D, the interface
 # crossing only), Microsoft's COMMAND.COM and ours, on Microsoft's MSXDOS.SYS. Console output calls (02h, 09h) are
-# folded into one count per run. Output: scratchpad/m2_copycalls_20261215.out
+# folded into one count per run. Output: evidence/m2_copycalls_20261215.out
 #   bash probes/dos/runs/m2_copycalls.sh [machine]          default M2 (a clock: the stamps move)
 set -u
 cd "$(dirname "$0")/../../.."

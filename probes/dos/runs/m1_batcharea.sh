@@ -11,7 +11,7 @@
 # and, with --kcells, Ctrl-C at a PAUSE inside P3.BAT answered Y (which code reads and writes $D619, and that the
 # question comes before COMMAND.COM is entered again: KCRD / KCWR and the IN / OUT returns per phase).
 #   bash probes/dos/runs/m1_batcharea.sh [machines]       default M2
-# Output as committed: scratchpad/m1_batcharea_20261215.out
+# Output as committed: evidence/m1_batcharea_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 M="${@:-M2}"

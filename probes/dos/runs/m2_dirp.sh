@@ -4,7 +4,7 @@
 #
 # M2 slice 1: DIR /P on the CF-3300 under our COMMAND.COM (Microsoft's MSXDOS.SYS): before the pause our screen held
 # rows 1-12 only (cmd_dir step 9), Microsoft's a full screen. Snapshots every 0.5 s during the listing, ours and
-# Microsoft's. Output: scratchpad/m2_dirp_20261215.out
+# Microsoft's. Output: evidence/m2_dirp_20261215.out
 #   bash probes/dos/runs/m2_dirp.sh [machine]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

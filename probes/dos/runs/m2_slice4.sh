@@ -19,7 +19,7 @@
 # first .COM or .BAT in the directory wins (XB.BAT ran before XB.COM; XT.TXT passed with an SNEXT); a batch file is
 # FOPENed at $D62F for every line, read one byte at a time (DMA $D428). XO lost its O (a typing race): not measured.
 # On the format-1 machine the Enter after a refused 2001-3-3 calls GDATE, then SDATE with DE = D30D: unexplained.
-# Output: scratchpad/m2_slice4_20261216.out
+# Output: evidence/m2_slice4_20261216.out
 #   bash probes/dos/runs/m2_slice4.sh [machines]          default CF HB
 set -u
 cd "$(dirname "$0")/../../.."

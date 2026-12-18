@@ -8,7 +8,7 @@
 # that disk on the CF-3300, the VG-8020 + HBD-F1, the NMS 8250, the NMS 8255 and C-BIOS 0.34 + zerobas's disk ROM:
 # the date prompt answered (no-op where the clock skips it), DIR, MODE 40, DIR. Our own files only; no DOSDISK.
 #   make release && bash probes/dos/runs/release_boot.sh
-# Output as committed: scratchpad/release_boot_20261216.out
+# Output as committed: evidence/release_boot_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/release_boot"

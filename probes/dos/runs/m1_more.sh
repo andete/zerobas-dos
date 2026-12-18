@@ -8,7 +8,7 @@
 # entered again from inside its own "^C" while CTRL+STOP was still held (SP 16 lower each time); it now waits for
 # the release first.
 #   bash probes/dos/runs/m1_more.sh [machines]        default M2
-# Output as committed: scratchpad/m1_more_20261215.out
+# Output as committed: evidence/m1_more_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/more"; rm -rf $T; mkdir -p $T/s

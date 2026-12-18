@@ -4,7 +4,7 @@
 #
 # phase0-f37d rule 18 under our MSXDOS.SYS (it keeps SLTTBL in step): absk.asm's absolute sectors through $0005 and
 # $F37D, buffers in pages 2, 0, 3, with Microsoft's COMMAND.COM; then the same under Microsoft's MSXDOS.SYS (control).
-# Output as committed: scratchpad/absk_20261215.out
+# Output as committed: evidence/absk_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 make -s dos || exit 1

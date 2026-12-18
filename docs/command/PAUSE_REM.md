@@ -36,6 +36,6 @@ A>
 ---
 
 Measured on: the National CF-3300, whose screens this page quotes, with Microsoft's MSX-DOS 1.03 / COMMAND.COM 1.08
-([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out),
-[cmd_batch_20261203.out](../../scratchpad/cmd_batch_20261203.out)); both runs also cover the Philips VG-8020 + HBD-F1
+([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out),
+[cmd_batch_20261203.out](../../evidence/cmd_batch_20261203.out)); both runs also cover the Philips VG-8020 + HBD-F1
 and NMS 8250.

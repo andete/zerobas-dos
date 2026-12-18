@@ -5,7 +5,7 @@
 # D-M3CBIOS, cmd_copy on C-BIOS: COPY CON reads no key there under either pair. CN.COM (m3_con.asm) under
 # Microsoft's pair on the CF-3300 and CB: the CON device's FOPEN fields and a 3-byte RDBLK from it.
 #   bash probes/dos/runs/m3_con.sh
-# Output as committed: scratchpad/m3_con_20261216.out
+# Output as committed: evidence/m3_con_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m3_con"; mkdir -p $T

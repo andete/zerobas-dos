@@ -6,7 +6,7 @@
 # the BDOS calls COMMAND.COM's COPY makes, by function and DE (SFIRST 11h, FOPEN 0Fh, SNEXT 12h, the FCB block calls),
 # the first 40 of them from the first wildcard COPY on -- SNEXT names the FCB SFIRST was given, with another FOPEN between.
 #   bash probes/dos/runs/m1_snext.sh [machine]        default M2
-# Output as committed: scratchpad/m1_snext_20261215.out
+# Output as committed: evidence/m1_snext_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/snext"; rm -rf $T; mkdir -p $T/s

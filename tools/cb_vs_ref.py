@@ -11,7 +11,7 @@ machine's clock. The screens' message items are judged per group of steps, as co
 
 Until 2026-12-18 a C-BIOS answer was only ever compared with ours on C-BIOS, so a fault of zerobas's ROM that both
 pairs share went unseen (CONIN / 08h returning Ctrl-C as a key, hidden files found, BUFIN without its template:
-scratchpad/cb_vs_ref_20261218.out).
+evidence/cb_vs_ref_20261218.out).
 
   python3 tools/cb_vs_ref.py [--cb DIR] [script ...]   default: every script recorded on C-BIOS 0.34
 """

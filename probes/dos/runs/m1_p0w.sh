@@ -8,7 +8,7 @@
 # --kcells, here over all of $0000-$005B). Ours installs page 0 once at its start and rewrites only $0000-$0002 and
 # $0005-$0007 at the warm boot, as these show Microsoft's does.
 #   bash probes/dos/runs/m1_p0w.sh [machines]       default CF M2
-# Output as committed: scratchpad/m1_p0w_20261215.out
+# Output as committed: evidence/m1_p0w_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 python3 -u probes/dos/commandcom_probe.py --kcells --kcells-p0 ${@:-CF M2} 2>&1 | grep -E "^=====|PHASE|KCWR|KCRD|\|" \

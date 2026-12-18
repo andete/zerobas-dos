@@ -39,7 +39,7 @@ the program from that drive.
 
 The previous command line is kept as the **template**; these keys edit the new line against it (MSX2 Technical Handbook
 ch.3 2.1, tables 3.5-3.7) `[P]`. Each case below started from the template `DIR T2.TXT`; the key codes are the ones the
-named MSX keys send, and the line executed shows the result. The same on the three machines `[M [cmd_edit_20261213.out](../../scratchpad/cmd_edit_20261213.out)]`:
+named MSX keys send, and the line executed shows the result. The same on the three machines `[M [cmd_edit_20261213.out](../../evidence/cmd_edit_20261213.out)]`:
 
 | function, keys | measured case | result | |
 | --- | --- | --- | --- |
@@ -62,10 +62,10 @@ named MSX keys send, and the line executed shows the result. The same on the thr
 | cold start, no AUTOEXEC.BAT, no clock (CF-3300, VG-8020 + HBD-F1) | the banner, then "Current date is ..." / "Enter new date:" ([DATE.md](DATE.md)), then `A>` | `[M]` |
 | cold start, no AUTOEXEC.BAT, clock (NMS 8250) | the banner, then `A>` straight away: no date prompt | `[M]` |
 | a line longer than the screen width | wraps (the CF-3300's 29-column lines wrap "Not ready error reading drive A" before the `A`) | `[M]` |
-| a .COM and a .BAT of the same name | **the one first in the directory runs**; other files of that name are passed over: with `XT.TXT` before `XT.COM`, `XT` ran XT.COM (VG-8020 + HBD-F1; on the CF-3300 the typed `XT` arrived as `X`, so it did not test this); `XB.BAT` before `XB.COM` ran the batch file, `SAME.COM` before `SAME.BAT` the program `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out), [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]`. A name with only other extensions is not measured `[A]` | `[M]` |
+| a .COM and a .BAT of the same name | **the one first in the directory runs**; other files of that name are passed over: with `XT.TXT` before `XT.COM`, `XT` ran XT.COM (VG-8020 + HBD-F1; on the CF-3300 the typed `XT` arrived as `X`, so it did not test this); `XB.BAT` before `XB.COM` ran the batch file, `SAME.COM` before `SAME.BAT` the program `[M [m2_slice4_20261216.out](../../evidence/m2_slice4_20261216.out), [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]`. A name with only other extensions is not measured `[A]` | `[M]` |
 | a name that is neither an internal command nor a .COM / .BAT file | `Bad command or file name` | `[M]` |
 | `B:` | the prompt becomes `B>`; the first disk access on B: of a one-drive machine asks "Insert diskette for drive B: / and strike a key when ready" | `[M]` |
-| `B:` on a two-drive machine (NMS 8255) | `B>`; B: is its own drive: no "insert diskette" swaps; with drive B empty, "Not ready error reading drive B" / "Abort, Retry, Ignore?" `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]` | `[M]` |
+| `B:` on a two-drive machine (NMS 8255) | `B>`; B: is its own drive: no "insert diskette" swaps; with drive B empty, "Not ready error reading drive B" / "Abort, Retry, Ignore?" `[M [cmd_twodrive_20261213.out](../../evidence/cmd_twodrive_20261213.out)]` | `[M]` |
 | `A:` again | prompt `A>`; the next access asks for A's disk the same way | `[M]` |
 | a drive prefix on a program's name (`A:ARGS`), a leading space | accepted | `[M]` |
 
@@ -75,15 +75,15 @@ For implementers: how the reference does it, as measured.
 
 - **Finding the program.** The search is SFIRST of `NAME.???` (its FCB recorded) and takes the first `.COM` or `.BAT`
   it finds, passing others with SNEXT: `XT.TXT` before `XT.COM` gave one SNEXT, then XT.COM ran
-  `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out)]` (VG-8020 + HBD-F1).
+  `[M [m2_slice4_20261216.out](../../evidence/m2_slice4_20261216.out)]` (VG-8020 + HBD-F1).
 - **Which FCB opens the program found: the DTA entry SFIRST / SNEXT returned.** Microsoft's COMMAND.COM sets the DTA
   (`$D403`), searches with its own FCB (`$D3DE`), then FOPENs at the DTA (`$D403`), so the drive is the one the disk
   ROM wrote into the entry's first byte. On the CF-3300's ROM that is the FCB's drive (`B>A:SF`: 1); with Microsoft's
   pair, `B>A:TINY` asks for no other disk on all four machines. On zerobas's disk ROM (C-BIOS's disk machine) it is
   the default drive (2, so `B>A:TINY` asks for drive B): zerobas's disk ROM differs here; reported to zerobas
-  `[M [m3_reload_drive_20261216.out](../../scratchpad/m3_reload_drive_20261216.out)]`.
+  `[M [m3_reload_drive_20261216.out](../../evidence/m3_reload_drive_20261216.out)]`.
 - zerobas-dos: our COMMAND.COM FOPENs the FCB it searched with: the same drive on every Microsoft ROM, and no
-  question on zerobas's ROM either `[M [m3_reload_drive_20261216.out](../../scratchpad/m3_reload_drive_20261216.out)]`.
+  question on zerobas's ROM either `[M [m3_reload_drive_20261216.out](../../evidence/m3_reload_drive_20261216.out)]`.
 
 ## Open
 
@@ -93,6 +93,6 @@ For implementers: how the reference does it, as measured.
 ---
 
 Measured on: the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250 (compared step by step:
-[compare_20261203.out](../../scratchpad/compare_20261203.out)), with Microsoft's COMMAND.COM 1.08
-([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out), [args_20261203.out](../../scratchpad/args_20261203.out));
+[compare_20261203.out](../../evidence/compare_20261203.out)), with Microsoft's COMMAND.COM 1.08
+([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out), [args_20261203.out](../../evidence/args_20261203.out));
 the NMS 8255 where named.

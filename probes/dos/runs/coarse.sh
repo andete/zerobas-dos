@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # D-ABSCODE: transplant controls per code region, CF-3300
-# Output as committed: scratchpad/transplant_CF_code_coarse.out
-# Run from the repository root:  bash probes/dos/runs/coarse.sh > scratchpad/<that file>
+# Output as committed: evidence/transplant_CF_code_coarse.out
+# Run from the repository root:  bash probes/dos/runs/coarse.sh > evidence/<that file>
 set -u
 cd "$(dirname "$0")/../../.."
 for r in 0xD606-0xFFFF 0xFD9A-0xFFCA 0xD606-0xDD0E 0xF380-0xF3AE 0xFFCA-0xFFFF; do

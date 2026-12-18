@@ -18,8 +18,8 @@ __pycache__/
 # Claude Code agent state + worktrees
 .claude/
 
-# Scratchpad: tracked are .py / .json / .md / .out / .asm (knives, characterisations, run summaries that docs cite);
-# logs, ad-hoc drivers and commit-message scaffolding are not.
-scratchpad/*.log
-scratchpad/*.sh
-scratchpad/*.txt
+# Evidence: tracked are the .out files a doc, TODO item, run script or tool cites (each run's output, its first line
+# "Result:"); logs, ad-hoc drivers and commit-message scaffolding are not.
+evidence/*.log
+evidence/*.sh
+evidence/*.txt

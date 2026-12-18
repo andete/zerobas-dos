@@ -6,7 +6,7 @@
 # judged against its own recorded answers unmoved -- what a move changes in Microsoft's behaviour, to tell from what
 # it changes in ours (m4_movedset.sh). Same judge, same wording (Microsoft's own: no --wording).
 #   bash probes/dos/runs/m4_movedms.sh SCRIPT ...      machines: M4_MACHINES (default "CF M2")
-# Output as committed: scratchpad/m4_movedset_20261216.out (with m4_movedset.sh's)
+# Output as committed: evidence/m4_movedset_20261216.out (with m4_movedset.sh's)
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_movedms"; rm -rf $T; mkdir -p $T

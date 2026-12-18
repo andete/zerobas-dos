@@ -11,14 +11,14 @@ further since. A later finding that overturns a conclusion here is noted where i
 
 Published facts from the MSX2 Technical Handbook (ASCII 1987; the public English text
 by Nestor Soriano, 1997), chapter 3 "MSX-DOS", cited `[P §]`. Measured facts cite their run `[M file]`; open ones
-are `[A]`. Evidence: [bootin_20261203.out](../scratchpad/bootin_20261203.out),
-[bootin_slide_20261203.out](../scratchpad/bootin_slide_20261203.out), the zerobas runs
-[bootin_report_20261203.out](../scratchpad/bootin_report_20261203.out),
-[bootin_zb_20261203.out](../scratchpad/bootin_zb_20261203.out) / [bootin_zb2_20261203.out](../scratchpad/bootin_zb2_20261203.out),
-[msxstart_20261203.out](../scratchpad/msxstart_20261203.out), [absbridge_v8.out](../scratchpad/absbridge_v8.out),
-[commandcom_CF_20261203.out](../scratchpad/commandcom_CF_20261203.out), [commandcom_HBM2_20261203.out](../scratchpad/commandcom_HBM2_20261203.out),
-[cells_CF_20261203.out](../scratchpad/cells_CF_20261203.out), [cells_HBM2_20261203.out](../scratchpad/cells_HBM2_20261203.out),
-[cells3_CF_20261203.out](../scratchpad/cells3_CF_20261203.out), [regshell_CF_20261203.out](../scratchpad/regshell_CF_20261203.out),
+are `[A]`. Evidence: [bootin_20261203.out](../evidence/bootin_20261203.out),
+[bootin_slide_20261203.out](../evidence/bootin_slide_20261203.out), the zerobas runs
+[bootin_report_20261203.out](../evidence/bootin_report_20261203.out),
+[bootin_zb_20261203.out](../evidence/bootin_zb_20261203.out) / [bootin_zb2_20261203.out](../evidence/bootin_zb2_20261203.out),
+[msxstart_20261203.out](../evidence/msxstart_20261203.out), [absbridge_v8.out](../evidence/absbridge_v8.out),
+[commandcom_CF_20261203.out](../evidence/commandcom_CF_20261203.out), [commandcom_HBM2_20261203.out](../evidence/commandcom_HBM2_20261203.out),
+[cells_CF_20261203.out](../evidence/cells_CF_20261203.out), [cells_HBM2_20261203.out](../evidence/cells_HBM2_20261203.out),
+[cells3_CF_20261203.out](../evidence/cells3_CF_20261203.out), [regshell_CF_20261203.out](../evidence/regshell_CF_20261203.out),
 and [phase0-f37d.md](phase0-f37d.md). Probe: [bootin.asm](../probes/dos/bootin.asm) +
 [bootin_probe.py](../probes/dos/bootin_probe.py): on a copy of the oracle disk, Microsoft's MSXDOS.SYS is replaced by
 ours, so the disk ROM and the disk's own boot sector start it.
@@ -47,7 +47,7 @@ What a MSXDOS.SYS finds at its entry, on the three machines where ours was enter
 | slots | pages 0, 2, 3: page 3's RAM slot; **page 1: the disk ROM** (CF-3300 3-1, HBD-F1 slot 1, NMS 8250 3-3) | `[M]` |
 | RDSLT `$000C` | works: reads our own byte from page 3's slot | `[M]` |
 | `$F37D` | works: version → A = 22h, HL = `$0022` | `[M]` |
-| `$0005` | **not set up**: `$0005`-`$0007` read `00 00 00` at entry and after each call (CF-3300). A call there runs through page 0's bytes; it came back with A = 03h, HL = `$04DB` / `$04DA`, no BDOS answer. (Corrected 2026-12-03: the first run's "HL = `$0022`" was HL left by the `$F37D` call made just before; zerobas questioned it.) | `[M` [standin_zb_order231_20261203.out](../scratchpad/standin_zb_order231_20261203.out), [standin_zb_order321_20261203.out](../scratchpad/standin_zb_order321_20261203.out)`]` |
+| `$0005` | **not set up**: `$0005`-`$0007` read `00 00 00` at entry and after each call (CF-3300). A call there runs through page 0's bytes; it came back with A = 03h, HL = `$04DB` / `$04DA`, no BDOS answer. (Corrected 2026-12-03: the first run's "HL = `$0022`" was HL left by the `$F37D` call made just before; zerobas questioned it.) | `[M` [standin_zb_order231_20261203.out](../evidence/standin_zb_order231_20261203.out), [standin_zb_order321_20261203.out](../evidence/standin_zb_order321_20261203.out)`]` |
 
 So the disk ROM's "environment for MSX-DOS" provides RDSLT and `$F37D`, but **no `$0005`**; MSXDOS.SYS installs its
 own page 0 and moves itself up `[P 1.3]`. What MSXDOS.SYS does in that move (page 1 to RAM, its
@@ -61,17 +61,17 @@ kernel at `$D606`, `$0006`) is the part not yet measured `[A]`.
   runs used the shared machine zerobas reinstalls during its own work. With RDSLT as our first call, it resets and boots
   again every 3.5 s (a breakpoint on our own entry fired 7 times in 25 s in a session check); with `$F37D` first, it is
   entered once and page 0 then shows slot 1, an empty slot, for the rest of the minute `[M
-  [bootwatch_20261203.out](../scratchpad/bootwatch_20261203.out), the kept probe
+  [bootwatch_20261203.out](../evidence/bootwatch_20261203.out), the kept probe
   [bootwatch_probe.py](../probes/dos/bootwatch_probe.py)]`.
   **Pinned** (machine ZBDOS_91afb407d, built by [zb_machine.py](../probes/dos/zb_machine.py) from zerobas's pushed
   commit 91afb407d; the same program on the CF-3300; driver [runs/standin_zb.sh](../probes/dos/runs/standin_zb.sh)):
   calls `$F37D`, `$0005`, RDSLT in that order: entered at `$0100` 17 times in 60 s, every 3.55 s (the CF-3300: once);
   RDSLT, `$F37D`, `$0005` or `$0005`, `$F37D`, RDSLT: entered once, then page 0 shows slot 0 (the main ROM) from 8 s to 60 s
-  (the CF-3300: once, page 0 RAM again from 15 s) `[M [standin_zb_watch_20261203.out](../scratchpad/standin_zb_watch_20261203.out),
-  [standin_zb_watch123_20261203.out](../scratchpad/standin_zb_watch123_20261203.out),
-  [standin_zb_watch321_20261203.out](../scratchpad/standin_zb_watch321_20261203.out)]`. The re-entering order includes
+  (the CF-3300: once, page 0 RAM again from 15 s) `[M [standin_zb_watch_20261203.out](../evidence/standin_zb_watch_20261203.out),
+  [standin_zb_watch123_20261203.out](../evidence/standin_zb_watch123_20261203.out),
+  [standin_zb_watch321_20261203.out](../evidence/standin_zb_watch321_20261203.out)]`. The re-entering order includes
   a call to the empty `$0005`, a fault of the program's own; the entry state matched zerobas's report (DE = `$0001`,
-  F = 44h against the CF-3300's 0 and 42h) `[M [standin_zb_order231_20261203.out](../scratchpad/standin_zb_order231_20261203.out), [standin_zb_order321_20261203.out](../scratchpad/standin_zb_order321_20261203.out)]`. Our code then resets the machine with its first
+  F = 44h against the CF-3300's 0 and 42h) `[M [standin_zb_order231_20261203.out](../evidence/standin_zb_order231_20261203.out), [standin_zb_order321_20261203.out](../evidence/standin_zb_order321_20261203.out)]`. Our code then resets the machine with its first
   call out: RDSLT (`$000C`) in one order, `$F37D` in the other `[M bootin_report]`. Two later runs of the same file
   entered without our record surviving `[M bootin_zb, bootin_zb2]`: not reproducible as one behaviour. Microsoft's
   MSXDOS.SYS boots on zerobas (it never calls those before setting up its own page 0). Reported to zerobas.
@@ -82,7 +82,7 @@ Ruling 2026-12-03: Microsoft's code calling the ROMs is a call on an external in
 recorded. [msxstart_probe.py](../probes/dos/msxstart_probe.py) boots an unmodified copy of the oracle disk and, from
 MSXDOS.SYS's entry (`$0100`, RAM in page 0) to COMMAND.COM's start (the next such arrival), records every move of
 control from RAM into a ROM: target, slot, registers. A move with SP two higher than the step before is a return into
-a ROM that had called RAM code, counted and not given an address `[M [msxstart_20261203.out](../scratchpad/msxstart_20261203.out)]`.
+a ROM that had called RAM code, counted and not given an address `[M [msxstart_20261203.out](../evidence/msxstart_20261203.out)]`.
 
 | target | ROM | calls (CF / HBD-F1 / NMS 8250) | registers at the first call (CF-3300) | published? |
 | --- | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ timer routines' addresses differ, and those are reached from the BIOS's interrup
 
 **The CF-3300 question (phase0-f37d.md rule 18) is not answered by `$4030` + `$50A9`:** our stand-in calling both, with
 Microsoft's registers, before putting RAM in page 1, still hangs on every absolute sector call `[M
-[absbridge_v8.out](../scratchpad/absbridge_v8.out)]`. The remaining candidates (`$4462`, `$5604`, what `$F37D` leads to
+[absbridge_v8.out](../evidence/absbridge_v8.out)]`. The remaining candidates (`$4462`, `$5604`, what `$F37D` leads to
 after a DOS boot) take arguments that point into Microsoft's kernel `[A]`. (Later resolved, 2026-12-15: the hang was
 our stand-in's own slot routines leaving SLTTBL stale, [phase0-f37d.md](phase0-f37d.md) rule 18; none of these
 candidates was needed.)
@@ -116,8 +116,8 @@ MSXDOS.SYS's code into the ROMs' RAM-resident routines. [bdosmap.asm](../probes/
 MSX-DOS 1 functions through `$0005` from a .COM; [bdosmap_probe.py](../probes/dos/bdosmap_probe.py) records, per row,
 every call into a ROM from RAM code outside the TPA, MSXDOS.SYS's calls into the ROMs' RAM-resident routines, and its
 entries into a ROM made by RET (told from real returns: a real return matches an earlier call out of that ROM at the
-same stack depth). Nothing inside MSXDOS.SYS's own code is recorded `[M [bdosmap_CF_20261203.out](../scratchpad/bdosmap_CF_20261203.out),
-[bdosmap_HBM2_20261203.out](../scratchpad/bdosmap_HBM2_20261203.out)]`.
+same stack depth). Nothing inside MSXDOS.SYS's own code is recorded `[M [bdosmap_CF_20261203.out](../evidence/bdosmap_CF_20261203.out),
+[bdosmap_HBM2_20261203.out](../evidence/bdosmap_HBM2_20261203.out)]`.
 
 **Every function:** MSXDOS.SYS calls `$F368` (the disk ROM's RAM routine that puts the disk ROM in page 1), **enters
 the disk ROM's BDOS by RET at a function-specific address**, and at the end calls `$F36B` (RAM back in page 1). The
@@ -157,7 +157,7 @@ FCB copy goes back to the caller `[A]`.
 
 [args.asm](../probes/dos/args.asm) / [args_probe.py](../probes/dos/args_probe.py) record a .COM's entry state and the
 FCBs and tail it gets, for 25 command lines, on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250: **identical on
-all three**, IX aside (each ROM's own DPB address) `[M [args_20261203.out](../scratchpad/args_20261203.out)]`.
+all three**, IX aside (each ROM's own DPB address) `[M [args_20261203.out](../evidence/args_20261203.out)]`.
 
 | item | value |
 | --- | --- |
@@ -177,7 +177,7 @@ all three**, IX aside (each ROM's own DPB address) `[M [args_20261203.out](../sc
 
 [pg0.asm](../probes/dos/pg0.asm), run from the prompt through [args_probe.py](../probes/dos/args_probe.py) `--asm pg0`,
 calls each page-0 slot routine on its own memory only, on all three machines with the same results `[M
-[pg0_20261203.out](../scratchpad/pg0_20261203.out)]`:
+[pg0_20261203.out](../evidence/pg0_20261203.out)]`:
 
 | entry | call | result | interrupts after |
 | --- | --- | --- | --- |
@@ -192,9 +192,9 @@ calls each page-0 slot routine on its own memory only, on all three machines wit
 
 Scripted sessions under Microsoft's MSX-DOS ([session_probe.py](../probes/dos/session_probe.py), scripts and driver in
 [runs/](../probes/dos/runs/): `session_ctrl.txt`, `session_reload.txt`, `session_errors.txt`, `sessions.sh`); only the
-screen is observed `[M [session_ctrl_20261203.out](../scratchpad/session_ctrl_20261203.out),
-[session_reload_20261203.out](../scratchpad/session_reload_20261203.out),
-[session_errors_20261203.out](../scratchpad/session_errors_20261203.out)]`. The table is read from the CF-3300's run.
+screen is observed `[M [session_ctrl_20261203.out](../evidence/session_ctrl_20261203.out),
+[session_reload_20261203.out](../evidence/session_reload_20261203.out),
+[session_errors_20261203.out](../evidence/session_errors_20261203.out)]`. The table is read from the CF-3300's run.
 The VG-8020 + HBD-F1 and the NMS 8250 ran the same scripts and show the same kinds of prompts, but the per-step screen
 snapshots overlap, so their counts differ and they have not been compared step by step `[A]`.
 
@@ -237,8 +237,8 @@ the other's memory may be recorded. [commandcom_probe.py](../probes/dos/commandc
 the oracle disk with two programs of ours (TINY.COM prints a character and returns; CLOBBER.COM zeroes `$0200` up to 64
 bytes below its stack and returns), types: Enter at the date, `TINY`, `DIR`, `CLOBBER`, `DIR`, and records from
 COMMAND.COM's start. Only accesses to a page showing RAM count, so a ROM reading itself is never recorded `[M
-[commandcom_CF_20261203.out](../scratchpad/commandcom_CF_20261203.out),
-[commandcom_HBM2_20261203.out](../scratchpad/commandcom_HBM2_20261203.out)]`. The same on the CF-3300, the VG-8020 +
+[commandcom_CF_20261203.out](../evidence/commandcom_CF_20261203.out),
+[commandcom_HBM2_20261203.out](../evidence/commandcom_HBM2_20261203.out)]`. The same on the CF-3300, the VG-8020 +
 HBD-F1 and the NMS 8250, where `$0006` = `$D606` on all three:
 
 | item | value | |
@@ -259,7 +259,7 @@ HBD-F1 and the NMS 8250, where `$0006` = `$D606` on all three:
 
 Each cell's meaning comes from its effect: our own bytes are written into it at the start of a phase (`--poke`), and
 the change shows in what may be recorded -- where MSXDOS.SYS enters COMMAND.COM, which range it reads, the screen. No
-value Microsoft's code put there is read `[M [cells_CF_20261203.out](../scratchpad/cells_CF_20261203.out)]`:
+value Microsoft's code put there is read `[M [cells_CF_20261203.out](../evidence/cells_CF_20261203.out)]`:
 
 | cell | meaning | the experiment (before TINY unless said) |
 | --- | --- | --- |
@@ -276,11 +276,11 @@ value Microsoft's code put there is read `[M [cells_CF_20261203.out](../scratchp
 | `$F23B` | **printer echo on** (Ctrl-P) | 01 written before DIR: the "D" echoes and output stops, waiting for a printer that is not there |
 
 The checksum's length counts **words**: our own block registered with length 14 made MSXDOS.SYS read 28 bytes
-(`$B000`-`$B01B`) `[M [regshell_CF_20261203.out](../scratchpad/regshell_CF_20261203.out)]`, so COMMAND.COM's
+(`$B000`-`$B01B`) `[M [regshell_CF_20261203.out](../evidence/regshell_CF_20261203.out)]`, so COMMAND.COM's
 `$C300`-`$D345` is `$0823` words. At COMMAND.COM's re-entry HL = `$C300`, the start it registered.
 
 The start, the checksum and the batch flag were repeated on the VG-8020 + HBD-F1 and the NMS 8250 with the same effect
-`[M [cells_HBM2_20261203.out](../scratchpad/cells_HBM2_20261203.out)]`. In the same runs **DIR shows dates per machine**:
+`[M [cells_HBM2_20261203.out](../evidence/cells_HBM2_20261203.out)]`. In the same runs **DIR shows dates per machine**:
 `02-03-25` without a time on the CF-3300, ` 3-25-02  6:03p` on the HBD-F1 and the NMS 8250; COMMAND.COM reads `$F30E`
 during DIR, the likely source `[A]`. (By the 2026-12-02 ruling DIR's layout is presentation; its dates are not.)
 
@@ -289,8 +289,8 @@ during DIR, the likely source `[A]`. (By the 2026-12-02 ruling DIR's layout is p
 (`$B000`-`$B00D`); the **16-bit sum of the little-endian words** is accepted -- MSXDOS.SYS then runs our block at **the
 registered start** (`$B000`: our routine's "R" appears) -- while a byte sum (and three other candidates) is rejected
 and COMMAND.COM reloaded, entered at `$0100` with **BC = HL = `$1980`, COMMAND.COM's length** (as MSXDOS.SYS's own
-entry gets its length) `[M [regshell_words_CF_20261203.out](../scratchpad/regshell_words_CF_20261203.out),
-[regshell_words2_CF_20261203.out](../scratchpad/regshell_words2_CF_20261203.out)]`. The tracer logged no entry at
+entry gets its length) `[M [regshell_words_CF_20261203.out](../evidence/regshell_words_CF_20261203.out),
+[regshell_words2_CF_20261203.out](../evidence/regshell_words2_CF_20261203.out)]`. The tracer logged no entry at
 `$B000`: an entry made by RET counts as a return under its SP rule; the screen shows it.
 
 So COMMAND.COM **registers its own checksum** -- where, how long, what -- in MSXDOS.SYS's memory, and MSXDOS.SYS checks

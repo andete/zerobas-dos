@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # judge again, without running anything, every recorded script's latest answers of ours (subject.sh's subject_rec)
-# against the recorded answers -- after a comparator change. Output: scratchpad/m1_judge_20261215.out
+# against the recorded answers -- after a comparator change. Output: evidence/m1_judge_20261215.out
 #   bash probes/dos/runs/m1_judge.sh [scripts]       default: every tests/recorded/*.json
 set -u
 cd "$(dirname "$0")/../../.."

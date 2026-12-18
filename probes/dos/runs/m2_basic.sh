@@ -10,7 +10,7 @@
 # stack ($D515-$D528, $C1F6-$C1FF, $D342-$D346, $D356); COMMAND.COM wrote the tail $0080 (" HI.BAS": $0080-$0088) and
 # the FCBs $005C-$007C first, as for any command -- the file name reaches BASIC there. BUFIN's DE: $D347 (the date
 # prompt), then $D356.
-# Output: scratchpad/m2_basic_20261216.out
+# Output: evidence/m2_basic_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 for line in "BASIC" "BASIC HI.BAS" "BASIC   A:HI.BAS  /X Y"; do

@@ -11,7 +11,7 @@
 #     MM-DD-YY) `3` then `3-3-85`, and `3-3-` then `3-4-85`.
 # Under Microsoft's two files and under both ours. Screens, BDOS calls (SDATE's registers), bells.
 #   DOSDISK=... bash probes/dos/runs/date_answer.sh
-# Output as committed: scratchpad/date_answer_20261217.out (the run after the fix; before it, ours: no bell, and the
+# Output as committed: evidence/date_answer_20261217.out (the run after the fix; before it, ours: no bell, and the
 # valid answer after a spoiling line kept)
 set -u
 cd "$(dirname "$0")/../../.."

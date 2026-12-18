@@ -11,8 +11,8 @@
 #                                                     of ours in subject_rec (M1), subject_rec_cmd (M2), subject_rec_both
 #   SUBJECT_CB=1: M3 in CI -- both ours on C-BIOS 0.34's disk machine (CB), booted from tests/base/ (--base cb), judged
 #   against tests/recorded_cb/ (recorded_cb.sh); no Microsoft file is opened. Exit status: 1 if any script disagrees
-# Output as committed: scratchpad/m1_reload_20261215.out (session_reload cmd_reload_drive cmd_twodrive)
-#                      scratchpad/m1_fake_20261215.out (--fake 3000 8000 20000, see the end of this script)
+# Output as committed: evidence/m1_reload_20261215.out (session_reload cmd_reload_drive cmd_twodrive)
+#                      evidence/m1_fake_20261215.out (--fake 3000 8000 20000, see the end of this script)
 set -u
 cd "$(dirname "$0")/../../.."
 FILES=${SUBJECT_FILES:-MSXDOS.SYS}

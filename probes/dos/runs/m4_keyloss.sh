@@ -9,7 +9,7 @@
 # Per pair, the interrupts taken at $0038 from step 11 to step 12's prompt (ZB_IRQ: times only), the gaps over 1/15 s,
 # the longest one, and the prompt row (our own typed text).
 #   bash probes/dos/runs/m4_keyloss.sh          machine: M4_MACHINE (default CF); claim M4_CLAIM (default 200)
-# Output as committed: scratchpad/m4_keyloss_20261216.out
+# Output as committed: evidence/m4_keyloss_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_keyloss"; rm -rf $T; mkdir -p $T/both

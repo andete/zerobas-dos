@@ -7,7 +7,7 @@
 # FOPEN and the read when a program is loaded, DEL / REN with nothing to print. Each $0005 call (function, DE) with
 # the characters the console printed between them, as the BIOS's CHPUT entry $00A2 got them (ZB_CHPUT: the
 # character only; a control character with the cursor row,column before it). Microsoft's MSXDOS.SYS and COMMAND.COM, then ours on Microsoft's MSXDOS.SYS.
-# Output: scratchpad/m2_shellcalls_20261215.out
+# Output: evidence/m2_shellcalls_20261215.out
 #   bash probes/dos/runs/m2_shellcalls.sh [machine]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

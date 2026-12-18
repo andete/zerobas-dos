@@ -7,7 +7,7 @@
 # file. Writes the session script probes/dos/runs/cmd_attrs.txt (FCBT.COM's bytes inline, from fcbt.asm; files of
 # ours only), then, unless --write, runs it on the references.
 #   bash probes/dos/runs/attrs.sh [--write | MACHINE ...]        (default CF HB M2 M5)
-# Output as committed: scratchpad/cmd_attrs_20261218.out (its Result line, this script's screens, then the judging:
+# Output as committed: evidence/cmd_attrs_20261218.out (its Result line, this script's screens, then the judging:
 #   recorded.sh / recorded_cb.sh / subject.sh / cb_vs_ref.py / m3_zbfix.sh on cmd_attrs)
 set -u
 cd "$(dirname "$0")/../../.."

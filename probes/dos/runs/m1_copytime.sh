@@ -4,7 +4,7 @@
 #
 # cmd_copy on the NMS 8250 (the clock set at boot, CLOCK_TCL): when each step ran, and the time stamps COPY wrote,
 # under Microsoft's and under ours -- are ours 2 s early because ours is faster, or because it stamps differently?
-# Output: scratchpad/m1_copytime_20261215.out
+# Output: evidence/m1_copytime_20261215.out
 #   bash probes/dos/runs/m1_copytime.sh [machine]          default M2
 set -u
 cd "$(dirname "$0")/../../.."

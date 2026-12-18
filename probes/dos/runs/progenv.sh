@@ -5,7 +5,7 @@
 # completeness map S11 / S13 / S16: a program's own BDOS calls under Microsoft's MSX-DOS (probes/dos/progenv.asm):
 # $F37D against $0005, Ctrl-C at each input function and during output, Abort / Ignore after a disk error.
 # Writes the session script probes/dos/runs/cmd_progenv.txt (PROGENV.COM's bytes inline), then runs it.
-# Output as committed: scratchpad/cmd_progenv_20261203.out
+# Output as committed: evidence/cmd_progenv_20261203.out
 #   bash probes/dos/runs/progenv.sh [CF HB M2]        (--write: only the session script)
 set -u
 cd "$(dirname "$0")/../../.."
@@ -29,6 +29,6 @@ hex=$(python3 -c "import sys; print(open(sys.argv[1],'rb').read().hex().upper())
   echo "T:DIR T*.*"
 } > probes/dos/runs/cmd_progenv.txt
 [ "${1:-}" = --write ] && exit 0            # only the session script (recorded.sh records its answers)
-python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 10 --script probes/dos/runs/cmd_progenv.txt > scratchpad/cmd_progenv_20261203.out 2>&1
+python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 10 --script probes/dos/runs/cmd_progenv.txt > evidence/cmd_progenv_20261203.out 2>&1
 # test 1 again with the whole screen (its first lines scroll past --rows 10)
-python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 24 --script <(head -2 probes/dos/runs/cmd_progenv.txt; echo "T:PROGENV 1") > scratchpad/cmd_progenv1_20261203.out 2>&1
+python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 24 --script <(head -2 probes/dos/runs/cmd_progenv.txt; echo "T:PROGENV 1") > evidence/cmd_progenv1_20261203.out 2>&1

@@ -7,7 +7,7 @@
 # and its Ctrl-C handler's calls and own writes in order (ctlc.asm, KW: addresses from the disk ROM's RAM up, never
 # a value). bdosmap_probe --com, ruling 2026-12-03: targets and registers on an external interface.
 #   bash probes/dos/runs/m1_conmap.sh [machines]        default CF HB M2
-# Output as committed: scratchpad/conmap_20261215.out
+# Output as committed: evidence/conmap_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 NOISE="IX=0038|7900|DDA9|DE92|DF07|DE4F|53A8|00B7|00A2|009C|009F|DE96|hooks|page0 FFFF"

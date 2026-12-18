@@ -6,7 +6,7 @@
 # with $50A9 at every warm boot ours lost it (the whole file typed) where the recorded reference shows ^C. The wait
 # varied, under Microsoft's MSXDOS.SYS and under ours: does the Ctrl-C come through ("^C" after the TYPE line)?
 #   bash probes/dos/runs/m1_ctrlc_w.sh [machine] [waits]       default CF, "1.1 1.3 1.5 1.7 1.9 2.1"
-# Output as committed: scratchpad/m1_ctrlc_w_20261215.out
+# Output as committed: evidence/m1_ctrlc_w_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/ctrlcw"; rm -rf $T; mkdir -p $T/s

@@ -34,9 +34,9 @@ On the Philips NMS 8250 (clock), `TIME 7:30` and a later `TIME` shows ` 7:30:03.
 | `TIME 12:34:56`, `TIME 7` | accepted; with no clock (CF-3300, VG-8020 + HBD-F1) the next `TIME` still shows 12:00:00.00a | `[M]` `[P]` |
 | NMS 8250 (clock) | `TIME` shows the clock's time, e.g. ` 2:04:55.00p` (12-hour, hour space-padded, `a`/`p`); after `TIME 7`, a later `TIME` showed ` 7:01:00.00a`: the time was set and the clock runs on | `[M]` |
 | `TIME 25:00` | "Invalid time" and "Enter new time:" again | `[M]` |
-| an answer longer than 12 characters | the first 12 are taken; each key more rings the bell and is not shown (`1234567890ABCDEFGHIJ` → `1234567890AB`) | `[M [date_answer_20261217.out](../../scratchpad/date_answer_20261217.out)]` |
+| an answer longer than 12 characters | the first 12 are taken; each key more rings the bell and is not shown (`1234567890ABCDEFGHIJ` → `1234567890AB`) | `[M [date_answer_20261217.out](../../evidence/date_answer_20261217.out)]` |
 
-### Accepted forms `[M [cmd_open_misc_20261203.out](../../scratchpad/cmd_open_misc_20261203.out)]`
+### Accepted forms `[M [cmd_open_misc_20261203.out](../../evidence/cmd_open_misc_20261203.out)]`
 
 | input | |
 | --- | --- |
@@ -52,7 +52,7 @@ The hours, minutes and seconds are two digits each, then an optional `a` or `p`:
 
 For implementers: how the reference does it, as measured.
 
-### How it is set `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out), the calls of cmd_misc and cmd_open_misc]`
+### How it is set `[M [m2_slice4_20261216.out](../../evidence/m2_slice4_20261216.out), the calls of cmd_misc and cmd_open_misc]`
 
 COMMAND.COM reads the hours, then `:` and the minutes, then `:` and the seconds -- two digits each -- then an
 optional `a` or `p` (`12:00a` is hour 0, `1:30p` hour 13, `12p` stays 12), and nothing more: a `.` anywhere
@@ -74,5 +74,5 @@ L = 34, D = 56 (`DE = 3800`, `HL = 0C22`, on the CF-3300 and the VG-8020 + HBD-F
 ---
 
 Measured on: National CF-3300 and Philips VG-8020 + HBD-F1 (no clock), Philips NMS 8250 (clock), with Microsoft's
-MSX-DOS 1.03 / COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out); the machines
-compared step by step: [compare_20261203.out](../../scratchpad/compare_20261203.out)).
+MSX-DOS 1.03 / COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out); the machines
+compared step by step: [compare_20261203.out](../../evidence/compare_20261203.out)).

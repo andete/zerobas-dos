@@ -7,7 +7,7 @@
 # and the Panasonic FS-A1WSX at 6600 (its main ROM in an expanded slot, 0-0: the stop's secondary-slot path; run as
 # CB_MACHINE on the CB key, from zerobas's blank disk, both files ours). Needs DOSDISK (Microsoft's pair, the claims).
 #   bash probes/dos/runs/m4_kmax.sh
-# Output as committed: scratchpad/m4_kmax_20261216.out
+# Output as committed: evidence/m4_kmax_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 M4_MACHINES=M2 M4_CLAIMS="4000 6000 6300 6600 6900 7000" bash probes/dos/runs/m4_claim.sh

@@ -8,7 +8,7 @@
 # and hands on to MSXDOS.SYS's handler. Writes the images to a temp dir and probes/dos/runs/cmd_badfat.txt.
 # A 3 s wait after each swap: within a second of the last access the CF-3300 and NMS 8250 keep the old disk's
 # FAT (a disk ROM's change check is timed).
-# Output as committed: scratchpad/badfat_20261214.out
+# Output as committed: evidence/badfat_20261214.out
 # SUBJECT=DIR runs it on our files in DIR (--subject), OUT=FILE writes there instead, REC=DIR records the screens
 # there as JSON for tools/compare_recorded.py (m1_errors.sh)
 set -u
@@ -49,4 +49,4 @@ one() { printf 'K:\\x08WARM G 4\\r\nU:G?\nD:file=%s\nW:3\nK:x\nS:\nK:I\nS:\nD:ma
   echo "F:WARM.COM=$W"
   for c in ok free one past bad short zero big; do one $c; done
 } > probes/dos/runs/cmd_badfat.txt
-python3 -u probes/dos/session_probe.py ${SUBJECT:+--subject $SUBJECT} ${@:-CF HB M2} --rows 8 --script probes/dos/runs/cmd_badfat.txt ${REC:+--record $REC/badfat.json} > ${OUT:-scratchpad/badfat_20261214.out} 2>&1
+python3 -u probes/dos/session_probe.py ${SUBJECT:+--subject $SUBJECT} ${@:-CF HB M2} --rows 8 --script probes/dos/runs/cmd_badfat.txt ${REC:+--record $REC/badfat.json} > ${OUT:-evidence/badfat_20261214.out} 2>&1

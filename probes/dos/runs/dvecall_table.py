@@ -4,7 +4,7 @@
 """dvecall_20261214.out -> one line per machine and call: the code, the drive, the answer, what the handler printed
 (prompt line folded) and the C / A it returned. Reads the screen text session_probe logs ("   |  " lines)."""
 import re, sys
-f = sys.argv[1] if len(sys.argv) > 1 else "scratchpad/dvecall_20261214.out"
+f = sys.argv[1] if len(sys.argv) > 1 else "evidence/dvecall_20261214.out"
 mach = None; screens = {}
 for l in open(f):
     m = re.match(r"===== (\S+)", l)

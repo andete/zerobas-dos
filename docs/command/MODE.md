@@ -28,7 +28,7 @@ All `[M]` on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips 
 | case | what happens | |
 | --- | --- | --- |
 | `MODE 29` to `MODE 40` | accepted, back at the prompt; the line width is the number given (the CF-3300 itself starts at 29); the new width shows in the next output (e.g. `DIR`'s layout, [DIR.md](DIR.md)); DATE's year shows two digits at 29, four from 30 ([DATE.md](DATE.md)) | `[M]` |
-| `MODE 1` to `MODE 21` | accepted: the text that follows wraps at that width (at 1, one character per line) `[M [cmd_open_misc_20261203.out](../../scratchpad/cmd_open_misc_20261203.out), [m2_dirnarrow_20261216.out](../../scratchpad/m2_dirnarrow_20261216.out)]` | `[M]` |
+| `MODE 1` to `MODE 21` | accepted: the text that follows wraps at that width (at 1, one character per line) `[M [cmd_open_misc_20261203.out](../../evidence/cmd_open_misc_20261203.out), [m2_dirnarrow_20261216.out](../../evidence/m2_dirnarrow_20261216.out)]` | `[M]` |
 | `MODE 0`, `MODE 41`, `MODE 80`, `MODE` with no number | `Invalid parameter`, on the MSX2 (NMS 8250) as on the MSX1 machines | `[M]` |
 
 Up to 32 columns the screen is SCREEN 1, above 32 SCREEN 0 (as traced for `MODE 20`, `MODE 32` and `MODE 40`); either
@@ -38,7 +38,7 @@ way it is cleared `[M]`.
 
 For implementers: how the reference does it, as measured.
 
-### What it does `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out)]`
+### What it does `[M [m2_slice4_20261216.out](../../evidence/m2_slice4_20261216.out)]`
 
 No `$0005` call: `MODE n` with n up to 32 writes the width into LINL32 (`$F3AF`) and calls INIT32 (`$006F`, SCREEN 1);
 above 32 into LINL40 (`$F3AE`) and INITXT (`$006C`, SCREEN 0) -- both through page 0's CALSLT, so the screen is
@@ -58,5 +58,5 @@ Traced: `MODE 32`, `MODE 20`, `MODE 40`.
 ---
 
 Measured on: National CF-3300, Philips VG-8020 + HBD-F1, Philips NMS 8250, with Microsoft's MSX-DOS 1.03 /
-COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out),
-[cmd_width_20261203.out](../../scratchpad/cmd_width_20261203.out), [cmd_width2_20261203.out](../../scratchpad/cmd_width2_20261203.out)).
+COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out),
+[cmd_width_20261203.out](../../evidence/cmd_width_20261203.out), [cmd_width2_20261203.out](../../evidence/cmd_width2_20261203.out)).

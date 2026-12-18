@@ -12,7 +12,7 @@
 # before the first COPY: P0 PX PT as above, PD drive byte 1Eh + T1.TXT, PF T1.TXT with the rest FFh, PB drive B. On the CF-3300 under Microsoft's two files: the screens and
 # the calls (FOPEN's DE). No Microsoft byte is read: $0100 holds our program's bytes when each COPY starts.
 #   DOSDISK=... bash probes/dos/runs/copy_stale.sh
-# Output as committed: scratchpad/copy_stale_20261217.out
+# Output as committed: evidence/copy_stale_20261217.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/copy_stale"

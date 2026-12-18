@@ -5,7 +5,7 @@
 # M1 slice 4 (room for COMMAND.COM's batch area, $D613-$D6D4): which registers the page-0 RDSLT, CALSLT and CALLF
 # keep -- the alternates, IX, IY -- under Microsoft's MSXDOS.SYS and under ours (build/). probes/dos/altregs.asm.
 #   bash probes/dos/runs/m1_altregs.sh [machines]       default CF HB M2
-# Output as committed: scratchpad/m1_altregs_20261215.out
+# Output as committed: evidence/m1_altregs_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/altregs"; rm -rf $T; mkdir -p $T/s

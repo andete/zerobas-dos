@@ -7,7 +7,7 @@
 # $8003, $D403, $C003 and, last, at $8003 after a SELDSK FFh, on m2_volume's V0 disk, Microsoft's pair.
 # Prediction: none returns the label (the DMA is only where the entry goes).
 # Result: as predicted, every row starts with A.TXT.
-# Output: scratchpad/m2_volume5_20261215.out
+# Output: evidence/m2_volume5_20261215.out
 #   bash probes/dos/runs/m2_volume5.sh [machine]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

@@ -30,13 +30,13 @@ A>TYPE <file>
 | `TYPE A:T2.TXT` | a drive prefix | `[M]` |
 | `TYPE T1` | no default extension: `File not found` | `[M]` |
 | a drive that is not there (`TYPE C:X`) | `Invalid drive specification` | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
-| `TYPE NUL` | shows nothing | `[M [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]` |
+| `TYPE NUL` | shows nothing | `[M [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
 | Ctrl-C while the file is opened | `^C`, back at the prompt ([phase0-surface.md](../phase0-surface.md) sessions) | `[M]` |
-| Ctrl-C while a long file is shown | the output stops at once (a 400-line file: after its first few lines), `^C`, back at the prompt | `[M [cmd_more_20261213.out](../../scratchpad/cmd_more_20261213.out)]` |
+| Ctrl-C while a long file is shown | the output stops at once (a 400-line file: after its first few lines), `^C`, back at the prompt | `[M [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
 
 The text shown is the file's own content: it is checked exactly against Microsoft's, not as presentation.
 
-**Control characters** `[M [cmd_open_misc_20261203.out](../../scratchpad/cmd_open_misc_20261203.out)]`. A tab moves
+**Control characters** `[M [cmd_open_misc_20261203.out](../../evidence/cmd_open_misc_20261203.out)]`. A tab moves
 to the next multiple of 8 (`A<tab>B` shows `A       B`; `12345678<tab>9` puts 9 at column 17); BEL and DEL show
 nothing; Ctrl-A makes the next character a graphic one (the screen's text shows no `D` after it) -- the console's own
 handling, the same on the three machines.
@@ -49,12 +49,12 @@ For implementers: how the reference does it, as measured.
   `[M [cmd_type.json](../../tests/recorded/cmd_type.json)]`.
 - A drive that is not there: `Invalid drive specification` with no disk call
   `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]`.
-- How it reads `[M [type_read_20261217.out](../../scratchpad/type_read_20261217.out)]`: SETDTA `$0100`, FOPEN of the
+- How it reads `[M [type_read_20261217.out](../../evidence/type_read_20261217.out)]`: SETDTA `$0100`, FOPEN of the
   FCB at `$005C`, then one random block read (27h) of `C200h` bytes -- `$0100` up to `$C2FF`, the buffer COPY uses --
   and every character of it printed (CONOUT, until a Ctrl-Z), then the next read. A 60,001-byte file takes two reads
   (49,664 and 10,337 bytes). No disk read comes between the characters of one buffer, so a Ctrl-C typed while a
   file is shown is taken; one typed while the disk ROM reads can be lost
-  ([m1_ctrlc_w_20261215.out](../../scratchpad/m1_ctrlc_w_20261215.out)).
+  ([m1_ctrlc_w_20261215.out](../../evidence/m1_ctrlc_w_20261215.out)).
   zerobas-dos: the same; before 2026-12-17 ours read 128 bytes at a time.
 
 ## Open
@@ -66,7 +66,7 @@ For implementers: how the reference does it, as measured.
 ---
 
 Measured on: the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250, the same apart from DIR's
-layout and the dates shown (compared step by step: [compare_20261203.out](../../scratchpad/compare_20261203.out)), with
-Microsoft's COMMAND.COM 1.08 ([cmd_type_20261203.out](../../scratchpad/cmd_type_20261203.out), script
+layout and the dates shown (compared step by step: [compare_20261203.out](../../evidence/compare_20261203.out)), with
+Microsoft's COMMAND.COM 1.08 ([cmd_type_20261203.out](../../evidence/cmd_type_20261203.out), script
 [cmd_type.txt](../../probes/dos/runs/cmd_type.txt)); [cmd_type.json](../../tests/recorded/cmd_type.json) and
 [cmd_drive.json](../../tests/recorded/cmd_drive.json) also on the NMS 8255.

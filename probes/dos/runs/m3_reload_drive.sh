@@ -8,7 +8,7 @@
 # against tests/recorded_cb/cmd_reload_drive.json (the "information" rows: the disk rows name the test disk's files).
 # Part 2: the crossings at A:TINY. Part 3: SFIRST's DTA drive byte on the CF-3300 and CB (m3_sfdrive.txt, m3_sf.asm).
 #   bash probes/dos/runs/m3_reload_drive.sh [SCRIPT]      M3_HALVES_ONLY=1: the halves alone (m3_halves_20261216.out)
-# Output as committed: scratchpad/m3_reload_drive_20261216.out
+# Output as committed: evidence/m3_reload_drive_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 s=${1:-cmd_reload_drive}

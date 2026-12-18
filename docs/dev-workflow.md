@@ -24,7 +24,7 @@ here since: the reference machines, the recorded answers and the comparator are 
   openMSX, so one run's settings could reach the next. Now each run starts from the state pinned in
   [tests/base/omsx_persistent](../tests/base/omsx_persistent) (the NMS 8250's and 8255's CMOS as the recorded answers
   were made with: an empty one changed four answers' timing) and leaves nothing behind
-  ([omsxhome_verify_20261216.out](../scratchpad/omsxhome_verify_20261216.out)). zerobas does the same per worktree (its `tools/agent_wt.py`: `OPENMSX_HOME` +
+  ([omsxhome_verify_20261216.out](../evidence/omsxhome_verify_20261216.out)). zerobas does the same per worktree (its `tools/agent_wt.py`: `OPENMSX_HOME` +
   `OPENMSX_USER_DATA`). Settings were already never saved (`save_settings_on_exit false`).
 - **Check a path is free (its own command) before writing to it.**
 
@@ -75,8 +75,8 @@ have lasting value"):
   `probes/dos/runs/recorded.sh record|verify` does the whole set on the four reference machines (the NMS 8255 since 2026-12-13). A machine with a
   clock chip (the NMS 8250) gets a fixed time at power-on, 2026-12-01 10:00:00, written through the RP5C01's ports by
   the harness, so its answers repeat; first set: 19 scripts x 3 machines, every one AGREE on verify
-  ([recorded_verify_20261213.out](../scratchpad/recorded_verify_20261213.out) for the CF-3300 and the VG-8020 + HBD-F1,
-  [recorded_verify_m2_20261213.out](../scratchpad/recorded_verify_m2_20261213.out) for the NMS 8250 after the clock fix).
+  ([recorded_verify_20261213.out](../evidence/recorded_verify_20261213.out) for the CF-3300 and the VG-8020 + HBD-F1,
+  [recorded_verify_m2_20261213.out](../evidence/recorded_verify_m2_20261213.out) for the NMS 8250 after the clock fix).
 - **The calls, too (2026-12-15).** Every answer also records, per step, the calls into `$0005` (the function; SELDSK's
   drive too) -- the interface between COMMAND.COM or a program and MSXDOS.SYS, the crossing only. They were added to
   the existing references without touching their screens, and with them the console stream: every character printed
@@ -92,13 +92,13 @@ have lasting value"):
 - **What earns a place.** A script tests behaviour that stays true -- a command's effect, the error class and the keys
   it takes, an edge case -- and waits on markers (`P:`, `U:`, `E:`), never on time. A batch file ends at `E:`, not
   `P:`: COMMAND.COM prints `A>` before reading each batch line, so a prompt wait can return between two lines (cmd_batch
-  ran that way until 2026-12-18; [batch_racefree_20261218.out](../scratchpad/batch_racefree_20261218.out)). A still
+  ran that way until 2026-12-18; [batch_racefree_20261218.out](../evidence/batch_racefree_20261218.out)). A still
   screen (`Q:`, `S:`) is a marker only where no disk read can follow: a smaller COMMAND.COM loaded within the 2 s
   where Microsoft's did not (cmd_basic, session_ctrl). A key answers a question only where every machine asks it
   (the CF-3300 alone asks after DIR on an unformatted disk, the NMS 8255 asks no swap question): elsewhere it
   goes to the prompt. A step whose wait times out took its picture after 60 s -- check each one
-  ([wait_audit_20261218.out](../scratchpad/wait_audit_20261218.out)). `T:` and `P:` take any drive's prompt, A> to H>.
-  Exploratory runs stay in `scratchpad/` as evidence; they are not tests.
+  ([wait_audit_20261218.out](../evidence/wait_audit_20261218.out)). `T:` and `P:` take any drive's prompt, A> to H>.
+  Exploratory runs stay in `evidence/` as evidence; they are not tests.
 - **How our code is compared.** Our files run as the subject, never replayed; the reference side comes from
   the recorded answers, so no reference ROM and no Microsoft file is needed. [compare_recorded.py](../tools/compare_recorded.py)
   judges a subject's answer by the exactness levels of [spec-plan.md](spec-plan.md), not by equal screens: the disk
@@ -113,7 +113,7 @@ have lasting value"):
   bytes off by exactly the clusters the files under test take less or more; a file under test in a DIR listing (its
   name judged, its size and date its own); a file's time stamp on disk off by 4 s at
   most, all else equal (stamped with the clock when written: our MSXDOS.SYS reaches cmd_copy's steps 1.2-1.5 s sooner on
-  the NMS 8250, [m1_copytime_20261215.out](../scratchpad/m1_copytime_20261215.out)) (on the disk afterwards, drive B's, or the
+  the NMS 8250, [m1_copytime_20261215.out](../evidence/m1_copytime_20261215.out)) (on the disk afterwards, drive B's, or the
   disk before boot, `disk0`, which answers recorded since 2026-12-15 carry: a script may delete those files); a screen
   caught mid-print (its last row cut short and continued on the next screen: that group and the next are judged
   together); a scroll tear (a row caught half-moved: the start of the row below it, or that row twice, which the next
@@ -138,11 +138,11 @@ have lasting value"):
   C-BIOS answers are also judged against the references' ([cb_vs_ref.py](../tools/cb_vs_ref.py), 2026-12-18; `--cb`
   takes the answers of a `ZBDOS_<commit>` machine, [m3_zbfix.sh](../probes/dos/runs/m3_zbfix.sh)'s `ms/`). The two
   base disks differ, so listings, free bytes and the reference disk's own files are left out; the rest goes to
-  zerobas's inbox ([cb_vs_ref_20261218.out](../scratchpad/cb_vs_ref_20261218.out)).
+  zerobas's inbox ([cb_vs_ref_20261218.out](../evidence/cb_vs_ref_20261218.out)).
 - **Three runs.** On commit: `make check` (seconds). On push: GitHub CI ([ci.yml](../.github/workflows/ci.yml)) runs
   `make check` and builds our files with Ubuntu's pasmo 0.5.3; then (as zerobas's CI: Ubuntu's openMSX, pasmo 0.5.5 built
   from its source) checks that 0.5.5 gives the same bytes -- an EQU on a label not yet seen came out 0 under 0.5.3
-  ([m3_pasmo053_20261216.out](../scratchpad/m3_pasmo053_20261216.out)), so define a symbol after what it names -- builds C-BIOS 0.34's disk machine from its public repository and replays the C-BIOS answers in
+  ([m3_pasmo053_20261216.out](../evidence/m3_pasmo053_20261216.out)), so define a symbol after what it names -- builds C-BIOS 0.34's disk machine from its public repository and replays the C-BIOS answers in
   [ci_scripts.txt](../tests/recorded_cb/ci_scripts.txt) against our two files (the others: D-M3CBIOS). By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
   recorded answer that no longer holds is found.
 

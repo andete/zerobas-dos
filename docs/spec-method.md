@@ -46,7 +46,7 @@ zerobas's paths; [dev-workflow.md](dev-workflow.md), "Copied tooling").
   drift.
 - **Evidence** -- probe programs and session scripts -- lives in [probes/dos/](../probes/dos/) (the kept run scripts
   in [probes/dos/runs/](../probes/dos/runs/)); their outputs, each with a `Result:` line first, in
-  [scratchpad/](../scratchpad/); the recorded answers in [tests/recorded/](../tests/recorded/). Pages cite them.
+  [evidence/](../evidence/); the recorded answers in [tests/recorded/](../tests/recorded/). Pages cite them.
 - **No state banner.** A page carries no DRAFT / REVIEWED / FINAL line; what is not known is in its Open list, and
   its review history is in git.
 - **This method** lives here and nowhere else.
@@ -131,7 +131,7 @@ zerobas learnt these writing probes for its BIOS pages; each cost a wrong rule t
 ## 5. The loop for one command or contract
 
 1. **Gather.** Read what is already measured: the page, the recorded answers that touch it, the runs in
-   [scratchpad/](../scratchpad/), and zerobas's own measurements (its RAM map, its done items) where they cover the same disk-ROM cell.
+   [evidence/](../evidence/), and zerobas's own measurements (its RAM map, its done items) where they cover the same disk-ROM cell.
 2. **Measure** on Microsoft's pair, from a kept script in [probes/dos/runs/](../probes/dos/runs/). Prefer a MATRIX
    to a list: every input value, from a state built so that rival rules give DIFFERENT answers. Record every output
    the command could plausibly touch: screen, the calls into `$0005`, the disk afterwards, the cells.

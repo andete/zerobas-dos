@@ -13,7 +13,7 @@ for a key, formats the disk in that drive and says "Format complete". Ctrl-C at 
 The whole dialogue -- the questions, the list, the formatting and the messages -- comes from the machine's disk ROM,
 not from COMMAND.COM: COMMAND.COM only starts it `[M]` (Implementation notes). So it looks different from machine to
 machine, under Microsoft's MSX-DOS 1.03 and under zerobas-dos alike (cmd_format and cmd_format2 agree on all four machines:
-[m3_both_judge2_20261216.out](../../scratchpad/m3_both_judge2_20261216.out)).
+[m3_both_judge2_20261216.out](../../evidence/m3_both_judge2_20261216.out)).
 
 ## Usage
 
@@ -43,7 +43,7 @@ A>
 | another letter (`C`) | echoed, "Drive name? (A,B)" again | `[M]` |
 | Ctrl-C at the drive question | "Aborted", back at `A>` | `[M]` |
 | a digit at "?" | echoed; then "Strike a key when ready", whether or not the digit is in the list | `[M]` |
-| Ctrl-C at "Strike a key when ready" | "Aborted", back at `A>`; nothing written | `[M]` (all three: [cmd_open_wp_20261203.out](../../scratchpad/cmd_open_wp_20261203.out)) |
+| Ctrl-C at "Strike a key when ready" | "Aborted", back at `A>`; nothing written | `[M]` (all three: [cmd_open_wp_20261203.out](../../evidence/cmd_open_wp_20261203.out)) |
 | any other key, digit in the list | the disk is formatted; "Format complete"; back at `A>` -- no "format another?" question | `[M]` |
 | any other key, digit not in the list (`9`) | "Bad parameter", back at `A>`; the disk is untouched | `[M]` |
 
@@ -72,7 +72,7 @@ starting with the media byte and `FF FF` `[M]`:
 The layout is the disk ROM's (DSKFMT, MSX2 Technical Handbook disk ROM entries `[P]`). On the new disk `DIR` says
 `File not found` `[M]`.
 
-### Drive B on a two-drive machine `[M [cmd_twodrive_20261213.out](../../scratchpad/cmd_twodrive_20261213.out)]`
+### Drive B on a two-drive machine `[M [cmd_twodrive_20261213.out](../../evidence/cmd_twodrive_20261213.out)]`
 
 On the NMS 8255, `FORMAT`, `B`, `2` and a key format the disk in drive B with no swap prompt (the same list as the NMS
 8250's); "Format complete" comes after about 65 s of emulated time; `DIR B:` on it says `File not found`.
@@ -94,7 +94,7 @@ For implementers: how the reference does it, as measured.
 
 COMMAND.COM hands the whole command to the disk ROM: it calls `$F368` (page 1 to the disk ROM) and jumps to **`$4025`**
 in the disk ROM, with HL = `$0100`, and does nothing more; the question, the list, the key, the formatting and the
-messages that follow are the disk ROM's. The same on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 `[M [handover_20261214.out](../../scratchpad/handover_20261214.out)]`.
+messages that follow are the disk ROM's. The same on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 `[M [handover_20261214.out](../../evidence/handover_20261214.out)]`.
 
 ## Open
 
@@ -113,9 +113,9 @@ messages that follow are the disk ROM's. The same on the CF-3300, the VG-8020 + 
 
 Measured on: National CF-3300, Philips VG-8020 + HBD-F1, Philips NMS 8250 (and the NMS 8255 for drive B), with
 Microsoft's MSX-DOS 1.03 / COMMAND.COM 1.08. Runs:
-[cmd_format_20261203.out](../../scratchpad/cmd_format_20261203.out) (choice 2),
-[cmd_format2_20261203.out](../../scratchpad/cmd_format2_20261203.out) (Ctrl-C, wrong keys, an unformatted disk, choice 1),
-[cmd_format3_20261203.out](../../scratchpad/cmd_format3_20261203.out), [cmd_format4_20261203.out](../../scratchpad/cmd_format4_20261203.out)
+[cmd_format_20261203.out](../../evidence/cmd_format_20261203.out) (choice 2),
+[cmd_format2_20261203.out](../../evidence/cmd_format2_20261203.out) (Ctrl-C, wrong keys, an unformatted disk, choice 1),
+[cmd_format3_20261203.out](../../evidence/cmd_format3_20261203.out), [cmd_format4_20261203.out](../../evidence/cmd_format4_20261203.out)
 (the CF-3300's choices 3 and 4); scripts `cmd_format*.txt` in [runs/](../../probes/dos/runs/). The disk formatted is
 an all-zero 720 KB image of ours; afterwards only its BPB fields, the FAT's first three bytes and its directory are
 read, never the boot code the format writes.

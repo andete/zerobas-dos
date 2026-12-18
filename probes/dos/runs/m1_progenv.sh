@@ -4,7 +4,7 @@
 #
 # cmd_progenv on the CF-3300: the extra prompt Microsoft's shows after test A's Abort ("A>P", then "A>PROGENV 9") and
 # ours does not. Every call into $0005 / $F37D (ZB_CALLS: the caller's C and DE only) from the Abort to the next E,
-# under Microsoft's, then under ours (--subject build/). Output: scratchpad/m1_progenv_20261215.out
+# under Microsoft's, then under ours (--subject build/). Output: evidence/m1_progenv_20261215.out
 #   bash probes/dos/runs/m1_progenv.sh [machine]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

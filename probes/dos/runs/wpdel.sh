@@ -9,7 +9,7 @@
 # FCBT.COM (fcbt.asm, ours) gives the free clusters (F) and BIG.ATR's records and byte sum (C). Writes the session
 # script probes/dos/runs/cmd_wpdel.txt (files of ours only), then, unless --write, runs it on the references.
 #   bash probes/dos/runs/wpdel.sh [--write | MACHINE ...]        (default CF HB M2 M5)
-# Output as committed: scratchpad/cmd_wpdel_20261218.out (its Result line, this script's screens, then the judging:
+# Output as committed: evidence/cmd_wpdel_20261218.out (its Result line, this script's screens, then the judging:
 #   recorded.sh / recorded_cb.sh / subject.sh / cb_vs_ref.py / m3_zbfix.sh on cmd_wpdel)
 set -u
 cd "$(dirname "$0")/../../.."

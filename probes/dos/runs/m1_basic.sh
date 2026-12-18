@@ -7,7 +7,7 @@
 # (`start`, run again?), the warm boot, the load, every BDOS call, on cmd_basic's first steps (BASIC, PRINT FRE(0),
 # CALL SYSTEM). A "start" line with SP=DC00 after LOAD is COMMAND.COM entered at $0100 (the same address).
 #   bash probes/dos/runs/m1_basic.sh [machines]        default CF M2
-# Output as committed: scratchpad/m1_basic_20261215.out
+# Output as committed: evidence/m1_basic_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/basic"; rm -rf $T; mkdir -p $T/s

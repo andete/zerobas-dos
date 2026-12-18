@@ -6,7 +6,7 @@
 # why Microsoft's bare DIR /W prints LIST only after its SNEXT. Prediction: with extent '?' SFIRST returns an entry
 # DIR does not show (not a file's first extent, or a volume label), so LIST comes from the SNEXT; or SFIRST with a blank name, the name then filled
 # with '?', and SNEXT going on from where SFIRST stopped.
-# Output: scratchpad/m2_sfall_20261215.out
+# Output: evidence/m2_sfall_20261215.out
 #   bash probes/dos/runs/m2_sfall.sh [machines]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

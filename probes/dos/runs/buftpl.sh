@@ -4,7 +4,7 @@
 #
 # Review pass 1 (build-design section 6): where BUFIN's template lives (probes/dos/buftpl.asm). Writes the session
 # script probes/dos/runs/cmd_buftpl.txt (BUFTPL.COM's bytes inline), then runs it.
-# Output as committed: scratchpad/buftpl_20261214.out
+# Output as committed: evidence/buftpl_20261214.out
 #   bash probes/dos/runs/buftpl.sh [CF HB M2]
 set -u
 cd "$(dirname "$0")/../../.."
@@ -19,4 +19,4 @@ hex=$(python3 -c "import sys; print(open(sys.argv[1],'rb').read().hex().upper())
   # COMMAND.COM's own template after the program: COPYALL at the prompt
   printf 'K:\\x1f\\r\nP:\n'
 } > probes/dos/runs/cmd_buftpl.txt
-python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 24 --script probes/dos/runs/cmd_buftpl.txt > scratchpad/buftpl_20261214.out 2>&1
+python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 24 --script probes/dos/runs/cmd_buftpl.txt > evidence/buftpl_20261214.out 2>&1

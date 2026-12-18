@@ -4,7 +4,7 @@
 #
 # M1 slice 1: our MSXDOS.SYS (build/, `make dos`) with Microsoft's COMMAND.COM -- the start, the BDOS dispatch, the
 # load: does COMMAND.COM reach A>, and do DIR and TYPE work? A program's RET: the warm boot's passing check. Machines as arguments (default CF).
-# Output as committed: scratchpad/m1_slice1_20261215.out
+# Output as committed: evidence/m1_slice1_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 make -s dos || exit 1

@@ -5,7 +5,7 @@
 # M2 slice 3: keys typed while COPY runs. cmd_twodrive's "Q:A:" during COPY: Microsoft's lost the A: and kept the
 # Enter, ours the opposite. A long copy (128 KB) on the CF-3300, DIR T1.TXT typed 0.5 s into it; Microsoft's and ours:
 # the screens, and which BDOS functions each COMMAND.COM calls during the copy (ZB_CALLS: C only, counted).
-# Output: scratchpad/m2_typeahead_20261215.out
+# Output: evidence/m2_typeahead_20261215.out
 #   bash probes/dos/runs/m2_typeahead.sh [machine]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

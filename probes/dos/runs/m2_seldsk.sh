@@ -6,7 +6,7 @@
 # (shell.md "Around a command line") and calls no LOGIN when a drive is named -- and how Microsoft's refuses a drive
 # that is not there: "C:" alone, "DIR C:", "TYPE C:X", "C:FN0". SD.COM, ours, prints SELDSK FFh's A as a digit
 # ('0' + A), then the current drive (CURDRV) the same way. Microsoft's MSXDOS.SYS and COMMAND.COM; with the calls.
-# Output: scratchpad/m2_seldsk_20261215.out
+# Output: evidence/m2_seldsk_20261215.out
 #   bash probes/dos/runs/m2_seldsk.sh [machines]      default CF M5 (one drive; two drives)
 set -u
 cd "$(dirname "$0")/../../.."

@@ -8,7 +8,7 @@
 # registers, while page 1 shows the disk ROM), each $0005 call's registers (SP: COMMAND.COM's stack), and the prompt
 # lines. Under ours only our own trace (the start at $0100 from the step after each RDBLK of a CALL SYSTEM).
 #   bash probes/dos/runs/m4_reloc.sh        machines: M4_MACHINES (default M2); the disk ROM's slot per machine
-# Output as committed: scratchpad/m4_reloc_20261216.out
+# Output as committed: evidence/m4_reloc_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_reloc"; rm -rf $T; mkdir -p $T/both

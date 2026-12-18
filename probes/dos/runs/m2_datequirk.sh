@@ -15,7 +15,7 @@
 # is first; no digit for the year when it is last (3-3-, 3-3-x): SDATE with DE = D355, HL = F459 left over, no GDATE.
 # Any other stop leaves none. A line ending after the second field takes the year from GDATE when it is last (3-3,
 # 3-3x, 3-123). Ours: the same calls on all 24 cases.
-# Output: scratchpad/m2_datequirk_20261216.out
+# Output: evidence/m2_datequirk_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T=${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m2_datequirk; rm -rf $T; mkdir -p $T

@@ -6,7 +6,7 @@
 # and both ours. SLT.COM (m4_slt.asm) runs one case group a session (1 RDSLT, 2 RDSLT on pages 0 / 2, 3 WRSLT,
 # 4 ENASLT); its lines "Snn AF BC DE HL i A8" are printed per machine, side and group. Registers at the crossing only.
 #   bash probes/dos/runs/m4_slt.sh            machines: M4_MACHINES (default CF HB M2); groups: M4_GROUPS (1 2 3 4)
-# Output as committed: scratchpad/m4_slt_20261217.out
+# Output as committed: evidence/m4_slt_20261217.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_slt"; rm -rf $T; mkdir -p $T/both

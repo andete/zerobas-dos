@@ -4,8 +4,8 @@
 #
 # M2 (2026-12-15): which FCB bytes make an all-?' SFIRST return the volume label (probes/dos/sfvol.asm). Prediction:
 # byte 12 (the extent) or the drive byte decides; the volume label is directory slot 0 of the test disk.
-# Output: scratchpad/m2_sfvol_20261215.out
-# Output: scratchpad/m2_sfvol_20261215.out
+# Output: evidence/m2_sfvol_20261215.out
+# Output: evidence/m2_sfvol_20261215.out
 #   bash probes/dos/runs/m2_sfvol.sh [machines]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

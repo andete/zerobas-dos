@@ -6,7 +6,7 @@
 # of m2_volume.sh (V0: the label in slot 0). Prediction: bytes 16-27 as $005C's (the second FCB's blanks) do it.
 # Then DIR with the registers at each SFIRST / SNEXT logged (ZB_REGS: the interface crossing, rulings 2026-12-03/14).
 # Result: no variant returns the label (all start with A.TXT); DIR's SFIRST: DE = $005C, B = 08h, HL = 5800h, IX = F45Ch.
-# Output: scratchpad/m2_volume2_20261215.out
+# Output: evidence/m2_volume2_20261215.out
 #   bash probes/dos/runs/m2_volume2.sh [machine]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

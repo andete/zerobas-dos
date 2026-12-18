@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # contract D: what decides the cold-start date prompt ($F338 at COMMAND.COM's start, CF-3300 and NMS 8250), and $D61A
-# written 00 (G1-G3, D3, D4). Output as committed: scratchpad/cells4_20261203.out
-# Run from the repository root:  bash probes/dos/runs/cells4.sh > scratchpad/cells4_20261203.out
+# written 00 (G1-G3, D3, D4). Output as committed: evidence/cells4_20261203.out
+# Run from the repository root:  bash probes/dos/runs/cells4.sh > evidence/cells4_20261203.out
 set -u
 cd "$(dirname "$0")/../../.."
 B='TEST.BAT=TINY\r\nTINY\r\n'

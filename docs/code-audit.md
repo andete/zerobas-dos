@@ -91,7 +91,7 @@ Grouped by the script that will measure them on Microsoft's files (recorded, as 
 - A missing `+` source after a write-out.
 - Full directory and full disk.
 - The Ctrl-Z at an exactly full buffer; `/A` with an empty file.
-- The date kept through FCB +20 / +22 before FCLOSE: write that into [program-environment.md](interface/program-environment.md) from [m2_copycalls](../scratchpad/m2_copycalls_20261215.out) and cmd_copy.
+- The date kept through FCB +20 / +22 before FCLOSE: write that into [program-environment.md](interface/program-environment.md) from [m2_copycalls](../evidence/m2_copycalls_20261215.out) and cmd_copy.
 
 **C6. MSXDOS.SYS's assumptions** (mostly what the disk ROM needs, measured through the interface):
 
@@ -126,4 +126,4 @@ Grouped by the script that will measure them on Microsoft's files (recorded, as 
 - The date typed at the cold-start prompt and "Invalid date" ([DATE.md:26](command/DATE.md:26)).
 - The batch state `$D619` / `$D61B`-`$D6D4` ([batch.md](command/batch.md)).
 
-All slice 4 ([build-design.md](build-design.md) 5.1): **done 2026-12-16** ([m2_slice4_judge_20261216.out](../scratchpad/m2_slice4_judge_20261216.out)).
+All slice 4 ([build-design.md](build-design.md) 5.1): **done 2026-12-16** ([m2_slice4_judge_20261216.out](../evidence/m2_slice4_judge_20261216.out)).

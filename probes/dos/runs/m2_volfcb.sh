@@ -8,7 +8,7 @@
 # with Microsoft's pair and with our COMMAND.COM.
 # Prediction: a byte of +12..+36 differs from our all-'?' FCB.
 # Result: Microsoft's DIR's FCB has the drive byte 80h (ours 00h); +1..+15 the same; the rest the second FCB's blanks.
-# Output: scratchpad/m2_volfcb_20261216.out
+# Output: evidence/m2_volfcb_20261216.out
 #   bash probes/dos/runs/m2_volfcb.sh [machine]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

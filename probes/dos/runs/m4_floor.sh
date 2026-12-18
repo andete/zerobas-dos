@@ -8,7 +8,7 @@
 # crossings of the restart (ZB_ROMENTRY: contract B, target and registers) and the first BUFIN call's registers
 # (SP: COMMAND.COM's stack, DE: its buffer). Microsoft's pair only (ours stops at its floor check, D-M4RELOC).
 #   bash probes/dos/runs/m4_floor.sh        machines: M4_MACHINES (default M2); floors: M4_FLOORS
-# Output as committed: scratchpad/m4_floor_20261216.out
+# Output as committed: evidence/m4_floor_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_floor"; rm -rf $T; mkdir -p $T

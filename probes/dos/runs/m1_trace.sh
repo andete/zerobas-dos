@@ -6,7 +6,7 @@
 #   MACHINE=CF ZB_TRACE_EXTRA='label ...' bash probes/dos/runs/m1_trace.sh STEP ...     (default steps: P:)
 # ZB_TRACE_EXTRA: more of our labels to report (SP, AF) besides the probe's own set; ZB_TRACE_MEM='label:addr:len ...'
 # bytes of our own memory (addr a symbol of ours or hex) at a label
-# Writes to stdout; a run worth keeping is redirected into scratchpad/ by the caller.
+# Writes to stdout; a run worth keeping is redirected into evidence/ by the caller.
 set -u
 cd "$(dirname "$0")/../../.."
 make -s dos || exit 1

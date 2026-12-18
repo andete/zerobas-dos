@@ -5,7 +5,7 @@
 # M1 slice 2: how long a reload takes -- CLOBBER (spoils the checksum, so the warm boot reloads COMMAND.COM) three
 # times, each step's time from the session probe (T: waits for A>). Ours (build/) and Microsoft's, per machine.
 #   bash probes/dos/runs/m1_loadtime.sh [machines]       LABEL=... names the build in the output
-# Output as committed: scratchpad/m1_loadtime_20261215.out (CF-3300): ours 0.2-0.5 s slower per reload -- why
+# Output as committed: evidence/m1_loadtime_20261215.out (CF-3300): ours 0.2-0.5 s slower per reload -- why
 # cmd_reload_drive's step after the key waited too little for ours (now U:B>). Loading the file as one record instead
 # of byte records was tried and left out: the attempt overflowed the resident part, and nothing showed it would help.
 set -u

@@ -7,7 +7,7 @@ Per machine and step it takes the screen lines that are new since the step befor
 cursor mark and trailing spaces, and reports the steps whose new lines differ between machines; then the files of
 ours on the disk afterwards (name, size, attribute, hash, date, time) where they differ.
 
-    python3 probes/dos/session_compare.py scratchpad/cmd_copy_20261203.out [...]
+    python3 probes/dos/session_compare.py evidence/cmd_copy_20261203.out [...]
 """
 import re
 import sys

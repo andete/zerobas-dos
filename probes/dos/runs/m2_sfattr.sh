@@ -9,7 +9,7 @@
 # Prediction: 00h returns P, S?, R and SFATTR; 80h adds the label and the hidden file; Microsoft's DIR shows neither.
 # Result: 00h returns P, R, SFATTR; 80h and 81h add the label, H and S, in directory order; Microsoft's DIR shows
 # P, R, SFATTR, passing over the others with an SNEXT each. The attribute is at DMA +13 (+12 is 00h).
-# Output: scratchpad/m2_sfattr_20261216.out
+# Output: evidence/m2_sfattr_20261216.out
 #   bash probes/dos/runs/m2_sfattr.sh [machines]          default CF M2
 set -u
 cd "$(dirname "$0")/../../.."

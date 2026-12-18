@@ -7,7 +7,7 @@
 # (EXB), reads $002D by RDSLT (VER), writes the palette port (VDP); a bare DIR is the program that uses nothing of
 # it. Both files ours, per machine: the MSX2 lines said.
 #   bash probes/dos/runs/m4_msx2flag.sh       machines: M4_MACHINES (default "M2 CF")
-# Output as committed: scratchpad/m4_msx2flag_20261218.out
+# Output as committed: evidence/m4_msx2flag_20261218.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_msx2flag"; rm -rf $T; mkdir -p $T/both

@@ -4,7 +4,7 @@
 #
 # Review pass 1 (build-design section 6): A at the de-facto FCB entries (probes/dos/fcba.asm). Writes the session
 # script probes/dos/runs/cmd_fcba.txt (FCBA.COM's bytes inline), then runs it.
-# Output as committed: scratchpad/fcba_20261214.out
+# Output as committed: evidence/fcba_20261214.out
 #   bash probes/dos/runs/fcba.sh [CF HB M2]
 set -u
 cd "$(dirname "$0")/../../.."
@@ -17,4 +17,4 @@ hex=$(python3 -c "import sys; print(open(sys.argv[1],'rb').read().hex().upper())
   echo 'F:T1.TXT="ONE TWO THREE\r\n\x1a"'
   echo "T:FCBA"
 } > probes/dos/runs/cmd_fcba.txt
-python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 24 --script probes/dos/runs/cmd_fcba.txt > scratchpad/fcba_20261214.out 2>&1
+python3 -u probes/dos/session_probe.py ${@:-CF HB M2} --rows 24 --script probes/dos/runs/cmd_fcba.txt > evidence/fcba_20261214.out 2>&1

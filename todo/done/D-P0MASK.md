@@ -17,6 +17,6 @@
       never MSXDOS.SYS / COMMAND.COM) and `image_diff` (counts per region, never bytes).
       Evidence: [test_capture.py](../../tools/test_capture.py), 8 checks each with a control that fails as it must
       (`make capture-test`); [capture_live.py](../../probes/dos/capture_live.py) in openMSX on C-BIOS_MSX1_EU, 7/7 and
-      the segment map as predicted ([run](../../scratchpad/capture_live_20261203.out)); `make capture-check` fails any
+      the segment map as predicted ([run](../../evidence/capture_live_20261203.out)); `make capture-check` fails any
       other raw read (3 copied files pinned in [capture-allow.txt](../../tools/capture-allow.txt)). The session harness
       [disk_probe_dossession.py](../../probes/dos/disk_probe_dossession.py) now reads through it.

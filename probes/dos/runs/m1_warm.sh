@@ -6,7 +6,7 @@
 # RET.COM; the HBD-F1 is back at A>): PR.COM prints a line through STROUT, then RETs -- does the program run?
 # Result (CF-3300): before the SLTTBL fix in resident.asm's sswx the screen cleared and the program's RET went astray;
 # with it "printed!" and back at A> through the warm boot (the trace: WBOOT, no LOAD: the passing check).
-# Output as committed: scratchpad/m1_warm_20261215.out
+# Output as committed: evidence/m1_warm_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 make -s dos || exit 1

@@ -12,7 +12,7 @@
 # BOTH=1: our MSXDOS.SYS under it too (whose BDOS may run on the caller's stack).
 # Result: at most 114 bytes but under FORMAT (MODE through INITXT on the NMS 8250); FORMAT's ROM dialogue 154 on the
 # NMS 8250 (to $D566, over COPY's variables), with either MSXDOS.SYS. Kept as two build checks (Makefile).
-# Output: scratchpad/m2_stack_20261216.out
+# Output: evidence/m2_stack_20261216.out
 set -u
 cd "$(dirname "$0")/../../.."
 T=${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m2_stack; rm -rf $T; mkdir -p $T/files

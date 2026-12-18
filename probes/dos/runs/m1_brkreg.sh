@@ -10,7 +10,7 @@
 # (batxn: the batch goes on), lower-case y (baty: it ends) -- under Microsoft's MSXDOS.SYS and under ours (build/).
 # The finding: MSXDOS.SYS asks, before anything of COMMAND.COM's runs (batnc asks too), and re-enters as after a RET.
 #   bash probes/dos/runs/m1_brkreg.sh [machines]       default CF HB M2
-# Output as committed: scratchpad/m1_brkreg_20261215.out
+# Output as committed: evidence/m1_brkreg_20261215.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/brkreg"; rm -rf $T; mkdir -p $T/s

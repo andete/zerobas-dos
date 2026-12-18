@@ -42,7 +42,7 @@ In this repository the hops are concrete:
 - **finding** — a rule on a page: [`build-design.md`](build-design.md), [`interface/`](interface/README.md) (contracts
   A to D), [`command/`](command/README.md) (the commands), each sentence with its evidence tag.
 - **probe** — a black-box program or session script in [`probes/dos/`](../probes/dos/) (the kept scripts in
-  [`probes/dos/runs/`](../probes/dos/runs/)), its output in [`scratchpad/`](../scratchpad/) with a `Result:` line
+  [`probes/dos/runs/`](../probes/dos/runs/)), its output in [`evidence/`](../evidence/) with a `Result:` line
   first, or a recorded answer in [`tests/recorded/`](../tests/recorded/).
 - **oracle** — a reference machine with Microsoft's files under openMSX, observed only through its legal interface
   (inputs in, outputs out), every memory read through the capture library ([`capture.tcl`](../probes/lib/capture.tcl)).
@@ -141,7 +141,7 @@ Then walk the target's .asm / .inc files region by region. For EACH region:
      -> record as a BREAK (orphan asm).
   2. Resolve the citation. Confirm the finding documents a CONTRACT (observed input->output behaviour / a
      published interface), never a byte transcription or a disassembly restatement.
-  3. Resolve finding -> its probe or run (probes/dos/, scratchpad/, tests/recorded/) or its document. If a probe:
+  3. Resolve finding -> its probe or run (probes/dos/, evidence/, tests/recorded/) or its document. If a probe:
      read the probe source and judge "is this genuinely BLACK-BOX?" — it drives the oracle through a legal
      interface and records outputs; it does NOT embed disassembled internals. If a document: confirm it is
      Clean/Scoped in allowed-sources.md, not a ✗ source. Confirm the cited probe/doc is PUBLIC (in-repo or a
@@ -197,7 +197,7 @@ Newest first.
 **In zerobas-dos** the targets are `src/msxdos/` (with `src/inc/msxdos.inc`, `bdos.inc`, `reloc.inc` and
 `tools/reloc.py`) and `src/command/` (with `src/inc/command.inc` and `src/wording.json`). Findings live in
 [build-design.md](build-design.md), [interface/](interface/README.md) and [command/](command/README.md), measurements
-in `scratchpad/*.out` from the scripts in `probes/dos/runs/`. The mechanical floor is
+in `evidence/*.out` from the scripts in `probes/dos/runs/`. The mechanical floor is
 [`tools/audit_citations.py`](../tools/audit_citations.py) (`make audit-citations`, part of `make check`): 369 files,
 clean but for the forbidden list in [allowed-sources.md](allowed-sources.md) itself (allowed, with that reason).
 
@@ -207,7 +207,7 @@ Two read-only reviewers, one per target, briefed from the template above; neithe
   convention taken from zerobas's doc, which had it from C-BIOS's source -- C-BIOS source is rated for addresses and
   the memory map only. Replaced by a stub of ours that switches page 0 to EXPTBL's slot from published facts (port
   A8h, the `$FFFF` register read back inverted) and calls CHPUT, shown on three machines, one with the main ROM in
-  an expanded slot ([m4_kmax_20261216.out](../scratchpad/m4_kmax_20261216.out)). Citation gaps fixed: SSW's
+  an expanded slot ([m4_kmax_20261216.out](../evidence/m4_kmax_20261216.out)). Citation gaps fixed: SSW's
   inverted read, ftab and `$0038` pointed at their findings, DISKVE / BREAKV called measured (not published),
   `tools/reloc.py`'s section number.
 - **COMMAND.COM: no break of substance.** Citations added for the FAT date / time fields (ECMA-107), ALLOC's

@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # contract D: batch FCB, $D61A, $F30E, $F338 (B0, B1, D2, F1-F4), CF-3300
-# Output as committed: scratchpad/cells3_CF_20261203.out
-# Run from the repository root:  bash probes/dos/runs/cells3.sh > scratchpad/<that file>
+# Output as committed: evidence/cells3_CF_20261203.out
+# Run from the repository root:  bash probes/dos/runs/cells3.sh > evidence/<that file>
 set -u
 cd "$(dirname "$0")/../../.."
 B='TEST.BAT=TINY\r\n'

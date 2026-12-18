@@ -4,7 +4,7 @@
 #
 # M2 slice 0: the M0 stub COMMAND.COM (src/command/command.asm) on Microsoft's MSXDOS.SYS shows its line again about
 # every 10 s with no key typed (subject_smoke_20261214.out). Every call into $0005 / $F37D (ZB_CALLS: the caller's C
-# and DE only) for 40 s, nothing typed, then one key; then stubsp.asm, the same with its own stack. Output: scratchpad/m2_stub_20261215.out
+# and DE only) for 40 s, nothing typed, then one key; then stubsp.asm, the same with its own stack. Output: evidence/m2_stub_20261215.out
 #   bash probes/dos/runs/m2_stub.sh [machines]          default CF
 set -u
 cd "$(dirname "$0")/../../.."

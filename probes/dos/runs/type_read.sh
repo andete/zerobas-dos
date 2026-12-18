@@ -9,7 +9,7 @@
 # and HL (the count) at the crossing, the count returned (ZB_REGS: the next call's registers are not used), and how
 # many characters are printed between reads.
 #   DOSDISK=... bash probes/dos/runs/type_read.sh
-# Output as committed: scratchpad/type_read_20261217.out (the run after the fix; before it, ours: 128 bytes per read)
+# Output as committed: evidence/type_read_20261217.out (the run after the fix; before it, ours: 128 bytes per read)
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/type_read"

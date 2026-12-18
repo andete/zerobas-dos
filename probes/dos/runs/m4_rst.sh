@@ -6,7 +6,7 @@
 # (m4_rst.asm) calls $0008-$0028 (as RST 08h-28h) and RDSLT / WRSLT / ENASLT ($000C / $0014 / $0024) one per session, under Microsoft's pair and both ours: the registers that come back,
 # where control comes back (B), or no line when it does not.
 #   bash probes/dos/runs/m4_rst.sh            machines: M4_MACHINES (default CF M2)
-# Output as committed: scratchpad/m4_rst_20261217.out
+# Output as committed: evidence/m4_rst_20261217.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_rst"; rm -rf $T; mkdir -p $T/both

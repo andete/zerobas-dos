@@ -2,7 +2,7 @@
 # (predictions: the .COM runs; the called batch does not return to its caller; PRN / LST wait for a printer until
 # CTRL+STOP (a typed Ctrl-C does not reach the BIOS's printer wait); AUX and NUL return at once; Ctrl-C stops TYPE's
 # output at once)
-# (2026-12-18: N1 ends at E: -- the batch's end -- not Q: / S: / P: (dev-workflow.md; batch_racefree_20261218.out).
+# (2026-12-18: N1 ends at E: -- the batch's end -- not Q: / S: / P: (dev-workflow.md; batch_racefree_20261218.out, batch_markers_20261218.out).
 # Answers recorded again.)
 F:T1.TXT="ONE\r\n\x1a"
 F:T2.TXT="TWO\r\n\x1a"

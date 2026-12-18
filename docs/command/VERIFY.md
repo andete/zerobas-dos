@@ -20,7 +20,7 @@ A>VERIFY XYZ
 Invalid parameter
 ```
 
-`[M]` on the National CF-3300 ([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out)).
+`[M]` on the National CF-3300 ([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out)).
 
 ## What happens
 
@@ -36,7 +36,7 @@ What the setting changes: whether writes then behave differently is not measured
 For implementers: how the reference does it, as measured.
 
 The setting is the BDOS's verify flag: `VERIFY ON` calls function 2Eh with E = 1, `VERIFY OFF` with E = 0, on the
-CF-3300 and the VG-8020 + HBD-F1 `[M [m2_slice4_20261216.out](../../scratchpad/m2_slice4_20261216.out)]`.
+CF-3300 and the VG-8020 + HBD-F1 `[M [m2_slice4_20261216.out](../../evidence/m2_slice4_20261216.out)]`.
 
 ## Open
 
@@ -47,5 +47,5 @@ CF-3300 and the VG-8020 + HBD-F1 `[M [m2_slice4_20261216.out](../../scratchpad/m
 ---
 
 Measured on: National CF-3300, Philips VG-8020 + HBD-F1, Philips NMS 8250, the same on all three, with Microsoft's
-MSX-DOS 1.03 / COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../scratchpad/cmd_misc_20261203.out); the machines
-compared step by step: [compare_20261203.out](../../scratchpad/compare_20261203.out)).
+MSX-DOS 1.03 / COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out); the machines
+compared step by step: [compare_20261203.out](../../evidence/compare_20261203.out)).

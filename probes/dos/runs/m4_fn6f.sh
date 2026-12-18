@@ -5,7 +5,7 @@
 # M4 / D-P0CORPUS: every register $0005 gives back for a function past MSX-DOS 1's table (m4_fn6f.asm), under
 # Microsoft's pair and both ours.
 #   bash probes/dos/runs/m4_fn6f.sh            machines: M4_MACHINES (default CF M2)
-# Output as committed: scratchpad/m4_fn6f_20261218.out
+# Output as committed: evidence/m4_fn6f_20261218.out
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/m4_fn6f"; rm -rf $T; mkdir -p $T/both
