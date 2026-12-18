@@ -1,0 +1,254 @@
+Result: Microsoft's own MSXDOS.SYS + COMMAND.COM on zerobas's disk ROM, judged against the same files on the references (new tools/cb_vs_ref.py; until now a C-BIOS answer was only compared with ours on C-BIOS). On zerobas f8f3af07f (2026-12-18) ours agrees with Microsoft's on all 23 C-BIOS scripts; Microsoft's against the references leaves, besides base-disk differences (MSXBUNSE.ROM, SDR.TXT, DIR /W and /P lengths, the free bytes) and zerobas's known open items (D-CTLCBREAKV: cmd_batch, cmd_open_files' batch; D-FMTBADCHOICE / D-FMTKEYS and the ruled wording: cmd_format, cmd_format2, cmd_open_wp's FORMAT; LSTOUT never not ready, D-DISKCONTRACT gap 9: cmd_more), four not in zerobas's notes: (1) hidden (02h) and system (04h) files are found by FOPEN / SFIRST without bit 7 of the drive byte -- TYPE, COPY and DEL HID.TXT / SYS.TXT work, the references say File not found (cmd_open_files); (2) BUFIN (0Ah) has no template editing -- RIGHT / ^\, DOWN / ^_, DEL, CLS / ^L, ^^ echo as ^\ etc. where the references copy or skip template characters (cmd_edit); (3) COPY onto a write-protected disk answered R, I, A: the references ask a fourth time (the warm boot's $50A9 writes back the sector the Ignore left), zerobas returns to A> and the typed A lands on the command line (cmd_open_wp); (4) CTRL+STOP / Ctrl-C at FORMAT's 'strike a key' formats the disk, the references say Aborted (cmd_open_wp, cmd_format2). Minor: CONST through $F37D leaves B and H other than the references' (cmd_progenv step 0; D-F37DREGS's area). On C-BIOS 0.34 the same comparison also shows the faults fixed since (CONIN Ctrl-C, device names, the cross-drive COPY, the error handler).
+
+#### python3 tools/cb_vs_ref.py --cb <Microsoft's answers on ZBDOS_f8f3af07f>
+######## cmd_batch: closest CF: 5 difference(s)
+   step 5 'U:Terminate batch file (Y/N)?': reference ('BATCH_TERMINATE', ()) / C-BIOS ('PROMPT', 'A')
+   step 9 'U:Strike a key when ready': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+   step 11 'U:Terminate batch file (Y/N)?': reference ('BATCH_TERMINATE', ()) / C-BIOS ('PROMPT', 'A')
+   step 13 'E:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 15 'E:': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+######## cmd_copy: closest CF: AGREE
+######## cmd_copy2: closest CF: 7 difference(s)
+   step 9 'T:COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT': reference ('basic-screen', 'SE.ROM BIG.DAT') / C-BIOS ('basic-screen', 'IG.DAT')
+   step 10 'T:COPY BIG.DAT BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / C-BIOS ('FILE_NOT_FOUND', ())
+   step 11 'T:DIR BIG*.*': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+   step 12 'T:COPY BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / C-BIOS ('FILE_NOT_FOUND', ())
+   step 16 'T:DIR BIG*.*': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+   disk BIG.DAT: reference (65536, 0, 'ee68f4a00f13') / C-BIOS None
+   disk BIG2.DAT: reference (49618, 0, 'a865285e443d') / C-BIOS None
+######## cmd_copyab: closest CF: AGREE
+######## cmd_datewidth: closest CF: AGREE
+######## cmd_delren: closest CF: AGREE
+######## cmd_dir: closest CF: 4 difference(s)
+   step 1 'T:DIR /W': reference (nothing) / C-BIOS ('PROMPT', 'A')
+   step 9 'Q:DIR /P': reference ('PAUSE', ()) / C-BIOS ('PROMPT', 'A')
+   step 11 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 13 'P:': reference (nothing) / C-BIOS ('PROMPT', 'A')
+######## cmd_drive: closest HB: AGREE
+######## cmd_edit: closest CF: 4 difference(s)
+   step 11 'P:': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 14 'P:': reference ('BAD_COMMAND', ()) / C-BIOS ('PROMPT', 'A')
+   step 23 'P:': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+   step 32 'P:': reference ('basic-screen', 'T1.TXT') / C-BIOS ('PROMPT', 'A')
+######## cmd_format: closest CF: 1 difference(s)
+   step 4 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+######## cmd_format2: closest CF: 14 difference(s)
+   step 2 'S:': reference ('FORMAT_ABORTED', ()) / C-BIOS ('FORMAT_CHOICE_ITEM', ())
+   step 3 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / C-BIOS (nothing)
+   step 5 'S:': reference ('FORMAT_DRIVE', ()) / C-BIOS (nothing)
+   step 7 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / C-BIOS (nothing)
+   step 9 'S:': reference ('PAUSE', ()) / C-BIOS (nothing)
+   step 11 'S:': reference ('BAD_PARAMETER', ()) / C-BIOS ('SWAP_KEY', ())
+   step 14 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Disk'), ('op', 'reading'))) / C-BIOS (nothing)
+   step 16 'S:': reference ('DATE_CURRENT', (('date', (1984, 1, 1)), ('dow', 'Sun'))) / C-BIOS (nothing)
+   step 17 'P:': reference (nothing) / C-BIOS ('FORMAT_DONE', ())
+   step 18 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / C-BIOS ('BAD_COMMAND', ())
+   step 20 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / C-BIOS (nothing)
+   step 22 'S:': reference ('PAUSE', ()) / C-BIOS (nothing)
+######## cmd_misc: closest CF: AGREE
+######## cmd_more: closest HB: 3 difference(s)
+   step 7 'S:': reference ('BREAK', ()) / C-BIOS ('FILES_COPIED', (('n', '1'),))
+   step 12 'S:': reference ('BREAK', ()) / C-BIOS ('FILES_COPIED', (('n', '1'),))
+   step 17 'S:': reference ('PROMPT', 'A') / C-BIOS ('FILES_COPIED', (('n', '1'),))
+######## cmd_open_date: closest CF: AGREE
+######## cmd_open_files: closest CF: 11 difference(s)
+   step 1 'T:TYPE HID.TXT': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 2 'T:TYPE SYS.TXT': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 8 'T:COPY HID.TXT C6.TXT': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('FILES_COPIED', (('n', '1'),))
+   step 10 'T:DEL HID.TXT': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 11 'T:DEL SYS.TXT': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 16 'U:Terminate batch file (Y/N)?': reference ('BATCH_TERMINATE', ()) / C-BIOS ('PROMPT', 'A')
+   step 18 'S:': reference ('BATCH_TERMINATE', ()) / C-BIOS ('PROMPT', 'A')
+   step 20 'E:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 21 'T:DEL C?.TXT': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+   disk HID.TXT: reference (4, 2, '7223ec707084') / C-BIOS None
+   disk SYS.TXT: reference (4, 4, 'df9db9974733') / C-BIOS None
+######## cmd_open_misc: closest CF: AGREE
+######## cmd_open_wp: closest CF: 13 difference(s)
+   step 2 'Q:COPY T1.TXT W1.TXT': reference (nothing) / C-BIOS ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing')))
+   step 3 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS (nothing)
+   step 9 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS ('PROMPT', 'A')
+   step 11 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 14 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS ('BAD_COMMAND', ())
+   step 16 'P:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 18 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS ('BAD_COMMAND', ())
+   step 20 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 23 'T:DIR T*.TXT': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+   step 28 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+   step 30 'S:': reference ('FORMAT_ABORTED', ()) / C-BIOS (nothing)
+   step 31 'P:': reference (nothing) / C-BIOS ('FORMAT_DONE', ())
+######## cmd_progenv: closest M2: 2 difference(s)
+   step 0 'T:PROGENV 1': reference ('PROMPT', 'A') / C-BIOS ('DATE_CURRENT', (('date', (1984, 1, 1)), ('dow', 'Sun')))
+   step 81 'T:DIR T*.*': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+######## cmd_reload_drive: closest CF: AGREE
+######## cmd_type: closest CF: AGREE
+######## session_ctrl: closest CF: AGREE
+######## session_errors: closest HB: 3 difference(s)
+   step 14 'P:': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 15 'T:DIR SDR.TXT': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+   step 21 'T:DIR SDR.TXT': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+######## session_reload: closest CF: AGREE
+
+#### python3 tools/cb_vs_ref.py (tests/recorded_cb/, C-BIOS 0.34)
+######## cmd_batch: closest CF: 5 difference(s)
+   step 5 'U:Terminate batch file (Y/N)?': reference ('BATCH_TERMINATE', ()) / C-BIOS ('PROMPT', 'A')
+   step 9 'U:Strike a key when ready': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+   step 11 'U:Terminate batch file (Y/N)?': reference ('BATCH_TERMINATE', ()) / C-BIOS ('PROMPT', 'A')
+   step 13 'E:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 15 'E:': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+######## cmd_copy: closest CF: 4 difference(s)
+   step 15 'P:': reference (nothing) / C-BIOS ('BAD_COMMAND', ())
+   disk C6.TXT: reference (6, 0, '04a291364d4c') / C-BIOS (15, 0, '12af4050415a')
+   disk CON.: reference None / C-BIOS (15, 0, '12af4050415a')
+   disk NUL.: reference None / C-BIOS (15, 0, '12af4050415a')
+######## cmd_copy2: closest CF: 10 difference(s)
+   step 8 'T:COPY NUL E2.TXT': reference ('FILES_COPIED', (('n', '1'),)) / C-BIOS ('FILE_NOT_FOUND', ())
+   step 9 'T:COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT': reference ('basic-screen', 'SE.ROM BIG.DAT') / C-BIOS ('basic-screen', 'IG.DAT')
+   step 10 'T:COPY BIG.DAT BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / C-BIOS ('FILE_NOT_FOUND', ())
+   step 11 'T:DIR BIG*.*': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+   step 12 'T:COPY BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / C-BIOS ('FILE_NOT_FOUND', ())
+   step 16 'T:DIR BIG*.*': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+   disk BIG.DAT: reference (65536, 0, 'ee68f4a00f13') / C-BIOS None
+   disk BIG2.DAT: reference (49618, 0, 'a865285e443d') / C-BIOS None
+   disk CON.TXT: reference None / C-BIOS (15, 0, '12af4050415a')
+   disk NUL.XYZ: reference None / C-BIOS (15, 0, '12af4050415a')
+######## cmd_copyab: closest CF: 4 difference(s)
+   step 31 'U:drive B:\\nand strike a key when ready': reference ('SWAP_DISK', (('drive', 'B'),)) / C-BIOS ('FILES_COPIED', (('n', '1'),))
+   step 34 'U:drive A:\\nand strike a key when ready': reference ('SWAP_DISK', (('drive', 'A'),)) / C-BIOS (nothing)
+   step 37 'P:': reference ('FILES_COPIED', (('n', '1'),)) / C-BIOS (nothing)
+   disk HUGE2.TXT: reference (67201, 0, '2307e954eb89') / C-BIOS None
+######## cmd_datewidth: closest CF: AGREE
+######## cmd_delren: closest CF: AGREE
+######## cmd_dir: closest CF: 4 difference(s)
+   step 1 'T:DIR /W': reference (nothing) / C-BIOS ('PROMPT', 'A')
+   step 9 'Q:DIR /P': reference ('PAUSE', ()) / C-BIOS ('PROMPT', 'A')
+   step 11 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 13 'P:': reference (nothing) / C-BIOS ('PROMPT', 'A')
+######## cmd_drive: closest HB: AGREE
+######## cmd_edit: closest CF: 4 difference(s)
+   step 11 'P:': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 14 'P:': reference ('BAD_COMMAND', ()) / C-BIOS ('PROMPT', 'A')
+   step 23 'P:': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+   step 32 'P:': reference ('basic-screen', 'T1.TXT') / C-BIOS ('PROMPT', 'A')
+######## cmd_format: closest CF: 1 difference(s)
+   step 4 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+######## cmd_format2: closest CF: 14 difference(s)
+   step 2 'S:': reference ('FORMAT_ABORTED', ()) / C-BIOS ('FORMAT_CHOICE_ITEM', ())
+   step 3 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / C-BIOS (nothing)
+   step 5 'S:': reference ('FORMAT_DRIVE', ()) / C-BIOS (nothing)
+   step 7 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / C-BIOS (nothing)
+   step 9 'S:': reference ('PAUSE', ()) / C-BIOS (nothing)
+   step 11 'S:': reference ('BAD_PARAMETER', ()) / C-BIOS ('SWAP_KEY', ())
+   step 14 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Disk'), ('op', 'reading'))) / C-BIOS (nothing)
+   step 16 'S:': reference ('DATE_CURRENT', (('date', (1984, 1, 1)), ('dow', 'Sun'))) / C-BIOS (nothing)
+   step 17 'P:': reference (nothing) / C-BIOS ('FORMAT_DONE', ())
+   step 18 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / C-BIOS ('BAD_COMMAND', ())
+   step 20 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / C-BIOS (nothing)
+   step 22 'S:': reference ('PAUSE', ()) / C-BIOS (nothing)
+######## cmd_misc: closest CF: AGREE
+######## cmd_more: closest CF: 10 difference(s)
+   step 5 'S:': reference (nothing) / C-BIOS ('FILES_COPIED', (('n', '1'),))
+   step 7 'S:': reference ('BREAK', ()) / C-BIOS ('PROMPT', 'A')
+   step 10 'S:': reference (nothing) / C-BIOS ('FILES_COPIED', (('n', '1'),))
+   step 12 'S:': reference ('BREAK', ()) / C-BIOS ('PROMPT', 'A')
+   step 17 'S:': reference ('BREAK', ()) / C-BIOS ('FILES_COPIED', (('n', '1'),))
+   step 19 'T:COPY NUL T9.TXT': reference ('FILES_COPIED', (('n', '1'),)) / C-BIOS ('FILE_NOT_FOUND', ())
+   step 21 'T:TYPE NUL': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+   disk AUX.: reference None / C-BIOS (6, 0, '739606d29c56')
+   disk LST.: reference None / C-BIOS (6, 0, '739606d29c56')
+   disk PRN.: reference None / C-BIOS (6, 0, '739606d29c56')
+######## cmd_open_date: closest CF: AGREE
+######## cmd_open_files: closest CF: 11 difference(s)
+   step 1 'T:TYPE HID.TXT': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 2 'T:TYPE SYS.TXT': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 8 'T:COPY HID.TXT C6.TXT': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('FILES_COPIED', (('n', '1'),))
+   step 10 'T:DEL HID.TXT': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 11 'T:DEL SYS.TXT': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 16 'U:Terminate batch file (Y/N)?': reference ('BATCH_TERMINATE', ()) / C-BIOS ('PROMPT', 'A')
+   step 18 'S:': reference ('BATCH_TERMINATE', ()) / C-BIOS ('PROMPT', 'A')
+   step 20 'E:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 21 'T:DEL C?.TXT': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+   disk HID.TXT: reference (4, 2, '7223ec707084') / C-BIOS None
+   disk SYS.TXT: reference (4, 4, 'df9db9974733') / C-BIOS None
+######## cmd_open_misc: closest CF: AGREE
+######## cmd_open_wp: closest CF: 13 difference(s)
+   step 2 'Q:COPY T1.TXT W1.TXT': reference (nothing) / C-BIOS ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing')))
+   step 3 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS (nothing)
+   step 9 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS ('PROMPT', 'A')
+   step 11 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 14 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS ('BAD_COMMAND', ())
+   step 16 'P:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 18 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS ('BAD_COMMAND', ())
+   step 20 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 23 'T:DIR T*.TXT': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+   step 28 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+   step 30 'S:': reference ('FORMAT_ABORTED', ()) / C-BIOS (nothing)
+   step 31 'P:': reference (nothing) / C-BIOS ('FORMAT_DONE', ())
+######## cmd_progenv: closest HB: 7 difference(s)
+   step 0 'T:PROGENV 1': reference ('own-program-output', 'F37D 19 00 C419 0300 C400') / C-BIOS ('own-program-output', 'F37D 19 00 1919 0300 C924')
+   step 4 'S:': reference ('BREAK', ()) / C-BIOS ('own-program-output', 'R=03')
+   step 24 'S:': reference ('BREAK', ()) / C-BIOS ('own-program-output', 'R=03')
+   step 58 'S:': reference ('own-program-output', 'R=FF') / C-BIOS ('PROMPT', 'A')
+   step 67 'S:': reference ('own-program-output', 'R=00') / C-BIOS ('PROMPT', 'A')
+   step 79 'S:': reference ('own-program-output', 'R=00') / C-BIOS ('PROMPT', 'A')
+   step 81 'T:DIR T*.*': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+######## cmd_reload_drive: closest CF: 3 difference(s)
+   step 1 'T:A:TINY': reference ('PROMPT', 'B') / C-BIOS ('SWAP_DISK', (('drive', 'B'),))
+   step 3 'U:when ready': reference ('SWAP_DISK', (('drive', 'B'),)) / C-BIOS (nothing)
+   step 5 'U:B>': reference (nothing) / C-BIOS ('BAD_COMMAND', ())
+######## cmd_type: closest CF: AGREE
+######## session_ctrl: closest CF: AGREE
+######## session_errors: closest HB: 3 difference(s)
+   step 14 'P:': reference ('DISK_ERROR_ASK', ()) / C-BIOS ('PROMPT', 'A')
+   step 15 'T:DIR SDR.TXT': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+   step 21 'T:DIR SDR.TXT': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+######## session_reload: closest CF: AGREE
+
+#### DOSDISK=... ZB_REV=f8f3af07f m3_zbfix.sh <the 23 scripts of recorded_cb.sh>: ours against Microsoft's on zerobas f8f3af07f
+zerobas f8f3af07f: machine ZBDOS_f8f3af07f
+######## cmd_dir
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_type
+CB: AGREE; accepted 1 x own wording
+######## cmd_copy
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_delren
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CB: AGREE; accepted 1 x own wording
+######## cmd_batch
+CB: AGREE; accepted 1 x own wording
+######## cmd_format
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_date
+CB: AGREE; accepted 1 x own wording
+######## cmd_open_misc
+CB: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_files
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_wp
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copy2
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_reload_drive
+CB: AGREE; accepted 1 x own wording
+######## cmd_progenv
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_datewidth
+CB: AGREE; accepted 1 x own wording
+######## cmd_edit
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 13 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_more
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_ctrl
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_reload
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## session_errors
+CB: AGREE; accepted 2 x a file under test in a listing; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CB: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+######## cmd_copyab
+CB: AGREE; accepted 1 x own wording

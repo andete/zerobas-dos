@@ -134,6 +134,11 @@ have lasting value"):
   FORMAT wrote there ([tests/base/cb_formatted.dsk.gz](../tests/base/cb_formatted.dsk.gz), made by
   [cb_base.sh](../probes/dos/runs/cb_base.sh): zerobas's boot sector, no byte of Microsoft's; session_probe `--base cb`).
   With both files ours on it the test disk is never opened, so `SUBJECT_CB=1 subject.sh` runs in CI.
+  Ours agreeing with Microsoft's there does not make zerobas's ROM right: a fault both pairs share agrees too. So the
+  C-BIOS answers are also judged against the references' ([cb_vs_ref.py](../tools/cb_vs_ref.py), 2026-12-18; `--cb`
+  takes the answers of a `ZBDOS_<commit>` machine, [m3_zbfix.sh](../probes/dos/runs/m3_zbfix.sh)'s `ms/`). The two
+  base disks differ, so listings, free bytes and the reference disk's own files are left out; the rest goes to
+  zerobas's inbox ([cb_vs_ref_20261218.out](../scratchpad/cb_vs_ref_20261218.out)).
 - **Three runs.** On commit: `make check` (seconds). On push: GitHub CI ([ci.yml](../.github/workflows/ci.yml)) runs
   `make check` and builds our files with Ubuntu's pasmo 0.5.3; then (as zerobas's CI: Ubuntu's openMSX, pasmo 0.5.5 built
   from its source) checks that 0.5.5 gives the same bytes -- an EQU on a label not yet seen came out 0 under 0.5.3

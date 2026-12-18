@@ -88,3 +88,11 @@
       back's source from the wrong diskette (zerobas's fault, fixed in 9757c52bc); ours copies it right there, so M3
       differs on 0.34 and the script is not in CI's list. Both agree on 9757c52bc and 227888223. When C-BIOS takes the
       fix: record cmd_copyab, cmd_batch, cmd_open_files and cmd_format2 again on it, and add cmd_copyab to CI.
+      ➕ 2026-12-18, Microsoft's pair on zerobas's ROM judged against the references (new
+      [cb_vs_ref.py](../../tools/cb_vs_ref.py); before, a C-BIOS answer was only compared with ours on C-BIOS, so a
+      fault both pairs share went unseen -- 08h's Ctrl-C was in cmd_progenv's 0.34 answer all along;
+      [cb_vs_ref_20261218.out](../../scratchpad/cb_vs_ref_20261218.out)). On zerobas f8f3af07f ours agrees with Microsoft's
+      on all 23 scripts. Microsoft's against the references, past the base disks and zerobas's open items: hidden and
+      system files found by the FCB functions, BUFIN without template editing, the write-protect Abort's second
+      question (`$50A9`'s write-back) missing, Ctrl-C at FORMAT's key question formatting anyway. Reported to
+      zerobas's inbox. None is ours; when one is fixed, its C-BIOS answers move (record again with C-BIOS's next tag).
