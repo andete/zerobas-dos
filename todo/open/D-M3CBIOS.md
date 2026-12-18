@@ -115,6 +115,10 @@
       cmd_format2 too). New on zerobas's side: DEL on the write-protected disk, answered A, asks once more at the warm
       start where the references return to A>; the next typed line lands in that question, so cmd_open_wp parts
       ([zb_2803f6fb2_20261218.out](../../scratchpad/zb_2803f6fb2_20261218.out)). Reported.
+      ➕ 2026-12-18, zerobas da6527ab2 (D-WPDEL: FDEL writes the directory entry before it frees the chain): DEL on the
+      write-protected disk returns to A> as the references; ours agrees with Microsoft's on all 24 scripts there
+      ([zb_da6527ab2_20261218.out](../../scratchpad/zb_da6527ab2_20261218.out)). Left for 0.5: D-FMTKEYS,
+      D-BUFINTEMPLATE, CONST's B / H.
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.
