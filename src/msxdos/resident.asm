@@ -403,8 +403,17 @@ sx:     and 3                   ; sx: A = the slot (expanded), H = A8h now, C = 
         ld a,c
         cpl
         ld c,a
-sswx:   call SSW
-        push hl
+sswx:   ld a,b                  ; page 3 on the slot's primary already (a subslot of our RAM's slot): it does not
+        cp h                    ; move, so the write runs here, in page 3 -- SSW in page 0 would switch page 0
+        call nz,SSW             ; away under itself, or (restoring) not be there (m4_p3off_20261218.out: the NMS
+        jr nz,sswd              ; 8250 crashed in SLT.COM's RDSLT of page 0 in 3-0). SSW returns NZ
+sswr:   ld a,(0FFFFh)
+        cpl                     ; SSW's body (msxdos.asm sswt), without its two A8h writes: B = H
+        ld l,a
+        and c
+        or d
+        ld (0FFFFh),a
+sswd:   push hl
         ld a,l
         and c
         or d
@@ -487,23 +496,10 @@ cf_sw:  pop af
         pop af                  ; the slot
         pop bc
         pop hl
-        bit 7,a
-        jr z,cf_nr
-        push hl
-        push bc
-        ld e,a
-        ld a,l
-        and c
-        ld d,a                  ; this page's bits as they were
-        in a,(0A8h)
-        ld h,a
-        ld a,e
-        call sx
-        pop bc
-        pop hl
-cf_nr:  in a,(0A8h)
-        ld b,a
-        ld a,c
+        push af
+        in a,(0A8h)             ; the primary slot first: page 0 back on our RAM before the secondary register is
+        ld b,a                  ; restored through SSW at $0040 -- the other order ran SSW in the target slot's page 0
+        ld a,c                  ; (m4_p3off_20261218.out: RDSLT of page 0 in an expanded slot crashed the NMS 8250)
         cpl
         and b
         ld b,a
@@ -511,6 +507,17 @@ cf_nr:  in a,(0A8h)
         and c
         or b
         out (0A8h),a
+        pop af
+        bit 7,a
+        jr z,cf_rg
+        ld e,a                  ; then the slot's register: this page's bits as they were
+        ld a,l
+        and c
+        ld d,a
+        in a,(0A8h)
+        ld h,a
+        ld a,e
+        call sx
 cf_rg:  ld hl,(cf_af)               ; the registers, from cf_*
         push hl
         pop af

@@ -106,6 +106,17 @@ SPDX-License-Identifier: BSD-2-Clause
 - **CALLF goes on into CALSLT**, with IX = the address and IY high = the slot; neither is kept, nor need it be:
   Microsoft's CALSLT and CALLF return IX = the address and IY changed (CALLF: IY low = the flags), and the
   alternate registers changed too, which ours keeps `[m1_altregs_20261215.out](../scratchpad/m1_altregs_20261215.out)`.
+- **A page in a subslot of our RAM's own slot.** The secondary-slot register is written through `$FFFF` with page 3
+  on the slot's primary, by a switcher of ours in page 0 (`$0040`): page 3 moves, so that code cannot be in page 3.
+  But when the slot is a subslot of the slot our RAM is in (on the NMS 8250 RAM is 3-2 and its sub-ROM 3-0; on the CF-3300 RAM is 3-0 -- openMSX's machine files),
+  page 3 does not move, and the switcher in page 0 would switch page 0 -- itself -- away when page 0 is the page
+  changed; restoring afterwards it is not there at all. So then the write runs in page 3 (`sswx`), and the switcher
+  is only called when page 3 must move. And after the call the primary register comes back first, page 0 to our RAM,
+  before the secondary register is restored through `$0040`: the other order ran the switcher in the target slot's
+  page 0. Before both (2026-12-18), SLT.COM's RDSLT of page 0 in an expanded slot crashed the NMS 8250 and CF-3300 and
+  only by chance did not crash the VG-8020 (it came back with interrupts on); Microsoft's reads all of them --
+  an MSX2 program calling the NMS 8250's sub-ROM through CALSLT hits the case `[m4_p3off_20261218.out](../scratchpad/m4_p3off_20261218.out)`.
+  On the CF-3300 SLT.COM's group 2 stops Microsoft's pair too, so there it judges nothing.
 - **The slot routines keep SLTTBL** (`$FCC5` + the primary slot, MSX2 TH appendix 4) **in step** with every secondary-slot register they write: the BIOS restores from it, and without it the CF-3300 lost page 0 in the middle of a program's STROUT (an interrupt during the BIOS's print) `[m1_warm_20261215.out](../scratchpad/m1_warm_20261215.out)`. Where RAM and the disk ROM share an expanded slot (CF-3300, NMS 8250 / 8255) it matters; on the HBD-F1 no secondary register changes.
 - **FCB functions** are entered with BC = 0; the ROM does not read A there (measured), so ours need not reproduce
   Microsoft's per-function A.

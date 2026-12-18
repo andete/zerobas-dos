@@ -243,7 +243,9 @@ p0tab:  db 00h
 
 ; SSW, copied to page 0: B = A8h with page 3 on the slot to change, C = AND mask, D = OR value, H = A8h to restore;
 ; the secondary-slot register at $FFFF reads back inverted (MSX2 TH appendix 1);
-; (FFFFh) := (its value AND C) OR D; returns L = its value before.
+; (FFFFh) := (its value AND C) OR D; returns L = its value before, NZ. Only for a slot page 3 must move to: when
+; page 3 is on that primary already, the caller (sswx, in page 3) writes it itself -- here the write could switch
+; page 0, this code, away (2026-12-18, m4_p3off_20261218.out)
 sswt:   ld a,b
         out (0A8h),a
         ld a,(0FFFFh)
@@ -254,6 +256,7 @@ sswt:   ld a,b
         ld (0FFFFh),a
         ld a,h
         out (0A8h),a
+        or 0FFh                 ; NZ: done here
         ret
 sswe:
 

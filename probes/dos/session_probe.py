@@ -476,8 +476,12 @@ def build(steps, out, dsk, clock=False, dskb=None):
         # VG-8020 + HBD-F1: such a poll put P: one batch prompt later, m4_kmax_20261216.out; likely also the 32-column
         # read below)
         # the polls after it keep their times (a shifted grid moved the K: screens recorded on the VG-8020)
-        "  if {$::p3 ne {} && [get_selected_slot 3] ne $::p3} { set ::lag [expr {$::lag + 0.002}];"
+        # page 3 off its slot for 100 ms on end is said once per stretch (P3OFF: the slot it shows): a slot
+        # switch takes microseconds, so that long is not one (2026-12-18, SLT.COM's RDSLT on page 2 under ours)
+        "  if {$::p3 ne {} && [get_selected_slot 3] ne $::p3} { set ::lag [expr {$::lag + 0.002}]; incr ::p3off;"
+        " if {$::p3off == 50 && [info procs clsay] ne {}} { clsay [format \"P3OFF step=%d slot=%s want=%s\" $::i [get_selected_slot 3] $::p3] };"
         " after time 0.002 stable; return }",
+        "  set ::p3off 0",
         "  incr ::waited",
         "  set s [cap::screen]",
         "  if {$s eq $::last} { incr ::same } else { set ::same 0; set ::last $s }",
@@ -490,8 +494,8 @@ def build(steps, out, dsk, clock=False, dskb=None):
         # screen as 32 columns for one poll: cmd_misc, cmd_progenv under our COMMAND.COM); the usual case unchanged
         "      || ($::waitmode eq {until} && [string match \"*$::want\" [lastline]] && ([lindex $s 0] == $::lastw || $::same >= 1))",
         "      || $::waited > 240} { if {$::waited > 240} { shot \"$::i TIMEOUT\" } else { shot $::i }; step; return }",
-        "  set d [expr {0.25 - $::lag}]; set ::lag 0; after time $d stable }",
-        'set ::p3 {}; set ::lag 0',
+        "  set d [expr {max(0.0, 0.25 - $::lag)}]; set ::lag 0; after time $d stable }",
+        'set ::p3 {}; set ::lag 0; set ::p3off 0',
         'after time 14 { set ::p3 [get_selected_slot 3]; type "\\r"; after time 4 step }',
         "after time 900 exit", ""])
 
@@ -768,8 +772,11 @@ def main():
         if p.poll() is None:
             os.killpg(os.getpgid(p.pid), signal.SIGTERM)
         print(f"\n===== {key}")
+        said = p.stderr.read().decode(errors="replace").strip()
         if not os.path.exists(out):
-            print("NO OUTPUT; openMSX said: " + p.stderr.read().decode(errors="replace")[-600:])
+            print("NO OUTPUT; openMSX said: " + said[-600:])
+        elif said:                                      # a Tcl error or a crash ends the session early: say so
+            print("openMSX said: " + said[-600:])
         for l in open(out).read().splitlines() if os.path.exists(out) else []:
             if not l.startswith("STEP"):
                 print(l)

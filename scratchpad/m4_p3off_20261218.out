@@ -1,0 +1,283 @@
+Result: page 0's slot routines under ours crashed on a page in a subslot of our RAM's own slot, and on any page-0 target in an expanded slot when restoring: SLT.COM's group 2 (RDSLT of $0005 / $8765 in 80h, 83h, 8Fh ...) crashed and rebooted the NMS 8250 and the CF-3300 under ours (already in m4_slt_20261217.out: no group-2 lines for ours there, unnoticed), and the VG-8020 came through by chance with interrupts on. Found while chasing a session_probe failure: page 3 off its slot for >250 ms made a wait's delay negative (now clamped, said as P3OFF, and openMSX's own errors printed). Two causes, both fixed (resident.asm sswx / cf_core): (1) after the call the secondary register was restored through SSW at $0040 while page 0 was still the target slot's -- the primary now comes back first; (2) a subslot of our RAM's slot (NMS 8250: sub-ROM 3-0, RAM 3-2; CF-3300: RAM 3-0) leaves page 3 where it is, and SSW in page 0 switched page 0, itself, away -- that write now runs in page 3. Resident part D606-DB34 (CODEEND). After: SLT groups 1-4 run under ours on the NMS 8250 and VG-8020, the bytes read (groups 1, 2) as Microsoft's; groups 3, 4 differ only in the registers handed back, as recorded 2026-12-17. On the CF-3300 group 2 stops Microsoft's pair too (both runs below). Every recorded script agrees with both ours on the four references (25) and on C-BIOS (CI's 17).
+
+#### before the fix: bash probes/dos/runs/m4_p3off.sh (M2 CF HB)
+######## M2, microsoft, group 1: steps 5, timeouts 0
+S01 FFA8 08F3 FFFF 4455 0 FF;S02 FFA8 08F3 FFFF 4455 0 FF;S03 FFA8 08F3 FFFF 4455 0 FF;S04 FFA8 02FC FFFF 0123 0 FF;S05 FFA8 20CF FFFF 8765 0 FF;S06 C2A4 00F3 FFC2 4455 0 FF;S07 FFA0 04F3 FFFF 4455 0 FF;S08 FFA8 08F3 FFFF 4455 0 FF;S09 FFAC 0CF3 FFFF 4455 0 FF;S0A C2A4 FF00 FFC2 4455 0 FF;S0B 0DAC FFC0 FF0D 4455 0 FF;S0C FFAC FFC0 FFFF 4455 0 FF;S0D FFAC FFC0 FFFF 4455 0 FF;S0E 28AC FFC0 FF28 4455 0 FF;S0F FFAC 0CF3 FFFF 4455 0 FF;
+   |         1 file   374784 bytes free
+######## M2, ours, group 1: steps 5, timeouts 0
+S01 FFA3 100C 2233 4455 0 FF;S02 FFA3 1234 2233 4455 0 FF;S03 FFA3 100C 5678 4455 0 FF;S04 FFA3 100C 2233 0123 0 FF;S05 FFA3 100C 2233 8765 0 FF;S06 C2A3 100C 2233 4455 0 FF;S07 FFA3 100C 2233 4455 0 FF;S08 FFA3 100C 2233 4455 0 FF;S09 FFA3 100C 2233 4455 0 FF;S0A C2A3 100C 2233 4455 0 FF;S0B 0DA3 100C 2233 4455 0 FF;S0C FFA3 100C 2233 4455 0 FF;S0D FFA3 100C 2233 4455 0 FF;S0E 28A3 100C 2233 4455 0 FF;S0F FFA3 100C 2233 4455 0 FF;
+   |         1 file   376832 bytes free
+######## M2, microsoft, group 2: steps 5, timeouts 0
+S01 1BAC FF00 FF1B 0005 0 FF;S02 16A8 AA83 A816 0005 0 FF;S03 FFA8 AA8F ABFF 0005 0 FF;S04 FF8C FF00 FFFF 8765 0 FF;S05 2AAC FFC0 FF2A 8765 0 FF;S06 FFAC FFC0 FFFF 8765 0 FF;S07 1BAC 00FC FF1B 0005 0 FF;S08 C3AC 03FC FFC3 0005 0 FF;S09 28AC FFC0 FF28 4455 0 FF;S0A 28AC FFC0 FF28 4455 0 FF;S0B 28AC FFC0 FF28 4455 0 FF;S0C FFAC 0CF3 FFFF 4455 0 FF;
+   |         1 file   374784 bytes free
+######## M2, ours, group 2: steps 5, timeouts 0
+CL t=21.3482 P3OFF step=1 slot=0 X want=3 2
+
+   |         1 file   376832 bytes free
+######## M2, microsoft, group 3: steps 5, timeouts 0
+S01 FFA8 08F3 FF33 4455 0 FF;S02 FFA8 08F3 FF78 4455 0 FF;S03 FFA8 08F3 FF33 4455 0 FF;S04 FFA4 00F3 FF33 4455 0 FF;S05 FFA4 FF00 FF33 4455 0 FF;S06 FFAC FFC0 FF33 4455 0 FF;S07 FFAC FFC0 FF33 4455 0 FF;S08 FFAC 30CF FF33 8765 0 FF;S09 FFAC FFC0 FFAA 8765 0 FF;S0A FFAC 0CF3 FF33 4455 0 FF;
+   |         1 file   374784 bytes free
+######## M2, ours, group 3: steps 5, timeouts 0
+S01 5AB3 100C 2233 4455 0 FF;S02 5AB3 1234 5678 4455 0 FF;S03 02B3 100C 2233 4455 0 FF;S04 00B3 100C 2233 4455 0 FF;S05 80B3 100C 2233 4455 0 FF;S06 83B3 100C 2233 4455 0 FF;S07 8FB3 100C 2233 4455 0 FF;S08 03B3 100C 2233 8765 0 FF;S09 8FB3 100C 22AA 8765 0 FF;S0A 0FB3 100C 2233 4455 0 FF;
+   |         1 file   376832 bytes free
+######## M2, microsoft, group 4: steps 5, timeouts 0
+S01 FBA8 08F3 AA0C 4455 0 FB;S02 FFAC 0CF3 FF0C 4455 0 FF;S03 F3A4 00F3 000C 4000 0 F3;S04 FFAC 0CF3 FF0C 4000 0 FF;S05 F3A4 00F3 000C 4455 0 F3;S06 FFAC 0CF3 FF0C 4455 0 FF;S07 FFAC 0CF3 FF0C 4455 0 FF;S08 FFAC 0CF3 FF0C 4455 0 FF;S09 EFA8 20CF AA30 8765 0 EF;S0A FFAC 30CF FF30 8765 0 FF;S0B CF8C 00CF 0030 8000 0 CF;S0C FFAC 30CF FF30 8000 0 FF;S0D FFAC 30CF FF30 8765 0 FF;S0E FFAC 30CF FF30 8765 0 FF;
+   |         1 file   374784 bytes free
+######## M2, ours, group 4: steps 5, timeouts 0
+S01 5AB3 100C 2233 4455 0 FB;S02 8B00 100C 2233 4455 0 FF;S03 0062 100C 2233 4000 0 F3;S04 8B00 1234 5678 4000 0 FF;S05 80B3 100C 2233 4455 0 F3;S06 8B00 100C 2233 4455 0 FF;S07 8FB3 100C 2233 4455 0 FF;S08 8B00 100C 2233 4455 0 FF;S09 02B3 100C 2233 8765 0 EF;S0A 8B00 100C 2233 8765 0 FF;S0B 0062 100C 2233 8000 0 CF;S0C 8B00 100C 2233 8000 0 FF;S0D 83B3 100C 2233 8765 0 FF;S0E 8B00 100C 2233 8765 0 FF;
+   |         1 file   376832 bytes free
+######## CF, microsoft, group 1: steps 5, timeouts 0
+S01 FFA8 08F3 FFFF 4455 0 FF;S02 FFA8 08F3 FFFF 4455 0 FF;S03 FFA8 08F3 FFFF 4455 0 FF;S04 FFA8 02FC FFFF 0123 0 FF;S05 FFA8 20CF FFFF 8765 0 FF;S06 C2A4 00F3 FFC2 4455 0 FF;S07 FFA0 04F3 FFFF 4455 0 FF;S08 FFA8 08F3 FFFF 4455 0 FF;S09 FFAC 0CF3 FFFF 4455 0 FF;S0A C2A4 FF00 FFC2 4455 0 FF;S0B FFAC FFC0 FFFF 4455 0 FF;S0C 28AC FFC0 FF28 4455 0 FF;S0D FFAC FFC0 FFFF 4455 0 FF;S0E FFAC FFC0 FFFF 4455 0 FF;S0F FFAC 0CF3 FFFF 4455 0 FF;
+   |    374784 bytes free
+######## CF, ours, group 1: steps 5, timeouts 0
+S01 FFA3 100C 2233 4455 0 FF;S02 FFA3 1234 2233 4455 0 FF;S03 FFA3 100C 5678 4455 0 FF;S04 FFA3 100C 2233 0123 0 FF;S05 FFA3 100C 2233 8765 0 FF;S06 C2A3 100C 2233 4455 0 FF;S07 FFA3 100C 2233 4455 0 FF;S08 FFA3 100C 2233 4455 0 FF;S09 FFA3 100C 2233 4455 0 FF;S0A C2A3 100C 2233 4455 0 FF;S0B FFA3 100C 2233 4455 0 FF;S0C 28A3 100C 2233 4455 0 FF;S0D FFA3 100C 2233 4455 0 FF;S0E FFA3 100C 2233 4455 0 FF;S0F FFA3 100C 2233 4455 0 FF;
+   |    376832 bytes free
+######## CF, microsoft, group 2: steps 5, timeouts 2
+
+######## CF, ours, group 2: steps 5, timeouts 2
+
+######## CF, microsoft, group 3: steps 5, timeouts 0
+S01 FFA8 08F3 FF33 4455 0 FF;S02 FFA8 08F3 FF78 4455 0 FF;S03 FFA8 08F3 FF33 4455 0 FF;S04 FFA4 00F3 FF33 4455 0 FF;S05 FFA4 FF00 FF33 4455 0 FF;S06 FFAC FFC0 FF33 4455 0 FF;S07 FFAC FFC0 FF33 4455 0 FF;S08 FFAC 30CF FF33 8765 0 FF;S09 FFAC FFC0 FFAA 8765 0 FF;S0A FFAC 0CF3 FF33 4455 0 FF;
+   |    374784 bytes free
+######## CF, ours, group 3: steps 5, timeouts 0
+S01 5AB3 100C 2233 4455 0 FF;S02 5AB3 1234 5678 4455 0 FF;S03 02B3 100C 2233 4455 0 FF;S04 00B3 100C 2233 4455 0 FF;S05 80B3 100C 2233 4455 0 FF;S06 83B3 100C 2233 4455 0 FF;S07 8FB3 100C 2233 4455 0 FF;S08 03B3 100C 2233 8765 0 FF;S09 8FB3 100C 22AA 8765 0 FF;S0A 0FB3 100C 2233 4455 0 FF;
+   |    376832 bytes free
+######## CF, microsoft, group 4: steps 5, timeouts 0
+S01 FBA8 08F3 AA0C 4455 0 FB;S02 FFAC 0CF3 FF0C 4455 0 FF;S03 F3A4 00F3 000C 4000 0 F3;S04 FFAC 0CF3 FF0C 4000 0 FF;S05 F3A4 00F3 000C 4455 0 F3;S06 FFAC 0CF3 FF0C 4455 0 FF;S07 FFAC 0CF3 FF0C 4455 0 FF;S08 FFAC 0CF3 FF0C 4455 0 FF;S09 EFA8 20CF AA30 8765 0 EF;S0A FFAC 30CF FF30 8765 0 FF;S0B CF8C 00CF 0030 8000 0 CF;S0C FFAC 30CF FF30 8000 0 FF;S0D FFAC 30CF FF30 8765 0 FF;S0E FFAC 30CF FF30 8765 0 FF;
+   |    374784 bytes free
+######## CF, ours, group 4: steps 5, timeouts 0
+S01 5AB3 100C 2233 4455 0 FB;S02 8300 100C 2233 4455 0 FF;S03 0062 100C 2233 4000 0 F3;S04 8300 1234 5678 4000 0 FF;S05 80B3 100C 2233 4455 0 F3;S06 8300 100C 2233 4455 0 FF;S07 8FB3 100C 2233 4455 0 FF;S08 8300 100C 2233 4455 0 FF;S09 02B3 100C 2233 8765 0 EF;S0A 8300 100C 2233 8765 0 FF;S0B 0062 100C 2233 8000 0 CF;S0C 8300 100C 2233 8000 0 FF;S0D 83B3 100C 2233 8765 0 FF;S0E 8300 100C 2233 8765 0 FF;
+   |    376832 bytes free
+######## HB, microsoft, group 1: steps 5, timeouts 0
+S01 FFA8 08F3 FFFF 4455 0 FF;S02 FFA8 08F3 FFFF 4455 0 FF;S03 FFA8 08F3 FFFF 4455 0 FF;S04 FFA8 02FC FFFF 0123 0 FF;S05 FFA8 20CF FFFF 8765 0 FF;S06 C2A4 00F3 FFC2 4455 0 FF;S07 28A0 04F3 FF28 4455 0 FF;S08 FFA8 08F3 FFFF 4455 0 FF;S09 FFAC 0CF3 FFFF 4455 0 FF;S0A C2A4 FF00 FFC2 4455 0 FF;S0B FFAC FFC0 FFFF 4455 0 FF;S0C FFAC FFC0 FFFF 4455 0 FF;S0D FFAC FFC0 FFFF 4455 0 FF;S0E FFAC FFC0 FFFF 4455 0 FF;S0F FFAC 0CF3 FFFF 4455 0 FF;
+   |         1 file   374784 bytes free
+######## HB, ours, group 1: steps 5, timeouts 0
+S01 FFA3 100C 2233 4455 0 FF;S02 FFA3 1234 2233 4455 0 FF;S03 FFA3 100C 5678 4455 0 FF;S04 FFA3 100C 2233 0123 0 FF;S05 FFA3 100C 2233 8765 0 FF;S06 C2A3 100C 2233 4455 0 FF;S07 28A3 100C 2233 4455 0 FF;S08 FFA3 100C 2233 4455 0 FF;S09 FFA3 100C 2233 4455 0 FF;S0A C2A3 100C 2233 4455 0 FF;S0B FFA3 100C 2233 4455 0 FF;S0C FFA3 100C 2233 4455 0 FF;S0D FFA3 100C 2233 4455 0 FF;S0E FFA3 100C 2233 4455 0 FF;S0F FFA3 100C 2233 4455 0 FF;
+   |         1 file   376832 bytes free
+######## HB, microsoft, group 2: steps 5, timeouts 0
+S01 1BAC FF00 FF1B 0005 0 FF;S02 C30C 0F83 0CC3 0005 0 FF;S03 C3A4 F08F F3C3 0005 0 FF;S04 FF8C FF00 FFFF 8765 0 FF;S05 00AC FFC0 FF00 8765 0 FF;S06 00AC FFC0 FF00 8765 0 FF;S07 1BAC 00FC FF1B 0005 0 FF;S08 C3AC 03FC FFC3 0005 0 FF;S09 FFAC FFC0 FFFF 4455 0 FF;S0A FFAC FFC0 FFFF 4455 0 FF;S0B FFAC FFC0 FFFF 4455 0 FF;S0C FFAC 0CF3 FFFF 4455 0 FF;
+   |         1 file   374784 bytes free
+######## HB, ours, group 2: steps 5, timeouts 0
+S01 1BA3 100C 2233 0005 1 FF;S02 C3A3 100C 2233 0005 0 FF;S03 C3A3 100C 2233 0005 0 FF;S04 FFA3 100C 2233 8765 0 FF;S05 00A3 100C 2233 8765 0 FF;S06 00A3 100C 2233 8765 0 FF;S07 1BA3 100C 2233 0005 0 FF;S08 C3A3 100C 2233 0005 0 FF;S09 FFA3 100C 2233 4455 0 FF;S0A FFA3 FFFF FFFF 4455 0 FF;S0B FFA3 0000 0000 4455 0 FF;S0C FFA3 0000 0000 4455 0 FF;
+   |         1 file   376832 bytes free
+######## HB, microsoft, group 3: steps 5, timeouts 0
+S01 FFA8 08F3 FF33 4455 0 FF;S02 FFA8 08F3 FF78 4455 0 FF;S03 FFA8 08F3 FF33 4455 0 FF;S04 FFA4 00F3 FF33 4455 0 FF;S05 FFA4 FF00 FF33 4455 0 FF;S06 FFAC FFC0 FF33 4455 0 FF;S07 FFAC FFC0 FF33 4455 0 FF;S08 FFAC 30CF FF33 8765 0 FF;S09 FFAC FFC0 FFAA 8765 0 FF;S0A FFAC 0CF3 FF33 4455 0 FF;
+   |         1 file   374784 bytes free
+######## HB, ours, group 3: steps 5, timeouts 0
+S01 5AB3 100C 2233 4455 0 FF;S02 5AB3 1234 5678 4455 0 FF;S03 02B3 100C 2233 4455 0 FF;S04 00B3 100C 2233 4455 0 FF;S05 80B3 100C 2233 4455 0 FF;S06 83B3 100C 2233 4455 0 FF;S07 8FB3 100C 2233 4455 0 FF;S08 03B3 100C 2233 8765 0 FF;S09 8FB3 100C 22AA 8765 0 FF;S0A 0FB3 100C 2233 4455 0 FF;
+   |         1 file   376832 bytes free
+######## HB, microsoft, group 4: steps 5, timeouts 0
+S01 FBA8 08F3 AA0C 4455 0 FB;S02 FFAC 0CF3 FF0C 4455 0 FF;S03 F3A4 00F3 000C 4000 0 F3;S04 FFAC 0CF3 FF0C 4000 0 FF;S05 F3A4 00F3 000C 4455 0 F3;S06 FFAC 0CF3 FF0C 4455 0 FF;S07 FFAC 0CF3 FF0C 4455 0 FF;S08 FFAC 0CF3 FF0C 4455 0 FF;S09 EFA8 20CF AA30 8765 0 EF;S0A FFAC 30CF FF30 8765 0 FF;S0B CF8C 00CF 0030 8000 0 CF;S0C FFAC 30CF FF30 8000 0 FF;S0D FFAC 30CF FF30 8765 0 FF;S0E FFAC 30CF FF30 8765 0 FF;
+   |         1 file   374784 bytes free
+######## HB, ours, group 4: steps 5, timeouts 0
+S01 5AB3 100C 2233 4455 0 FB;S02 0300 100C 2233 4455 0 FF;S03 0062 100C 2233 4000 0 F3;S04 0300 1234 5678 4000 0 FF;S05 80B3 100C 2233 4455 0 F3;S06 0300 100C 2233 4455 0 FF;S07 8FB3 100C 2233 4455 0 FF;S08 0300 100C 2233 4455 0 FF;S09 02B3 100C 2233 8765 0 EF;S0A 0300 100C 2233 8765 0 FF;S0B 0062 100C 2233 8000 0 CF;S0C 0300 100C 2233 8000 0 FF;S0D 83B3 100C 2233 8765 0 FF;S0E 0300 100C 2233 8765 0 FF;
+   |         1 file   376832 bytes free
+
+#### after: M4_MACHINES='M2 HB' bash probes/dos/runs/m4_p3off.sh
+######## M2, microsoft, group 1: steps 5, timeouts 0
+S01 FFA8 08F3 FFFF 4455 0 FF;S02 FFA8 08F3 FFFF 4455 0 FF;S03 FFA8 08F3 FFFF 4455 0 FF;S04 FFA8 02FC FFFF 0123 0 FF;S05 FFA8 20CF FFFF 8765 0 FF;S06 C2A4 00F3 FFC2 4455 0 FF;S07 FFA0 04F3 FFFF 4455 0 FF;S08 FFA8 08F3 FFFF 4455 0 FF;S09 FFAC 0CF3 FFFF 4455 0 FF;S0A C2A4 FF00 FFC2 4455 0 FF;S0B 0DAC FFC0 FF0D 4455 0 FF;S0C FFAC FFC0 FFFF 4455 0 FF;S0D FFAC FFC0 FFFF 4455 0 FF;S0E 28AC FFC0 FF28 4455 0 FF;S0F FFAC 0CF3 FFFF 4455 0 FF;
+   |         1 file   374784 bytes free
+######## M2, ours, group 1: steps 5, timeouts 0
+S01 FFA3 100C 2233 4455 0 FF;S02 FFA3 1234 2233 4455 0 FF;S03 FFA3 100C 5678 4455 0 FF;S04 FFA3 100C 2233 0123 0 FF;S05 FFA3 100C 2233 8765 0 FF;S06 C2A3 100C 2233 4455 0 FF;S07 FFA3 100C 2233 4455 0 FF;S08 FFA3 100C 2233 4455 0 FF;S09 FFA3 100C 2233 4455 0 FF;S0A C2A3 100C 2233 4455 0 FF;S0B 0DA3 100C 2233 4455 0 FF;S0C FFA3 100C 2233 4455 0 FF;S0D FFA3 100C 2233 4455 0 FF;S0E 28A3 100C 2233 4455 0 FF;S0F FFA3 100C 2233 4455 0 FF;
+   |         1 file   376832 bytes free
+######## M2, microsoft, group 2: steps 5, timeouts 0
+S01 1BAC FF00 FF1B 0005 0 FF;S02 16A8 AA83 A816 0005 0 FF;S03 FFA8 AA8F ABFF 0005 0 FF;S04 FF8C FF00 FFFF 8765 0 FF;S05 2AAC FFC0 FF2A 8765 0 FF;S06 FFAC FFC0 FFFF 8765 0 FF;S07 1BAC 00FC FF1B 0005 0 FF;S08 C3AC 03FC FFC3 0005 0 FF;S09 28AC FFC0 FF28 4455 0 FF;S0A 28AC FFC0 FF28 4455 0 FF;S0B 28AC FFC0 FF28 4455 0 FF;S0C FFAC 0CF3 FFFF 4455 0 FF;
+   |         1 file   374784 bytes free
+######## M2, ours, group 2: steps 5, timeouts 0
+S01 1BA3 100C 2233 0005 0 FF;S02 16A3 100C 2233 0005 0 FF;S03 FFA3 100C 2233 0005 0 FF;S04 FFA3 100C 2233 8765 0 FF;S05 2AA3 100C 2233 8765 0 FF;S06 FFA3 100C 2233 8765 0 FF;S07 1BA3 100C 2233 0005 0 FF;S08 C3A3 100C 2233 0005 0 FF;S09 28A3 100C 2233 4455 0 FF;S0A 28A3 FFFF FFFF 4455 0 FF;S0B 28A3 0000 0000 4455 0 FF;S0C FFA3 0000 0000 4455 0 FF;
+   |         1 file   376832 bytes free
+######## M2, microsoft, group 3: steps 5, timeouts 0
+S01 FFA8 08F3 FF33 4455 0 FF;S02 FFA8 08F3 FF78 4455 0 FF;S03 FFA8 08F3 FF33 4455 0 FF;S04 FFA4 00F3 FF33 4455 0 FF;S05 FFA4 FF00 FF33 4455 0 FF;S06 FFAC FFC0 FF33 4455 0 FF;S07 FFAC FFC0 FF33 4455 0 FF;S08 FFAC 30CF FF33 8765 0 FF;S09 FFAC FFC0 FFAA 8765 0 FF;S0A FFAC 0CF3 FF33 4455 0 FF;
+   |         1 file   374784 bytes free
+######## M2, ours, group 3: steps 5, timeouts 0
+S01 5AB3 100C 2233 4455 0 FF;S02 5AB3 1234 5678 4455 0 FF;S03 02B3 100C 2233 4455 0 FF;S04 00B3 100C 2233 4455 0 FF;S05 80B3 100C 2233 4455 0 FF;S06 83B3 100C 2233 4455 0 FF;S07 8FB3 100C 2233 4455 0 FF;S08 03B3 100C 2233 8765 0 FF;S09 8FB3 100C 22AA 8765 0 FF;S0A 0FB3 100C 2233 4455 0 FF;
+   |         1 file   376832 bytes free
+######## M2, microsoft, group 4: steps 5, timeouts 0
+S01 FBA8 08F3 AA0C 4455 0 FB;S02 FFAC 0CF3 FF0C 4455 0 FF;S03 F3A4 00F3 000C 4000 0 F3;S04 FFAC 0CF3 FF0C 4000 0 FF;S05 F3A4 00F3 000C 4455 0 F3;S06 FFAC 0CF3 FF0C 4455 0 FF;S07 FFAC 0CF3 FF0C 4455 0 FF;S08 FFAC 0CF3 FF0C 4455 0 FF;S09 EFA8 20CF AA30 8765 0 EF;S0A FFAC 30CF FF30 8765 0 FF;S0B CF8C 00CF 0030 8000 0 CF;S0C FFAC 30CF FF30 8000 0 FF;S0D FFAC 30CF FF30 8765 0 FF;S0E FFAC 30CF FF30 8765 0 FF;
+   |         1 file   374784 bytes free
+######## M2, ours, group 4: steps 5, timeouts 0
+S01 5AB3 100C 2233 4455 0 FB;S02 8B00 100C 2233 4455 0 FF;S03 0062 100C 2233 4000 0 F3;S04 8B00 1234 5678 4000 0 FF;S05 80B3 100C 2233 4455 0 F3;S06 8B00 100C 2233 4455 0 FF;S07 8FB3 100C 2233 4455 0 FF;S08 8B00 100C 2233 4455 0 FF;S09 02B3 100C 2233 8765 0 EF;S0A 8B00 100C 2233 8765 0 FF;S0B 0062 100C 2233 8000 0 CF;S0C 8B00 100C 2233 8000 0 FF;S0D 83B3 100C 2233 8765 0 FF;S0E 8B00 100C 2233 8765 0 FF;
+   |         1 file   376832 bytes free
+######## HB, microsoft, group 1: steps 5, timeouts 0
+S01 FFA8 08F3 FFFF 4455 0 FF;S02 FFA8 08F3 FFFF 4455 0 FF;S03 FFA8 08F3 FFFF 4455 0 FF;S04 FFA8 02FC FFFF 0123 0 FF;S05 FFA8 20CF FFFF 8765 0 FF;S06 C2A4 00F3 FFC2 4455 0 FF;S07 28A0 04F3 FF28 4455 0 FF;S08 FFA8 08F3 FFFF 4455 0 FF;S09 FFAC 0CF3 FFFF 4455 0 FF;S0A C2A4 FF00 FFC2 4455 0 FF;S0B FFAC FFC0 FFFF 4455 0 FF;S0C FFAC FFC0 FFFF 4455 0 FF;S0D FFAC FFC0 FFFF 4455 0 FF;S0E FFAC FFC0 FFFF 4455 0 FF;S0F FFAC 0CF3 FFFF 4455 0 FF;
+   |         1 file   374784 bytes free
+######## HB, ours, group 1: steps 5, timeouts 0
+S01 FFA3 100C 2233 4455 0 FF;S02 FFA3 1234 2233 4455 0 FF;S03 FFA3 100C 5678 4455 0 FF;S04 FFA3 100C 2233 0123 0 FF;S05 FFA3 100C 2233 8765 0 FF;S06 C2A3 100C 2233 4455 0 FF;S07 28A3 100C 2233 4455 0 FF;S08 FFA3 100C 2233 4455 0 FF;S09 FFA3 100C 2233 4455 0 FF;S0A C2A3 100C 2233 4455 0 FF;S0B FFA3 100C 2233 4455 0 FF;S0C FFA3 100C 2233 4455 0 FF;S0D FFA3 100C 2233 4455 0 FF;S0E FFA3 100C 2233 4455 0 FF;S0F FFA3 100C 2233 4455 0 FF;
+   |         1 file   376832 bytes free
+######## HB, microsoft, group 2: steps 5, timeouts 0
+S01 1BAC FF00 FF1B 0005 0 FF;S02 C30C 0F83 0CC3 0005 0 FF;S03 C3A4 F08F F3C3 0005 0 FF;S04 FF8C FF00 FFFF 8765 0 FF;S05 00AC FFC0 FF00 8765 0 FF;S06 00AC FFC0 FF00 8765 0 FF;S07 1BAC 00FC FF1B 0005 0 FF;S08 C3AC 03FC FFC3 0005 0 FF;S09 FFAC FFC0 FFFF 4455 0 FF;S0A FFAC FFC0 FFFF 4455 0 FF;S0B FFAC FFC0 FFFF 4455 0 FF;S0C FFAC 0CF3 FFFF 4455 0 FF;
+   |         1 file   374784 bytes free
+######## HB, ours, group 2: steps 5, timeouts 0
+S01 1BA3 100C 2233 0005 0 FF;S02 C3A3 100C 2233 0005 0 FF;S03 C3A3 100C 2233 0005 0 FF;S04 FFA3 100C 2233 8765 0 FF;S05 00A3 100C 2233 8765 0 FF;S06 00A3 100C 2233 8765 0 FF;S07 1BA3 100C 2233 0005 0 FF;S08 C3A3 100C 2233 0005 0 FF;S09 FFA3 100C 2233 4455 0 FF;S0A FFA3 FFFF FFFF 4455 0 FF;S0B FFA3 0000 0000 4455 0 FF;S0C FFA3 0000 0000 4455 0 FF;
+   |         1 file   376832 bytes free
+######## HB, microsoft, group 3: steps 5, timeouts 0
+S01 FFA8 08F3 FF33 4455 0 FF;S02 FFA8 08F3 FF78 4455 0 FF;S03 FFA8 08F3 FF33 4455 0 FF;S04 FFA4 00F3 FF33 4455 0 FF;S05 FFA4 FF00 FF33 4455 0 FF;S06 FFAC FFC0 FF33 4455 0 FF;S07 FFAC FFC0 FF33 4455 0 FF;S08 FFAC 30CF FF33 8765 0 FF;S09 FFAC FFC0 FFAA 8765 0 FF;S0A FFAC 0CF3 FF33 4455 0 FF;
+   |         1 file   374784 bytes free
+######## HB, ours, group 3: steps 5, timeouts 0
+S01 5AB3 100C 2233 4455 0 FF;S02 5AB3 1234 5678 4455 0 FF;S03 02B3 100C 2233 4455 0 FF;S04 00B3 100C 2233 4455 0 FF;S05 80B3 100C 2233 4455 0 FF;S06 83B3 100C 2233 4455 0 FF;S07 8FB3 100C 2233 4455 0 FF;S08 03B3 100C 2233 8765 0 FF;S09 8FB3 100C 22AA 8765 0 FF;S0A 0FB3 100C 2233 4455 0 FF;
+   |         1 file   376832 bytes free
+######## HB, microsoft, group 4: steps 5, timeouts 0
+S01 FBA8 08F3 AA0C 4455 0 FB;S02 FFAC 0CF3 FF0C 4455 0 FF;S03 F3A4 00F3 000C 4000 0 F3;S04 FFAC 0CF3 FF0C 4000 0 FF;S05 F3A4 00F3 000C 4455 0 F3;S06 FFAC 0CF3 FF0C 4455 0 FF;S07 FFAC 0CF3 FF0C 4455 0 FF;S08 FFAC 0CF3 FF0C 4455 0 FF;S09 EFA8 20CF AA30 8765 0 EF;S0A FFAC 30CF FF30 8765 0 FF;S0B CF8C 00CF 0030 8000 0 CF;S0C FFAC 30CF FF30 8000 0 FF;S0D FFAC 30CF FF30 8765 0 FF;S0E FFAC 30CF FF30 8765 0 FF;
+   |         1 file   374784 bytes free
+######## HB, ours, group 4: steps 5, timeouts 0
+S01 5AB3 100C 2233 4455 0 FB;S02 0300 100C 2233 4455 0 FF;S03 0062 100C 2233 4000 0 F3;S04 0300 1234 5678 4000 0 FF;S05 80B3 100C 2233 4455 0 F3;S06 0300 100C 2233 4455 0 FF;S07 8FB3 100C 2233 4455 0 FF;S08 0300 100C 2233 4455 0 FF;S09 02B3 100C 2233 8765 0 EF;S0A 0300 100C 2233 8765 0 FF;S0B 0062 100C 2233 8000 0 CF;S0C 0300 100C 2233 8000 0 FF;S0D 83B3 100C 2233 8765 0 FF;S0E 0300 100C 2233 8765 0 FF;
+   |         1 file   376832 bytes free
+
+#### after: SUBJECT_FILES='MSXDOS.SYS COMMAND.COM' subject.sh <recorded.sh's list>; SUBJECT_CB=1 subject.sh <ci_scripts.txt>
+## both ours, four references
+######## cmd_dir
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 10 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_type
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_copy
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_delren
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_batch
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_format
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_basic
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_date
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_open_misc
+CF: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_files
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_wp
+CF: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copy2
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_reload_drive
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_progenv
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_datewidth
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_edit
+CF: AGREE; accepted 22 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 22 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 22 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 22 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_more
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_twodrive
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## session_ctrl
+CF: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_reload
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## session_errors
+CF: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 3 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CF: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+HB: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+M2: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+M5: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+######## cmd_copyab
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+## M3 CB
+######## cmd_batch
+CB: AGREE; accepted 1 x own wording
+######## cmd_copy2
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_datewidth
+CB: AGREE; accepted 1 x own wording
+######## cmd_delren
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_dir
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 11 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CB: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+######## cmd_edit
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 13 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CB: AGREE; accepted 1 x own wording
+######## cmd_more
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_date
+CB: AGREE; accepted 1 x own wording
+######## cmd_open_files
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_misc
+CB: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_type
+CB: AGREE; accepted 1 x own wording
+######## session_ctrl
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_reload
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
