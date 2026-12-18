@@ -1,0 +1,54 @@
+Result: the pick (Joost: "Sweep, then pick") -- of the 126 programs the sweep found differing, 59 first move into COMMAND.COM's part of the TPA or page 0 (m4_fm_20261217.out) and 37 depend on leftover memory (m4_sweep_fill_20261217.out); the 51 left were run again on the CF-3300 with both sides' BDOS calls per step (CORPUS_DETAIL). 3 agree now, 6 time out under ours in the sweep's session. Past the command line, only 1 of the rest makes a DOS call of its own under Microsoft's pair (e64bec401e makes its calls at once, at the command line): the others make none (not written for MSX-DOS, by every sign). Under ours 3 of them (41120808a9, ac51c953ce, cb7c773416) do reach a SETDTA after more than 5 s without one: like 2f0e906117 they run on through memory they never loaded, so what they meet is the DOS's (not traced one by one). Five with DOS calls were run alone (below): none shows a difference ours can fix -- two the same alone, one timing, one depending on COMMAND.COM's memory at $D000, one known (D-M4RELOC). So there is no set of ten real MSX-DOS programs left to script from this corpus; the pick ends here. A side finding: VERSION's F (m4_fn6f_20261218.out).
+
+Columns: id, size, the CF-3300 run (CORPUS_DETAIL), a DOS call of the program's own under Microsoft's / ours, note.
+0396e87a00   7680  the ours session failed (rc timeout)                                    ms:-    ours:-     known: D-M4RELOC (MSX-DOS moved $500 down)
+0617ffb1fd  12466  the ours session failed (rc timeout)                                    ms:-    ours:-     alone: agrees (the sweep run timed out: the session, not the program)
+063ce56e3b   5447  3 difference(s) (first move NONE)                                       ms:none ours:none  
+170a6d4b6d   2673  3 difference(s) (first move NONE)                                       ms:none ours:none  
+17a386d6ce    256  the ours session failed (rc timeout)                                    ms:-    ours:-     alone: it moves itself to $C000, switches memory-mapper segments (ports $FC-$FE; none on the CF-3300), opens a file of its own that is not on the disk; on failure it returns through the word at $D000 it never set, inside COMMAND.COM's part of the TPA: not supported (as $C500)
+2c3cf9f7c0   9146  3 difference(s) (first move NONE)                                       ms:none ours:none  
+2f0e906117   2149  3 difference(s) (first move NONE)                                       ms:none ours:none  traced: no DOS call on either side; under ours it runs into empty memory from $4948 (interrupts after every instruction there: the same under Microsoft's pair, a property of the run, not of ours)
+2f45bb4d5a   9334  3 difference(s) (first move NONE)                                       ms:none ours:none  
+33480cd4fc   3893  3 difference(s)                                                         ms:none ours:none  
+3788031146   4519  3 difference(s) (first move NONE)                                       ms:none ours:none  
+392f4d0d12   5097  3 difference(s)                                                         ms:none ours:none  
+41120808a9  14166  3 difference(s) (first move NONE)                                       ms:none ours:yes   
+4a61aacc62  14972  3 difference(s) (first move NONE)                                       ms:none ours:none  
+56a173e4c6    128  4 difference(s) (first move NONE)                                       ms:none ours:none  known: the memory scanner, reads the kernel area (not supportable)
+57597eb5f6   7714  3 difference(s) (first move NONE)                                       ms:none ours:none  
+5f488bb435   1601  3 difference(s) (first move NONE)                                       ms:none ours:none  
+6690fbac9b    512  3 difference(s)                                                         ms:none ours:none  
+71c597eaab   5955  3 difference(s) (first move NONE)                                       ms:none ours:none  
+7409515d06   8126  3 difference(s) (first move NONE)                                       ms:none ours:none  
+7be643fc6f    128  1 difference(s) (first move NONE)                                       ms:none ours:none  
+7e19bd64d9    674  2 difference(s) (first move NONE)                                       ms:none ours:none  
+7fd05e505a    384  3 difference(s)                                                         ms:none ours:none  
+7fe7605b1c    707  1 difference(s) (first move NONE)                                       ms:none ours:none  
+80b0424bbb   5505  3 difference(s) (first move NONE)                                       ms:none ours:none  
+83fb768b4e  11008  AGREE (first move NONE)                                                 ms:-    ours:-     
+8e88bd6930   3011  1 difference(s) (first move NONE)                                       ms:none ours:none  
+91174bc555   8809  3 difference(s) (first move NONE)                                       ms:none ours:none  
+941fe9ab24    640  3 difference(s)                                                         ms:none ours:none  
+96a1c30ffc   3779  3 difference(s)                                                         ms:none ours:none  
+9d03906268  15317  3 difference(s) (first move NONE)                                       ms:none ours:none  
+9f00a1fb12    512  the ours session failed (rc timeout)                                    ms:-    ours:-     
+a9f3d72ff6    700  1 difference(s) (first move NONE)                                       ms:none ours:none  
+ac51c953ce  14733  3 difference(s) (first move NONE)                                       ms:none ours:yes   
+ae3e761faf  22124  2 difference(s)                                                         ms:yes  ours:yes   alone: the same output on both sides (an MSX-DOS 2 program that stops with its own wrong-version line and halts); the sweep difference is where its output fell between steps
+b819ce1d3d    254  3 difference(s) (first move NONE)                                       ms:none ours:none  
+bcbd6e478c    384  3 difference(s)                                                         ms:none ours:none  
+bf99481976   5139  3 difference(s)                                                         ms:none ours:none  
+cb7c773416  15824  3 difference(s) (first move NONE)                                       ms:none ours:yes   
+cbcec9001d   5120  4 difference(s)                                                         ms:none ours:none  
+cced7761ef   2492  3 difference(s) (first move NONE)                                       ms:none ours:none  
+d1d4c579cf   3425  the ours session failed (rc timeout)                                    ms:-    ours:-     
+d55d7164c3   8192  AGREE (first move NONE)                                                 ms:-    ours:-     
+d77f5232a2   1465  3 difference(s) (first move NONE)                                       ms:none ours:none  
+e64bec401e   2697  4 difference(s) (first move BDOS 0005)                                  ms:none ours:none  alone: the same lines and calls; it resets the machine, Microsoft's pair at once, ours seconds later, so the session's Enter falls on another screen (timing)
+e6c9024221    512  3 difference(s)                                                         ms:none ours:none  
+e80a078e5a   7397  the ours session failed (rc timeout)                                    ms:-    ours:-     
+f036b25004   2964  3 difference(s) (first move NONE)                                       ms:none ours:none  
+f07b3ceb17    696  1 difference(s) (first move NONE)                                       ms:none ours:none  
+f7ab136f42   8192  AGREE                                                                   ms:-    ours:-     
+fcb7f6a74b   4377  3 difference(s)                                                         ms:none ours:none  
+fdf3c97f02   3435  3 difference(s)                                                         ms:none ours:none  

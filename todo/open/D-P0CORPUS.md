@@ -75,3 +75,11 @@
       ([m4_fm_20261217.out](../../scratchpad/m4_fm_20261217.out)): 108 of the 214 differing runs, 59 programs --
       binaries not written for MSX-DOS, not supported (program-environment.md). The flag marks a suspect: 11 agreeing
       runs move there too (an overlay read in by BDOS is not seen as the program's own).
+      ➕ 2026-12-18, **the pick** (Joost: "Pick programs"; [m4_pick_20261218.out](../../scratchpad/m4_pick_20261218.out)):
+      the 51 differing programs that neither move into COMMAND.COM / page 0 first nor depend on leftover memory, run
+      again with both sides' BDOS calls. Almost none makes a DOS call of its own under Microsoft's pair; the five that do
+      were run alone: two agree alone, one differs only in timing (a reset), one returns through a word at `$D000`
+      it never set (COMMAND.COM's memory: not supported), one is D-M4RELOC. No ten real MSX-DOS programs are left to
+      script from this corpus: the pick ends here. Side finding, open for Joost: VERSION (0Ch) returns F = A8h under
+      ours, 44h under Microsoft's, on the CF-3300 and the NMS 8250 ([m4_fn6f_20261218.out](../../scratchpad/m4_fn6f_20261218.out),
+      [m4_fn6f.sh](../../probes/dos/runs/m4_fn6f.sh)); every register of a function past the table matches.

@@ -1,0 +1,25 @@
+Result: every register $0005 gives back for a function past MSX-DOS 1's table (6Fh, 31h, FFh) is the same under ours as under Microsoft's MSXDOS.SYS, on the CF-3300 and the NMS 8250: A = 00, F = 44, B = 00, C = the function, DE, HL, IX and IY kept. For comparison 0Ch VERSION: HL = 0022, A = 22 alike, but F = 44 under Microsoft's and A8 under ours (both machines). The CF-3300 rows are cut at 40 columns (IY). Probe: m4_fn6f.asm (our own program).
+
+#### DOSDISK=<the reference disk> bash probes/dos/runs/m4_fn6f.sh
+######## CF, microsoft
+-- step 1: 'S:'  (t=26.3 s)
+   |  31 0044 0031 2233 4455 6677 8
+   |  FF 0044 00FF 2233 4455 6677 8
+   |  0C 2244 000C 2233 0022 6677 8
+######## CF, ours
+-- step 1: 'S:'  (t=26.5 s)
+   |  31 0044 0031 2233 4455 6677 8
+   |  FF 0044 00FF 2233 4455 6677 8
+   |  0C 22A8 000C 2233 0022 6677 8
+######## M2, microsoft
+-- step 1: 'S:'  (t=25.5 s)
+   |  6F 0044 006F 2233 4455 6677 8899
+   |  31 0044 0031 2233 4455 6677 8899
+   |  FF 0044 00FF 2233 4455 6677 8899
+   |  0C 2244 000C 2233 0022 6677 8899
+######## M2, ours
+-- step 1: 'S:'  (t=25.5 s)
+   |  6F 0044 006F 2233 4455 6677 8899
+   |  31 0044 0031 2233 4455 6677 8899
+   |  FF 0044 00FF 2233 4455 6677 8899
+   |  0C 22A8 000C 2233 0022 6677 8899
