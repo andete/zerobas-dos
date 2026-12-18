@@ -20,6 +20,8 @@
 ;   M  FMAKE HID.ATR, FCLOSE
 ;   K  FMAKE RO2.ATR, FCLOSE
 ;   X  FDEL HID.ATR with drive byte 80h
+;   C  FOPEN BIG.ATR, RDSEQ to its end: RDSEQ's last A, the records read, the 16-bit sum of their bytes (cmd_wpdel:
+;      is the file whole after a refused DEL and a write; a size of whole records, so no padding is summed)
 ; (drive byte 00 unless said)
 
 BDOS    equ 5
@@ -75,6 +77,8 @@ tests:  db 'O'
         dw t_kill
         db 'X'
         dw t_delx
+        db 'C'
+        dw t_csum
         db 0
 
 ; ---- O ----
@@ -272,6 +276,51 @@ del1:   call setfcb
         call fcbcall
         jp phex
 
+; ---- C ----
+t_csum: ld hl,n_big
+        xor a
+        call setfcb
+        ld c,0Fh
+        call fcbcall
+        or a
+        jp nz,phexcr            ; FFh: not there
+        ld hl,0
+        ld (sum),hl
+        ld (cnt),a
+cs1:    ld c,14h                ; RDSEQ into the DTA
+        call fcbcall
+        or a
+        jr nz,cs2
+        ld hl,cnt
+        inc (hl)
+        ld hl,(sum)
+        ld de,dta
+        ld b,128
+cs3:    ld a,(de)
+        add a,l
+        ld l,a
+        jr nc,cs4
+        inc h
+cs4:    inc de
+        djnz cs3
+        ld (sum),hl
+        jr cs1
+cs2:    push af
+        ld c,10h
+        call fcbcall
+        pop af
+        call phex
+        ld a,(cnt)
+        call phex
+        ld hl,(sum)
+        push hl
+        ld a,h
+        call phex
+        pop hl
+        ld a,l
+phexcr: call phex
+        jp crlf
+
 ; ---- helpers ----
 setfcb: ld (fcb),a              ; A = the drive byte, HL = 11 characters of name
         ld de,fcb+1
@@ -334,6 +383,7 @@ n_ro2:  db "RO2     ATR"
 n_msx:  db "MSXDOS  SYS"
 n_cmd:  db "COMMAND COM"
 free:   dw 0
+sum:    dw 0
 clus:   dw 0
 wbuf:   ds 128,'W'
 sdrv:   db 0

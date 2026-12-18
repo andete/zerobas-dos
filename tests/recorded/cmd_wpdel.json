@@ -1,0 +1,4053 @@
+{
+ "format": 1,
+ "machines": {
+  "CF": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "09",
+     "2A",
+     "02*12",
+     "09",
+     "0A",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "0F",
+     "14*33",
+     "10",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [
+     "02",
+     "09",
+     "13"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "0F",
+     "1A",
+     "27",
+     "16",
+     "1A",
+     "26",
+     "10",
+     "02*8",
+     "09*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "0F",
+     "14*33",
+     "10",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*22",
+     "1A",
+     "12",
+     "02*22",
+     "1A",
+     "12",
+     "02*22",
+     "1A",
+     "12",
+     "02*8",
+     "09",
+     "02*3",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 11268,
+     "name": "LIST.",
+     "sha256": "b22c2fc0aa4f1267efaf47d1145e46986add974e093de1a9035d9df072c20d4a",
+     "size": 1415,
+     "time": 24725
+    },
+    {
+     "attr": 32,
+     "date": 11427,
+     "name": "OPENMSX1.MBK",
+     "sha256": "dde049634f24ceef4aba24898848606a38549b7a10cf8468daba978c6b5bf158",
+     "size": 32824,
+     "time": 20823
+    },
+    {
+     "attr": 32,
+     "date": 11427,
+     "name": "OPENMSX1.MBM",
+     "sha256": "88a5fb553ae36bb577b3be7c3b37a7138adaf5241c8d297ad7151f9a2b542096",
+     "size": 450,
+     "time": 20823
+    },
+    {
+     "attr": 0,
+     "date": 11484,
+     "name": "AAA.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 41753
+    },
+    {
+     "attr": 32,
+     "date": 11598,
+     "name": "IDEFDISK.COM",
+     "sha256": "43ae25806a42d78604c823f11942bc83ab953933b6f17814bc33abde06e3be4f",
+     "size": 7340,
+     "time": 36709
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 40980
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 40996
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "DUMP-DEL.BIN",
+     "sha256": "93cc96a917b75c82fbaa2c4f76cf1bb26e656c42b225f5ff32b3b689f726041c",
+     "size": 16391,
+     "time": 43703
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "DUMP.BIN",
+     "sha256": "cd6c4527baf3f1cf8ca728ab95f834096ae55800d7979e99a1667239d5778a23",
+     "size": 16391,
+     "time": 43821
+    },
+    {
+     "attr": 0,
+     "date": 11617,
+     "name": "KANJI.BAS",
+     "sha256": "9289fd343ddef371c1b07fac61eb48f419f33e76afdc3f8d1e96960014831606",
+     "size": 252,
+     "time": 22180
+    },
+    {
+     "attr": 0,
+     "date": 11617,
+     "name": "KANJI2.BAS",
+     "sha256": "ec2c5234f8f2e0af2098c36aa397ea9d5fc22c5be83add314754a55a10925ce9",
+     "size": 252,
+     "time": 22193
+    },
+    {
+     "attr": 0,
+     "date": 11633,
+     "name": "B.BAS",
+     "sha256": "9289fd343ddef371c1b07fac61eb48f419f33e76afdc3f8d1e96960014831606",
+     "size": 252,
+     "time": 27897
+    },
+    {
+     "attr": 32,
+     "date": 11664,
+     "name": "BUNSDUMP.BAS",
+     "sha256": "0d7c6efcfeef534cbe764a5db01fddd28b61425878058cd49e47bae2eab14f9b",
+     "size": 226,
+     "time": 42520
+    },
+    {
+     "attr": 32,
+     "date": 11664,
+     "name": "BUNSDUMP.BIN",
+     "sha256": "bf605892a9155328f1a4cc444469410248871c70296b66f5b9a75ba923916c0b",
+     "size": 400,
+     "time": 42520
+    },
+    {
+     "attr": 0,
+     "date": 11664,
+     "name": "NAME.ASC",
+     "sha256": "a210846388cb222bb8b396ccab4f80611e2f040691a744f1824e8b6a1bf1de4c",
+     "size": 2554,
+     "time": 44753
+    },
+    {
+     "attr": 0,
+     "date": 11664,
+     "name": "BUNSDUMP.ASC",
+     "sha256": "cd3524176a735dc11132bdbe811ecf65353126fcba2e022b596d997604792bf2",
+     "size": 2701,
+     "time": 45341
+    },
+    {
+     "attr": 0,
+     "date": 11665,
+     "name": "MSXBUNSE.ROM",
+     "sha256": "1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d",
+     "size": 32768,
+     "time": 41275
+    },
+    {
+     "attr": 0,
+     "date": 11665,
+     "name": "MSXBUDIC.ROM",
+     "sha256": "effe55739e99b3ecb904c9de8c14ef112b41f19f7a5d3f8f1add5d06bfc49398",
+     "size": 131072,
+     "time": 41281
+    },
+    {
+     "attr": 0,
+     "date": 11897,
+     "name": "LINES.BAS",
+     "sha256": "fd381e04d312935e919aab31d9350ee798fe0c6d19cd05b776b1db64e26d26c7",
+     "size": 118,
+     "time": 46963
+    },
+    {
+     "attr": 0,
+     "date": 11897,
+     "name": "L.BAS",
+     "sha256": "c66891a15d4215316fe183fbac088c342e312ca64c036962e915d51f24e77f9b",
+     "size": 130,
+     "time": 48404
+    },
+    {
+     "attr": 0,
+     "date": 11914,
+     "name": "SPRITES1.BAS",
+     "sha256": "5264a02bb8092c8941f58afe6efcbdb70ab2ac33aa200c2a1dd95016c8ddfd56",
+     "size": 141,
+     "time": 38454
+    },
+    {
+     "attr": 0,
+     "date": 11914,
+     "name": "SPRITES2.BAS",
+     "sha256": "42ab2a67c73345258cd52d17c44af6865c6d06b429db72526576b8a716f3e0f3",
+     "size": 156,
+     "time": 38546
+    },
+    {
+     "attr": 32,
+     "date": 11916,
+     "name": "SCROLL.BAS",
+     "sha256": "84494a482b3f2cec5837b64f2ede731d95b953e848c3f118c843a419fde9c089",
+     "size": 146,
+     "time": 29244
+    },
+    {
+     "attr": 32,
+     "date": 11917,
+     "name": "SDR.COM",
+     "sha256": "880e8464766f184d810491bef745b223cb1b67dfe3a8071292b79570379aa472",
+     "size": 630,
+     "time": 44008
+    },
+    {
+     "attr": 0,
+     "date": 11918,
+     "name": "SDR.TXT",
+     "sha256": "a973ac7bcfbd3f65c16e47ac80fd09c204bb6f721b530b4c84a01f794032f654",
+     "size": 3000,
+     "time": 42807
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT1.ASM",
+     "sha256": "a122aad2f030027559934d26baa91cdbf29ca6d4d113048e8cded6bb00485449",
+     "size": 6476,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 10000,
+     "name": "SCORES.HIG",
+     "sha256": "e1b0ba5f486f5fdf6173f6ab681a1db5bd85814c6404952955a4dc8cfd241440",
+     "size": 540,
+     "time": 27803
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT1.COM",
+     "sha256": "7e19bd64d95895c48eb6833f0b3f3d219a63ba84314f8b3cd2413552f8d3c136",
+     "size": 674,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT2.ASM",
+     "sha256": "dcf0f558a15458b5d0ca3ea08221124543fdabcb4df5486db31fc9cf03761bde",
+     "size": 7012,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT2.COM",
+     "sha256": "a9f3d72ff6ffd508d157e93d1289ac020c459a22a7154cf642b4edd3fcf60fa0",
+     "size": 700,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT3.ASM",
+     "sha256": "384a5e416cc7b2f8f9428a76f5e608c2d932f1d06ccdad3f1cd903a416b962c8",
+     "size": 6751,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT3.COM",
+     "sha256": "f07b3ceb170dcaf05aea43d559b544ff356c3b5fc54d9a91c33aaf44df1f3b2c",
+     "size": 696,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT4.ASM",
+     "sha256": "278163e7a708f75223c2b590c250adb6fcaf61130a17dc584291e1df1dee56b5",
+     "size": 7379,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT4.COM",
+     "sha256": "7fe7605b1cd6c412b1272487ea183beffb0b29e3f4e083f0e4665e1a3cc136d6",
+     "size": 707,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "FCBT.COM",
+     "sha256": "96ddfc9c1d7aad118fbc857ada92f6f3cb732b1a389eb30ea88ee3f432e181b6",
+     "size": 1095,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "BIG.ATR",
+     "sha256": "b608bb56a8501391894c5f6baec33d10025bb6986c39efd8e8aee9423fac5d5b",
+     "size": 4096,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T1.ATR",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    },
+    {
+     "attr": 0,
+     "date": 0,
+     "name": "NEW.ATR",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 10000,
+     "name": "README.TXT",
+     "sha256": "706cb8f52e1933103a977bb8748ac6a59bc3fe0733de74de10c0ee0bfb9c7cd6",
+     "size": 687,
+     "time": 28715
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "TEST.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44871
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "MOD.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44875
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "MUS.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44874
+    },
+    {
+     "attr": 0,
+     "date": 11382,
+     "name": "SCR0.BAS",
+     "sha256": "6998a86884286cea1a5ac1d9bdc9441490d3a6b243928511d5e25f104e147c87",
+     "size": 51,
+     "time": 470
+    },
+    {
+     "attr": 0,
+     "date": 11385,
+     "name": "RYTHM.BAS",
+     "sha256": "545bacec5a3915e391bb6793108f79d60292f301a2a3a19d4157c259fe5803e5",
+     "size": 1799,
+     "time": 36975
+    },
+    {
+     "attr": 0,
+     "date": 11403,
+     "name": "SIMPLE.BAS",
+     "sha256": "17dbc0f2e76cfc17b14ca92292a2540a53d9c76c44b2678cb60729bea1b2146f",
+     "size": 104,
+     "time": 33339
+    }
+   ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "FCBT.COM",
+     "size": 1095
+    },
+    {
+     "name": "BIG.ATR",
+     "size": 4096
+    },
+    {
+     "name": "T1.ATR",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
+   "machine": "National_CF-3300",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>."
+     ],
+     "step": "T:FCBT C",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "D:ro",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL ."
+     ],
+     "step": "K:DEL BIG.ATR\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? ."
+     ],
+     "step": "U:Ignore?",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
+     ],
+     "step": "K:A",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "D:main",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>."
+     ],
+     "step": "T:COPY T1.ATR NEW.ATR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>."
+     ],
+     "step": "T:FCBT C",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>DIR *.ATR",
+      "  BIG      ATR    4096",
+      "  T1       ATR       8",
+      "  NEW      ATR       8",
+      "         3 files",
+      "    367616 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR *.ATR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing d",
+      "  rive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>DIR *.ATR",
+      "  BIG      ATR    4096",
+      "  T1       ATR       8",
+      "  NEW      ATR       8",
+      "         3 files",
+      "    367616 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR *.ATR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}FCBT C{0D}{0A}{1B}y5{0D}C:01 20 D7 AC {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 72 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DEL ",
+    "BIG.ATR{0D}{0A}{1B}x5{0D}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 72 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "COPY T1.ATR NEW.ATR{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 71 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FCBT C{0D}{0A}{1B}y5{0D}C:01 20 D7 AC {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR *.ATR{0D}{0A}{1B}x5{0D}BIG      ATR    4096{0D}{0A}T1       ATR       8{0D}{0A}NEW      ATR       8{0D}{0A}       3 files{0D}{0A}  367616 bytes free{0D}{0A}A>{BUFIN}",
+    ""
+   ]
+  },
+  "HB": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "09",
+     "2A",
+     "02*14",
+     "09",
+     "0A",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "0F",
+     "14*33",
+     "10",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [
+     "02",
+     "09",
+     "13"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "0F",
+     "1A",
+     "27",
+     "16",
+     "1A",
+     "26",
+     "10",
+     "02*8",
+     "09*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "0F",
+     "14*33",
+     "10",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*22",
+     "1A",
+     "12",
+     "02*22",
+     "1A",
+     "12",
+     "02*22",
+     "1A",
+     "12",
+     "02*8",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 11268,
+     "name": "LIST.",
+     "sha256": "b22c2fc0aa4f1267efaf47d1145e46986add974e093de1a9035d9df072c20d4a",
+     "size": 1415,
+     "time": 24725
+    },
+    {
+     "attr": 32,
+     "date": 11427,
+     "name": "OPENMSX1.MBK",
+     "sha256": "dde049634f24ceef4aba24898848606a38549b7a10cf8468daba978c6b5bf158",
+     "size": 32824,
+     "time": 20823
+    },
+    {
+     "attr": 32,
+     "date": 11427,
+     "name": "OPENMSX1.MBM",
+     "sha256": "88a5fb553ae36bb577b3be7c3b37a7138adaf5241c8d297ad7151f9a2b542096",
+     "size": 450,
+     "time": 20823
+    },
+    {
+     "attr": 0,
+     "date": 11484,
+     "name": "AAA.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 41753
+    },
+    {
+     "attr": 32,
+     "date": 11598,
+     "name": "IDEFDISK.COM",
+     "sha256": "43ae25806a42d78604c823f11942bc83ab953933b6f17814bc33abde06e3be4f",
+     "size": 7340,
+     "time": 36709
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 40980
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 40996
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "DUMP-DEL.BIN",
+     "sha256": "93cc96a917b75c82fbaa2c4f76cf1bb26e656c42b225f5ff32b3b689f726041c",
+     "size": 16391,
+     "time": 43703
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "DUMP.BIN",
+     "sha256": "cd6c4527baf3f1cf8ca728ab95f834096ae55800d7979e99a1667239d5778a23",
+     "size": 16391,
+     "time": 43821
+    },
+    {
+     "attr": 0,
+     "date": 11617,
+     "name": "KANJI.BAS",
+     "sha256": "9289fd343ddef371c1b07fac61eb48f419f33e76afdc3f8d1e96960014831606",
+     "size": 252,
+     "time": 22180
+    },
+    {
+     "attr": 0,
+     "date": 11617,
+     "name": "KANJI2.BAS",
+     "sha256": "ec2c5234f8f2e0af2098c36aa397ea9d5fc22c5be83add314754a55a10925ce9",
+     "size": 252,
+     "time": 22193
+    },
+    {
+     "attr": 0,
+     "date": 11633,
+     "name": "B.BAS",
+     "sha256": "9289fd343ddef371c1b07fac61eb48f419f33e76afdc3f8d1e96960014831606",
+     "size": 252,
+     "time": 27897
+    },
+    {
+     "attr": 32,
+     "date": 11664,
+     "name": "BUNSDUMP.BAS",
+     "sha256": "0d7c6efcfeef534cbe764a5db01fddd28b61425878058cd49e47bae2eab14f9b",
+     "size": 226,
+     "time": 42520
+    },
+    {
+     "attr": 32,
+     "date": 11664,
+     "name": "BUNSDUMP.BIN",
+     "sha256": "bf605892a9155328f1a4cc444469410248871c70296b66f5b9a75ba923916c0b",
+     "size": 400,
+     "time": 42520
+    },
+    {
+     "attr": 0,
+     "date": 11664,
+     "name": "NAME.ASC",
+     "sha256": "a210846388cb222bb8b396ccab4f80611e2f040691a744f1824e8b6a1bf1de4c",
+     "size": 2554,
+     "time": 44753
+    },
+    {
+     "attr": 0,
+     "date": 11664,
+     "name": "BUNSDUMP.ASC",
+     "sha256": "cd3524176a735dc11132bdbe811ecf65353126fcba2e022b596d997604792bf2",
+     "size": 2701,
+     "time": 45341
+    },
+    {
+     "attr": 0,
+     "date": 11665,
+     "name": "MSXBUNSE.ROM",
+     "sha256": "1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d",
+     "size": 32768,
+     "time": 41275
+    },
+    {
+     "attr": 0,
+     "date": 11665,
+     "name": "MSXBUDIC.ROM",
+     "sha256": "effe55739e99b3ecb904c9de8c14ef112b41f19f7a5d3f8f1add5d06bfc49398",
+     "size": 131072,
+     "time": 41281
+    },
+    {
+     "attr": 0,
+     "date": 11897,
+     "name": "LINES.BAS",
+     "sha256": "fd381e04d312935e919aab31d9350ee798fe0c6d19cd05b776b1db64e26d26c7",
+     "size": 118,
+     "time": 46963
+    },
+    {
+     "attr": 0,
+     "date": 11897,
+     "name": "L.BAS",
+     "sha256": "c66891a15d4215316fe183fbac088c342e312ca64c036962e915d51f24e77f9b",
+     "size": 130,
+     "time": 48404
+    },
+    {
+     "attr": 0,
+     "date": 11914,
+     "name": "SPRITES1.BAS",
+     "sha256": "5264a02bb8092c8941f58afe6efcbdb70ab2ac33aa200c2a1dd95016c8ddfd56",
+     "size": 141,
+     "time": 38454
+    },
+    {
+     "attr": 0,
+     "date": 11914,
+     "name": "SPRITES2.BAS",
+     "sha256": "42ab2a67c73345258cd52d17c44af6865c6d06b429db72526576b8a716f3e0f3",
+     "size": 156,
+     "time": 38546
+    },
+    {
+     "attr": 32,
+     "date": 11916,
+     "name": "SCROLL.BAS",
+     "sha256": "84494a482b3f2cec5837b64f2ede731d95b953e848c3f118c843a419fde9c089",
+     "size": 146,
+     "time": 29244
+    },
+    {
+     "attr": 32,
+     "date": 11917,
+     "name": "SDR.COM",
+     "sha256": "880e8464766f184d810491bef745b223cb1b67dfe3a8071292b79570379aa472",
+     "size": 630,
+     "time": 44008
+    },
+    {
+     "attr": 0,
+     "date": 11918,
+     "name": "SDR.TXT",
+     "sha256": "a973ac7bcfbd3f65c16e47ac80fd09c204bb6f721b530b4c84a01f794032f654",
+     "size": 3000,
+     "time": 42807
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT1.ASM",
+     "sha256": "a122aad2f030027559934d26baa91cdbf29ca6d4d113048e8cded6bb00485449",
+     "size": 6476,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 10000,
+     "name": "SCORES.HIG",
+     "sha256": "e1b0ba5f486f5fdf6173f6ab681a1db5bd85814c6404952955a4dc8cfd241440",
+     "size": 540,
+     "time": 27803
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT1.COM",
+     "sha256": "7e19bd64d95895c48eb6833f0b3f3d219a63ba84314f8b3cd2413552f8d3c136",
+     "size": 674,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT2.ASM",
+     "sha256": "dcf0f558a15458b5d0ca3ea08221124543fdabcb4df5486db31fc9cf03761bde",
+     "size": 7012,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT2.COM",
+     "sha256": "a9f3d72ff6ffd508d157e93d1289ac020c459a22a7154cf642b4edd3fcf60fa0",
+     "size": 700,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT3.ASM",
+     "sha256": "384a5e416cc7b2f8f9428a76f5e608c2d932f1d06ccdad3f1cd903a416b962c8",
+     "size": 6751,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT3.COM",
+     "sha256": "f07b3ceb170dcaf05aea43d559b544ff356c3b5fc54d9a91c33aaf44df1f3b2c",
+     "size": 696,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT4.ASM",
+     "sha256": "278163e7a708f75223c2b590c250adb6fcaf61130a17dc584291e1df1dee56b5",
+     "size": 7379,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT4.COM",
+     "sha256": "7fe7605b1cd6c412b1272487ea183beffb0b29e3f4e083f0e4665e1a3cc136d6",
+     "size": 707,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "FCBT.COM",
+     "sha256": "96ddfc9c1d7aad118fbc857ada92f6f3cb732b1a389eb30ea88ee3f432e181b6",
+     "size": 1095,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "BIG.ATR",
+     "sha256": "b608bb56a8501391894c5f6baec33d10025bb6986c39efd8e8aee9423fac5d5b",
+     "size": 4096,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T1.ATR",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    },
+    {
+     "attr": 0,
+     "date": 0,
+     "name": "NEW.ATR",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 10000,
+     "name": "README.TXT",
+     "sha256": "706cb8f52e1933103a977bb8748ac6a59bc3fe0733de74de10c0ee0bfb9c7cd6",
+     "size": 687,
+     "time": 28715
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "TEST.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44871
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "MOD.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44875
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "MUS.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44874
+    },
+    {
+     "attr": 0,
+     "date": 11382,
+     "name": "SCR0.BAS",
+     "sha256": "6998a86884286cea1a5ac1d9bdc9441490d3a6b243928511d5e25f104e147c87",
+     "size": 51,
+     "time": 470
+    },
+    {
+     "attr": 0,
+     "date": 11385,
+     "name": "RYTHM.BAS",
+     "sha256": "545bacec5a3915e391bb6793108f79d60292f301a2a3a19d4157c259fe5803e5",
+     "size": 1799,
+     "time": 36975
+    },
+    {
+     "attr": 0,
+     "date": 11403,
+     "name": "SIMPLE.BAS",
+     "sha256": "17dbc0f2e76cfc17b14ca92292a2540a53d9c76c44b2678cb60729bea1b2146f",
+     "size": 104,
+     "time": 33339
+    }
+   ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "FCBT.COM",
+     "size": 1095
+    },
+    {
+     "name": "BIG.ATR",
+     "size": 4096
+    },
+    {
+     "name": "T1.ATR",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
+   "machine": "Philips_VG_8020_HBDF1",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>."
+     ],
+     "step": "T:FCBT C",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "D:ro",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL ."
+     ],
+     "step": "K:DEL BIG.ATR\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
+     ],
+     "step": "U:Ignore?",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
+     ],
+     "step": "K:A",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 76",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 76",
+      "  A>."
+     ],
+     "step": "D:main",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 76",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>."
+     ],
+     "step": "T:COPY T1.ATR NEW.ATR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 76",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 76",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>."
+     ],
+     "step": "T:FCBT C",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 76",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>DIR *.ATR",
+      "  BIG      ATR    4096",
+      "  T1       ATR       8",
+      "  NEW      ATR       8",
+      "         3 files   367616 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR *.ATR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 76",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>DIR *.ATR",
+      "  BIG      ATR    4096",
+      "  T1       ATR       8",
+      "  NEW      ATR       8",
+      "         3 files   367616 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR *.ATR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}FCBT C{0D}{0A}{1B}y5{0D}C:01 20 D7 AC {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 72 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DEL ",
+    "BIG.ATR{0D}{0A}{1B}x5{0D}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 76 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "COPY T1.ATR NEW.ATR{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 71 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FCBT C{0D}{0A}{1B}y5{0D}C:01 20 D7 AC {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR *.ATR{0D}{0A}{1B}x5{0D}BIG      ATR    4096{0D}{0A}T1       ATR       8{0D}{0A}NEW      ATR       8{0D}{0A}       3 files   367616 bytes free{0D}{0A}A>{BUFIN}",
+    ""
+   ]
+  },
+  "M2": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "0F",
+     "14*33",
+     "10",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [
+     "02",
+     "09",
+     "13"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "0F",
+     "1A",
+     "27",
+     "16",
+     "1A",
+     "26",
+     "10",
+     "02*8",
+     "09*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "0F",
+     "14*33",
+     "10",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*22",
+     "1A",
+     "12",
+     "02*22",
+     "1A",
+     "12",
+     "02*22",
+     "1A",
+     "12",
+     "02*8",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 11268,
+     "name": "LIST.",
+     "sha256": "b22c2fc0aa4f1267efaf47d1145e46986add974e093de1a9035d9df072c20d4a",
+     "size": 1415,
+     "time": 24725
+    },
+    {
+     "attr": 32,
+     "date": 11427,
+     "name": "OPENMSX1.MBK",
+     "sha256": "dde049634f24ceef4aba24898848606a38549b7a10cf8468daba978c6b5bf158",
+     "size": 32824,
+     "time": 20823
+    },
+    {
+     "attr": 32,
+     "date": 11427,
+     "name": "OPENMSX1.MBM",
+     "sha256": "88a5fb553ae36bb577b3be7c3b37a7138adaf5241c8d297ad7151f9a2b542096",
+     "size": 450,
+     "time": 20823
+    },
+    {
+     "attr": 0,
+     "date": 11484,
+     "name": "AAA.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 41753
+    },
+    {
+     "attr": 32,
+     "date": 11598,
+     "name": "IDEFDISK.COM",
+     "sha256": "43ae25806a42d78604c823f11942bc83ab953933b6f17814bc33abde06e3be4f",
+     "size": 7340,
+     "time": 36709
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 40980
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 40996
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "DUMP-DEL.BIN",
+     "sha256": "93cc96a917b75c82fbaa2c4f76cf1bb26e656c42b225f5ff32b3b689f726041c",
+     "size": 16391,
+     "time": 43703
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "DUMP.BIN",
+     "sha256": "cd6c4527baf3f1cf8ca728ab95f834096ae55800d7979e99a1667239d5778a23",
+     "size": 16391,
+     "time": 43821
+    },
+    {
+     "attr": 0,
+     "date": 11617,
+     "name": "KANJI.BAS",
+     "sha256": "9289fd343ddef371c1b07fac61eb48f419f33e76afdc3f8d1e96960014831606",
+     "size": 252,
+     "time": 22180
+    },
+    {
+     "attr": 0,
+     "date": 11617,
+     "name": "KANJI2.BAS",
+     "sha256": "ec2c5234f8f2e0af2098c36aa397ea9d5fc22c5be83add314754a55a10925ce9",
+     "size": 252,
+     "time": 22193
+    },
+    {
+     "attr": 0,
+     "date": 11633,
+     "name": "B.BAS",
+     "sha256": "9289fd343ddef371c1b07fac61eb48f419f33e76afdc3f8d1e96960014831606",
+     "size": 252,
+     "time": 27897
+    },
+    {
+     "attr": 32,
+     "date": 11664,
+     "name": "BUNSDUMP.BAS",
+     "sha256": "0d7c6efcfeef534cbe764a5db01fddd28b61425878058cd49e47bae2eab14f9b",
+     "size": 226,
+     "time": 42520
+    },
+    {
+     "attr": 32,
+     "date": 11664,
+     "name": "BUNSDUMP.BIN",
+     "sha256": "bf605892a9155328f1a4cc444469410248871c70296b66f5b9a75ba923916c0b",
+     "size": 400,
+     "time": 42520
+    },
+    {
+     "attr": 0,
+     "date": 11664,
+     "name": "NAME.ASC",
+     "sha256": "a210846388cb222bb8b396ccab4f80611e2f040691a744f1824e8b6a1bf1de4c",
+     "size": 2554,
+     "time": 44753
+    },
+    {
+     "attr": 0,
+     "date": 11664,
+     "name": "BUNSDUMP.ASC",
+     "sha256": "cd3524176a735dc11132bdbe811ecf65353126fcba2e022b596d997604792bf2",
+     "size": 2701,
+     "time": 45341
+    },
+    {
+     "attr": 0,
+     "date": 11665,
+     "name": "MSXBUNSE.ROM",
+     "sha256": "1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d",
+     "size": 32768,
+     "time": 41275
+    },
+    {
+     "attr": 0,
+     "date": 11665,
+     "name": "MSXBUDIC.ROM",
+     "sha256": "effe55739e99b3ecb904c9de8c14ef112b41f19f7a5d3f8f1add5d06bfc49398",
+     "size": 131072,
+     "time": 41281
+    },
+    {
+     "attr": 0,
+     "date": 11897,
+     "name": "LINES.BAS",
+     "sha256": "fd381e04d312935e919aab31d9350ee798fe0c6d19cd05b776b1db64e26d26c7",
+     "size": 118,
+     "time": 46963
+    },
+    {
+     "attr": 0,
+     "date": 11897,
+     "name": "L.BAS",
+     "sha256": "c66891a15d4215316fe183fbac088c342e312ca64c036962e915d51f24e77f9b",
+     "size": 130,
+     "time": 48404
+    },
+    {
+     "attr": 0,
+     "date": 11914,
+     "name": "SPRITES1.BAS",
+     "sha256": "5264a02bb8092c8941f58afe6efcbdb70ab2ac33aa200c2a1dd95016c8ddfd56",
+     "size": 141,
+     "time": 38454
+    },
+    {
+     "attr": 0,
+     "date": 11914,
+     "name": "SPRITES2.BAS",
+     "sha256": "42ab2a67c73345258cd52d17c44af6865c6d06b429db72526576b8a716f3e0f3",
+     "size": 156,
+     "time": 38546
+    },
+    {
+     "attr": 32,
+     "date": 11916,
+     "name": "SCROLL.BAS",
+     "sha256": "84494a482b3f2cec5837b64f2ede731d95b953e848c3f118c843a419fde9c089",
+     "size": 146,
+     "time": 29244
+    },
+    {
+     "attr": 32,
+     "date": 11917,
+     "name": "SDR.COM",
+     "sha256": "880e8464766f184d810491bef745b223cb1b67dfe3a8071292b79570379aa472",
+     "size": 630,
+     "time": 44008
+    },
+    {
+     "attr": 0,
+     "date": 11918,
+     "name": "SDR.TXT",
+     "sha256": "a973ac7bcfbd3f65c16e47ac80fd09c204bb6f721b530b4c84a01f794032f654",
+     "size": 3000,
+     "time": 42807
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT1.ASM",
+     "sha256": "a122aad2f030027559934d26baa91cdbf29ca6d4d113048e8cded6bb00485449",
+     "size": 6476,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 10000,
+     "name": "SCORES.HIG",
+     "sha256": "e1b0ba5f486f5fdf6173f6ab681a1db5bd85814c6404952955a4dc8cfd241440",
+     "size": 540,
+     "time": 27803
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT1.COM",
+     "sha256": "7e19bd64d95895c48eb6833f0b3f3d219a63ba84314f8b3cd2413552f8d3c136",
+     "size": 674,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT2.ASM",
+     "sha256": "dcf0f558a15458b5d0ca3ea08221124543fdabcb4df5486db31fc9cf03761bde",
+     "size": 7012,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT2.COM",
+     "sha256": "a9f3d72ff6ffd508d157e93d1289ac020c459a22a7154cf642b4edd3fcf60fa0",
+     "size": 700,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT3.ASM",
+     "sha256": "384a5e416cc7b2f8f9428a76f5e608c2d932f1d06ccdad3f1cd903a416b962c8",
+     "size": 6751,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT3.COM",
+     "sha256": "f07b3ceb170dcaf05aea43d559b544ff356c3b5fc54d9a91c33aaf44df1f3b2c",
+     "size": 696,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT4.ASM",
+     "sha256": "278163e7a708f75223c2b590c250adb6fcaf61130a17dc584291e1df1dee56b5",
+     "size": 7379,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT4.COM",
+     "sha256": "7fe7605b1cd6c412b1272487ea183beffb0b29e3f4e083f0e4665e1a3cc136d6",
+     "size": 707,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "FCBT.COM",
+     "sha256": "96ddfc9c1d7aad118fbc857ada92f6f3cb732b1a389eb30ea88ee3f432e181b6",
+     "size": 1095,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "BIG.ATR",
+     "sha256": "b608bb56a8501391894c5f6baec33d10025bb6986c39efd8e8aee9423fac5d5b",
+     "size": 4096,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T1.ATR",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    },
+    {
+     "attr": 0,
+     "date": 0,
+     "name": "NEW.ATR",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 10000,
+     "name": "README.TXT",
+     "sha256": "706cb8f52e1933103a977bb8748ac6a59bc3fe0733de74de10c0ee0bfb9c7cd6",
+     "size": 687,
+     "time": 28715
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "TEST.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44871
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "MOD.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44875
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "MUS.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44874
+    },
+    {
+     "attr": 0,
+     "date": 11382,
+     "name": "SCR0.BAS",
+     "sha256": "6998a86884286cea1a5ac1d9bdc9441490d3a6b243928511d5e25f104e147c87",
+     "size": 51,
+     "time": 470
+    },
+    {
+     "attr": 0,
+     "date": 11385,
+     "name": "RYTHM.BAS",
+     "sha256": "545bacec5a3915e391bb6793108f79d60292f301a2a3a19d4157c259fe5803e5",
+     "size": 1799,
+     "time": 36975
+    },
+    {
+     "attr": 0,
+     "date": 11403,
+     "name": "SIMPLE.BAS",
+     "sha256": "17dbc0f2e76cfc17b14ca92292a2540a53d9c76c44b2678cb60729bea1b2146f",
+     "size": 104,
+     "time": 33339
+    }
+   ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "FCBT.COM",
+     "size": 1095
+    },
+    {
+     "name": "BIG.ATR",
+     "size": 4096
+    },
+    {
+     "name": "T1.ATR",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
+   "machine": "Philips_NMS_8250",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>."
+     ],
+     "step": "T:FCBT C",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "D:ro",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL ."
+     ],
+     "step": "K:DEL BIG.ATR\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
+     ],
+     "step": "U:Ignore?",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
+     ],
+     "step": "K:A",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "D:main",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>."
+     ],
+     "step": "T:COPY T1.ATR NEW.ATR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>."
+     ],
+     "step": "T:FCBT C",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>DIR *.ATR",
+      "  BIG      ATR    4096",
+      "  T1       ATR       8",
+      "  NEW      ATR       8",
+      "         3 files   367616 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR *.ATR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>DIR *.ATR",
+      "  BIG      ATR    4096",
+      "  T1       ATR       8",
+      "  NEW      ATR       8",
+      "         3 files   367616 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR *.ATR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}FCBT C{0D}{0A}{1B}y5{0D}C:01 20 D7 AC {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 72 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DEL ",
+    "BIG.ATR{0D}{0A}{1B}x5{0D}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 72 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "COPY T1.ATR NEW.ATR{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 71 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FCBT C{0D}{0A}{1B}y5{0D}C:01 20 D7 AC {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR *.ATR{0D}{0A}{1B}x5{0D}BIG      ATR    4096{0D}{0A}T1       ATR       8{0D}{0A}NEW      ATR       8{0D}{0A}       3 files   367616 bytes free{0D}{0A}A>{BUFIN}",
+    ""
+   ]
+  },
+  "M5": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "0F",
+     "14*33",
+     "10",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [
+     "02",
+     "09",
+     "13"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "0F",
+     "1A",
+     "27",
+     "16",
+     "1A",
+     "26",
+     "10",
+     "02*8",
+     "09*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "1B",
+     "11*2",
+     "02*8",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "09",
+     "1A",
+     "27",
+     "1A*2",
+     "02*2",
+     "0F",
+     "14*33",
+     "10",
+     "02*14",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*22",
+     "1A",
+     "12",
+     "02*22",
+     "1A",
+     "12",
+     "02*22",
+     "1A",
+     "12",
+     "02*8",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 11268,
+     "name": "LIST.",
+     "sha256": "b22c2fc0aa4f1267efaf47d1145e46986add974e093de1a9035d9df072c20d4a",
+     "size": 1415,
+     "time": 24725
+    },
+    {
+     "attr": 32,
+     "date": 11427,
+     "name": "OPENMSX1.MBK",
+     "sha256": "dde049634f24ceef4aba24898848606a38549b7a10cf8468daba978c6b5bf158",
+     "size": 32824,
+     "time": 20823
+    },
+    {
+     "attr": 32,
+     "date": 11427,
+     "name": "OPENMSX1.MBM",
+     "sha256": "88a5fb553ae36bb577b3be7c3b37a7138adaf5241c8d297ad7151f9a2b542096",
+     "size": 450,
+     "time": 20823
+    },
+    {
+     "attr": 0,
+     "date": 11484,
+     "name": "AAA.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 41753
+    },
+    {
+     "attr": 32,
+     "date": 11598,
+     "name": "IDEFDISK.COM",
+     "sha256": "43ae25806a42d78604c823f11942bc83ab953933b6f17814bc33abde06e3be4f",
+     "size": 7340,
+     "time": 36709
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 40980
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 40996
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "DUMP-DEL.BIN",
+     "sha256": "93cc96a917b75c82fbaa2c4f76cf1bb26e656c42b225f5ff32b3b689f726041c",
+     "size": 16391,
+     "time": 43703
+    },
+    {
+     "attr": 32,
+     "date": 11600,
+     "name": "DUMP.BIN",
+     "sha256": "cd6c4527baf3f1cf8ca728ab95f834096ae55800d7979e99a1667239d5778a23",
+     "size": 16391,
+     "time": 43821
+    },
+    {
+     "attr": 0,
+     "date": 11617,
+     "name": "KANJI.BAS",
+     "sha256": "9289fd343ddef371c1b07fac61eb48f419f33e76afdc3f8d1e96960014831606",
+     "size": 252,
+     "time": 22180
+    },
+    {
+     "attr": 0,
+     "date": 11617,
+     "name": "KANJI2.BAS",
+     "sha256": "ec2c5234f8f2e0af2098c36aa397ea9d5fc22c5be83add314754a55a10925ce9",
+     "size": 252,
+     "time": 22193
+    },
+    {
+     "attr": 0,
+     "date": 11633,
+     "name": "B.BAS",
+     "sha256": "9289fd343ddef371c1b07fac61eb48f419f33e76afdc3f8d1e96960014831606",
+     "size": 252,
+     "time": 27897
+    },
+    {
+     "attr": 32,
+     "date": 11664,
+     "name": "BUNSDUMP.BAS",
+     "sha256": "0d7c6efcfeef534cbe764a5db01fddd28b61425878058cd49e47bae2eab14f9b",
+     "size": 226,
+     "time": 42520
+    },
+    {
+     "attr": 32,
+     "date": 11664,
+     "name": "BUNSDUMP.BIN",
+     "sha256": "bf605892a9155328f1a4cc444469410248871c70296b66f5b9a75ba923916c0b",
+     "size": 400,
+     "time": 42520
+    },
+    {
+     "attr": 0,
+     "date": 11664,
+     "name": "NAME.ASC",
+     "sha256": "a210846388cb222bb8b396ccab4f80611e2f040691a744f1824e8b6a1bf1de4c",
+     "size": 2554,
+     "time": 44753
+    },
+    {
+     "attr": 0,
+     "date": 11664,
+     "name": "BUNSDUMP.ASC",
+     "sha256": "cd3524176a735dc11132bdbe811ecf65353126fcba2e022b596d997604792bf2",
+     "size": 2701,
+     "time": 45341
+    },
+    {
+     "attr": 0,
+     "date": 11665,
+     "name": "MSXBUNSE.ROM",
+     "sha256": "1e4c56ae7fb816e112ceb0d7522cd51dea5e6c3a1f63532d201afd9a1cd8316d",
+     "size": 32768,
+     "time": 41275
+    },
+    {
+     "attr": 0,
+     "date": 11665,
+     "name": "MSXBUDIC.ROM",
+     "sha256": "effe55739e99b3ecb904c9de8c14ef112b41f19f7a5d3f8f1add5d06bfc49398",
+     "size": 131072,
+     "time": 41281
+    },
+    {
+     "attr": 0,
+     "date": 11897,
+     "name": "LINES.BAS",
+     "sha256": "fd381e04d312935e919aab31d9350ee798fe0c6d19cd05b776b1db64e26d26c7",
+     "size": 118,
+     "time": 46963
+    },
+    {
+     "attr": 0,
+     "date": 11897,
+     "name": "L.BAS",
+     "sha256": "c66891a15d4215316fe183fbac088c342e312ca64c036962e915d51f24e77f9b",
+     "size": 130,
+     "time": 48404
+    },
+    {
+     "attr": 0,
+     "date": 11914,
+     "name": "SPRITES1.BAS",
+     "sha256": "5264a02bb8092c8941f58afe6efcbdb70ab2ac33aa200c2a1dd95016c8ddfd56",
+     "size": 141,
+     "time": 38454
+    },
+    {
+     "attr": 0,
+     "date": 11914,
+     "name": "SPRITES2.BAS",
+     "sha256": "42ab2a67c73345258cd52d17c44af6865c6d06b429db72526576b8a716f3e0f3",
+     "size": 156,
+     "time": 38546
+    },
+    {
+     "attr": 32,
+     "date": 11916,
+     "name": "SCROLL.BAS",
+     "sha256": "84494a482b3f2cec5837b64f2ede731d95b953e848c3f118c843a419fde9c089",
+     "size": 146,
+     "time": 29244
+    },
+    {
+     "attr": 32,
+     "date": 11917,
+     "name": "SDR.COM",
+     "sha256": "880e8464766f184d810491bef745b223cb1b67dfe3a8071292b79570379aa472",
+     "size": 630,
+     "time": 44008
+    },
+    {
+     "attr": 0,
+     "date": 11918,
+     "name": "SDR.TXT",
+     "sha256": "a973ac7bcfbd3f65c16e47ac80fd09c204bb6f721b530b4c84a01f794032f654",
+     "size": 3000,
+     "time": 42807
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT1.ASM",
+     "sha256": "a122aad2f030027559934d26baa91cdbf29ca6d4d113048e8cded6bb00485449",
+     "size": 6476,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 10000,
+     "name": "SCORES.HIG",
+     "sha256": "e1b0ba5f486f5fdf6173f6ab681a1db5bd85814c6404952955a4dc8cfd241440",
+     "size": 540,
+     "time": 27803
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT1.COM",
+     "sha256": "7e19bd64d95895c48eb6833f0b3f3d219a63ba84314f8b3cd2413552f8d3c136",
+     "size": 674,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT2.ASM",
+     "sha256": "dcf0f558a15458b5d0ca3ea08221124543fdabcb4df5486db31fc9cf03761bde",
+     "size": 7012,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT2.COM",
+     "sha256": "a9f3d72ff6ffd508d157e93d1289ac020c459a22a7154cf642b4edd3fcf60fa0",
+     "size": 700,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT3.ASM",
+     "sha256": "384a5e416cc7b2f8f9428a76f5e608c2d932f1d06ccdad3f1cd903a416b962c8",
+     "size": 6751,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT3.COM",
+     "sha256": "f07b3ceb170dcaf05aea43d559b544ff356c3b5fc54d9a91c33aaf44df1f3b2c",
+     "size": 696,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT4.ASM",
+     "sha256": "278163e7a708f75223c2b590c250adb6fcaf61130a17dc584291e1df1dee56b5",
+     "size": 7379,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 11927,
+     "name": "SPLIT4.COM",
+     "sha256": "7fe7605b1cd6c412b1272487ea183beffb0b29e3f4e083f0e4665e1a3cc136d6",
+     "size": 707,
+     "time": 37109
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "FCBT.COM",
+     "sha256": "96ddfc9c1d7aad118fbc857ada92f6f3cb732b1a389eb30ea88ee3f432e181b6",
+     "size": 1095,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "BIG.ATR",
+     "sha256": "b608bb56a8501391894c5f6baec33d10025bb6986c39efd8e8aee9423fac5d5b",
+     "size": 4096,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T1.ATR",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    },
+    {
+     "attr": 0,
+     "date": 0,
+     "name": "NEW.ATR",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 10000,
+     "name": "README.TXT",
+     "sha256": "706cb8f52e1933103a977bb8748ac6a59bc3fe0733de74de10c0ee0bfb9c7cd6",
+     "size": 687,
+     "time": 28715
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "TEST.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44871
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "MOD.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44875
+    },
+    {
+     "attr": 0,
+     "date": 11321,
+     "name": "MUS.BAS",
+     "sha256": "2067fa6ed0c8c362ca906d68468a565fa198b6a5001e6e2d8cb68e475b1aad02",
+     "size": 1793,
+     "time": 44874
+    },
+    {
+     "attr": 0,
+     "date": 11382,
+     "name": "SCR0.BAS",
+     "sha256": "6998a86884286cea1a5ac1d9bdc9441490d3a6b243928511d5e25f104e147c87",
+     "size": 51,
+     "time": 470
+    },
+    {
+     "attr": 0,
+     "date": 11385,
+     "name": "RYTHM.BAS",
+     "sha256": "545bacec5a3915e391bb6793108f79d60292f301a2a3a19d4157c259fe5803e5",
+     "size": 1799,
+     "time": 36975
+    },
+    {
+     "attr": 0,
+     "date": 11403,
+     "name": "SIMPLE.BAS",
+     "sha256": "17dbc0f2e76cfc17b14ca92292a2540a53d9c76c44b2678cb60729bea1b2146f",
+     "size": 104,
+     "time": 33339
+    }
+   ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "FCBT.COM",
+     "size": 1095
+    },
+    {
+     "name": "BIG.ATR",
+     "size": 4096
+    },
+    {
+     "name": "T1.ATR",
+     "size": 8
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
+   "diskb": [],
+   "machine": "Philips_NMS_8255",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>."
+     ],
+     "step": "T:FCBT C",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "D:ro",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL ."
+     ],
+     "step": "K:DEL BIG.ATR\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
+     ],
+     "step": "U:Ignore?",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
+     ],
+     "step": "K:A",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>."
+     ],
+     "step": "D:main",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>."
+     ],
+     "step": "T:COPY T1.ATR NEW.ATR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  COMMAND version 1.08",
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>."
+     ],
+     "step": "T:FCBT F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>."
+     ],
+     "step": "T:FCBT C",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>DIR *.ATR",
+      "  BIG      ATR    4096",
+      "  T1       ATR       8",
+      "  NEW      ATR       8",
+      "         3 files   367616 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR *.ATR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  F:01 72",
+      "  A>DEL BIG.ATR",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>FCBT F",
+      "  F:01 72",
+      "  A>COPY T1.ATR NEW.ATR",
+      "         1 file copied",
+      "  A>FCBT F",
+      "  F:01 71",
+      "  A>FCBT C",
+      "  C:01 20 D7 AC",
+      "  A>DIR *.ATR",
+      "  BIG      ATR    4096",
+      "  T1       ATR       8",
+      "  NEW      ATR       8",
+      "         3 files   367616 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR *.ATR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}FCBT C{0D}{0A}{1B}y5{0D}C:01 20 D7 AC {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 72 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "DEL ",
+    "BIG.ATR{0D}{0A}{1B}x5{0D}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 72 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
+    "COPY T1.ATR NEW.ATR{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5{0D}F:01 71 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FCBT C{0D}{0A}{1B}y5{0D}C:01 20 D7 AC {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR *.ATR{0D}{0A}{1B}x5{0D}BIG      ATR    4096{0D}{0A}T1       ATR       8{0D}{0A}NEW      ATR       8{0D}{0A}       3 files   367616 bytes free{0D}{0A}A>{BUFIN}",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:FCBT.COM=11C7040E1ACD05003A8200213101BE2328072323343520F6C95E2356EBFE4F280FFE53280BE55FCD87031E3ACD8703E1E94F5301538F0146EA01424702577102529B0244C6024D4C024B510258D70243ED020021A0037EB7C8E5CD6403E1E5AFCD7B01E1E53E80CD7B01E1E53E81CD7B01CD9703E1110B001918DBCD48030E0FCD5E03F5CD7903F1B7C00E10C35E03AFCD95013E8032A00421CD03CD4803AF32A1040E11CD5E033C282D21A104343AA004B7281C21C804060BCD6D031E2FCD87033AD304CD79033AD404CD7903CD97030E12CD5E0318D01E53CD87031E3ACD87033AA104CD7903C397031E000E1BCD0500221A04210000093D20FC221E04210404CD1A02210F04CD1A022A1A04E57CCD7903E17DCD7903C397033E80CD48030E11CD5E033CC82AE404ED4B1E040B0903CB38CB1978B12806CB3CCB1D18F2ED4B1A0409221A04C921D803180821A003180321F903AFCD48030E16CD5E03F5CD7903F1B7C297030E10CD5E03CD7903C3970321B603AFCD48030E0FCD5E03CD79031120040E1ACD05000E15CD5E03CD79030E10CD5E03CD7903C3970321A00311E303CDB00221B60311EE03CDB002C39703D5AFCD4803E111B304010B00EDB00E17CD5E03C3790321A003AFCDE20221EE03AFCDE202C3970321A0033E80CDE202C39703CD48030E13CD5E03C3790321D803AFCD48030E0FCD5E03B7C24203210000221C0432A1040E14CD5E03B7201A21A104342A1C0411C70406801A856F3001241310F7221C0418DEF50E10CD5E03F1CD79033AA104CD79032A1C04E57CCD7903E17DCD7903C3970332A20411A304010B00EDB021AE04061936002310FBC911A204C305000603CD6D031E3A181A5EE5C5CD8703C1E12310F5C9F50F0F0F0FCD8C03F1CD8C031E200E02C30500E60FC69027CE40275F18F01E0DCD87031E0A18E748494420202020204154525359532020202020415452524F2020202020204154525431202020202020415452003F3F3F3F3F3F3F3F415452424947202020202041545248582020202020204154525258202020202020415452524F3220202020204154524D5358444F532020535953434F4D4D414E4420434F4D00000000000057575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757575757570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "F:BIG.ATR=4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E4F505152535455565758595A4142434445464748494A4B4C4D4E",
+  "F:T1.ATR=\"HELLO\\r\\n\\x1a\"",
+  "T:FCBT C",
+  "T:FCBT F",
+  "D:ro",
+  "K:DEL BIG.ATR\\r",
+  "U:Ignore?",
+  "K:A",
+  "P:",
+  "T:FCBT F",
+  "D:main",
+  "T:COPY T1.ATR NEW.ATR",
+  "T:FCBT F",
+  "T:FCBT C",
+  "T:DIR *.ATR"
+ ]
+}

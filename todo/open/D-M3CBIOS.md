@@ -119,6 +119,11 @@
       write-protected disk returns to A> as the references; ours agrees with Microsoft's on all 24 scripts there
       ([zb_da6527ab2_20261218.out](../../scratchpad/zb_da6527ab2_20261218.out)). Left for 0.5: D-FMTKEYS,
       D-BUFINTEMPLATE, CONST's B / H.
+      ➕ 2026-12-18, **cmd_wpdel** (new: DEL refused on a write-protected disk, then a write; zerobas's suggested test,
+      [cmd_wpdel_20261218.out](../../scratchpad/cmd_wpdel_20261218.out)): ours agrees on the four references; on C-BIOS
+      0.34 its prompt after the Abort comes a moment later than Microsoft's (one stream difference), so not in CI yet.
+      Microsoft's pair on C-BIOS 0.34 and zerobas 3b1140630 writes the next file over the DEL'd one (D-WPDEL before
+      its fix); on da6527ab2 it agrees with the references.
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.

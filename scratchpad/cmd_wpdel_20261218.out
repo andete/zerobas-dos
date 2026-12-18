@@ -1,0 +1,899 @@
+Result: cmd_wpdel (new, 2026-12-18; zerobas's D-WPDEL note; Joost: "Write the test"): DEL of BIG.ATR (4096 bytes, 4 clusters) on a write-protected disk, answered Abort; the session's disk back in (the protection off), COPY T1.ATR NEW.ATR, and BIG.ATR read back by our FCBT.COM (fcbt.asm: C, records and byte sum; F, free clusters). On the four references BIG.ATR comes back whole (32 records, sum D7AC) and NEW.ATR takes one new cluster; the CF-3300 and the NMS 8250 / 8255 count no cluster freed after the Abort, the VG-8020 + HBD-F1 counts BIG.ATR's 4 as free until the disk comes out (its FAT read again then) -- recorded, verified. Ours agrees as M1, M2 and both on the four references. On C-BIOS 0.34 ours shows the same, its prompt after the Abort a moment later than Microsoft's (one stream difference, every run): not in CI yet. Microsoft's pair on zerobas's ROM: C-BIOS 0.34 and 3b1140630 free the chain at the refused DEL and keep it free across the disk change, so NEW.ATR is written over BIG.ATR: 8 records, sum 3531 -- the damage zerobas's note foresaw; 2803f6fb2 asks the extra question; da6527ab2 agrees with the references but for the free counts' absolute values (the boot disk).
+
+#### bash probes/dos/runs/wpdel.sh     (Microsoft's pair on the four references: the step screens)
+===== CF
+-- step 0: 'T:FCBT C'  (t=24.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>.
+-- step 1: 'T:FCBT F'  (t=29.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 2: 'D:ro'  (t=29.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 3: 'K:DEL BIG.ATR\\r'  (t=29.9 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL .
+-- step 4: 'U:Ignore?'  (t=31.4 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'K:A'  (t=31.7 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 6: 'P:'  (t=32.4 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 7: 'T:FCBT F'  (t=36.4 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 8: 'D:main'  (t=36.7 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 9: 'T:COPY T1.ATR NEW.ATR'  (t=45.7 s)
+   |  COMMAND version 1.08
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>.
+-- step 10: 'T:FCBT F'  (t=49.7 s)
+   |  Current date is Sun 84-01-01
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>.
+-- step 11: 'T:FCBT C'  (t=56.0 s)
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>.
+-- step 12: 'T:DIR *.ATR'  (t=59.2 s)
+   |  A>DEL BIG.ATR
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>DIR *.ATR
+   |  BIG      ATR    4096
+   |  T1       ATR       8
+   |  NEW      ATR       8
+   |         3 files
+   |    367616 bytes free
+   |  A>.
+-- step 12: 'T:DIR *.ATR'  (t=60.0 s)
+   |  A>DEL BIG.ATR
+   |  Write protect error writing d
+   |  rive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>DIR *.ATR
+   |  BIG      ATR    4096
+   |  T1       ATR       8
+   |  NEW      ATR       8
+   |         3 files
+   |    367616 bytes free
+   |  A>.
+===== HB
+-- step 0: 'T:FCBT C'  (t=23.3 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>.
+-- step 1: 'T:FCBT F'  (t=26.5 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 2: 'D:ro'  (t=26.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 3: 'K:DEL BIG.ATR\\r'  (t=27.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL .
+-- step 4: 'U:Ignore?'  (t=28.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'K:A'  (t=28.9 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 6: 'P:'  (t=29.7 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 7: 'T:FCBT F'  (t=32.7 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 76
+   |  A>.
+-- step 8: 'D:main'  (t=33.0 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 76
+   |  A>.
+-- step 9: 'T:COPY T1.ATR NEW.ATR'  (t=39.0 s)
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 76
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>.
+-- step 10: 'T:FCBT F'  (t=42.2 s)
+   |  Current date is Sun  1-01-1984
+   |  Enter new date:
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 76
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>.
+-- step 11: 'T:FCBT C'  (t=47.2 s)
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 76
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>.
+-- step 12: 'T:DIR *.ATR'  (t=50.0 s)
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 76
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>DIR *.ATR
+   |  BIG      ATR    4096
+   |  T1       ATR       8
+   |  NEW      ATR       8
+   |         3 files   367616 bytes free
+   |  A>.
+-- step 12: 'T:DIR *.ATR'  (t=50.7 s)
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 76
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>DIR *.ATR
+   |  BIG      ATR    4096
+   |  T1       ATR       8
+   |  NEW      ATR       8
+   |         3 files   367616 bytes free
+   |  A>.
+===== M2
+-- step 0: 'T:FCBT C'  (t=23.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>.
+-- step 1: 'T:FCBT F'  (t=27.5 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 2: 'D:ro'  (t=27.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 3: 'K:DEL BIG.ATR\\r'  (t=28.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL .
+-- step 4: 'U:Ignore?'  (t=29.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'K:A'  (t=29.9 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 6: 'P:'  (t=30.7 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 7: 'T:FCBT F'  (t=34.2 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 8: 'D:main'  (t=34.5 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 9: 'T:COPY T1.ATR NEW.ATR'  (t=40.7 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>.
+-- step 10: 'T:FCBT F'  (t=44.2 s)
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>.
+-- step 11: 'T:FCBT C'  (t=50.0 s)
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>.
+-- step 12: 'T:DIR *.ATR'  (t=53.2 s)
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>DIR *.ATR
+   |  BIG      ATR    4096
+   |  T1       ATR       8
+   |  NEW      ATR       8
+   |         3 files   367616 bytes free
+   |  A>.
+-- step 12: 'T:DIR *.ATR'  (t=54.0 s)
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>DIR *.ATR
+   |  BIG      ATR    4096
+   |  T1       ATR       8
+   |  NEW      ATR       8
+   |         3 files   367616 bytes free
+   |  A>.
+===== M5
+-- step 0: 'T:FCBT C'  (t=23.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>.
+-- step 1: 'T:FCBT F'  (t=27.5 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 2: 'D:ro'  (t=27.8 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 3: 'K:DEL BIG.ATR\\r'  (t=28.1 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL .
+-- step 4: 'U:Ignore?'  (t=29.6 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? .
+-- step 5: 'K:A'  (t=29.9 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 6: 'P:'  (t=30.7 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>.
+-- step 7: 'T:FCBT F'  (t=34.2 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 8: 'D:main'  (t=34.5 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>.
+-- step 9: 'T:COPY T1.ATR NEW.ATR'  (t=40.7 s)
+   |  MSX-DOS version 1.03
+   |  Copyright 1984 by Microsoft
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>.
+-- step 10: 'T:FCBT F'  (t=44.2 s)
+   |  COMMAND version 1.08
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>.
+-- step 11: 'T:FCBT C'  (t=50.0 s)
+   |  A>
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>FCBT F
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>.
+-- step 12: 'T:DIR *.ATR'  (t=53.2 s)
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>DIR *.ATR
+   |  BIG      ATR    4096
+   |  T1       ATR       8
+   |  NEW      ATR       8
+   |         3 files   367616 bytes free
+   |  A>.
+-- step 12: 'T:DIR *.ATR'  (t=54.0 s)
+   |  F:01 72
+   |  A>DEL BIG.ATR
+   |  Write protect error writing drive A
+   |  Abort, Retry, Ignore? A
+   |  A>FCBT F
+   |  F:01 72
+   |  A>COPY T1.ATR NEW.ATR
+   |         1 file copied
+   |  A>FCBT F
+   |  F:01 71
+   |  A>FCBT C
+   |  C:01 20 D7 AC
+   |  A>DIR *.ATR
+   |  BIG      ATR    4096
+   |  T1       ATR       8
+   |  NEW      ATR       8
+   |         3 files   367616 bytes free
+   |  A>.
+
+#### recorded.sh record / verify cmd_wpdel
+cmd_wpdel (8 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+#### SUBJECT_FILES="MSXDOS.SYS" subject.sh cmd_wpdel cmd_attrs
+######## cmd_wpdel
+#### SUBJECT_FILES="COMMAND.COM" subject.sh cmd_wpdel cmd_attrs
+######## cmd_wpdel
+#### SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" subject.sh cmd_wpdel cmd_attrs
+######## cmd_wpdel
+#### SUBJECT_CB=1 subject.sh cmd_wpdel cmd_attrs
+######## cmd_wpdel
+
+#### SUBJECT_FILES="MSXDOS.SYS" subject.sh cmd_wpdel cmd_attrs
+######## cmd_wpdel
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_attrs
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+#### SUBJECT_FILES="COMMAND.COM" subject.sh cmd_wpdel cmd_attrs
+######## cmd_wpdel
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+######## cmd_attrs
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+#### SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" subject.sh cmd_wpdel cmd_attrs
+######## cmd_wpdel
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_attrs
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+#### SUBJECT_CB=1 subject.sh cmd_wpdel cmd_attrs
+######## cmd_wpdel
+CB: 1 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording
+   stream      step 5 'K:A': line 4: reference 'A>' / subject '{0D}{0A}A>'
+######## cmd_attrs
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+#### ZB_REV=3b1140630 m3_zbfix.sh cmd_wpdel
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+#### cb_vs_ref.py --cb <Microsoft's answer on ZBDOS_3b1140630> cmd_wpdel
+######## cmd_wpdel: closest CF: 5 difference(s)
+   step 1 'T:FCBT F': reference ('own-program-output', 'F:01 72') / C-BIOS ('own-program-output', 'F:02 C2')
+   step 7 'T:FCBT F': reference ('own-program-output', 'F:01 72') / C-BIOS ('own-program-output', 'F:02 C6')
+   step 10 'T:FCBT F': reference ('own-program-output', 'F:01 71') / C-BIOS ('own-program-output', 'F:02 C5')
+   step 11 'T:FCBT C': reference ('own-program-output', 'C:01 20 D7 AC') / C-BIOS ('own-program-output', 'C:01 08 35 31')
+   disk BIG.ATR: reference (4096, 32, 'b608bb56a850') / C-BIOS (4096, 32, '7832fafa6a35')
+   Microsoft's on 3b1140630: C before C:01 20 D7 AC, F F:02 C2 -> after DEL's Abort F:02 C6 -> after COPY F:02 C5, C after C:01 08 35 31
+#### ZB_REV=2803f6fb2 m3_zbfix.sh cmd_wpdel
+CB: 1 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording
+   stream      step 9 'T:COPY T1.ATR NEW.ATR': line 0: reference 'TR NEW.ATR{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>' / subject 'R NEW.ATR{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>'
+#### cb_vs_ref.py --cb <Microsoft's answer on ZBDOS_2803f6fb2> cmd_wpdel
+######## cmd_wpdel: closest CF: 6 difference(s)
+   step 1 'T:FCBT F': reference ('own-program-output', 'F:01 72') / C-BIOS ('own-program-output', 'F:02 C2')
+   step 6 'P:': reference ('PROMPT', 'A') / C-BIOS ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing')))
+   step 7 'T:FCBT F': reference ('own-program-output', 'F:01 72') / C-BIOS ('DISK_ERROR_ASK', ())
+   step 9 'T:COPY T1.ATR NEW.ATR': reference ('FILES_COPIED', (('n', '1'),)) / C-BIOS ('DISK_ERROR_ASK', ())
+   step 10 'T:FCBT F': reference ('own-program-output', 'F:01 71') / C-BIOS ('own-program-output', 'F:02 C2')
+   disk NEW.ATR: reference (8, 0, '764018edee99') / C-BIOS None
+   Microsoft's on 2803f6fb2: C before C:01 20 D7 AC, F F:02 C2 -> after DEL's Abort F:02 C2 -> after COPY F:02 C2, C after C:01 20 D7 AC
+#### ZB_REV=da6527ab2 m3_zbfix.sh cmd_wpdel
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+#### cb_vs_ref.py --cb <Microsoft's answer on ZBDOS_da6527ab2> cmd_wpdel
+######## cmd_wpdel: closest CF: 3 difference(s)
+   step 1 'T:FCBT F': reference ('own-program-output', 'F:01 72') / C-BIOS ('own-program-output', 'F:02 C2')
+   step 7 'T:FCBT F': reference ('own-program-output', 'F:01 72') / C-BIOS ('own-program-output', 'F:02 C2')
+   step 10 'T:FCBT F': reference ('own-program-output', 'F:01 71') / C-BIOS ('own-program-output', 'F:02 C1')
+   Microsoft's on da6527ab2: C before C:01 20 D7 AC, F F:02 C2 -> after DEL's Abort F:02 C2 -> after COPY F:02 C1, C after C:01 20 D7 AC
+   C-BIOS 0.34 (tests/recorded_cb): C before C:01 20 D7 AC, F F:02 C2 -> after DEL's Abort F:02 C6 -> after COPY F:02 C5, C after C:01 08 35 31
