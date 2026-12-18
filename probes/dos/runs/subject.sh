@@ -48,6 +48,7 @@ rc=0
 for s in "$@"; do
   machines=${SUBJECT_MACHINES:-CF HB M2 M5}; base=""; rec=tests/recorded
   if [ "$s" = cmd_twodrive ]; then machines=M5; fi
+  if [ "$s" = cmd_copyab ] && [ -z "${SUBJECT_CB:-}" ]; then machines="CF HB M2"; fi
   if [ -n "${SUBJECT_CB:-}" ]; then machines=CB; base="--base cb"; rec=tests/recorded_cb; fi
   rm -f $T/$s.json
   python3 -u probes/dos/session_probe.py $machines $base --subject $T/files --script probes/dos/runs/$s.txt \

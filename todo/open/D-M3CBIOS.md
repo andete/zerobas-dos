@@ -80,3 +80,11 @@
       out-of-range key -- `9` is not echoed and the next key is the choice, where the references end with "Bad
       parameter" -- on C-BIOS 0.34 and c51fbd5e6, under Microsoft's pair as under ours; cmd_format2's C-BIOS answer
       holds it (its later steps land in that format). Reported to zerobas's inbox.
+      ➕ 2026-12-18, zerobas 227888223: CONIN (and 08h) break on Ctrl-C; cmd_batch and cmd_open_files agree there
+      ([m3_conin_20261218.out](../../scratchpad/m3_conin_20261218.out)). Still theirs (D-CTLCBREAKV): the break
+      warm-boots instead of going through BREAKV, so a batch is not asked about and goes on.
+      ➕ 2026-12-18, cmd_copyab (new, zerobas's ask: COPY across A: / B: on one drive, two diskettes;
+      [cross_copy_20261218.out](../../scratchpad/cross_copy_20261218.out)): on 0.34 Microsoft's pair reads the copy
+      back's source from the wrong diskette (zerobas's fault, fixed in 9757c52bc); ours copies it right there, so M3
+      differs on 0.34 and the script is not in CI's list. Both agree on 9757c52bc and 227888223. When C-BIOS takes the
+      fix: record cmd_copyab, cmd_batch, cmd_open_files and cmd_format2 again on it, and add cmd_copyab to CI.

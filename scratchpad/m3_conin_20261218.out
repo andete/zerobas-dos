@@ -13,3 +13,10 @@ CB: AGREE; accepted 1 x own wording
 6 K:Y  ['  A>', '  A>Y.']
 7 P: timeout ['  A>', '  A>Y.']
 8 K:P3\r  ['  A>', '  A>YP3']
+
+#### 2026-12-18, zerobas 227888223 (CONIN's Ctrl-C a break): ZB_REV=227888223 m3_zbfix.sh cmd_batch cmd_open_files -- Ctrl-C at PAUSE gives ^C now; no Terminate batch file question yet (zerobas's D-CTLCBREAKV: its break warm-boots, COMMAND.COM goes on with the batch)
+zerobas 227888223: machine ZBDOS_227888223
+######## cmd_batch
+CB: AGREE; accepted 1 x own wording
+######## cmd_open_files
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording

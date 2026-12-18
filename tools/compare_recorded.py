@@ -504,7 +504,7 @@ def compare(ref, sub, machine, wording=None, accepted=None):
             k = next((j for j in range(min(len(a), len(b))) if not same_item(a[j], b[j], deltas)), min(len(a), len(b)))
             diffs.append(("information", f"step {i} {st!r}",
                           f"reference {a[k] if k < len(a) else '(nothing)'} / subject {b[k] if k < len(b) else '(nothing)'}"))
-    for label, key in (("drive A's disk", "disk"), ("drive B's disk", "diskb")):
+    for label, key in (("drive A's disk", "disk"), ("drive B's disk (one drive: the second diskette)", "diskb")):
         if key not in ref and key not in sub:
             continue
         ra, sa = disk_view(ref.get(key, [])), disk_view(sub.get(key, []))

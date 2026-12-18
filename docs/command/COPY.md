@@ -125,9 +125,28 @@ program can rely on. Measuring further would mean inferring Microsoft's bytes, s
 zerobas-dos: our COPY does not reproduce that `Write error`; the comparator accepts it as a known difference, counted
 by its reason ([copy_accept_20261217.out](../../scratchpad/copy_accept_20261217.out)).
 
+## Across A: and B: on one drive
+
+On a one-drive machine A: and B: are two diskettes in the same drive. Each time COPY touches the drive other than
+the diskette in it, the disk ROM asks `Insert diskette for drive X:` / `and strike a key when ready`. The questions
+follow from the buffer passes above: each pass reads the source, then writes the target, and a second pass opens
+both again. Measured on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250, alike
+`[M [cmd_copyab.json](../../tests/recorded/cmd_copyab.json)]`:
+
+| Copy (diskette in the drive before it) | Questions, in order | |
+|---|---|---|
+| `COPY SMALL.TXT B:`, 25 bytes (A's) | B | one pass: read A, write B |
+| `COPY BIG.TXT B:`, 27 KB (B's) | A, B | one pass |
+| `COPY HUGE.TXT B:HUGEB.TXT`, 67 KB (B's) | A, B, A, B | two passes: the buffer holds 49,618 bytes |
+| `COPY B:HUGEB.TXT A:HUGE2.TXT`, 67 KB (B's) | A, B, A | the first read needs no question |
+
+Every copy's bytes equal its source's, on both diskettes. zerobas's disk ROM before 9757c52bc read a source on the
+other diskette from the one in the drive: C-BIOS 0.34 asks A once for the last copy and never B
+([cross_copy_20261218.out](../../scratchpad/cross_copy_20261218.out)).
+
 ## Open
 
-- Copying to `B:` on a one-drive machine (the swap prompts), a full disk `[A]`.
+- A full disk `[A]`.
 - Text-mode details at the buffer's edge: a Ctrl-Z added when the buffer is exactly full; `/A` with an empty file `[A]`.
 - Whether `/A` or `/B` after a name covers only that file or the names after it too: the runs put a switch after the
   last source or on the target only `[A]`.

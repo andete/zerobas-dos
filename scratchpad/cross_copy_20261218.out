@@ -1,0 +1,52 @@
+Result: cmd_copyab (new, zerobas's ask of 2026-12-18): COMMAND.COM's COPY across A: and B: on a one-drive machine with two diskettes -- the session's and an empty one of ours, each inserted at its own question; 25 B, 27 KB and 67 KB (two buffer passes) to B:, the 67 KB one back from a name only B: holds. The references (CF-3300, VG-8020 + HBD-F1, NMS 8250) ask alike: B / A B / A B A B / A B A, and every copy's bytes equal its source's on both diskettes. Ours agrees on all three in M1, M2 and both ours. On zerobas 9757c52bc and 227888223 Microsoft's pair gives the references' questions and files, and ours agrees. On C-BIOS 0.34 (zerobas's ROM before the fix) Microsoft's pair asks A once for the copy back and never B, and writes no HUGE2.TXT (the recorded C-BIOS answer); both ours ask B and A there and copy it right, so M3 differs on 0.34 -- not in CI's list; to record again when C-BIOS takes zerobas's fix. The first try had the copy back from HUGE.TXT, a name the A: diskette holds with the same bytes: the wrong diskette's file went unseen, so the source was renamed on B:. Disk BASIC's COPY (zerobas's other half of the ask) is not run: C-BIOS has no BASIC, and on the references the ROM's COPY involves no file of ours.
+
+#### record, verify, record_cb, verify_cb, M1, M2, both, M3, then m3_zbfix.sh on 9757c52bc and 227888223
+## record
+cmd_copyab (4 s, rc 0): recorded into tests/recorded/cmd_copyab.json;recorded into tests/recorded/cmd_copyab.json;recorded into tests/recorded/cmd_copyab.json;
+## verify
+cmd_copyab (4 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;
+## record_cb
+cmd_copyab (5 s, rc 0): recorded into tests/recorded_cb/cmd_copyab.json;
+## verify_cb
+cmd_copyab (2 s, rc 0): verify CB: AGREE;
+## M1
+######## cmd_copyab
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+## M2
+######## cmd_copyab
+CF: AGREE
+HB: AGREE
+M2: AGREE
+## both ours on the three
+######## cmd_copyab
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+## M3 CB
+######## cmd_copyab
+CB: 7 difference(s); accepted 1 x own wording
+   information step 31 'U:drive B:\\nand strike a key when ready': reference ('FILES_COPIED', (('n', '1'),)) / subject ('SWAP_DISK', (('drive', 'B'),))
+   information step 34 'U:drive A:\\nand strike a key when ready': reference (nothing) / subject ('SWAP_DISK', (('drive', 'A'),))
+   information step 37 'P:': reference (nothing) / subject ('FILES_COPIED', (('n', '1'),))
+   effect      drive A's disk: HUGE2.TXT: reference None / subject (67201, 0, 0, 0, '2307e954eb8971c7560f206283f4feffe8dd6c67a7d908f0eafd7232d285c853')
+   calls       step 31 'U:drive B:\\nand strike a key when ready': after out 1A 11 0F: reference out 0E:FF out 19 out / subject 1A 27 16 1A 26 10
+   stream      step 31 'U:drive B:\\nand strike a key when ready': line 4: reference '       1 file copied{0D}{0A}A>' / subject '{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key...'
+   stream      step 38 'P:': line 0: reference 'xx' / subject ''
+## zerobas 9757c52bc
+zerobas 9757c52bc: machine ZBDOS_9757c52bc
+######## cmd_copyab
+CB: AGREE; accepted 1 x own wording
+## zerobas 227888223
+zerobas 227888223: machine ZBDOS_227888223
+######## cmd_copyab
+CB: AGREE; accepted 1 x own wording
+
+#### the CF-3300's answer against Microsoft's pair on ZBDOS_227888223: timeouts, both diskettes
+CF timeouts []
+CF disk (ours) [('BIG.TXT', 27001, '9ba6050e'), ('HUGE.TXT', 67201, '2307e954'), ('HUGE2.TXT', 67201, '2307e954'), ('SMALL.TXT', 25, '71affbeb')]
+CF diskb [('BIG.TXT', 27001, '9ba6050e'), ('HUGEB.TXT', 67201, '2307e954'), ('SMALL.TXT', 25, '71affbeb')]
+ZB 227888223 timeouts []
+ZB 227888223 disk (ours) [('BIG.TXT', 27001, '9ba6050e'), ('HUGE.TXT', 67201, '2307e954'), ('HUGE2.TXT', 67201, '2307e954'), ('SMALL.TXT', 25, '71affbeb')]
+ZB 227888223 diskb [('BIG.TXT', 27001, '9ba6050e'), ('HUGEB.TXT', 67201, '2307e954'), ('SMALL.TXT', 25, '71affbeb')]

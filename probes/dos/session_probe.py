@@ -13,7 +13,9 @@ A script is a list of steps, one per argument after --steps (or a file with one 
   E:          wait for the end of a batch file: the prompt with a bare one ("A>") right above it (COMMAND prints
               A> before reading each batch line, and again once it finds the file's end; between two lines a disk
               read follows a single A>, so P: can return while the batch still runs -- cmd_batch, 2026-12-18)
-  U:text      wait until the screen's last text line ends with `text` (a program's own marker), 60 s at most; a
+  U:text      wait until the screen's last text line ends with `text` (a program's own marker), 60 s at most; with
+              a \n in it, the last two lines (cmd_copyab: "drive A:\nand strike a key when ready", the drive letter
+              telling a new swap question from the one still on screen); a
               screen at another width than the last picture's must be read twice the same
   B:eject / B:main / B:dos / B:blank   drive B on a two-drive machine (TWO_DRIVES): eject it, insert the session's
               drive-B disk (an empty formatted 720 KB image of ours plus FB: files) again, a copy of the DOS disk, or an
@@ -63,6 +65,8 @@ ZB_CHPUT=1   (environment) also every character printed through the BIOS's CHPUT
               break, e.g. out of a wait for a printer, which a typed Ctrl-C does not reach
   D:med=BB:FFFFFF  insert an empty 720 KB disk of ours (empty_disk) with the BPB's media byte BB and both FATs
               starting with the bytes FFFFFF (hex) -- a disk the BDOS may refuse (no oracle bytes)
+              On a one-drive machine, a session's one D:med disk is its second diskette: kept across insertions, and
+              recorded afterwards as drive B's disk ("diskb")
   D:file=PATH  insert an image file of ours that a run script built (no oracle bytes)
   D:eject     eject drive A's disk;   D:main  insert the session's disk copy again;   D:fresh  a second, unmodified copy;
               D:blank  an all-zero 720 KB image of ours (to FORMAT); its BPB and directory are printed afterwards
@@ -412,7 +416,7 @@ def build(steps, out, dsk, clock=False, dskb=None):
             acts.append(("keymatrixdown 6 0x02; keymatrixdown 7 0x10; after time 0.2 {keymatrixup 7 0x10; keymatrixup 6 0x02}",
                          "0.6"))
         elif kind == "U":
-            acts.append(("set ::want " + tcl_text(arg), "until"))
+            acts.append(("set ::want " + tcl_text(arg).replace("\\\\n", "\\n"), "until"))
         else:
             raise SystemExit(f"unknown step {st!r}")
     return "\n".join([
@@ -458,13 +462,14 @@ def build(steps, out, dsk, clock=False, dskb=None):
         # the screen's last non-blank text line (the name table's cells as characters), trailing blanks dropped
         "proc lastline {} {",
         "  lassign [cap::screen] w h",
-        "  set t [binary format H* $h]; set last {}",
+        "  set t [binary format H* $h]; set last {}; set prev {}",
         "  for {set r 0} {$r * $w < [string length $t]} {incr r} {",
         "    set row [string range $t [expr {$r*$w}] [expr {$r*$w+$w-1}]]",
         "    regsub -all {[^\\x20-\\x7e]} $row { } row",    # the cursor glyph and graphics count as blank
         "    set row [string trimright $row]",
-        "    if {$row ne {}} { set last [string trim $row] } }",
-        "  return $last }",
+        "    if {$row ne {}} { set prev $last; set last [string trim $row] } }",
+        # the last two lines, joined by a newline: a one-line U: text still matches the last line's end
+        "  if {$prev eq {}} { return $last }; return \"$prev\\n$last\" }",
         "proc stable {} {",
         # a poll while page 3 is off its usual slot (a slot switch in progress: the disk ROM's reads, SSW) reads $FF for
         # the screen's cells and the cursor's -- it is taken again 2 ms later, not counted (cmd_open_files on the
@@ -783,9 +788,14 @@ def main():
             print(f"   {e['name']:12s} {e['size']:6d} date={e['date']:04X} time={e['time']:04X} attr={e['attr']:02X} "
                   f"sha={e['sha256'][:12]}{extra}")
         dcb = None
+        meds = sorted({st for st in steps if st.startswith("D:med=")})
         if two:
             dcb = DC.disk_contents(open(dskb, "rb").read(), own_files=tuple(oursb))
             print("-- drive B's disk after:")
+        elif len(meds) == 1:    # a one-drive session's second diskette (cmd_copyab): recorded as drive B's disk
+            dcb = DC.disk_contents(open(dsk + "." + meds[0][2:].replace("=", "_").replace(":", "_"), "rb").read())
+            print("-- the second diskette (D:med) after:")
+        if dcb is not None:
             for e in dcb["entries"]:
                 extra = f" bytes={e['bytes'][:64]!r}" if "bytes" in e and e["size"] <= 64 else ""
                 print(f"   {e['name']:12s} {e['size']:6d} date={e['date']:04X} time={e['time']:04X} attr={e['attr']:02X} "
