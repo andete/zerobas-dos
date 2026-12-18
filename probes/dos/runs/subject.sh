@@ -56,7 +56,10 @@ for s in "$@"; do
   echo "######## $s"
   python3 tools/compare_recorded.py --wording src/wording.json $rec/$s.json $T/$s.json $machines > $T/$s.cmp 2>&1
   cat $T/$s.cmp
-  grep -qE "difference|[Ee]rror:|Traceback" $T/$s.cmp && rc=1
+  if grep -qE "difference|[Ee]rror:|Traceback" $T/$s.cmp; then
+    rc=1
+    grep -E "openMSX said|NO OUTPUT|Traceback|Error" $T/$s.log | head -3   # why a session ended early (CI has no log)
+  fi
 done
 exit $rc
 
