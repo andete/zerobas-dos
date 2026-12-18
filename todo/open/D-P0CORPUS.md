@@ -84,3 +84,12 @@
       ours, 44h under Microsoft's, on the CF-3300 and the NMS 8250 ([m4_fn6f_20261218.out](../../scratchpad/m4_fn6f_20261218.out),
       [m4_fn6f.sh](../../probes/dos/runs/m4_fn6f.sh)); every register of a function past the table matches. Joost 2026-12-18: leave it documented
       (program-environment.md).
+      ➕ 2026-12-18, **the differing programs again, and MSX2** (after the slot-routine fix; Joost: "Are you
+      considering that some programs will be msx2 only?" -- "add the flag";
+      [m4_resweep_20261218.out](../../scratchpad/m4_resweep_20261218.out)): the sweep's 126 differing programs on the
+      CF-3300 and the NMS 8250: 52 runs agree, 200 differ. Against the latest December state 11 runs now agree (4 of
+      them programs that do not go into COMMAND.COM's part first) and 2 differ (both go into COMMAND.COM's part, whose
+      layout changed). The new MSX2 flag (session_probe ZB_MSX2: the program calls the sub-ROM, sets screen 5 or up,
+      or writes the V9938's own ports; [m4_msx2flag_20261218.out](../../scratchpad/m4_msx2flag_20261218.out) checks it
+      with a program of ours) marks 9 programs, on both machines alike; only 1 of the 24 that differ on the CF-3300
+      alone is among them. MSX2-only programs are not why runs differ on the CF-3300.

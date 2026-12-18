@@ -1,0 +1,15 @@
+Result: session_probe's ZB_MSX2 flag (2026-12-18) sees M2X.COM (ours, m4_msx2.asm) use SCREEN (CHGMOD A=5 by CALSLT), EXB ($FAF8), VER ($002D by RDSLT) and VDP (palette port $9A) on the NMS 8250 and the CF-3300 alike, and says nothing for a bare DIR. A first version said VDP on the NMS 8250 for the BIOS's own palette writes during CHGMOD (sub-ROM code at $0100-$3FFF); the program's PC now has to be on a page that shows the RAM's slot. SUB (EXTROM / SUBROM) is not exercised: it needs a sub-ROM routine to call.
+
+#### bash probes/dos/runs/m4_msx2flag.sh
+######## M2, m2x: steps 5, timeouts 0
+   MSX2 SCREEN
+   MSX2 EXB
+   MSX2 VER
+   MSX2 VDP
+######## M2, none: steps 3, timeouts 0
+######## CF, m2x: steps 5, timeouts 0
+   MSX2 SCREEN
+   MSX2 EXB
+   MSX2 VER
+   MSX2 VDP
+######## CF, none: steps 3, timeouts 0

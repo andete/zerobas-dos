@@ -43,6 +43,11 @@ ZB_ROMENTRY="SLOT:ADDR,..."  (environment) the registers as control arrives at d
               e.g. "3 3:4030,50A9" on the NMS 8250) while page 1 shows that slot: "CL ... ROM 50A9 ..."
 ZB_FIRSTMOVE=1 (environment) where the first program's control first leaves $0100-$BFFF: "CL ... FM <class> <address>"
               (FIRSTMOVE_TCL; corpus_diff's ours-side sessions)
+ZB_MSX2=1    (environment) whether the first program uses what only an MSX2 has (MSX2_TCL; corpus_diff's ours-side
+              sessions): "CL ... MSX2 <kind>", each kind once -- SUB (calls $015C SUBROM / $015F EXTROM itself, or
+              CALSLT / CALLF with IX one of them or IY the sub-ROM's slot), SCREEN (CHGMOD $005F with A >= 5), VDP
+              (writes the V9938's ports $9A / $9B), VER (reads the version byte $002D, directly or by RDSLT), EXB
+              (reads EXBRSA $FAF8). SUB, SCREEN and VDP mean MSX2 is used; VER and EXB only that it is looked for
 ZB_IRQ=FROM:TO (environment) between emulated seconds FROM and TO, the time of every interrupt taken at the $0038
               vector, whatever page 0 shows: "CL IRQ t=..." (gaps: interrupts off; typed keys are held 1/15 s)
 ZB_POLLS=1   (environment) each poll of a T: / P: / S: wait: "CL ... POLL same=N atprompt=0|1 crc=... csr=y,x" (a poll
@@ -300,9 +305,11 @@ def trace_tcl(out):
 FIRSTMOVE_TCL = r"""
 set ::fm_on 0; set ::fm_isr 0; set ::fm_t 0; set ::fm_c ""; set ::fm_iff 0; array set ::fm_w {}
 proc fm_say {cls pc} {
-  clsay [format "FM %s %04X AF=%04X SP=%04X W=%d IFF=%d/%d TOS=%04X" $cls $pc [reg af] [reg sp] [array size ::fm_w] \
-    $::fm_iff [expr {[reg iff] & 1}] [cap::word [reg sp]]]
-  set ::fm_on 0; catch { debug remove_condition $::fm_c } }
+  set ::fm_on 0                         ; # first: a failing line must not leave the follow on (2026-12-18)
+  set tos [cap::word [reg sp]]          ; # "" where capture.tcl reads nothing (a stack outside page 3)
+  clsay [format "FM %s %04X AF=%04X SP=%04X W=%d IFF=%d/%d TOS=%s" $cls $pc [reg af] [reg sp] [array size ::fm_w] \
+    $::fm_iff [expr {[reg iff] & 1}] [expr {$tos eq "" ? "----" : [format %04X $tos]}]]
+  catch { debug remove_condition $::fm_c } }
 proc fm_step {} {
   if {!$::fm_on} { return 0 }
   set pc [reg pc]
@@ -323,6 +330,36 @@ debug set_bp 0x0100 {[get_selected_slot 0] eq [get_selected_slot 3] && [reg sp] 
   if {!$::fm_on && $::fm_c eq ""} { set ::fm_on 1; set ::fm_t [machine_info time]; set ::fm_c [debug set_condition {[fm_step]} {}]
     foreach r [list {0x0000 0x00FF} [list 0xC000 [expr {[cap::word 6] - 1}]]] {
       debug set_watchpoint write_mem $r {$::fm_on && [reg pc] >= 0x0100 && [reg pc] < 0xC000} {set ::fm_w($::wp_last_address) 1} } } }
+"""
+
+
+# ZB_MSX2=1: from a program's entry (as ZB_FIRSTMOVE: $0100, page 0 RAM, SP = $D529 -- our COMMAND.COM's start of a
+# program, so our files only), what the program does that only an MSX2 answers: crossings at published BIOS entries
+# ($000C, $001C, $0030 while page 0 is RAM; $005F, $015C, $015F while it is ROM, called from RAM in pages 1-2), reads
+# of published cells ($002D, $FAF8) and writes to the V9938's own ports, each by the program: its PC (or the return
+# address it pushed) in $0100-$BFFF on a page that shows the RAM's slot -- not the BIOS or sub-ROM working for it. Off
+# again when the program ends ($0000 or BDOS function 0, page 0 RAM). Kinds only, each said once: no address of the
+# program, no value. On an MSX1 $015C / $015F are no entries, so SUB is judged on an MSX2.
+MSX2_TCL = r"""
+set ::m2_on 0; array set ::m2_seen {}
+proc m2_say {k} { if {$::m2_on && ![info exists ::m2_seen($k)]} { set ::m2_seen($k) 1; clsay "MSX2 $k" } }
+proc m2_prog {a} { expr {$a ne "" && $a >= 0x0100 && $a < 0xC000 && [get_selected_slot [expr {$a >> 14}]] eq [get_selected_slot 3]} }
+proc m2_hi {a} { expr {$a ne "" && $a >= 0x4000 && [m2_prog $a]} }
+proc m2_ram0 {} { expr {[get_selected_slot 0] eq [get_selected_slot 3]} }
+proc m2_sub {iy} { set e [cap::byte 0xFAF8]; expr {$e != 0 && ($iy >> 8) == $e} }
+debug set_bp 0x0100 {[m2_ram0] && [reg sp] == 0xD529} { set ::m2_on 1 }
+debug set_bp 0x0000 {$::m2_on && [m2_ram0]} { set ::m2_on 0 }
+debug set_bp 0x0005 {$::m2_on && [m2_ram0] && ([reg bc] & 255) == 0} { set ::m2_on 0 }
+debug set_bp 0x001C {$::m2_on && [m2_ram0]} {
+  if {[reg ix] == 0x015C || [reg ix] == 0x015F || [m2_sub [reg iy]]} { m2_say SUB } elseif {[reg ix] == 0x005F && ([reg af] >> 8) >= 5} { m2_say SCREEN } }
+debug set_bp 0x0030 {$::m2_on && [m2_ram0]} { if {[m2_sub [reg iy]]} { m2_say SUB } }
+debug set_bp 0x000C {$::m2_on && [m2_ram0] && [reg hl] == 0x002D} { m2_say VER }
+debug set_bp 0x015C {$::m2_on && ![m2_ram0] && [m2_hi [cap::word [reg sp]]]} { m2_say SUB }
+debug set_bp 0x015F {$::m2_on && ![m2_ram0] && [m2_hi [cap::word [reg sp]]]} { m2_say SUB }
+debug set_bp 0x005F {$::m2_on && ![m2_ram0] && ([reg af] >> 8) >= 5 && [m2_hi [cap::word [reg sp]]]} { m2_say SCREEN }
+debug set_watchpoint read_mem 0x002D {$::m2_on && ![m2_ram0] && [m2_prog [reg pc]]} { m2_say VER }
+debug set_watchpoint read_mem 0xFAF8 {$::m2_on && [m2_prog [reg pc]]} { m2_say EXB }
+debug set_watchpoint write_io {0x9A 0x9B} {$::m2_on && [m2_prog [reg pc]]} { m2_say VDP }
 """
 
 
@@ -351,6 +388,8 @@ def calls_tcl(out):
                  '{clsay "CALLF"}']                                                            # RAM (MSX2 TH appendix)
     if os.environ.get("ZB_FIRSTMOVE"):            # M4 2026-12-17: where a program's control first leaves $0100-$BFFF
         extra.append(FIRSTMOVE_TCL)
+    if os.environ.get("ZB_MSX2"):                 # M4 2026-12-18: does the program use what only an MSX2 has
+        extra.append(MSX2_TCL)
     if os.environ.get("ZB_IRQ"):                  # FROM:TO -- the time of every interrupt taken at the published vector
         frm, to = os.environ["ZB_IRQ"].split(":")   # $0038 (whatever page 0 shows): when interrupts were on, nothing of
         extra.append(f'debug set_bp 0x0038 {{[machine_info time] >= {float(frm)} && '   # the code there (D-M4RELOC 4)
@@ -698,6 +737,8 @@ def main():
         out = probe_tmp.tmp(f"session_{key}.txt")
         dsk = probe_tmp.tmp(f"session_{key}.dsk")
         both = subject and all(os.path.exists(os.path.join(subject, n)) for n in ("MSXDOS.SYS", "COMMAND.COM"))
+        if os.environ.get("ZB_MSX2") and not both:          # the same entry condition: our COMMAND.COM's
+            raise SystemExit("ZB_MSX2: only with both files ours (--subject with MSXDOS.SYS and COMMAND.COM)")
         if os.environ.get("ZB_FIRSTMOVE") and not both:    # a program followed: only with both files ours in memory
             raise SystemExit("ZB_FIRSTMOVE: only with both files ours (--subject with MSXDOS.SYS and COMMAND.COM)")
         if os.environ.get("ZB_PCSAMPLE") and not (base and both and key in ("CB", "ZB")):
@@ -763,17 +804,23 @@ def main():
         disk0 = [{"name": e["name"], "size": e["size"]} for e in DC.disk_contents(open(dsk, "rb").read())["entries"]]
         script = probe_tmp.tmp(f"session_{key}.tcl")
         open(script, "w").write(build(steps, out, dsk, clock=key in CLOCKED, dskb=dskb))
-        p = subprocess.Popen(omsx_preflight.guarded(
+        errf = open(probe_tmp.tmp(f"session_{key}.err"), "w+b")    # a file, not a pipe: openMSX blocks once a
+        p = subprocess.Popen(omsx_preflight.guarded(                  # full pipe is never read (2026-12-18, a Tcl
             [OMSX] + MACHINES[key] + ["-diska", dsk] + (["-diskb", dskb] if two else []) + (["-cart", os.environ["ZB_CART"]] if os.environ.get("ZB_CART") else []) + ["-command", "set renderer none; set sound_driver null",
                                       "-script", script]),
-            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
+            stdout=subprocess.DEVNULL, stderr=errf, start_new_session=True)     # error said at every instruction)
         deadline = time.time() + 600
         while p.poll() is None and time.time() < deadline:
             time.sleep(0.5)
         if p.poll() is None:
             os.killpg(os.getpgid(p.pid), signal.SIGTERM)
         print(f"\n===== {key}")
-        said = p.stderr.read().decode(errors="replace").strip()
+        errf.seek(0)
+        said = errf.read().decode(errors="replace").strip()
+        errf.close()
+        sl = said.splitlines()
+        if len(sl) > 10:                                # a flood: how many lines, the first two, the last
+            said = f"({len(sl)} lines) " + " | ".join(sl[:2]) + " ... " + sl[-1]
         if not os.path.exists(out):
             print("NO OUTPUT; openMSX said: " + said[-600:])
         elif said:                                      # a Tcl error or a crash ends the session early: say so

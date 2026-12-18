@@ -21,10 +21,15 @@ in the temporary folder and are not read here beyond the comparator's verdict.
                   Ends with a summary: how many agree, differ, or could not be judged, and the differing ids;
                   "differ, first move into COMMAND.COM / page 0" (a subset of differ): our side's first move out
                   of the program (session_probe ZB_FIRSTMOVE, ours only) went into COMMAND.COM's part of the TPA or
-                  page 0 outside its published entries, where the program had put nothing itself
+                  page 0 outside its published entries, where the program had put nothing itself; "MSX2 used"
+                  (2026-12-18, Joost: flag MSX2-only programs): our side's session saw the program use what only an
+                  MSX2 has (session_probe ZB_MSX2: SUB SCREEN VDP; VER / EXB, looking for it, printed but not counted)
+                  -- such a program differing on the CF-3300 alone is judged on the NMS 8250
     CORPUS_FILL=AA,BB  before the program, a program of ours (FILL.COM) fills $0200-$BFFF with byte AA in the
                   reference's session and BB in the other's (with CORPUS_SELF: does the program depend on memory it
                   did not load -- leftovers, as COPY's stale Write error? COPY.md)
+    CORPUS_SUBJECT=DIR  our MSXDOS.SYS and COMMAND.COM from DIR instead of build/ (an older commit's build, to bisect);
+                  CORPUS_MSX2=0  without session_probe's ZB_MSX2 flag
     CORPUS_SELF=1  Microsoft's pair against itself: the "ours" session runs Microsoft's files again, so a difference
                   is the program's own variation from run to run (timing, a random seed), not ours
 """
@@ -98,6 +103,22 @@ FOREIGN = ("TPATOP", "P0")
 FOREIGN_KEY = "differ, first move into COMMAND.COM / page 0"
 
 
+MSX2_USED = ("SUB", "SCREEN", "VDP")         # session_probe ZB_MSX2: what only an MSX2 answers (VER, EXB: looked for)
+
+
+def msx2_kinds(log):
+    """the MSX2 kinds our side's session said (session_probe ZB_MSX2), in the order seen"""
+    kinds = []
+    try:
+        for line in open(log):
+            i = line.find(" MSX2 ")
+            if line.startswith("CL ") and i > 0:
+                kinds.append(line[i + 6:].strip())
+    except OSError:
+        pass
+    return kinds
+
+
 def first_move(log):
     """the FM line our side's session said (session_probe ZB_FIRSTMOVE): '<class> <address>', or None"""
     try:
@@ -154,15 +175,15 @@ def main():
     shutil.rmtree(T, ignore_errors=True)
     os.makedirs(os.path.join(T, "ours"))
     subprocess.run(["make", "-s", "-C", REPO, "dos"], check=True, stdout=subprocess.DEVNULL)
-    for f in ("MSXDOS.SYS", "COMMAND.COM"):
-        shutil.copy(os.path.join(REPO, "build", f), os.path.join(T, "ours", f))
+    for f in ("MSXDOS.SYS", "COMMAND.COM"):        # CORPUS_SUBJECT=DIR: our two files from DIR (another build of ours)
+        shutil.copy(os.path.join(os.environ.get("CORPUS_SUBJECT", os.path.join(REPO, "build")), f), os.path.join(T, "ours", f))
     src = "every distinct .COM of the corpus" if sweep else "corpus_pick_20261203.out"
     if os.environ.get("CORPUS_SELF"):
         src += "; CORPUS_SELF: Microsoft's pair against itself"
     if os.environ.get("CORPUS_FILL"):
         src += f"; CORPUS_FILL {os.environ['CORPUS_FILL']}: memory filled first"
     print(f"{len(progs)} programs ({src}); machines {' '.join(keys)}; Microsoft's pair the reference", flush=True)
-    tally = {"AGREE": [], "differ": [], "not judged": [], FOREIGN_KEY: []}
+    tally = {"AGREE": [], "differ": [], "not judged": [], FOREIGN_KEY: [], "MSX2 used": []}
     for n, pid, size in progs:
         if pid not in found:
             print(f"\n## program {n}: id {pid} -- not found in the corpus")
@@ -192,8 +213,11 @@ def main():
                     cmd[4:4] = ["--subject", os.path.join(T, "ours")]
                 env = dict(os.environ)
                 env.pop("ZB_FIRSTMOVE", None)
+                env.pop("ZB_MSX2", None)
                 if who == "ours" and not os.environ.get("CORPUS_SELF"):
                     env["ZB_FIRSTMOVE"] = "1"                    # where the program first goes (ours only)
+                    if os.environ.get("CORPUS_MSX2", "1") != "0":   # CORPUS_MSX2=0: without (a check of the flag)
+                        env["ZB_MSX2"] = "1"                     # what only an MSX2 has, used or looked for
                 logf = os.path.join(T, f"p{n}_{key}_{who}.log")
                 with open(logf, "w") as log:
                     try:
@@ -210,7 +234,10 @@ def main():
                                    capture_output=True, text=True)
                 head, rows = verdict(c.stdout + c.stderr)
                 fm = first_move(os.path.join(T, f"p{n}_{key}_ours.log"))
-                print(f"   {head}" + (f"   [first move: {fm}]" if fm else ""))
+                m2 = msx2_kinds(os.path.join(T, f"p{n}_{key}_ours.log"))
+                print(f"   {head}" + (f"   [first move: {fm}]" if fm else "") + (f"   [msx2: {' '.join(m2)}]" if m2 else ""))
+                if set(m2) & set(MSX2_USED):
+                    tally["MSX2 used"].append(f"{n}:{pid}:{key}")
                 tally["AGREE" if head.endswith("AGREE") else "differ"].append(f"{n}:{pid}:{key}")
                 if not head.endswith("AGREE") and fm and fm.split()[0] in FOREIGN:
                     tally[FOREIGN_KEY].append(f"{n}:{pid}:{key}")
