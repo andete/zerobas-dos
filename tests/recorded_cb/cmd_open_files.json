@@ -267,6 +267,7 @@
      "02*2",
      "0A"
     ],
+    [],
     [
      "02",
      "1A",
@@ -385,7 +386,6 @@
      "02*2",
      "0A"
     ],
-    [],
     [],
     [],
     [],
@@ -866,6 +866,33 @@
     },
     {
      "screen": [
+      "         1 file copied",
+      "  A>COPY T?.TXT C9.TXT",
+      "         1 file copied",
+      "  A>COPY T1.TXT NUL",
+      "         1 file copied",
+      "  A>COPY T1.TXT CON",
+      "         1 file copied",
+      "  A>COPY HID.TXT C6.TXT",
+      "         1 file copied",
+      "  A>DEL RO.TXT",
+      "  A>DEL HID.TXT",
+      "  A>DEL SYS.TXT",
+      "  A>DIR *.TXT",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16 84-01-01",
+      "  C6       TXT       4",
+      "         6 files   710656 bytes free",
+      "  A>B1"
+     ],
+     "step": "K:B1 A B\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  A>COPY T1.TXT CON",
       "         1 file copied",
       "  A>COPY HID.TXT C6.TXT",
@@ -886,7 +913,7 @@
       "  A>PAUSE",
       "  Strike a key when ready"
      ],
-     "step": "Q:B1 A B",
+     "step": "U:Strike a key when ready",
      "timeout": false
     },
     {
@@ -935,8 +962,8 @@
       "  A>",
       "  A>"
      ],
-     "step": "S:",
-     "timeout": false
+     "step": "U:Terminate batch file (Y/N)?",
+     "timeout": true
     },
     {
      "screen": [
@@ -1031,32 +1058,8 @@
       "  A>",
       "  A>xN"
      ],
-     "step": "P:",
+     "step": "E:",
      "timeout": true
-    },
-    {
-     "screen": [
-      "  A>DEL HID.TXT",
-      "  A>DEL SYS.TXT",
-      "  A>DIR *.TXT",
-      "  T1       TXT       8",
-      "  T2       TXT       9",
-      "  C7       TXT       8",
-      "  C8       TXT       8",
-      "  C9       TXT      16 84-01-01",
-      "  C6       TXT       4",
-      "         6 files   710656 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>",
-      "  A>xN"
-     ],
-     "step": "S:",
-     "timeout": false
     },
     {
      "screen": [
@@ -1420,13 +1423,13 @@
     "DEL HID.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     "DEL SYS.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     "DIR *.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}C7       TXT       8{0D}{0A}C8       TXT       8{0D}{0A}C9       TXT      16 84-01-01{0D}{0A}C6       TXT       4{0D}{0A}       6 files   710656 bytes free{0D}{0A}A>{BUFIN}",
-    "B1 A B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "B1 ",
+    "A B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
     "{03}{0D}{0A}A>",
     "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     "x",
     "",
     "N",
-    "",
     "",
     "DEL C?.TXT{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
     "DIR C*.*{0D}{0A}{1B}x5{0D}COMMAND  COM    6528{0D}{0A}C7       TXT       8{0D}{0A}C8       TXT       8{0D}{0A}C9       TXT      16 84-01-01{0D}{0A}CON                8{0D}{0A}C6       TXT       4{0D}{0A}       6 files   710656 bytes free{0D}{0A}A>{BUFIN}",
@@ -1464,14 +1467,14 @@
   "T:DEL HID.TXT",
   "T:DEL SYS.TXT",
   "T:DIR *.TXT",
-  "Q:B1 A B",
+  "K:B1 A B\\r",
+  "U:Strike a key when ready",
   "K:\\x03",
-  "S:",
+  "U:Terminate batch file (Y/N)?",
   "K:x",
   "S:",
   "K:N",
-  "P:",
-  "S:",
+  "E:",
   "T:DEL C?.TXT",
   "T:DIR C*.*",
   "Q:DEL *.*",

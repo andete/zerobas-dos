@@ -4,6 +4,9 @@
 # (2026-12-15: an S: after the batch's N -- the batch goes on, TYPE T1.TXT, after the first A>; the next line was
 # typed into it and lost characters on the NMS 8250 / 8255, Microsoft's "EL C?.TXT", "DIC*" included. Answers
 # recorded again; they also record the disk before boot, disk0, for DIR's free bytes after DEL *.*.)
+# (2026-12-18: B1's steps wait on markers -- U: for PAUSE's and Ctrl-C's questions, E: for the batch's end -- not
+# Q: / S: / P: (dev-workflow.md; batch_racefree_20261218.out). The S: after x stays: no disk read follows it. Answers
+# recorded again.)
 F:T1.TXT="HELLO\r\n\x1a"
 F:T2.TXT="SECOND\r\n\x1a"
 F:HID.TXT@02="H\r\n\x1a"
@@ -23,14 +26,14 @@ T:DEL RO.TXT
 T:DEL HID.TXT
 T:DEL SYS.TXT
 T:DIR *.TXT
-Q:B1 A B
+K:B1 A B\r
+U:Strike a key when ready
 K:\x03
-S:
+U:Terminate batch file (Y/N)?
 K:x
 S:
 K:N
-P:
-S:
+E:
 T:DEL C?.TXT
 T:DIR C*.*
 Q:DEL *.*

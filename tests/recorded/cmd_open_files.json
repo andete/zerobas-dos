@@ -272,6 +272,7 @@
      "02*2",
      "0A"
     ],
+    [],
     [
      "02",
      "1A",
@@ -347,7 +348,6 @@
      "02*2",
      "0F"
     ],
-    [],
     [
      "1A",
      "27",
@@ -1087,6 +1087,35 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT NUL",
+      "         1 file copied",
+      "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "         1 file copied",
+      "  A>COPY HID.TXT C6.TXT",
+      "  File not found",
+      "  A>DEL RO.TXT",
+      "  A>DEL HID.TXT",
+      "  File not found",
+      "  A>DEL SYS.TXT",
+      "  File not found",
+      "  A>DIR *.TXT",
+      "  SDR      TXT    3000 03-04-14",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16 84-01-01",
+      "  README   TXT     687 99-08-16",
+      "         7 files",
+      "    367616 bytes free",
+      "  A>B1 A."
+     ],
+     "step": "K:B1 A B\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
       "  A>COPY HID.TXT C6.TXT",
       "  File not found",
       "  A>DEL RO.TXT",
@@ -1109,7 +1138,7 @@
       "  A>PAUSE",
       "  Strike a key when ready ."
      ],
-     "step": "Q:B1 A B",
+     "step": "U:Strike a key when ready",
      "timeout": false
     },
     {
@@ -1163,7 +1192,7 @@
       "  Strike a key when ready ^C",
       "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
@@ -1246,32 +1275,6 @@
     },
     {
      "screen": [
-      "  File not found",
-      "  A>DEL SYS.TXT",
-      "  File not found",
-      "  A>DIR *.TXT",
-      "  SDR      TXT    3000 03-04-14",
-      "  T1       TXT       8",
-      "  T2       TXT       9",
-      "  C7       TXT       8",
-      "  C8       TXT       8",
-      "  C9       TXT      16 84-01-01",
-      "  README   TXT     687 99-08-16",
-      "         7 files",
-      "    367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>"
-     ],
-     "step": "P:",
-     "timeout": false
-    },
-    {
-     "screen": [
       "  SDR      TXT    3000 03-04-14",
       "  T1       TXT       8",
       "  T2       TXT       9",
@@ -1292,7 +1295,7 @@
       "  A>",
       "  A>."
      ],
-     "step": "S:",
+     "step": "E:",
      "timeout": false
     },
     {
@@ -1636,13 +1639,13 @@
     "DEL HID.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
     "DEL SYS.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
     "DIR *.TXT{0D}{0A}{1B}x5{0D}SDR      TXT    3000 03-04-14T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}C7       TXT       8{0D}{0A}C8       TXT       8{0D}{0A}C9       TXT      16 84-01-01README   TXT     687 99-08-16       7 files{0D}{0A}  367616 bytes free{0D}{0A}A>{BUFIN}",
-    "B1 A B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "B1 A",
+    " B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
     "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "x{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "N{0D}{0A}A>",
-    "",
     "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     "DEL C?.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     "DIR C*.*{0D}{0A}{1B}x5{0D}COMMAND  COM    6528 02-10-16       1 file{0D}{0A}  370688 bytes free{0D}{0A}A>{BUFIN}",
@@ -1930,6 +1933,7 @@
      "02*2",
      "0A"
     ],
+    [],
     [
      "02",
      "1A",
@@ -2042,9 +2046,7 @@
      "02*2",
      "19",
      "02*2",
-     "0F"
-    ],
-    [
+     "0F",
      "1A",
      "27",
      "02",
@@ -2743,6 +2745,35 @@
     {
      "screen": [
       "         1 file copied",
+      "  A>COPY T1.TXT NUL",
+      "         1 file copied",
+      "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "         1 file copied",
+      "  A>COPY HID.TXT C6.TXT",
+      "  File not found",
+      "  A>DEL RO.TXT",
+      "  A>DEL HID.TXT",
+      "  File not found",
+      "  A>DEL SYS.TXT",
+      "  File not found",
+      "  A>DIR *.TXT",
+      "  SDR      TXT    3000  4-14-03  8:57p",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16  1-01-84",
+      "  README   TXT     687  8-16-99  2:01p",
+      "         7 files   367616 bytes free",
+      "  A>B1 ."
+     ],
+     "step": "K:B1 A B\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         1 file copied",
       "  A>COPY HID.TXT C6.TXT",
       "  File not found",
       "  A>DEL RO.TXT",
@@ -2764,7 +2795,7 @@
       "  A>PAUSE",
       "  Strike a key when ready ."
      ],
-     "step": "Q:B1 A B",
+     "step": "U:Strike a key when ready",
      "timeout": false
     },
     {
@@ -2818,7 +2849,7 @@
       "  Strike a key when ready ^C",
       "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
@@ -2904,33 +2935,6 @@
     },
     {
      "screen": [
-      "  File not found",
-      "  A>DEL SYS.TXT",
-      "  File not found",
-      "  A>DIR *.TXT",
-      "  SDR      TXT    3000  4-14-03  8:57p",
-      "  T1       TXT       8",
-      "  T2       TXT       9",
-      "  C7       TXT       8",
-      "  C8       TXT       8",
-      "  C9       TXT      16  1-01-84",
-      "  README   TXT     687  8-16-99  2:01p",
-      "         7 files   367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>TYPE T1.TXT",
-      "  HELLO",
-      "  A>"
-     ],
-     "step": "P:",
-     "timeout": false
-    },
-    {
-     "screen": [
       "  A>DEL SYS.TXT",
       "  File not found",
       "  A>DIR *.TXT",
@@ -2953,7 +2957,7 @@
       "  A>",
       "  A>."
      ],
-     "step": "S:",
+     "step": "E:",
      "timeout": false
     },
     {
@@ -3315,14 +3319,14 @@
     "DEL HID.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
     "DEL SYS.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
     "DIR *.TXT{0D}{0A}{1B}x5{0D}SDR      TXT    3000  4-14-03  8:57p{0D}{0A}T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}C7       TXT       8{0D}{0A}C8       TXT       8{0D}{0A}C9       TXT      16  1-01-84{0D}{0A}README   TXT     687  8-16-99  2:01p{0D}{0A}       7 files   367616 bytes free{0D}{0A}A>{BUFIN}",
-    "B1 A B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "B1 ",
+    "A B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
     "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "x{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "N{0D}{0A}A>",
-    "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}{0D}{0A}A>",
-    "{0D}{0A}A>{BUFIN}",
+    "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     "DEL C?.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     "DIR C*.*{0D}{0A}{1B}x5{0D}COMMAND  COM    6528 10-16-02  8:00p{0D}{0A}       1 file   370688 bytes free{0D}{0A}A>{BUFIN}",
     "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
@@ -3607,6 +3611,7 @@
      "02*2",
      "0A"
     ],
+    [],
     [
      "02",
      "1A",
@@ -3682,7 +3687,6 @@
      "02*2",
      "0F"
     ],
-    [],
     [
      "1A",
      "27",
@@ -4413,6 +4417,35 @@
     {
      "screen": [
       "         1 file copied",
+      "  A>COPY T1.TXT NUL",
+      "         1 file copied",
+      "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "         1 file copied",
+      "  A>COPY HID.TXT C6.TXT",
+      "  File not found",
+      "  A>DEL RO.TXT",
+      "  A>DEL HID.TXT",
+      "  File not found",
+      "  A>DEL SYS.TXT",
+      "  File not found",
+      "  A>DIR *.TXT",
+      "  SDR      TXT    3000  4-14-03  8:57p",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16 12-01-26 10:00a",
+      "  README   TXT     687  8-16-99  2:01p",
+      "         7 files   367616 bytes free",
+      "  A>B1 A."
+     ],
+     "step": "K:B1 A B\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         1 file copied",
       "  A>COPY HID.TXT C6.TXT",
       "  File not found",
       "  A>DEL RO.TXT",
@@ -4434,7 +4467,7 @@
       "  A>PAUSE",
       "  Strike a key when ready ."
      ],
-     "step": "Q:B1 A B",
+     "step": "U:Strike a key when ready",
      "timeout": false
     },
     {
@@ -4488,7 +4521,7 @@
       "  Strike a key when ready ^C",
       "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
@@ -4574,33 +4607,6 @@
     },
     {
      "screen": [
-      "  A>DEL RO.TXT",
-      "  A>DEL HID.TXT",
-      "  File not found",
-      "  A>DEL SYS.TXT",
-      "  File not found",
-      "  A>DIR *.TXT",
-      "  SDR      TXT    3000  4-14-03  8:57p",
-      "  T1       TXT       8",
-      "  T2       TXT       9",
-      "  C7       TXT       8",
-      "  C8       TXT       8",
-      "  C9       TXT      16 12-01-26 10:00a",
-      "  README   TXT     687  8-16-99  2:01p",
-      "         7 files   367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>"
-     ],
-     "step": "P:",
-     "timeout": false
-    },
-    {
-     "screen": [
       "  A>DEL SYS.TXT",
       "  File not found",
       "  A>DIR *.TXT",
@@ -4623,7 +4629,7 @@
       "  A>",
       "  A>."
      ],
-     "step": "S:",
+     "step": "E:",
      "timeout": false
     },
     {
@@ -4985,13 +4991,13 @@
     "DEL HID.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
     "DEL SYS.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
     "DIR *.TXT{0D}{0A}{1B}x5{0D}SDR      TXT    3000  4-14-03  8:57p{0D}{0A}T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}C7       TXT       8{0D}{0A}C8       TXT       8{0D}{0A}C9       TXT      16 12-01-26 10:00a{0D}{0A}README   TXT     687  8-16-99  2:01p{0D}{0A}       7 files   367616 bytes free{0D}{0A}A>{BUFIN}",
-    "B1 A B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "B1 A",
+    " B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
     "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "x{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "N{0D}{0A}A>",
-    "",
     "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     "DEL C?.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     "DIR C*.*{0D}{0A}{1B}x5{0D}COMMAND  COM    6528 10-16-02  8:00p{0D}{0A}       1 file   370688 bytes free{0D}{0A}A>{BUFIN}",
@@ -5277,6 +5283,7 @@
      "02*2",
      "0A"
     ],
+    [],
     [
      "02",
      "1A",
@@ -5352,7 +5359,6 @@
      "02*2",
      "0F"
     ],
-    [],
     [
      "1A",
      "27",
@@ -6084,6 +6090,35 @@
     {
      "screen": [
       "         1 file copied",
+      "  A>COPY T1.TXT NUL",
+      "         1 file copied",
+      "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "         1 file copied",
+      "  A>COPY HID.TXT C6.TXT",
+      "  File not found",
+      "  A>DEL RO.TXT",
+      "  A>DEL HID.TXT",
+      "  File not found",
+      "  A>DEL SYS.TXT",
+      "  File not found",
+      "  A>DIR *.TXT",
+      "  SDR      TXT    3000  4-14-03  8:57p",
+      "  T1       TXT       8",
+      "  T2       TXT       9",
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16 12-01-26 10:00a",
+      "  README   TXT     687  8-16-99  2:01p",
+      "         7 files   367616 bytes free",
+      "  A>B1 A."
+     ],
+     "step": "K:B1 A B\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         1 file copied",
       "  A>COPY HID.TXT C6.TXT",
       "  File not found",
       "  A>DEL RO.TXT",
@@ -6105,7 +6140,7 @@
       "  A>PAUSE",
       "  Strike a key when ready ."
      ],
-     "step": "Q:B1 A B",
+     "step": "U:Strike a key when ready",
      "timeout": false
     },
     {
@@ -6159,7 +6194,7 @@
       "  Strike a key when ready ^C",
       "  Terminate batch file (Y/N)? ."
      ],
-     "step": "S:",
+     "step": "U:Terminate batch file (Y/N)?",
      "timeout": false
     },
     {
@@ -6245,33 +6280,6 @@
     },
     {
      "screen": [
-      "  A>DEL RO.TXT",
-      "  A>DEL HID.TXT",
-      "  File not found",
-      "  A>DEL SYS.TXT",
-      "  File not found",
-      "  A>DIR *.TXT",
-      "  SDR      TXT    3000  4-14-03  8:57p",
-      "  T1       TXT       8",
-      "  T2       TXT       9",
-      "  C7       TXT       8",
-      "  C8       TXT       8",
-      "  C9       TXT      16 12-01-26 10:00a",
-      "  README   TXT     687  8-16-99  2:01p",
-      "         7 files   367616 bytes free",
-      "  A>B1 A B",
-      "  A>REM [] [ [%]",
-      "  A>PAUSE",
-      "  Strike a key when ready ^C",
-      "  Terminate batch file (Y/N)? x",
-      "  Terminate batch file (Y/N)? N",
-      "  A>"
-     ],
-     "step": "P:",
-     "timeout": false
-    },
-    {
-     "screen": [
       "  A>DEL SYS.TXT",
       "  File not found",
       "  A>DIR *.TXT",
@@ -6294,7 +6302,7 @@
       "  A>",
       "  A>."
      ],
-     "step": "S:",
+     "step": "E:",
      "timeout": false
     },
     {
@@ -6656,13 +6664,13 @@
     "DEL HID.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
     "DEL SYS.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
     "DIR *.TXT{0D}{0A}{1B}x5{0D}SDR      TXT    3000  4-14-03  8:57p{0D}{0A}T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}C7       TXT       8{0D}{0A}C8       TXT       8{0D}{0A}C9       TXT      16 12-01-26 10:00a{0D}{0A}README   TXT     687  8-16-99  2:01p{0D}{0A}       7 files   367616 bytes free{0D}{0A}A>{BUFIN}",
-    "B1 A B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
+    "B1 A",
+    " B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
     "^C{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "x{0D}{0A}Terminate batch file (Y/N)? ",
     "",
     "N{0D}{0A}A>",
-    "",
     "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     "DEL C?.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
     "DIR C*.*{0D}{0A}{1B}x5{0D}COMMAND  COM    6528 10-16-02  8:00p{0D}{0A}       1 file   370688 bytes free{0D}{0A}A>{BUFIN}",
@@ -6700,14 +6708,14 @@
   "T:DEL HID.TXT",
   "T:DEL SYS.TXT",
   "T:DIR *.TXT",
-  "Q:B1 A B",
+  "K:B1 A B\\r",
+  "U:Strike a key when ready",
   "K:\\x03",
-  "S:",
+  "U:Terminate batch file (Y/N)?",
   "K:x",
   "S:",
   "K:N",
-  "P:",
-  "S:",
+  "E:",
   "T:DEL C?.TXT",
   "T:DIR C*.*",
   "Q:DEL *.*",

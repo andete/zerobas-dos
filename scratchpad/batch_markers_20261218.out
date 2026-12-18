@@ -1,0 +1,55 @@
+Result: cmd_more's and cmd_open_files' batch steps wait on markers (E: for a batch's end, U: for PAUSE's and Ctrl-C's questions), as cmd_batch since b497f7d; their old Q: / S: / P: waits had recorded right on every machine but rested on disk timing. Recorded again with Microsoft's pair on the CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255 and C-BIOS, verified; each step's screen shows what the step meant (N1's end; B1's PAUSE, its question, x asked again, N, the batch's end). Ours agrees in M1, M2, both ours on the four, and M3 (C-BIOS).
+
+#### record, verify, record_cb, verify_cb (the subject runs in this part were cut off by a quoting slip: run again below)
+## record
+cmd_more (8 s, rc 0): recorded into tests/recorded/cmd_more.json;recorded into tests/recorded/cmd_more.json;recorded into tests/recorded/cmd_more.json;recorded into tests/recorded/cmd_more.json;
+cmd_open_files (10 s, rc 0): recorded into tests/recorded/cmd_open_files.json;recorded into tests/recorded/cmd_open_files.json;recorded into tests/recorded/cmd_open_files.json;recorded into tests/recorded/cmd_open_files.json;
+## verify
+cmd_more (8 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+cmd_open_files (11 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+## record_cb
+cmd_more (1 s, rc 0): recorded into tests/recorded_cb/cmd_more.json;
+cmd_open_files (2 s, rc 0): recorded into tests/recorded_cb/cmd_open_files.json;
+## verify_cb
+cmd_more (4 s, rc 0): verify CB: AGREE;
+cmd_open_files (2 s, rc 0): verify CB: AGREE;
+
+#### M1, M2, both ours on the four, M3
+## M1
+######## cmd_more
+CF: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_files
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+## M2
+######## cmd_more
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_files
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test
+## both ours on the four
+######## cmd_more
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_files
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+## M3 CB
+######## cmd_more
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_files
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
