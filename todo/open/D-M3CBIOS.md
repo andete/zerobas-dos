@@ -100,3 +100,8 @@
       parameter" on the references, not COMMAND.COM -- as FORMAT.md has it): cmd_format and cmd_open_wp agree;
       cmd_format2 stays out of step on zerobas's ROM (Ctrl-C at the drive question taken as a drive, C not asked again:
       zerobas's D-FMTKEYS), so it is not judged there yet ([zb_format_20261218.out](../../scratchpad/zb_format_20261218.out)).
+      ➕ 2026-12-18, zerobas 3b1140630 (Ctrl-C through BREAKV's handler, D-OUTCTLC, D-FCBHIDDEN, D-FMAKEFREE): ours
+      agrees with Microsoft's on 22 of the 23 scripts (cmd_format2 still D-FMTKEYS); Microsoft's pair there against the
+      references now agrees on cmd_batch and cmd_open_files too -- two of this morning's findings gone. Left: zerobas's
+      D-WPABORT2, D-FMTKEYS, D-BUFINTEMPLATE, CONST's B / H, and the base-disk differences
+      ([zb_3b1140630_20261218.out](../../scratchpad/zb_3b1140630_20261218.out)).
