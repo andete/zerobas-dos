@@ -110,6 +110,11 @@
       ours agrees on the four references and on C-BIOS 0.34, so it joins CI. Microsoft's pair on C-BIOS 0.34 shows
       zerobas's D-FCBHIDDEN and D-FMAKEFREE (the hidden file opened and renamed with drive byte 0; no cluster back after
       FMAKE over a file); on 3b1140630 it agrees with the references.
+      ➕ 2026-12-18, zerobas 2803f6fb2 (D-WPABORT2: the warm start writes a changed FAT back): COPY onto a
+      write-protected disk now asks the fourth time, as the references; ours agrees with Microsoft's on 23 of 24 (now
+      cmd_format2 too). New on zerobas's side: DEL on the write-protected disk, answered A, asks once more at the warm
+      start where the references return to A>; the next typed line lands in that question, so cmd_open_wp parts
+      ([zb_2803f6fb2_20261218.out](../../scratchpad/zb_2803f6fb2_20261218.out)). Reported.
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.
