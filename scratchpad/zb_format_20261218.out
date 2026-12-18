@@ -1,0 +1,42 @@
+Result: zerobas e77e2f379 (FORMAT's choice takes any digit 1..9, waits for the key, formats nothing past the menu; no 'Bad parameter' line yet). cmd_format and cmd_open_wp: ours agrees with Microsoft's there. cmd_format2: Microsoft's pair is now '? 9 / and strike a key when ready / A>' as zerobas predicted, but the script stays out of step on zerobas's ROM before that: Ctrl-C at 'Drive name? (A,B)' is echoed ({03}) and taken as a drive (the menu follows; the references: Aborted), and C is ignored (the references ask again) -- D-FMTKEYS (1) and the Ctrl-C finding of cb_vs_ref_20261218.out. Out of step, Microsoft's pair ends with 'Rx' left on the command line where ours has none (a key typed into a dialogue that should have ended): not judged until zerobas's FORMAT keys match. Microsoft's FORMAT dialogue comes from $4025 (FORMAT.md), so nothing of ours changes.
+
+#### ZB_REV=e77e2f379 m3_zbfix.sh cmd_format cmd_format2 cmd_open_wp
+zerobas e77e2f379: machine ZBDOS_e77e2f379
+######## cmd_format
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CB: 2 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording
+   information step 32 'T:DIR': reference ('BAD_COMMAND', ()) / subject ('FILE_NOT_FOUND', ())
+   stream      step 32 'T:DIR': line 0: reference 'RxDIR{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>' / subject 'DIR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>'
+######## cmd_open_wp
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+#### cb_vs_ref.py --cb <Microsoft's answers on ZBDOS_e77e2f379>
+######## cmd_format: closest CF: 1 difference(s)
+   step 4 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+######## cmd_format2: closest CF: 14 difference(s)
+   step 2 'S:': reference ('FORMAT_ABORTED', ()) / C-BIOS ('FORMAT_CHOICE_ITEM', ())
+   step 3 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / C-BIOS (nothing)
+   step 5 'S:': reference ('FORMAT_DRIVE', ()) / C-BIOS (nothing)
+   step 7 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / C-BIOS (nothing)
+   step 9 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+   step 11 'S:': reference ('BAD_PARAMETER', ()) / C-BIOS ('PROMPT', 'A')
+   step 14 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Disk'), ('op', 'reading'))) / C-BIOS ('FILE_NOT_FOUND', ())
+   step 16 'S:': reference ('DATE_CURRENT', (('date', (1984, 1, 1)), ('dow', 'Sun'))) / C-BIOS ('FORMAT_DRIVE', ())
+   step 22 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+   step 24 'S:': reference ('FORMAT_ABORTED', ()) / C-BIOS (nothing)
+   step 25 'Q:FORMAT': reference ('FORMAT_DRIVE', ()) / C-BIOS (nothing)
+   step 27 'S:': reference ('FORMAT_CHOICE_ITEM', ()) / C-BIOS (nothing)
+######## cmd_open_wp: closest CF: 13 difference(s)
+   step 2 'Q:COPY T1.TXT W1.TXT': reference (nothing) / C-BIOS ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing')))
+   step 3 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS (nothing)
+   step 9 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS ('PROMPT', 'A')
+   step 11 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 14 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS ('BAD_COMMAND', ())
+   step 16 'P:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 18 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS ('BAD_COMMAND', ())
+   step 20 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 23 'T:DIR T*.TXT': reference ('PROMPT', 'A') / C-BIOS ('BAD_COMMAND', ())
+   step 28 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+   step 30 'S:': reference ('FORMAT_ABORTED', ()) / C-BIOS (nothing)
+   step 31 'P:': reference (nothing) / C-BIOS ('FORMAT_DONE', ())

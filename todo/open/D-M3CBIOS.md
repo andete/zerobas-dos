@@ -96,3 +96,7 @@
       system files found by the FCB functions, BUFIN without template editing, the write-protect Abort's second
       question (`$50A9`'s write-back) missing, Ctrl-C at FORMAT's key question formatting anyway. Reported to
       zerobas's inbox. None is ours; when one is fixed, its C-BIOS answers move (record again with C-BIOS's next tag).
+      ➕ 2026-12-18, zerobas e77e2f379 (FORMAT's choice takes 1..9, as the CF-3300; `$4025` itself prints "Bad
+      parameter" on the references, not COMMAND.COM -- as FORMAT.md has it): cmd_format and cmd_open_wp agree;
+      cmd_format2 stays out of step on zerobas's ROM (Ctrl-C at the drive question taken as a drive, C not asked again:
+      zerobas's D-FMTKEYS), so it is not judged there yet ([zb_format_20261218.out](../../scratchpad/zb_format_20261218.out)).
