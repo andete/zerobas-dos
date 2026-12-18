@@ -1,4 +1,4 @@
-- [ ] **MSX-DOS MOVES DOWN WHEN THE DISK ROM'S RAM STARTS LOWER; OURS NOW MOVES TOO (D-M4RELOC).**
+- [x] **MSX-DOS MOVES DOWN WHEN THE DISK ROM'S RAM STARTS LOWER; OURS NOW MOVES TOO (D-M4RELOC).**
       🎚️ TIER 1 — compatibility, real hardware ([build-design.md](../../docs/build-design.md) 3.1). Filed 2026-12-16.
       Found by M4: a corpus memory manager (0396e87a00, NMS 8250) lowers the disk ROM's RAM, goes to BASIC and comes
       back by CALL SYSTEM. `$4030` then answers `$D7D8` (below our `$DC80`); Microsoft's start calls `$50A9` with
@@ -46,3 +46,9 @@
          `$C000`-`$C180` of ours is in page 3, which our stack and variables already fill: reaching it means a smaller
          page-3 core of the slot routines (only what runs while page 2 is switched) -- a redesign, for a claim few
          cartridges make.
+         ✅ **Closed 2026-12-18 at 25 pages (Joost: a theoretical case).** 26 is reachable by putting below p3code what
+         runs before any switch (the texts, RDSLT / WRSLT / CALLF / CALSLT's setup; the interrupt handler setting
+         CALSLT up itself): tried, p3code `$DA22`, KMAX 26, 7 of the 12 bytes below CODEEND. Not kept: only a cartridge
+         claiming about 6.6 KB before the disk ROM moves MSX-DOS that far, none is known (the corpus memory manager:
+         5 pages), and the slot routines every interrupt runs through would move for it. A known limit, documented
+         (build-design.md 3.2).

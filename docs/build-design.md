@@ -67,6 +67,9 @@ SPDX-License-Identifier: BSD-2-Clause
    of ours placed, stop. KMAX is the build's: the most pages before our slot routines -- the top of our code, the
    one part that must stay in page 3, as it switches page 2 -- would leave it: 25. Microsoft's runs 26 and 27 pages
    down; from 28 neither machine boots MSX-DOS at all `[m4_kmax_20261216.out](../scratchpad/m4_kmax_20261216.out)`.
+   **A known limit (2026-12-18):** ours stops at 26 and 27 pages, which only a cartridge claiming about 6.6-6.9 KB before
+   the disk ROM reaches (none known; the corpus memory manager moves 5). Reaching 26 would mean moving what runs before
+   any switch below the page-3 part; it was tried and not kept (D-M4RELOC).
    Then our stack at `$DC00` (moved), and
    the resident part copied to `$D606` (moved); it ends below `$DC80` (build time).
 3. **`$F340`**, read at the very start, right after the stack (the disk ROM's warm flag: 0 after its cold start, non-zero when BASIC's CALL SYSTEM starts us

@@ -59,7 +59,7 @@ Known limits:
   ([D-M3CBIOS](todo/open/D-M3CBIOS.md)).
 - A cartridge that takes RAM from the disk ROM pushes MSX-DOS lower in memory. Microsoft's DOS copes with up to 27
   pages (256 bytes each) of this, ours with 25; beyond that ours stops with "not enough memory"
-  ([D-M4RELOC](todo/open/D-M4RELOC.md)).
+  (a known limit, as no known cartridge takes that much: [D-M4RELOC](todo/done/D-M4RELOC.md)).
 - Three small differences from Microsoft's remain:
   - on MSX2, after `CALL SYSTEM` from BASIC, the prompt comes back a little sooner;
   - `COPY` from a drive that does not exist, the first time after the start: Microsoft's shows "Write error" after
