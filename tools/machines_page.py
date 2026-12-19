@@ -19,7 +19,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "docs", "machines.md")
-REFS = {"National_CF-3300": "CF", "Philips_NMS_8250": "M2", "Philips_NMS_8255": "M5"}
 
 # machines the sweep could not judge, and why (seen in the run's screens)
 NOT_JUDGED = {
@@ -60,9 +59,7 @@ def machines():
         if m:
             cur = m.group(1)
             rows[cur] = {"type": m.group(2), "fdc": m.group(3), "drives": int(m.group(4)), "clock": m.group(5) == "1",
-                         "mapper": m.group(6) == "1", "ss": bool(m.group(7)), "start": m.group(8), "missing": []}
-        elif cur and ln.strip().startswith("missing:"):
-            rows[cur]["missing"].append(re.search(r"\(([^()]+?), sha1", ln).group(1))
+                         "mapper": m.group(6) == "1", "ss": bool(m.group(7)), "start": m.group(8)}
     return rows
 
 
@@ -178,15 +175,6 @@ def page():
         L.append(f"| {name.replace('_', ' ')} | `{s}` | {k} | {txt.replace('|', '/')} |")
     if not diffs:
         L.append("| -- | -- | -- | none |")
-    nope = sorted((n, t) for n, t in ms.items() if t["start"] != "OK" and n not in rs and n not in REFS)
-    L += ["", "## Not swept: openMSX refuses to start them here", "",
-          f"{len(nope)} machines, for want of system ROMs (the files openMSX names; a machine with none listed",
-          "has a file present under its name but with another checksum). Running `msweep_roms.py` again after adding",
-          "ROMs to openMSX's `systemroms` folder, then `msweep_run.py`, adds them here.", "",
-          "| machine | type | FDC | drives | missing |", "| --- | --- | --- | --- | --- |"]
-    for n, t in nope:
-        miss = ", ".join(f"`{x}`" for x in sorted(set(t["missing"]))) or "(a file with another checksum)"
-        L.append(f"| {n.replace('_', ' ')} | {t['type']} | {t['fdc']} | {t['drives']} | {miss} |")
     return "\n".join(L) + "\n", unsorted
 
 
