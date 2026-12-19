@@ -1,0 +1,349 @@
+{
+ "format": 1,
+ "machines": {
+  "CB": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "09",
+     "2A",
+     "02*14",
+     "09",
+     "0A",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "0F",
+     "1A",
+     "27",
+     "16"
+    ],
+    [],
+    [],
+    [],
+    [
+     "1A",
+     "26"
+    ],
+    [
+     "10"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T1.TXT",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    }
+   ],
+   "machine": "CBDOS_v0_34",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "D:ro",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore?"
+     ],
+     "step": "Q:COPY T1.TXT W1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore?"
+     ],
+     "step": "U:Ignore?",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? r",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore?"
+     ],
+     "step": "K:r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? r",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore?"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? r",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? i"
+     ],
+     "step": "K:i",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? r",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? i",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore?"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? r",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? i",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? a",
+      "  A>"
+     ],
+     "step": "K:a",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? r",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? i",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? a",
+      "  A>"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? r",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? i",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? a",
+      "  A>a"
+     ],
+     "step": "K:a",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? r",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? i",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? a",
+      "  A>a"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? r",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? i",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? a",
+      "  A>a"
+     ],
+     "step": "P:",
+     "timeout": true
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT W1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? r",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? i",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? a",
+      "  A>a"
+     ],
+     "step": "P:",
+     "timeout": true
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT W1.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "",
+    "r{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "",
+    "i",
+    "{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "a{0D}{0A}A>{BUFIN}",
+    "",
+    "a",
+    "",
+    "",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:T1.TXT=\"HELLO\\r\\n\\x1a\"",
+  "D:ro",
+  "Q:COPY T1.TXT W1.TXT",
+  "U:Ignore?",
+  "K:r",
+  "S:",
+  "K:i",
+  "S:",
+  "K:a",
+  "S:",
+  "K:a",
+  "S:",
+  "P:"
+ ]
+}

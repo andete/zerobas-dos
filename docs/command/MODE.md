@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `MODE` — set the screen width
 
-`MODE <n>` sets the screen's line width to n columns, up to 40 (1 to 21 and 29 to 40 tried; 22 to 28 not yet). The screen is cleared and later output (DIR's
+`MODE <n>` sets the screen's line width to n columns, up to 40 (every width from 1 to 40 tried). The screen is cleared and later output (DIR's
 layout, DATE's year) follows the new width.
 
 ## Usage
@@ -31,6 +31,9 @@ All `[M]` on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips 
 | `MODE 1` to `MODE 21` | accepted: the text that follows wraps at that width (at 1, one character per line) `[M [cmd_open_misc_20261203.out](../../evidence/cmd_open_misc_20261203.out), [m2_dirnarrow_20261216.out](../../evidence/m2_dirnarrow_20261216.out)]` | `[M]` |
 | `MODE 0`, `MODE 41`, `MODE 80`, `MODE` with no number | `Invalid parameter`, on the MSX2 (NMS 8250) as on the MSX1 machines | `[M]` |
 
+`MODE 22` to `MODE 28` and `MODE 33` to `MODE 39` are taken on all four machines, and DIR's layout follows the width
+(count and bytes free on separate lines up to 33, on one line from 34) `[M [cmd_mode2.json](../../tests/recorded/cmd_mode2.json)]`.
+
 At 32 columns and below the screen is SCREEN 1, at 40 SCREEN 0 (traced for `MODE 20`, `MODE 32` and `MODE 40`; 33 to 39
 not traced, see Open); either way it is cleared `[M]`.
 
@@ -48,10 +51,9 @@ Traced: `MODE 32`, `MODE 20`, `MODE 40`.
 
 ## Open
 
-- Whether `MODE 33` to `MODE 39` take the SCREEN 0 path as `MODE 40` does (the threshold is traced only at 32 and 40)
-  `[A]`.
+- Whether `MODE 33` to `MODE 39` take the SCREEN 0 path as `MODE 40` does (the threshold is traced only at 32 and 40;
+  33 to 39 are taken and DIR follows their width, [cmd_mode2.json](../../tests/recorded/cmd_mode2.json)) `[A]`.
 - Whether COMMAND.COM 1.08 has any way to 80 columns on an MSX2 `[A]`.
-- `MODE 22` to `MODE 28` (not tried) `[A]`.
 - `MODE 276`: whether a number above 255 wraps (to 20) or is refused `[A]`.
 - `MODE 32X` (trailing characters) and `MODE  32` (two spaces) `[A]`.
 

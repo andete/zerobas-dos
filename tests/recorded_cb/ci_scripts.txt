@@ -2,7 +2,8 @@
 # cmd_open_misc since the date answer's fix, date_regress_20261217.out; cmd_drive since the comparator accepts
 # COPY's stale Write error, copy_accept_20261217.out; cmd_more and session_ctrl since TYPE reads a whole buffer,
 # type_regress_20261217.out;
-# cmd_attrs since it was written, cmd_attrs_20261218.out.)
+# cmd_attrs since it was written, cmd_attrs_20261218.out; cmd_fmtctlc and cmd_mode2 since they were written,
+# review_measure_20261219.out.)
 # The others are D-M3CBIOS's.
 cmd_batch
 cmd_copy2
@@ -22,3 +23,5 @@ cmd_type
 session_ctrl
 session_reload
 cmd_attrs
+cmd_fmtctlc
+cmd_mode2

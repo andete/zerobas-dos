@@ -1,0 +1,763 @@
+{
+ "format": 1,
+ "machines": {
+  "CB": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "09",
+     "2A",
+     "02*14",
+     "09",
+     "0A",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02",
+     "1B",
+     "02*8",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "COMMAND.COM",
+     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
+     "size": 6528,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T1.TXT",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    }
+   ],
+   "machine": "CBDOS_v0_34",
+   "steps": [
+    {
+     "screen": [
+      "     A>"
+     ],
+     "step": "T:MODE 22",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>DIR T1.TXT",
+      "     T1       TXT       8",
+      "            1 file",
+      "       718848 bytes free",
+      "     A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>"
+     ],
+     "step": "T:MODE 23",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>DIR T1.TXT",
+      "     T1       TXT       8",
+      "            1 file",
+      "       718848 bytes free",
+      "     A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "    A>"
+     ],
+     "step": "T:MODE 24",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "    A>DIR T1.TXT",
+      "    T1       TXT       8",
+      "           1 file",
+      "      718848 bytes free",
+      "    A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "    A>"
+     ],
+     "step": "T:MODE 25",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "    A>DIR T1.TXT",
+      "    T1       TXT       8",
+      "           1 file",
+      "      718848 bytes free",
+      "    A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   A>"
+     ],
+     "step": "T:MODE 26",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   A>DIR T1.TXT",
+      "   T1       TXT       8",
+      "          1 file",
+      "     718848 bytes free",
+      "   A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   A>"
+     ],
+     "step": "T:MODE 27",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   A>DIR T1.TXT",
+      "   T1       TXT       8",
+      "          1 file",
+      "     718848 bytes free",
+      "   A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>"
+     ],
+     "step": "T:MODE 28",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DIR T1.TXT",
+      "  T1       TXT       8",
+      "         1 file",
+      "    718848 bytes free",
+      "  A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "    A>"
+     ],
+     "step": "T:MODE 33",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "    A>DIR T1.TXT",
+      "    T1       TXT       8",
+      "           1 file",
+      "      718848 bytes free",
+      "    A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   A>"
+     ],
+     "step": "T:MODE 34",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   A>DIR T1.TXT",
+      "   T1       TXT       8",
+      "          1 file   718848 bytes free",
+      "   A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   A>"
+     ],
+     "step": "T:MODE 35",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   A>DIR T1.TXT",
+      "   T1       TXT       8",
+      "          1 file   718848 bytes free",
+      "   A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>"
+     ],
+     "step": "T:MODE 36",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DIR T1.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
+      "  A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>"
+     ],
+     "step": "T:MODE 37",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DIR T1.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
+      "  A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>"
+     ],
+     "step": "T:MODE 38",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR T1.TXT",
+      " T1       TXT       8",
+      "        1 file   718848 bytes free",
+      " A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>"
+     ],
+     "step": "T:MODE 39",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR T1.TXT",
+      " T1       TXT       8",
+      "        1 file   718848 bytes free",
+      " A>"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>"
+     ],
+     "step": "T:MODE 40",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>"
+     ],
+     "step": "T:MODE 40",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}MODE 22{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 23{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 24{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 25{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 26{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 27{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 28{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 33{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 34{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 35{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 36{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 37{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 38{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 39{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   718848 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 40{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:T1.TXT=\"HELLO\\r\\n\\x1a\"",
+  "T:MODE 22",
+  "T:DIR T1.TXT",
+  "T:MODE 23",
+  "T:DIR T1.TXT",
+  "T:MODE 24",
+  "T:DIR T1.TXT",
+  "T:MODE 25",
+  "T:DIR T1.TXT",
+  "T:MODE 26",
+  "T:DIR T1.TXT",
+  "T:MODE 27",
+  "T:DIR T1.TXT",
+  "T:MODE 28",
+  "T:DIR T1.TXT",
+  "T:MODE 33",
+  "T:DIR T1.TXT",
+  "T:MODE 34",
+  "T:DIR T1.TXT",
+  "T:MODE 35",
+  "T:DIR T1.TXT",
+  "T:MODE 36",
+  "T:DIR T1.TXT",
+  "T:MODE 37",
+  "T:DIR T1.TXT",
+  "T:MODE 38",
+  "T:DIR T1.TXT",
+  "T:MODE 39",
+  "T:DIR T1.TXT",
+  "T:MODE 40"
+ ]
+}

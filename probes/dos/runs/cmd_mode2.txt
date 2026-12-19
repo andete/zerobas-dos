@@ -1,0 +1,32 @@
+# 2026-12-19 (docs review: MODE.md "22-28 not tried", "33-39 not traced"): MODE n for 22-28 and 33-39, each -- review_measure_20261219.out
+# followed by DIR T1.TXT, whose layout follows the width (DIR.md's width table); MODE 40 at the end
+F:T1.TXT="HELLO\r\n\x1a"
+T:MODE 22
+T:DIR T1.TXT
+T:MODE 23
+T:DIR T1.TXT
+T:MODE 24
+T:DIR T1.TXT
+T:MODE 25
+T:DIR T1.TXT
+T:MODE 26
+T:DIR T1.TXT
+T:MODE 27
+T:DIR T1.TXT
+T:MODE 28
+T:DIR T1.TXT
+T:MODE 33
+T:DIR T1.TXT
+T:MODE 34
+T:DIR T1.TXT
+T:MODE 35
+T:DIR T1.TXT
+T:MODE 36
+T:DIR T1.TXT
+T:MODE 37
+T:DIR T1.TXT
+T:MODE 38
+T:DIR T1.TXT
+T:MODE 39
+T:DIR T1.TXT
+T:MODE 40

@@ -1,0 +1,121 @@
+Result: 2026-12-19, the four measurements the docs review left open. (1) A program's registers at entry with MSX-DOS one or two pages lower (m4_entry_claim.sh, a cartridge of ours claiming 200 / 473 bytes): IY = $DA40 / $D940 / $D840 and SP = $D529 / $D429 / $D329 -- both move with ($0006) by whole pages; IX = drive A's DPB moves with the disk ROM's RAM (NMS 8250 $F197 / $F0CF / $EFBE, CF-3300 $F195 / $F0CD / $EFBC); AF, BC, DE, HL as without a claim; ours identical in all 12 runs. (2) cmd_wplower (new): the disk-error question answered in lower case -- r retries, i ignores, a aborts, on the four references, as the upper-case keys; ours agrees as M1, M2 and both; on C-BIOS 0.34 ours' Retry never comes back (the known D-M3CBIOS handler fault of that ROM), on zerobas f349b9a91 ours agrees with Microsoft's: not in CI. (3) cmd_fmtctlc (new): Ctrl-C at FORMAT's choice prompt ("?") prints Aborted and returns to A> on the four; ours agrees everywhere, C-BIOS 0.34 included (in CI); Microsoft's pair on zerobas f349b9a91 does not abort there (the next key formatted the disk put back: reported, with D-FMTKEYS). (4) cmd_mode2 (new): MODE 22-28 and 33-39 are all taken; DIR's count and bytes free on separate lines through 33, on one line from 34 (DIR.md's width table); ours agrees everywhere (in CI). Whether 33-39 run in SCREEN 0 or 1 is not visible in a screen capture: still open.
+
+#### bash probes/dos/runs/m4_entry_claim.sh      (machines M2 CF, claims 0 200 473)
+######## microsoft, claim 0
+===== M2
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+===== CF
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+######## ours, claim 0
+===== M2
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F197 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+===== CF
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F195 IY=DA40 SP=D529 (SP)=0000 IFF=1 A8=FF TPA=D606
+######## microsoft, claim 200
+claim 200
+===== M2
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F0CF IY=D940 SP=D429 (SP)=0000 IFF=1 A8=FF TPA=D506
+===== CF
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F0CD IY=D940 SP=D429 (SP)=0000 IFF=1 A8=FF TPA=D506
+######## ours, claim 200
+claim 200
+===== M2
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F0CF IY=D940 SP=D429 (SP)=0000 IFF=1 A8=FF TPA=D506
+===== CF
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=F0CD IY=D940 SP=D429 (SP)=0000 IFF=1 A8=FF TPA=D506
+######## microsoft, claim 473
+claim 473
+===== M2
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=EFBE IY=D840 SP=D329 (SP)=0000 IFF=1 A8=FF TPA=D406
+===== CF
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=EFBC IY=D840 SP=D329 (SP)=0000 IFF=1 A8=FF TPA=D406
+######## ours, claim 473
+claim 473
+===== M2
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=EFBE IY=D840 SP=D329 (SP)=0000 IFF=1 A8=FF TPA=D406
+===== CF
+   regs AF=0044 BC=581A DE=0080 HL=0000 IX=EFBC IY=D840 SP=D329 (SP)=0000 IFF=1 A8=FF TPA=D406
+
+#### recorded.sh record / verify, recorded_cb.sh record: cmd_wplower cmd_fmtctlc cmd_mode2
+cmd_wplower (2 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+cmd_fmtctlc (2 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+cmd_mode2 (9 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+
+#### SUBJECT_FILES="MSXDOS.SYS" subject.sh cmd_wplower cmd_fmtctlc cmd_mode2
+######## cmd_wplower
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_fmtctlc
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_mode2
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+#### SUBJECT_FILES="COMMAND.COM" subject.sh cmd_wplower cmd_fmtctlc cmd_mode2
+######## cmd_wplower
+CF: AGREE
+HB: AGREE
+M2: AGREE
+M5: AGREE
+######## cmd_fmtctlc
+CF: AGREE; accepted 1 x free bytes: the files under test
+HB: AGREE; accepted 1 x free bytes: the files under test
+M2: AGREE; accepted 1 x free bytes: the files under test
+M5: AGREE; accepted 1 x free bytes: the files under test
+######## cmd_mode2
+CF: AGREE; accepted 14 x free bytes: the files under test
+HB: AGREE; accepted 14 x free bytes: the files under test
+M2: AGREE; accepted 14 x free bytes: the files under test
+M5: AGREE; accepted 14 x free bytes: the files under test
+#### SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" subject.sh cmd_wplower cmd_fmtctlc cmd_mode2
+######## cmd_wplower
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_fmtctlc
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_mode2
+CF: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+#### SUBJECT_CB=1 subject.sh cmd_wplower cmd_fmtctlc cmd_mode2
+######## cmd_wplower
+CB: 6 difference(s); accepted 1 x own wording
+   information step 4 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject (nothing)
+   information step 6 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / subject ('DATE_CURRENT', (('date', (2001, 1984, 1)), ('dow', 'Sun')))
+   information step 8 'S:': reference ('PROMPT', 'A') / subject (nothing)
+   calls       step 7 'K:a': after 0F 1A 27 16: reference 1A 26 10 0E:FF out 19 / subject 0F out 2A out
+   stream      step 7 'K:a': line 4: reference 'Write protect error writing drive A{0D}{0A}Abort, Retry, Ign...' / subject 'Current date is Sun 1984-01-01{0D}{0A}Enter new date: '
+   stream      step 12 'P:': line 0: reference 'a' / subject 'iaa'
+######## cmd_fmtctlc
+CB: AGREE; accepted 1 x own wording
+######## cmd_mode2
+CB: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+
+#### ZB_REV=f349b9a91 m3_zbfix.sh cmd_wplower cmd_fmtctlc cmd_mode2
+######## cmd_wplower
+CB: AGREE; accepted 1 x own wording
+######## cmd_fmtctlc
+CB: AGREE; accepted 1 x own wording
+######## cmd_mode2
+CB: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+#### cb_vs_ref.py --cb <Microsoft's answers on ZBDOS_f349b9a91> cmd_wplower cmd_fmtctlc cmd_mode2
+######## cmd_wplower: closest CF: 2 difference(s)
+   step 1 'Q:COPY T1.TXT W1.TXT': reference (nothing) / C-BIOS ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing')))
+   step 2 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS (nothing)
+######## cmd_fmtctlc: closest CF: 3 difference(s)
+   step 5 'S:': reference ('FORMAT_ABORTED', ()) / C-BIOS (nothing)
+   step 8 'T:DIR T1.TXT': reference ('PROMPT', 'A') / C-BIOS ('SWAP_KEY', ())
+   disk T1.TXT: reference (8, 32, '764018edee99') / C-BIOS None
+######## cmd_mode2: closest CF: AGREE

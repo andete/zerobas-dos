@@ -128,7 +128,7 @@ and the question is asked again on a new line (W, seen in [diskve_20261214.out](
 and [abort_20261214.out](../../evidence/abort_20261214.out)); a key typed while the ROM was still retrying, before
 the question, is not taken as the answer ([dmkerr_20261214.out](../../evidence/dmkerr_20261214.out)'s first run:
 the question came again). Every call passed B = 1, so whether the line depends on B is not measured; nor the codes
-between 21h and FDh, drive values above 1, or lower-case keys `[A]`.
+between 21h and FDh, or drive values above 1 `[A]`. Lower-case a / r / i are taken as A / R / I on all four ([review_measure_20261219.out](../../evidence/review_measure_20261219.out)).
 
 **Where 0Ah comes from: a media byte the disk ROM refuses.** Empty 720 KB disks of ours, swapped in while a program
 waits, then a directory search (warm.asm G 3, the handler recorded and handed on), with one byte changed each:
@@ -412,7 +412,7 @@ nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and th
   interrupts off and IX = `$DC5B`, SETDTA returns A = DFh `[M]`.
 - The functions without a measured entry (00h, 1Ch-20h, 25h, 29h) `[A]`.
 - IY through route 2; which registers survive `$F36B` with non-zero values; interrupts after a route-2 call `[A]`.
-- The disk-error handler: which failure gives FEh / FFh ("Bad FAT"); the codes 21h-FDh; lower-case and other keys
+- The disk-error handler: which failure gives FEh / FFh ("Bad FAT"); the codes 21h-FDh; other keys
   at the question; what a broken chain's extra records read `[A]`. CRC and record-not-found errors are measured
   through DMK images (above); errors on a write are possible
   the same way but not run `[A]`; a seek error (06h) and write fault need real hardware or a changed openMSX `[A:

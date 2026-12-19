@@ -1,0 +1,16 @@
+# 2026-12-19 (docs review: program-environment.md / rom-surface.md "lower-case a / r / i not tried"): the disk-error -- review_measure_20261219.out
+# question answered in lower case. COPY onto a write-protected disk as cmd_open_wp (R, I, A, then A at the fourth
+# question), each key typed as r, i, a, a (prediction: taken as the upper-case keys; ours masks bit 5)
+F:T1.TXT="HELLO\r\n\x1a"
+D:ro
+Q:COPY T1.TXT W1.TXT
+U:Ignore?
+K:r
+S:
+K:i
+S:
+K:a
+S:
+K:a
+S:
+P:

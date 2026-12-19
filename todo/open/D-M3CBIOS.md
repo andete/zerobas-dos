@@ -136,6 +136,10 @@
       BUFIN's ^J.
       ➕ 2026-12-19, the count on C-BIOS 0.34 for the README: the 7 scripts out of CI all differ there, the 18 in CI
       agree ([cb034_out7_20261219.out](../../evidence/cb034_out7_20261219.out)).
+      ➕ 2026-12-19, the docs review's measurements ([review_measure_20261219.out](../../evidence/review_measure_20261219.out)):
+      three new scripts. cmd_fmtctlc and cmd_mode2 agree on C-BIOS 0.34 and join CI (20 scripts). cmd_wplower waits with
+      cmd_open_wp: our Retry never comes back on 0.34 (the handler fault above); on zerobas f349b9a91 it agrees. Microsoft's
+      pair on f349b9a91 does not abort at Ctrl-C at FORMAT's "?" (reported with D-FMTKEYS).
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.

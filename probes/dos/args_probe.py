@@ -108,8 +108,23 @@ def main():
         i = args.index("--subject")
         subject = args[i + 1]
         del args[i:i + 2]
+    claim = 0
+    if "--claim" in args:            # --claim N: a cartridge of ours claims N bytes before the disk ROM (runs/m4_claim.asm,
+        i = args.index("--claim")    # as commandcom_probe's --claim): MSX-DOS sits whole pages lower (2026-12-19: the
+        claim = int(args[i + 1])     # registers a program gets there, the docs review)
+        del args[i:i + 2]
     keys = args or ["CF"]
     com = assemble(name)
+    cart = []
+    if claim:
+        rom = probe_tmp.tmp("args_claim.rom")
+        subprocess.run(["pasmo", os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs", "m4_claim.asm"), rom],
+                       check=True, stdout=subprocess.DEVNULL)
+        b = bytearray(open(rom, "rb").read())
+        b[0x10:0x12] = claim.to_bytes(2, "little")
+        open(rom, "wb").write(bytes(b) + bytes(16384 - len(b)))
+        cart = ["-cart", rom]
+        print(f"claim {claim}")
     for key in keys:
         log = probe_tmp.tmp(f"args_{key}.log")
         dsk = probe_tmp.tmp(f"args_{key}.dsk")
@@ -125,7 +140,7 @@ def main():
         script = probe_tmp.tmp(f"args_{key}.tcl")
         open(script, "w").write("set throttle off\n" + DC.tcl_prelude(own=[(0xB000, 0xB0C4, "ARGS's record")]) + tcl(log))
         proc = subprocess.Popen(omsx_preflight.guarded(
-            [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+            [OMSX] + MACHINES[key] + cart + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
                                       "-script", script]),
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
         deadline = time.time() + 600

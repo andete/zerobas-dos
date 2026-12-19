@@ -1,0 +1,12 @@
+# 2026-12-19 (docs review: messages.md lists Ctrl-C at FORMAT's choice prompt, no script sent it): FORMAT, drive A, -- review_measure_20261219.out
+# then Ctrl-C at the disk ROM's choice prompt ("?"), on a blank disk of ours (nothing to lose if it went on)
+F:T1.TXT="HELLO\r\n\x1a"
+D:blank
+Q:FORMAT
+K:A
+S:
+K:\x03
+S:
+P:
+D:main
+T:DIR T1.TXT

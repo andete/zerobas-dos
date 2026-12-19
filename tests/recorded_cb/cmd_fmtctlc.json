@@ -1,0 +1,260 @@
+{
+ "format": 1,
+ "machines": {
+  "CB": {
+   "blank": "zero",
+   "calls": [
+    [
+     "09",
+     "0F",
+     "09",
+     "2A",
+     "02*14",
+     "09",
+     "0A",
+     "02*2",
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "0E:FF",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    []
+   ],
+   "disk": [],
+   "disk0": [
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6528
+    },
+    {
+     "name": "T1.TXT",
+     "size": 8
+    }
+   ],
+   "machine": "CBDOS_v0_34",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>"
+     ],
+     "step": "D:blank",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B)"
+     ],
+     "step": "Q:FORMAT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ?"
+     ],
+     "step": "K:A",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ?"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ?"
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ?"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ?"
+     ],
+     "step": "P:",
+     "timeout": true
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ?"
+     ],
+     "step": "D:main",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  and strike a key when ready",
+      "  Format complete",
+      "  A>T"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": true
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.08",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>FORMAT",
+      "  Drive name? (A,B) A",
+      "  1 - 1 side",
+      "  2 - 2 sides",
+      "  3 - 1 side, double track",
+      "  4 - 2 sides,double track",
+      "  ? 1",
+      "  and strike a key when ready",
+      "  Format complete",
+      "  A>T"
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": true
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
+    "A{0D}{0A}{0D}{0A}1 - 1 side{0D}{0A}2 - 2 sides{0D}{0A}3 - 1 side, double track{0D}{0A}4 - 2 sides,double track{0D}{0A}{0D}{0A}? ",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "1{0D}{0A}and strike a key when ready{0D}{0A}Format complete{0D}{0A}{0D}{0A}A>{BUFIN}T",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:T1.TXT=\"HELLO\\r\\n\\x1a\"",
+  "D:blank",
+  "Q:FORMAT",
+  "K:A",
+  "S:",
+  "K:\\x03",
+  "S:",
+  "P:",
+  "D:main",
+  "T:DIR T1.TXT"
+ ]
+}

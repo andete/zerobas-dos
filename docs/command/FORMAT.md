@@ -6,7 +6,7 @@ SPDX-License-Identifier: BSD-2-Clause
 # `FORMAT` — format a disk
 
 `FORMAT` asks for the drive, then shows **the disk ROM's own list of formats** (so the list differs per machine), waits
-for a key, formats the disk in that drive and says "Format complete". Ctrl-C at the drive question or at "Strike a key
+for a key, formats the disk in that drive and says "Format complete". Ctrl-C at the drive question, at the list's "?" or at "Strike a key
 when ready" stops it with "Aborted". A wrong drive letter is asked again; a choice not in the list is refused only after the key, with
 "Bad parameter", and nothing is written.
 
@@ -42,6 +42,7 @@ A>
 | `A` (or `B`) | echoed; then the ROM's format list and a "?" prompt (below) | `[M]` |
 | another letter (`C`) | echoed, "Drive name? (A,B)" again | `[M]` |
 | Ctrl-C at the drive question | "Aborted", back at `A>` | `[M]` |
+| Ctrl-C at "?" | "Aborted", back at `A>` | `[M [cmd_fmtctlc.json](../../tests/recorded/cmd_fmtctlc.json)]` (all four) |
 | a digit at "?" | echoed; then "Strike a key when ready", whether or not the digit is in the list | `[M]` |
 | Ctrl-C at "Strike a key when ready" | "Aborted", back at `A>`; nothing written | `[M [cmd_open_wp.json](../../tests/recorded/cmd_open_wp.json), [cmd_format2.json](../../tests/recorded/cmd_format2.json)]` (all four) |
 | any other key, digit in the list | the disk is formatted; "Format complete"; back at `A>` -- no "format another?" question | `[M]` |
