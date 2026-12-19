@@ -33,6 +33,8 @@ here since: the reference machines, the recorded answers and the comparator are 
 - Microsoft's `MSXDOS.SYS` (2432 B, 1.03) and `COMMAND.COM` (6528 B, 1.08) come from a private disk image outside
   this repo. **Copy the image before attaching it; never attach the original.**
 - Never commit the image, either file, or any byte of them. `.gitignore` refuses `*.dsk`.
+- The probes take the copy only inline, `DOSDISK=/path/to/copy.dsk bash probes/dos/runs/recorded.sh verify ...`;
+  the path is never written into the repo.
 - **Every memory read goes through [capture.tcl](../probes/lib/capture.tcl)**, loaded by
   `dos_capture.tcl_prelude(own=[...])`: `cap::read`, `cap::word`, `cap::byte`, `cap::screen`. Declare your
   program and buffers as `own`; everything else that is not a published data cell comes back masked. Disk images go
@@ -52,14 +54,14 @@ One file per item, as in zerobas: `todo/open/<id>.md`, a stub line in [TODO.md](
 
 ## References
 
-| Role | openMSX machine |
-| --- | --- |
-| Primary MSX1 + its own disk ROM | `National_CF-3300` |
-| Second MSX1 disk reference (the first plan) | `Philips_VG_8020` with `-ext Philips_NMS_1200`: replaced by the HBD-F1 machine below; openMSX's NMS 1200 extension had a bug (fixed upstream in 6f9fe7250, [phase0-f37d.md](phase0-f37d.md) rule 6) |
-| zerobas's disk ROM | machines of our own at the tag in [pins/zerobas.pin](../pins/zerobas.pin): `ZBDOS_<commit>` ([zb_machine.py](../probes/dos/zb_machine.py), zerobas's machine) and `CBDOS_v0_34` ([cbios_machine.py](../probes/dos/cbios_machine.py), C-BIOS's release disk machine, the same disk ROM); never zerobas's live `C-BIOS_MSX1_EU_REPACK_DISK`, which its builds rewrite |
-| MSX1 reference (Sony disk interface) | `Philips_VG_8020_HBDF1` (zerobas's machine file: the VG-8020 with a Sony HBD-F1) |
-| MSX2 reference | `Philips_NMS_8250` (one drive, a clock chip) |
-| Two-drive reference (2026-12-13) | `Philips_NMS_8255`: the NMS 8250 with two drives; drive B holds a disk of its own in the probes (`TWO_DRIVES`) |
+| Role | openMSX machine | code |
+| --- | --- | --- |
+| Primary MSX1 + its own disk ROM | `National_CF-3300` | `CF` |
+| Second MSX1 disk reference (the first plan) | `Philips_VG_8020` with `-ext Philips_NMS_1200`: replaced by the HBD-F1 machine below; openMSX's NMS 1200 extension had a bug (fixed upstream in 6f9fe7250, [phase0-f37d.md](phase0-f37d.md) rule 6) | -- |
+| zerobas's disk ROM | machines of our own at the tag in [pins/zerobas.pin](../pins/zerobas.pin): `ZBDOS_<commit>` ([zb_machine.py](../probes/dos/zb_machine.py), zerobas's machine) and `CBDOS_v0_34` ([cbios_machine.py](../probes/dos/cbios_machine.py), C-BIOS's release disk machine, the same disk ROM); never zerobas's live `C-BIOS_MSX1_EU_REPACK_DISK`, which its builds rewrite | `CB` (C-BIOS 0.34), `ZBDOS_<commit>` |
+| MSX1 reference (Sony disk interface) | `Philips_VG_8020_HBDF1` (zerobas's machine file: the VG-8020 with a Sony HBD-F1) | `HB` |
+| MSX2 reference | `Philips_NMS_8250` (one drive, a clock chip) | `M2` |
+| Two-drive reference (2026-12-13) | `Philips_NMS_8255`: the NMS 8250 with two drives; drive B holds a disk of its own in the probes (`TWO_DRIVES`) | `M5` |
 
 ## Test strategy
 
@@ -88,7 +90,8 @@ have lasting value"):
   screens drop empty rows and cannot show ESC sequences, and how much a screen holds depends on when it was shot;
   the stream does not. Its few exceptions (a file under test in a listing, its free bytes, our own wording, how far
   output got before a Ctrl-C) are counted and printed with every judgement ("accepted 2 x ..."), never silent.
-  Microsoft against itself repeats exactly on all 23 scripts and four machines. `ZB_NOCALLS=1` turns both off.
+  Microsoft against itself repeated exactly on all 23 scripts of 2026-12-15 and the four machines; every script
+  recorded since is verified the same way when it is added (`recorded.sh verify`). `ZB_NOCALLS=1` turns both off.
 - **What earns a place.** A script tests behaviour that stays true -- a command's effect, the error class and the keys
   it takes, an edge case -- and waits on markers (`P:`, `U:`, `E:`), never on time. A batch file ends at `E:`, not
   `P:`: COMMAND.COM prints `A>` before reading each batch line, so a prompt wait can return between two lines (cmd_batch
@@ -98,7 +101,8 @@ have lasting value"):
   (the CF-3300 alone asks after DIR on an unformatted disk, the NMS 8255 asks no swap question): elsewhere it
   goes to the prompt. A step whose wait times out took its picture after 60 s -- check each one
   ([wait_audit_20261218.out](../evidence/wait_audit_20261218.out)). `T:` and `P:` take any drive's prompt, A> to H>.
-  Exploratory runs stay in `evidence/` as evidence; they are not tests.
+  Exploratory runs are written outside the repository (under the temp root, `/tmp/zerobas-dos`); only an output that
+  something cites is copied into `evidence/` ([evidence/README.md](../evidence/README.md)). They are not tests.
 - **How our code is compared.** Our files run as the subject, never replayed; the reference side comes from
   the recorded answers, so no reference ROM and no Microsoft file is needed. [compare_recorded.py](../tools/compare_recorded.py)
   judges a subject's answer by the exactness levels of [spec-plan.md](spec-plan.md), not by equal screens: the disk
@@ -145,6 +149,9 @@ have lasting value"):
   ([m3_pasmo053_20261216.out](../evidence/m3_pasmo053_20261216.out)), so define a symbol after what it names -- builds C-BIOS 0.34's disk machine from its public repository and replays the C-BIOS answers in
   [ci_scripts.txt](../tests/recorded_cb/ci_scripts.txt) against our two files (the others: D-M3CBIOS). By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
   recorded answer that no longer holds is found.
+  Off the gate, by hand: `make release` (the release zip, [make_release.py](../tools/make_release.py)), `make capture-live`
+  (the capture library inside a real openMSX on C-BIOS) and `make transplant-selftest` (the two-machine transplant
+  method must find exactly the cell it planted); neither opens a Microsoft file.
 
 ## Copied tooling
 

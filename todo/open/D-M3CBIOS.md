@@ -1,4 +1,4 @@
-- [ ] **FIVE RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).**
+- [ ] **SEVEN RECORDED SCRIPTS WAIT OUT OF CI FOR A NEWER ZEROBAS DISK ROM THAN C-BIOS 0.34'S (D-M3CBIOS).**
       🎚️ TIER 2 — M3 ([build-design.md](../../docs/build-design.md) 5). Filed 2026-12-16.
       Microsoft's answers on C-BIOS 0.34 (zerobas's disk ROM) are recorded ([tests/recorded_cb/](../../tests/recorded_cb/),
       [recorded_cb.sh](../../probes/dos/runs/recorded_cb.sh)); our two files agree on 13 of 22 scripts there (17 since 2026-12-17: cmd_open_misc, cmd_drive, cmd_more and session_ctrl, below), which CI replays
@@ -134,6 +134,8 @@
       reported). cmd_edit's two new rows found our DIR taking `T2.` as `T2`: fixed, cmd_dir gains the dot rows
       ([zb_f349b9a91_20261219.out](../../evidence/zb_f349b9a91_20261219.out)). Left for 0.5: D-FMTKEYS, CONST's B / H,
       BUFIN's ^J.
+      ➕ 2026-12-19, the count on C-BIOS 0.34 for the README: the 7 scripts out of CI all differ there, the 18 in CI
+      agree ([cb034_out7_20261219.out](../../evidence/cb034_out7_20261219.out)).
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.

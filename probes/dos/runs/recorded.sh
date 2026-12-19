@@ -6,6 +6,7 @@
 # COMMAND.COM 1.08 on the three reference machines, and verified (each answer run again and compared).
 #   bash probes/dos/runs/recorded.sh record [script ...]     record (overwrites those machines' entries)
 #   bash probes/dos/runs/recorded.sh verify [script ...]     run live, compare; a summary line per script and machine
+#   bash probes/dos/runs/recorded.sh record-calls [script ...]  record again with every $0005 call and the console stream
 # Machines: RECORDED_MACHINES (default "CF HB M2 M5"); cmd_copyab on the one-drive three (two diskettes swapped);
 # cmd_twodrive runs on the two-drive NMS 8255 (M5) only, as on a
 # one-drive machine its DIR B: stops at a swap prompt.

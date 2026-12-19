@@ -22,8 +22,8 @@ The plan below is kept as it was written; two parts of it were replaced as the w
   evidence tag; the interface pages had three review passes ([spec-completeness.md](spec-completeness.md)), none of
   them taken to FINAL.
 - **The code did not wait for every open point.** The build started on 2026-12-14 (M0), when the completeness map's
-  rows were measured; the `[A]` points left on the pages were measured as each milestone met them. M1, M2 and M3 are
-  done, M4 (the corpus differential test) has had its first runs ([build-design.md](build-design.md) section 5,
+  rows were measured; the `[A]` points left on the pages were measured as each milestone met them. M1-M4 are done (M4,
+  the corpus differential test, closed 2026-12-18) ([build-design.md](build-design.md) section 5,
   [README.md](../README.md)).
 
 ## Purpose and scope

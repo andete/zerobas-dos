@@ -10,7 +10,7 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 
 ## Phase 0 — measure before any code
 
-*Phase 0 led into the code: M1-M3 are done (docs/build-design.md §5). The open items below stayed under this heading as they were filed; they are current work.*
+*Phase 0 led into the code: M1-M4 are done (docs/build-design.md §5). The open items below stayed under this heading as they were filed; they are current work.*
 
 - [x] **MASK THE REFERENCE'S CODE IN RAM BEFORE ANY CAPTURE (D-P0MASK, 2026-12-03).** -> [D-P0MASK](todo/done/D-P0MASK.md) <!-- item:done/D-P0MASK -->
 
@@ -23,7 +23,7 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 - [x] **WHICH CORPUS PROGRAMS USE MORE THAN $0005 AND PAGE 0 (D-P0CORPUS).** -> [D-P0CORPUS](todo/done/D-P0CORPUS.md) <!-- item:done/D-P0CORPUS -->
 
 - [x] **THE SWAP MATRIX'S REFERENCE TRANSCRIPTS (D-P0BASELINE).** -> [D-P0BASELINE](todo/done/D-P0BASELINE.md) <!-- item:done/D-P0BASELINE -->
-- [ ] **FIVE RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).** -> [D-M3CBIOS](todo/open/D-M3CBIOS.md) <!-- item:open/D-M3CBIOS -->
+- [ ] **SEVEN RECORDED SCRIPTS WAIT OUT OF CI FOR A NEWER ZEROBAS DISK ROM THAN C-BIOS 0.34'S (D-M3CBIOS).** -> [D-M3CBIOS](todo/open/D-M3CBIOS.md) <!-- item:open/D-M3CBIOS -->
 - [ ] **RUN OUR PAIR AGAINST MICROSOFT'S ON EVERY OPENMSX MACHINE WITH A DISK DRIVE (D-MSWEEP).** -> [D-MSWEEP](todo/open/D-MSWEEP.md) <!-- item:open/D-MSWEEP -->
 - [x] **MSX-DOS MOVES DOWN WHEN THE DISK ROM'S RAM STARTS LOWER; OURS NOW MOVES TOO (D-M4RELOC).** -> [D-M4RELOC](todo/done/D-M4RELOC.md) <!-- item:done/D-M4RELOC -->
 

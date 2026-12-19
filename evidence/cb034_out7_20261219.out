@@ -1,0 +1,17 @@
+Result: 2026-12-19, both ours on C-BIOS 0.34's disk machine (CI's machine, an older zerobas disk ROM) against Microsoft's answers there (tests/recorded_cb/), the 7 recorded scripts not in tests/recorded_cb/ci_scripts.txt: all 7 differ (the disk ROM's faults: D-M3CBIOS); the other 18 agree in CI. On zerobas f349b9a91 all 25 agree (zb_f349b9a91_20261219.out).
+
+#### SUBJECT_CB=1 bash probes/dos/runs/subject.sh cmd_copy cmd_copyab cmd_open_wp cmd_progenv cmd_reload_drive session_errors cmd_wpdel
+######## cmd_copy
+CB: 5 difference(s)
+######## cmd_copyab
+CB: 7 difference(s); accepted 1 x own wording
+######## cmd_open_wp
+CB: 14 difference(s)
+######## cmd_progenv
+CB: 20 difference(s)
+######## cmd_reload_drive
+CB: 6 difference(s); accepted 1 x own wording
+######## session_errors
+CB: 11 difference(s)
+######## cmd_wpdel
+CB: 10 difference(s)

@@ -38,15 +38,16 @@ About this project:
 - [docs/build-design.md](docs/build-design.md): how the code is built and laid out in memory, and the milestones.
 - [docs/spec-plan.md](docs/spec-plan.md) and [docs/spec-method.md](docs/spec-method.md): how the behaviour was
   measured.
-- [docs/spec-completeness.md](docs/spec-completeness.md): what is still open.
+- [docs/spec-completeness.md](docs/spec-completeness.md): what had to be known before the code was written (a map,
+  kept as it was; what is open now is in [TODO.md](TODO.md)).
 - [TODO.md](TODO.md): the work list.
 
 ## Status
 
 This is a **preview**. It boots, the commands work, and programs start and return to the prompt.
 
-It has been tested in the [openMSX](https://openmsx.org) emulator on a National CF-3300 and a Philips VG-8020
-(MSX1), and a Philips NMS 8250 and NMS 8255 (MSX2). Each test session is recorded with Microsoft's two files, then
+It has been tested in the [openMSX](https://openmsx.org) emulator on a National CF-3300 and a Philips VG-8020 with
+the HBD-F1 drive (MSX1), and a Philips NMS 8250 and NMS 8255 (MSX2). Each test session is recorded with Microsoft's two files, then
 replayed with ours, and the screen, the DOS calls and the disk must come out the same. Each of our files was also
 tested alongside Microsoft's other file. A fifth machine, [C-BIOS](https://github.com/cbios/cbios) with zerobas's
 disk ROM, runs in CI on every push.
@@ -57,16 +58,16 @@ Known limits:
   program depends on something MSX-DOS does not promise: memory it never loaded, COMMAND.COM's own code, or
   registers the published interface leaves open. These are documented as not supported
   ([D-P0CORPUS](todo/done/D-P0CORPUS.md)).
-- On C-BIOS 0.34 with zerobas's disk ROM, 6 of the 24 test sessions still differ, all because of the disk ROM.
-  On zerobas's current disk ROM ours agrees with Microsoft's in 23 of 24 ([D-M3CBIOS](todo/open/D-M3CBIOS.md)).
+- On C-BIOS 0.34 with its disk ROM (an older zerobas), 7 of the 25 test sessions differ between Microsoft's files and
+  ours, all because of that disk ROM: for example Retry after a disk error, or answers to a write-protected disk
+  ([cb034_out7_20261219.out](evidence/cb034_out7_20261219.out)). On zerobas's current disk ROM (f349b9a91, 2026-12-19) ours agrees with Microsoft's in all 25
+  ([D-M3CBIOS](todo/open/D-M3CBIOS.md)).
 - A cartridge that takes RAM from the disk ROM pushes MSX-DOS lower in memory. Microsoft's DOS copes with up to 27
   pages (256 bytes each) of this, ours with 25; beyond that ours stops with "not enough memory"
   (a known limit, as no known cartridge takes that much: [D-M4RELOC](todo/done/D-M4RELOC.md)).
-- Three small differences from Microsoft's remain:
-  - on MSX2, after `CALL SYSTEM` from BASIC, the prompt comes back a little sooner;
-  - `COPY` from a drive that does not exist, the first time after the start: Microsoft's shows "Write error" after
-    "Invalid drive specification" (it reads leftover memory), ours does not;
-  - one batch-file case on the VG-8020 shows an extra leading space.
+- One small difference from Microsoft's remains: `COPY` from a drive that does not exist, the first time after the
+  start: Microsoft's shows "Write error" after "Invalid drive specification" (it reads leftover memory), ours does
+  not ([COPY.md](docs/command/COPY.md)).
 
 Problems found on real hardware or with real programs are very welcome; see [Contributing](#contributing).
 
@@ -81,7 +82,16 @@ Download the zip from the [releases page](https://github.com/andete/zerobas-dos/
 To use the two files on a disk of your own, format it on an MSX (`CALL FORMAT` in Disk BASIC, or MSX-DOS's
 `FORMAT`), copy `MSXDOS.SYS` and `COMMAND.COM` onto it, and boot from it.
 
-To try it in openMSX on C-BIOS with zerobas's disk ROM:
+To try it in openMSX, insert the disk image in drive A of an MSX with a disk drive and start it, for example:
+
+```bash
+openmsx -machine Philips_NMS_8250 -diska zerobas-dos.dsk
+```
+
+(use the `.dsk` file's name from the zip). You get the banner, the date prompt on machines without a clock, and
+`A>`.
+
+For developers, to run it on C-BIOS with zerobas's disk ROM from a checkout:
 
 ```bash
 make dos && python3 -u probes/dos/runs/cb_desk.py
@@ -156,6 +166,7 @@ disk), and never disassemble them or trace their code.
 What was allowed as a source:
 - the published MSX-DOS interface (the MSX2 Technical Handbook and the MSX Technical Data Book);
 - ECMA-107 for the FAT12 disk format;
+- the chips' own datasheets (the Z80, the disk controllers);
 - our own measurements.
 
 Disassemblies, the MSX Red Book and community reverse-engineering notes were not used. The full rules are in
@@ -175,3 +186,5 @@ emulator and machine) you used and what you typed.
 ## Licence
 
 BSD 2-Clause, see [LICENSE](LICENSE).
+
+MSX and MSX-DOS are trademarks of their owners; zerobas-dos is not affiliated with them.
