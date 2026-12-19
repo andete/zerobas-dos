@@ -32,14 +32,14 @@ colon alone (`B:`).
 
 Any other first word is a file name: a bare name `NAME` runs `NAME.COM` or `NAME.BAT`, **whichever comes first in
 the disk's directory** (see the table below). The arguments go after the name, separated by spaces (`ARGS FOO.TXT
-BAR.DAT`); what a program receives is in [phase0-surface.md](../phase0-surface.md). A drive prefix (`A:ARGS`) runs
+BAR.DAT`); what a program receives is in [program-environment.md](../interface/program-environment.md). A drive prefix (`A:ARGS`) runs
 the program from that drive.
 
 ## Editing a line
 
 The previous command line is kept as the **template**; these keys edit the new line against it (MSX2 Technical Handbook
 ch.3 2.1, tables 3.5-3.7) `[P]`. Each case below started from the template `DIR T2.TXT`; the key codes are the ones the
-named MSX keys send, and the line executed shows the result. The same on the three machines `[M [cmd_edit_20261213.out](../../evidence/cmd_edit_20261213.out)]`:
+named MSX keys send, and the line executed shows the result. The same on the three machines `[M [cmd_edit_20261213.out](../../evidence/cmd_edit_20261213.out)]`, and on all four (the NMS 8255 too) in the recording `[M [cmd_edit.json](../../tests/recorded/cmd_edit.json)]`:
 
 | function, keys | measured case | result | |
 | --- | --- | --- | --- |
@@ -47,8 +47,8 @@ named MSX keys send, and the line executed shows the result. The same on the thr
 | COPYALL: DOWN, ^_ (1Fh) | COPYALL | `DIR T2.TXT` | `[P]` `[M]` |
 | COPYUP: SELECT, ^X (18h) | COPYUP `.`, COPYALL | `DIR T2.TXT`: copies up to the key given, which is not typed; a key not in the template (`Z`) copies nothing | `[P]` `[M]` |
 | SKIP1: DEL (7Fh) | 4 x COPY1, SKIP1, COPYALL | `DIR 2.TXT` | `[P]` `[M]` |
-| COPYUP's search start | 4 x COPY1 (at the `T` of `T2`), COPYUP `T`, Enter | `DIR T2.`: the search starts at the character after the current one, so the `T` under the cursor is not the match (2026-12-19, zerobas's measurement confirmed on the four, [zb_f349b9a91_20261219.out](../../evidence/zb_f349b9a91_20261219.out)) | `[M]` |
-| BS after SKIP1 | 5 x COPY1, SKIP1, BS, COPYALL | `DIR 2.TXT`: BS takes the `T` off the line and moves the template back one place, onto the skipped `2` | `[M]` |
+| COPYUP's search start | 4 x COPY1 (at the `T` of `T2`), COPYUP `T`, Enter | `DIR T2.`: the search starts at the character after the current one, so the `T` under the cursor is not the match (2026-12-19, as zerobas measured; the same on all four machines) | `[M [cmd_edit.json](../../tests/recorded/cmd_edit.json)]` |
+| BS after SKIP1 | 5 x COPY1, SKIP1, BS, COPYALL | `DIR 2.TXT`: BS takes the `T` off the line and moves the template back one place, onto the skipped `2` (all four machines) | `[M [cmd_edit.json](../../tests/recorded/cmd_edit.json)]` |
 | SKIPUP: CLS, ^L (0Ch) | SKIPUP `2`, COPYALL | `2.TXT` (Bad command or file name) | `[P]` `[M]` |
 | VOID: UP, ESC (1Bh), ^U (15h), ^^, ^[ | `XYZ`, VOID, COPYALL | `DIR T2.TXT`: the line dropped, the template kept | `[P]` `[M]` |
 | BS: LEFT, BS (08h), ^H, ^] | COPYALL, 6 x BS, `T1.TXT` | `DIR T1.TXT` | `[P]` `[M]` |
@@ -64,7 +64,7 @@ named MSX keys send, and the line executed shows the result. The same on the thr
 | cold start, no AUTOEXEC.BAT, no clock (CF-3300, VG-8020 + HBD-F1) | the banner, then "Current date is ..." / "Enter new date:" ([DATE.md](DATE.md)), then `A>` | `[M]` |
 | cold start, no AUTOEXEC.BAT, clock (NMS 8250) | the banner, then `A>` straight away: no date prompt | `[M]` |
 | a line longer than the screen width | wraps (the CF-3300's 29-column lines wrap "Not ready error reading drive A" before the `A`) | `[M]` |
-| a .COM and a .BAT of the same name | **the one first in the directory runs**; other files of that name are passed over: with `XT.TXT` before `XT.COM`, `XT` ran XT.COM (VG-8020 + HBD-F1; on the CF-3300 the typed `XT` arrived as `X`, so it did not test this); `XB.BAT` before `XB.COM` ran the batch file, `SAME.COM` before `SAME.BAT` the program `[M [m2_slice4_20261216.out](../../evidence/m2_slice4_20261216.out), [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]`. A name with only other extensions is not measured `[A]` | `[M]` |
+| a .COM and a .BAT of the same name | **the one first in the directory runs**; other files of that name are passed over: with `XT.TXT` before `XT.COM`, `XT` ran XT.COM (VG-8020 + HBD-F1; the CF-3300's run lost a typed key there, so it did not test this); `XB.BAT` before `XB.COM` ran the batch file, `SAME.COM` before `SAME.BAT` the program `[M [m2_slice4_20261216.out](../../evidence/m2_slice4_20261216.out), [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]`. A name with only other extensions is not measured `[A]` | `[M]` |
 | a name that is neither an internal command nor a .COM / .BAT file | `Bad command or file name` | `[M]` |
 | `B:` | the prompt becomes `B>`; the first disk access on B: of a one-drive machine asks "Insert diskette for drive B: / and strike a key when ready" | `[M]` |
 | `B:` on a two-drive machine (NMS 8255) | `B>`; B: is its own drive: no "insert diskette" swaps; with drive B empty, "Not ready error reading drive B" / "Abort, Retry, Ignore?" `[M [cmd_twodrive_20261213.out](../../evidence/cmd_twodrive_20261213.out)]` | `[M]` |

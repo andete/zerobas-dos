@@ -21,13 +21,13 @@ Forms `[P]`: `COPY <file spec> [<destination>]`, `+` to concatenate, `/A` and `/
 | `COPY T1.TXT C1.TXT` | `1 file copied` | C1.TXT, a copy of T1.TXT |
 | `COPY T1.TXT+T2.TXT C2.TXT` | `1 file copied` | C2.TXT: T1.TXT then T2.TXT |
 | `COPY T*.TXT *.BAK` | `2 files copied` | T1.BAK and T2.BAK |
-| `COPY CON C6.TXT`, then `ABC`, Ctrl-Z | `1 file copied` | C6.TXT: `ABC` CR LF Ctrl-Z |
+| `COPY CON C6.TXT`, then `ABC`, Return, Ctrl-Z, Return | `1 file copied` | C6.TXT: `ABC` CR LF Ctrl-Z |
 
 ## What happens
 
 T1.TXT is `HELLO` CR LF `WORLD` CR LF Ctrl-Z (15 bytes) in the runs of
 [cmd_copy_20261203.out](../../evidence/cmd_copy_20261203.out) and [cmd_copy2.json](../../tests/recorded/cmd_copy2.json),
-and `HELLO` CR LF Ctrl-Z (8 bytes) in those of [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out):
+and `HELLO` CR LF Ctrl-Z (8 bytes) in those of [cmd_open_files.json](../../tests/recorded/cmd_open_files.json) (first run: [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)):
 different test disks. T2.TXT is `SECOND` CR LF Ctrl-Z (9 bytes), B1.DAT `AB` Ctrl-Z `CD` (5 bytes). Rows tagged `[M]`
 alone are from cmd_copy.
 
@@ -35,11 +35,11 @@ alone are from cmd_copy.
 | --- | --- | --- | --- |
 | `COPY T1.TXT C1.TXT` | `1 file copied` | C1 = T1's bytes; **T1's date and time kept**; attribute 00h | `[M]` |
 | `COPY T2.TXT C1.TXT` (target exists) | `1 file copied` | C1 replaced by T2's bytes | `[M]` |
-| `COPY T1.TXT` (no target), `COPY T1.TXT T1.TXT` | `1 file copied` | T1 rewritten onto itself, same bytes; its attribute becomes 00h | `[M]` |
+| `COPY T1.TXT` (no target), `COPY T1.TXT T1.TXT` | `1 file copied` | T1 rewritten onto itself, same bytes; its read-only, hidden and system flags are cleared (attribute 00h) | `[M]` |
 | `COPY BIG2.DAT` (64 KB onto itself) | `1 file copied` | **49,618 bytes left**: what one buffer held (see the warning) | `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
 | `COPY T1.TXT+T2.TXT C2.TXT` | `1 file copied` | 15 + 9 − 1 = 23 bytes: T1's Ctrl-Z dropped (text by default); **today's date** | `[M]` |
 | `COPY T1.TXT+T2.TXT *.CAT` (`+` into a wildcard target) | `1 file copied` | **gathered into T1.CAT** (23 bytes, text): the target named by the pattern over the first source | `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
-| `COPY T?.TXT C9.TXT` (two files, a fixed target) | `1 file copied` | **concatenated** (8 + 9 − 1 = 16 bytes); today's date (the NMS 8250: its clock's) | `[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)]` |
+| `COPY T?.TXT C9.TXT` (two files, a fixed target) | `1 file copied` | **concatenated** (8 + 9 − 1 = 16 bytes); today's date (the NMS 8250: its clock's) | `[M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json)]` |
 | `COPY /B T1.TXT+B1.DAT C3.DAT` | `1 file copied` | 15 + 5 = 20 bytes: nothing dropped | `[M]` |
 | `COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT` | `1 file copied` | 65,536 bytes | `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
 | `COPY T1.TXT+NOSUCH.TXT C4.TXT` | `File not found` | no C4.TXT | `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
@@ -50,19 +50,20 @@ alone are from cmd_copy.
 | `COPY B1.DAT C5.DAT` | `1 file copied` | all 5 bytes, the Ctrl-Z inside kept (one file: binary) | `[M]` |
 | `COPY BIG.DAT BIG2.DAT` (64 KB, one file) | `1 file copied` | 65,536 bytes, **BIG's date and time kept** | `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
 | `COPY T*.TXT *.BAK` | `2 files copied` | T1.BAK, T2.BAK, **today's date** | `[M]` |
-| `COPY T1.* C7.*` (wildcards, one file to one) | the name is listed, `1 file copied` | **T1's date kept** | `[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)]` |
+| `COPY T1.* C7.*` (wildcards, one file to one) | the name is listed, `1 file copied` | **T1's date kept** | `[M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json)]` |
 | `COPY NOSUCH.TXT X.TXT` | `File not found` | nothing | `[M]` |
-| a hidden or system file as the source | `File not found` | nothing | `[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)]` |
+| a hidden or system file as the source | `File not found` | nothing | `[M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json)]` |
 | `COPY E0.TXT E1.TXT` (E0 empty) | `1 file copied` | **no E1.TXT**: a target nothing was read for is not made | `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
-| `COPY T1.TXT NUL` | `1 file copied` | nothing written | `[M]` `[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out), [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
-| `COPY T1.TXT CON` | the text, then `1 file copied` | | `[M]` `[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out), [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
+| `COPY T1.TXT NUL` | `1 file copied` | nothing written | `[M]` `[M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json), [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
+| `COPY T1.TXT CON` | the text, then `1 file copied` | | `[M]` `[M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json), [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
 | `COPY T1.TXT CON.TXT`, `COPY T1.TXT NUL.XYZ` | as CON and NUL: the extension is not looked at | | `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
 | `COPY NUL T9.TXT`, `COPY NUL E2.TXT` | `1 file copied` | **no file made**: nothing is read, so the target is never made (as E0.TXT above; the calls: Implementation notes) | `[M [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out), [cmd_copy2.json](../../tests/recorded/cmd_copy2.json), [m2_copycalls_20261215.out](../../evidence/m2_copycalls_20261215.out)]` |
-| `COPY CON C6.TXT`, `ABC`, Ctrl-Z | `1 file copied` | `ABC` CR LF Ctrl-Z (6 bytes), today's date | `[M]` |
+| `COPY CON C6.TXT`, `ABC`, Return, Ctrl-Z, Return | `1 file copied` | `ABC` CR LF Ctrl-Z (6 bytes), today's date | `[M]` |
 | `COPY T1.TXT AUX` | `1 file copied` at once | | `[M [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
 | `COPY T1.TXT PRN`, `COPY T1.TXT LST` (no printer) | waits for the printer; **CTRL+STOP** ends it with `^C` (a typed Ctrl-C does not) | | `[M [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
-| onto a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; R asks again, I goes on to the next write (asked again), **A is followed by a second question** (a second A ends it) | nothing written | `[M [cmd_open_wp_20261203.out](../../evidence/cmd_open_wp_20261203.out)]` |
-| a drive that is not there (`COPY C:X Y`, `COPY T1.TXT C:`, `COPY T1.TXT+C:X Z.TXT`, ...) | `Invalid drive specification` and the count on the same row: `Invalid drive specification       0 files copied` (the first such COPY after programs ran also said `Write error`: Implementation notes) | nothing | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
+| onto a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; R asks again, I goes on to the next write (asked again), **A is followed by a second question** (a second A ends it) | nothing written | `[M [cmd_open_wp.json](../../tests/recorded/cmd_open_wp.json)]` |
+| over an existing file on a write-protected disk | the same question once; `A` ends it | nothing written, the old file kept whole | `[M [cmd_wpdel.json](../../tests/recorded/cmd_wpdel.json)]` |
+| a drive that is not there (`COPY C:X Y`, `COPY T1.TXT C:`, `COPY T1.TXT+C:X Z.TXT`, ...) | `Invalid drive specification` and the count on the same row: `Invalid drive specification       0 files copied` (Microsoft's also said `Write error` the first time after COMMAND.COM was loaded: Implementation notes) | nothing | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
 
 Every file's bytes were identical on the three machines `[M]`.
 

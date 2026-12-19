@@ -40,6 +40,10 @@ Every address the pages name, in one list. "Who" is who provides it.
 
 **The addresses from `$C300` to `$DC80` are for MSX-DOS at `($0006)` = `$D606`, the usual case.** When the disk ROM's RAM starts lower (a cartridge or a program that claims RAM), MSXDOS.SYS and COMMAND.COM sit whole pages lower, and all of these addresses move down by the same pages: `$D606` becomes `$D506`, `$D406`, ... ([program-environment.md](program-environment.md), [shell.md](shell.md)). A program takes the top of its memory from `($0006)`.
 
+**The disk ROM's own RAM below its fixed work area moves too, by the bytes claimed (not whole pages):** `$DD0E`, the FAT
+buffers and the DPBs below. Drive A's DPB, `$F197` on the NMS 8250, is `$F0CF` after a claim of 200 bytes
+([m4_cmdplace_20261216.out](../../evidence/m4_cmdplace_20261216.out)); so is IX at a program's entry.
+
 | address | what | who | page |
 | --- | --- | --- | --- |
 | `$0000` | warm boot | MSXDOS.SYS | [C](program-environment.md), [D](shell.md) |
@@ -53,18 +57,26 @@ Every address the pages name, in one list. "Who" is who provides it.
 | `$D606` | MSXDOS.SYS's resident part starts | MSXDOS.SYS | [C](program-environment.md) |
 | `$D613`-`$D618` | the checksum registration (start, words, sum) | MSXDOS.SYS's memory, written by COMMAND.COM | [D](shell.md) |
 | `$D619`, `$D61A`, `$D61B`-`$D6D4` | batch running; COMMAND.COM's warm flag; the batch state (FCB at `$D62F`), up to `$D6D4` for a full command line | the same | [D](shell.md) |
-| `$DA40` | MSXDOS.SYS's copy of an FCB handed to the ROM; a program's IY at entry | MSXDOS.SYS | [B](rom-surface.md), [C](program-environment.md) |
+| `$DA40` | Microsoft's MSXDOS.SYS's copy of an FCB handed to the ROM (ours: `$DC5B`); a program's IY at entry | MSXDOS.SYS | [B](rom-surface.md), [C](program-environment.md) |
+| `$DBFE`-`$DBFF` | the word under COMMAND.COM's SP at re-entry | MSXDOS.SYS | [D](shell.md) |
 | `$DC00` | COMMAND.COM's SP at re-entry | | [D](shell.md) |
+| `$DC5B` | the FCB COMMAND.COM is loaded with (IY at its entry); ours also hands the ROM its FCB copies there | MSXDOS.SYS | [B](rom-surface.md), [D](shell.md) |
 | `$DD0E` (CF-3300; `$DD08`, `$DD09`) | the bottom of the disk ROM's RAM under DOS, as `$4030` returns it | disk ROM | [B](rom-surface.md) |
 | `$DF94`, `$E595` (CF-3300; +1, +2 on the others) | drive B's and drive A's FAT buffers | disk ROM | [B](rom-surface.md) |
 | `$F195`, `$F1AA` (CF-3300; +1, +2 on the others) | drive A's and drive B's DPB | disk ROM | [A](boot-in.md), [B](rom-surface.md) |
 | `$F1C9` | disk-ROM RAM routine: STROUT's entry | disk ROM | [B](rom-surface.md) |
 | `$F23B`, `$F30E`, `$F338` | printer echo; date format; clock present | disk-ROM work area | [D](shell.md) |
-| `$F355`-`$F35C` (`$F357` measured) | the drive table: each drive's DPB address; `$50A9` returns the next free slot (`$F359`) | disk ROM | [B](rom-surface.md) |
+| `$F306` | the ROM's flag cell, set before every function's entry | MSXDOS.SYS writes it, the ROM reads it | [B](rom-surface.md) |
+| `$F323`, `$F325` | the disk-error and Ctrl-C handler pointers (DISKVE, BREAKV) | MSXDOS.SYS writes them at its start | [B](rom-surface.md) |
+| `$F340` | MSX-DOS's warm flag | disk ROM and MSXDOS.SYS; BASIC's `$4022` writes it | [A](boot-in.md), [D](shell.md) |
+| `$F355`-`$F35C` (`$F357`, `$F359` measured) | the drive table: each drive's DPB address; `$50A9` returns the next free slot (`$F359`) | disk ROM | [B](rom-surface.md) |
 | `$F368`, `$F36B` | disk ROM into page 1; RAM back | disk ROM (RAM routines) | [B](rom-surface.md) |
 | `$F37D` | the disk ROM's BDOS entry | disk ROM | [A](boot-in.md), [B](rom-surface.md) |
 | `$F38C` | the BIOS's inter-slot call routine, used by the ROM's BDOS | BIOS | [B](rom-surface.md) |
+| `$003B`, `$004B` | page-0 addresses the disk ROM's RAM code calls (not published entries; `$003B` sets a secondary-slot register) | page 0 under DOS | [B](rom-surface.md) |
 | `$4010`, `$4013` | DSKIO, DSKCHG `[P]` | disk ROM | [B](rom-surface.md) |
+| `$4022`, `$4025` | the disk ROM's BASIC and FORMAT entries | disk ROM | [B](rom-surface.md), [D](shell.md) |
+| `$535D` | prints "^C" (A = 03h), called by the Ctrl-C handler | disk ROM | [B](rom-surface.md) |
 | `$41EF`-`$55FF`, `$4030`, `$50A9`, `$5604`, `$402D` | the de-facto BDOS entries; unpublished start calls | disk ROM | [B](rom-surface.md) |
 
 ## What is still open

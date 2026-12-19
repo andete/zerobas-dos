@@ -137,7 +137,7 @@ ftab:                ; from 01h: each function's de-facto entry (rom-surface.md,
         dw FCB+4462h       ; 0F FOPEN
         dw FCB+456Fh       ; 10 FCLOSE
         dw FCB+4FB8h       ; 11 SFIRST
-        dw FCB+5006h       ; 12 SNEXT: the copy SFIRST left, no FCB of the caller's
+        dw FCB+5006h       ; 12 SNEXT: from the caller's FCB, copied in and back (program-environment.md)
         dw FCB             ; 13 FDEL (entry not seen)
         dw FCB+4775h       ; 14 RDSEQ
         dw FCB+477Dh       ; 15 WRSEQ

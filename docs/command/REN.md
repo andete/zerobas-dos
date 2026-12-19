@@ -32,6 +32,7 @@ A>RENAME <file spec> <new name>
 | `REN *.TMP *.OLD` | every match renamed | `[M]` `[P]` |
 | a drive that is not there on the first name (`REN C:X Y`) | `Invalid drive specification` | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
 | a drive on the new name (`REN X C:Y`, X not on the disk) | `Rename error` | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
+| on a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; `I` answers it once and it is back at `A>`, no `Rename error` (Abort and Retry not tried) | `[M [cmd_open_wp.json](../../tests/recorded/cmd_open_wp.json)]` |
 | `REN B:...` on a two-drive machine (NMS 8255) | works on drive B's disk | `[M [cmd_twodrive_20261213.out](../../evidence/cmd_twodrive_20261213.out)]` |
 
 ## Implementation notes

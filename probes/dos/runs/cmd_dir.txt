@@ -5,6 +5,7 @@
 F:T1.TXT="HELLO\r\nWORLD\r\n\x1a"
 F:T2.TXT="SECOND\r\n\x1a"
 F:B1.DAT="AB\x1aCD"
+F:NOEXT="NO EXTENSION\r\n\x1a"
 T:DIR T1.TXT
 T:DIR /W
 T:DIR *.TXT
@@ -27,6 +28,10 @@ K:\r
 P:
 # (2026-12-19: a name ending in '.', after cmd_edit's DIR T2. found our DIR taking T2. as T2 -- a blank extension
 # after a dot; answers recorded again)
+# (2026-12-19: NOEXT, a file of ours with no extension, so the dot rows can tell "an empty extension" from "a
+# trailing dot finds nothing" (the docs review: setup must separate); answers recorded again)
 T:DIR T1.
 T:DIR .
 T:DIR *.
+T:DIR NOEXT.
+T:DIR NOEXT

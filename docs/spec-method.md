@@ -45,7 +45,7 @@ zerobas's paths; [dev-workflow.md](dev-workflow.md), "Copied tooling").
 - **A fact lives in one place.** A page LINKS to the page that holds a shared fact, never restates it: two copies
   drift.
 - **Evidence** -- probe programs and session scripts -- lives in [probes/dos/](../probes/dos/) (the kept run scripts
-  in [probes/dos/runs/](../probes/dos/runs/)); their outputs, each with a `Result:` line first, in
+  in [probes/dos/runs/](../probes/dos/runs/)); their outputs (the newer ones with a `Result:` line first) in
   [evidence/](../evidence/); the recorded answers in [tests/recorded/](../tests/recorded/). Pages cite them.
 - **No state banner.** A page carries no DRAFT / REVIEWED / FINAL line; what is not known is in its Open list, and
   its review history is in git.

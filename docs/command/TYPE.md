@@ -50,7 +50,7 @@ For implementers: how the reference does it, as measured.
 - A drive that is not there: `Invalid drive specification` with no disk call
   `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]`.
 - How it reads `[M [type_read_20261217.out](../../evidence/type_read_20261217.out)]`: SETDTA `$0100`, FOPEN of the
-  FCB at `$005C`, then one random block read (27h) of `C200h` bytes -- `$0100` up to `$C2FF`, the buffer COPY uses --
+  FCB at `$005C`, then one random block read (27h) of `C200h` bytes -- `$0100` up to `$C2FF`, the area of COPY's buffer and one byte more (COPY's ends at `$C2FE`) --
   and every character of it printed (CONOUT, until a Ctrl-Z), then the next read. A 60,001-byte file takes two reads
   (49,664 and 10,337 bytes). No disk read comes between the characters of one buffer, so a Ctrl-C typed while a
   file is shown is taken; one typed while the disk ROM reads can be lost

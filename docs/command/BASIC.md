@@ -30,7 +30,7 @@ Ok
 | case | what happens | |
 | --- | --- | --- |
 | `BASIC` | the machine's BASIC start screen: "MSX BASIC version 1.0" / "Copyright 1983 by Microsoft" / "N Bytes free" / "Disk BASIC version 1.0" (MSX1); "MSX BASIC version 2.1" / "Copyright 1986 by Microsoft" / "Disk BASIC version 1.0", no bytes-free line (NMS 8250); then `Ok` and the function-key row | `[M]` |
-| memory BASIC gets | `PRINT FRE(0)` gives 23430 / 23431 / 23432 (CF-3300 / HBD-F1 / NMS 8250; on the MSX1 machines the start screen shows the same figure); HIMEM (`$FC4A`) `$DE77` / `$DE78` / `$DE79` | `[M]` |
+| memory BASIC gets | `PRINT FRE(0)` gives 23430 / 23431 / 23432 (CF-3300 / VG-8020 + HBD-F1 / NMS 8250; on the MSX1 machines the start screen shows the same figure); HIMEM (`$FC4A`) `$DE77` / `$DE78` / `$DE79` | `[M]` |
 | the disk in BASIC | `FILES` lists the same disk | `[M]` |
 | `CALL SYSTEM` | back at `A>`: no MSX-DOS banner, no date prompt, no "Insert DOS disk" (COMMAND.COM is on the disk) | `[M]` |
 | `BASIC HI.BAS` | the start screen, then the program runs (`HI THERE`); its own `CALL SYSTEM` returns to `A>` | `[M]` |
@@ -67,11 +67,13 @@ work, with the same bytes free `[M [m1_basic_20261215.out](../../evidence/m1_bas
 Microsoft's writes is not recorded (another's cell).
 zerobas-dos: ours sets `$F340` to 01h, chosen by effect.
 
+zerobas-dos: under our COMMAND.COM on the NMS 8250 / 8255 the prompt after `CALL SYSTEM` used to come one step sooner
+than under Microsoft's (the same screens and calls, a timing;
+[m2_slice5_judge_20261216.out](../../evidence/m2_slice5_judge_20261216.out)); it no longer shows: cmd_basic agrees on all
+four machines ([zb_f349b9a91_20261219.out](../../evidence/zb_f349b9a91_20261219.out)).
+
 ## Open
 
-- zerobas-dos: under our COMMAND.COM on the NMS 8250 / 8255 the prompt after `CALL SYSTEM` is on the screen one step
-  sooner than under Microsoft's (cmd_basic: the same screens and calls, a timing;
-  [m2_slice5_judge_20261216.out](../../evidence/m2_slice5_judge_20261216.out)) `[A]`.
 - `CALL SYSTEM` with MSXDOS.SYS or COMMAND.COM missing from the disk `[A]`.
 - A binary (`BSAVE`) file, a drive prefix (that run typed it inside BASIC) `[A]`.
 - The screen mode and width BASIC starts in, and what DOS shows after `CALL SYSTEM` from SCREEN 2 `[A]`.

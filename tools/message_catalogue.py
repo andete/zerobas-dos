@@ -93,7 +93,8 @@ def page(seen):
            "Every message MSX-DOS 1.03 prints at the command line: when it appears, and which keys it then takes. The "
            "wording column is what Microsoft's files print (digits as `#`). zerobas-dos prints the same words, except "
            "the copyright line under MSXDOS.SYS's banner, which is its own ([src/wording.json](../../src/wording.json)). "
-           "What must match exactly is the situation, the moment and the keys; the wording itself may differ.", "",
+           "The tests check the situation, the moment and the keys exactly; the words are checked only as far as the "
+           "comparator's accepted own wording allows, so a message of our own would still pass.", "",
            "## The messages", "",
            "| message | printed by | when | keys it takes | Microsoft's wording | seen in |",
            "| --- | --- | --- | --- | --- | --- |"]

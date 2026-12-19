@@ -8,7 +8,8 @@ SPDX-License-Identifier: BSD-2-Clause
 `DIR` lists the files that match a name, one per line with size and date, then the number of files and the free
 space. `DIR /W` lists names only, several per line; `/P` stops after each screenful. Short forms fill in the rest of
 the name: `DIR T1` means `T1.*`, `DIR .TXT` means `*.TXT`, `DIR` alone `*.*`. A dot with nothing after it is an
-empty extension, not a missing one: `DIR T1.` finds nothing, and `DIR .` and `DIR *.` list the files that have no
+empty extension, not a missing one: `DIR NOEXT.` lists a file called `NOEXT`, `DIR T1.` does not find `T1.TXT`, and
+`DIR .` and `DIR *.` list the files that have no
 extension.
 
 ## Usage
@@ -50,7 +51,7 @@ T1       TXT    T2       TXT
 | `DIR T1.TXT` | one line: name, extension, size, date (`T1 TXT 15` -- no date shown when the entry's date is 0); then `1 file` and `<n> bytes free` | `[M]` |
 | `DIR *.TXT`, `DIR .TXT` | the same files; `N files` | `[M]` |
 | `DIR T1` | as `DIR T1.*` | `[M]` `[P]` |
-| `DIR T1.`, `DIR .`, `DIR *.` | a blank extension after a dot stays blank: `File not found` for `T1.`, the files without an extension for `.` and `*.` (2026-12-19; our DIR had taken `T1.` as `T1`, found by cmd_edit's `DIR T2.`: fixed, [zb_f349b9a91_20261219.out](../../evidence/zb_f349b9a91_20261219.out)) | `[M]` |
+| `DIR NOEXT.`, `DIR T1.`, `DIR .`, `DIR *.` | a dot with nothing after it is an empty extension: `NOEXT.` lists the file `NOEXT`, `T1.` finds nothing (there is only `T1.TXT`), `.` and `*.` list the files without an extension, on all four machines ([cmd_dir.json](../../tests/recorded/cmd_dir.json), [dir_noext_20261219.out](../../evidence/dir_noext_20261219.out)). zerobas-dos: the same; until 2026-12-19 our DIR took `T1.` as `T1` ([zb_f349b9a91_20261219.out](../../evidence/zb_f349b9a91_20261219.out)) | `[M]` |
 | `DIR A:T?.TXT` | a drive prefix and `?` wildcards | `[M]` |
 | `DIR /W` | names only, two per row (at width 32 and at 40); the count and free space after | `[M]` |
 | `DIR T*.TXT /W` | a switch after the name | `[M]` |
@@ -61,8 +62,8 @@ T1       TXT    T2       TXT
 | Ctrl-C during the listing | `^C`, back at the prompt | `[M]` |
 | a row exactly the line width (the CF-3300's 29-column rows with a date) | no empty row after it: the cursor wraps by itself, and a row is ended only when the cursor is not at the start of one (an empty row after each such file scrolls the screen twice as fast: DIR /P then shows half the files above its pause) | `[M [m2_dirp_20261215.out](../../evidence/m2_dirp_20261215.out)]` |
 
-The files, their order (directory order), sizes and dates, the count and the free bytes were the same on all three
-machines; the listing's columns and the date's form differ with the screen width and the machine, as below `[M]`.
+The files, their order (directory order), sizes and dates, the count and the free bytes were the same on all four
+machines ([cmd_dir.json](../../tests/recorded/cmd_dir.json)); the listing's columns and the date's form differ with the screen width and the machine, as below `[M]`.
 
 ### The layout follows the screen width, not the machine
 
@@ -73,12 +74,12 @@ machines; the listing's columns and the date's form differ with the screen width
 | 36 and up (36-40 measured) | name, extension, size, date, **time** (`h:mm` + `a`/`p`, e.g. ` 8:57p`) | one line | `[M]` |
 | 1-21 | name and extension; the size only at widths 20, 21, 10 and 11 (see Implementation notes) | `N files` and `<n> bytes free` on separate lines | `[M]` |
 
-The same widths gave the same layout on all three machines. The machines differ only in the width they start at:
+The same widths gave the same layout on the three machines measured (CF-3300, VG-8020 + HBD-F1, NMS 8250). The machines differ only in the width they start at:
 the CF-3300 starts at 29 (its 32-cell screen with the BIOS's margin; no time column, split count line -- `MODE 32`
 sets 32, which lays out the same), the VG-8020 + HBD-F1 and the NMS 8250 at 36 or more `[M]` (the exact start width
-is the machine's, not COMMAND.COM's `[P]`).
+is the machine's, not COMMAND.COM's: COMMAND.COM reads it at start, [MODE.md](MODE.md) Implementation notes `[M]`).
 
-The date's form follows the machine's date format (0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY; [phase0-surface.md](../phase0-surface.md)):
+The date's form follows the machine's date format (0 YY-MM-DD, 1 MM-DD-YY, 2 DD-MM-YY; [DATE.md](DATE.md)):
 
 | machine | date format | date shown | |
 | --- | --- | --- | --- |
@@ -90,7 +91,7 @@ time (`C1       TXT      16  1-01-84`: a file written on the VG-8020 + HBD-F1, n
 `[M]`.
 
 Hidden and system files are not listed, not counted, and not found by TYPE, COPY or DEL; a read-only file is listed
-`[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)]`. The volume label is not listed
+`[M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json)]`. The volume label is not listed
 either (Implementation notes) `[M]`.
 
 ## Implementation notes
@@ -114,7 +115,7 @@ between two listed ones costs an SNEXT. Measured on disks of ours (a label, a hi
 Microsoft's DIR and DIR /W, its FCB recorded at the SFIRST call `[M
 [m2_volfcb_20261216.out](../../evidence/m2_volfcb_20261216.out), [m2_sfattr_20261216.out](../../evidence/m2_sfattr_20261216.out)]`.
 Attributes 10h (a directory) and combinations of 02h / 04h / 08h were not tried.
-zerobas-dos: ours passes over any entry with one of the three bits `[A]`.
+zerobas-dos: ours passes over any entry with one of the three bits.
 
 ## Open
 

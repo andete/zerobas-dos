@@ -45,7 +45,7 @@ On the Philips VG-8020 + HBD-F1 and NMS 8250 (month first, MM-DD-YY) the date is
 
 The input's order follows the machine's date format: YY-MM-DD on the CF-3300, MM-DD-YY on the two Philips
 machines. The MSX2 Technical Handbook's `<month>-<day>-<year>` example is format 1's order, refused on the CF-3300
-`[M]` `[P]`. **The shown year's digits follow the line width, not the date format**: two digits at width 29, four
+`[M]` `[P]`. **DATE's shown year: its digits follow the line width, not the date format**: two digits at width 29, four
 from 30 up -- the CF-3300 shows `84-01-01` at its power-on width 29 and `1984-01-01` after `MODE 30` / `31` / `32` /
 `40`, `84-01-01` again after `MODE 29`; the machines that start wider show four digits throughout `[M [cmd_datewidth_20261213.out](../../evidence/cmd_datewidth_20261213.out), [cmd_datewidth2_20261213.out](../../evidence/cmd_datewidth2_20261213.out)]`.
 A machine with a clock skips the date prompt at a cold start ([command-line.md](command-line.md)) `[M]`. The date

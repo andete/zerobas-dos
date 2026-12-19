@@ -6,7 +6,8 @@ SPDX-License-Identifier: BSD-2-Clause
 # `PAUSE` and `REM`
 
 `PAUSE` waits for a key, so a batch file can stop until the user is ready. `REM` does nothing: it is a comment line
-in a batch file. Both take any text after the command name, which is not printed.
+in a batch file. Both take any text after the command name, which is not printed (a batch file still shows the line itself as it
+runs it).
 
 ## Usage
 
@@ -26,7 +27,7 @@ A>
 | case | what happens | |
 | --- | --- | --- |
 | `PAUSE look here` | "Strike a key when ready" (the comment is not printed again); any key continues, and is echoed | `[M]` |
-| Ctrl-C at that prompt (in a batch file) | `^C`, then "Terminate batch file (Y/N)?"; `Y` ends the batch, `N` goes on with the next line ([batch.md](batch.md); the `N` case landed on the VG-8020 + HBD-F1 and the NMS 8250, the CF-3300 run's Ctrl-C came too early) | `[M]` |
+| Ctrl-C at that prompt (in a batch file) | `^C`, then "Terminate batch file (Y/N)?"; `Y` ends the batch, `N` goes on with the next line ([batch.md](batch.md)) | `[M [cmd_batch.json](../../tests/recorded/cmd_batch.json)]` |
 | `REM anything` | nothing | `[M]` |
 
 ## Open
@@ -37,5 +38,5 @@ A>
 
 Measured on: the National CF-3300, whose screens this page quotes, with Microsoft's MSX-DOS 1.03 / COMMAND.COM 1.08
 ([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out),
-[cmd_batch_20261203.out](../../evidence/cmd_batch_20261203.out)); both runs also cover the Philips VG-8020 + HBD-F1
-and NMS 8250.
+[cmd_batch.json](../../tests/recorded/cmd_batch.json)); the first also covers the Philips VG-8020 + HBD-F1 and NMS
+8250, the second all four machines (the NMS 8255 too).

@@ -31,7 +31,7 @@ P:
 T:DIR T2.TXT
 K:XYZ\x15\x1f\r
 P:
-# COPYALL, BS x5, typed T1.TXT: DIR T1.TXT
+# COPYALL, BS x6, typed T1.TXT: DIR T1.TXT
 T:DIR T2.TXT
 K:\x1f\x08\x08\x08\x08\x08\x08T1.TXT\r
 P:

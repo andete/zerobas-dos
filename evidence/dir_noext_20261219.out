@@ -1,0 +1,52 @@
+Result: 2026-12-19 (docs review: the dot rows must separate the rules): cmd_dir gains NOEXT, a file of ours with no extension, and DIR NOEXT. / DIR NOEXT. On the four references DIR NOEXT. lists NOEXT, so a dot with nothing after it is an empty extension (not "a trailing dot finds nothing"); DIR T1. finds nothing (no file T1 with an empty extension), DIR . lists the files without an extension (NOEXT and the reference disk's own), DIR NOEXT lists NOEXT. Recorded and verified on the four; recorded on C-BIOS 0.34. Ours (the DIR fix of 4e22954) agrees as M1, M2, both and on C-BIOS. session_probe.py's F: now takes a name without an extension.
+
+#### bash probes/dos/runs/recorded.sh record / verify cmd_dir
+cmd_dir (9 s, rc 0): verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+
+#### the dot rows on the four references (tests/recorded/cmd_dir.json, the last lines of each step's screen)
+step 20 T:DIR T1. CF: 371712 bytes free / A>DIR T1. / File not found / A>.
+step 20 T:DIR T1. HB: 1 file   371712 bytes free / A>DIR T1. / File not found / A>.
+step 20 T:DIR T1. M2: 1 file   371712 bytes free / A>DIR T1. / File not found / A>.
+step 20 T:DIR T1. M5: A> / A>DIR T1. / File not found / A>.
+step 21 T:DIR . CF: NOEXT             15 / 2 files / 371712 bytes free / A>.
+step 21 T:DIR . HB: LIST            1415  0-04-02 12:04p / NOEXT             15 / 2 files   371712 bytes free / A>.
+step 21 T:DIR . M2: LIST            1415  0-04-02 12:04p / NOEXT             15 / 2 files   371712 bytes free / A>.
+step 21 T:DIR . M5: LIST            1415  0-04-02 12:04p / NOEXT             15 / 2 files   371712 bytes free / A>.
+step 22 T:DIR *. CF: NOEXT             15 / 2 files / 371712 bytes free / A>.
+step 22 T:DIR *. HB: LIST            1415  0-04-02 12:04p / NOEXT             15 / 2 files   371712 bytes free / A>.
+step 22 T:DIR *. M2: LIST            1415  0-04-02 12:04p / NOEXT             15 / 2 files   371712 bytes free / A>.
+step 22 T:DIR *. M5: LIST            1415  0-04-02 12:04p / NOEXT             15 / 2 files   371712 bytes free / A>.
+step 23 T:DIR NOEXT. CF: NOEXT             15 / 1 file / 371712 bytes free / A>.
+step 23 T:DIR NOEXT. HB: A>DIR NOEXT. / NOEXT             15 / 1 file   371712 bytes free / A>.
+step 23 T:DIR NOEXT. M2: A>DIR NOEXT. / NOEXT             15 / 1 file   371712 bytes free / A>.
+step 23 T:DIR NOEXT. M5: A>DIR NOEXT. / NOEXT             15 / 1 file   371712 bytes free / A>.
+step 24 T:DIR NOEXT CF: NOEXT             15 / 1 file / 371712 bytes free / A>.
+step 24 T:DIR NOEXT HB: A>DIR NOEXT / NOEXT             15 / 1 file   371712 bytes free / A>.
+step 24 T:DIR NOEXT M2: A>DIR NOEXT / NOEXT             15 / 1 file   371712 bytes free / A>.
+step 24 T:DIR NOEXT M5: A>DIR NOEXT / NOEXT             15 / 1 file   371712 bytes free / A>.
+step 25 T:DIR NOEXT CF: NOEXT             15 / 1 file / 371712 bytes free / A>.
+step 25 T:DIR NOEXT HB: A>DIR NOEXT / NOEXT             15 / 1 file   371712 bytes free / A>.
+step 25 T:DIR NOEXT M2: A>DIR NOEXT / NOEXT             15 / 1 file   371712 bytes free / A>.
+step 25 T:DIR NOEXT M5: A>DIR NOEXT / NOEXT             15 / 1 file   371712 bytes free / A>.
+
+#### SUBJECT_FILES="MSXDOS.SYS" subject.sh cmd_dir
+######## cmd_dir
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording
+#### SUBJECT_FILES="COMMAND.COM" subject.sh cmd_dir
+######## cmd_dir
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 14 x free bytes: the files under test
+#### SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" subject.sh cmd_dir
+######## cmd_dir
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+#### SUBJECT_CB=1 subject.sh cmd_dir
+######## cmd_dir
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording

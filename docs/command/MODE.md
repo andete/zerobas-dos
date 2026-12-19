@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `MODE` — set the screen width
 
-`MODE <n>` sets the screen's line width to n columns, up to 40. The screen is cleared and later output (DIR's
+`MODE <n>` sets the screen's line width to n columns, up to 40 (1 to 21 and 29 to 40 tried; 22 to 28 not yet). The screen is cleared and later output (DIR's
 layout, DATE's year) follows the new width.
 
 ## Usage
@@ -31,8 +31,8 @@ All `[M]` on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips 
 | `MODE 1` to `MODE 21` | accepted: the text that follows wraps at that width (at 1, one character per line) `[M [cmd_open_misc_20261203.out](../../evidence/cmd_open_misc_20261203.out), [m2_dirnarrow_20261216.out](../../evidence/m2_dirnarrow_20261216.out)]` | `[M]` |
 | `MODE 0`, `MODE 41`, `MODE 80`, `MODE` with no number | `Invalid parameter`, on the MSX2 (NMS 8250) as on the MSX1 machines | `[M]` |
 
-Up to 32 columns the screen is SCREEN 1, above 32 SCREEN 0 (as traced for `MODE 20`, `MODE 32` and `MODE 40`); either
-way it is cleared `[M]`.
+At 32 columns and below the screen is SCREEN 1, at 40 SCREEN 0 (traced for `MODE 20`, `MODE 32` and `MODE 40`; 33 to 39
+not traced, see Open); either way it is cleared `[M]`.
 
 ## Implementation notes
 

@@ -158,7 +158,7 @@ def add_files(img, files):
         if "@" in name:
             name, a = name.split("@")
             attr = int(a, 16)
-        n, e = name.split(".")
+        n, _, e = name.partition(".")      # a name with no extension too (cmd_dir's NOEXT)
         if val.startswith('"'):
             data = val.strip('"').encode().decode("unicode_escape").encode("latin-1")
         else:

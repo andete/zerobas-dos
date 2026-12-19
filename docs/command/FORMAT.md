@@ -6,8 +6,8 @@ SPDX-License-Identifier: BSD-2-Clause
 # `FORMAT` — format a disk
 
 `FORMAT` asks for the drive, then shows **the disk ROM's own list of formats** (so the list differs per machine), waits
-for a key, formats the disk in that drive and says "Format complete". Ctrl-C at either question stops it with
-"Aborted". A wrong drive letter is asked again; a choice not in the list is refused only after the key, with
+for a key, formats the disk in that drive and says "Format complete". Ctrl-C at the drive question or at "Strike a key
+when ready" stops it with "Aborted". A wrong drive letter is asked again; a choice not in the list is refused only after the key, with
 "Bad parameter", and nothing is written.
 
 The whole dialogue -- the questions, the list, the formatting and the messages -- comes from the machine's disk ROM,
@@ -43,7 +43,7 @@ A>
 | another letter (`C`) | echoed, "Drive name? (A,B)" again | `[M]` |
 | Ctrl-C at the drive question | "Aborted", back at `A>` | `[M]` |
 | a digit at "?" | echoed; then "Strike a key when ready", whether or not the digit is in the list | `[M]` |
-| Ctrl-C at "Strike a key when ready" | "Aborted", back at `A>`; nothing written | `[M]` (all three: [cmd_open_wp_20261203.out](../../evidence/cmd_open_wp_20261203.out)) |
+| Ctrl-C at "Strike a key when ready" | "Aborted", back at `A>`; nothing written | `[M [cmd_open_wp.json](../../tests/recorded/cmd_open_wp.json), [cmd_format2.json](../../tests/recorded/cmd_format2.json)]` (all four) |
 | any other key, digit in the list | the disk is formatted; "Format complete"; back at `A>` -- no "format another?" question | `[M]` |
 | any other key, digit not in the list (`9`) | "Bad parameter", back at `A>`; the disk is untouched | `[M]` |
 
@@ -66,10 +66,11 @@ starting with the media byte and `FF FF` `[M]`:
 | CF-3300, 2 | 720 | 2 | FDh | 2 | 112 | 2 | 360 KB | `[M]` |
 | CF-3300, 3 | 720 | 1 | F8h | 2 | 112 | 2 | 360 KB | `[M]` |
 | CF-3300, 4 | "Format complete", but sector 0 of the image holds only filler (40h) | | | | | | | `[M]` `[A]` |
-| HBD-F1 and NMS 8250, 1 | 720 | 1 | F8h | 2 | 112 | 2 | 360 KB | `[M]` |
-| HBD-F1 and NMS 8250, 2 | 1440 | 2 | F9h | 2 | 112 | 3 | 720 KB | `[M]` |
+| VG-8020 + HBD-F1 and NMS 8250, 1 | 720 | 1 | F8h | 2 | 112 | 2 | 360 KB | `[M]` |
+| VG-8020 + HBD-F1 and NMS 8250, 2 | 1440 | 2 | F9h | 2 | 112 | 3 | 720 KB | `[M]` |
 
-The layout is the disk ROM's (DSKFMT, MSX2 Technical Handbook disk ROM entries `[P]`). On the new disk `DIR` says
+The layout is the disk ROM's (DSKFMT, MSX2 Technical Handbook disk ROM entries `[P]`; FORMAT hands over to the disk
+ROM at `$4025`, [handover_20261214.out](../../evidence/handover_20261214.out) `[M]`). On the new disk `DIR` says
 `File not found` `[M]`.
 
 ### Drive B on a two-drive machine `[M [cmd_twodrive_20261213.out](../../evidence/cmd_twodrive_20261213.out)]`

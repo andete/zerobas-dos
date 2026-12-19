@@ -50,7 +50,7 @@ function 00h; both return to COMMAND.COM (function 00h published `[P]`; measured
 | `$0080` | the command tail `[M]`; the default DMA `[P 2.4]` `[M]` (a program's SFIRST with no SETDTA writes there, also after a program that moved it: [blockers_20261214.out](../../evidence/blockers_20261214.out)) | |
 | `$0100` | load and call address | `[P 2.4]` `[M]` |
 | registers at entry | AF = `$0044`, BC = `$581A`, DE = `$0080`, HL = `$0000`, IX = `$F195` / `$F196` / `$F197` (drive A's DPB address on each ROM, as ALLOC returns it: [rom-surface.md](rom-surface.md)), IY = `$DA40`; the same when the program runs from a batch file (all three; [args_20261203.out](../../evidence/args_20261203.out)). With MSX-DOS one or two pages down, IY at COMMAND.COM's warm entry is `$D940` / `$D840` ([m4_cmdplace_20261216.out](../../evidence/m4_cmdplace_20261216.out)): it moves with `($0006)`; a program's IY there was not recorded `[A]`. One program (ARGS.COM) run from `A>`: other sizes, a run from `B>` or after `DIR B:` (drive A's DPB, or the current drive's?) not tried `[A]`. **Corpus programs take another path when AF or IY differ** (a corpus program parted from Microsoft's before any call or outside read: [m4_trace_20261217.out](../../evidence/m4_trace_20261217.out)); zerobas-dos gives the same registers since 2026-12-17 (before: AF = `$0108`, IY = `$DC5B`; [m4_entry_20261217.out](../../evidence/m4_entry_20261217.out)). I = 00 and interrupts on, under both. The alternate set is what the ROM left: the same under both for the first program after boot; after a program, Microsoft's holds fresh values again, ours what that program left there (not published, not matched; [m4_alt_20261217.out](../../evidence/m4_alt_20261217.out)) | `[M]` |
-| SP | `$D529`, with `$0000` on top: a RET goes to the warm boot. (`($0006)` - `$DD`: `$D029` when MSX-DOS sat `$500` lower, [m4_mm_20261216.out](../../evidence/m4_mm_20261216.out)) | `[M]` |
+| SP | `$D529`, with `$0000` on top: a RET goes to the warm boot. (with MSX-DOS `$500` lower, `$D029` is where COMMAND.COM's own SP stood at its SELDSK / CURDRV calls, [m4_mm_20261216.out](../../evidence/m4_mm_20261216.out); a program's entry SP there was not recorded `[A]`) | `[M]` |
 | interrupts, slots | on; port A8h = FFh (slot 3 in all four pages). The secondary-slot column (pg0 reads `$FFFF` without checking EXPTBL) reads 00 (CF-3300: all in 3-0) and AAh (NMS 8250: all in 3-2), where slot 3 is expanded; on the HBD-F1 slot 3 is **not expanded** (bootin's EXPTBL check), so its 0Fh is RAM contents, not a slot register | `[M]` `[M [bootin_now_20261214.out](../../evidence/bootin_now_20261214.out)]` |
 
 **After a previous program** (it moved the DMA to `$9000`, wrote its own bytes into `$0003`-`$0007`, and ended by RET
@@ -84,6 +84,8 @@ VG-8020 + HBD-F1 and the NMS 8250 `[M [m1_fake_20261215.out](../../evidence/m1_f
 | inside a name | `<`, `>`, `|`, `:` (when not a drive) stay part of it; a second dot ends the extension (`1.2.3` → `1` . `2`; it was the last argument, so whether `.3` is skipped or starts the next item is not separated `[A]`) | `[M]` |
 | the tail at `$0080` | a length byte, the text after the command's name exactly as typed (case and spaces kept), then CR | `[M]` |
 | the command's name | `A:ARGS`, ` ARGS` (a leading space) and `args` (lower case) all run ARGS | `[M]` |
+| the name's end | `,` and `/` end it and stay in the tail (`ARGS,comma` → tail `,comma;semi=eq`; `ARGS/SW` → `/SW /X Y`); after an invalid drive (`C:Z`) the name is still parsed (FFh, `Z`) | `[M [args_20261203.out](../../evidence/args_20261203.out)]` |
+| device names | `ARGS NUL CON` gives plain FCB names: no special treatment in the parse | `[M [args_20261203.out](../../evidence/args_20261203.out)]` |
 | inside a batch file | `%0`-`%9` are replaced before the parse: `ARGS %1 %2 %0` run as `ARGB one two` gives the tail ` one two ARGB`; run as `ARGB` alone, the absent `%1` / `%2` become empty (tail `   ARGB`) (`ARGB one two` on the HBD-F1 and NMS 8250 -- on the CF-3300 that row did not run; `ARGB` alone on all three) | `[M]` |
 
 ### Page 0's slot routines
@@ -202,7 +204,7 @@ not compare it `[A]`.
   a / r / i answers `[A]`.
 - Ctrl-P echo after a program that switched it on `[A]`.
 - A .COM larger than the TPA `[A]`.
-- FCB bytes +12..+35 after the parse; SFIRST / SNEXT / WRRND / WRZER copy-back; successful RDSEQ / RDRND; multi-record
+- FCB bytes +12..+35 after the parse; SFIRST / WRRND / WRZER copy-back (SNEXT's: measured, above); successful RDSEQ / RDRND; multi-record
   RDBLK / WRBLK; error returns `[A]`.
 - VERSION's DE: the probe set only E, and D held 00h (from the entry DE) before the `$0005` call and the high byte of
   its CR LF text (`$03xx`) before the `$F37D` one, so "DE comes back as passed" predicts both values; a call with
@@ -211,10 +213,7 @@ not compare it `[A]`.
   (buffer A, B, A); a buffer pre-filled by the program, never typed into, would separate them `[A]`.
 - I on FOPEN: A = FFh fits "Ignore makes the function fail" and "the ignored sector reads as not found" `[A]`.
 - Ctrl-C after characters typed into BUFIN; the drive kept after SELDSK on the one-drive machines `[A]`.
-- The command name's end: `,` and `/` end it and stay in the tail (`ARGS,comma` → tail `,comma;semi=eq`; `ARGS/SW`
-  → `/SW /X Y`); `;`, `=`, `+`, `.` directly after the name not tried. After an invalid drive (`C:Z`) the name is
-  still parsed (FFh, `Z`) `[M [args_20261203.out](../../evidence/args_20261203.out)]`.
-- `ARGS NUL CON` gives plain FCB names: device names get no special treatment in the parse `[M]`.
+- The command name's end: `;`, `=`, `+`, `.` directly after the name `[A]`.
 - More parser cases: `A+B`, `A=B`, `A,B` inside a word, `A*B.C`, `%0` from a lower-case batch name `[A]`.
 - Which programs need more than this surface (D-P0CORPUS) `[A]`.
 

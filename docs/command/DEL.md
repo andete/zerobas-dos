@@ -28,12 +28,12 @@ A>ERASE <file spec>
 | `DEL D1.TMP` | deleted, nothing printed | `[M]` |
 | `ERASE D2.TMP` | the same command | `[M]` `[P]` |
 | `DEL NOSUCH.TMP` | `File not found` | `[M]` |
-| `DEL C?.TXT` | deletes every match, no question (VG-8020 + HBD-F1; the CF-3300's run typed it too early) | `[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)]` |
-| `DEL *.*` | "Are you sure (Y/N)?"; the key is echoed; `N` deletes nothing; `Y` deletes every file DIR shows (hidden and system files stay); another key: the question again on the next row | `[M]` `[P]` `[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)]` |
+| `DEL C?.TXT` | deletes every match, no question | `[M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json)]` |
+| `DEL *.*` | "Are you sure (Y/N)?"; the key is echoed; `N` deletes nothing; `Y` deletes every file DIR shows (hidden and system files stay); another key: the question again on the next row | `[M]` `[P]` `[M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json)]` |
 | `n` in lower case | taken as `N` (a lower-case `y` not measured) | `[M [cmd_copy2.json](../../tests/recorded/cmd_copy2.json)]` |
-| a read-only file (attribute 01h) | deleted, no message | `[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)]` |
-| a hidden or system file | `File not found` | `[M [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)]` |
-| a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; one `A` ends it | `[M [cmd_open_wp_20261203.out](../../evidence/cmd_open_wp_20261203.out)]` |
+| a read-only file (attribute 01h) | deleted, no message | `[M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json)]` |
+| a hidden or system file | `File not found` | `[M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json)]` |
+| a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; one `A` ends it, and the file is still there afterwards | `[M [cmd_open_wp.json](../../tests/recorded/cmd_open_wp.json), [cmd_wpdel.json](../../tests/recorded/cmd_wpdel.json)]` |
 | a drive that is not there (`DEL C:X`) | `Invalid drive specification` | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
 | `DEL B:...` on a two-drive machine (NMS 8255) | works on drive B's disk | `[M [cmd_twodrive_20261213.out](../../evidence/cmd_twodrive_20261213.out)]` |
 
@@ -45,7 +45,7 @@ For implementers: how the reference does it, as measured.
   `(Y/N)? N{0D}{0A}A>`), after `Y` a CR LF and the files go, after another key a CR LF and the question again
   `[M]` ([cmd_delren_20261203.out](../../evidence/cmd_delren_20261203.out),
   [cmd_copy2.json](../../tests/recorded/cmd_copy2.json),
-  [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)).
+ [cmd_open_files.json](../../tests/recorded/cmd_open_files.json); the first run, [cmd_open_files_20261203.out](../../evidence/cmd_open_files_20261203.out)).
 - A drive that is not there: `Invalid drive specification` with no disk call
   `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]`.
 

@@ -30,7 +30,7 @@ MSXDOS.SYS does no disk or console work of its own: every BDOS function ends up 
   **The addresses are the same on three vendors' disk ROMs** (National, Sony's HBD-F1, Philips), so they are an
   interface in practice, not one ROM's internals.
 
-Our MSXDOS.SYS takes route 2 (contract B, decided; [build-design.md](../build-design.md) 3.3); route 1 is what programs that call `$F37D` themselves rely on.
+Our MSXDOS.SYS takes route 2 (contract B, decided; [build-design.md](../build-design.md) 3.3); route 1 is what programs that call `$F37D` themselves rely on. The functions whose entry was never measured go through `$F37D` (route 1) in ours: BUFIN (0Ah), FDEL (13h, its FCB copied in and back as for the other FCB functions), 1Ch-20h, 25h and 29h (the zero rows of `ftab` in [resident.asm](../../src/msxdos/resident.asm)).
 
 ## Specification
 
@@ -79,8 +79,9 @@ every page) and interrupts off `[M [blockers_20261214.out](../../evidence/blocke
 them from power-on on `[M [kcells_20261214.out](../../evidence/kcells_20261214.out)]`. MSXDOS.SYS's code then calls,
 **directly** (not by RET), `$535D` (DE = `$D612`, HL = `$D76D`; not in the entry table), STROUT `$F1C9` (DE = `$D951`;
 30 characters through `$53A8`) and CONIN `$5445`, where the run ends waiting for a key (timeout); the program did not
-get control back within it. The same on the three machines `[M [ctlc_path_20261214.out](../../evidence/ctlc_path_20261214.out)]`. What `$535D` does, and what the handler
-prints, is not measured `[A]`. (`$F323` / `$F325` are DISKVE and BREAKV in the usual MSX naming, as zerobas's RAM map names `$F323`; the published
+get control back within it. The same on the three machines `[M [ctlc_path_20261214.out](../../evidence/ctlc_path_20261214.out)]`. With A = 03h `$535D` prints "^C" where the cursor is: Microsoft's handler calls it so ([conmap_20261215.out](../../evidence/conmap_20261215.out):
+A = 03h at the call), and ours calls it the same way (`$F368`, a direct call, `$F36B`) and prints what Microsoft's
+prints (session_ctrl; [build-design.md](../build-design.md)). Other values of A are not measured `[A]`. (`$F323` / `$F325` are DISKVE and BREAKV in the usual MSX naming, as zerobas's RAM map names `$F323`; the published
 source is not pinned in either project `[A]`.)
 
 **A disk error: the handler at `$F323`.** `$F323`-`$F324` (DISKVE) is a pointer of the same form: it holds the
@@ -229,8 +230,8 @@ presumably copied in and out (not separated); ours still sends 0Ah through `$F37
 recorded script accepts, a CTRL+STOP at COMMAND.COM's prompt included (cmd_more: "A>^C" and a new prompt under both,
 [m1_more_20261215.out](../../evidence/m1_more_20261215.out)); a caller's buffer in page 1 is the open case `[A]`. **Not measured:** 00h,
 1Ch-20h, 25h, 29h -- bdosmap does not run them `[A]`. Function FFh (not defined): `$F368`, then a direct call (not by
-RET) to `$50A9` with HL = `$D606`, then `$F36B`; at the call C = 0Dh and IX = `$F1AA`, not the caller's; what the caller
-gets back was not recorded `[M bdosmap_CF row 255]` `[A]`.
+RET) to `$50A9` with HL = `$D606`, then `$F36B`; at the call C = 0Dh and IX = `$F1AA`, not the caller's; the caller gets
+A = B = 00h, F = 44h, DE and HL kept ([program-environment.md](program-environment.md), a function past the table) `[M bdosmap_CF row 255]`.
 
 **Registers at the entry** (CF-3300) `[M bdosmap_CF]`:
 
@@ -239,18 +240,20 @@ gets back was not recorded `[M bdosmap_CF row 255]` `[A]`.
   21h / 22h / 25h / 26h for others). **FOPEN (`$4462`) and SFIRST (`$4FB8`) do not read it**: entered the same way
   from a program of ours with A = 00h, 0Fh / 11h, FFh they give the same A and the same first FCB bytes on the three
   machines (the probe prints A and two bytes, not the whole FCB) `[M [fcba_20261214.out](../../evidence/fcba_20261214.out)]`;
-  the other FCB functions, and whether the ROM reads BC or needs DE = `$DA40`, are not tested `[A]`.
+  the other FCB functions, and whether the ROM reads BC, are not tested `[A]`.
 - DE and HL as the caller passed them (SETDTA's DE, RDABS's DE and HL, CONOUT's E).
 - **For the FCB functions DE = `$DA40`**: the ROM gets a copy of the caller's FCB in MSXDOS.SYS's memory, not the
-  caller's address.
+  caller's address. `$DA40` is Microsoft's choice: ours hands the ROM its copy at `$DC5B` (FCBBUF) and passes every
+  recorded script, so any FCB-sized area in MSXDOS.SYS's memory serves.
 - **`$F306`, the ROM's flag cell: set before every entry.** MSXDOS.SYS's own code writes `$F304`, `$F305` and
   `$F306` once per call, each function the console's included (89 times in a row of one RDSEQ and 88 CONOUTs; the
-  address and the writer's class only, no value), and the ROM's RDSEQ reads `$F306`; at RDSEQ's entry Microsoft's SP is `$DBFE`, one word on its stack (ours: `$DBFC`) `[M [m1_rdseq_xing_20261215.out](../../evidence/m1_rdseq_xing_20261215.out): bdosmap_probe.py --com rdseq.asm, NMS 8250]`.
+  address and the writer's class only, no value), and the ROM's RDSEQ reads `$F306`; at RDSEQ's entry Microsoft's SP is `$DBFE`, one word on its stack (ours at the time of this run: `$DBFC`; the entry SP is not contract -- it follows each MSXDOS.SYS's own pushes) `[M [m1_rdseq_xing_20261215.out](../../evidence/m1_rdseq_xing_20261215.out): bdosmap_probe.py --com rdseq.asm, NMS 8250]`.
   **Left 00h, RDSEQ ends after one record**: our MSXDOS.SYS without the write read record 0 and then returned
   A = 01h (end of file) with the current record left at 1, on a 3-record file of ours, where Microsoft's read all three; 01h
   written there before each entry fixes it, 00h written there does not; through `$F37D` the read works either way
   (`$F37D` sets the cell itself) `[M [m1_rdseq_20261215.out](../../evidence/m1_rdseq_20261215.out)]`. The same
-  run excluded A (22h as Microsoft's), HL, the FCB copy's length (33 bytes) and the entry SP (`$DBFE` as Microsoft's).
+  run excluded as causes A (22h as Microsoft's), HL, the FCB copy's length (33 bytes then; both copy 37 now:
+  [program-environment.md](program-environment.md)) and the entry SP (tried at `$DBFE`, as Microsoft's).
   The value 01h is zerobas's black-box finding (its `disk/kernel.asm`); what `$F304`-`$F305` hold, and whether the ROM reads
   them, is not measured: no ROM read of either was recorded in the RDSEQ rows `[A]`.
 - **HL on the way back: B, A while `$F306` is still set.** A handler that clears the cell returns its own HL (GDATE:
@@ -414,7 +417,7 @@ nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and th
   through DMK images (above); errors on a write are possible
   the same way but not run `[A]`; a seek error (06h) and write fault need real hardware or a changed openMSX `[A:
   real hardware]`.
-- Ctrl-C: `$535D`; what Microsoft's handler prints, and what happens after its CONIN (the key's effect, where
+- Ctrl-C: `$535D` with A other than 03h; and what happens after its CONIN (the key's effect, where
   control goes); which functions besides CONIN take the Ctrl-C path (CONOUT, STROUT, DIRIO, BUFIN, the FCB
   functions with 03h pending) `[A]`.
 - The disk-error handler: where Abort transfers control (zerobas found a warm boot; which address is not measured
@@ -426,7 +429,6 @@ nor does a `$003B` routine of ours in the stand-in's page 0 (the NMS 8250 and th
   bytes 7Bh-FFh; `$402D` 80h + primary vs A AND 83h; `$F36B` page 3's slot vs a stored one; `$4030`'s A / F out
   (C2h / 80h at step 1, 01h / 00h at steps 10-11) and input (Microsoft's call: AF = `$0142`) `[A]`.
 - Whether the ROM reads B for the console and system functions (tested for FOPEN and SFIRST only) `[A]`.
-- Function FFh's result to the caller `[A]`.
 - Which BASIC / FORMAT registers the ROM reads; FORMAT's return; `$50A9`, FOPEN and RDBLK in the CALL SYSTEM restart
   `[A]`.
 - `$004B`'s effect on memory (it is not reached under our page 0, so it matters only to understand Microsoft's) `[A]`.
