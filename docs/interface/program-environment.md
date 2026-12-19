@@ -95,7 +95,9 @@ call but the last passed the slot that pages 0, 2 and 3 share (RAM, slot 3 or 3-
 RDSLT, WRSLT and ENASLT in page 2 (`$B0Fx`), CALSLT and CALLF routines at `$01xx` -- so a routine that ignored its slot
 argument would give the same results: switching to another slot is not measured `[A]`. Interrupts "off" is the
 routine's own exit state for RDSLT, WRSLT and ENASLT (no code of ours runs); for CALSLT and CALLF it may be what our
-called routine leaves (it ends without EI) `[A]`; CHSNS comes back with them on:
+called routine leaves (it ends without EI) `[A]`; CHSNS comes back with them on. zerobas-dos gives the same column
+since 2026-12-19: its CALSLT and CALLF return with the interrupts as the routine left them (before, always off -- a
+program waiting on JIFFY after a CALSLT of the BIOS hung, D-CALSLTEI) `[M [calsltei_20261219.out](../../evidence/calsltei_20261219.out)]`:
 
 | entry | the call | result | interrupts after |
 | --- | --- | --- | --- |

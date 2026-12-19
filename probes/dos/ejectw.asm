@@ -92,7 +92,7 @@ bput:   ld iy,(EXPTBL-1)        ; IYH = the main ROM's slot
         ld ix,CHPUT
         call CALSLT
         ei                      ; a slot routine may return with interrupts off (program-environment.md): the
-        ret                     ; JIFFY wait needs them (ours: D-CALSLTEI)
+        ret                     ; JIFFY wait needs them (ours too before D-CALSLTEI)
 
 wait:   ld hl,(JIFFY)           ; 45 interrupts
         ld de,45

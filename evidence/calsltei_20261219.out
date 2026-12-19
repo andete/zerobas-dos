@@ -1,0 +1,170 @@
+Result: the interrupts after each slot routine, ours now the same as Microsoft's on CF HB M2
+===== CF  (IFF after the call: 1 on, 0 off; A F IFF A8h secondary)
+  RDSLT         Microsoft's 5A AC 00 FF 00 | ours before 5A 80 00 FF 00 | ours now 5A 80 00 FF 00
+  WRSLT         Microsoft's A5 AC 00 FF 00 | ours before A5 44 00 FF 00 | ours now A5 44 00 FF 00
+  CALSLT (ours) Microsoft's 77 44 00 FF 00 | ours before 77 44 00 FF 00 | ours now 77 44 00 FF 00
+  CALLF         Microsoft's 66 44 00 FF 00 | ours before 66 44 00 FF 00 | ours now 66 44 00 FF 00
+  ENASLT        Microsoft's C3 AC 00 FF 00 | ours before C3 52 00 FF 00 | ours now C3 52 00 FF 00
+  CALSLT CHSNS  Microsoft's 00 42 01 FF 00 | ours before 00 42 00 FF 00 | ours now 00 42 01 FF 00
+===== HB  (IFF after the call: 1 on, 0 off; A F IFF A8h secondary)
+  RDSLT         Microsoft's 5A AC 00 FF 0F | ours before 5A 04 00 FF 0F | ours now 5A 04 00 FF 0F
+  WRSLT         Microsoft's A5 AC 00 FF 0F | ours before A5 44 00 FF 0F | ours now A5 44 00 FF 0F
+  CALSLT (ours) Microsoft's 77 44 00 FF 0F | ours before 77 44 00 FF 0F | ours now 77 44 00 FF 0F
+  CALLF         Microsoft's 66 44 00 FF 0F | ours before 66 44 00 FF 0F | ours now 66 44 00 FF 0F
+  ENASLT        Microsoft's C3 AC 00 FF 0F | ours before C3 5A 00 FF 0F | ours now C3 5A 00 FF 0F
+  CALSLT CHSNS  Microsoft's 00 42 01 FF 0F | ours before 00 42 00 FF 0F | ours now 00 42 01 FF 0F
+===== M2  (IFF after the call: 1 on, 0 off; A F IFF A8h secondary)
+  RDSLT         Microsoft's 5A AC 00 FF AA | ours before 5A 8C 00 FF AA | ours now 5A 8C 00 FF AA
+  WRSLT         Microsoft's A5 AC 00 FF AA | ours before A5 44 00 FF AA | ours now A5 44 00 FF AA
+  CALSLT (ours) Microsoft's 77 44 00 FF AA | ours before 77 44 00 FF AA | ours now 77 44 00 FF AA
+  CALLF         Microsoft's 66 44 00 FF AA | ours before 66 44 00 FF AA | ours now 66 44 00 FF AA
+  ENASLT        Microsoft's C3 AC 00 FF AA | ours before C3 7A 00 FF AA | ours now C3 7A 00 FF AA
+  CALSLT CHSNS  Microsoft's 00 42 01 FF AA | ours before 00 42 00 FF AA | ours now 00 42 01 FF AA
+
+===== every recorded script, MSXDOS.SYS and COMMAND.COM both ours (probes/dos/runs/subject.sh, SUBJECT_FILES="MSXDOS.SYS COMMAND.COM")
+######## cmd_attrs
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_basic
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_batch
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_copy
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copy2
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copyab
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+######## cmd_datewidth
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_delren
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_dir
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CF: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+HB: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+M2: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+M5: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+######## cmd_edit
+CF: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_fmtctlc
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_mode2
+CF: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_more
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_date
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_open_files
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_misc
+CF: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_wp
+CF: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_progenv
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_reload_drive
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_twodrive
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_type
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_wpdel
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_wplower
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## session_ctrl
+CF: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_errors
+CF: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 3 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## session_reload
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording

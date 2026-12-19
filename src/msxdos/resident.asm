@@ -22,7 +22,7 @@ r_bdos: ld (usrsp),sp
         ld sp,SYSSTK
         call r_disp
         ld sp,(usrsp)
-        ei
+ei_ret: ei                      ; (also cf_core's way back when the routine it called left interrupts on)
         ret
 
 d_none: xor a                   ; not a function (31h-FFh): A = B = 0, F = 44h, DE and HL kept, as Microsoft's
@@ -185,8 +185,9 @@ brk:    ld iy,(0FCC0h)          ; first wait until CTRL+STOP is let go (BREAKX t
         ld ix,00B7h
         call 001Ch
         jr c,brk
-        ld a,3
-        call c535d
+        ld a,3                  ; A = 03h: "^C", as Microsoft's Ctrl-C handler prints it (not through CONOUT,
+        ld de,535Dh             ; whose break check enters the handler again while the break is pending)
+        call rcall
         ld a,(BATCHF)
         or a
         jr z,b_w
@@ -204,22 +205,19 @@ b_w:                            ; on into the warm boot
 r_wboot:
         di
         ld sp,SYSSTK
+        call sdma               ; the DMA back to $0080 first: HL then stays r_base for ($0006) and $50A9
         ld a,0C3h               ; $0000-$0002 and $0005-$0007, the bytes Microsoft's warm boot writes; the rest of
         ld (0),a                ; page 0 is the start's (Microsoft's writes no other byte below $005C, its start
         ld (5),a                ; included: m1_p0w_20261215.out)
         ld hl,r_wboot
         ld (1),hl
         ld hl,r_base
-        ld (6),hl
-        call sdma
-        ld hl,r_base            ; $50A9 as Microsoft's warm boot calls it, at every warm boot (m1_wp_20261215.out):
+        ld (6),hl               ; $50A9 as Microsoft's warm boot calls it, at every warm boot (m1_wp_20261215.out):
         call w50a9              ; without it a write-protect error's dirty sector is not retried (cmd_open_wp)
-        ld hl,(CK_LEN)
-        ld a,h
-        or l
+        ld bc,(CK_LEN)
+        ld a,b
+        or c
         jr z,r_load             ; nothing registered
-        ld b,h
-        ld c,l
         ld hl,(CK_START)
         ld de,0
 wb_sum: ld a,(hl)
@@ -234,8 +232,7 @@ wb_sum: ld a,(hl)
         ld a,b
         or c
         jr nz,wb_sum
-        ld hl,(CK_SUM)
-        or a
+        ld hl,(CK_SUM)          ; (carry clear: the loop's last OR)
         sbc hl,de
         jr nz,r_load
         ld hl,(CK_START)        ; passing: HL = the start, DE = the sum, BC = 0 (the loop's end), AF = $0042, SP = $DC00
@@ -290,8 +287,6 @@ sdma:   ld de,DEFDMA            ; the DMA back to $0080
 sdm1:   ld c,1Ah
         jp r_disp
 
-c535d:  ld de,535Dh             ; A = 03h: "^C", as Microsoft's Ctrl-C handler prints it (not through CONOUT,
-        jr rcall                ; whose break check enters the handler again while the break is pending)
 w50a9:  ld de,R50A9             ; HL = $D606: IX = drive B's DPB (rom-surface.md), which COMMAND.COM gets
 rcall:  ld bc,RAMP1             ; DE called in the disk ROM: $F368, RET to DE, RET to $F36B, RET to the caller
         push bc
@@ -371,14 +366,13 @@ ask:    call pstr               ; the question, then a key (echoed), upper case
         ret
 crlf:   ld hl,t_nl
 pstr:   ld a,(hl)
-        push af
         and 7Fh
         ld e,a
         push hl
         ld c,2
         call r_disp
         pop hl
-        pop af
+        ld a,(hl)
         inc hl
         rla
         jr nc,pstr
@@ -391,7 +385,7 @@ p3code:
 
 ; sswx: SSW, then the new register value into SLTTBL ($FCC5 + the primary slot, MSX2 TH appendix 4): the BIOS keeps
 ; its copy of each expanded slot's register there and restores from it, so it must follow every change of ours
-; (m1_warm_20261215.out: without it the CF-3300 lost page 0 in a program's STROUT). Clobbers A, E.
+; (m1_warm_20261215.out: without it the CF-3300 lost page 0 in a program's STROUT). Clobbers A, D, E.
 sx:     and 3                   ; sx: A = the slot (expanded), H = A8h now, C = the page's mask, D = its new bits:
         rrca                    ; B := A8h with page 3 on the slot's primary, C := the mask's complement, then sswx
         rrca
@@ -413,20 +407,17 @@ sswr:   ld a,(0FFFFh)
         and c
         or d
         ld (0FFFFh),a
-sswd:   push hl
-        ld a,l
-        and c
-        or d
-        ld e,a
-        ld a,b
+sswd:   ld a,b
         rlca
         rlca
         and 3
         add a,0C5h
-        ld l,a
-        ld h,0FCh
-        ld (hl),e
-        pop hl
+        ld e,a                  ; DE = SLTTBL's cell for the primary
+        ld a,l
+        and c
+        or d
+        ld d,0FCh
+        ld (de),a
         ret
 
 ; RDSLT: A = slot, HL = address; returns A = the byte. WRSLT: the same, E = the byte. Interrupts off.
@@ -475,29 +466,33 @@ cslt:   di
 ; (sp) = where to return. A target in page 3 runs where it is. The page and the slot's register come back as they
 ; were for this page's bits only.
 cf_core:
-        push af
+        call cf_sv
         ld a,(cf_pg)
         cp 0C0h
         jr c,cf_sw
-        pop af
+        call cf_rg
         jp cf_jp
-cf_sw:  pop af
-        call cf_sv
-        ld a,(cf_pg)
-        call sela
+cf_sw:  call sela
         push hl                 ; H = A8h before, L = the register before
         push bc                 ; C = the page's mask
         ld a,(cf_slot)
         push af
         call cf_rg
         call cf_jp
-        di
-        call cf_sv
-        pop af                  ; the slot
+        push af                 ; the routine's AF; then its interrupt state, kept in F through the pops below:
+        ld a,i                  ; P/V = IFF2. Microsoft's slot routines give back what the routine left (CHSNS: on,
+        di                      ; program-environment.md's page-0 table); ours returned them off always, and a
+        call cf_sv              ; program waiting on JIFFY after a CALSLT of the BIOS hung (D-CALSLTEI)
+        pop hl
+        ld (cf_af),hl           ; (no flag changes from here to the JP PO)
+        pop de                  ; D = the slot
         pop bc
         pop hl
-        push af
-        in a,(0A8h)             ; the primary slot first: page 0 back on our RAM before the secondary register is
+        jp po,cf_di
+        push hl                 ; on: return through EI, RET
+        ld hl,ei_ret
+        ex (sp),hl
+cf_di:  in a,(0A8h)             ; the primary slot first: page 0 back on our RAM before the secondary register is
         ld b,a                  ; restored through SSW at $0040 -- the other order ran SSW in the target slot's page 0
         ld a,c                  ; (m4_p3off_20261218.out: RDSLT of page 0 in an expanded slot crashed the NMS 8250)
         cpl
@@ -507,10 +502,9 @@ cf_sw:  pop af
         and c
         or b
         out (0A8h),a
-        pop af
-        bit 7,a
+        bit 7,d
         jr z,cf_rg
-        ld e,a                  ; then the slot's register: this page's bits as they were
+        ld e,d                  ; then the slot's register: this page's bits as they were
         ld a,l
         and c
         ld d,a
@@ -607,8 +601,7 @@ intr:   push af
 i_stay: push hl                 ; SP as it was, on whichever stack we are on now
         push ix
         push iy
-        ld a,(EXPTBL)
-        ld iyh,a
+        ld iy,(EXPTBL-1)        ; IYH = the main ROM's slot
         ld ix,0038h
         call cslt
         pop iy
