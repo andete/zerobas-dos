@@ -146,7 +146,8 @@
       against "Disk error" / "Unsupported media type", reported). CONST's B / H: zerobas reports Joost's call to leave
       them (D-F37DREGS). **New: D-DIRKEEP** -- FOPEN right after the disk is taken out returns FFh with no disk access
       where the references raise "Not ready" (cmd_progenv 2 -> 14 differences; 1731d4633, before it, still 2): reported
-      ([zb_6786e4305_20261219.out](../../evidence/zb_6786e4305_20261219.out)).
+      ([zb_6786e4305_20261219.out](../../evidence/zb_6786e4305_20261219.out)). Joost 2026-12-19: **0.5 waits for the
+      D-DIRKEEP fix**.
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.
