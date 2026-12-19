@@ -10,6 +10,8 @@
 ;   3  "E" by 09h (STROUT), then the wait: no console input
 ;   4  first a FOPEN of KEEP.TXT with the disk in (the program's own lookup, its result not shown), then as 1:
 ;      whether the hold ends at the program's start / COMMAND.COM's load, or MSX-DOS's FOPEN checks anyway
+;   5 nn  (zerobas, D-DIRKEEPDOS's second sweep) the disk left in: a FOPEN of KEEP.TXT, then nn interrupts (two
+;      decimal digits) by JIFFY with no $0005 call, then the shown FOPEN: does a second FOPEN read the disk again?
 ; Uses only its own memory (the FCB at $8100). Measured by probes/dos/runs/dirkeep_gap.py --variants.
 
 JIFFY   equ 0FC9Eh
@@ -28,6 +30,8 @@ start:  ld a,(0082h)            ; the tail: " n"
         jr z,m3
         cp '4'
         jr z,m4
+        cp '5'
+        jr z,m5
         ld de,m_usage
         ld c,09h
         jp 0005h
@@ -45,6 +49,24 @@ m4:     call fcb
         ld c,0Fh
         call 0005h
         jr m1
+m5:     ld a,(0084h)            ; nn: tens, units
+        sub '0'
+        ld b,a
+        add a,a
+        add a,a
+        add a,b
+        add a,a                 ; tens * 10
+        ld b,a
+        ld a,(0085h)
+        sub '0'
+        add a,b
+        ld (wn),a
+        call fcb
+        ld de,8100h
+        ld c,0Fh
+        call 0005h
+        call wait
+        jr fopen
 m3:     ld de,m_e
         ld c,09h
         call 0005h
@@ -94,8 +116,8 @@ bput:   ld iy,(EXPTBL-1)        ; IYH = the main ROM's slot
         ei                      ; a slot routine may return with interrupts off (program-environment.md): the
         ret                     ; JIFFY wait needs them (ours too before D-CALSLTEI)
 
-wait:   ld hl,(JIFFY)           ; 45 interrupts
-        ld de,45
+wait:   ld hl,(JIFFY)           ; 45 interrupts (mode 5: nn)
+        ld de,(wn)
         add hl,de
         ex de,hl
 wlp:    ld hl,(JIFFY)
@@ -113,6 +135,7 @@ hexo:   ld e,a
         ld c,02h
         jp 0005h
 
+wn:     dw 45
 m_e:    db "E", 13, 10, "$"
 m_r:    db "R=$"
 m_crlf: db 13, 10, "$"

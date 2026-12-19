@@ -17,7 +17,11 @@ interrupts counted from the last disk call to FOPEN, and the screen's answer (a 
 --variants (zerobas's D-DIRKEEPDOS, 2026-12-19): probes/dos/ejectw.asm's three modes instead of PROGENV A -- FOPEN
 after a JIFFY wait with no console call (1), after an 08h whose key is already typed (2), after a 09h (3), after a FOPEN of the program's own with the disk in (4); OURS is
 our pair on the CF-3300.
-Output as committed: evidence/dirkeep_gap_20261219.out, evidence/dirkeep_variants_20261219.out
+    DOSDISK=... python3 -u probes/dos/runs/dirkeep_gap.py --second [--delays 50,55,...] [CF HB ...]
+--second (zerobas's second D-DIRKEEPDOS sweep, 2026-12-19): EJECTW 5 nn, the disk left in -- a FOPEN, nn interrupts
+(5, 20, 45, 70) with no $0005 call, a second FOPEN: the FDC commands each FOPEN wrote (with Tnn / Snn: the track and sector registers written before them).
+Output as committed: evidence/dirkeep_gap_20261219.out, evidence/dirkeep_variants_20261219.out,
+evidence/dirkeep_second_20261219.out
 """
 import os
 import re
@@ -33,10 +37,12 @@ T = os.path.join(probe_tmp.ROOT, "dirkeep_gap")
 # PhilipsFDC.cc: address & 3FFFh = 3FF8h) -- the hardware's, written by whichever disk ROM drives it
 NATIONAL = ",".join(f"{b + o:04X}" for b in (0x3F80, 0x7F80) for o in range(0, 0x40, 8))
 FDC = {"CF": NATIONAL, "CB": NATIONAL, "HB": "3FF8,7FF8", "M2": "3FF8,7FF8", "M5": "3FF8,7FF8"}
+# --second: the track and sector registers too (command +0, track +1, sector +2 in both FDCs' maps)
+FDC_TS = {k: ",".join(f"{int(a, 16) + r:04X}" for a in v.split(",") for r in (0, 1, 2)) for k, v in FDC.items()}
 DISK_CALLS = {"0F", "10", "11", "12", "13", "14", "15", "16", "21", "22", "27", "28", "2F", "30"}
 
 
-def run(k, script, log):
+def run(k, script, log, fdc=FDC):
     cmd = [sys.executable, "-u", "probes/dos/session_probe.py", k, "--script", script]
     if k == "CB":                                  # Microsoft's pair on zerobas's ROM, its own blank disk
         cmd[4:4] = ["--base", "cb"]
@@ -45,7 +51,7 @@ def run(k, script, log):
                "--script", script]
     with open(log, "w") as f:
         subprocess.run(cmd, cwd=REPO, stdout=f, stderr=subprocess.STDOUT,
-                       env=dict(os.environ, ZB_IRQ="0:900", ZB_FDCW=FDC.get(k, NATIONAL),
+                       env=dict(os.environ, ZB_IRQ="0:900", ZB_FDCW=fdc.get(k, NATIONAL),
                                 CB_MACHINE=os.environ.get("CB_MACHINE", "ZBDOS_6786e4305")))
 
 
@@ -84,6 +90,44 @@ def judge(k, log, mark):
             f"    -> {ans}")
 
 
+def judge2(k, log):
+    """EJECTW 5: the two FOPENs (DE = 8100h), the interrupts between them, the FDC commands each wrote (up to the
+    next $0005 call)"""
+    calls, irqs, fdcw = [], [], []
+    for ln in open(log, errors="replace"):
+        if " FDCW " in ln:
+            fdcw.append((float(re.findall(r"t=([\d.]+)", ln)[-1]), ln.split()[-1]))
+        elif " IRQ " in ln:
+            irqs.append(float(re.findall(r"t=([\d.]+)", ln)[-1]))
+        else:
+            f = ln.split()
+            if len(f) >= 5 and f[0] == "CL" and f[2] == "0005":
+                calls.append((float(f[1][2:]), f[3][2:], f[4][3:]))
+    fo = [i for i, (t, c, de) in enumerate(calls) if c == "0F" and de == "8100"]
+    if len(fo) < 2:
+        return f"{k}: {len(fo)} FOPEN(s) of the program's FCB seen ({log})"
+    frames = [t for i, t in enumerate(irqs) if i == 0 or t - irqs[i - 1] > 0.001]   # a frame's IRQ seen twice
+    out = [f"{k}:"]
+    for n, i in enumerate(fo[-2:], 1):
+        t0 = calls[i][0]
+        t1 = calls[i + 1][0] if i + 1 < len(calls) else t0 + 1.0
+        seq, ncmd = [], 0
+        for t, v in fdcw:                       # "XXXX=VV": by the address's low 2 bits, T: track, S: sector, a command
+            if t0 <= t < t1:
+                a, val = v.split("=")
+                r = int(a, 16) & 3
+                seq.append(("T" if r == 1 else "S" if r == 2 else "") + val)
+                ncmd += r == 0
+        out.append(f"    FOPEN {n} t={t0:.4f}: {ncmd} FDC command(s): {' '.join(seq) or 'none'}")
+    a, b = calls[fo[-2]][0], calls[fo[-1]][0]
+    between = [c for t, c, de in calls if a < t < b]
+    out.append(f"    interrupts between the two FOPENs' entries: {sum(1 for t in frames if a < t < b)}"
+               f"  ({b - a:.3f} s); $0005 calls between: {' '.join(between) or 'none'}")
+    tail = open(log, errors="replace").read()
+    out.append("    -> " + ("R=" + re.findall(r"R=(\w+)", tail)[-1] if "R=" in tail else "?"))
+    return "\n".join(out)
+
+
 def ejectw():
     """EJECTW.COM from probes/dos/ejectw.asm, as an F: line"""
     out = os.path.join(T, "EJECTW.COM")
@@ -95,6 +139,25 @@ def ejectw():
 def main():
     args = sys.argv[1:]
     variants = "--variants" in args
+    if "--second" in args:
+        delays = ["05", "20", "45", "70"]
+        if "--delays" in args:                   # --delays 50,55,...: other waits (two digits each)
+            i = args.index("--delays")
+            delays = ["%02d" % int(d) for d in args[i + 1].split(",")]
+            del args[i:i + 2]
+        keys = [a for a in args if not a.startswith("--")] or ["CF", "HB"]
+        os.makedirs(T, exist_ok=True)
+        prog = ejectw()
+        for nn in delays:
+            script = os.path.join(T, f"ejectw_5_{nn}.txt")
+            open(script, "w").write("\n".join([prog, 'F:KEEP.TXT="keep\\r\\n"', "P:", f"K:EJECTW 5 {nn}\\r",
+                                               "U:R=", "S:"]) + "\n")
+            print(f"######## EJECTW 5 {nn}: {int(nn)} interrupts between the two FOPENs", flush=True)
+            for k in keys:
+                log = os.path.join(T, f"{k}_second{nn}.log")
+                run(k, script, log, FDC_TS)
+                print(judge2(k, log), flush=True)
+        return
     keys = [a for a in args if not a.startswith("--")] or (["CF", "HB", "OURS"] if variants else ["CF", "HB", "M2", "CB"])
     os.makedirs(T, exist_ok=True)
     if variants:

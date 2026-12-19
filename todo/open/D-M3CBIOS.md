@@ -154,6 +154,12 @@
       ([dirkeep_gap_20261219.out](../../evidence/dirkeep_gap_20261219.out)): reported. On d505cccc5 the all-zero-disk
       DIR is still "File not found" and cmd_progenv still 14 ([zb_d505cccc5_20261219.out](../../evidence/zb_d505cccc5_20261219.out)).
       Joost 2026-12-19: keep waiting.
+      ➕ 2026-12-19, zerobas's second D-DIRKEEPDOS sweep (EJECTW 5 nn, the disk left in, two FOPENs nn interrupts
+      apart): every MSX-DOS FOPEN reads the directory again, even 5 interrupts later; the FAT check comes first only
+      on the CF-3300, from 60 interrupts on (55: not), and never on the HB up to 99
+      ([dirkeep_second_20261219.out](../../evidence/dirkeep_second_20261219.out)): reported. zerobas reports
+      D-DIRZERODOS fixed (C = 0Ah, the VG-8020's) and D-ZEROCMD filed -- cmd_format2 has no command-name step after
+      that error (^C, then the built-in FORMAT), so it will not show it. To validate with D-DIRKEEP's fix.
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.

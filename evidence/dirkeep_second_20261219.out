@@ -1,0 +1,104 @@
+Result: with the disk left in, Microsoft's MSX-DOS FOPEN reads the directory again every time (sectors 8, 9 and side 1's 1 -- logical 7-9 -- even 5 interrupts after the previous FOPEN, both machines). The FAT (sector 2, the media byte, then 2-4) is read again first only on the CF-3300 and only from 60 interrupts after the previous FOPEN's return (55: not); the HB (VG-8020 + HBD-F1) never, up to 99.
+(nn = the JIFFY wait after FOPEN 1 returned; the entry-to-entry count adds FOPEN 1's own time. Sn = a sector register write, then the command: 1x seek, 82 read side 0, 8A read side 1, D0 force interrupt.)
+
+######## EJECTW 5 05: 5 interrupts between the two FOPENs
+CF:
+    FOPEN 1 t=21.8830: 7 FDC command(s): S08 11 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=22.8125: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 35  (0.930 s); $0005 calls between: none
+    -> R=00
+HB:
+    FOPEN 1 t=20.7185: 7 FDC command(s): S08 10 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=21.4511: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 20  (0.733 s); $0005 calls between: none
+    -> R=00
+######## EJECTW 5 20: 20 interrupts between the two FOPENs
+CF:
+    FOPEN 1 t=21.8830: 7 FDC command(s): S08 11 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=23.0629: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 50  (1.180 s); $0005 calls between: none
+    -> R=00
+HB:
+    FOPEN 1 t=20.7185: 7 FDC command(s): S08 10 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=21.7502: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 35  (1.032 s); $0005 calls between: none
+    -> R=00
+######## EJECTW 5 45: 45 interrupts between the two FOPENs
+CF:
+    FOPEN 1 t=21.8830: 7 FDC command(s): S08 11 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=23.4801: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 75  (1.597 s); $0005 calls between: none
+    -> R=00
+HB:
+    FOPEN 1 t=20.7185: 7 FDC command(s): S08 10 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=22.2474: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 60  (1.529 s); $0005 calls between: none
+    -> R=00
+######## EJECTW 5 70: 70 interrupts between the two FOPENs
+CF:
+    FOPEN 1 t=21.8830: 7 FDC command(s): S08 11 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=23.8985: 12 FDC command(s): S02 82 D0 S02 82 S03 82 S04 82 D0 S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 100  (2.015 s); $0005 calls between: none
+    -> R=00
+HB:
+    FOPEN 1 t=20.7185: 7 FDC command(s): S08 10 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=22.7458: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 85  (2.027 s); $0005 calls between: none
+    -> R=00
+
+===== --delays 50,55,60,65,99
+######## EJECTW 5 50: 50 interrupts between the two FOPENs
+CF:
+    FOPEN 1 t=21.8830: 7 FDC command(s): S08 11 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=23.5635: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 80  (1.681 s); $0005 calls between: none
+    -> R=00
+HB:
+    FOPEN 1 t=20.7185: 7 FDC command(s): S08 10 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=22.3483: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 65  (1.630 s); $0005 calls between: none
+    -> R=00
+######## EJECTW 5 55: 55 interrupts between the two FOPENs
+CF:
+    FOPEN 1 t=21.9831: 7 FDC command(s): S08 11 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=23.7483: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 85  (1.765 s); $0005 calls between: none
+    -> R=00
+HB:
+    FOPEN 1 t=20.7783: 7 FDC command(s): S08 10 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=22.5066: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 70  (1.728 s); $0005 calls between: none
+    -> R=00
+######## EJECTW 5 60: 60 interrupts between the two FOPENs
+CF:
+    FOPEN 1 t=21.8830: 7 FDC command(s): S08 11 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=23.7304: 12 FDC command(s): S02 82 D0 S02 82 S03 82 S04 82 D0 S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 90  (1.847 s); $0005 calls between: none
+    -> R=00
+HB:
+    FOPEN 1 t=20.7185: 7 FDC command(s): S08 10 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=22.5464: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 75  (1.828 s); $0005 calls between: none
+    -> R=00
+######## EJECTW 5 65: 65 interrupts between the two FOPENs
+CF:
+    FOPEN 1 t=21.8830: 7 FDC command(s): S08 11 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=23.8138: 12 FDC command(s): S02 82 D0 S02 82 S03 82 S04 82 D0 S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 95  (1.931 s); $0005 calls between: none
+    -> R=00
+HB:
+    FOPEN 1 t=20.7185: 7 FDC command(s): S08 10 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=22.6473: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 80  (1.929 s); $0005 calls between: none
+    -> R=00
+######## EJECTW 5 99: 99 interrupts between the two FOPENs
+CF:
+    FOPEN 1 t=21.9832: 7 FDC command(s): S08 11 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=24.4813: 12 FDC command(s): S02 82 D0 S02 82 S03 82 S04 82 D0 S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 129  (2.498 s); $0005 calls between: none
+    -> R=00
+HB:
+    FOPEN 1 t=20.7784: 7 FDC command(s): S08 10 82 D0 S09 82 D0 S01 8A D0
+    FOPEN 2 t=23.3838: 6 FDC command(s): S08 82 D0 S09 82 D0 S01 8A D0
+    interrupts between the two FOPENs' entries: 114  (2.605 s); $0005 calls between: none
+    -> R=00
