@@ -24,6 +24,7 @@ file per item under `todo/`; the stub lines below are generated (`python3 tools/
 
 - [x] **THE SWAP MATRIX'S REFERENCE TRANSCRIPTS (D-P0BASELINE).** -> [D-P0BASELINE](todo/done/D-P0BASELINE.md) <!-- item:done/D-P0BASELINE -->
 - [ ] **FIVE RECORDED SCRIPTS DIFFER ON C-BIOS 0.34'S DISK MACHINE WITH BOTH OUR FILES (D-M3CBIOS).** -> [D-M3CBIOS](todo/open/D-M3CBIOS.md) <!-- item:open/D-M3CBIOS -->
+- [ ] **RUN OUR PAIR AGAINST MICROSOFT'S ON EVERY OPENMSX MACHINE WITH A DISK DRIVE (D-MSWEEP).** -> [D-MSWEEP](todo/open/D-MSWEEP.md) <!-- item:open/D-MSWEEP -->
 - [x] **MSX-DOS MOVES DOWN WHEN THE DISK ROM'S RAM STARTS LOWER; OURS NOW MOVES TOO (D-M4RELOC).** -> [D-M4RELOC](todo/done/D-M4RELOC.md) <!-- item:done/D-M4RELOC -->
 
 - [x] **PROVENANCE CHECK ON ZEROBAS'S KERNEL ABI SPEC BEFORE CONTRACT B RELIES ON IT (D-KABIPROV).** -> [D-KABIPROV](todo/done/D-KABIPROV.md) <!-- item:done/D-KABIPROV -->
