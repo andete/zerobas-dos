@@ -1,0 +1,87 @@
+Result: D-DIRKEEPDOS (zerobas 2026-12-19): under MSX-DOS the references' FOPEN reads the disk 45 interrupts after the last FDC command whatever comes between -- no $0005 call (EJECTW 1: only COMMAND.COM's 1Ah; 4: none after the program's own FOPEN with the disk in), an 08h (2) or a 09h (3): "Not ready" on the CF-3300 and the VG-8020 + HBD-F1 in all four modes, and under ours on the CF-3300; zerobas 6786e4305 holds the sector (R=00) in all four. Not the console input, not the program's start: MSX-DOS's FOPEN checks the media itself
+Run: DOSDISK=<the reference disk> python3 -u probes/dos/runs/dirkeep_gap.py --variants CF HB OURS CB  (probes/dos/ejectw.asm)
+
+######## EJECTW 1
+CF: last FDC command t=21.6779 (7FB8=D0)  FOPEN t=22.4287
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.751 s)
+    $0005 calls in between: 1A
+    FDC commands from FOPEN to 0.5 s after: 22.4341:7FB8=11 22.8790:7FB8=82 22.8791:7FB8=D0
+    -> Not ready question
+HB: last FDC command t=20.4742 (7FF8=D0)  FOPEN t=21.3702
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.896 s)
+    $0005 calls in between: 1A
+    FDC commands from FOPEN to 0.5 s after: none
+    -> Not ready question
+OURS: last FDC command t=21.6776 (7FB8=D0)  FOPEN t=22.4288
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.751 s)
+    $0005 calls in between: 1A
+    FDC commands from FOPEN to 0.5 s after: 22.4340:7FB8=11 22.8792:7FB8=82 22.8792:7FB8=D0
+    -> Not ready question
+CB: last FDC command t=20.0734 (7FB8=80)  FOPEN t=21.1505
+    interrupts from the last FDC command to FOPEN's entry: 46  (1.077 s)
+    $0005 calls in between: 1A
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
+######## EJECTW 2
+CF: last FDC command t=21.6779 (7FB8=D0)  FOPEN t=22.4300
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.752 s)
+    $0005 calls in between: 1A 08
+    FDC commands from FOPEN to 0.5 s after: 22.4354:7FB8=11 22.8795:7FB8=82 22.8796:7FB8=D0
+    -> Not ready question
+HB: last FDC command t=20.4742 (7FF8=D0)  FOPEN t=21.3712
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.897 s)
+    $0005 calls in between: 1A 08
+    FDC commands from FOPEN to 0.5 s after: none
+    -> Not ready question
+OURS: last FDC command t=21.6776 (7FB8=D0)  FOPEN t=22.4301
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.752 s)
+    $0005 calls in between: 1A 08
+    FDC commands from FOPEN to 0.5 s after: 22.4353:7FB8=11 22.8794:7FB8=82 22.8795:7FB8=D0
+    -> Not ready question
+CB: last FDC command t=20.0734 (7FB8=80)  FOPEN t=21.1514
+    interrupts from the last FDC command to FOPEN's entry: 46  (1.078 s)
+    $0005 calls in between: 1A 08
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
+######## EJECTW 3
+CF: last FDC command t=21.6779 (7FB8=D0)  FOPEN t=22.4466
+    interrupts from the last FDC command to FOPEN's entry: 46  (0.769 s)
+    $0005 calls in between: 1A 09
+    FDC commands from FOPEN to 0.5 s after: 22.4520:7FB8=11 22.8969:7FB8=82 22.8970:7FB8=D0
+    -> Not ready question
+HB: last FDC command t=20.4742 (7FF8=D0)  FOPEN t=21.3702
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.896 s)
+    $0005 calls in between: 1A 09
+    FDC commands from FOPEN to 0.5 s after: none
+    -> Not ready question
+OURS: last FDC command t=21.6776 (7FB8=D0)  FOPEN t=22.4288
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.751 s)
+    $0005 calls in between: 1A 09
+    FDC commands from FOPEN to 0.5 s after: 22.4340:7FB8=11 22.8792:7FB8=82 22.8793:7FB8=D0
+    -> Not ready question
+CB: last FDC command t=20.0734 (7FB8=80)  FOPEN t=21.1505
+    interrupts from the last FDC command to FOPEN's entry: 46  (1.077 s)
+    $0005 calls in between: 1A 09
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
+######## EJECTW 4
+CF: last FDC command t=22.5306 (7FB8=D0)  FOPEN t=23.2810
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.750 s)
+    $0005 calls in between: none
+    FDC commands from FOPEN to 0.5 s after: 23.2864:7FB8=82 23.2865:7FB8=D0
+    -> Not ready question
+HB: last FDC command t=21.1268 (7FF8=D0)  FOPEN t=22.0293
+    interrupts from the last FDC command to FOPEN's entry: 46  (0.902 s)
+    $0005 calls in between: none
+    FDC commands from FOPEN to 0.5 s after: none
+    -> Not ready question
+OURS: last FDC command t=22.5304 (7FB8=D0)  FOPEN t=23.2812
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.751 s)
+    $0005 calls in between: none
+    FDC commands from FOPEN to 0.5 s after: 23.2864:7FB8=82 23.2865:7FB8=D0
+    -> Not ready question
+CB: last FDC command t=20.0734 (7FB8=80)  FOPEN t=21.1505
+    interrupts from the last FDC command to FOPEN's entry: 46  (1.077 s)
+    $0005 calls in between: 1A 0F
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
