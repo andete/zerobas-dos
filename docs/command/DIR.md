@@ -7,7 +7,9 @@ SPDX-License-Identifier: BSD-2-Clause
 
 `DIR` lists the files that match a name, one per line with size and date, then the number of files and the free
 space. `DIR /W` lists names only, several per line; `/P` stops after each screenful. Short forms fill in the rest of
-the name: `DIR T1` means `T1.*`, `DIR .TXT` means `*.TXT`, `DIR` alone `*.*`.
+the name: `DIR T1` means `T1.*`, `DIR .TXT` means `*.TXT`, `DIR` alone `*.*`. A dot with nothing after it is an
+empty extension, not a missing one: `DIR T1.` finds nothing, and `DIR .` and `DIR *.` list the files that have no
+extension.
 
 ## Usage
 
@@ -48,6 +50,7 @@ T1       TXT    T2       TXT
 | `DIR T1.TXT` | one line: name, extension, size, date (`T1 TXT 15` -- no date shown when the entry's date is 0); then `1 file` and `<n> bytes free` | `[M]` |
 | `DIR *.TXT`, `DIR .TXT` | the same files; `N files` | `[M]` |
 | `DIR T1` | as `DIR T1.*` | `[M]` `[P]` |
+| `DIR T1.`, `DIR .`, `DIR *.` | a blank extension after a dot stays blank: `File not found` for `T1.`, the files without an extension for `.` and `*.` (2026-12-19; our DIR had taken `T1.` as `T1`, found by cmd_edit's `DIR T2.`: fixed, [zb_f349b9a91_20261219.out](../../evidence/zb_f349b9a91_20261219.out)) | `[M]` |
 | `DIR A:T?.TXT` | a drive prefix and `?` wildcards | `[M]` |
 | `DIR /W` | names only, two per row (at width 32 and at 40); the count and free space after | `[M]` |
 | `DIR T*.TXT /W` | a switch after the name | `[M]` |

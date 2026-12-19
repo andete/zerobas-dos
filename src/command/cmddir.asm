@@ -32,10 +32,26 @@ dsw3:   ld de,dirfcb+12         ; the search FCB: the first parameter (dirfcb is
         ld hl,dirfcb+1
         ld b,8
         call dqm
-        ld hl,dirfcb+9
+        ld hl,TAIL+1            ; a blank extension is all '?' only when the name has no '.': DIR T1 lists T1.TXT,
+dpt1:   ld a,(hl)               ; DIR T1. finds nothing, DIR . and DIR *. list the files without an extension
+        inc hl                  ; (cmd_dir, the four references; cmd_edit's DIR T2.: zb_f349b9a91_20261219.out)
+        cp ' '
+        jr z,dpt1
+        cp 9
+        jr z,dpt1
+dpt2:   cp '.'
+        jr z,dpt3               ; a dot in the first parameter: its extension stays as parsed
+        cp ' '+1                ; a space, tab or CR ends it
+        jr c,dpt4
+        cp '/'                  ; so does a switch
+        jr z,dpt4
+        ld a,(hl)
+        inc hl
+        jr dpt2
+dpt4:   ld hl,dirfcb+9
         ld b,3
         call dqm
-        ld a,(dirfcb)
+dpt3:   ld a,(dirfcb)
         inc a
         jp z,baddrv             ; a drive that is not there (cmd_drive)
         dec a                   ; the search with bit 7 of the drive byte set, as Microsoft's DIR: every entry, the

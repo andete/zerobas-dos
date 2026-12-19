@@ -129,6 +129,11 @@
       it ([cmd_wpdel2_20261218.out](../../evidence/cmd_wpdel2_20261218.out)). On C-BIOS 0.34 ours stops after that Abort
       with either file of ours (the disk layout; Microsoft's pair does not): cmd_wpdel waits for CI's ROM to be a
       current zerobas.
+      ➕ 2026-12-19, zerobas f349b9a91 (**D-BUFINTEMPLATE**, WRBLK / RDBLK, VERIFY's FAT read-back): ours agrees with
+      Microsoft's on all 25 C-BIOS scripts; cmd_edit against the references from 4 differences to 1 (^J inside a line,
+      reported). cmd_edit's two new rows found our DIR taking `T2.` as `T2`: fixed, cmd_dir gains the dot rows
+      ([zb_f349b9a91_20261219.out](../../evidence/zb_f349b9a91_20261219.out)). Left for 0.5: D-FMTKEYS, CONST's B / H,
+      BUFIN's ^J.
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.

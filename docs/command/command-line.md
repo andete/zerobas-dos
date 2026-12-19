@@ -47,6 +47,8 @@ named MSX keys send, and the line executed shows the result. The same on the thr
 | COPYALL: DOWN, ^_ (1Fh) | COPYALL | `DIR T2.TXT` | `[P]` `[M]` |
 | COPYUP: SELECT, ^X (18h) | COPYUP `.`, COPYALL | `DIR T2.TXT`: copies up to the key given, which is not typed; a key not in the template (`Z`) copies nothing | `[P]` `[M]` |
 | SKIP1: DEL (7Fh) | 4 x COPY1, SKIP1, COPYALL | `DIR 2.TXT` | `[P]` `[M]` |
+| COPYUP's search start | 4 x COPY1 (at the `T` of `T2`), COPYUP `T`, Enter | `DIR T2.`: the search starts at the character after the current one, so the `T` under the cursor is not the match (2026-12-19, zerobas's measurement confirmed on the four, [zb_f349b9a91_20261219.out](../../evidence/zb_f349b9a91_20261219.out)) | `[M]` |
+| BS after SKIP1 | 5 x COPY1, SKIP1, BS, COPYALL | `DIR 2.TXT`: BS takes the `T` off the line and moves the template back one place, onto the skipped `2` | `[M]` |
 | SKIPUP: CLS, ^L (0Ch) | SKIPUP `2`, COPYALL | `2.TXT` (Bad command or file name) | `[P]` `[M]` |
 | VOID: UP, ESC (1Bh), ^U (15h), ^^, ^[ | `XYZ`, VOID, COPYALL | `DIR T2.TXT`: the line dropped, the template kept | `[P]` `[M]` |
 | BS: LEFT, BS (08h), ^H, ^] | COPYALL, 6 x BS, `T1.TXT` | `DIR T1.TXT` | `[P]` `[M]` |

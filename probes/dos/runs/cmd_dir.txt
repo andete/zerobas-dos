@@ -25,3 +25,8 @@ P:
 Q:DIR T1.TXT
 K:\r
 P:
+# (2026-12-19: a name ending in '.', after cmd_edit's DIR T2. found our DIR taking T2. as T2 -- a blank extension
+# after a dot; answers recorded again)
+T:DIR T1.
+T:DIR .
+T:DIR *.

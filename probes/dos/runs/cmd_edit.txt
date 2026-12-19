@@ -51,3 +51,12 @@ P:
 T:DIR T2.TXT
 K:\x18Z\x1f\r
 P:
+# (2026-12-19, zerobas's D-BUFINTEMPLATE note: where COPYUP's search starts, and BS after SKIP1; answers recorded again)
+# COPY1 x4 (at the T of T2), COPYUP to 'T': from the character after it, DIR T2. (File not found); from it, DIR
+T:DIR T2.TXT
+K:\x1c\x1c\x1c\x1c\x18T\r
+P:
+# COPY1 x5, SKIP1 (DEL), BS, COPYALL: BS backs up the line, and the template or not (the echo shows which)
+T:DIR T2.TXT
+K:\x1c\x1c\x1c\x1c\x1c\x7f\x08\x1f\r
+P:
