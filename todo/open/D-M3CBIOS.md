@@ -140,6 +140,13 @@
       three new scripts. cmd_fmtctlc and cmd_mode2 agree on C-BIOS 0.34 and join CI (20 scripts). cmd_wplower waits with
       cmd_open_wp: our Retry never comes back on 0.34 (the handler fault above); on zerobas f349b9a91 it agrees. Microsoft's
       pair on f349b9a91 does not abort at Ctrl-C at FORMAT's "?" (reported with D-FMTKEYS).
+      ➕ 2026-12-19, zerobas 6786e4305 (**D-FMTKEYS**, **BUFIN's ^J**, D-WRPASTEOF, D-DIRKEEP): ours agrees with Microsoft's
+      on all 28 C-BIOS scripts. Against the references: cmd_edit and cmd_fmtctlc agree, cmd_format2's Ctrl-C rows are
+      gone (left: zerobas's start-key wording and "Bad parameter" rulings, and DIR on an all-zero disk: "File not found"
+      against "Disk error" / "Unsupported media type", reported). CONST's B / H: zerobas reports Joost's call to leave
+      them (D-F37DREGS). **New: D-DIRKEEP** -- FOPEN right after the disk is taken out returns FFh with no disk access
+      where the references raise "Not ready" (cmd_progenv 2 -> 14 differences; 1731d4633, before it, still 2): reported
+      ([zb_6786e4305_20261219.out](../../evidence/zb_6786e4305_20261219.out)).
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.
