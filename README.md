@@ -46,7 +46,8 @@ About this project:
 
 ## Status
 
-This is a **preview**. It boots, the commands work, and programs start and return to the prompt.
+Version **1.0**, the first full release, is being prepared: it boots, the commands work, and programs start and
+return to the prompt, in an emulator. Until it is tagged, the download is 0.1-preview.
 
 It has been tested in the [openMSX](https://openmsx.org) emulator on a National CF-3300 and a Philips VG-8020 with
 the HBD-F1 drive (MSX1), and a Philips NMS 8250 and NMS 8255 (MSX2). Each test session is recorded with Microsoft's two files, then
@@ -63,8 +64,8 @@ Known limits:
 - On C-BIOS 0.34 with its disk ROM (an older zerobas), 8 of the 28 test sessions differ between Microsoft's files and
   ours, all because of that disk ROM: for example Retry after a disk error, or answers to a write-protected disk
   ([cb034_out7_20261219.out](evidence/cb034_out7_20261219.out),
-  [review_measure_20261219.out](evidence/review_measure_20261219.out)). On zerobas's current disk ROM (6786e4305, 2026-12-19) ours agrees with Microsoft's in all 28
-  ([zb_6786e4305_20261219.out](evidence/zb_6786e4305_20261219.out), [D-M3CBIOS](todo/open/D-M3CBIOS.md)).
+  [review_measure_20261219.out](evidence/review_measure_20261219.out)). On zerobas's current disk ROM (cd8668ff1, 2026-12-19) ours agrees with Microsoft's in all 28
+  ([zb_cd8668ff1_20261219.out](evidence/zb_cd8668ff1_20261219.out), [D-M3CBIOS](todo/open/D-M3CBIOS.md)).
 - A cartridge that takes RAM from the disk ROM pushes MSX-DOS lower in memory. Microsoft's DOS copes with up to 27
   pages (256 bytes each) of this, ours with 25; beyond that ours stops with "not enough memory"
   (a known limit, as no known cartridge takes that much: [D-M4RELOC](todo/done/D-M4RELOC.md)).
