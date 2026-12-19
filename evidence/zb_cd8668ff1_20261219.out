@@ -1,0 +1,200 @@
+Result: 2026-12-19, zerobas cd8668ff1 (D-DIRKEEPDOS closed, D-DIRZERODOS, D-DOSWALKS): ours agrees with Microsoft's pair on all 28 C-BIOS scripts. Microsoft's pair there against the references: the same scripts differ as on 6786e4305; cmd_format2's all-zero-disk DIR now gives "Unsupported media type" (the HB, M2, M5 references; the CF-3300 says "Disk error": zerobas's split ruling). cmd_progenv's 14 are the base disk, not the ROM: PROGENV A's SIMPLE.BAS is past the held root sector on the reference disk and absent from the CB base disk, and the CF-3300 booted from the CB base disk (CFCB) answers R=FF with no FDC command, as zerobas's ROM does; EJECTW 1-4 the same (R=00, no FDC command, on both). D-DIRKEEP validated.
+
+#### ZB_REV=cd8668ff1 m3_zbfix.sh <the 28 scripts>
+zerobas cd8668ff1: machine ZBDOS_cd8668ff1
+######## cmd_dir
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_type
+CB: AGREE; accepted 1 x own wording
+######## cmd_copy
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_delren
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CB: AGREE; accepted 1 x own wording
+######## cmd_batch
+CB: AGREE; accepted 1 x own wording
+######## cmd_format
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_date
+CB: AGREE; accepted 1 x own wording
+######## cmd_open_misc
+CB: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_files
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_wp
+CB: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copy2
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_reload_drive
+CB: AGREE; accepted 1 x own wording
+######## cmd_progenv
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_datewidth
+CB: AGREE; accepted 1 x own wording
+######## cmd_edit
+CB: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_more
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_ctrl
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_reload
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## session_errors
+CB: AGREE; accepted 2 x a file under test in a listing; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CB: AGREE; accepted 3 x COPY's stale Write error (Microsoft's leftover memory: COPY.md); accepted 1 x own wording
+######## cmd_copyab
+CB: AGREE; accepted 1 x own wording
+######## cmd_attrs
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_wpdel
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_wplower
+CB: AGREE; accepted 1 x own wording
+######## cmd_fmtctlc
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_mode2
+CB: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+#### cb_vs_ref.py --cb <Microsoft's answers on the cd8668ff1 machine> <the 28 scripts>
+######## cmd_dir: closest CF: 4 difference(s)
+   step 1 'T:DIR /W': reference (nothing) / C-BIOS ('PROMPT', 'A')
+   step 9 'Q:DIR /P': reference ('PAUSE', ()) / C-BIOS ('PROMPT', 'A')
+   step 11 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 13 'P:': reference (nothing) / C-BIOS ('PROMPT', 'A')
+######## cmd_type: closest CF: AGREE
+######## cmd_copy: closest CF: AGREE
+######## cmd_delren: closest CF: AGREE
+######## cmd_misc: closest CF: AGREE
+######## cmd_batch: closest CF: AGREE
+######## cmd_format: closest CF: 1 difference(s)
+   step 4 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+######## cmd_format2: closest CF: 6 difference(s)
+   step 9 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+   step 11 'S:': reference ('BAD_PARAMETER', ()) / C-BIOS ('PROMPT', 'A')
+   step 14 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Disk'), ('op', 'reading'))) / C-BIOS ('DISK_ERROR', (('drive', 'A'), ('kind', 'Unsupported media type'), ('op', 'reading')))
+   step 16 'S:': reference ('DATE_CURRENT', (('date', (1984, 1, 1)), ('dow', 'Sun'))) / C-BIOS ('FORMAT_DRIVE', ())
+   step 22 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+   step 29 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+######## cmd_open_date: closest CF: AGREE
+######## cmd_open_misc: closest CF: AGREE
+######## cmd_open_files: closest CF: AGREE
+######## cmd_open_wp: closest CF: 3 difference(s)
+   step 2 'Q:COPY T1.TXT W1.TXT': reference (nothing) / C-BIOS ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing')))
+   step 3 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS (nothing)
+   step 28 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+######## cmd_copy2: closest CF: 7 difference(s)
+   step 9 'T:COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT': reference ('basic-screen', 'SE.ROM BIG.DAT') / C-BIOS ('basic-screen', 'IG.DAT')
+   step 10 'T:COPY BIG.DAT BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / C-BIOS ('FILE_NOT_FOUND', ())
+   step 11 'T:DIR BIG*.*': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+   step 12 'T:COPY BIG2.DAT': reference ('FILES_COPIED', (('n', '1'),)) / C-BIOS ('FILE_NOT_FOUND', ())
+   step 16 'T:DIR BIG*.*': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+   disk BIG.DAT: reference (65536, 0, 'ee68f4a00f13') / C-BIOS None
+   disk BIG2.DAT: reference (49618, 0, 'a865285e443d') / C-BIOS None
+######## cmd_reload_drive: closest CF: AGREE
+######## cmd_progenv: closest HB: 14 difference(s)
+   step 0 'T:PROGENV 1': reference ('own-program-output', 'F37D 19 00 C419 0300 C400') / C-BIOS ('own-program-output', 'F37D 19 00 1919 0300 C924')
+   step 45 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / C-BIOS ('own-program-output', 'R=FF')
+   step 47 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 52 'U:E': reference (nothing) / C-BIOS ('BAD_COMMAND', ())
+   step 55 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / C-BIOS (nothing)
+   step 58 'S:': reference ('own-program-output', 'R=FF') / C-BIOS (nothing)
+   step 61 'U:E': reference (nothing) / C-BIOS ('BAD_COMMAND', ())
+   step 64 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / C-BIOS (nothing)
+   step 67 'S:': reference ('own-program-output', 'R=00') / C-BIOS (nothing)
+   step 70 'U:E': reference (nothing) / C-BIOS ('BAD_COMMAND', ())
+   step 73 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / C-BIOS (nothing)
+   step 75 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / C-BIOS (nothing)
+######## cmd_datewidth: closest CF: AGREE
+######## cmd_edit: closest CF: AGREE
+######## cmd_more: closest HB: 3 difference(s)
+   step 7 'S:': reference ('BREAK', ()) / C-BIOS ('FILES_COPIED', (('n', '1'),))
+   step 12 'S:': reference ('BREAK', ()) / C-BIOS ('FILES_COPIED', (('n', '1'),))
+   step 17 'S:': reference ('PROMPT', 'A') / C-BIOS ('FILES_COPIED', (('n', '1'),))
+######## session_ctrl: closest CF: AGREE
+######## session_reload: closest CF: AGREE
+######## session_errors: closest HB: 3 difference(s)
+   step 14 'P:': reference ('FILE_NOT_FOUND', ()) / C-BIOS ('PROMPT', 'A')
+   step 15 'T:DIR SDR.TXT': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+   step 21 'T:DIR SDR.TXT': reference ('PROMPT', 'A') / C-BIOS ('FILE_NOT_FOUND', ())
+######## cmd_drive: closest HB: AGREE
+######## cmd_copyab: closest CF: AGREE
+######## cmd_attrs: closest CF: 3 difference(s)
+   step 2 'T:FCBT F': reference ('own-program-output', 'F:01 69') / C-BIOS ('own-program-output', 'F:02 B9')
+   step 4 'T:FCBT F': reference ('own-program-output', 'F:01 6D') / C-BIOS ('own-program-output', 'F:02 BD')
+   step 6 'T:FCBT F': reference ('own-program-output', 'F:01 70') / C-BIOS ('own-program-output', 'F:02 C0')
+######## cmd_wpdel: closest CF: 4 difference(s)
+   step 1 'T:FCBT F': reference ('own-program-output', 'F:01 72') / C-BIOS ('own-program-output', 'F:02 C2')
+   step 7 'T:FCBT F': reference ('own-program-output', 'F:01 72') / C-BIOS ('own-program-output', 'F:02 C2')
+   step 12 'T:FCBT F': reference ('own-program-output', 'F:01 72') / C-BIOS ('own-program-output', 'F:02 C2')
+   step 15 'T:FCBT F': reference ('own-program-output', 'F:01 71') / C-BIOS ('own-program-output', 'F:02 C1')
+######## cmd_wplower: closest CF: 2 difference(s)
+   step 1 'Q:COPY T1.TXT W1.TXT': reference (nothing) / C-BIOS ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing')))
+   step 2 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Write protect'), ('op', 'writing'))) / C-BIOS (nothing)
+######## cmd_fmtctlc: closest CF: AGREE
+######## cmd_mode2: closest CF: AGREE
+
+#### dirkeep_gap.py CFCB CB CF  (CB_MACHINE=ZBDOS_cd8668ff1; PROGENV A)
+CFCB: last FDC command t=67.2401 (7FB8=D0)  FOPEN t=67.7887
+    interrupts from the last FDC command to FOPEN's entry: 33  (0.549 s)
+    $0005 calls in between: 1A 09 08
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=FF
+CB: last FDC command t=60.1582 (7FB8=80)  FOPEN t=60.8257
+    interrupts from the last FDC command to FOPEN's entry: 34  (0.667 s)
+    $0005 calls in between: 1A 09 08
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=FF
+CF: last FDC command t=79.8538 (7FB8=D0)  FOPEN t=80.3049
+    interrupts from the last FDC command to FOPEN's entry: 27  (0.451 s)
+    $0005 calls in between: 1A 09 08
+    FDC commands from FOPEN to 0.5 s after: 80.3103:7FB8=11 80.7544:7FB8=82 80.7545:7FB8=D0
+    -> Not ready question
+
+#### dirkeep_gap.py --variants CB CFCB  (CB_MACHINE=ZBDOS_cd8668ff1)
+######## EJECTW 1
+CB: last FDC command t=19.8777 (7FB8=80)  FOPEN t=20.9512
+    interrupts from the last FDC command to FOPEN's entry: 46  (1.073 s)
+    $0005 calls in between: 1A
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
+CFCB: last FDC command t=20.6126 (7FB8=D0)  FOPEN t=21.3619
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.749 s)
+    $0005 calls in between: 1A
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
+######## EJECTW 2
+CB: last FDC command t=19.8777 (7FB8=80)  FOPEN t=20.9521
+    interrupts from the last FDC command to FOPEN's entry: 46  (1.074 s)
+    $0005 calls in between: 1A 08
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
+CFCB: last FDC command t=20.6126 (7FB8=D0)  FOPEN t=21.3629
+    interrupts from the last FDC command to FOPEN's entry: 45  (0.750 s)
+    $0005 calls in between: 1A 08
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
+######## EJECTW 3
+CB: last FDC command t=19.8777 (7FB8=80)  FOPEN t=20.9512
+    interrupts from the last FDC command to FOPEN's entry: 46  (1.073 s)
+    $0005 calls in between: 1A 09
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
+CFCB: last FDC command t=20.6126 (7FB8=D0)  FOPEN t=21.3774
+    interrupts from the last FDC command to FOPEN's entry: 46  (0.765 s)
+    $0005 calls in between: 1A 09
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
+######## EJECTW 4
+CB: last FDC command t=19.8777 (7FB8=80)  FOPEN t=20.9512
+    interrupts from the last FDC command to FOPEN's entry: 46  (1.073 s)
+    $0005 calls in between: 1A 0F
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00
+CFCB: last FDC command t=20.6126 (7FB8=D0)  FOPEN t=21.3773
+    interrupts from the last FDC command to FOPEN's entry: 46  (0.765 s)
+    $0005 calls in between: 1A 0F
+    FDC commands from FOPEN to 0.5 s after: none
+    -> R=00

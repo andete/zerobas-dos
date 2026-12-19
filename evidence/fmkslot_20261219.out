@@ -1,0 +1,43 @@
+Result: FMAKE over an existing file with a deleted slot before it keeps the file's own slot (truncated to 0 bytes; the freed slot stays free) -- Microsoft's pair on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250; ours on the CF-3300; Microsoft's and ours on zerobas cd8668ff1 (CB).
+(Slot order before: FMKSLOT.COM, FMKA, FMKX, FMKB; DEL FMKA; FMKSLOT FMKB.TXT gave M=00 C=00; then DIR FMK*.TXT. Free bytes differ with the disk: our files are smaller, CB's base disk is zerobas's blank one.)
+
+#### Microsoft's pair
+===== CF
+   |  FMKX     TXT       6
+   |  FMKB     TXT       0 84-01-01
+   |         2 files
+   |    373760 bytes free
+   |  A>.
+===== HB
+   |  A>DIR FMK*.TXT
+   |  FMKX     TXT       6
+   |  FMKB     TXT       0  1-01-84
+   |         2 files   373760 bytes free
+   |  A>.
+===== M2
+   |  A>DIR FMK*.TXT
+   |  FMKX     TXT       6
+   |  FMKB     TXT       0 12-01-26 10:00a
+   |         2 files   373760 bytes free
+   |  A>.
+#### ours (--subject build)
+===== CF
+   |  FMKX     TXT       6
+   |  FMKB     TXT       0 84-01-01
+   |         2 files
+   |    375808 bytes free
+   |  A>.
+#### Microsoft's pair on zerobas cd8668ff1 (CB, --base cb)
+===== CB
+   |  A>DIR FMK*.TXT
+   |  FMKX     TXT       6
+   |  FMKB     TXT       0 84-01-01
+   |         2 files   717824 bytes free
+   |  A>.
+#### ours on zerobas cd8668ff1
+===== CB
+   |  A>DIR FMK*.TXT
+   |  FMKX     TXT       6
+   |  FMKB     TXT       0 84-01-01
+   |         2 files   719872 bytes free
+   |  A>.

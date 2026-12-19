@@ -160,6 +160,14 @@
       ([dirkeep_second_20261219.out](../../evidence/dirkeep_second_20261219.out)): reported. zerobas reports
       D-DIRZERODOS fixed (C = 0Ah, the VG-8020's) and D-ZEROCMD filed -- cmd_format2 has no command-name step after
       that error (^C, then the built-in FORMAT), so it will not show it. To validate with D-DIRKEEP's fix.
+      ➕ 2026-12-19, zerobas cd8668ff1 (D-DIRKEEPDOS closed, D-DIRZERODOS, D-DOSWALKS): ours agrees with Microsoft's
+      pair on all 28 C-BIOS scripts. **D-DIRKEEP validated**: cmd_progenv's 14 differences are the base disk, not the
+      ROM -- the CF-3300 booted from the CB base disk answers PROGENV A and EJECTW 1-4 as zerobas's ROM does (no FDC
+      command; SIMPLE.BAS and KEEP.TXT sit in the held root sector or past its end there, past it on the reference
+      disk). The all-zero-disk DIR now gives "Unsupported media type" (zerobas's split ruling)
+      ([zb_cd8668ff1_20261219.out](../../evidence/zb_cd8668ff1_20261219.out)). FMAKE over a file with a freed slot
+      before it keeps the file's own slot on all three references, ours and zerobas's
+      ([fmkslot_20261219.out](../../evidence/fmkslot_20261219.out)). The fixes 0.5 waited for are in.
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.

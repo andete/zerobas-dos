@@ -14,6 +14,8 @@ interrupts counted from the last disk call to FOPEN, and the screen's answer (a 
 
     DOSDISK=<the reference disk> python3 -u probes/dos/runs/dirkeep_gap.py [CF HB M2 CB ...]
     DOSDISK=... python3 -u probes/dos/runs/dirkeep_gap.py --variants [CF HB OURS ...]
+CFCB: the CF-3300 booted from the CB base disk (--base cb), the root CB sees -- whether a difference is the ROM's or
+the base disk's.
 --variants (zerobas's D-DIRKEEPDOS, 2026-12-19): probes/dos/ejectw.asm's three modes instead of PROGENV A -- FOPEN
 after a JIFFY wait with no console call (1), after an 08h whose key is already typed (2), after a 09h (3), after a FOPEN of the program's own with the disk in (4); OURS is
 our pair on the CF-3300.
@@ -21,7 +23,7 @@ our pair on the CF-3300.
 --second (zerobas's second D-DIRKEEPDOS sweep, 2026-12-19): EJECTW 5 nn, the disk left in -- a FOPEN, nn interrupts
 (5, 20, 45, 70) with no $0005 call, a second FOPEN: the FDC commands each FOPEN wrote (with Tnn / Snn: the track and sector registers written before them).
 Output as committed: evidence/dirkeep_gap_20261219.out, evidence/dirkeep_variants_20261219.out,
-evidence/dirkeep_second_20261219.out
+evidence/dirkeep_second_20261219.out, evidence/zb_cd8668ff1_20261219.out (CFCB, CB)
 """
 import os
 import re
@@ -36,7 +38,7 @@ T = os.path.join(probe_tmp.ROOT, "dirkeep_gap")
 # the FDC command register's addresses, mirrors included (openMSX src/fdc NationalFDC.cc: address & 3FC7h = 3F80h;
 # PhilipsFDC.cc: address & 3FFFh = 3FF8h) -- the hardware's, written by whichever disk ROM drives it
 NATIONAL = ",".join(f"{b + o:04X}" for b in (0x3F80, 0x7F80) for o in range(0, 0x40, 8))
-FDC = {"CF": NATIONAL, "CB": NATIONAL, "HB": "3FF8,7FF8", "M2": "3FF8,7FF8", "M5": "3FF8,7FF8"}
+FDC = {"CF": NATIONAL, "CB": NATIONAL, "CFCB": NATIONAL, "HB": "3FF8,7FF8", "M2": "3FF8,7FF8", "M5": "3FF8,7FF8"}
 # --second: the track and sector registers too (command +0, track +1, sector +2 in both FDCs' maps)
 FDC_TS = {k: ",".join(f"{int(a, 16) + r:04X}" for a in v.split(",") for r in (0, 1, 2)) for k, v in FDC.items()}
 DISK_CALLS = {"0F", "10", "11", "12", "13", "14", "15", "16", "21", "22", "27", "28", "2F", "30"}
@@ -46,6 +48,8 @@ def run(k, script, log, fdc=FDC):
     cmd = [sys.executable, "-u", "probes/dos/session_probe.py", k, "--script", script]
     if k == "CB":                                  # Microsoft's pair on zerobas's ROM, its own blank disk
         cmd[4:4] = ["--base", "cb"]
+    if k == "CFCB":                                # Microsoft's pair on the CF-3300, from the CB base disk: the same
+        cmd[3:4] = ["CF", "--base", "cb"]          # root as CB's (a handful of entries, SIMPLE.BAS not there)
     if k == "OURS":                                # ours on the CF-3300
         cmd = [sys.executable, "-u", "probes/dos/session_probe.py", "CF", "--subject", os.path.join(REPO, "build"),
                "--script", script]
