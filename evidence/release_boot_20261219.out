@@ -1,0 +1,125 @@
+Result: 2026-12-19, both release disks boot: the 720 KB disk and the new 360 KB single-sided one (make_release.py's single_sided(): zerobas's boot sector with 720 sectors, media F8h, 2-sector FATs, one head) are, apart from the two entries' stamps, the disks the probe builds from those blank bases; each boots our two files on the CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255 and C-BIOS 0.34 to A>, with DIR (721920 / 354304 bytes free) and MODE 40. openMSX takes the 360 KB image as a single-sided disk by its size; a real single-sided drive not yet tried.
+
+#### make release && bash probes/dos/runs/release_boot.sh
+#### 720k: release disk vs the probe's disk on that blank base: 6 bytes differ, all in the two entries' date / time
+######## 720k CF
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   721920 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   721920 bytes free
+   |A>.
+timeouts: 0
+######## 720k HB
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   721920 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   721920 bytes free
+   |A>.
+timeouts: 0
+######## 720k M2
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   721920 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   721920 bytes free
+   |A>.
+timeouts: 0
+######## 720k M5
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   721920 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   721920 bytes free
+   |A>.
+timeouts: 0
+######## 720k CB
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   721920 bytes free
+   |A>
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   721920 bytes free
+   |A>
+timeouts: 0
+#### 360k: release disk vs the probe's disk on that blank base: 6 bytes differ, all in the two entries' date / time
+######## 360k CF
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   354304 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   354304 bytes free
+   |A>.
+timeouts: 0
+######## 360k HB
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   354304 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   354304 bytes free
+   |A>.
+timeouts: 0
+######## 360k M2
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   354304 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   354304 bytes free
+   |A>.
+timeouts: 0
+######## 360k M5
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   354304 bytes free
+   |A>.
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   354304 bytes free
+   |A>.
+timeouts: 0
+######## 360k CB
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   354304 bytes free
+   |A>
+   |A>DIR
+   |MSXDOS   SYS    2181
+   |COMMAND  COM    4877
+   |       2 files   354304 bytes free
+   |A>
+timeouts: 0

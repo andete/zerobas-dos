@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Joost Yervante Damad
 # SPDX-License-Identifier: BSD-2-Clause
-"""make_release -- the release zip: our MSXDOS.SYS and COMMAND.COM, a bootable 720 KB disk with them, a read-me.
+"""make_release -- the release zip: our MSXDOS.SYS and COMMAND.COM, bootable 720 KB and 360 KB disks with them, a read-me.
 
     python3 tools/make_release.py            # (make release) writes build/release/zerobas-dos-msxdos1-<VERSION>.zip
 
 The disk holds nothing of Microsoft's: it starts from the blank disk zerobas's FORMAT wrote on C-BIOS 0.34's disk
 machine (tests/base/cb_formatted.dsk.gz: zerobas's boot sector, empty FATs and root, BSD-2-Clause like this
-project), and our two files are added to it. The zip is reproducible: fixed member times, fixed directory stamps.
+project), and our two files are added to it. The 360 KB single-sided disk (Joost 2026-12-19: for single-sided MSX1
+drives) is the same boot sector with its boot record set to one side -- 720 sectors, media byte F8h, 2-sector FATs --
+and empty FATs and root of its own. The zip is reproducible: fixed member times, fixed directory stamps.
 """
 import gzip
 import hashlib
@@ -44,8 +46,10 @@ the project's README.
 What is in this zip
 -------------------
 
-  {NAME}.dsk   a bootable 720 KB disk (double-sided, 9 sectors per track) with our MSXDOS.SYS and COMMAND.COM
-               and nothing else. Its boot sector is zerobas's, also open source; no byte of it is Microsoft's.
+  {NAME}-720k.dsk   a bootable 720 KB disk (double-sided, 80 tracks, 9 sectors per track) with our MSXDOS.SYS
+                    and COMMAND.COM and nothing else
+  {NAME}-360k.dsk   the same on a 360 KB single-sided disk, for single-sided drives (common on MSX1)
+                    Both boot sectors are zerobas's, also open source; no byte of either disk is Microsoft's.
   MSXDOS.SYS   the two files on their own, to copy onto a disk of your own
   COMMAND.COM
   README.TXT   this file
@@ -56,8 +60,11 @@ Using it
 --------
 
 In openMSX: insert the .dsk in drive A of an MSX with a disk drive and start the machine (for example
-  openmsx -machine Philips_NMS_8250 -diska {NAME}.dsk). You get the banner, the date prompt (on machines without a
+  openmsx -machine Philips_NMS_8250 -diska {NAME}-720k.dsk). You get the banner, the date prompt (on machines without a
   clock), then A>.
+
+On a real MSX: write the 720 KB image to a double-sided disk, or the 360 KB image to any disk for a single-sided
+drive (a double-sided drive reads it too).
 
 On a disk of your own: put MSXDOS.SYS and COMMAND.COM on a disk that boots MSX-DOS 1 (in place of Microsoft's
 two files). The disk ROM starts MSXDOS.SYS, which loads COMMAND.COM.
@@ -105,6 +112,20 @@ def stamp(img, name):
     sys.exit(f"make_release: {name} not in the root directory")
 
 
+def single_sided(base):
+    """a blank 360 KB disk: BASE's boot sector, its boot record set to one side (720 sectors, media F8h, 2-sector
+    FATs, 1 head), FATs starting F8 FF FF, an empty root"""
+    img = bytearray(368640)
+    img[0:512] = base[0:512]
+    struct.pack_into("<H", img, 19, 720)      # total sectors
+    img[21] = 0xF8                            # media byte: 80 tracks, one side, 9 sectors
+    struct.pack_into("<H", img, 22, 2)        # sectors per FAT
+    struct.pack_into("<H", img, 26, 1)        # heads
+    for fat in (1, 3):                        # the two FAT copies, after the one reserved sector
+        img[fat * 512:fat * 512 + 3] = b"\xF8\xFF\xFF"
+    return img
+
+
 def main():
     files = {}
     for n in FILES:
@@ -112,20 +133,25 @@ def main():
         if not os.path.exists(p):
             sys.exit(f"make_release: {p} missing: run make dos first")
         files[n] = open(p, "rb").read()
-    img = bytearray(gzip.open(os.path.join(ROOT, "tests", "base", "cb_formatted.dsk.gz")).read())
-    if len(img) != 737280:
+    base = bytearray(gzip.open(os.path.join(ROOT, "tests", "base", "cb_formatted.dsk.gz")).read())
+    if len(base) != 737280:
         sys.exit("make_release: the base disk is not 720 KB")
-    for n in FILES:                      # MSXDOS.SYS first: the disk ROM looks for it in the root
-        fat12_add(img, *n.split("."), files[n])
-        stamp(img, n)
-    members = [(f"{NAME}.dsk", bytes(img)), ("MSXDOS.SYS", files["MSXDOS.SYS"]),
+    disks = {}
+    for size, img in (("720k", bytearray(base)), ("360k", single_sided(base))):
+        for n in FILES:                  # MSXDOS.SYS first: the disk ROM looks for it in the root
+            fat12_add(img, *n.split("."), files[n])
+            stamp(img, n)
+        disks[size] = bytes(img)
+    members = [(f"{NAME}-720k.dsk", disks["720k"]), (f"{NAME}-360k.dsk", disks["360k"]),
+               ("MSXDOS.SYS", files["MSXDOS.SYS"]),
                ("COMMAND.COM", files["COMMAND.COM"]),
                ("README.TXT", README.replace("\n", "\r\n").encode("ascii")),
                ("LICENSE.TXT", open(os.path.join(ROOT, "LICENSE"), "rb").read().replace(b"\r\n", b"\n")
                 .replace(b"\n", b"\r\n"))]
     out = os.path.join(ROOT, "build", "release")
     os.makedirs(out, exist_ok=True)
-    open(os.path.join(out, f"{NAME}.dsk"), "wb").write(bytes(img))
+    for size, data in disks.items():
+        open(os.path.join(out, f"{NAME}-{size}.dsk"), "wb").write(data)
     zpath = os.path.join(out, f"{NAME}.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for n, data in members:

@@ -75,8 +75,11 @@ Problems found on real hardware or with real programs are very welcome; see [Con
 ## Using it
 
 Download the zip from the [releases page](https://github.com/andete/zerobas-dos/releases). It contains:
-- a bootable 720 KB disk image with our two files and nothing of Microsoft's, ready for an emulator or to write to
-  a floppy;
+- a bootable 720 KB disk image (double-sided) with our two files and nothing of Microsoft's, ready for an emulator
+  or to write to a floppy;
+- the same as a 360 KB single-sided image, for the single-sided drives common on MSX1 (from 0.5 on; 0.1-preview
+  has the 720 KB image only). Both boot on the four machines and C-BIOS in openMSX
+  ([release_boot_20261219.out](evidence/release_boot_20261219.out));
 - `MSXDOS.SYS` and `COMMAND.COM` on their own;
 - a short `README.TXT` and the licence.
 
@@ -86,7 +89,7 @@ To use the two files on a disk of your own, format it on an MSX (`CALL FORMAT` i
 To try it in openMSX, insert the disk image in drive A of an MSX with a disk drive and start it, for example:
 
 ```bash
-openmsx -machine Philips_NMS_8250 -diska zerobas-dos.dsk
+openmsx -machine Philips_NMS_8250 -diska zerobas-dos-720k.dsk
 ```
 
 (use the `.dsk` file's name from the zip). You get the banner, the date prompt on machines without a clock, and
