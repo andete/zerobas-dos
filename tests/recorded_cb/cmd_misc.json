@@ -11,23 +11,36 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
      "02",
-     "09*2",
+     "09",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "19",
      "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -36,32 +49,39 @@
     [
      "02",
      "09",
-     "2B",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02",
+     "19",
      "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -70,47 +90,13 @@
     [
      "02",
      "09",
-     "2B",
-     "09*2",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09",
-     "2B",
-     "09*2",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2C",
      "02*12",
      "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -118,25 +104,19 @@
     [],
     [
      "02",
-     "09",
      "2D",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "2D",
      "09*2",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -144,25 +124,98 @@
     [],
     [
      "02",
-     "09",
      "2D",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09*2",
+     "09",
      "2C",
      "02*12",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "2E",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "2E",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "08"
+    ],
+    [
      "02*2",
      "19",
      "02*2",
@@ -171,105 +224,6 @@
     [],
     [
      "02",
-     "09",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09",
-     "2E",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09",
-     "2E",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09*2",
-     "01"
-    ],
-    [
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -279,7 +233,6 @@
      "1A",
      "11",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -288,8 +241,6 @@
     [
      "02",
      "0E:01",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -297,8 +248,6 @@
     [
      "02",
      "0E:00",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -318,8 +267,8 @@
      "attr": 32,
      "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
      "time": 0
     }
    ],
@@ -330,7 +279,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     }
    ],
    "machine": "CBDOS_v0_34",
@@ -339,7 +288,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -353,7 +302,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -368,7 +317,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -383,7 +332,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -399,7 +348,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -416,7 +365,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -433,7 +382,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -452,7 +401,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -472,7 +421,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -492,7 +441,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -512,8 +461,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -534,8 +484,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -556,6 +507,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
@@ -578,6 +532,10 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
@@ -600,6 +558,10 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
@@ -622,6 +584,11 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
@@ -645,6 +612,12 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85-02-03",
       "  A>",
@@ -667,6 +640,12 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85-02-03",
       "  A>",
@@ -689,6 +668,12 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
       "  A>DATE 85-02-03",
       "  A>",
       "  A>DATE",
@@ -711,6 +696,13 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>",
       "  A>DATE",
       "  Current date is Sun 1985-02-03",
       "  Enter new date:",
@@ -734,6 +726,14 @@
     {
      "screen": [
       "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
       "  A>DATE 13-13-13",
       "  Invalid date",
       "  Enter new date:",
@@ -755,6 +755,14 @@
     {
      "screen": [
       "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
       "  A>DATE 13-13-13",
       "  Invalid date",
       "  Enter new date:",
@@ -775,6 +783,14 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
       "  A>DATE 13-13-13",
       "  Invalid date",
       "  Enter new date:",
@@ -796,6 +812,14 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE 2-3-85",
@@ -818,6 +842,15 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE 2-3-85",
       "  Invalid date",
       "  Enter new date:",
@@ -839,6 +872,15 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 85-02-03",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-02-03",
+      "  Enter new date:",
+      "  A>DATE 13-13-13",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE 2-3-85",
       "  Invalid date",
       "  Enter new date:",
@@ -1007,7 +1049,7 @@
       "Invalid parameter",
       "A>VERIFY OFF",
       "A>PAUSE look here",
-      "Strike a key when ready x",
+      "Strike a key when ready",
       "A>"
      ],
      "step": "K:x",
@@ -1028,7 +1070,7 @@
       "Invalid parameter",
       "A>VERIFY OFF",
       "A>PAUSE look here",
-      "Strike a key when ready x",
+      "Strike a key when ready",
       "A>"
      ],
      "step": "P:",
@@ -1049,7 +1091,7 @@
       "Invalid parameter",
       "A>VERIFY OFF",
       "A>PAUSE look here",
-      "Strike a key when ready x",
+      "Strike a key when ready",
       "A>REM anything at all",
       "A>"
      ],
@@ -1071,7 +1113,7 @@
       "Invalid parameter",
       "A>VERIFY OFF",
       "A>PAUSE look here",
-      "Strike a key when ready x",
+      "Strike a key when ready",
       "A>REM anything at all",
       "A>NOSUCH",
       "Bad command or file name",
@@ -1095,7 +1137,7 @@
       "Invalid parameter",
       "A>VERIFY OFF",
       "A>PAUSE look here",
-      "Strike a key when ready x",
+      "Strike a key when ready",
       "A>REM anything at all",
       "A>NOSUCH",
       "Bad command or file name",
@@ -1107,6 +1149,8 @@
     },
     {
      "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
       "A>MODE",
       "Invalid parameter",
       "A>VERIFY",
@@ -1118,7 +1162,7 @@
       "Invalid parameter",
       "A>VERIFY OFF",
       "A>PAUSE look here",
-      "Strike a key when ready x",
+      "Strike a key when ready",
       "A>REM anything at all",
       "A>NOSUCH",
       "Bad command or file name",
@@ -1131,6 +1175,8 @@
     },
     {
      "screen": [
+      "A>MODE 80",
+      "Invalid parameter",
       "A>MODE",
       "Invalid parameter",
       "A>VERIFY",
@@ -1142,7 +1188,7 @@
       "Invalid parameter",
       "A>VERIFY OFF",
       "A>PAUSE look here",
-      "Strike a key when ready x",
+      "Strike a key when ready",
       "A>REM anything at all",
       "A>NOSUCH",
       "Bad command or file name",
@@ -1155,48 +1201,48 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 85-02-03{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}DATE{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1985-02-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DATE 85-02-03{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE 13-13-13{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}Current date is Sun 1985-02-03{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE 2-3-85{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DATE 13-13-13{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
-    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DATE 2-3-85{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
-    "TIME 12:34:56{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "TIME 25:00{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TIME{0D}{0A}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
-    "TIME 7{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TIME 12:34:56{0D}{0A}A>{BUFIN}",
+    "TIME 25:00{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
-    "MODE 32{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "MODE 40{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "MODE 80{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
-    "MODE{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
-    "VERIFY{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
-    "VERIFY ON{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "VERIFY{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
-    "VERIFY XYZ{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
-    "VERIFY OFF{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "PAUSE look here{0D}{0A}{1B}x5{0D}Strike a key when ready ",
-    "x{0D}{0A}A>{BUFIN}",
+    "TIME 7{0D}{0A}A>{BUFIN}",
+    "TIME{0D}{0A}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
-    "REM anything at all{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "NOSUCH{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "B:{0D}{0A}{0D}{0A}B>{BUFIN}",
-    "A:{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "MODE 32{0D}{0A}A>{BUFIN}",
+    "MODE 40{0D}{0A}A>{BUFIN}",
+    "MODE 80{0D}{0A}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "MODE{0D}{0A}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "VERIFY{0D}{0A}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "VERIFY ON{0D}{0A}A>{BUFIN}",
+    "VERIFY{0D}{0A}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "VERIFY XYZ{0D}{0A}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "VERIFY OFF{0D}{0A}A>{BUFIN}",
+    "PAUSE look here{0D}{0A}Strike a key when ready ",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "REM anything at all{0D}{0A}A>{BUFIN}",
+    "NOSUCH{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}",
+    "B:{0D}{0A}B>{BUFIN}",
+    "A:{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

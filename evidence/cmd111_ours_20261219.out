@@ -1,0 +1,155 @@
+Result: ours (both files) agrees with COMMAND.COM 1.11's recorded answers on all 30 scripts x their machines (116 runs, 0 not agreeing);
+on C-BIOS (CB) with 1.11's answers on 20 of 28 scripts -- the 20 CI replays; the other 8 are D-M3CBIOS's, as with 1.08's.
+
+D-CMD111. tests/recorded/ and tests/recorded_cb/ recorded again 2026-12-19 with Microsoft's MSXDOS.SYS 1.03 +
+COMMAND.COM 1.11 (Tim Paterson's; DOSCMD). Ours judged by probes/dos/runs/subject.sh (SUBJECT_FILES="MSXDOS.SYS
+COMMAND.COM"). The full run first (all machines), then the scripts the last fixes touched again (DEL's answer, COPY's
+bad drive, FORMAT's CR LF, a typed extension): cmd_drive cmd_fmtctlc cmd_format cmd_format2 cmd_open_files
+cmd_open_wp cmd_edit cmd_twodrive on every machine, cmd_more cmd_progenv session_reload on CF and M2 (their HB and M5
+lines are from before the typed-extension change; the C-BIOS run below is after every change); each line is the latest.
+
+recorded   cmd_attrs          CF: AGREE
+recorded   cmd_attrs          HB: AGREE
+recorded   cmd_attrs          M2: AGREE
+recorded   cmd_attrs          M5: AGREE
+recorded   cmd_basic          CF: AGREE
+recorded   cmd_basic          HB: AGREE
+recorded   cmd_basic          M2: AGREE
+recorded   cmd_basic          M5: AGREE
+recorded   cmd_batch          CF: AGREE
+recorded   cmd_batch          HB: AGREE
+recorded   cmd_batch          M2: AGREE
+recorded   cmd_batch          M5: AGREE
+recorded   cmd_copy           CF: AGREE
+recorded   cmd_copy           HB: AGREE
+recorded   cmd_copy           M2: AGREE
+recorded   cmd_copy           M5: AGREE
+recorded   cmd_copy2          CF: AGREE
+recorded   cmd_copy2          HB: AGREE
+recorded   cmd_copy2          M2: AGREE
+recorded   cmd_copy2          M5: AGREE
+recorded   cmd_copyab         CF: AGREE
+recorded   cmd_copyab         HB: AGREE
+recorded   cmd_copyab         M2: AGREE
+recorded   cmd_datewidth      CF: AGREE
+recorded   cmd_datewidth      HB: AGREE
+recorded   cmd_datewidth      M2: AGREE
+recorded   cmd_datewidth      M5: AGREE
+recorded   cmd_delren         CF: AGREE
+recorded   cmd_delren         HB: AGREE
+recorded   cmd_delren         M2: AGREE
+recorded   cmd_delren         M5: AGREE
+recorded   cmd_dir            CF: AGREE
+recorded   cmd_dir            HB: AGREE
+recorded   cmd_dir            M2: AGREE
+recorded   cmd_dir            M5: AGREE
+recorded   cmd_drive          CF: AGREE
+recorded   cmd_drive          HB: AGREE
+recorded   cmd_drive          M2: AGREE
+recorded   cmd_drive          M5: AGREE
+recorded   cmd_edit           CF: AGREE
+recorded   cmd_edit           HB: AGREE
+recorded   cmd_edit           M2: AGREE
+recorded   cmd_edit           M5: AGREE
+recorded   cmd_fmtctlc        CF: AGREE
+recorded   cmd_fmtctlc        HB: AGREE
+recorded   cmd_fmtctlc        M2: AGREE
+recorded   cmd_fmtctlc        M5: AGREE
+recorded   cmd_format         CF: AGREE
+recorded   cmd_format         HB: AGREE
+recorded   cmd_format         M2: AGREE
+recorded   cmd_format         M5: AGREE
+recorded   cmd_format2        CF: AGREE
+recorded   cmd_format2        HB: AGREE
+recorded   cmd_format2        M2: AGREE
+recorded   cmd_format2        M5: AGREE
+recorded   cmd_misc           CF: AGREE
+recorded   cmd_misc           HB: AGREE
+recorded   cmd_misc           M2: AGREE
+recorded   cmd_misc           M5: AGREE
+recorded   cmd_mode2          CF: AGREE
+recorded   cmd_mode2          HB: AGREE
+recorded   cmd_mode2          M2: AGREE
+recorded   cmd_mode2          M5: AGREE
+recorded   cmd_more           CF: AGREE
+recorded   cmd_more           HB: AGREE
+recorded   cmd_more           M2: AGREE
+recorded   cmd_more           M5: AGREE
+recorded   cmd_open_date      CF: AGREE
+recorded   cmd_open_date      HB: AGREE
+recorded   cmd_open_date      M2: AGREE
+recorded   cmd_open_date      M5: AGREE
+recorded   cmd_open_files     CF: AGREE
+recorded   cmd_open_files     HB: AGREE
+recorded   cmd_open_files     M2: AGREE
+recorded   cmd_open_files     M5: AGREE
+recorded   cmd_open_misc      CF: AGREE
+recorded   cmd_open_misc      HB: AGREE
+recorded   cmd_open_misc      M2: AGREE
+recorded   cmd_open_misc      M5: AGREE
+recorded   cmd_open_wp        CF: AGREE
+recorded   cmd_open_wp        HB: AGREE
+recorded   cmd_open_wp        M2: AGREE
+recorded   cmd_open_wp        M5: AGREE
+recorded   cmd_progenv        CF: AGREE
+recorded   cmd_progenv        HB: AGREE
+recorded   cmd_progenv        M2: AGREE
+recorded   cmd_progenv        M5: AGREE
+recorded   cmd_reload_drive   CF: AGREE
+recorded   cmd_reload_drive   HB: AGREE
+recorded   cmd_reload_drive   M2: AGREE
+recorded   cmd_reload_drive   M5: AGREE
+recorded   cmd_twodrive       M5: AGREE
+recorded   cmd_type           CF: AGREE
+recorded   cmd_type           HB: AGREE
+recorded   cmd_type           M2: AGREE
+recorded   cmd_type           M5: AGREE
+recorded   cmd_wpdel          CF: AGREE
+recorded   cmd_wpdel          HB: AGREE
+recorded   cmd_wpdel          M2: AGREE
+recorded   cmd_wpdel          M5: AGREE
+recorded   cmd_wplower        CF: AGREE
+recorded   cmd_wplower        HB: AGREE
+recorded   cmd_wplower        M2: AGREE
+recorded   cmd_wplower        M5: AGREE
+recorded   session_ctrl       CF: AGREE
+recorded   session_ctrl       HB: AGREE
+recorded   session_ctrl       M2: AGREE
+recorded   session_ctrl       M5: AGREE
+recorded   session_errors     CF: AGREE
+recorded   session_errors     HB: AGREE
+recorded   session_errors     M2: AGREE
+recorded   session_errors     M5: AGREE
+recorded   session_reload     CF: AGREE
+recorded   session_reload     HB: AGREE
+recorded   session_reload     M2: AGREE
+recorded   session_reload     M5: AGREE
+
+recorded_cb cmd_attrs          CB: AGREE
+recorded_cb cmd_batch          CB: AGREE
+recorded_cb cmd_copy           CB: 6 difference
+recorded_cb cmd_copy2          CB: AGREE
+recorded_cb cmd_copyab         CB: 7 difference
+recorded_cb cmd_datewidth      CB: AGREE
+recorded_cb cmd_delren         CB: AGREE
+recorded_cb cmd_dir            CB: AGREE
+recorded_cb cmd_drive          CB: AGREE
+recorded_cb cmd_edit           CB: AGREE
+recorded_cb cmd_fmtctlc        CB: AGREE
+recorded_cb cmd_format         CB: AGREE
+recorded_cb cmd_format2        CB: AGREE
+recorded_cb cmd_misc           CB: AGREE
+recorded_cb cmd_mode2          CB: AGREE
+recorded_cb cmd_more           CB: AGREE
+recorded_cb cmd_open_date      CB: AGREE
+recorded_cb cmd_open_files     CB: AGREE
+recorded_cb cmd_open_misc      CB: AGREE
+recorded_cb cmd_open_wp        CB: 14 difference
+recorded_cb cmd_progenv        CB: 24 difference
+recorded_cb cmd_reload_drive   CB: 6 difference
+recorded_cb cmd_type           CB: AGREE
+recorded_cb cmd_wpdel          CB: 9 difference
+recorded_cb cmd_wplower        CB: 6 difference
+recorded_cb session_ctrl       CB: AGREE
+recorded_cb session_errors     CB: 19 difference
+recorded_cb session_reload     CB: AGREE

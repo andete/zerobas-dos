@@ -93,7 +93,7 @@ DIR's layout follows the screen width ([DIR.md](../command/DIR.md)); that it fol
 | item | | |
 | --- | --- | --- |
 | MSXDOS.SYS prints the banner ("MSX-DOS version 1.03", "Copyright 1984 by Microsoft") before COMMAND.COM starts | 53 calls of the ROM's DIRIO: a CR LF first, then the two lines with theirs (the stream of every reference, 2026-12-15: `{0D}{0A}MSX-DOS version 1.03{0D}{0A}...`) | `[M [msxstart_CF_20261203.out](../../evidence/msxstart_CF_20261203.out)]` `[M tests/recorded/ stream]` |
-| COMMAND.COM prints "COMMAND version 1.08" | | `[M]` |
+| COMMAND.COM prints "COMMAND version 1.11" (1.08 before D-CMD111) | | `[M]` |
 | AUTOEXEC.BAT on the disk: run as a batch file, in place of the date prompt | first boot only (no AUTOEXEC.BAT run is linked here: [batch.md](../command/batch.md)) | `[P 1.3]` |
 | no AUTOEXEC.BAT: the date prompt unless `$F338` is non-zero (the NMS 8250, which has a clock) | | `[M]` |
 | COMMAND.COM missing at power-on; which drive the first load reads | not measured | `[A]` |
@@ -114,40 +114,52 @@ DIR's layout follows the screen width ([DIR.md](../command/DIR.md)); that it fol
 
 Microsoft's COMMAND.COM on the CF-3300, each `$0005` call with the characters the console printed between them
 (the BIOS's CHPUT entry, with the cursor before each control character); the same calls in every recorded script on
-the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-12-15):
+the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-12-15; recorded again with
+**COMMAND.COM 1.11** on 2026-12-19, D-CMD111 -- where 1.11 differs from 1.08, the item says so;
+[cmd111_20261219.out](../../evidence/cmd111_20261219.out)):
 
 1. **After BUFIN** returns (it echoes the CR): CONOUT LF.
-2. **Before an internal command:** STROUT of `ESC x5` CR -- the cursor off while the command runs.
+2. **The cursor:** 1.11 turns it off once, at the prompt after a (re)start -- `ESC x 5` by three DIRIO calls (06h)
+   -- and on before a program -- `ESC y 5`, the same way. (1.08: STROUT of `ESC x5` CR before every internal
+   command, and of `ESC y5` CR before a program.)
 3. **A command's last line has no CR LF:** `File not found`, `Rename error`, `Invalid drive specification`, DIR's
-   `bytes free`, COPY's `files copied` end at the cursor; the next prompt ends them. `Bad command or file name` is
-   the exception: it has its own CR LF, so an empty row follows it.
-4. **The prompt:** SELDSK with E = FFh -- no drive is selected; it answers the number of drives in A, 2 on the one-
-   and the two-drive machines alike (`[M [m2_seldsk_20261215.out](../../evidence/m2_seldsk_20261215.out)]`) -- then
-   CR LF **always**, CURDRV, the drive letter and `>`, BUFIN. After an **empty line** none of that: LF after BUFIN,
-   then CURDRV and the prompt again on the next row (the calls: `0A 02 19 02*2 0A`). The same for a line whose command name starts with a control character (`^B`, or `^A` from a batch file): no search, no message; a control character also ends a parameter, so `DIR^AT1.TXT` lists every file `[M [m3_ctlname_20261216.out](../../evidence/m3_ctlname_20261216.out)]`. So a command that prints nothing
-   (ERASE, REN, a program with no output) leaves **one empty row** before the next prompt: after `ERASE T2.TXT` on
-   row 12 the next `A>` is on row 14. The same after the cold start's date prompt: CR LF after its BUFIN, then the
-   prompt's own -- an empty row between `Enter new date:` and the first `A>`.
+   `bytes free`, COPY's `files copied`, `Bad command or file name` end at the cursor; the next prompt ends them.
+   (1.08: `Bad command or file name` had its own CR LF, so an empty row followed it.)
+4. **The prompt:** CR LF **only when the command printed something** (TYPE always: `TYPE NUL` too), CURDRV, the
+   drive letter and `>`, BUFIN. So a command that prints nothing (ERASE, REN, VERIFY ON, a time set) leaves no
+   empty row. After an **empty line**: LF after BUFIN, then the prompt on the next row (the calls: `0A 02 19 02*2
+   0A`). The same for a line whose command name starts with a control character (`^B`, or `^A` from a batch file):
+   no search, no message; a control character also ends a parameter, so `DIR^AT1.TXT` lists every file
+   `[M [m3_ctlname_20261216.out](../../evidence/m3_ctlname_20261216.out)]`. **After a (re)start** -- the cold start,
+   a program's end, a Ctrl-C, an Abort -- SELDSK with E = FFh first -- no drive is selected; it answers the number
+   of drives in A, 2 on the one- and the two-drive machines alike (`[M
+   [m2_seldsk_20261215.out](../../evidence/m2_seldsk_20261215.out)]`) -- then CR LF always and the cursor off (item
+   2): after the cold start's date prompt an empty row before the first `A>`. (1.08: SELDSK FFh and CR LF before
+   **every** prompt, so a command that printed nothing left one empty row.)
 5. **A drive named** is checked against that count, with no call (no LOGIN): `B:` alone is SELDSK with E = 1 and
    nothing more; a drive at or above the count -- `C:`, `H:`, `C:PROG`, `DIR C:`, `TYPE C:X`, `DEL C:X`, `REN C:X Y`,
    any name of a COPY -- is `Invalid drive specification`, before any file is touched (COPY: then its count, `0 files
    copied`, on the same row; REN's second name is not checked: `REN X C:Y` is a Rename error). Recorded: cmd_drive
-   on the four references.
+   on the four references. (1.08 also printed a stale `Write error` after COPY's; 1.11 does not.)
 6. **A program** (`FN0`): SETDTA, SFIRST of `FN0.???` (the first `.COM` or `.BAT` in the directory wins, others
-   passed with SNEXT; none: `Bad command or file name`; [command-line.md](../command/command-line.md)), FOPEN, then STROUT of `ESC y5` CR -- the cursor on again -- then SETDTA to
-   `$0100`, **one** random block read (27h), SETDTA `$0080`, and the program runs.
+   passed with SNEXT; none: `Bad command or file name`; [command-line.md](../command/command-line.md)), FOPEN, then
+   the cursor on (item 2), then SETDTA to `$0100`, **one** random block read (27h), SETDTA `$0080`, and the program
+   runs. A `.BAT` goes straight to its first line: no cursor change, no CR LF.
 7. **DIR** sets the DMA again before every SNEXT, and calls SNEXT only for a name with wildcards; DIR /W prints each
    entry after the SNEXT that finds the next one (16 characters for the left one, 12 and CR LF for the right one).
+   1.11 ends every row with CR LF: after a row that filled the line and wrapped by itself, the cursor up first --
+   `ESC A` by two DIRIO calls (the CF-3300's 29-character rows). (1.08: no CR LF after such a row.)
 8. **TYPE** sets the DMA, then FOPEN (with no name too: it fails, `File not found`), then reads.
-9. **The cold start:** COMMAND.COM's banner is CR LF, `COMMAND version 1.08`, CR LF, CR LF (one STROUT); then an FOPEN
-   (AUTOEXEC.BAT: when it opens, it runs as a batch file in place of the date prompt; [batch.md](../command/batch.md)
-   for how a batch line is read); then the date prompt -- `Current date is ` by STROUT, the date by CONOUT,
-   CR LF `Enter new date: ` by STROUT, BUFIN, **CR LF** (not LF alone) -- or, with a clock, straight to the prompt.
+9. **The cold start:** COMMAND.COM's banner is CR LF, `COMMAND version 1.11`, CR LF (one STROUT; 1.08's had a second
+   CR LF); then an FOPEN (AUTOEXEC.BAT: when it opens, it runs as a batch file in place of the date prompt;
+   [batch.md](../command/batch.md) for how a batch line is read); then the date prompt -- `Current date is ` by
+   STROUT, the date by CONOUT, CR LF `Enter new date: ` by STROUT, BUFIN, LF (1.08: CR LF) -- or, with a clock,
+   straight to the prompt.
 
 The screens can not show item 4's empty rows (the screen reader keeps no empty row:
 [absbuf_probe.py](../../probes/dos/absbuf_probe.py) `screen_text`) nor items 2 and 6; since 2026-12-15 every answer
 records the console stream, and the comparator judges it exactly ([dev-workflow.md](../dev-workflow.md)). Our
-COMMAND.COM does all of the above since 2026-12-15 (item 9's FOPEN and batch files since 2026-12-16); the bare DIR's search agrees since
+COMMAND.COM does all of the above since 2026-12-15 (item 9's FOPEN and batch files since 2026-12-16; 1.11's forms since 2026-12-19); the bare DIR's search agrees since
 2026-12-16 ([m2_volume_judge_20261216.out](../../evidence/m2_volume_judge_20261216.out)):
 
 - (Closed 2026-12-16.) **A bare DIR on the test disk** called SFIRST, then SNEXT, before its first name; ours did not:

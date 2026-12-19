@@ -212,17 +212,18 @@ def tear(part):
     return sub, False
 
 
-MOREM5 = json.load(open(os.path.join(ROOT, "tests", "recorded", "cmd_more.json")))["machines"]["M5"]
+MORE = json.load(open(os.path.join(ROOT, "tests", "recorded", "cmd_more.json")))["machines"]["HB"]   # (1.11's answers on the NMS 8250 / 8255 hold tears of their own)
 
 
 def half_tear():
-    """cmd_more (NMS 8255), the U: screen as ours once showed it: above "A>TYPE NUL", a row caught half-copied -- that
-    row up to column 13, then the row above it ("File not found") from there: "A>TYPE NUL und" """
-    sub = copy.deepcopy(MOREM5)
+    """cmd_more, the U: screen as ours once showed it on the NMS 8255: above "A>TYPE NUL", a row caught half-copied -- that
+    row up to column 13, then the row above it from there (1.11's answer: "1 file ... bytes free"; 1.08's: "File not found") """
+    sub = copy.deepcopy(MORE)
     for st in sub["steps"]:
         rows = st["screen"]
         k = next((j for j, r in enumerate(rows) if r.strip() == "A>TYPE NUL"), None)
-        if k is not None and k > 0 and st["step"].startswith("U:") and rows[k - 1].strip() == "File not found":
+        if k is not None and k > 0 and st["step"].startswith("U:") and rows[k - 1].strip() and \
+                not rows[k - 1].startswith("A>TYPE NUL"):   # (not a row torn in the answer itself)
             w = max(len(rows[k]), len(rows[k - 1]))
             rows.insert(k, rows[k].ljust(w)[:13] + rows[k - 1].ljust(w)[13:])
             del rows[0]
@@ -320,7 +321,7 @@ def case_cases():
         lambda r: r.replace("R=03", "R=04")), None, False, PROGENV
     yield "A13 a scroll tear: a prompt row's start above it, once (cmd_progenv)", tear("A>PRO"), None, True, PROGENV
     yield "A14 a scroll tear: a prompt row twice, once (cmd_progenv)", tear("A>PROGENV B"), None, True, PROGENV
-    yield "A22 a scroll tear: a row half-copied over the row that moved up, once (cmd_more, NMS 8255)", half_tear(), None, True, MOREM5
+    yield "A22 a scroll tear: a row half-copied over the row that moved up, once (cmd_more, as on the NMS 8255; on the VG-8020 + HBD-F1 answer)", half_tear(), None, True, MORE
     yield "D13 a prompt row twice in every screen from there on (an extra prompt, cmd_progenv)", extra_prompt(), None, False, PROGENV
     yield "A15 a file's time stamp 2 s later (written later: cmd_copy)", disk_map(REF, lambda e: dict(e, time=e["time"] + 1) if e["name"] == "C2.TXT" else e), None, True
     yield "D14 a file's time stamp 10 s later", disk_map(REF, lambda e: dict(e, time=e["time"] + 5) if e["name"] == "C2.TXT" else e), None, False
@@ -329,18 +330,16 @@ def case_cases():
     yield "A17 a STROUT done as 20 CONOUTs (console output is one run)", calls_map(REF, first_only("09", ["02*20"])), None, True
     yield "A18 CONST polled 3 times more (timing)", calls_map(REF, first_only("1A", ["0B*3", "1A"])), None, True
     yield "D16 a SETDTA left out before a search (another call sequence)", calls_map(REF, first_only("1A", None), {1}), None, False
-    yield "D17 SELDSK with another drive (E = 00h, not FFh)", calls_map(REF, first_only("0E:FF", ["0E:00"]), {1}), None, False
+    yield "D17 SELDSK with another drive (E = 00h, not FFh)", calls_map(REF, first_only("0E:FF", ["0E:00"]), {0}), None, False
     yield "D18 one more FOPEN in a command line", calls_map(REF, first_only("16", ["0F", "16"]), {1}), None, False
     yield "D19 one more empty row before the prompt (the stream)", stream_sub(REF, 1, "copied{0D}{0A}A>", "copied{0D}{0A}{0D}{0A}A>"), None, False
-    yield "D20 the cursor not turned off before a command (no ESC x5)", stream_sub(REF, 1, "{1B}x5{0D}", ""), None, False
+    yield "D20 the cursor not turned off at the prompt (no ESC x5)", stream_sub(REF, 0, "{1B}x5", ""), None, False
     yield "D21 a message ending in CR LF of its own (two line breaks)", stream_sub(REF, 9, "File not found{0D}{0A}", "File not found{0D}{0A}{0D}{0A}"), None, False
-    yield "A19 COMMAND.COM's own row in DIR's stream (the file under test)", stream_sub(REF, 17, "COMMAND  COM    6528 02-10-16", "COMMAND  COM    6600"), None, True
-    yield "A20 a file shown one line shorter before Ctrl-C took (timing, session_ctrl)", stream_sub(SCTRL, 9, "LINE 0004 OF THE LONG FILE{0D}{0A}", ""), None, True, SCTRL
+    yield "A19 COMMAND.COM's own row in DIR's stream (the file under test)", stream_sub(REF, 17, "COMMAND  COM    6656", "COMMAND  COM    6600"), None, True
+    yield "A20 a file shown one line shorter before Ctrl-C took (timing, session_ctrl)", stream_sub(SCTRL, 9, "LINE 0003 OF THE LONG FILE{0D}{0A}", ""), None, True, SCTRL
     yield "A23 Ctrl-C's ^C between a line's CR and its LF (timing, session_ctrl)", stream_sub(SCTRL, 9, "FILE{0D}{0A}^C", "FILE{0D}^C"), None, True, SCTRL
-    yield "D22 an extra line break in a line with Ctrl-C (no timing)", stream_sub(DIRREC, 12, "^C{0D}{0A}A>", "^C{0D}{0A}{0D}{0A}A>"), None, False, DIRREC
+    yield "D22 an extra line break in a line with Ctrl-C (no timing)", stream_sub(DIRREC, 12, "^C{0D}{0A}{1B}x5A>", "^C{0D}{0A}{0D}{0A}{1B}x5A>"), None, False, DIRREC
     yield "D23 DIR's time for a file whose stamps are the same on both disks (NMS 8250, cmd_copy)", stream_sub(COPYM2, 17, "10:00a", "10:02a"), None, False, COPYM2
-    yield "A21 COPY's stale Write error not said, no FOPEN (cmd_drive: accepted, COPY.md)", no_stale(), None, True, DRIVE
-    yield "D24 the same, and another count of files copied (cmd_drive)", no_stale(1), None, False, DRIVE
     yield "D8 a smaller MSXDOS.SYS and DIR's free bytes 2048 higher", both(
         disk_map(REF, lambda e: dict(e, size=e["size"] - 1024) if e["name"] == "MSXDOS.SYS" else e)[0], free_plus(2048)), None, False
 

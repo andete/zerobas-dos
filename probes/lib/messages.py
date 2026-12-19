@@ -36,6 +36,9 @@ CLASSES = [
     ("BAD_COMMAND", "COMMAND.COM", r"Bad command or file name", "", "neither an internal command nor a .COM / .BAT"),
     ("FILE_NOT_FOUND", "COMMAND.COM", r"File not found", "", "no file matches (DIR, TYPE, COPY, DEL; after BASIC NAME, BASIC prints its own)"),
     ("FILES_COPIED", "COMMAND.COM", r"(?P<n>\d+) files? copied", "", "COPY's count"),
+    ("COPY_ONTO_ITSELF", "COMMAND.COM", r"File cannot be copied onto it(?:self)?", "",
+     "COPY of a file onto itself (COMMAND.COM 1.11; 1.08 copies it: D-CMD111). The CF-3300 wraps \"self\" to the "
+     "next row"),
     ("DIR_COUNT", "COMMAND.COM", r"(?P<n>\d+) files?(?: +(?P<free>\d+) bytes free)?", "",
      "DIR's count (and the free bytes on the same line from width 34)"),
     ("DIR_FREE", "COMMAND.COM", r"(?P<free>\d+) bytes fr?e?e?", "", "DIR's free bytes on their own line (width 33 or less)"),
@@ -94,6 +97,7 @@ NON_MESSAGES = [
                      r"DE7[789]|\d{5}|\S{1,8} *\.\S{0,3}(?: \S{1,8} *\.\S{0,3})?"),   # BASIC's start, our lines, FILES
     ("typed-text", r"DIR(?: T\d\.TXT)?@?|T\d\.TXT|\^Z|[A-Za-z0-9>]|EEK\(&HFC[0-9A-F]{1,2}\)\)|\d?B\)\)|"
                    r"DIR T\d\.TXT|DATE|TIME|x"),                     # template-edit echoes, MODE 1's one-column text
+    ("wrap-tail", r"self"),                       # COPY_ONTO_ITSELF's last word, wrapped at the CF-3300's 29 columns
     ("dir-fragment", r"[A-Z0-9$&#!_~'@^ .-]+"),   # last: a DIR row cut short by Ctrl-S / Ctrl-C, upper case only
 ]
 
@@ -106,7 +110,11 @@ NOT_RECORDED = {"BATCH_DISK": "the cell probe: $D619 = FFh written, then a comma
 # each a fragment of a catalogued message, kept as known rather than widening a rule to swallow them; and C-BIOS 0.34's
 # session_reload screen caught while the second reload prompt was being printed (tests/recorded_cb/)
 OVERWRITTEN = {"Abort,rror reading drive A", "Current date", "is Sun  1-01-1984          Enter", "new date:", "ed",
-               "Insert DOS disk in defau", "A,B)                       Abort", "Insert DOS disk in defa"}
+               "Insert DOS disk in defau", "A,B)                       Abort", "Insert DOS disk in defa",
+               # the same with COMMAND.COM 1.11 (D-CMD111: one blank line less, so the rows fall elsewhere): the
+               # VG-8020 + HBD-F1's FORMAT screen redrawn (cmd_format, cmd_format2), the CF-3300's banner mid-print
+               "1-01-1984          Enter new dat", "e:", "Unsupported media type error reading",
+               "drive A     media type error reading", "MSX-DOS versio"}
 
 _C = [(n, o, re.compile(r"(?:" + p + r")$"), k, w) for n, o, p, k, w in CLASSES]
 _N = [(k, re.compile(r"(?:" + p + r")$")) for k, p in NON_MESSAGES]

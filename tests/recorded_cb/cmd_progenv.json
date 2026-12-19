@@ -11,9 +11,10 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -21,7 +22,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
@@ -68,6 +69,7 @@
      "09*2",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -78,7 +80,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
@@ -91,6 +93,7 @@
      "09",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -103,16 +106,70 @@
      "1A",
      "11",
      "0F",
+     "06*3",
+     "1A",
+     "27",
+     "1A",
      "09",
+     "0A"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "06*3",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "06*3",
+     "1A",
+     "27",
+     "1A",
+     "09",
+     "06*14"
+    ],
+    [
+     "06*214",
+     "09",
+     "02*2",
+     "09",
+     "0E:FF",
+     "02*2",
+     "06*3",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "06*3",
      "1A",
      "27",
      "1A",
      "09"
     ],
     [
-     "0A",
+     "07",
+     "09",
+     "02*2",
+     "09",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -125,113 +182,63 @@
      "1A",
      "11",
      "0F",
-     "09",
-     "1A",
-     "27",
-     "1A",
-     "09",
-     "06*7"
-    ],
-    [
-     "06*255",
-     "09",
-     "02*2",
-     "09",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [],
-    [],
-    [
-     "02",
-     "1A",
-     "11",
-     "0F",
-     "09",
-     "1A",
-     "27",
-     "1A",
-     "09",
-     "07"
-    ],
-    [
-     "09",
-     "02*2",
-     "09",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [],
-    [],
-    [
-     "02",
-     "1A",
-     "11",
-     "0F",
-     "09",
-     "1A",
-     "27",
-     "1A",
-     "09",
-     "08"
-    ],
-    [
-     "09",
-     "02*2",
-     "09",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [],
-    [],
-    [
-     "02",
-     "1A",
-     "11",
-     "0F",
-     "09",
-     "1A",
-     "27",
-     "1A",
-     "02*29"
-    ],
-    [
-     "02*29",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [],
-    [],
-    [
-     "02",
-     "1A",
-     "11",
-     "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
      "09"
     ],
     [
+     "08",
+     "09",
+     "02*2",
+     "09",
+     "0E:FF",
+     "02*2",
+     "06*3",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "06*3",
+     "1A",
+     "27",
+     "1A",
+     "02*16"
+    ],
+    [
+     "02*38",
+     "0E:FF",
+     "02*2",
+     "06*3",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "06*3",
+     "1A",
+     "27",
+     "1A",
+     "09",
      "08"
     ],
+    [],
     [
      "1A",
      "2F"
@@ -240,6 +247,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -254,7 +262,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
@@ -269,6 +277,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -283,7 +292,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
@@ -303,6 +312,7 @@
      "09",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -315,15 +325,14 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
-     "09"
-    ],
-    [
+     "09",
      "08"
     ],
+    [],
     [
      "0F"
     ],
@@ -337,6 +346,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -348,7 +358,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
@@ -370,10 +380,10 @@
      "02*2",
      "09",
      "0E:FF",
-     "02"
+     "02*2"
     ],
     [
-     "02",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -381,11 +391,9 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -406,8 +414,8 @@
      "attr": 32,
      "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
      "time": 0
     },
     {
@@ -426,7 +434,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "PROGENV.COM",
@@ -439,7 +447,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>PROGENV 1",
@@ -456,7 +464,7 @@
       "  0005 0B 00 3C0B 0300 3C00",
       "  F37D 0B 00 0B0B 0300 C924",
       "  XXSS",
-      "  A>."
+      "  A>"
      ],
      "step": "T:PROGENV 1",
      "timeout": false
@@ -465,7 +473,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>PROGENV 1",
@@ -482,21 +490,22 @@
       "  0005 0B 00 3C0B 0300 3C00",
       "  F37D 0B 00 0B0B 0300 C924",
       "  XXSS",
-      "  A>PROG."
+      "  A>PROG"
      ],
      "step": "K:PROGENV 2\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>PROGENV 1",
       "  0005 0C 22 000C 0000 0022",
       "  F37D 0C 22 000C 0300 0022",
       "  0005 19 00 C419 0300 C400",
-      "  F37D 19 00 1919 0300 C400",
+      "  F37D 19 00 1919 0300 C924",
       "  F37D 19 00 1919 0300 C924",
       "  0005 2A 00 0000 0101 07C0",
       "  F37D 2A 00 0000 0101 07C0",
@@ -515,6 +524,7 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>PROGENV 1",
@@ -534,13 +544,14 @@
       "  A>PROGENV 2",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "K:\\x03",
      "timeout": false
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>PROGENV 1",
@@ -560,13 +571,14 @@
       "  A>PROGENV 2",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>PROGENV 1",
@@ -586,13 +598,14 @@
       "  A>PROGENV 2",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>PROGENV 1",
@@ -612,7 +625,7 @@
       "  A>PROGENV 2",
       "  W",
       "  R=03",
-      "  A>PRO."
+      "  A>PRO"
      ],
      "step": "K:PROGENV 3\\r",
      "timeout": false
@@ -635,11 +648,11 @@
       "  F37D 0B 00 0B0B 0300 C924",
       "  XXSS",
       "  A>PROGENV 2",
-      "  A>PROGENV 2",
       "  W",
       "  R=03",
       "  A>PROGENV 3",
-      "  W"
+      "  W",
+      "  ."
      ],
      "step": "U:W",
      "timeout": false
@@ -666,7 +679,7 @@
       "  A>PROGENV 3",
       "  W",
       "  ^C",
-      "  A>."
+      "  A>"
      ],
      "step": "K:\\x03",
      "timeout": false
@@ -693,7 +706,7 @@
       "  A>PROGENV 3",
       "  W",
       "  ^C",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -720,7 +733,7 @@
       "  A>PROGENV 3",
       "  W",
       "  ^C",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
@@ -747,7 +760,7 @@
       "  A>PROGENV 3",
       "  W",
       "  ^C",
-      "  A>PROG."
+      "  A>PROG"
      ],
      "step": "K:PROGENV 4\\r",
      "timeout": false
@@ -802,7 +815,7 @@
       "  A>PROGENV 4",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "K:\\x03",
      "timeout": false
@@ -829,7 +842,7 @@
       "  A>PROGENV 4",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -856,7 +869,7 @@
       "  A>PROGENV 4",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
@@ -883,13 +896,14 @@
       "  A>PROGENV 4",
       "  W",
       "  R=03",
-      "  A>PROG."
+      "  A>PROG"
      ],
      "step": "K:PROGENV 5\\r",
      "timeout": false
     },
     {
      "screen": [
+      "  F37D 19 00 1919 0300 C924",
       "  0005 2A 00 0000 0101 07C0",
       "  F37D 2A 00 0000 0101 07C0",
       "  0005 2C 00 0000 0000 0000",
@@ -909,8 +923,7 @@
       "  W",
       "  R=03",
       "  A>PROGENV 5",
-      "  W",
-      "  ."
+      "  W"
      ],
      "step": "U:W",
      "timeout": false
@@ -936,7 +949,7 @@
       "  A>PROGENV 5",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "K:\\x03",
      "timeout": false
@@ -962,7 +975,7 @@
       "  A>PROGENV 5",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -988,7 +1001,7 @@
       "  A>PROGENV 5",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
@@ -1014,13 +1027,14 @@
       "  A>PROGENV 5",
       "  W",
       "  R=03",
-      "  A>PROG."
+      "  A>PROG"
      ],
      "step": "K:PROGENV 6\\r",
      "timeout": false
     },
     {
      "screen": [
+      "  F37D 2C 00 0000 0000 0000",
       "  0005 1B 02 0200 02C9 02C8",
       "  F37D 1B 02 0200 02C9 02C8",
       "  0005 0B 00 3C0B 0300 3C00",
@@ -1039,8 +1053,7 @@
       "  W",
       "  R=03",
       "  A>PROGENV 6",
-      "  W",
-      "  ."
+      "  W"
      ],
      "step": "U:W",
      "timeout": false
@@ -1065,7 +1078,7 @@
       "  A>PROGENV 6",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "K:\\x03",
      "timeout": false
@@ -1090,7 +1103,7 @@
       "  A>PROGENV 6",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -1115,7 +1128,7 @@
       "  A>PROGENV 6",
       "  W",
       "  R=03",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
@@ -1140,7 +1153,7 @@
       "  A>PROGENV 6",
       "  W",
       "  R=03",
-      "  A>PRO."
+      "  A>PROG"
      ],
      "step": "K:PROGENV 7\\r",
      "timeout": false
@@ -1165,7 +1178,7 @@
       "  W",
       "  R=03",
       "  A>PROGENV 7",
-      "  ............................."
+      "  ................"
      ],
      "step": "U:....",
      "timeout": false
@@ -1189,8 +1202,8 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
-      "  A>."
+      "  ................^C",
+      "  A>"
      ],
      "step": "K:\\x03",
      "timeout": false
@@ -1214,8 +1227,8 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
-      "  A>."
+      "  ................^C",
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -1239,8 +1252,8 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
-      "  A>."
+      "  ................^C",
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
@@ -1264,8 +1277,8 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
-      "  A>PRO."
+      "  ................^C",
+      "  A>PROG"
      ],
      "step": "K:PROGENV 8\\r",
      "timeout": false
@@ -1286,12 +1299,12 @@
       "  A>PROGENV 6",
       "  W",
       "  R=03",
-      "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
-      "  E"
+      "  E",
+      "  ."
      ],
      "step": "U:E",
      "timeout": false
@@ -1314,7 +1327,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  ."
@@ -1338,7 +1351,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1363,7 +1376,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1388,12 +1401,12 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>."
+      "  A>"
      ],
      "step": "K:A",
      "timeout": false
@@ -1414,12 +1427,12 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -1440,12 +1453,12 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>."
+      "  A>"
      ],
      "step": "D:main",
      "timeout": false
@@ -1466,12 +1479,12 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -1492,12 +1505,12 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
@@ -1518,12 +1531,12 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>PROG."
+      "  A>PROG"
      ],
      "step": "K:PROGENV A\\r",
      "timeout": false
@@ -1542,7 +1555,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1568,7 +1581,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1592,7 +1605,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1617,7 +1630,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1641,7 +1654,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1650,7 +1663,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>."
+      "  A>"
      ],
      "step": "K:A",
      "timeout": false
@@ -1666,7 +1679,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1675,7 +1688,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -1691,7 +1704,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1700,7 +1713,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>."
+      "  A>"
      ],
      "step": "D:main",
      "timeout": false
@@ -1716,7 +1729,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1725,7 +1738,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -1741,7 +1754,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1750,7 +1763,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
@@ -1766,7 +1779,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1775,7 +1788,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>PROG."
+      "  A>PRO"
      ],
      "step": "K:PROGENV 9\\r",
      "timeout": false
@@ -1790,7 +1803,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1816,7 +1829,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1840,7 +1853,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1865,7 +1878,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1890,7 +1903,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1914,7 +1927,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1927,7 +1940,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? IR=FF",
-      "  A>."
+      "  A>"
      ],
      "step": "K:I",
      "timeout": false
@@ -1939,7 +1952,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1952,7 +1965,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? IR=FF",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -1964,7 +1977,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -1977,7 +1990,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? IR=FF",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
@@ -1989,7 +2002,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -2002,7 +2015,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? IR=FF",
-      "  A>PROG."
+      "  A>PROG"
      ],
      "step": "K:PROGENV B\\r",
      "timeout": false
@@ -2012,7 +2025,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -2026,7 +2039,8 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? IR=FF",
       "  A>PROGENV B",
-      "  E"
+      "  E",
+      "  ."
      ],
      "step": "U:E",
      "timeout": false
@@ -2036,7 +2050,7 @@
       "  R=03",
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -2060,7 +2074,7 @@
      "screen": [
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -2085,7 +2099,7 @@
      "screen": [
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -2110,7 +2124,7 @@
      "screen": [
       "  A>PROGENV 7",
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -2134,7 +2148,7 @@
     {
      "screen": [
       "  .....................................",
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -2158,7 +2172,7 @@
     },
     {
      "screen": [
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -2175,14 +2189,14 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? IR=FF",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -2199,14 +2213,14 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? IR=FF",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
-      "  ....................^C",
+      "  ................^C",
       "  A>PROGENV 8",
       "  E",
       "  Not ready error reading drive A",
@@ -2223,7 +2237,7 @@
       "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? IR=FF",
-      "  A>PROG."
+      "  A>PRO"
      ],
      "step": "K:PROGENV 8\\r",
      "timeout": false
@@ -2422,7 +2436,6 @@
     },
     {
      "screen": [
-      "  E",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
       "  A>PROGENV 9",
@@ -2439,7 +2452,7 @@
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? RR=00",
-      "  ."
+      "                        RR=00"
      ],
      "step": "K:R",
      "timeout": false
@@ -2462,7 +2475,7 @@
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? RR=00",
-      "  A>."
+      "  A>"
      ],
      "step": "S:",
      "timeout": false
@@ -2485,7 +2498,7 @@
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? RR=00",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
@@ -2540,77 +2553,77 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}PROGENV 1{0D}{0A}{1B}y5{0D}0005 0C 22 000C 0000 0022{0D}{0A}F37D 0C 22 000C 0300 0022{0D}{0A}0005 19 00 C419 0300 C400{0D}{0A}F37D 19 00 1919 0300 C924{0D}{0A}0005 2A 00 0000 0101 07C0{0D}{0A}F37D 2A 00 0000 0101 07C0{0D}{0A}0005 2C 00 0000 0000 0000{0D}{0A}F37D 2C 00 0000 0000 0000{0D}{0A}0005 1B 02 0200 02C9 02C8{0D}{0A}F37D 1B 02 0200 02C9 02C8{0D}{0A}0005 0B 00 3C0B 0300 3C00{0D}{0A}F37D 0B 00 0B0B 0300 C924{0D}{0A}XXSS{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}PROGENV 1{0D}{0A}{1B}y50005 0C 22 000C 0000 0022{0D}{0A}F37D 0C 22 000C 0300 0022{0D}{0A}0005 19 00 C419 0300 C400{0D}{0A}F37D 19 00 1919 0300 C924{0D}{0A}0005 2A 00 0000 0101 07C0{0D}{0A}F37D 2A 00 0000 0101 07C0{0D}{0A}0005 2C 00 0000 0000 0000{0D}{0A}F37D 2C 00 0000 0000 0000{0D}{0A}0005 1B 02 0200 02C9 02C8{0D}{0A}F37D 1B 02 0200 02C9 02C8{0D}{0A}0005 0B 00 3C0B 0300 3C00{0D}{0A}F37D 0B 00 0B0B 0300 C924{0D}{0A}XXSS{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "PROG",
-    "ENV 2{0D}{0A}{1B}y5{0D}W{0D}{0A}",
-    "{03}R=03{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "ENV 2{0D}{0A}{1B}y5W{0D}{0A}",
+    "{03}R=03{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     "PRO",
-    "GENV 3{0D}{0A}{1B}y5{0D}W{0D}{0A}",
-    "{BUFIN}^C{0D}{0A}A>{BUFIN}",
+    "GENV 3{0D}{0A}{1B}y5W{0D}{0A}{BUFIN}",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     "PROG",
-    "ENV 4{0D}{0A}{1B}y5{0D}W{0D}{0A}",
-    "R=03{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "ENV 4{0D}{0A}{1B}y5W{0D}{0A}",
+    "R=03{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     "PROG",
-    "ENV 5{0D}{0A}{1B}y5{0D}W{0D}{0A}",
-    "R=03{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "ENV 5{0D}{0A}{1B}y5W",
+    "{0D}{0A}R=03{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     "PROG",
-    "ENV 6{0D}{0A}{1B}y5{0D}W{0D}{0A}",
-    "R=03{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "ENV 6{0D}{0A}{1B}y5W{0D}",
+    "{0A}R=03{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "",
+    "",
+    "PROG",
+    "ENV 7{0D}{0A}{1B}y5...............",
+    "......................................^C{0D}{0A}{1B}x5A>{BUFIN}",
+    "",
+    "",
+    "PROG",
+    "ENV 8{0D}{0A}{1B}y5E{0D}{0A}",
+    "",
+    "{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "",
+    "A{0D}{0A}{1B}x5A>{BUFIN}",
+    "",
+    "",
+    "",
+    "",
+    "PROG",
+    "ENV A{0D}{0A}{1B}y5E{0D}{0A}",
+    "",
+    "{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "",
+    "A{0D}{0A}{1B}x5A>{BUFIN}",
+    "",
+    "",
     "",
     "",
     "PRO",
-    "GENV 7{0D}{0A}{1B}y5{0D}.............................",
-    "............................^C{0D}{0A}A>{BUFIN}",
-    "",
-    "",
-    "PRO",
-    "GENV 8{0D}{0A}{1B}y5{0D}E{0D}{0A}",
-    "",
-    "{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "",
-    "A{0D}{0A}A>{BUFIN}",
-    "",
-    "",
-    "",
-    "",
-    "PROG",
-    "ENV A{0D}{0A}{1B}y5{0D}E{0D}{0A}",
-    "",
-    "{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "",
-    "A{0D}{0A}A>{BUFIN}",
-    "",
-    "",
-    "",
-    "",
-    "PROG",
-    "ENV 9{0D}{0A}{1B}y5{0D}E{0D}{0A}",
+    "GENV 9{0D}{0A}{1B}y5E{0D}{0A}",
     "",
     "{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
     "",
-    "IR=FF{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "IR=FF{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     "PROG",
-    "ENV B{0D}{0A}{1B}y5{0D}E{0D}{0A}",
+    "ENV B{0D}{0A}{1B}y5E{0D}{0A}",
     "",
     "{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
     "",
     "IR=FF{0D}{0A}",
-    "{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
     "",
-    "PROG",
-    "ENV 8{0D}{0A}{1B}y5{0D}E{0D}{0A}",
+    "PRO",
+    "GENV 8{0D}{0A}{1B}y5E{0D}{0A}",
     "",
     "{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
@@ -2618,10 +2631,10 @@
     "",
     "",
     "",
-    "RR=00{0D}{0A}{0D}",
-    "{0A}A>{BUFIN}",
+    "RR=00{0D}{0A}{0D}{0A}",
+    "{1B}x5A>{BUFIN}",
     "",
-    "DIR T*.*{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "DIR T*.*{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

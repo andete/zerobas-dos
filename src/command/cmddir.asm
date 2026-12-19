@@ -163,7 +163,7 @@ dwide:  ld a,(dcol)             ; DIR /W: two to a row
         jr z,de1
         ld de,t_4sp
         jp prs
-de1:    call newl
+de1:    call rowend
         ; fall into drow
 
 ; drow: a row ended; DIR /P stops when the screen is full

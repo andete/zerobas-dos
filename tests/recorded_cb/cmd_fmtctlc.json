@@ -12,16 +12,16 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
-     "02",
-     "09"
+     "02"
     ],
     [],
     [],
@@ -30,7 +30,6 @@
     [],
     [],
     [
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -46,7 +45,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "T1.TXT",
@@ -59,7 +58,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>"
@@ -71,7 +70,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
@@ -84,7 +83,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
@@ -102,7 +101,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
@@ -120,7 +119,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
@@ -138,7 +137,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
@@ -156,7 +155,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
@@ -174,7 +173,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
@@ -192,7 +191,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
@@ -213,7 +212,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
@@ -232,8 +231,8 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FORMAT{0D}{0A}Drive name? (A,B) ",
     "A{0D}{0A}{0D}{0A}1 - 1 side{0D}{0A}2 - 2 sides{0D}{0A}3 - 1 side, double track{0D}{0A}4 - 2 sides,double track{0D}{0A}{0D}{0A}? ",
     "",
     "",

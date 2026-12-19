@@ -11,9 +11,10 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -21,7 +22,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -32,6 +33,7 @@
      "02*14",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -41,7 +43,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -51,6 +53,7 @@
      "02*8",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -59,12 +62,12 @@
     [],
     [
      "02",
-     "09",
      "13"
     ],
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -75,7 +78,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -85,6 +88,7 @@
      "02*8",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -92,7 +96,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -103,6 +106,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -113,7 +117,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -123,6 +127,7 @@
      "02*8",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -130,7 +135,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -142,7 +146,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -153,7 +156,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -163,6 +166,7 @@
      "02*8",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -172,7 +176,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -183,13 +187,13 @@
      "02*14",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -207,7 +211,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -228,8 +231,8 @@
      "attr": 32,
      "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
      "time": 0
     },
     {
@@ -272,7 +275,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "FCBT.COM",
@@ -293,12 +296,12 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
       "  C:01 20 D7 AC",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT C",
      "timeout": false
@@ -307,14 +310,14 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
       "  C:01 20 D7 AC",
       "  A>FCBT F",
       "  F:02 C2",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT F",
      "timeout": false
@@ -323,14 +326,14 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
       "  C:01 20 D7 AC",
       "  A>FCBT F",
       "  F:02 C2",
-      "  A>."
+      "  A>"
      ],
      "step": "D:ro",
      "timeout": false
@@ -339,14 +342,14 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
       "  C:01 20 D7 AC",
       "  A>FCBT F",
       "  F:02 C2",
-      "  A>DEL ."
+      "  A>DEL"
      ],
      "step": "K:DEL BIG.ATR\\r",
      "timeout": false
@@ -355,7 +358,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
@@ -373,7 +376,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
@@ -392,7 +395,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
@@ -411,7 +414,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
@@ -423,7 +426,7 @@
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
       "  F:02 C6",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT F",
      "timeout": false
@@ -432,7 +435,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
@@ -444,15 +447,16 @@
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
       "  F:02 C6",
-      "  A>COPY."
+      "  A>COPY"
      ],
      "step": "K:COPY T1.ATR BIG.ATR\\r",
      "timeout": false
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
@@ -473,7 +477,8 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
@@ -495,7 +500,8 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT C",
@@ -533,7 +539,7 @@
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
       "  F:02 C6",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT F",
      "timeout": false
@@ -556,7 +562,7 @@
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
       "  F:02 C6",
-      "  A>."
+      "  A>"
      ],
      "step": "D:main",
      "timeout": false
@@ -602,7 +608,7 @@
       "         1 file copied",
       "  A>FCBT F",
       "  F:02 C5",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT F",
      "timeout": false
@@ -625,7 +631,7 @@
       "  F:02 C5",
       "  A>FCBT C",
       "  C:01 08 35 31",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT C",
      "timeout": false
@@ -682,24 +688,24 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}FCBT C{0D}{0A}{1B}y5{0D}C:01 20 D7 AC {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT F{0D}{0A}{1B}y5{0D}F:02 C2 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}FCBT C{0D}{0A}{1B}y5C:01 20 D7 AC {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5F:02 C2 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "DEL ",
-    "BIG.ATR{0D}{0A}{1B}x5{0D}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "A{0D}{0A}A>{BUFIN}",
+    "BIG.ATR{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "A{0D}{0A}{1B}x5A>{BUFIN}",
     "",
-    "FCBT F{0D}{0A}{1B}y5{0D}F:02 C6 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5F:02 C6 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "COPY",
-    " T1.ATR BIG.ATR{0D}{0A}{1B}x5{0D}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "A{0D}{0A}A>{BUFIN}",
+    " T1.ATR BIG.ATR{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "A{0D}{0A}{1B}x5A>{BUFIN}",
     "",
-    "FCBT F{0D}{0A}{1B}y5{0D}F:02 C6 {0D}{0A}{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5F:02 C6 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
-    "COPY T1.ATR NEW.ATR{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "FCBT F{0D}{0A}{1B}y5{0D}F:02 C5 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT C{0D}{0A}{1B}y5{0D}C:01 08 35 31 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "DIR *.ATR{0D}{0A}{1B}x5{0D}BIG      ATR    4096{0D}{0A}T1       ATR       8{0D}{0A}NEW      ATR       8{0D}{0A}       3 files   715776 bytes free{0D}{0A}A>{BUFIN}",
+    "COPY T1.ATR NEW.ATR{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5F:02 C5 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT C{0D}{0A}{1B}y5C:01 08 35 31 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "DIR *.ATR{0D}{0A}BIG      ATR    4096{0D}{0A}T1       ATR       8{0D}{0A}NEW      ATR       8{0D}{0A}       3 files   715776 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

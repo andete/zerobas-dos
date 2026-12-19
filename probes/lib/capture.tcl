@@ -126,10 +126,14 @@ proc cap::byte {addr} {
 }
 
 # The text screen: {width hex} of the name table of SCREEN 0 or 1 (SCRMOD $FCAF; TXTNAM $F3B3 / T32NAM $F3BD, MSX2
-# Technical Handbook appendix 4), 24 rows. The only VRAM read this library offers.
+# Technical Handbook appendix 4), 24 rows. SCREEN 0 with LINL40 ($F3AE) above 40 is MSX2's 80-column mode (its name
+# table 80 a row: MODE 80 under COMMAND.COM 1.11, D-CMD111). The only VRAM read this library offers.
 proc cap::screen {} {
     set m [cap::byte 0xFCAF]
-    if {$m == 0} { set base [cap::word 0xF3B3]; set w 40 } else { set base [cap::word 0xF3BD]; set w 32 }
+    if {$m == 0} {
+        set base [cap::word 0xF3B3]
+        set w [expr {[cap::byte 0xF3AE] > 40 ? 80 : 40}]
+    } else { set base [cap::word 0xF3BD]; set w 32 }
     binary scan [debug read_block VRAM $base [expr {$w * 24}]] H* h
     return [list $w $h]
 }

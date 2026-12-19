@@ -5,7 +5,8 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # `MODE` — set the screen width
 
-`MODE <n>` sets the screen's line width to n columns, up to 40 (every width from 1 to 40 tried). The screen is cleared and later output (DIR's
+`MODE <n>` sets the screen's line width to n columns, up to 40 (every width from 1 to 40 tried), up to 80 on an
+MSX2 (COMMAND.COM 1.11; 1.08 stopped at 40 everywhere). The screen is cleared and later output (DIR's
 layout, DATE's year) follows the new width.
 
 ## Usage
@@ -15,13 +16,14 @@ layout, DATE's year) follows the new width.
 ```
 A>MODE 40
 A>MODE 32
-A>MODE 80
+A>MODE 41
 Invalid parameter
 A>MODE
 Invalid parameter
 ```
 
-All `[M]` on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250.
+All `[M]` on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips NMS 8250 (on the NMS 8250 and 8255,
+MSX2, `MODE 41` is taken).
 
 ## What happens
 
@@ -29,7 +31,8 @@ All `[M]` on the National CF-3300, the Philips VG-8020 + HBD-F1 and the Philips 
 | --- | --- | --- |
 | `MODE 29` to `MODE 40` | accepted, back at the prompt; the line width is the number given (the CF-3300 itself starts at 29); the new width shows in the next output (e.g. `DIR`'s layout, [DIR.md](DIR.md)); DATE's year shows two digits at 29, four from 30 ([DATE.md](DATE.md)) | `[M]` |
 | `MODE 1` to `MODE 21` | accepted: the text that follows wraps at that width (at 1, one character per line) `[M [cmd_open_misc_20261203.out](../../evidence/cmd_open_misc_20261203.out), [m2_dirnarrow_20261216.out](../../evidence/m2_dirnarrow_20261216.out)]` | `[M]` |
-| `MODE 0`, `MODE 41`, `MODE 80`, `MODE` with no number | `Invalid parameter`, on the MSX2 (NMS 8250) as on the MSX1 machines | `[M]` |
+| `MODE 41` to `MODE 80` | on the MSX2 (NMS 8250, 8255): accepted, SCREEN 0 at that width (80 columns: the screen read 80 wide); on the MSX1 machines `Invalid parameter`. (1.08: `Invalid parameter` on the MSX2 too) | `[M [cmd111_20261219.out](../../evidence/cmd111_20261219.out), cmd_misc, cmd_open_misc]` |
+| `MODE 0`, `MODE` with no number, above 80 | `Invalid parameter` | `[M]` |
 
 `MODE 22` to `MODE 28` and `MODE 33` to `MODE 39` are taken on all four machines, and DIR's layout follows the width
 (count and bytes free on separate lines up to 33, on one line from 34) `[M [cmd_mode2.json](../../tests/recorded/cmd_mode2.json)]`.
@@ -47,18 +50,20 @@ No `$0005` call: `MODE n` with n up to 32 writes the width into LINL32 (`$F3AF`)
 above 32 into LINL40 (`$F3AE`) and INITXT (`$006C`, SCREEN 0) -- both through page 0's CALSLT, so the screen is
 cleared and LINLEN follows. The CF-3300 runs DOS in SCREEN 1 at 29 columns (LINL40 39, LINL32 29, LINLEN 29, SCRMOD
 1): `MODE 32` keeps SCREEN 1 at 32, `MODE 40` goes to SCREEN 0 at 40; the same calls on the VG-8020 + HBD-F1.
-Traced: `MODE 32`, `MODE 20`, `MODE 40`.
+Traced: `MODE 32`, `MODE 20`, `MODE 40`. 41 to 80 on an MSX2 (1.11) go the SCREEN 0 way as well: the screen comes
+back that wide. How 1.11 tells an MSX2 is not measured (it is Microsoft's code); ours reads the main ROM's MSX
+version byte at `$002D` (0: MSX1; MSX2 Technical Handbook ch.2), with no `$0005` call either way.
 
 ## Open
 
 - Whether `MODE 33` to `MODE 39` take the SCREEN 0 path as `MODE 40` does (the threshold is traced only at 32 and 40;
   33 to 39 are taken and DIR follows their width, [cmd_mode2.json](../../tests/recorded/cmd_mode2.json)) `[A]`.
-- Whether COMMAND.COM 1.08 has any way to 80 columns on an MSX2 `[A]`.
+- `MODE 81` and above on an MSX2 under 1.11: ours says `Invalid parameter`; not measured `[A]`.
 - `MODE 276`: whether a number above 255 wraps (to 20) or is refused `[A]`.
 - `MODE 32X` (trailing characters) and `MODE  32` (two spaces) `[A]`.
 
 ---
 
 Measured on: National CF-3300, Philips VG-8020 + HBD-F1, Philips NMS 8250, with Microsoft's MSX-DOS 1.03 /
-COMMAND.COM 1.08 ([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out),
+COMMAND.COM 1.08, and since 2026-12-19 1.11 (D-CMD111) ([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out),
 [cmd_width_20261203.out](../../evidence/cmd_width_20261203.out), [cmd_width2_20261203.out](../../evidence/cmd_width2_20261203.out)).

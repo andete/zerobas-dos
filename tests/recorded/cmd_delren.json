@@ -11,14 +11,14 @@
      "02*12",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -30,7 +30,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -38,7 +37,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -50,7 +48,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -58,7 +55,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -70,7 +66,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -78,20 +73,15 @@
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "13",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -99,30 +89,22 @@
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "17",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "17",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -130,11 +112,23 @@
     ],
     [
      "02",
-     "09",
      "17",
      "09",
-     "0E:FF",
      "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "17",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "17",
      "19",
      "02*2",
      "0A"
@@ -142,30 +136,9 @@
     [
      "02",
      "09",
-     "17",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09",
-     "17",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09*2",
      "01"
     ],
     [
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -178,13 +151,16 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*29",
+     "06*2",
+     "02*2",
      "1A",
      "12",
      "02*29",
+     "06*2",
+     "02*2",
      "1A",
      "12",
      "02*22",
@@ -196,7 +172,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -247,11 +222,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -566,13 +541,191 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6656
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "National_CF-3300",
    "steps": [
     {
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -586,7 +739,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -602,7 +755,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -620,7 +773,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -639,7 +792,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -660,7 +813,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -682,7 +835,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -703,8 +856,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -727,7 +881,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -752,6 +908,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -777,6 +936,10 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
@@ -801,6 +964,9 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
@@ -826,6 +992,10 @@
     },
     {
      "screen": [
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT D1.TMP",
+      "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D3.TMP",
@@ -851,6 +1021,10 @@
     },
     {
      "screen": [
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
+      "  A>COPY T1.TXT D1.TMP",
+      "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D3.TMP",
@@ -876,6 +1050,10 @@
     },
     {
      "screen": [
+      "         1 file copied",
+      "  A>COPY T1.TXT D3.TMP",
+      "         1 file copied",
+      "  A>DEL D1.TMP",
       "  A>DEL NOSUCH.TMP",
       "  File not found",
       "  A>ERASE D2.TMP",
@@ -902,6 +1080,10 @@
     },
     {
      "screen": [
+      "         1 file copied",
+      "  A>COPY T1.TXT D3.TMP",
+      "         1 file copied",
+      "  A>DEL D1.TMP",
       "  A>DEL NOSUCH.TMP",
       "  File not found",
       "  A>ERASE D2.TMP",
@@ -928,21 +1110,21 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT D2.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT D3.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "DEL D1.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL NOSUCH.TMP{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
-    "ERASE D2.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "REN T2.TXT R2.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "REN R2.TXT T1.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
-    "REN NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
-    "REN *.TMP *.OLD{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "RENAME D3.OLD D3.NEW{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D2.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D3.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DEL D1.TMP{0D}{0A}A>{BUFIN}",
+    "DEL NOSUCH.TMP{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
+    "ERASE D2.TMP{0D}{0A}A>{BUFIN}",
+    "REN T2.TXT R2.TXT{0D}{0A}A>{BUFIN}",
+    "REN R2.TXT T1.TXT{0D}{0A}Rename error{0D}{0A}A>{BUFIN}",
+    "REN NOSUCH.TXT X.TXT{0D}{0A}Rename error{0D}{0A}A>{BUFIN}",
+    "REN *.TMP *.OLD{0D}{0A}A>{BUFIN}",
+    "RENAME D3.OLD D3.NEW{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}Are you sure (Y/N)? ",
     "N{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
     "",
-    "DIR D*.*{0D}{0A}{1B}x5{0D}DUMP-DEL BIN   16391 02-10-16DUMP     BIN   16391 02-10-16D3       NEW      15{0D}{0A}       3 files{0D}{0A}  371712 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR D*.*{0D}{0A}DUMP-DEL BIN   16391 02-10-16{1B}A{0D}{0A}DUMP     BIN   16391 02-10-16{1B}A{0D}{0A}D3       NEW      15{0D}{0A}       3 files{0D}{0A}  371712 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -956,14 +1138,14 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -975,7 +1157,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -983,7 +1164,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -995,7 +1175,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1003,7 +1182,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -1015,7 +1193,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1023,20 +1200,15 @@
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "13",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1044,30 +1216,22 @@
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "17",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "17",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1075,11 +1239,23 @@
     ],
     [
      "02",
-     "09",
      "17",
      "09",
-     "0E:FF",
      "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "17",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "17",
      "19",
      "02*2",
      "0A"
@@ -1087,30 +1263,9 @@
     [
      "02",
      "09",
-     "17",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09",
-     "17",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09*2",
      "01"
     ],
     [
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1123,7 +1278,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*38",
@@ -1141,7 +1295,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1192,11 +1345,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -1511,13 +1664,191 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6656
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "Philips_VG_8020_HBDF1",
    "steps": [
     {
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -1531,7 +1862,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -1547,7 +1878,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -1565,7 +1896,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -1584,7 +1915,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -1605,7 +1936,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -1627,7 +1958,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -1648,8 +1979,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -1672,7 +2004,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -1697,6 +2031,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
@@ -1722,6 +2059,10 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
@@ -1746,6 +2087,9 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
@@ -1771,6 +2115,10 @@
     },
     {
      "screen": [
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>COPY T1.TXT D1.TMP",
+      "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D3.TMP",
@@ -1796,6 +2144,10 @@
     },
     {
      "screen": [
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
+      "  A>COPY T1.TXT D1.TMP",
+      "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D3.TMP",
@@ -1821,6 +2173,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT D2.TMP",
+      "         1 file copied",
+      "  A>COPY T1.TXT D3.TMP",
+      "         1 file copied",
+      "  A>DEL D1.TMP",
       "  A>DEL NOSUCH.TMP",
       "  File not found",
       "  A>ERASE D2.TMP",
@@ -1846,6 +2203,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT D2.TMP",
+      "         1 file copied",
+      "  A>COPY T1.TXT D3.TMP",
+      "         1 file copied",
+      "  A>DEL D1.TMP",
       "  A>DEL NOSUCH.TMP",
       "  File not found",
       "  A>ERASE D2.TMP",
@@ -1871,21 +2233,21 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT D2.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT D3.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "DEL D1.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL NOSUCH.TMP{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
-    "ERASE D2.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "REN T2.TXT R2.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "REN R2.TXT T1.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
-    "REN NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
-    "REN *.TMP *.OLD{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "RENAME D3.OLD D3.NEW{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D2.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D3.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DEL D1.TMP{0D}{0A}A>{BUFIN}",
+    "DEL NOSUCH.TMP{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
+    "ERASE D2.TMP{0D}{0A}A>{BUFIN}",
+    "REN T2.TXT R2.TXT{0D}{0A}A>{BUFIN}",
+    "REN R2.TXT T1.TXT{0D}{0A}Rename error{0D}{0A}A>{BUFIN}",
+    "REN NOSUCH.TXT X.TXT{0D}{0A}Rename error{0D}{0A}A>{BUFIN}",
+    "REN *.TMP *.OLD{0D}{0A}A>{BUFIN}",
+    "RENAME D3.OLD D3.NEW{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}Are you sure (Y/N)? ",
     "N{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
     "",
-    "DIR D*.*{0D}{0A}{1B}x5{0D}DUMP-DEL BIN   16391 10-16-02  9:21p{0D}{0A}DUMP     BIN   16391 10-16-02  9:25p{0D}{0A}D3       NEW      15{0D}{0A}       3 files   371712 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR D*.*{0D}{0A}DUMP-DEL BIN   16391 10-16-02  9:21p{0D}{0A}DUMP     BIN   16391 10-16-02  9:25p{0D}{0A}D3       NEW      15{0D}{0A}       3 files   371712 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -1896,6 +2258,7 @@
      "0F",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -1904,7 +2267,6 @@
      "02*2",
      "0A",
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -1916,7 +2278,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1924,7 +2285,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -1936,7 +2296,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1944,7 +2303,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -1956,7 +2314,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1964,20 +2321,15 @@
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "13",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1985,30 +2337,22 @@
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "17",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "17",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -2016,11 +2360,23 @@
     ],
     [
      "02",
-     "09",
      "17",
      "09",
-     "0E:FF",
      "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "17",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "17",
      "19",
      "02*2",
      "0A"
@@ -2028,30 +2384,9 @@
     [
      "02",
      "09",
-     "17",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09",
-     "17",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09*2",
      "01"
     ],
     [
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -2064,7 +2399,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*38",
@@ -2082,7 +2416,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -2133,11 +2466,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -2452,13 +2785,191 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6656
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "machine": "Philips_NMS_8250",
    "steps": [
     {
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2471,7 +2982,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2486,7 +2997,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2503,7 +3014,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2521,7 +3032,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2541,7 +3052,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2562,7 +3073,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2584,7 +3095,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2606,7 +3117,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2630,6 +3143,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2654,6 +3170,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -2679,6 +3198,9 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
@@ -2704,6 +3226,10 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  A>",
+      "  A>COPY T1.TXT D1.TMP",
+      "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D3.TMP",
@@ -2729,6 +3255,10 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  A>",
+      "  A>COPY T1.TXT D1.TMP",
+      "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D3.TMP",
@@ -2754,6 +3284,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT D2.TMP",
+      "         1 file copied",
+      "  A>COPY T1.TXT D3.TMP",
+      "         1 file copied",
+      "  A>DEL D1.TMP",
       "  A>DEL NOSUCH.TMP",
       "  File not found",
       "  A>ERASE D2.TMP",
@@ -2779,6 +3314,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT D2.TMP",
+      "         1 file copied",
+      "  A>COPY T1.TXT D3.TMP",
+      "         1 file copied",
+      "  A>DEL D1.TMP",
       "  A>DEL NOSUCH.TMP",
       "  File not found",
       "  A>ERASE D2.TMP",
@@ -2804,21 +3344,21 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT D2.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT D3.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "DEL D1.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL NOSUCH.TMP{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
-    "ERASE D2.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "REN T2.TXT R2.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "REN R2.TXT T1.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
-    "REN NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
-    "REN *.TMP *.OLD{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "RENAME D3.OLD D3.NEW{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}{0D}{0A}A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D2.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D3.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DEL D1.TMP{0D}{0A}A>{BUFIN}",
+    "DEL NOSUCH.TMP{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
+    "ERASE D2.TMP{0D}{0A}A>{BUFIN}",
+    "REN T2.TXT R2.TXT{0D}{0A}A>{BUFIN}",
+    "REN R2.TXT T1.TXT{0D}{0A}Rename error{0D}{0A}A>{BUFIN}",
+    "REN NOSUCH.TXT X.TXT{0D}{0A}Rename error{0D}{0A}A>{BUFIN}",
+    "REN *.TMP *.OLD{0D}{0A}A>{BUFIN}",
+    "RENAME D3.OLD D3.NEW{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}Are you sure (Y/N)? ",
     "N{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
     "",
-    "DIR D*.*{0D}{0A}{1B}x5{0D}DUMP-DEL BIN   16391 10-16-02  9:21p{0D}{0A}DUMP     BIN   16391 10-16-02  9:25p{0D}{0A}D3       NEW      15{0D}{0A}       3 files   371712 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR D*.*{0D}{0A}DUMP-DEL BIN   16391 10-16-02  9:21p{0D}{0A}DUMP     BIN   16391 10-16-02  9:25p{0D}{0A}D3       NEW      15{0D}{0A}       3 files   371712 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -2829,6 +3369,7 @@
      "0F",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -2837,7 +3378,6 @@
      "02*2",
      "0A",
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -2849,7 +3389,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -2857,7 +3396,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -2869,7 +3407,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -2877,7 +3414,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -2889,7 +3425,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -2897,20 +3432,15 @@
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "13",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -2918,30 +3448,22 @@
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "17",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "17",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -2949,11 +3471,23 @@
     ],
     [
      "02",
-     "09",
      "17",
      "09",
-     "0E:FF",
      "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "17",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "17",
      "19",
      "02*2",
      "0A"
@@ -2961,30 +3495,9 @@
     [
      "02",
      "09",
-     "17",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09",
-     "17",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09*2",
      "01"
     ],
     [
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -2997,7 +3510,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*38",
@@ -3015,7 +3527,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -3066,11 +3577,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -3385,6 +3896,184 @@
      "time": 33339
     }
    ],
+   "disk0": [
+    {
+     "name": "LIST.",
+     "size": 1415
+    },
+    {
+     "name": "OPENMSX1.MBK",
+     "size": 32824
+    },
+    {
+     "name": "OPENMSX1.MBM",
+     "size": 450
+    },
+    {
+     "name": "AAA.BAS",
+     "size": 1793
+    },
+    {
+     "name": "IDEFDISK.COM",
+     "size": 7340
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6656
+    },
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "DUMP-DEL.BIN",
+     "size": 16391
+    },
+    {
+     "name": "DUMP.BIN",
+     "size": 16391
+    },
+    {
+     "name": "KANJI.BAS",
+     "size": 252
+    },
+    {
+     "name": "KANJI2.BAS",
+     "size": 252
+    },
+    {
+     "name": "B.BAS",
+     "size": 252
+    },
+    {
+     "name": "BUNSDUMP.BAS",
+     "size": 226
+    },
+    {
+     "name": "BUNSDUMP.BIN",
+     "size": 400
+    },
+    {
+     "name": "NAME.ASC",
+     "size": 2554
+    },
+    {
+     "name": "BUNSDUMP.ASC",
+     "size": 2701
+    },
+    {
+     "name": "MSXBUNSE.ROM",
+     "size": 32768
+    },
+    {
+     "name": "MSXBUDIC.ROM",
+     "size": 131072
+    },
+    {
+     "name": "LINES.BAS",
+     "size": 118
+    },
+    {
+     "name": "L.BAS",
+     "size": 130
+    },
+    {
+     "name": "SPRITES1.BAS",
+     "size": 141
+    },
+    {
+     "name": "SPRITES2.BAS",
+     "size": 156
+    },
+    {
+     "name": "SCROLL.BAS",
+     "size": 146
+    },
+    {
+     "name": "SDR.COM",
+     "size": 630
+    },
+    {
+     "name": "SDR.TXT",
+     "size": 3000
+    },
+    {
+     "name": "SPLIT1.ASM",
+     "size": 6476
+    },
+    {
+     "name": "SCORES.HIG",
+     "size": 540
+    },
+    {
+     "name": "SPLIT1.COM",
+     "size": 674
+    },
+    {
+     "name": "SPLIT2.ASM",
+     "size": 7012
+    },
+    {
+     "name": "SPLIT2.COM",
+     "size": 700
+    },
+    {
+     "name": "SPLIT3.ASM",
+     "size": 6751
+    },
+    {
+     "name": "SPLIT3.COM",
+     "size": 696
+    },
+    {
+     "name": "SPLIT4.ASM",
+     "size": 7379
+    },
+    {
+     "name": "SPLIT4.COM",
+     "size": 707
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "T2.TXT",
+     "size": 9
+    },
+    {
+     "name": "B1.DAT",
+     "size": 5
+    },
+    {
+     "name": "README.TXT",
+     "size": 687
+    },
+    {
+     "name": "TEST.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MOD.BAS",
+     "size": 1793
+    },
+    {
+     "name": "MUS.BAS",
+     "size": 1793
+    },
+    {
+     "name": "SCR0.BAS",
+     "size": 51
+    },
+    {
+     "name": "RYTHM.BAS",
+     "size": 1799
+    },
+    {
+     "name": "SIMPLE.BAS",
+     "size": 104
+    }
+   ],
    "diskb": [],
    "machine": "Philips_NMS_8255",
    "steps": [
@@ -3392,7 +4081,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3405,7 +4094,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3420,7 +4109,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3437,7 +4126,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3455,7 +4144,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3475,7 +4164,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3496,7 +4185,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3518,7 +4207,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3540,7 +4229,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3564,6 +4255,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3588,6 +4282,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
@@ -3613,6 +4310,9 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  A>",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
@@ -3638,6 +4338,10 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  A>",
+      "  A>COPY T1.TXT D1.TMP",
+      "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D3.TMP",
@@ -3663,6 +4367,10 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  A>",
+      "  A>COPY T1.TXT D1.TMP",
+      "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
       "         1 file copied",
       "  A>COPY T1.TXT D3.TMP",
@@ -3688,6 +4396,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT D2.TMP",
+      "         1 file copied",
+      "  A>COPY T1.TXT D3.TMP",
+      "         1 file copied",
+      "  A>DEL D1.TMP",
       "  A>DEL NOSUCH.TMP",
       "  File not found",
       "  A>ERASE D2.TMP",
@@ -3713,6 +4426,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT D2.TMP",
+      "         1 file copied",
+      "  A>COPY T1.TXT D3.TMP",
+      "         1 file copied",
+      "  A>DEL D1.TMP",
       "  A>DEL NOSUCH.TMP",
       "  File not found",
       "  A>ERASE D2.TMP",
@@ -3738,21 +4456,21 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT D2.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT D3.TMP{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "DEL D1.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL NOSUCH.TMP{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
-    "ERASE D2.TMP{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "REN T2.TXT R2.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "REN R2.TXT T1.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
-    "REN NOSUCH.TXT X.TXT{0D}{0A}{1B}x5{0D}Rename error{0D}{0A}A>{BUFIN}",
-    "REN *.TMP *.OLD{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "RENAME D3.OLD D3.NEW{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}{0D}{0A}A>{BUFIN}COPY T1.TXT D1.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D2.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT D3.TMP{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DEL D1.TMP{0D}{0A}A>{BUFIN}",
+    "DEL NOSUCH.TMP{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
+    "ERASE D2.TMP{0D}{0A}A>{BUFIN}",
+    "REN T2.TXT R2.TXT{0D}{0A}A>{BUFIN}",
+    "REN R2.TXT T1.TXT{0D}{0A}Rename error{0D}{0A}A>{BUFIN}",
+    "REN NOSUCH.TXT X.TXT{0D}{0A}Rename error{0D}{0A}A>{BUFIN}",
+    "REN *.TMP *.OLD{0D}{0A}A>{BUFIN}",
+    "RENAME D3.OLD D3.NEW{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}Are you sure (Y/N)? ",
     "N{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
     "",
-    "DIR D*.*{0D}{0A}{1B}x5{0D}DUMP-DEL BIN   16391 10-16-02  9:21p{0D}{0A}DUMP     BIN   16391 10-16-02  9:25p{0D}{0A}D3       NEW      15{0D}{0A}       3 files   371712 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR D*.*{0D}{0A}DUMP-DEL BIN   16391 10-16-02  9:21p{0D}{0A}DUMP     BIN   16391 10-16-02  9:25p{0D}{0A}D3       NEW      15{0D}{0A}       3 files   371712 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

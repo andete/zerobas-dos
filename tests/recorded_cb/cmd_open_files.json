@@ -11,14 +11,14 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -40,7 +40,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -48,33 +47,26 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*3",
-     "0E:FF",
-     "02*2",
+     "02*5",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*3",
-     "0E:FF",
-     "02*2",
+     "02*5",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*14",
@@ -89,7 +81,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -97,7 +88,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -109,7 +99,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -117,7 +106,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -136,7 +124,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -144,7 +131,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -156,7 +142,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -164,7 +149,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -176,7 +160,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -184,7 +167,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -196,7 +178,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -204,37 +185,27 @@
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -261,7 +232,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -273,9 +243,6 @@
      "1A",
      "11",
      "0F",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -308,9 +275,6 @@
      "02",
      "27",
      "02",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -329,19 +293,18 @@
      "02",
      "27",
      "02",
-     "09*2",
-     "01"
+     "09",
+     "08"
     ],
     [
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
-     "0F"
+     "0F",
+     "1A",
+     "27"
     ],
     [
-     "1A",
-     "27",
      "02",
      "27",
      "02",
@@ -367,13 +330,10 @@
      "02",
      "27",
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*7",
-     "0E:FF",
-     "02*2",
+     "02*9",
      "19",
      "02*2",
      "0F",
@@ -395,7 +355,6 @@
      "1A",
      "11",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -403,7 +362,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -430,7 +388,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -438,7 +395,7 @@
     ],
     [
      "02",
-     "09*2",
+     "09",
      "01"
     ],
     [
@@ -448,7 +405,6 @@
     ],
     [],
     [
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -457,7 +413,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -472,7 +427,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -480,7 +434,7 @@
     ],
     [
      "02",
-     "09*2",
+     "09",
      "01"
     ],
     [
@@ -488,19 +442,15 @@
      "13"
     ],
     [
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -516,7 +466,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "T1.TXT",
@@ -549,7 +499,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DIR *.TXT",
@@ -566,7 +516,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DIR *.TXT",
@@ -585,7 +535,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DIR *.TXT",
@@ -606,7 +556,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DIR *.TXT",
@@ -628,8 +578,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DIR *.TXT",
@@ -653,7 +604,7 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DIR *.TXT",
@@ -761,6 +712,7 @@
     },
     {
      "screen": [
+      "  T2       TXT       9",
       "  RO       TXT       4",
       "         3 files   713728 bytes free",
       "  A>TYPE HID.TXT",
@@ -788,6 +740,8 @@
     },
     {
      "screen": [
+      "  RO       TXT       4",
+      "         3 files   713728 bytes free",
       "  A>TYPE HID.TXT",
       "  H",
       "  A>TYPE SYS.TXT",
@@ -814,6 +768,9 @@
     },
     {
      "screen": [
+      "         3 files   713728 bytes free",
+      "  A>TYPE HID.TXT",
+      "  H",
       "  A>TYPE SYS.TXT",
       "  S",
       "  A>COPY T1.* C7.*",
@@ -839,6 +796,9 @@
     },
     {
      "screen": [
+      "  T1       TXT",
+      "         1 file copied",
+      "  A>COPY T1.TXT C8.TXT",
       "         1 file copied",
       "  A>COPY T?.TXT C9.TXT",
       "         1 file copied",
@@ -866,6 +826,9 @@
     },
     {
      "screen": [
+      "  T1       TXT",
+      "         1 file copied",
+      "  A>COPY T1.TXT C8.TXT",
       "         1 file copied",
       "  A>COPY T?.TXT C9.TXT",
       "         1 file copied",
@@ -893,6 +856,11 @@
     },
     {
      "screen": [
+      "         1 file copied",
+      "  A>COPY T?.TXT C9.TXT",
+      "         1 file copied",
+      "  A>COPY T1.TXT NUL",
+      "         1 file copied",
       "  A>COPY T1.TXT CON",
       "         1 file copied",
       "  A>COPY HID.TXT C6.TXT",
@@ -918,6 +886,11 @@
     },
     {
      "screen": [
+      "  A>COPY T?.TXT C9.TXT",
+      "         1 file copied",
+      "  A>COPY T1.TXT NUL",
+      "         1 file copied",
+      "  A>COPY T1.TXT CON",
       "         1 file copied",
       "  A>COPY HID.TXT C6.TXT",
       "         1 file copied",
@@ -943,6 +916,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT CON",
+      "         1 file copied",
+      "  A>COPY HID.TXT C6.TXT",
+      "         1 file copied",
+      "  A>DEL RO.TXT",
       "  A>DEL HID.TXT",
       "  A>DEL SYS.TXT",
       "  A>DIR *.TXT",
@@ -967,6 +945,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT CON",
+      "         1 file copied",
+      "  A>COPY HID.TXT C6.TXT",
+      "         1 file copied",
+      "  A>DEL RO.TXT",
       "  A>DEL HID.TXT",
       "  A>DEL SYS.TXT",
       "  A>DIR *.TXT",
@@ -991,6 +974,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT CON",
+      "         1 file copied",
+      "  A>COPY HID.TXT C6.TXT",
+      "         1 file copied",
+      "  A>DEL RO.TXT",
       "  A>DEL HID.TXT",
       "  A>DEL SYS.TXT",
       "  A>DIR *.TXT",
@@ -1015,6 +1003,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT CON",
+      "         1 file copied",
+      "  A>COPY HID.TXT C6.TXT",
+      "         1 file copied",
+      "  A>DEL RO.TXT",
       "  A>DEL HID.TXT",
       "  A>DEL SYS.TXT",
       "  A>DIR *.TXT",
@@ -1039,6 +1032,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT CON",
+      "         1 file copied",
+      "  A>COPY HID.TXT C6.TXT",
+      "         1 file copied",
+      "  A>DEL RO.TXT",
       "  A>DEL HID.TXT",
       "  A>DEL SYS.TXT",
       "  A>DIR *.TXT",
@@ -1063,6 +1061,10 @@
     },
     {
      "screen": [
+      "  A>COPY HID.TXT C6.TXT",
+      "         1 file copied",
+      "  A>DEL RO.TXT",
+      "  A>DEL HID.TXT",
       "  A>DEL SYS.TXT",
       "  A>DIR *.TXT",
       "  T1       TXT       8",
@@ -1088,6 +1090,9 @@
     },
     {
      "screen": [
+      "  C7       TXT       8",
+      "  C8       TXT       8",
+      "  C9       TXT      16 84-01-01",
       "  C6       TXT       4",
       "         6 files   710656 bytes free",
       "  A>B1 A B",
@@ -1100,7 +1105,7 @@
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1114,6 +1119,9 @@
     },
     {
      "screen": [
+      "  C8       TXT       8",
+      "  C9       TXT      16 84-01-01",
+      "  C6       TXT       4",
       "         6 files   710656 bytes free",
       "  A>B1 A B",
       "  A>REM [] [ [%]",
@@ -1125,7 +1133,7 @@
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1140,6 +1148,9 @@
     },
     {
      "screen": [
+      "  C9       TXT      16 84-01-01",
+      "  C6       TXT       4",
+      "         6 files   710656 bytes free",
       "  A>B1 A B",
       "  A>REM [] [ [%]",
       "  A>PAUSE",
@@ -1150,7 +1161,7 @@
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1166,6 +1177,9 @@
     },
     {
      "screen": [
+      "  C9       TXT      16 84-01-01",
+      "  C6       TXT       4",
+      "         6 files   710656 bytes free",
       "  A>B1 A B",
       "  A>REM [] [ [%]",
       "  A>PAUSE",
@@ -1176,7 +1190,7 @@
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1192,6 +1206,9 @@
     },
     {
      "screen": [
+      "  C6       TXT       4",
+      "         6 files   710656 bytes free",
+      "  A>B1 A B",
       "  A>REM [] [ [%]",
       "  A>PAUSE",
       "  Strike a key when ready",
@@ -1201,7 +1218,7 @@
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1218,6 +1235,9 @@
     },
     {
      "screen": [
+      "  C6       TXT       4",
+      "         6 files   710656 bytes free",
+      "  A>B1 A B",
       "  A>REM [] [ [%]",
       "  A>PAUSE",
       "  Strike a key when ready",
@@ -1227,7 +1247,7 @@
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1244,6 +1264,7 @@
     },
     {
      "screen": [
+      "  A>PAUSE",
       "  Strike a key when ready",
       "  A>TYPE T1.TXT",
       "  HELLO",
@@ -1251,7 +1272,7 @@
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1272,13 +1293,14 @@
     },
     {
      "screen": [
+      "  Strike a key when ready",
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1300,12 +1322,13 @@
     },
     {
      "screen": [
+      "  A>TYPE T1.TXT",
       "  HELLO",
       "  A>",
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1327,11 +1350,13 @@
     },
     {
      "screen": [
+      "  A>TYPE T1.TXT",
+      "  HELLO",
       "  A>",
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1354,10 +1379,11 @@
     },
     {
      "screen": [
+      "  A>",
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1382,10 +1408,11 @@
     },
     {
      "screen": [
+      "  A>",
       "  A>xNDEL C?.TXT",
       "  Bad command or file name",
       "  A>DIR C*.*",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "  C7       TXT       8",
       "  C8       TXT       8",
       "  C9       TXT      16 84-01-01",
@@ -1410,39 +1437,39 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}DIR *.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}RO       TXT       4{0D}{0A}       3 files   713728 bytes free{0D}{0A}A>{BUFIN}",
-    "TYPE HID.TXT{0D}{0A}{1B}x5{0D}H{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "TYPE SYS.TXT{0D}{0A}{1B}x5{0D}S{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "COPY T1.* C7.*{0D}{0A}{1B}x5{0D}T1       TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT C8.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T?.TXT C9.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT NUL{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT CON{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY HID.TXT C6.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "DEL RO.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL HID.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL SYS.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DIR *.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}C7       TXT       8{0D}{0A}C8       TXT       8{0D}{0A}C9       TXT      16 84-01-01{0D}{0A}C6       TXT       4{0D}{0A}       6 files   710656 bytes free{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}DIR *.TXT{0D}{0A}T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}RO       TXT       4{0D}{0A}       3 files   713728 bytes free{0D}{0A}A>{BUFIN}",
+    "TYPE HID.TXT{0D}{0A}H{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE SYS.TXT{0D}{0A}S{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "COPY T1.* C7.*{0D}{0A}T1       TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT C8.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T?.TXT C9.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT NUL{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY HID.TXT C6.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DEL RO.TXT{0D}{0A}A>{BUFIN}",
+    "DEL HID.TXT{0D}{0A}A>{BUFIN}",
+    "DEL SYS.TXT{0D}{0A}A>{BUFIN}",
+    "DIR *.TXT{0D}{0A}T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}C7       TXT       8{0D}{0A}C8       TXT       8{0D}{0A}C9       TXT      16 84-01-01{0D}{0A}C6       TXT       4{0D}{0A}       6 files   710656 bytes free{0D}{0A}A>{BUFIN}",
     "B1 ",
-    "A B{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM [] [ [%]{0D}{0A}{1B}x5{0D}{0D}{0A}A>PAUSE{0D}{0A}{1B}x5{0D}Strike a key when ready ",
-    "{03}{0D}{0A}A>",
-    "TYPE T1.TXT{0D}{0A}{1B}x5{0D}HELLO{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "A B{0D}{0A}A>REM [] [ [%]{0D}{0A}A>PAUSE{0D}{0A}Strike a key when ready ",
+    "{0D}{0A}A>",
+    "TYPE T1.TXT{0D}{0A}HELLO{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     "x",
     "",
     "N",
     "",
-    "DEL C?.TXT{0D}{0A}Bad command or file name{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "DIR C*.*{0D}{0A}{1B}x5{0D}COMMAND  COM    6528{0D}{0A}C7       TXT       8{0D}{0A}C8       TXT       8{0D}{0A}C9       TXT      16 84-01-01{0D}{0A}CON                8{0D}{0A}C6       TXT       4{0D}{0A}       6 files   710656 bytes free{0D}{0A}A>{BUFIN}",
-    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "DEL C?.TXT{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}",
+    "DIR C*.*{0D}{0A}COMMAND  COM    6656{0D}{0A}C7       TXT       8{0D}{0A}C8       TXT       8{0D}{0A}C9       TXT      16 84-01-01{0D}{0A}CON                8{0D}{0A}C6       TXT       4{0D}{0A}       6 files   710656 bytes free{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}Are you sure (Y/N)? ",
     "x{0D}{0A}Are you sure (Y/N)? ",
     "",
     "N{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T*.*{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}       2 files   710656 bytes free{0D}{0A}A>{BUFIN}",
-    "DEL *.*{0D}{0A}{1B}x5{0D}Are you sure (Y/N)? ",
+    "DIR T*.*{0D}{0A}T1       TXT       8{0D}{0A}T2       TXT       9{0D}{0A}       2 files   710656 bytes free{0D}{0A}A>{BUFIN}",
+    "DEL *.*{0D}{0A}Are you sure (Y/N)? ",
     "Y{0D}{0A}",
-    "{0D}{0A}A>{BUFIN}",
-    "DIR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "A>{BUFIN}",
+    "DIR{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

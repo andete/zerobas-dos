@@ -71,7 +71,7 @@ reg1:   ld a,(hl)
         ld (CK_SUM),de
         ret
 
-t_banner: db 13, 10, "COMMAND version 1.08", 13, 10, 13, 10, "$"
+t_banner: db 13, 10, "COMMAND version 1.11", 13, 10, "$"   ; (1.11's: one CR LF less than 1.08's, D-CMD111)
 t_auto: db "AUTOEXEC", 13
 
         include "../inc/reloc.inc"

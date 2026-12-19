@@ -11,9 +11,10 @@
      "02*12",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -21,13 +22,14 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
      "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -39,9 +41,6 @@
     ],
     [
      "0F",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -72,13 +71,10 @@
      "02",
      "27",
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*5",
-     "0E:FF",
-     "02*2",
+     "02*7",
      "19",
      "02*2",
      "0F",
@@ -94,9 +90,6 @@
      "1A",
      "11",
      "0F",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -123,9 +116,6 @@
      "02",
      "27",
      "02",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -140,7 +130,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -155,7 +144,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -163,7 +151,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -178,6 +165,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -186,7 +174,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F"
@@ -201,6 +188,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -209,7 +197,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -223,7 +210,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -232,6 +218,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -240,15 +227,17 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
      "1A",
      "27",
+     "16",
+     "1A",
+     "26",
+     "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -256,11 +245,16 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
+     "02*29",
+     "06*2",
+     "02*10",
      "09",
-     "0E:FF",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
      "02*2",
      "19",
      "02*2",
@@ -268,11 +262,9 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -281,16 +273,16 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*168"
+     "02*85"
     ],
     [
-     "02*21",
+     "02*28",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -342,11 +334,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -629,6 +621,14 @@
      "time": 0
     },
     {
+     "attr": 0,
+     "date": 2081,
+     "name": "T9.TXT",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "size": 0,
+     "time": 0
+    },
+    {
      "attr": 32,
      "date": 10000,
      "name": "README.TXT",
@@ -708,7 +708,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "MSXDOS.SYS",
@@ -885,7 +885,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -899,13 +899,12 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
       "  T",
-      "  A>N1",
-      "  ."
+      "  A>N1"
      ],
      "step": "K:N1\\r",
      "timeout": false
@@ -914,7 +913,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -932,7 +931,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -955,7 +956,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -978,7 +981,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -1001,6 +1006,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -1025,6 +1033,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -1049,6 +1060,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -1073,6 +1087,8 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -1097,6 +1113,8 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -1121,6 +1139,8 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
       "  T",
@@ -1146,6 +1166,8 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
       "  T",
@@ -1171,6 +1193,8 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 84-01-01",
       "  Enter new date:",
       "  A>SAME",
       "  T",
@@ -1196,6 +1220,9 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -1220,6 +1247,8 @@
     },
     {
      "screen": [
+      "  Current date is Sun 84-01-01",
+      "  Enter new date:",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -1246,6 +1275,8 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>SAME",
       "  T",
       "  A>N1",
       "  A>TYPE T1.TXT",
@@ -1272,6 +1303,8 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>SAME",
       "  T",
       "  A>N1",
       "  A>TYPE T1.TXT",
@@ -1298,6 +1331,8 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>SAME",
       "  T",
       "  A>N1",
       "  A>TYPE T1.TXT",
@@ -1324,6 +1359,9 @@
     },
     {
      "screen": [
+      "  A>SAME",
+      "  T",
+      "  A>N1",
       "  A>TYPE T1.TXT",
       "  ONE",
       "  A>N2",
@@ -1369,7 +1407,9 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 84-01-01",
+      "         1 file",
+      "    358400 bytes free",
       "  A>."
      ],
      "step": "T:DIR T9.TXT",
@@ -1395,7 +1435,9 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 84-01-01",
+      "         1 file",
+      "    358400 bytes free",
       "  A>TYPE NUL",
       "  A>."
      ],
@@ -1422,9 +1464,11 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 84-01-01",
+      "         1 file",
+      "    358400 bytes free",
       "  A>TYPE NUL",
-      "  A>TYP."
+      "  A>TYPE."
      ],
      "step": "K:TYPE LONG.TXT\\r",
      "timeout": false
@@ -1445,15 +1489,14 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 84-01-01",
+      "         1 file",
+      "    358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG FILE",
-      "  LINE 0006 OF THE LONG FILE"
+      "  LINE 0003 OF THE LONG FILE"
      ],
      "step": "U:OF THE LONG FILE",
      "timeout": false
@@ -1472,16 +1515,16 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 84-01-01",
+      "         1 file",
+      "    358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG FILE",
-      "  LINE 0006 OF THE LONG FILE",
-      "  LINE 0007 OF THE LON^C",
+      "  ^C",
       "  A>."
      ],
      "step": "K:\\x03",
@@ -1501,16 +1544,16 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 84-01-01",
+      "         1 file",
+      "    358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG FILE",
-      "  LINE 0006 OF THE LONG FILE",
-      "  LINE 0007 OF THE LON^C",
+      "  ^C",
       "  A>."
      ],
      "step": "S:",
@@ -1530,16 +1573,16 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 84-01-01",
+      "         1 file",
+      "    358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG FILE",
-      "  LINE 0006 OF THE LONG FILE",
-      "  LINE 0007 OF THE LON^C",
+      "  ^C",
       "  A>."
      ],
      "step": "P:",
@@ -1559,16 +1602,16 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 84-01-01",
+      "         1 file",
+      "    358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG FILE",
-      "  LINE 0006 OF THE LONG FILE",
-      "  LINE 0007 OF THE LON^C",
+      "  ^C",
       "  A>."
      ],
      "step": "P:",
@@ -1576,31 +1619,31 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}SAME{0D}{0A}{1B}y5{0D}T{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}SAME{0D}{0A}{1B}y5T{0D}{0A}{1B}x5A>{BUFIN}",
     "N1{0D}{0A}",
-    "{1B}y5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}ONE{0D}{0A}{0D}{0A}A>N2{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM IN N2{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
-    "DIR T*.TXT{0D}{0A}{1B}x5{0D}T1       TXT       6{0D}{0A}T2       TXT       6{0D}{0A}       2 files{0D}{0A}  358400 bytes free{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT PRN{0D}{0A}{1B}x5{0D}",
+    "A>TYPE T1.TXT{0D}{0A}ONE{0D}{0A}{0D}{0A}A>N2{0D}{0A}A>REM IN N2{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "DIR T*.TXT{0D}{0A}T1       TXT       6{0D}{0A}T2       TXT       6{0D}{0A}       2 files{0D}{0A}  358400 bytes free{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT PRN{0D}{0A}",
     "",
-    "^C{0D}{0A}A>{BUFIN}",
-    "",
-    "",
-    "COPY T1.TXT LST{0D}{0A}{1B}x5{0D}",
-    "",
-    "^C{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
-    "COPY T1.TXT AUX{0D}{0A}{1B}x5{0D}",
+    "COPY T1.TXT LST{0D}{0A}",
+    "",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
+    "",
+    "",
+    "COPY T1.TXT AUX{0D}{0A}",
     "       1 file copied{0D}{0A}A>{BUFIN}",
-    "^C{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
-    "COPY NUL T9.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "DIR T9.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
-    "TYPE NUL{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "TYP",
-    "E LONG.TXT{0D}{0A}{1B}x5{0D}LINE 0001 OF THE LONG FILE{0D}{0A}LINE 0002 OF THE LONG FILE{0D}{0A}LINE 0003 OF THE LONG FILE{0D}{0A}LINE 0004 OF THE LONG FILE{0D}{0A}LINE 0005 OF THE LONG FILE{0D}{0A}LINE 0006 OF THE LONG FILE{0D}{0A}",
-    "LINE 0007 OF THE LON^C{0D}{0A}A>{BUFIN}",
+    "COPY NUL T9.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR T9.TXT{0D}{0A}T9       TXT       0 84-01-01{1B}A{0D}{0A}       1 file{0D}{0A}  358400 bytes free{0D}{0A}A>{BUFIN}",
+    "TYPE NUL{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYPE",
+    " LONG.TXT{0D}{0A}LINE 0001 OF THE LONG FILE{0D}{0A}LINE 0002 OF THE LONG FILE{0D}{0A}LINE 0003 OF THE LONG FILE{0D}{0A}",
+    "LINE 0004 OF THE LONG FILE{0D}{0A}^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     ""
@@ -1616,9 +1659,10 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -1626,13 +1670,14 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
      "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -1644,9 +1689,6 @@
     ],
     [
      "0F",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -1677,13 +1719,10 @@
      "02",
      "27",
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*5",
-     "0E:FF",
-     "02*2",
+     "02*7",
      "19",
      "02*2",
      "0F",
@@ -1699,9 +1738,6 @@
      "1A",
      "11",
      "0F",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -1728,9 +1764,6 @@
      "02",
      "27",
      "02",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -1745,7 +1778,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -1760,7 +1792,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1768,7 +1799,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -1782,6 +1812,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -1790,7 +1821,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -1804,6 +1834,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -1812,7 +1843,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -1824,7 +1854,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1834,6 +1863,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -1842,15 +1872,17 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
      "1A",
      "27",
+     "16",
+     "1A",
+     "26",
+     "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1858,11 +1890,14 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
+     "02*39",
      "09",
-     "0E:FF",
+     "02",
+     "1B",
+     "02*8",
+     "09",
      "02*2",
      "19",
      "02*2",
@@ -1870,11 +1905,9 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1883,16 +1916,16 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*83"
+     "02*28"
     ],
     [
-     "02*23",
+     "02*29",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -1944,11 +1977,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -2231,6 +2264,14 @@
      "time": 0
     },
     {
+     "attr": 0,
+     "date": 2081,
+     "name": "T9.TXT",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "size": 0,
+     "time": 0
+    },
+    {
      "attr": 32,
      "date": 10000,
      "name": "README.TXT",
@@ -2310,7 +2351,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "MSXDOS.SYS",
@@ -2487,7 +2528,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2501,13 +2542,12 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
       "  T",
-      "  A>N1",
-      "  ."
+      "  A>N1"
      ],
      "step": "K:N1\\r",
      "timeout": false
@@ -2516,7 +2556,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2534,8 +2574,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2557,7 +2598,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2579,7 +2622,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2601,7 +2646,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2625,7 +2672,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2649,7 +2698,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2673,6 +2724,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2696,6 +2750,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2719,6 +2776,8 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2744,6 +2803,8 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2769,6 +2830,8 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun  1-01-1984",
       "  Enter new date:",
       "  A>SAME",
@@ -2794,6 +2857,9 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -2819,6 +2885,9 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -2844,6 +2913,8 @@
     },
     {
      "screen": [
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -2870,6 +2941,8 @@
     },
     {
      "screen": [
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -2896,6 +2969,8 @@
     },
     {
      "screen": [
+      "  Current date is Sun  1-01-1984",
+      "  Enter new date:",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -2922,6 +2997,8 @@
     },
     {
      "screen": [
+      "  A>SAME",
+      "  T",
       "  A>N1",
       "  A>TYPE T1.TXT",
       "  ONE",
@@ -2948,6 +3025,7 @@
     },
     {
      "screen": [
+      "  A>N1",
       "  A>TYPE T1.TXT",
       "  ONE",
       "  A>N2",
@@ -2967,7 +3045,8 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0  1-01-84",
+      "         1 file   358400 bytes free",
       "  A>."
      ],
      "step": "T:DIR T9.TXT",
@@ -2975,6 +3054,7 @@
     },
     {
      "screen": [
+      "  ONE",
       "  A>N2",
       "  A>REM IN N2",
       "  A>",
@@ -2992,7 +3072,8 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0  1-01-84",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>."
      ],
@@ -3001,6 +3082,7 @@
     },
     {
      "screen": [
+      "  ONE",
       "  A>N2",
       "  A>REM IN N2",
       "  A>",
@@ -3018,7 +3100,8 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0  1-01-84",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYP."
      ],
@@ -3027,6 +3110,7 @@
     },
     {
      "screen": [
+      "  A>N2",
       "  A>REM IN N2",
       "  A>",
       "  A>DIR T*.TXT",
@@ -3043,12 +3127,11 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0  1-01-84",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
-      "  LINE 0001 OF THE LONG FILE",
-      "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE"
+      "  LINE 0001 OF THE LONG FILE"
      ],
      "step": "U:OF THE LONG FILE",
      "timeout": false
@@ -3070,13 +3153,13 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0  1-01-84",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  LINE 0004 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "K:\\x03",
@@ -3099,13 +3182,13 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0  1-01-84",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  LINE 0004 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "S:",
@@ -3128,13 +3211,13 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0  1-01-84",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  LINE 0004 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "P:",
@@ -3157,13 +3240,13 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0  1-01-84",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  LINE 0004 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "P:",
@@ -3171,31 +3254,31 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}SAME{0D}{0A}{1B}y5{0D}T{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}SAME{0D}{0A}{1B}y5T{0D}{0A}{1B}x5A>{BUFIN}",
     "N1{0D}{0A}",
-    "{1B}y5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}ONE{0D}{0A}{0D}{0A}A>N2{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM IN N2{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
-    "DIR T*.TXT{0D}{0A}{1B}x5{0D}T1       TXT       6{0D}{0A}T2       TXT       6{0D}{0A}       2 files   358400 bytes free{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT PRN{0D}{0A}{1B}x5{0D}",
+    "A>TYPE T1.TXT{0D}{0A}ONE{0D}{0A}{0D}{0A}A>N2{0D}{0A}A>REM IN N2{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "DIR T*.TXT{0D}{0A}T1       TXT       6{0D}{0A}T2       TXT       6{0D}{0A}       2 files   358400 bytes free{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT PRN{0D}{0A}",
     "",
-    "^C{0D}{0A}A>{BUFIN}",
-    "",
-    "",
-    "COPY T1.TXT LST{0D}{0A}{1B}x5{0D}",
-    "",
-    "^C{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
-    "COPY T1.TXT AUX{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT LST{0D}{0A}",
     "",
-    "^C{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
-    "COPY NUL T9.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "DIR T9.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
-    "TYPE NUL{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT AUX{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
+    "",
+    "",
+    "COPY NUL T9.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR T9.TXT{0D}{0A}T9       TXT       0  1-01-84{0D}{0A}       1 file   358400 bytes free{0D}{0A}A>{BUFIN}",
+    "TYPE NUL{0D}{0A}{0D}{0A}A>{BUFIN}",
     "TYP",
-    "E LONG.TXT{0D}{0A}{1B}x5{0D}LINE 0001 OF THE LONG FILE{0D}{0A}LINE 0002 OF THE LONG FILE{0D}{0A}LINE 0003 OF THE LONG FILE",
-    "{0D}{0A}LINE 0004 OF THE LONG^C{0D}{0A}A>{BUFIN}",
+    "E LONG.TXT{0D}{0A}LINE 0001 OF THE LONG FILE{0D}{0A}",
+    "LINE 0002 OF THE LONG FILE{0D}{0A}^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     ""
@@ -3208,6 +3291,7 @@
      "0F",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -3219,13 +3303,14 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
      "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -3237,9 +3322,6 @@
     ],
     [
      "0F",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -3270,13 +3352,10 @@
      "02",
      "27",
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*5",
-     "0E:FF",
-     "02*2",
+     "02*7",
      "19",
      "02*2",
      "0F",
@@ -3292,9 +3371,6 @@
      "1A",
      "11",
      "0F",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -3321,9 +3397,6 @@
      "02",
      "27",
      "02",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -3338,7 +3411,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -3353,7 +3425,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -3361,7 +3432,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -3375,6 +3445,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -3383,7 +3454,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -3397,6 +3467,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -3405,7 +3476,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -3417,7 +3487,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -3427,6 +3496,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -3435,15 +3505,17 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
      "1A",
      "27",
+     "16",
+     "1A",
+     "26",
+     "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -3451,11 +3523,14 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
+     "02*46",
      "09",
-     "0E:FF",
+     "02",
+     "1B",
+     "02*8",
+     "09",
      "02*2",
      "19",
      "02*2",
@@ -3463,11 +3538,9 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -3476,16 +3549,16 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*112"
+     "02*84"
     ],
     [
-     "02*22",
+     "02*29",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -3537,11 +3610,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -3824,6 +3897,14 @@
      "time": 0
     },
     {
+     "attr": 0,
+     "date": 23937,
+     "name": "T9.TXT",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "size": 0,
+     "time": 20512
+    },
+    {
      "attr": 32,
      "date": 10000,
      "name": "README.TXT",
@@ -3903,7 +3984,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "MSXDOS.SYS",
@@ -4080,7 +4161,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4093,12 +4174,11 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
-      "  A>N1",
-      "  ."
+      "  A>N1"
      ],
      "step": "K:N1\\r",
      "timeout": false
@@ -4107,7 +4187,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4126,7 +4206,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4147,8 +4227,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4169,8 +4250,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4191,7 +4273,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4214,7 +4298,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4237,7 +4323,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4260,7 +4348,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4283,7 +4373,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4306,6 +4398,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4330,6 +4425,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4354,6 +4452,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4378,6 +4479,7 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4404,6 +4506,7 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -4430,6 +4533,8 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  A>",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -4456,6 +4561,8 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  A>",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -4482,6 +4589,8 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  A>",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -4508,6 +4617,9 @@
     },
     {
      "screen": [
+      "  A>",
+      "  A>SAME",
+      "  T",
       "  A>N1",
       "  A>TYPE T1.TXT",
       "  ONE",
@@ -4534,6 +4646,7 @@
     },
     {
      "screen": [
+      "  A>N1",
       "  A>TYPE T1.TXT",
       "  ONE",
       "  A>N2",
@@ -4553,7 +4666,8 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>."
      ],
      "step": "T:DIR T9.TXT",
@@ -4561,6 +4675,7 @@
     },
     {
      "screen": [
+      "  ONE",
       "  A>N2",
       "  A>REM IN N2",
       "  A>",
@@ -4578,7 +4693,8 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>."
      ],
@@ -4587,6 +4703,7 @@
     },
     {
      "screen": [
+      "  ONE",
       "  A>N2",
       "  A>REM IN N2",
       "  A>",
@@ -4604,7 +4721,8 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE."
      ],
@@ -4620,7 +4738,6 @@
       "         2 files   358400 bytes free",
       "  A>COPY T1.TXT PRN",
       "  ^C",
-      "  ^C",
       "  A>COPY T1.TXT LST",
       "  ^C",
       "  A>COPY T1.TXT AUX",
@@ -4629,20 +4746,20 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
+      "  A>TYPE NUL",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  LINE 0004 OF THE LONG FILE"
+      "  LINE 0003 OF THE LONG FILE"
      ],
      "step": "U:OF THE LONG FILE",
      "timeout": false
     },
     {
      "screen": [
-      "  A>DIR T*.TXT",
       "  T1       TXT       6",
       "  T2       TXT       6",
       "         2 files   358400 bytes free",
@@ -4656,14 +4773,15 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "K:\\x03",
@@ -4671,7 +4789,6 @@
     },
     {
      "screen": [
-      "  A>DIR T*.TXT",
       "  T1       TXT       6",
       "  T2       TXT       6",
       "         2 files   358400 bytes free",
@@ -4685,14 +4802,15 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "S:",
@@ -4700,7 +4818,6 @@
     },
     {
      "screen": [
-      "  A>DIR T*.TXT",
       "  T1       TXT       6",
       "  T2       TXT       6",
       "         2 files   358400 bytes free",
@@ -4714,14 +4831,15 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "P:",
@@ -4729,7 +4847,6 @@
     },
     {
      "screen": [
-      "  A>DIR T*.TXT",
       "  T1       TXT       6",
       "  T2       TXT       6",
       "         2 files   358400 bytes free",
@@ -4743,14 +4860,15 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "P:",
@@ -4758,31 +4876,31 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}SAME{0D}{0A}{1B}y5{0D}T{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}{0D}{0A}A>{BUFIN}SAME{0D}{0A}{1B}y5T{0D}{0A}{1B}x5A>{BUFIN}",
     "N1{0D}{0A}",
-    "{1B}y5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}ONE{0D}{0A}{0D}{0A}A>N2{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM IN N2{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
-    "DIR T*.TXT{0D}{0A}{1B}x5{0D}T1       TXT       6{0D}{0A}T2       TXT       6{0D}{0A}       2 files   358400 bytes free{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT PRN{0D}{0A}{1B}x5{0D}",
+    "A>TYPE T1.TXT{0D}{0A}ONE{0D}{0A}{0D}{0A}A>N2{0D}{0A}A>REM IN N2{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "DIR T*.TXT{0D}{0A}T1       TXT       6{0D}{0A}T2       TXT       6{0D}{0A}       2 files   358400 bytes free{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT PRN{0D}{0A}",
     "",
-    "^C{0D}{0A}A>{BUFIN}",
-    "",
-    "",
-    "COPY T1.TXT LST{0D}{0A}{1B}x5{0D}",
-    "",
-    "^C{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
-    "COPY T1.TXT AUX{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT LST{0D}{0A}",
     "",
-    "^C{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
-    "COPY NUL T9.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "DIR T9.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
-    "TYPE NUL{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT AUX{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
+    "",
+    "",
+    "COPY NUL T9.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR T9.TXT{0D}{0A}T9       TXT       0 12-01-26 10:01a{0D}{0A}       1 file   358400 bytes free{0D}{0A}A>{BUFIN}",
+    "TYPE NUL{0D}{0A}{0D}{0A}A>{BUFIN}",
     "TYPE",
-    " LONG.TXT{0D}{0A}{1B}x5{0D}LINE 0001 OF THE LONG FILE{0D}{0A}LINE 0002 OF THE LONG FILE{0D}{0A}LINE 0003 OF THE LONG FILE{0D}{0A}LINE 0004 OF THE LONG FILE{0D}{0A}",
-    "LINE 0005 OF THE LONG^C{0D}{0A}A>{BUFIN}",
+    " LONG.TXT{0D}{0A}LINE 0001 OF THE LONG FILE{0D}{0A}LINE 0002 OF THE LONG FILE{0D}{0A}LINE 0003 OF THE LONG FILE{0D}{0A}",
+    "LINE 0004 OF THE LONG FILE{0D}{0A}^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     ""
@@ -4795,6 +4913,7 @@
      "0F",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -4806,13 +4925,14 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
      "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -4824,9 +4944,6 @@
     ],
     [
      "0F",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -4857,13 +4974,10 @@
      "02",
      "27",
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*5",
-     "0E:FF",
-     "02*2",
+     "02*7",
      "19",
      "02*2",
      "0F",
@@ -4879,9 +4993,6 @@
      "1A",
      "11",
      "0F",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -4908,9 +5019,6 @@
      "02",
      "27",
      "02",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0F",
@@ -4925,7 +5033,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -4940,7 +5047,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -4948,7 +5054,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -4962,6 +5067,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -4970,7 +5076,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -4984,6 +5089,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -4992,7 +5098,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -5004,7 +5109,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -5014,6 +5118,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -5022,15 +5127,17 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
      "1A",
      "27",
+     "16",
+     "1A",
+     "26",
+     "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -5038,11 +5145,14 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
+     "02*46",
      "09",
-     "0E:FF",
+     "02",
+     "1B",
+     "02*8",
+     "09",
      "02*2",
      "19",
      "02*2",
@@ -5050,11 +5160,9 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -5063,16 +5171,16 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*112"
+     "02*84"
     ],
     [
-     "02*22",
+     "02*29",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -5124,11 +5232,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -5411,6 +5519,14 @@
      "time": 0
     },
     {
+     "attr": 0,
+     "date": 23937,
+     "name": "T9.TXT",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "size": 0,
+     "time": 20512
+    },
+    {
      "attr": 32,
      "date": 10000,
      "name": "README.TXT",
@@ -5490,7 +5606,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "MSXDOS.SYS",
@@ -5668,7 +5784,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5681,12 +5797,11 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
-      "  A>N1",
-      "  ."
+      "  A>N1"
      ],
      "step": "K:N1\\r",
      "timeout": false
@@ -5695,7 +5810,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5714,7 +5829,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5735,8 +5850,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5757,8 +5873,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5779,7 +5896,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5802,7 +5921,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5825,7 +5946,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5848,7 +5971,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5871,7 +5996,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5894,6 +6021,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5918,6 +6048,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5942,6 +6075,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5966,6 +6102,7 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -5992,6 +6129,7 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  A>",
       "  A>SAME",
       "  T",
@@ -6018,6 +6156,8 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  A>",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -6044,6 +6184,8 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  A>",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -6070,6 +6212,8 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  A>",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -6096,6 +6240,9 @@
     },
     {
      "screen": [
+      "  A>",
+      "  A>SAME",
+      "  T",
       "  A>N1",
       "  A>TYPE T1.TXT",
       "  ONE",
@@ -6122,6 +6269,7 @@
     },
     {
      "screen": [
+      "  A>N1",
       "  A>TYPE T1.TXT",
       "  ONE",
       "  A>N2",
@@ -6141,7 +6289,8 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>."
      ],
      "step": "T:DIR T9.TXT",
@@ -6149,6 +6298,7 @@
     },
     {
      "screen": [
+      "  ONE",
       "  A>N2",
       "  A>REM IN N2",
       "  A>",
@@ -6166,7 +6316,8 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>."
      ],
@@ -6175,6 +6326,7 @@
     },
     {
      "screen": [
+      "  ONE",
       "  A>N2",
       "  A>REM IN N2",
       "  A>",
@@ -6192,7 +6344,8 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE."
      ],
@@ -6209,7 +6362,6 @@
       "  A>COPY T1.TXT PRN",
       "  ^C",
       "  A>COPY T1.TXT LST",
-      "  A>COPY T1.TXT LST",
       "  ^C",
       "  A>COPY T1.TXT AUX",
       "         1 file copied",
@@ -6217,20 +6369,20 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
+      "  A>TYPE NULile   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  LINE 0004 OF THE LONG FILE"
+      "  LINE 0003 OF THE LONG FILE"
      ],
      "step": "U:OF THE LONG FILE",
      "timeout": false
     },
     {
      "screen": [
-      "  A>DIR T*.TXT",
       "  T1       TXT       6",
       "  T2       TXT       6",
       "         2 files   358400 bytes free",
@@ -6244,14 +6396,15 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "K:\\x03",
@@ -6259,7 +6412,6 @@
     },
     {
      "screen": [
-      "  A>DIR T*.TXT",
       "  T1       TXT       6",
       "  T2       TXT       6",
       "         2 files   358400 bytes free",
@@ -6273,14 +6425,15 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "S:",
@@ -6288,7 +6441,6 @@
     },
     {
      "screen": [
-      "  A>DIR T*.TXT",
       "  T1       TXT       6",
       "  T2       TXT       6",
       "         2 files   358400 bytes free",
@@ -6302,14 +6454,15 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "P:",
@@ -6317,7 +6470,6 @@
     },
     {
      "screen": [
-      "  A>DIR T*.TXT",
       "  T1       TXT       6",
       "  T2       TXT       6",
       "         2 files   358400 bytes free",
@@ -6331,14 +6483,15 @@
       "  A>COPY NUL T9.TXT",
       "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 12-01-26 10:01a",
+      "         1 file   358400 bytes free",
       "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG^C",
+      "  ^C",
       "  A>."
      ],
      "step": "P:",
@@ -6346,31 +6499,31 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}SAME{0D}{0A}{1B}y5{0D}T{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}{0D}{0A}A>{BUFIN}SAME{0D}{0A}{1B}y5T{0D}{0A}{1B}x5A>{BUFIN}",
     "N1{0D}{0A}",
-    "{1B}y5{0D}{0D}{0A}A>TYPE T1.TXT{0D}{0A}{1B}x5{0D}ONE{0D}{0A}{0D}{0A}A>N2{0D}{0A}{1B}y5{0D}{0D}{0A}A>REM IN N2{0D}{0A}{1B}x5{0D}{0D}{0A}A>{0D}{0A}A>{BUFIN}",
-    "DIR T*.TXT{0D}{0A}{1B}x5{0D}T1       TXT       6{0D}{0A}T2       TXT       6{0D}{0A}       2 files   358400 bytes free{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT PRN{0D}{0A}{1B}x5{0D}",
+    "A>TYPE T1.TXT{0D}{0A}ONE{0D}{0A}{0D}{0A}A>N2{0D}{0A}A>REM IN N2{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "DIR T*.TXT{0D}{0A}T1       TXT       6{0D}{0A}T2       TXT       6{0D}{0A}       2 files   358400 bytes free{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT PRN{0D}{0A}",
     "",
-    "^C{0D}{0A}A>{BUFIN}",
-    "",
-    "",
-    "COPY T1.TXT LST{0D}{0A}{1B}x5{0D}",
-    "",
-    "^C{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
-    "COPY T1.TXT AUX{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT LST{0D}{0A}",
     "",
-    "^C{0D}{0A}A>{BUFIN}",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
-    "COPY NUL T9.TXT{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "DIR T9.TXT{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
-    "TYPE NUL{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT AUX{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "",
+    "^C{0D}{0A}{1B}x5A>{BUFIN}",
+    "",
+    "",
+    "COPY NUL T9.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR T9.TXT{0D}{0A}T9       TXT       0 12-01-26 10:01a{0D}{0A}       1 file   358400 bytes free{0D}{0A}A>{BUFIN}",
+    "TYPE NUL{0D}{0A}{0D}{0A}A>{BUFIN}",
     "TYPE",
-    " LONG.TXT{0D}{0A}{1B}x5{0D}LINE 0001 OF THE LONG FILE{0D}{0A}LINE 0002 OF THE LONG FILE{0D}{0A}LINE 0003 OF THE LONG FILE{0D}{0A}LINE 0004 OF THE LONG FILE{0D}{0A}",
-    "LINE 0005 OF THE LONG^C{0D}{0A}A>{BUFIN}",
+    " LONG.TXT{0D}{0A}LINE 0001 OF THE LONG FILE{0D}{0A}LINE 0002 OF THE LONG FILE{0D}{0A}LINE 0003 OF THE LONG FILE{0D}{0A}",
+    "LINE 0004 OF THE LONG FILE{0D}{0A}^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     ""

@@ -17,9 +17,10 @@ CP_A    equ 1                   ; a mode: text
 CP_B    equ 2                   ; binary
 CP_MAX  equ 8                   ; sources at most
 CP_END  equ CBASE-1             ; the buffer: $0100 up to just below the shell, $C2FF unmoved (COPY.md, "How it runs"); it moves with it (D-M4RELOC)
-CP_HDR  equ 45                  ; a target's header in it: its FCB (37 bytes), CP_DEND, CP_FLG
+CP_HDR  equ 45                  ; a target's header in it: its FCB (37 bytes), CP_DEND, CP_FLG, CP_DATE
 CP_DEND equ 37                  ;   where its bytes end, once ended
 CP_FLG  equ 39                  ;   bit 0 made, bit 1 ended
+CP_DATE equ 40                  ;   its (last) source's date and time, as FOPEN gave them (4 bytes)
 
 copy:   xor a                   ; ---- the parse: sources and target, each a pointer and a mode
         ld (cpn),a
@@ -231,7 +232,31 @@ cpf3:   ld a,(dirfcb)           ; this match: the search's drive, the name found
         ld bc,11
         ldir
         call fcbz
-        ld hl,(cpfiles)
+        ld a,(cpone)            ; one to one, or one source with no wildcard, onto the same drive byte and name:
+        or a                    ; "File cannot be copied onto itself", nothing opened, "0 files copied" (COMMAND.COM
+        jr nz,cps0              ; 1.11, D-CMD111: 1A 11 09; 1.08 copied it, and cut a file longer than its buffer
+        ld a,(cpn)              ; short). (A:T1.TXT onto T1.TXT, drive bytes 1 and 0, is copied: 1.11's not measured)
+        dec a
+        ld hl,cpwild
+        or (hl)
+        jr nz,cpf3a
+cps0:   call cpname
+        ld hl,srcfcb
+        ld de,dstfcb
+        ld b,12
+cps1:   ld a,(de)
+        cp (hl)
+        jr nz,cpf3a
+        inc hl
+        inc de
+        djnz cps1
+        ld de,t_self
+        call prs
+        call crlf
+        ld hl,0
+        ld (cpcnt),hl
+        jp cpcount
+cpf3a:  ld hl,(cpfiles)
         inc hl
         ld (cpfiles),hl
         call cpfile
@@ -260,9 +285,10 @@ cpcount:
         ld de,t_copied
         jp prs
 
-cpinv:  ld hl,0                 ; a drive not there: the message, no line, "0 files copied"
+cpinv:  ld hl,0                 ; a drive not there: the message, CR LF (1.11; 1.08: none), "0 files copied"
         ld (cpcnt),hl
         call baddrv
+        call crlf
         jr cpcount
 
 ; cptmd: A = the target's mode
@@ -390,6 +416,16 @@ cpread1:
         call BDOS
         inc a
         ret z
+        ld hl,srcfcb+20         ; its date and time into the target's header: each target keeps its own (1.11)
+        ld de,(cphdr)
+        ld a,CP_DATE
+        add a,e
+        ld e,a
+        adc a,d
+        sub e
+        ld d,a
+        ld bc,4
+        ldir
         ld hl,srcfcb            ; records of one byte, from record 0
         call fcbrec
 cpr1:   ld de,(cpout)           ; as much as fits
@@ -499,10 +535,7 @@ cpw2:   ld (cpwe),de
         ex de,hl
         or a
         sbc hl,de
-        ld (cpwl),hl
-        ld a,h                  ; nothing to write: not made, not opened again (m2_copycalls: COPY BIG.DAT onto
-        or l                    ; itself reads nothing after its first buffer, and calls nothing more)
-        jp z,cpw8
+        ld (cpwl),hl            ; (nothing to write: made all the same, a file of 0 bytes, as 1.11 -- 1.08 made none)
         ld hl,(cpwh)
         ld de,CP_FLG
         add hl,de
@@ -528,23 +561,29 @@ cpw4:   ld hl,(cpwh)
         call BDOS
         ld hl,(cpwl)
         ld de,(cpwh)
-        ld c,F_WRBLK            ; (cpwl is not 0 here)
+        ld c,F_WRBLK            ; (0 records: the size set to 0)
         call BDOS
-        ld a,(cpkeep)           ; the date kept? at every close, not only the last (COPY BIG2.DAT onto itself, closed
-                                ; after its first buffer only, keeps BIG's: cmd_copy2)
-        or a
+        ld a,(cpkeep)           ; the date kept? binary, not a device, and one file for this target: one to one
+        or a                    ; (each its own, 1.11), or gathered from a single file
         jr nz,cpw5
+        ld a,(cpone)
+        or a
+        jr nz,cpw4a
         ld hl,(cpfiles)
         dec hl
         ld a,h
         or l
         jr nz,cpw5
-        ld hl,(cpwh)            ; the one source's date and time
+cpw4a:  ld hl,(cpwh)            ; its source's date and time, from its header
+        ld bc,CP_DATE
+        add hl,bc
+        push hl
+        ld hl,(cpwh)
         ld bc,20
         add hl,bc
         ex de,hl
-        ld hl,srcfcb+20
-        ld c,4
+        pop hl
+        ld bc,4
         ldir
 cpw5:   ld de,(cpwh)
         ld c,F_FCLOSE
@@ -628,3 +667,4 @@ isd9:   pop hl
 
 t_devs: db "CONPRNLSTAUXNUL", 0
 t_copied: db " copied$"
+t_self: db "File cannot be copied onto itself$"

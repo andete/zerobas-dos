@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # M3 (build-design.md 5): the reference answers on C-BIOS 0.34's disk machine (CB: zerobas's disk ROM, all open
-# source), recorded into tests/recorded_cb/<script>.json from Microsoft's MSXDOS.SYS 1.03 / COMMAND.COM 1.08 copied
+# source), recorded into tests/recorded_cb/<script>.json from Microsoft's MSXDOS.SYS 1.03 / COMMAND.COM 1.11 (DOSCMD; 1.08 until
+# 2026-12-19, D-CMD111) copied
 # onto the blank disk zerobas's FORMAT wrote there (session_probe --base cb, cb_base.sh). Recorded locally, where
 # Microsoft's files may run; CI replays our files against them (SUBJECT_CB=1 subject.sh).
 #   bash probes/dos/runs/recorded_cb.sh record [script ...]

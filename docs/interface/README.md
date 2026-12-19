@@ -7,7 +7,8 @@ SPDX-License-Identifier: BSD-2-Clause
 
 MSXDOS.SYS sits between four neighbours, and COMMAND.COM adds a fifth, the user. Each boundary has its own page.
 Every row is published (`[P]`, MSX2 Technical Handbook ch.3), measured black-box on the references (`[M]`, with the
-run cited), or open (`[A]`). The references are Microsoft's MSXDOS.SYS 1.03 and COMMAND.COM 1.08 on the National
+run cited), or open (`[A]`). The references are Microsoft's MSXDOS.SYS 1.03 and COMMAND.COM 1.11 (1.08 until 2026-12-19: rows measured
+then say which where it matters; D-CMD111) on the National
 CF-3300, the Philips VG-8020 + HBD-F1, the Philips NMS 8250 and (for the recorded answers) the NMS 8255; our
 own files also run on C-BIOS with zerobas's disk ROM. The method: [spec-plan.md](../spec-plan.md),
 [spec-method.md](../spec-method.md); the lab notes: [phase0-surface.md](../phase0-surface.md),

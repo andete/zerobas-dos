@@ -11,9 +11,10 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -21,34 +22,30 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A",
      "00",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -60,7 +57,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A"
@@ -72,13 +69,13 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*30",
@@ -87,7 +84,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -128,7 +124,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "FN0.COM",
@@ -145,11 +141,11 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FN0",
      "timeout": false
@@ -158,7 +154,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -172,7 +168,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -188,7 +184,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -204,7 +200,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -223,7 +219,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -242,7 +238,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -263,7 +259,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -284,7 +280,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -305,7 +301,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -317,14 +313,16 @@
       "  and strike any key when ready",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
-      "  A>."
+      "  A>"
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -337,7 +335,7 @@
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
       "  A>DIR COMMAND.COM",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "         1 file   717824 bytes free",
       "  A>"
      ],
@@ -346,7 +344,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
@@ -359,7 +359,7 @@
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
       "  A>DIR COMMAND.COM",
-      "  COMMAND  COM    6528",
+      "  COMMAND  COM    6656",
       "         1 file   717824 bytes free",
       "  A>"
      ],
@@ -368,17 +368,17 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}FN0{0D}{0A}{1B}y5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL COMMAND.COM{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DIR COMMAND.COM{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}FN0{0D}{0A}{1B}y5{0D}{0A}{1B}x5A>{BUFIN}",
+    "DEL COMMAND.COM{0D}{0A}A>{BUFIN}",
+    "DIR COMMAND.COM{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
     "CLO",
-    "BBER{0D}{0A}{1B}y5{0D}{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    "BBER{0D}{0A}{1B}y5{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
     "{0D}{0A}Insert DOS disk in defa",
     "ult drive{0D}{0A}and strike any key when ready{0D}{0A}",
     "",
     "",
-    "{0D}{0A}A>{BUFIN}",
-    "DIR COMMAND.COM{0D}{0A}{1B}x5{0D}COMMAND  COM    6528{0D}{0A}       1 file   717824 bytes free{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "DIR COMMAND.COM{0D}{0A}COMMAND  COM    6656{0D}{0A}       1 file   717824 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

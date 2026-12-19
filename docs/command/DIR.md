@@ -60,7 +60,7 @@ T1       TXT    T2       TXT
 | `DIR B:...` on a one-drive machine | "Insert diskette for drive B: / and strike a key when ready"; after a key the listing of the same disk; the next access to A: asks for A's disk the same way | `[M]` |
 | `DIR B:` on a two-drive machine (NMS 8255) | the listing of drive B's own disk, no prompt `[M [cmd_twodrive_20261213.out](../../evidence/cmd_twodrive_20261213.out)]` | `[M]` |
 | Ctrl-C during the listing | `^C`, back at the prompt | `[M]` |
-| a row exactly the line width (the CF-3300's 29-column rows with a date) | no empty row after it: the cursor wraps by itself, and a row is ended only when the cursor is not at the start of one (an empty row after each such file scrolls the screen twice as fast: DIR /P then shows half the files above its pause) | `[M [m2_dirp_20261215.out](../../evidence/m2_dirp_20261215.out)]` |
+| a row exactly the line width (the CF-3300's 29-column rows with a date) | no empty row after it: the cursor wraps by itself; COMMAND.COM 1.11 then moves it up again (`ESC A`) and ends the row with CR LF, back where it was (1.08 wrote nothing there; an empty row after each such file would scroll the screen twice as fast: DIR /P then shows half the files above its pause) | `[M [m2_dirp_20261215.out](../../evidence/m2_dirp_20261215.out), [cmd111_20261219.out](../../evidence/cmd111_20261219.out)]` |
 
 The files, their order (directory order), sizes and dates, the count and the free bytes were the same on all four
 machines ([cmd_dir.json](../../tests/recorded/cmd_dir.json)); the listing's columns and the date's form differ with the screen width and the machine, as below `[M]`.

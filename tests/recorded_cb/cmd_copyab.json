@@ -11,16 +11,16 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -36,7 +36,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -45,7 +44,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11"
     ],
@@ -65,7 +63,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -74,7 +71,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11"
     ],
@@ -109,7 +105,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -118,7 +113,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F"
@@ -126,9 +120,12 @@
     [],
     [],
     [
+     "16",
+     "1A",
+     "26",
+     "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -155,8 +152,8 @@
      "attr": 32,
      "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
      "time": 0
     },
     {
@@ -182,6 +179,14 @@
      "sha256": "2307e954eb8971c7560f206283f4feffe8dd6c67a7d908f0eafd7232d285c853",
      "size": 67201,
      "time": 0
+    },
+    {
+     "attr": 0,
+     "date": 0,
+     "name": "HUGE2.TXT",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "size": 0,
+     "time": 0
     }
    ],
    "disk0": [
@@ -191,7 +196,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "SMALL.TXT",
@@ -238,7 +243,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COP"
@@ -250,7 +255,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -264,7 +269,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -278,7 +283,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -292,7 +297,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -308,14 +313,14 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "         1 file copied",
-      "  A>COP"
+      "  A>COPY"
      ],
      "step": "K:COPY BIG.TXT B:\\r",
      "timeout": false
@@ -324,7 +329,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -342,7 +347,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -360,7 +365,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -378,7 +383,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -398,7 +403,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -418,7 +423,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -438,7 +443,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -460,7 +465,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -480,8 +485,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -503,8 +509,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -526,7 +533,8 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -548,6 +556,7 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -571,6 +580,7 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
@@ -1068,13 +1078,13 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}COP",
-    "Y SMALL.TXT B:{0D}{0A}{1B}x5{0D}{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}COP",
+    "Y SMALL.TXT B:{0D}{0A}{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
     "",
     "{0D}{0A}",
     "       1 file copied{0D}{0A}A>{BUFIN}",
-    "COP",
-    "Y BIG.TXT B:{0D}{0A}{1B}x5{0D}{0D}{0A}Insert diskette for drive A:{0D}{0A}and strike a key when ready",
+    "COPY",
+    " BIG.TXT B:{0D}{0A}{0D}{0A}Insert diskette for drive A:{0D}{0A}and strike a key when ready",
     "",
     "{0D}{0A}",
     "{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
@@ -1082,7 +1092,7 @@
     "{0D}{0A}",
     "       1 file copied{0D}{0A}A>{BUFIN}",
     "COPY",
-    " HUGE.TXT B:HUGEB.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}Insert diskette for drive A:{0D}{0A}and strike a key when ready",
+    " HUGE.TXT B:HUGEB.TXT{0D}{0A}{0D}{0A}Insert diskette for drive A:{0D}{0A}and strike a key when ready",
     "",
     "{0D}{0A}",
     "{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
@@ -1096,7 +1106,7 @@
     "{0D}{0A}",
     "       1 file copied{0D}{0A}A>{BUFIN}",
     "COPY",
-    " B:HUGEB.TXT A:HUGE2.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}Insert diskette for drive A:{0D}{0A}and strike a key when ready",
+    " B:HUGEB.TXT A:HUGE2.TXT{0D}{0A}{0D}{0A}Insert diskette for drive A:{0D}{0A}and strike a key when ready",
     "",
     "{0D}{0A}",
     "       1 file copied{0D}{0A}A>{BUFIN}",

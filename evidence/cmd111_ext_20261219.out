@@ -1,0 +1,23 @@
+Result: COMMAND.COM 1.11 (NMS 8250) refuses a command name typed with an extension -- SAME.COM, SAME.BAT,
+SAME.TXT, SAME.XYZ, A:SAME.COM, NOSUCH.COM -- with 'Bad command or file name' and no search (no 1Ah / 11h);
+'SAME.' (an empty extension) searches and runs SAME.COM. 1.08 searched NAME.??? for each (cmd_edit's 2.TXT).
+
+Script: probes/dos/runs/cmd111_ext.txt; Microsoft's MSXDOS.SYS 1.03 + COMMAND.COM 1.11 (DOSCMD), session_probe.py M2.
+Per step: the step, its calls into $0005, the console stream of its command line.
+
+ 0 T:SAME.COM     calls: 09 0F 0E:FF 02*2 06*3 19 02*2 0A 02 19 02*2 0A 02 09 02*2 19 02*2 0A
+   stream: A>{BUFIN}SAME.COM{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}
+ 1 T:SAME.BAT     calls: 02 09 02*2 19 02*2 0A
+   stream: SAME.BAT{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}
+ 2 T:SAME.TXT     calls: 02 09 02*2 19 02*2 0A
+   stream: SAME.TXT{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}
+ 3 T:SAME.XYZ     calls: 02 09 02*2 19 02*2 0A
+   stream: SAME.XYZ{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}
+ 4 T:SAME.        calls: 02 1A 11 0F 06*3 1A 27 1A 02 0E:FF 02*2 06*3 19 02*2 0A
+   stream: SAME.{0D}{0A}{1B}y5T{0D}{0A}{1B}x5A>{BUFIN}
+ 5 T:A:SAME.COM   calls: 02 09 02*2 19 02*2 0A
+   stream: A:SAME.COM{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}
+ 6 T:NOSUCH.COM   calls: 02 09 02*2 19 02*2 0A
+   stream: NOSUCH.COM{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}
+ 7 T:NOSUCH.COM   calls: 
+   stream: 

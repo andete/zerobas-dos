@@ -11,16 +11,15 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
      "02",
      "0E:01",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -33,7 +32,7 @@
     ],
     [],
     [
-     "09",
+     "06*3",
      "1A",
      "27"
     ],
@@ -42,6 +41,7 @@
      "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -51,7 +51,6 @@
     ],
     [
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -60,8 +59,6 @@
     [
      "02",
      "0E:00",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -81,8 +78,8 @@
      "attr": 32,
      "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
      "time": 0
     },
     {
@@ -109,7 +106,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "CLOBBER.COM",
@@ -126,7 +123,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>B:",
@@ -139,7 +136,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>B:",
@@ -154,7 +151,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>B:",
@@ -169,7 +166,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>B:",
@@ -185,7 +182,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>B:",
@@ -193,8 +190,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "  T",
-      "  B>OBER",
-      "  ."
+      "  B>OBER"
      ],
      "step": "K:x",
      "timeout": false
@@ -203,7 +199,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>B:",
@@ -213,7 +209,7 @@
       "  T",
       "  B>OBER",
       "  Bad command or file name",
-      "  B>."
+      "  B>"
      ],
      "step": "U:B>",
      "timeout": false
@@ -222,7 +218,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>B:",
@@ -233,7 +229,7 @@
       "  B>OBER",
       "  Bad command or file name",
       "  B>A:",
-      "  A>."
+      "  A>"
      ],
      "step": "T:A:",
      "timeout": false
@@ -242,7 +238,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>B:",
@@ -253,20 +249,20 @@
       "  B>OBER",
       "  Bad command or file name",
       "  B>A:",
-      "  A>."
+      "  A>"
      ],
      "step": "T:A:",
      "timeout": false
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}B:{0D}{0A}{0D}{0A}B>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}B:{0D}{0A}B>{BUFIN}",
     "A:TINY{0D}{0A}{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
     "{0D}{0A}",
-    "{1B}y5{0D}",
-    "T{0D}{0A}B>{BUFIN}OBER{0D}{0A}",
-    "Bad command or file name{0D}{0A}{0D}{0A}B>{BUFIN}",
-    "A:{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "{1B}y5",
+    "T{0D}{0A}{1B}x5B>{BUFIN}OBER{0D}{0A}",
+    "Bad command or file name{0D}{0A}B>{BUFIN}",
+    "A:{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

@@ -13,7 +13,7 @@ SPDX-License-Identifier: BSD-2-Clause
 ## 1. What binds the design
 
 - **The rulings** ([spec-plan.md](spec-plan.md)): input and effects exact, information exact in content, presentation
-  free; MSX-DOS 1.03 / COMMAND 1.08 reported by function 0Ch and the banners; MSX1 and MSX2; **the swap matrix** --
+  free; MSX-DOS 1.03 / COMMAND 1.11 reported by function 0Ch and the banners (1.08 until 2026-12-19, D-CMD111); MSX1 and MSX2; **the swap matrix** --
   our MSXDOS.SYS must run Microsoft's COMMAND.COM and our COMMAND.COM must run on Microsoft's MSXDOS.SYS; **`$0006` never
   lower than the reference's** (`$D606` on every machine measured), so our resident part fits in `$D606`-`$DC80`
   (`$067A` bytes); contract B: the de-facto disk-ROM entries Microsoft's MSXDOS.SYS itself calls.
@@ -243,7 +243,7 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
   **BASIC** hands over: `CALL $F368`, `JP $4022`; the file name is in the tail at `$0080` ([BASIC.md](command/BASIC.md)).
 - **Batch files** ([batch.md](command/batch.md)): the state in `$D619` and the block at `$D61B`-`$D658` (its layout is
   ours when both files are ours; with Microsoft's MSXDOS.SYS it only has to stay in that block).
-- **Cold start:** with `$D61A` = 0 -- our banner (version 1.08), then AUTOEXEC.BAT, or the date prompt unless `$F338`
+- **Cold start:** with `$D61A` = 0 -- our banner (version 1.11), then AUTOEXEC.BAT, or the date prompt unless `$F338`
   (the clock flag) is set; then `$D61A` non-zero.
 - **Messages:** our own wording, mapped onto the catalogue's classes in a table the comparator reads
   ([messages.md](command/messages.md)).

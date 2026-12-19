@@ -30,11 +30,13 @@ A>TYPE <file>
 | `TYPE A:T2.TXT` | a drive prefix | `[M]` |
 | `TYPE T1` | no default extension: `File not found` | `[M]` |
 | a drive that is not there (`TYPE C:X`) | `Invalid drive specification` | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
-| `TYPE NUL` | shows nothing | `[M [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
+| `TYPE NUL` | shows nothing (an empty row before the next prompt: below) | `[M [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
 | Ctrl-C while the file is opened | `^C`, back at the prompt ([phase0-surface.md](../phase0-surface.md) sessions) | `[M]` |
 | Ctrl-C while a long file is shown | the output stops at once (a 400-line file: after its first few lines), `^C`, back at the prompt | `[M [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
 
-The text shown is the file's own content: it is checked exactly against Microsoft's, not as presentation.
+The text shown is the file's own content: it is checked exactly against Microsoft's, not as presentation. After it
+COMMAND.COM 1.11 always ends the row (CR LF), even when the file ended with one or showed nothing: a file whose last
+line ends with CR LF leaves an empty row before the next prompt ([shell.md](../interface/shell.md) item 4).
 
 **Control characters** `[M [cmd_open_misc_20261203.out](../../evidence/cmd_open_misc_20261203.out)]`. A tab moves
 to the next multiple of 8 (`A<tab>B` shows `A       B`; `12345678<tab>9` puts 9 at column 17); BEL and DEL show

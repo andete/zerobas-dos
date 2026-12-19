@@ -57,11 +57,14 @@ DROMON   equ 0F368h     ; the disk ROM's RAM routine: the disk ROM into page 1  
 DRBASIC  equ 4022h      ; the disk ROM's entry to Disk BASIC (BASIC)                         [rom-surface.md]
 DRFMT    equ 4025h      ; the disk ROM's FORMAT dialogue, returns                            [rom-surface.md]
 CALSLT   equ 001Ch      ; call IX in slot IYH (MSXDOS.SYS's page 0)
+RDSLT    equ 000Ch      ; read the byte at HL in slot A (MSXDOS.SYS's page 0); interrupts off after
 INITXT   equ 006Ch      ; SCREEN 0, the width LINL40, the screen cleared
 INIT32   equ 006Fh      ; SCREEN 1, the width LINL32, the screen cleared
 
 ; ---- BDOS functions (MSX2 Technical Handbook ch.3 4) ----
 F_CONIN  equ 01h
+F_INNOE  equ 08h      ; console input, no echo
+F_DIRIO  equ 06h      ; direct console I/O: E = a character to write (FFh: read)
 F_CONOUT equ 02h
 F_STROUT equ 09h
 F_BUFIN  equ 0Ah

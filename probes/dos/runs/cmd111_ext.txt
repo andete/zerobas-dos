@@ -1,0 +1,13 @@
+# D-CMD111: a command name typed with an extension under COMMAND.COM 1.11 -- cmd_edit's "2.TXT" gets "Bad command or
+# file name" with no search (1.08: SFIRST of 2.???). Does SAME.COM / SAME.BAT still run, and what does SAME.TXT do?
+# (the calls show whether a search is made)
+F:SAME.COM=1E540E02CD0500C9
+F:SAME.BAT="REM SAME.BAT RAN\r\n"
+F:SAME.TXT="X\r\n"
+T:SAME.COM
+T:SAME.BAT
+T:SAME.TXT
+T:SAME.XYZ
+T:SAME.
+T:A:SAME.COM
+T:NOSUCH.COM

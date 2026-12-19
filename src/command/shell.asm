@@ -12,17 +12,22 @@
         org CBASE
 
 c_warm:                         ; (MSXDOS.SYS enters the registered start by a jump, SP = $DC00)
-warm:   ld sp,STKTOP
-
-; ---- the prompt (shell.md "Around a command line") ----------------------------------------------------------
-; SELDSK with E = FFh, CR LF always (so a command that printed nothing leaves an empty row; no message ends with
-; CR LF of its own but "Bad command or file name"), CURDRV, the drive and '>'. After an empty line: from prompt2,
-; no SELDSK and no CR LF (the calls of cmd_delren / cmd_dir: 0A 02 19 02*2 0A).
-prompt: ld e,0FFh
+warm:   ld sp,STKTOP            ; ---- (re)entered: as COMMAND.COM 1.11 (D-CMD111, cmd111_20261219.out), SELDSK
+        ld e,0FFh               ; with E = FFh, CR LF, the cursor off (ESC x5 by 06h), then the prompt
         ld c,F_SELDSK
         call BDOS
         ld (ndrv),a             ; the drives there are: a named drive is checked against it, no call
         call crlf
+        ld a,'x'
+        call curesc
+        jr prompt2
+
+; ---- the prompt (shell.md "Around a command line") ----------------------------------------------------------
+; CR LF if the command printed anything (TYPE always), CURDRV, the drive and '>'. After an empty line: from prompt2.
+; 1.08 called SELDSK FFh and wrote CR LF before every prompt; 1.11 does so at warm only (D-CMD111).
+prompt: ld a,(outf)              ; CR LF if the command printed (1.11; 1.08 always, leaving an empty row after a
+        or a                    ; command that printed nothing)
+        call nz,crlf
 prompt2:
         ld sp,STKTOP
         ld c,F_CURDRV
@@ -43,8 +48,13 @@ getline:
         or a
         jp nz,bline
         call bufin
-        ld a,10
-        jp pch
+        ; fall into lfend
+; lfend: LF after BUFIN's CR (or a batch line's): the line is ended, nothing printed since (outf 0)
+lfend:  ld a,10
+        call pch
+        xor a
+        ld (outf),a
+        ret
 bufin:  ld a,127                 ; a command line: 127 characters
 bufinn: ld hl,linebuf           ; A characters at most
         ld (hl),a
@@ -104,9 +114,8 @@ int4:   inc hl                  ; the address after the 0
         inc hl
         ld d,(hl)
         pop hl
-        push de
-        ld de,t_curoff          ; an internal command: the cursor off while it runs (ESC x5, CR)
-        jp prs                  ; and on into it
+        push de                 ; into it (1.08 wrote ESC x5, CR first; 1.11 nothing)
+        ret
 
 ; the internal commands: name, 0, routine (the names: docs/command/README.md, MSX2 TH ch.3; one module each)
 cmdtab: db "DIR",0
@@ -173,6 +182,9 @@ extern: ld hl,(cmdpos)          ; the name (and its drive) into an FCB of ours, 
         ld a,(cmdfcb+1)
         cp ' '
         jp z,badcmd
+        ld a,(cmdfcb+9)         ; a typed extension, .COM and .BAT too: Bad command, no search (1.11; "SAME." runs:
+        cp ' '                  ; cmd111_ext_20261219.out. 1.08 searched NAME.??? whatever was typed)
+        jp nz,badcmd
         ld hl,3F3Fh             ; as Microsoft's calls it (shell.md, m2_slice4): SETDTA, SFIRST of NAME.??? -- the
         ld (cmdfcb+9),hl        ; first entry in the directory that is a .COM or a .BAT wins, others are passed
         ld hl,003Fh             ; with SNEXT (none: Bad command) -- FOPEN, the cursor on (ESC y5, CR); a .COM:
@@ -205,12 +217,11 @@ ext2:   ld hl,TPA+1             ; the entry found
         jr z,badcmd
         ld a,(cmdfcb+9)
         cp 'B'
-        push af
-        call z,batini           ; a batch file: from its first line on, at the prompt
-        ld de,t_curon
-        call prs
-        pop af
-        jp z,prompt
+        jr nz,ext3
+        call batini             ; a batch file: from its first line on, at the prompt (no CR LF before it, 1.11)
+        jp prompt2
+ext3:   ld a,'y'                ; a .COM: the cursor on, ESC y5 by 06h (1.08: by 09h, with a CR)
+        call curesc
         ld de,TPA
         ld c,F_SETDTA
         call BDOS
@@ -231,6 +242,18 @@ ext2:   ld hl,TPA+1             ; the entry found
         xor a                   ; corpus programs test (m4_entry_20261217.out); BC, IX are the SETDTA's, as theirs
         ei
         jp TPA
+
+; curesc: ESC, A ('x' off, 'y' on), '5' -- the cursor -- each by DIRIO (06h), as 1.11 writes them
+curesc: call esc2
+        ld e,'5'
+        jr dirio
+esc2:   push af                 ; ESC and A, by DIRIO
+        ld e,27
+        call dirio
+        pop af
+        ld e,a
+dirio:  ld c,F_DIRIO
+        jp BDOS
 
 badcmd: ld de,t_badcmd
         jp prs
@@ -296,6 +319,8 @@ bln2:   call bstore
         jr nz,bln1
         dec hl                  ; the line ends with its CR
         ld (hl),13
+        xor a                   ; (its LF echoed: nothing printed since)
+        ld (outf),a
         ret
 
 ; bread: the batch file's next byte in A (HL kept); at its end CR, then LF, and the batch flag cleared
@@ -369,11 +394,10 @@ bst1:   pop de
         include "cmdutil.asm"
 
 ; ---- texts ('$' ends each: STROUT) --------------------------------------------------------------------------------
-t_badcmd: db "Bad command or file name", 13, 10, "$"
+t_badcmd: db "Bad command or file name$"
 t_nofile: db "File not found$"
 t_baddrv: db "Invalid drive specification$"
-t_curoff: db 27, "x5", 13, "$"
-t_curon:  db 27, "y5", 13, "$"
+
 t_com:  db "COM"
 t_bat:  db "BAT"
 
@@ -438,7 +462,7 @@ varend  equ tailpos+2
 ndrv    equ BBYTE+1             ; the number of drives, from the prompt's SELDSK FFh
 num32   equ ndrv+1              ; a 32-bit number to print
 numbuf  equ num32+4             ; its digits (10 at most)
-dtflag  equ numbuf+10           ; DATE: the last line stopped parsing past a digit (m2_datequirk)
-        if dtflag+1 > BFCB
+outf    equ numbuf+10           ; non-zero: printed since the line was read -- the prompt's CR LF (pch, prs; lfend)
+        if outf+1 > BFCB
         .error "the variables in COMMAND.COM's block reach the batch FCB"
         endif               ; (the build checks that it stays 128 bytes below STKTOP: Makefile)

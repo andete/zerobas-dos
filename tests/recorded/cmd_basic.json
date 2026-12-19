@@ -11,14 +11,14 @@
      "02*12",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
-     "02",
-     "09"
+     "02"
     ],
     [],
     [],
@@ -26,53 +26,53 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
-     "02",
-     "09"
-    ],
-    [
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09"
+     "02"
     ],
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
-     "02",
-     "09",
+     "02"
+    ],
+    [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
+     "0E:FF",
+     "02*2",
+     "06*3",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "1A",
      "11",
      "02*30",
@@ -81,7 +81,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -132,11 +131,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -458,7 +457,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "MSXDOS.SYS",
@@ -833,18 +832,18 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}BASIC{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 84-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}BASIC{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
     "",
     "",
     "",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "BASIC NOFILE.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC HI{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC A:HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  373760 bytes free{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC HI.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC NOFILE.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC HI{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC A:HI.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  373760 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -858,14 +857,14 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
-     "02",
-     "09"
+     "02"
     ],
     [],
     [],
@@ -873,53 +872,53 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
-     "02",
-     "09"
-    ],
-    [
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09"
+     "02"
     ],
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
-     "02",
-     "09",
+     "02"
+    ],
+    [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
+     "0E:FF",
+     "02*2",
+     "06*3",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "1A",
      "11",
      "02*30",
@@ -928,7 +927,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -979,11 +977,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -1305,7 +1303,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "MSXDOS.SYS",
@@ -1678,18 +1676,18 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}BASIC{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun  1-01-1984{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}BASIC{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
     "",
     "",
     "",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "BASIC NOFILE.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC HI{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC A:HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   373760 bytes free{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC HI.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC NOFILE.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC HI{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC A:HI.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}T1       TXT       8{0D}{0A}       1 file   373760 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -1700,6 +1698,7 @@
      "0F",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -1707,8 +1706,7 @@
      "19",
      "02*2",
      "0A",
-     "02",
-     "09"
+     "02"
     ],
     [],
     [],
@@ -1716,53 +1714,53 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
-     "02",
-     "09"
-    ],
-    [
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09"
+     "02"
     ],
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
-     "02",
-     "09",
+     "02"
+    ],
+    [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
+     "0E:FF",
+     "02*2",
+     "06*3",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "1A",
      "11",
      "02*30",
@@ -1771,7 +1769,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -1822,11 +1819,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -2148,7 +2145,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "MSXDOS.SYS",
@@ -2510,18 +2507,18 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}BASIC{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}{0D}{0A}A>{BUFIN}BASIC{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
     "",
     "",
     "",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "BASIC NOFILE.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC HI{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC A:HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   373760 bytes free{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC HI.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC NOFILE.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC HI{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC A:HI.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}T1       TXT       8{0D}{0A}       1 file   373760 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   },
@@ -2532,6 +2529,7 @@
      "0F",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -2539,8 +2537,7 @@
      "19",
      "02*2",
      "0A",
-     "02",
-     "09"
+     "02"
     ],
     [],
     [],
@@ -2548,53 +2545,53 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
-     "02",
-     "09"
-    ],
-    [
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09"
+     "02"
     ],
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
-     "02",
-     "09",
+     "02"
+    ],
+    [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
+     "0E:FF",
+     "02*2",
+     "06*3",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "1A",
      "11",
      "02*30",
@@ -2603,7 +2600,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -2654,11 +2650,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -2980,7 +2976,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "MSXDOS.SYS",
@@ -3343,18 +3339,18 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}BASIC{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}{0D}{0A}A>{BUFIN}BASIC{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
     "",
     "",
     "",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "BASIC NOFILE.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC HI{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
-    "{0D}{0A}A>{BUFIN}",
-    "BASIC A:HI.BAS{0D}{0A}{1B}x5{0D}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file   373760 bytes free{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC HI.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC NOFILE.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC HI{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}",
+    "{0D}{0A}{1B}x5A>{BUFIN}",
+    "BASIC A:HI.BAS{0D}{0A}{0D}{0A}Disk BASIC version 1.0{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}T1       TXT       8{0D}{0A}       1 file   373760 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

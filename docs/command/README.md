@@ -6,7 +6,8 @@ SPDX-License-Identifier: BSD-2-Clause
 # COMMAND.COM — the commands
 
 What each of COMMAND.COM's built-in commands does, one page each. The pages describe **MSX-DOS 1.03 with
-COMMAND.COM 1.08** as measured on Microsoft's files. zerobas-dos's COMMAND.COM matches them; where it differs, the
+COMMAND.COM 1.11** (Tim Paterson's fixed build) as measured on Microsoft's files; they were first measured on 1.08,
+and since 2026-12-19 every recorded answer is 1.11's (D-CMD111). Where 1.11 differs from 1.08, the page says so. zerobas-dos's COMMAND.COM matches them; where it differs, the
 page says so in a line starting "zerobas-dos:", and the [README](../../README.md#status) lists the known
 differences. Its messages use Microsoft's wording, except the copyright line under the start-up banner, which is
 our own.

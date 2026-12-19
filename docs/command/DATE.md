@@ -74,13 +74,11 @@ the year comes last (format 1), a line that ends after the second field -- or go
 (`3-3x`, and `3-123`: the day takes two digits) -- keeps the current year. When the year comes first (format 0), such
 a line (`85-3`) is `Invalid date`.
 
-**A refused line can spoil the next answer.** After some refused lines (below, and in Implementation notes),
-the answer to the "Enter new date:" that follows gets another "Invalid date" and the question again, whatever it
-is: an Enter does not keep the date, and a valid date **is set** but still called invalid (`12345`, then `85-3-3`:
-"Invalid date", and the next `DATE` shows 85-03-03 `[M [date_answer_20261217.out](../../evidence/date_answer_20261217.out)]`).
-The answer after that behaves normally. On format 1: a line that stops after the first field with no separator
-(`3`, `3x`, `2001-3-3`), or that has no digit for the year (`3-3-`, `3-3-x`). On format 0: a line that stops after the
-first field (`85`, `85x`, `12345`) `[M]`. The same as the command's argument and as an answer.
+**A refused line no longer spoils the next answer** (COMMAND.COM 1.11, D-CMD111): after any "Invalid date", Enter
+keeps the date and ends DATE, and a valid answer is set and ends it. Under 1.08 some refused lines left a state
+behind, and the answer after them got another "Invalid date" whatever it was -- an Enter did not keep the date, a
+valid date was set but still called invalid (`12345`, then `85-3-3`) `[M [date_answer_20261217.out](../../evidence/date_answer_20261217.out),
+[cmd111_20261219.out](../../evidence/cmd111_20261219.out)]`; Implementation notes keep what 1.08 did.
 
 ## Implementation notes
 
@@ -96,14 +94,17 @@ digits at most, the year four (so `3-3-2001` on the CF-3300 is day 20, and on fo
 month's third digit) -- and leaves the rest of the line unread. A year below 100 becomes 1980-2079. Then SDATE
 (2Bh: HL the year, D the month, E the day) **judges the values**: `85-2-30`, `13-13-13` and the other machine's order
 reach the BDOS and are refused there; a line that does not parse (`2001-3-3` on format 1) never calls it. Either way:
-CR LF `Invalid date`, CR LF `Enter new date: `, BUFIN; an empty answer keeps the date. The same loop is the cold
+`Invalid date` (on the row after the line: BUFIN's CR, then LF), CR LF `Enter new date: `, BUFIN, LF; an empty
+answer keeps the date. (1.08: CR LF after BUFIN, and CR LF before `Invalid date`.) The same loop is the cold
 start's date prompt.
 
 ### A missing year, and what a line that stops leaves behind `[M [m2_datequirk_20261216.out](../../evidence/m2_datequirk_20261216.out), cmd_open_date]`
 
 A missing year (format 1) is taken from GDATE: GDATE, then SDATE with the current year.
 
-Two places where a line can stop parsing **leave a state behind**, and the next empty answer is then not "kept":
+**COMMAND.COM 1.08 only** (1.11 leaves no state: an empty answer after any of these keeps the date and ends DATE;
+cmd_open_date's answers, D-CMD111). Two places where a line can stop parsing left a state behind, and the next empty
+answer was then not "kept":
 
 | the line stops | year last (format 1) | year first (format 0) |
 | --- | --- | --- |
@@ -115,7 +116,7 @@ Two places where a line can stop parsing **leave a state behind**, and the next 
 Either way "Invalid date" and the question again follow, and the Enter after that keeps the date. The same as
 the command's argument and as an answer.
 
-The state is used by the next answer whatever it is `[M [date_answer_20261217.out](../../evidence/date_answer_20261217.out)]`.
+Under 1.08 the state was used by the next answer whatever it was `[M [date_answer_20261217.out](../../evidence/date_answer_20261217.out)]`.
 A valid answer is parsed and set first (SDATE, taken), and then the calls of the table's empty answer follow: on
 format 1 after `3`, GDATE and a refused SDATE; after `3-3-`, a refused SDATE; on format 0 after `12345`, no call.
 Then "Invalid date" and the question again.
@@ -143,6 +144,7 @@ HL = `D454` where Microsoft's has `F459`; refused the same way (m2_datequirk, it
 ---
 
 Measured on: National CF-3300 (no clock, date format 0), Philips VG-8020 + HBD-F1 (no clock, date format 1), Philips
-NMS 8250 (clock, date format 1), with Microsoft's MSX-DOS 1.03 / COMMAND.COM 1.08
+NMS 8250 (clock, date format 1), with Microsoft's MSX-DOS 1.03 / COMMAND.COM 1.08, and since 2026-12-19 COMMAND.COM
+1.11 (the recorded answers again, D-CMD111; [cmd111_20261219.out](../../evidence/cmd111_20261219.out))
 ([cmd_misc_20261203.out](../../evidence/cmd_misc_20261203.out), script [cmd_misc.txt](../../probes/dos/runs/cmd_misc.txt);
 the machines compared step by step: [compare_20261203.out](../../evidence/compare_20261203.out)).

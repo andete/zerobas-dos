@@ -30,8 +30,9 @@ here since: the reference machines, the recorded answers and the comparator are 
 
 ## Oracle disks
 
-- Microsoft's `MSXDOS.SYS` (2432 B, 1.03) and `COMMAND.COM` (6528 B, 1.08) come from a private disk image outside
-  this repo. **Copy the image before attaching it; never attach the original.**
+- Microsoft's `MSXDOS.SYS` (2432 B, 1.03) comes from a private disk image outside this repo (`DOSDISK`), and
+  `COMMAND.COM` 1.11 (6656 B, the fixed build; 1.08 until 2026-12-19, D-CMD111) from another (`DOSCMD`:
+  session_probe.py copies it onto the session's disk in place of the first image's 1.08; `ZB_CMD108=1` keeps 1.08). **Copy the image before attaching it; never attach the original.**
 - Never commit the image, either file, or any byte of them. `.gitignore` refuses `*.dsk`.
 - The probes take the copy only inline, `DOSDISK=/path/to/copy.dsk bash probes/dos/runs/recorded.sh verify ...`;
   the path is never written into the repo.
@@ -70,7 +71,7 @@ which we can then compare with our code is a clean approach. We just have to mak
 have lasting value"):
 
 - **Recorded reference answers.** A session script (`probes/dos/runs/*.txt`) run on a reference machine with
-  Microsoft's MSXDOS.SYS 1.03 / COMMAND.COM 1.08 gives an answer: every step's whole screen and the disk afterwards
+  Microsoft's MSXDOS.SYS 1.03 / COMMAND.COM 1.11 (1.08 until 2026-12-19) gives an answer: every step's whole screen and the disk afterwards
   (names, sizes, dates, attributes, hashes -- never a byte of Microsoft's files). It is recorded once into
   `tests/recorded/<script>.json` (`session_probe.py --record`), keyed by the script's own lines, and re-recorded only
   on purpose, when the script changes. `--verify` runs live and reports AGREE or the first difference.

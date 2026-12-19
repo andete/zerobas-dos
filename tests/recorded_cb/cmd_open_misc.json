@@ -11,19 +11,32 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
      "02",
-     "09",
      "2D",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
+     "2C",
+     "02*12",
+     "09",
      "0A"
     ],
     [
@@ -36,15 +49,10 @@
     [
      "02",
      "09*2",
-     "2C",
-     "02*12",
-     "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -52,13 +60,14 @@
     [],
     [
      "02",
-     "09*3",
+     "09",
+     "2C",
+     "02*12",
+     "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -67,15 +76,10 @@
     [
      "02",
      "09*2",
-     "2C",
-     "02*12",
-     "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -83,13 +87,14 @@
     [],
     [
      "02",
-     "09*3",
+     "09",
+     "2C",
+     "02*12",
+     "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -98,15 +103,25 @@
     [
      "02",
      "09*2",
+     "0A"
+    ],
+    [
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "09",
      "2C",
      "02*12",
      "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -114,41 +129,7 @@
     [],
     [
      "02",
-     "09*3",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
-     "2C",
-     "02*12",
-     "09",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09",
      "2D",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -162,16 +143,14 @@
     [],
     [
      "02",
-     "09*2",
+     "09",
      "2C",
      "02*12",
      "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -179,15 +158,12 @@
     [],
     [
      "02",
-     "09",
      "2D",
      "09*2",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -195,16 +171,14 @@
     [],
     [
      "02",
-     "09*2",
+     "09",
      "2C",
      "02*12",
      "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -212,15 +186,12 @@
     [],
     [
      "02",
-     "09",
      "2D",
      "09*2",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -228,16 +199,14 @@
     [],
     [
      "02",
-     "09*2",
+     "09",
      "2C",
      "02*12",
      "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -245,10 +214,7 @@
     [],
     [
      "02",
-     "09",
      "2D",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -262,16 +228,14 @@
     [],
     [
      "02",
-     "09*2",
+     "09",
      "2C",
      "02*12",
      "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -279,9 +243,6 @@
     [],
     [
      "02",
-     "09",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -295,49 +256,16 @@
     [],
     [
      "02",
-     "09",
-     "1A",
-     "11",
-     "02*28",
-     "09",
-     "02*2",
-     "1B",
-     "02*8",
-     "09",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "09",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09",
      "1A",
      "11",
      "02*20",
+     "06*2",
+     "02*10",
      "09",
      "02*2",
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -345,9 +273,6 @@
     ],
     [
      "02",
-     "09*2",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -361,16 +286,16 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
-     "02*20",
+     "02*12",
+     "06*2",
+     "02*10",
      "09",
      "02*2",
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -378,8 +303,7 @@
     ],
     [
      "02",
-     "09*2",
-     "0E:FF",
+     "09",
      "02*2",
      "19",
      "02*2",
@@ -394,16 +318,16 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
-     "02*20",
+     "02*12",
+     "06*2",
+     "02*10",
      "09",
      "02*2",
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -412,7 +336,6 @@
     [
      "02",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -427,7 +350,36 @@
     [],
     [
      "02",
+     "1A",
+     "11",
+     "02*12",
+     "06*2",
+     "02*10",
      "09",
+     "02*2",
+     "1B",
+     "02*8",
+     "09",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
      "1A",
      "11",
      "02*30",
@@ -436,7 +388,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -444,13 +395,10 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*23",
-     "0E:FF",
-     "02*2",
+     "02*25",
      "19",
      "02*2",
      "0A"
@@ -470,8 +418,8 @@
      "attr": 32,
      "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
      "time": 0
     },
     {
@@ -498,7 +446,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "T1.TXT",
@@ -515,7 +463,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -528,7 +476,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -542,7 +490,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -556,7 +504,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -572,7 +520,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -589,7 +537,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -606,7 +554,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -625,7 +573,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -645,7 +593,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -665,7 +613,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -685,8 +633,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -707,8 +656,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -729,6 +679,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
@@ -751,6 +704,10 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
       "  A>",
@@ -773,6 +730,10 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>TIME 7:30",
       "  A>",
@@ -795,6 +756,11 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
       "  A>TIME 7:30",
       "  A>",
       "  A>TIME",
@@ -818,6 +784,11 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TIME 7:30",
       "  A>",
       "  A>TIME",
       "  Current time is 12:00:00.00a",
@@ -841,6 +812,11 @@
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TIME 7:30",
       "  A>",
       "  A>TIME",
       "  Current time is 12:00:00.00a",
@@ -864,6 +840,13 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TIME 7:30",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
       "  Enter new time:",
       "  A>TIME 23:59:59.99",
       "  Invalid time",
@@ -886,6 +869,13 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TIME 7:30",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
       "  A>TIME 23:59:59.99",
       "  Invalid time",
       "  Enter new time:",
@@ -908,6 +898,13 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>TIME 7:30",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
       "  A>TIME 23:59:59.99",
       "  Invalid time",
       "  Enter new time:",
@@ -930,6 +927,12 @@
     },
     {
      "screen": [
+      "  A>TIME 7:30",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 23:59:59.99",
       "  Invalid time",
       "  Enter new time:",
       "  A>TIME",
@@ -953,6 +956,14 @@
     },
     {
      "screen": [
+      "  A>TIME 7:30",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 23:59:59.99",
+      "  Invalid time",
+      "  Enter new time:",
       "  A>TIME",
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
@@ -975,6 +986,14 @@
     },
     {
      "screen": [
+      "  A>TIME 7:30",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 23:59:59.99",
+      "  Invalid time",
+      "  Enter new time:",
       "  A>TIME",
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
@@ -997,6 +1016,14 @@
     },
     {
      "screen": [
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 23:59:59.99",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
       "  A>TIME 7:30:15.5",
@@ -1019,6 +1046,14 @@
     },
     {
      "screen": [
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 23:59:59.99",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
       "  Enter new time:",
       "  A>TIME 7:30:15.5",
       "  Invalid time",
@@ -1041,6 +1076,14 @@
     },
     {
      "screen": [
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 23:59:59.99",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
       "  Enter new time:",
       "  A>TIME 7:30:15.5",
       "  Invalid time",
@@ -1063,6 +1106,13 @@
     },
     {
      "screen": [
+      "  Enter new time:",
+      "  A>TIME 23:59:59.99",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
       "  A>TIME 7:30:15.5",
       "  Invalid time",
       "  Enter new time:",
@@ -1086,6 +1136,13 @@
     },
     {
      "screen": [
+      "  A>TIME 23:59:59.99",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7:30:15.5",
       "  Invalid time",
       "  Enter new time:",
       "  A>TIME",
@@ -1109,6 +1166,13 @@
     },
     {
      "screen": [
+      "  A>TIME 23:59:59.99",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7:30:15.5",
       "  Invalid time",
       "  Enter new time:",
       "  A>TIME",
@@ -1132,6 +1196,13 @@
     },
     {
      "screen": [
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7:30:15.5",
+      "  Invalid time",
+      "  Enter new time:",
       "  A>TIME",
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
@@ -1155,6 +1226,14 @@
     },
     {
      "screen": [
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7:30:15.5",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
       "  Enter new time:",
       "  A>TIME 7.30",
       "  Invalid time",
@@ -1177,6 +1256,14 @@
     },
     {
      "screen": [
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7:30:15.5",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
       "  Enter new time:",
       "  A>TIME 7.30",
       "  Invalid time",
@@ -1199,6 +1286,13 @@
     },
     {
      "screen": [
+      "  Enter new time:",
+      "  A>TIME 7:30:15.5",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
       "  A>TIME 7.30",
       "  Invalid time",
       "  Enter new time:",
@@ -1222,6 +1316,13 @@
     },
     {
      "screen": [
+      "  A>TIME 7:30:15.5",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7.30",
       "  Invalid time",
       "  Enter new time:",
       "  A>TIME",
@@ -1245,6 +1346,13 @@
     },
     {
      "screen": [
+      "  A>TIME 7:30:15.5",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7.30",
       "  Invalid time",
       "  Enter new time:",
       "  A>TIME",
@@ -1268,6 +1376,13 @@
     },
     {
      "screen": [
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7.30",
+      "  Invalid time",
+      "  Enter new time:",
       "  A>TIME",
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
@@ -1291,6 +1406,14 @@
     },
     {
      "screen": [
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7.30",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
       "  Enter new time:",
       "  A>TIME 13",
       "  A>",
@@ -1313,6 +1436,14 @@
     },
     {
      "screen": [
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7.30",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
       "  Enter new time:",
       "  A>TIME 13",
       "  A>",
@@ -1335,6 +1466,13 @@
     },
     {
      "screen": [
+      "  Enter new time:",
+      "  A>TIME 7.30",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
       "  A>TIME 13",
       "  A>",
       "  A>TIME",
@@ -1358,6 +1496,13 @@
     },
     {
      "screen": [
+      "  A>TIME 7.30",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 13",
       "  A>",
       "  A>TIME",
       "  Current time is 12:00:00.00a",
@@ -1381,6 +1526,13 @@
     },
     {
      "screen": [
+      "  A>TIME 7.30",
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 13",
       "  A>",
       "  A>TIME",
       "  Current time is 12:00:00.00a",
@@ -1404,6 +1556,14 @@
     },
     {
      "screen": [
+      "  Invalid time",
+      "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 13",
+      "  A>",
+      "  A>TIME",
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
       "  A>TIME 7:60",
@@ -1427,6 +1587,14 @@
     {
      "screen": [
       "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 13",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
       "  A>TIME 7:60",
       "  Invalid time",
       "  Enter new time:",
@@ -1449,6 +1617,14 @@
     {
      "screen": [
       "  Enter new time:",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 13",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
       "  A>TIME 7:60",
       "  Invalid time",
       "  Enter new time:",
@@ -1470,6 +1646,13 @@
     },
     {
      "screen": [
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 13",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
       "  A>TIME 7:60",
       "  Invalid time",
       "  Enter new time:",
@@ -1493,6 +1676,13 @@
     },
     {
      "screen": [
+      "  Enter new time:",
+      "  A>TIME 13",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7:60",
       "  Invalid time",
       "  Enter new time:",
       "  A>TIME",
@@ -1516,6 +1706,13 @@
     },
     {
      "screen": [
+      "  Enter new time:",
+      "  A>TIME 13",
+      "  A>",
+      "  A>TIME",
+      "  Current time is 12:00:00.00a",
+      "  Enter new time:",
+      "  A>TIME 7:60",
       "  Invalid time",
       "  Enter new time:",
       "  A>TIME",
@@ -1891,75 +2088,75 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}TIME 7:30{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}TIME 7:30{0D}{0A}A>{BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME 23:59:59.99{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME 7:30:15.5{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME 7.30{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME 13{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "TIME{0D}{0A}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME 7:60{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME 24{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "TIME 12:00a{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "TIME 23:59:59.99{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "TIME{0D}{0A}{1B}x5{0D}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "MODE 20{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "TIME{0D}{0A}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
-    "MODE 1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "TIME 7:30:15.5{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
-    "MODE 0{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "TIME{0D}{0A}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
-    "MODE 41{0D}{0A}{1B}x5{0D}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "TIME 7.30{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
-    "MODE 32{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "TIME{0D}{0A}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T1.TXT{0D}{0A}{1B}x5{0D}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
-    "TYPE TAB.TXT{0D}{0A}{1B}x5{0D}A       B{07}C{01}D{7F}E{0D}{0A}12345678        9{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TIME 13{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "TIME{0D}{0A}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "TIME 7:60{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "TIME{0D}{0A}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "TIME 24{0D}{0A}Invalid time{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "TIME{0D}{0A}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "TIME 12:00a{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "TIME{0D}{0A}Current time is 12:00:00.00a{0D}{0A}Enter new time: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "MODE 20{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR T1.TXT{0D}{0A}T1       TXT       8{1B}A{0D}{0A}       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 1{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR T1.TXT{0D}{0A}T1       TXT{1B}A{0D}{0A}       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 0{0D}{0A}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR T1.TXT{0D}{0A}T1       TXT{1B}A{0D}{0A}       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 41{0D}{0A}Invalid parameter{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR T1.TXT{0D}{0A}T1       TXT{1B}A{0D}{0A}       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
+    "MODE 32{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DIR T1.TXT{0D}{0A}T1       TXT       8{0D}{0A}       1 file{0D}{0A}  717824 bytes free{0D}{0A}A>{BUFIN}",
+    "TYPE TAB.TXT{0D}{0A}A       B{07}C{01}D{7F}E{0D}{0A}12345678        9{0D}{0A}{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

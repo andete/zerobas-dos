@@ -26,9 +26,11 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 --subject DIR puts the MSXDOS.SYS and / or COMMAND.COM found in DIR (ours, e.g. build/) on the disk copy in place of
               Microsoft's (deleted, then added as new files); the one not in DIR stays Microsoft's (the swap matrix)
               ZB_KEEPDATE=1: ours get the replaced entries' time and date (DIR rows as long as the reference's)
-MS_COMMAND_IMAGE=IMG (environment) Microsoft's COMMAND.COM taken from the disk image IMG in place of the test disk's
-              1.08 (deleted, then copied image to image by copy_file: hashed, never read) -- COMMAND.COM 1.11 (Joost,
-              2026-12-19); the subject's COMMAND.COM, if any, still replaces it
+DOSCMD=IMG (environment, required when Microsoft's COMMAND.COM runs) the disk image Microsoft's COMMAND.COM comes from:
+              1.11, Tim Paterson's build (D-CMD111, Joost 2026-12-19: the reference moved from 1.08 to 1.11). It
+              replaces the test disk's 1.08 (deleted, then copied image to image by copy_file: hashed, never read);
+              never written into the repository, as DOSDISK. ZB_CMD108=1: keep the test disk's 1.08 (the old
+              reference, for a comparison). A subject's COMMAND.COM still replaces either.
 --trace SYM (with --subject) breakpoints on labels of OUR MSXDOS.SYS's resident part (SYM: its pasmo symbol file,
               build/resident.sym): each BDOS call's C / DE / SP, A / HL after the ROM, and the warm boot, the load,
               the disk-error handler -- lines "TR ..." in the output. Our own code only: no PC of anyone else's
@@ -677,6 +679,18 @@ def base_image(base):
     return bytearray(data)
 
 
+def ms_command():
+    """the image Microsoft's COMMAND.COM comes from (DOSCMD: 1.11, D-CMD111), or None for the test disk's own 1.08
+    (ZB_CMD108=1)"""
+    if os.environ.get("ZB_CMD108") == "1":
+        return None
+    path = os.environ.get("DOSCMD")
+    if not path:
+        raise SystemExit("DOSCMD unset: the disk image with Microsoft's COMMAND.COM 1.11 (D-CMD111); "
+                         "ZB_CMD108=1 for the test disk's 1.08")
+    return open(os.path.expanduser(path), "rb").read()
+
+
 def entry_stamp(img, name, stamp=None):
     """A root-directory entry's time and date (bytes 22-25): read, or written when STAMP is given. Directory
     metadata only, never a byte of a file: so our files under test list with a row as long as the reference's."""
@@ -786,9 +800,11 @@ def main():
                     fat12_add(img, *name.split("."), open(os.path.join(subject, name), "rb").read())
         else:
             img = bytearray(open(DOS, "rb").read())    # a copy: the original is never attached
-        if os.environ.get("MS_COMMAND_IMAGE") and not (base and both):   # another build of Microsoft's COMMAND.COM
-            delete_file(img, "COMMAND.COM")
-            DC.copy_file(open(os.path.expanduser(os.environ["MS_COMMAND_IMAGE"]), "rb").read(), img, "COMMAND.COM")
+        if not (subject and os.path.exists(os.path.join(subject, "COMMAND.COM"))):
+            cmd = ms_command()                         # Microsoft's COMMAND.COM runs: 1.11 from DOSCMD
+            if cmd is not None:
+                delete_file(img, "COMMAND.COM")
+                DC.copy_file(cmd, img, "COMMAND.COM")
         for name, path in corpus:                      # not ours: on before the guard's list is taken
             fat12_add(img, *name.upper().split("."), open(path, "rb").read())
         shown = bytes(img)                             # the guard's list of files that are not ours

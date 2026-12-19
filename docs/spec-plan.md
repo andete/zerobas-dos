@@ -29,7 +29,7 @@ The plan below is kept as it was written; two parts of it were replaced as the w
 ## Purpose and scope
 
 zerobas-dos is an open-source, clean-room MSXDOS.SYS and COMMAND.COM that run any program written for MSX-DOS 1.03 /
-COMMAND 1.08. With zerobas's disk ROM, that gives a bootable MSX-DOS 1 disk with no Microsoft bytes on it.
+COMMAND 1.11 (1.08 until 2026-12-19, D-CMD111). With zerobas's disk ROM, that gives a bootable MSX-DOS 1 disk with no Microsoft bytes on it.
 
 - **Clean room:** see [README.md](../README.md), [allowed-sources.md](allowed-sources.md) and
   [clean-room-audit.md](clean-room-audit.md).
@@ -88,7 +88,7 @@ be presentation.
 | `$0006`, the top of the TPA | Never lower than the reference's, on each disk ROM. Our resident kernel therefore fits in what Microsoft's uses (`$067A` bytes on the CF-3300). |
 | DIR | Layout, including `/W`, is presentation. Files, order, sizes, dates and free bytes must match. |
 | TYPE | Output is file content, so it must match exactly. |
-| Version | Function `$0C` and the banner report MSX-DOS 1.03 and COMMAND 1.08. |
+| Version | Function `$0C` and the banner report MSX-DOS 1.03 and COMMAND 1.11 (1.08 until 2026-12-19: Joost moved the target to 1.11, D-CMD111). |
 | Swap matrix | Both cross-combinations must work: our MSXDOS.SYS with Microsoft's COMMAND.COM, and the reverse. |
 | Generations | MSX1 and MSX2. |
 | Corpus scan | May record where a third-party .COM program jumps outside its TPA, and which kernel-RAM addresses it touches. It records addresses only, never values (zerobas's game-internal-addresses precedent). |

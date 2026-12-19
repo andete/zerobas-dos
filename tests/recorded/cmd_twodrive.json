@@ -8,6 +8,7 @@
      "0F",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -16,7 +17,6 @@
      "02*2",
      "0A",
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -28,7 +28,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -36,20 +35,16 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "27",
-     "02*12",
-     "0E:FF",
-     "02*2",
+     "02*14",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -61,7 +56,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -69,7 +63,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -84,7 +77,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -93,15 +85,12 @@
     [
      "02",
      "0E:01",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -116,7 +105,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -124,7 +112,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -136,7 +123,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -145,15 +131,12 @@
     [
      "02",
      "0E:00",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*30",
@@ -162,7 +145,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -170,27 +152,20 @@
     ],
     [
      "02",
-     "09",
      "17",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -202,7 +177,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -211,8 +185,6 @@
     [
      "02",
      "0E:01",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -222,7 +194,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A"
@@ -235,6 +207,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -242,8 +215,6 @@
     [
      "02",
      "0E:00",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -252,7 +223,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11"
     ],
@@ -260,6 +230,7 @@
     [
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -267,8 +238,7 @@
     [],
     [],
     [
-     "02",
-     "09"
+     "02"
     ],
     [],
     [],
@@ -278,7 +248,6 @@
     [],
     [],
     [
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -286,11 +255,9 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -299,7 +266,6 @@
     [],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -311,7 +277,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -362,11 +327,11 @@
     },
     {
      "attr": 32,
-     "date": 11600,
+     "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
-     "time": 40980
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
     },
     {
      "attr": 32,
@@ -696,7 +661,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "MSXDOS.SYS",
@@ -863,7 +828,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>DIR B:",
       "  B1       TXT      13",
@@ -877,7 +842,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>DIR B:",
       "  B1       TXT      13",
@@ -893,7 +858,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>DIR B:",
       "  B1       TXT      13",
@@ -911,7 +876,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>DIR B:",
       "  B1       TXT      13",
@@ -933,7 +898,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>DIR B:",
       "  B1       TXT      13",
@@ -954,7 +919,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  A>",
       "  A>DIR B:",
       "  B1       TXT      13",
@@ -979,6 +946,7 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  A>",
       "  A>DIR B:",
       "  B1       TXT      13",
@@ -1005,6 +973,7 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  A>",
       "  A>DIR B:",
       "  B1       TXT      13",
@@ -1032,6 +1001,8 @@
     },
     {
      "screen": [
+      "  A>DIR B:",
+      "  B1       TXT      13",
       "         1 file   729088 bytes free",
       "  A>TYPE B:B1.TXT",
       "  ON DRIVE B",
@@ -1059,6 +1030,9 @@
     },
     {
      "screen": [
+      "  B1       TXT      13",
+      "         1 file   729088 bytes free",
+      "  A>TYPE B:B1.TXT",
       "  ON DRIVE B",
       "  A>COPY T1.TXT B:",
       "         1 file copied",
@@ -1085,6 +1059,9 @@
     },
     {
      "screen": [
+      "         1 file   729088 bytes free",
+      "  A>TYPE B:B1.TXT",
+      "  ON DRIVE B",
       "  A>COPY T1.TXT B:",
       "         1 file copied",
       "  A>DIR B:",
@@ -1111,6 +1088,9 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT B:",
+      "         1 file copied",
+      "  A>DIR B:",
       "  B1       TXT      13",
       "  T1       TXT       8",
       "         2 files   728064 bytes free",
@@ -1137,6 +1117,11 @@
     },
     {
      "screen": [
+      "  A>COPY T1.TXT B:",
+      "         1 file copied",
+      "  A>DIR B:",
+      "  B1       TXT      13",
+      "  T1       TXT       8",
       "         2 files   728064 bytes free",
       "  A>B:",
       "  B>DIR",
@@ -1162,6 +1147,10 @@
     },
     {
      "screen": [
+      "  T1       TXT       8",
+      "         2 files   728064 bytes free",
+      "  A>B:",
+      "  B>DIR",
       "  B1       TXT      13",
       "  T1       TXT       8",
       "         2 files   728064 bytes free",
@@ -1187,6 +1176,10 @@
     },
     {
      "screen": [
+      "  T1       TXT       8",
+      "         2 files   728064 bytes free",
+      "  A>B:",
+      "  B>DIR",
       "  B1       TXT      13",
       "  T1       TXT       8",
       "         2 files   728064 bytes free",
@@ -1212,6 +1205,10 @@
     },
     {
      "screen": [
+      "  T1       TXT       8",
+      "         2 files   728064 bytes free",
+      "  A>B:",
+      "  B>DIR",
       "  B1       TXT      13",
       "  T1       TXT       8",
       "         2 files   728064 bytes free",
@@ -1237,6 +1234,10 @@
     },
     {
      "screen": [
+      "  B>DIR",
+      "  B1       TXT      13",
+      "  T1       TXT       8",
+      "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
       "  B>A:",
@@ -1261,6 +1262,10 @@
     },
     {
      "screen": [
+      "  B>DIR",
+      "  B1       TXT      13",
+      "  T1       TXT       8",
+      "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
       "  B>A:",
@@ -1285,6 +1290,10 @@
     },
     {
      "screen": [
+      "  B>DIR",
+      "  B1       TXT      13",
+      "  T1       TXT       8",
+      "         2 files   728064 bytes free",
       "  B>COPY B1.TXT A:",
       "         1 file copied",
       "  B>A:",
@@ -1309,6 +1318,10 @@
     },
     {
      "screen": [
+      "  B1       TXT      13",
+      "  T1       TXT       8",
+      "         2 files   728064 bytes free",
+      "  B>COPY B1.TXT A:",
       "         1 file copied",
       "  B>A:",
       "  A>DIR B1.TXT",
@@ -1332,6 +1345,11 @@
     },
     {
      "screen": [
+      "  T1       TXT       8",
+      "         2 files   728064 bytes free",
+      "  B>COPY B1.TXT A:",
+      "         1 file copied",
+      "  B>A:",
       "  A>DIR B1.TXT",
       "  B1       TXT      13",
       "         1 file   372736 bytes free",
@@ -1354,6 +1372,11 @@
     },
     {
      "screen": [
+      "  T1       TXT       8",
+      "         2 files   728064 bytes free",
+      "  B>COPY B1.TXT A:",
+      "         1 file copied",
+      "  B>A:",
       "  A>DIR B1.TXT",
       "  B1       TXT      13",
       "         1 file   372736 bytes free",
@@ -1376,6 +1399,11 @@
     },
     {
      "screen": [
+      "  T1       TXT       8",
+      "         2 files   728064 bytes free",
+      "  B>COPY B1.TXT A:",
+      "         1 file copied",
+      "  B>A:",
       "  A>DIR B1.TXT",
       "  B1       TXT      13",
       "         1 file   372736 bytes free",
@@ -1398,6 +1426,10 @@
     },
     {
      "screen": [
+      "         1 file copied",
+      "  B>A:",
+      "  A>DIR B1.TXT",
+      "  B1       TXT      13",
       "         1 file   372736 bytes free",
       "  A>REN B:T1.TXT T2.TXT",
       "  A>DEL B:B1.TXT",
@@ -1420,6 +1452,10 @@
     },
     {
      "screen": [
+      "         1 file copied",
+      "  B>A:",
+      "  A>DIR B1.TXT",
+      "  B1       TXT      13",
       "         1 file   372736 bytes free",
       "  A>REN B:T1.TXT T2.TXT",
       "  A>DEL B:B1.TXT",
@@ -1442,6 +1478,10 @@
     },
     {
      "screen": [
+      "  A>DIR B1.TXT",
+      "  B1       TXT      13",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
       "  A>DEL B:B1.TXT",
       "  A>DIR B:",
       "  T2       TXT       8",
@@ -1463,6 +1503,10 @@
     },
     {
      "screen": [
+      "  A>DIR B1.TXT",
+      "  B1       TXT      13",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
       "  A>DEL B:B1.TXT",
       "  A>DIR B:",
       "  T2       TXT       8",
@@ -1484,6 +1528,10 @@
     },
     {
      "screen": [
+      "  A>DIR B1.TXT",
+      "  B1       TXT      13",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
       "  A>DEL B:B1.TXT",
       "  A>DIR B:",
       "  T2       TXT       8",
@@ -1505,6 +1553,9 @@
     },
     {
      "screen": [
+      "  B1       TXT      13",
+      "         1 file   372736 bytes free",
+      "  A>REN B:T1.TXT T2.TXT",
       "  A>DEL B:B1.TXT",
       "  A>DIR B:",
       "  T2       TXT       8",
@@ -1527,6 +1578,8 @@
     },
     {
      "screen": [
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
       "  A>B:",
@@ -1550,6 +1603,8 @@
     },
     {
      "screen": [
+      "  A>DEL B:B1.TXT",
+      "  A>DIR B:",
       "  T2       TXT       8",
       "         1 file   729088 bytes free",
       "  A>B:",
@@ -1573,6 +1628,8 @@
     },
     {
      "screen": [
+      "  A>DIR B:",
+      "  T2       TXT       8",
       "         1 file   729088 bytes free",
       "  A>B:",
       "  B>A:CLOBBER",
@@ -1596,6 +1653,8 @@
     },
     {
      "screen": [
+      "  A>DIR B:",
+      "  T2       TXT       8",
       "         1 file   729088 bytes free",
       "  A>B:",
       "  B>A:CLOBBER",
@@ -1619,6 +1678,8 @@
     },
     {
      "screen": [
+      "  A>DIR B:",
+      "  T2       TXT       8",
       "         1 file   729088 bytes free",
       "  A>B:",
       "  B>A:CLOBBER",
@@ -1642,6 +1703,8 @@
     },
     {
      "screen": [
+      "  A>DIR B:",
+      "  T2       TXT       8",
       "         1 file   729088 bytes free",
       "  A>B:",
       "  B>A:CLOBBER",
@@ -1665,6 +1728,8 @@
     },
     {
      "screen": [
+      "  A>DIR B:",
+      "  T2       TXT       8",
       "         1 file   729088 bytes free",
       "  A>B:",
       "  B>A:CLOBBER",
@@ -1688,6 +1753,7 @@
     },
     {
      "screen": [
+      "  A>B:",
       "  B>A:CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
@@ -1809,35 +1875,35 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}DIR B:{0D}{0A}{1B}x5{0D}B1       TXT      13{0D}{0A}       1 file   729088 bytes free{0D}{0A}A>{BUFIN}",
-    "TYPE B:B1.TXT{0D}{0A}{1B}x5{0D}ON DRIVE B{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT B:{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "DIR B:{0D}{0A}{1B}x5{0D}B1       TXT      13{0D}{0A}T1       TXT       8{0D}{0A}       2 files   728064 bytes free{0D}{0A}A>{BUFIN}",
-    "B:{0D}{0A}{0D}{0A}B>{BUFIN}",
-    "DIR{0D}{0A}{1B}x5{0D}B1       TXT      13{0D}{0A}T1       TXT       8{0D}{0A}       2 files   728064 bytes free{0D}{0A}B>{BUFIN}",
-    "COPY B1.TXT A:{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}B>{BUFIN}",
-    "A:{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "DIR B1.TXT{0D}{0A}{1B}x5{0D}B1       TXT      13{0D}{0A}       1 file   372736 bytes free{0D}{0A}A>{BUFIN}",
-    "REN B:T1.TXT T2.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DEL B:B1.TXT{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "DIR B:{0D}{0A}{1B}x5{0D}T2       TXT       8{0D}{0A}       1 file   729088 bytes free{0D}{0A}A>{BUFIN}",
-    "B:{0D}{0A}{0D}{0A}B>{BUFIN}",
-    "A:CLOBBER{0D}{0A}{1B}y5{0D}{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}{0D}{0A}A>{BUFIN}DIR B:{0D}{0A}B1       TXT      13{0D}{0A}       1 file   729088 bytes free{0D}{0A}A>{BUFIN}",
+    "TYPE B:B1.TXT{0D}{0A}ON DRIVE B{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT B:{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR B:{0D}{0A}B1       TXT      13{0D}{0A}T1       TXT       8{0D}{0A}       2 files   728064 bytes free{0D}{0A}A>{BUFIN}",
+    "B:{0D}{0A}B>{BUFIN}",
+    "DIR{0D}{0A}B1       TXT      13{0D}{0A}T1       TXT       8{0D}{0A}       2 files   728064 bytes free{0D}{0A}B>{BUFIN}",
+    "COPY B1.TXT A:{0D}{0A}       1 file copied{0D}{0A}B>{BUFIN}",
+    "A:{0D}{0A}A>{BUFIN}",
+    "DIR B1.TXT{0D}{0A}B1       TXT      13{0D}{0A}       1 file   372736 bytes free{0D}{0A}A>{BUFIN}",
+    "REN B:T1.TXT T2.TXT{0D}{0A}A>{BUFIN}",
+    "DEL B:B1.TXT{0D}{0A}A>{BUFIN}",
+    "DIR B:{0D}{0A}T2       TXT       8{0D}{0A}       1 file   729088 bytes free{0D}{0A}A>{BUFIN}",
+    "B:{0D}{0A}B>{BUFIN}",
+    "A:CLOBBER{0D}{0A}{1B}y5{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
     "",
     "",
     "{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
     "",
     "",
-    "{0D}{0A}B>{BUFIN}",
-    "A:{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}{1B}x5B>{BUFIN}",
+    "A:{0D}{0A}A>{BUFIN}",
     "",
     "",
-    "DIR B:{0D}{0A}{1B}x5{0D}{0D}{0A}Not ready error reading drive B{0D}{0A}Abort, Retry, Ignore? ",
+    "DIR B:{0D}{0A}{0D}{0A}Not ready error reading drive B{0D}{0A}Abort, Retry, Ignore? ",
     "",
-    "A{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "A{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
-    "FORMAT{0D}{0A}{1B}x5{0D}Drive name? (A,B) ",
+    "FORMAT{0D}{0A}Drive name? (A,B) ",
     "B{0D}{0A}1 - Single Side{0D}{0A}2 - Double Side{0D}{0A}? ",
     "",
     "2{0D}{0A}Strike a key when ready ",
@@ -1846,9 +1912,9 @@
     "",
     "",
     "{0D}{0A}Format complete{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "DIR B:{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
+    "DIR B:{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
     "",
-    "DIR B:{0D}{0A}{1B}x5{0D}T2       TXT       8{0D}{0A}       1 file   729088 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR B:{0D}{0A}T2       TXT       8{0D}{0A}       1 file   729088 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

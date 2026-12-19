@@ -23,42 +23,26 @@ dtcmd:  call dtcmd0
         jr nz,dtset
 dtshow: xor a                   ; "Current ... is" and the value
         call dtjump
-dtask:  ld a,4                  ; CR LF "Enter new ...: ", BUFIN, CR LF (its calls: 09 0A 02*2)
+dtask:  ld a,4                  ; CR LF "Enter new ...: ", BUFIN, LF (its calls: 09 0A 02; 1.08's: 02*2)
         call dttext
         ld a,12                 ; an answer of 12 characters at most: the ROM's BUFIN rings the bell for more
         call bufinn             ; (Microsoft's, date_answer_20261217.out)
-        call crlf
+        call lfend
         ld hl,linebuf+2
         ld a,(hl)
         cp 13
         jr nz,dtset
-dtkept: ld a,(dtflag)           ; Enter: kept -- but not after a date that stopped at one of two places (dparse;
-        or a                    ; m2_datequirk): Microsoft's then goes on as from there with values never set. The
-        ret z                   ; same after an answer that was taken (dtset; date_answer_20261217.out)
-        ld b,a
-        xor a
-        ld (dtflag),a
-        djnz dtq1               ; 2, no year digit: straight to SDATE
-        ld a,(DATFMT)           ; 1, no separator after the first field: as if the second ended the line -- the
-        or a                    ; year first: no day, a line that does not parse, no call; the year last: GDATE
-        jr z,dtbad              ; for it
-        ld c,F_GDATE
-        call BDOS
-dtq1:   ld de,0                 ; SDATE with no month and day, which the BDOS refuses (Microsoft's: DE = D30D or
-        ld c,F_SDATE            ; D355, left over)
-        call BDOS
-        jr dtbad
+dtkept: ret                     ; Enter: kept. 1.08 went on after a date that stopped at one of two places
+                                ; (m2_datequirk: "Invalid date" and the question again); 1.11 keeps it and ends
+                                ; (D-CMD111, cmd_open_date)
 dtset:  ld a,2                  ; parse and set: Z when the BDOS took it
         call dtjump
-        jr z,dtkept             ; taken -- but after a line that stopped, Microsoft's then goes on as for an empty
-                                ; answer: the date stays set, "Invalid date" and the question again
+        ret z                   ; taken
 dtbad:  ld a,6                  ; CR LF "Invalid ..."
         call dttext
         jr dtask
 
-dtcmd0: ld (dtd),hl              ; the descriptor; no line that stopped parsing yet
-        xor a
-        ld (dtflag),a
+dtcmd0: ld (dtd),hl              ; the descriptor
         ret
 
 dtjump: call dtword             ; the descriptor's routine at A, entered with HL kept
@@ -216,9 +200,8 @@ dpa3a:
         jr dpa5
 dpa4:   inc b
         jr dpa2
-dsyna:  ld a,1                  ; after the first field anything else: no line, and the next empty answer is not
-dsyn:   ld (dtflag),a           ; "kept" (dtask; m2_datequirk)
-        jr nzret
+dsyna:                          ; after the first field anything else: no line (1.08 then also took the next empty
+dsyn:   jr nzret                ; answer as not "kept", m2_datequirk; 1.11 does not: D-CMD111)
 dpa5:   ld hl,(dnums)
         ld de,(dnums+2)
         ld bc,(dnums+4)
@@ -431,8 +414,8 @@ pdirtime:
 
 t_curdate: db "Current date is $"
 t_newdate: db 13, 10, "Enter new date: $"
-t_baddate: db 13, 10, "Invalid date$"
+t_baddate: db "Invalid date$"   ; (1.11: on the row after the answer, no empty one between; D-CMD111)
 t_curtime: db "Current time is $"
 t_newtime: db 13, 10, "Enter new time: $"
-t_badtime: db 13, 10, "Invalid time$"
+t_badtime: db "Invalid time$"
 t_days: db "SunMonTueWedThuFriSat"

@@ -33,7 +33,10 @@ colon alone (`B:`).
 Any other first word is a file name: a bare name `NAME` runs `NAME.COM` or `NAME.BAT`, **whichever comes first in
 the disk's directory** (see the table below). The arguments go after the name, separated by spaces (`ARGS FOO.TXT
 BAR.DAT`); what a program receives is in [program-environment.md](../interface/program-environment.md). A drive prefix (`A:ARGS`) runs
-the program from that drive.
+the program from that drive. **A name typed with an extension is refused**, `.COM` and `.BAT` too: `SAME.COM`,
+`A:SAME.COM`, `SAME.TXT` give `Bad command or file name` with no search; `SAME.` (an empty extension) runs SAME.COM
+(COMMAND.COM 1.11 `[M [cmd111_ext_20261219.out](../../evidence/cmd111_ext_20261219.out)]`; 1.08 searched `NAME.???`
+whatever extension was typed).
 
 ## Editing a line
 

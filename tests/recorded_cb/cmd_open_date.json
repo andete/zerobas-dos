@@ -11,17 +11,15 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
      "02",
-     "09",
      "2B",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -35,16 +33,27 @@
     [],
     [
      "02",
-     "09*2",
+     "09",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
-     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -53,31 +62,27 @@
     [
      "02",
      "09",
-     "2B",
-     "09*2",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "19",
      "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -86,32 +91,26 @@
     [
      "02",
      "09",
-     "2B",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
-     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -120,31 +119,27 @@
     [
      "02",
      "09",
-     "2B",
-     "09*2",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "19",
      "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -153,32 +148,27 @@
     [
      "02",
      "09",
-     "2B",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "19",
      "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -187,32 +177,27 @@
     [
      "02",
      "09",
-     "2B",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "19",
      "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -221,32 +206,26 @@
     [
      "02",
      "09",
-     "2B",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
-     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -255,31 +234,27 @@
     [
      "02",
      "09",
-     "2B",
-     "09*2",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "19",
      "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -288,32 +263,26 @@
     [
      "02",
      "09",
-     "2B",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
-     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -322,31 +291,26 @@
     [
      "02",
      "09",
-     "2B",
-     "09*2",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
-     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -355,31 +319,26 @@
     [
      "02",
      "09",
-     "2B",
-     "09*2",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
-     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -388,31 +347,27 @@
     [
      "02",
      "09",
-     "2B",
-     "09*2",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "19",
      "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -421,32 +376,26 @@
     [
      "02",
      "09",
-     "2B",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
-     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -455,31 +404,27 @@
     [
      "02",
      "09",
-     "2B",
-     "09*2",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "19",
      "02*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -488,32 +433,26 @@
     [
      "02",
      "09",
-     "2B",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
+     "02",
+     "19",
      "02*2",
-     "0E:FF",
-     "02*2",
+     "0A"
+    ],
+    [],
+    [
+     "02",
+     "2B",
+     "09*2",
+     "0A"
+    ],
+    [
+     "02",
      "19",
      "02*2",
      "0A"
@@ -522,31 +461,13 @@
     [
      "02",
      "09",
-     "2B",
-     "09*2",
-     "0A"
-    ],
-    [
-     "02*2",
-     "0E:FF",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [
-     "02",
-     "09*2",
      "2A",
      "02*14",
      "09",
      "0A"
     ],
     [
-     "02*2",
-     "0E:FF",
-     "02*2",
+     "02",
      "19",
      "02*2",
      "0A"
@@ -567,8 +488,8 @@
      "attr": 32,
      "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
      "time": 0
     }
    ],
@@ -579,7 +500,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     }
    ],
    "machine": "CBDOS_v0_34",
@@ -588,7 +509,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -601,7 +522,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -615,7 +536,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -629,7 +550,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -645,7 +566,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -662,7 +583,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -679,7 +600,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -698,7 +619,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -718,7 +639,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -738,7 +659,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -758,8 +679,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -780,8 +702,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -802,7 +725,9 @@
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -824,6 +749,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -846,6 +774,9 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
@@ -868,6 +799,10 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
       "  A>",
@@ -891,6 +826,11 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
       "  A>DATE 85/3/3",
       "  A>",
       "  A>DATE",
@@ -914,6 +854,11 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
       "  A>DATE 85/3/3",
       "  A>",
       "  A>DATE",
@@ -937,6 +882,11 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85/3/3",
+      "  A>",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
@@ -960,6 +910,13 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85/3/3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
       "  Enter new date:",
       "  A>DATE 3/3/85",
       "  Invalid date",
@@ -982,6 +939,13 @@
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>DATE 85/3/3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
       "  Enter new date:",
       "  A>DATE 3/3/85",
       "  Invalid date",
@@ -1004,6 +968,12 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 85/3/3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
       "  A>DATE 3/3/85",
       "  Invalid date",
       "  Enter new date:",
@@ -1027,6 +997,12 @@
     },
     {
      "screen": [
+      "  A>DATE 85/3/3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3/3/85",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -1050,6 +1026,12 @@
     },
     {
      "screen": [
+      "  A>DATE 85/3/3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3/3/85",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -1073,6 +1055,14 @@
     },
     {
      "screen": [
+      "  A>DATE 85/3/3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3/3/85",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
@@ -1095,6 +1085,13 @@
     },
     {
      "screen": [
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3/3/85",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
@@ -1118,6 +1115,13 @@
     },
     {
      "screen": [
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3/3/85",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
@@ -1141,6 +1145,13 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3/3/85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
       "  Enter new date:",
       "  A>DATE 85.3.3",
       "  A>",
@@ -1164,6 +1175,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 3/3/85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
       "  A>DATE 85.3.3",
       "  A>",
       "  A>DATE",
@@ -1187,6 +1205,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 3/3/85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
       "  A>DATE 85.3.3",
       "  A>",
       "  A>DATE",
@@ -1210,6 +1235,13 @@
     },
     {
      "screen": [
+      "  A>DATE 3/3/85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 85.3.3",
       "  A>",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
@@ -1233,6 +1265,13 @@
     },
     {
      "screen": [
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 85.3.3",
+      "  A>",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
@@ -1256,6 +1295,13 @@
     },
     {
      "screen": [
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 85.3.3",
+      "  A>",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
@@ -1279,6 +1325,13 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 85.3.3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
       "  Enter new date:",
       "  A>DATE 3.3.85",
       "  Invalid date",
@@ -1302,6 +1355,13 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 85.3.3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
       "  A>DATE 3.3.85",
       "  Invalid date",
       "  Enter new date:",
@@ -1325,6 +1385,13 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 85.3.3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
       "  A>DATE 3.3.85",
       "  Invalid date",
       "  Enter new date:",
@@ -1348,6 +1415,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 85.3.3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3.3.85",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -1371,6 +1445,13 @@
     },
     {
      "screen": [
+      "  A>DATE 85.3.3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3.3.85",
+      "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
@@ -1394,6 +1475,13 @@
     },
     {
      "screen": [
+      "  A>DATE 85.3.3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3.3.85",
+      "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
@@ -1417,6 +1505,12 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3.3.85",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
@@ -1441,6 +1535,13 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3.3.85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
       "  Enter new date:",
       "  A>DATE 2001-3-3",
       "  A>",
@@ -1464,6 +1565,13 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 3.3.85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
       "  Enter new date:",
       "  A>DATE 2001-3-3",
       "  A>",
@@ -1487,6 +1595,13 @@
     },
     {
      "screen": [
+      "  A>DATE 3.3.85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 2001-3-3",
       "  A>",
       "  A>DATE",
       "  Current date is Sat 2001-03-03",
@@ -1510,6 +1625,13 @@
     },
     {
      "screen": [
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 2001-3-3",
+      "  A>",
       "  A>DATE",
       "  Current date is Sat 2001-03-03",
       "  Enter new date:",
@@ -1533,6 +1655,13 @@
     },
     {
      "screen": [
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 2001-3-3",
+      "  A>",
       "  A>DATE",
       "  Current date is Sat 2001-03-03",
       "  Enter new date:",
@@ -1556,6 +1685,13 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 2001-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sat 2001-03-03",
       "  Enter new date:",
       "  A>DATE 3-3-2001",
       "  A>",
@@ -1579,6 +1715,13 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 2001-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sat 2001-03-03",
+      "  Enter new date:",
       "  A>DATE 3-3-2001",
       "  A>",
       "  A>DATE",
@@ -1602,6 +1745,13 @@
     },
     {
      "screen": [
+      "  Current date is Sun 1985-03-03",
+      "  Enter new date:",
+      "  A>DATE 2001-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sat 2001-03-03",
+      "  Enter new date:",
       "  A>DATE 3-3-2001",
       "  A>",
       "  A>DATE",
@@ -1625,6 +1775,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 2001-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sat 2001-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-2001",
       "  A>",
       "  A>DATE",
       "  Current date is Thu 2003-03-20",
@@ -1648,6 +1805,13 @@
     },
     {
      "screen": [
+      "  A>DATE 2001-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sat 2001-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-2001",
+      "  A>",
       "  A>DATE",
       "  Current date is Thu 2003-03-20",
       "  Enter new date:",
@@ -1671,6 +1835,13 @@
     },
     {
      "screen": [
+      "  A>DATE 2001-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Sat 2001-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-2001",
+      "  A>",
       "  A>DATE",
       "  Current date is Thu 2003-03-20",
       "  Enter new date:",
@@ -1694,6 +1865,13 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Sat 2001-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-2001",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Thu 2003-03-20",
       "  Enter new date:",
       "  A>DATE 79-3-3",
       "  A>",
@@ -1717,6 +1895,13 @@
     },
     {
      "screen": [
+      "  Current date is Sat 2001-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-2001",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Thu 2003-03-20",
+      "  Enter new date:",
       "  A>DATE 79-3-3",
       "  A>",
       "  A>DATE",
@@ -1740,6 +1925,13 @@
     },
     {
      "screen": [
+      "  Current date is Sat 2001-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-2001",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Thu 2003-03-20",
+      "  Enter new date:",
       "  A>DATE 79-3-3",
       "  A>",
       "  A>DATE",
@@ -1763,6 +1955,13 @@
     },
     {
      "screen": [
+      "  A>DATE 3-3-2001",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Thu 2003-03-20",
+      "  Enter new date:",
+      "  A>DATE 79-3-3",
+      "  A>",
       "  A>DATE",
       "  Current date is Fri 2079-03-03",
       "  Enter new date:",
@@ -1786,6 +1985,14 @@
     },
     {
      "screen": [
+      "  A>",
+      "  A>DATE",
+      "  Current date is Thu 2003-03-20",
+      "  Enter new date:",
+      "  A>DATE 79-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
       "  Enter new date:",
       "  A>DATE 3-3-79",
       "  Invalid date",
@@ -1808,6 +2015,14 @@
     },
     {
      "screen": [
+      "  A>",
+      "  A>DATE",
+      "  Current date is Thu 2003-03-20",
+      "  Enter new date:",
+      "  A>DATE 79-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
       "  Enter new date:",
       "  A>DATE 3-3-79",
       "  Invalid date",
@@ -1830,6 +2045,13 @@
     },
     {
      "screen": [
+      "  Current date is Thu 2003-03-20",
+      "  Enter new date:",
+      "  A>DATE 79-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
       "  A>DATE 3-3-79",
       "  Invalid date",
       "  Enter new date:",
@@ -1853,6 +2075,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 79-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-79",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -1876,6 +2105,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 79-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-79",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -1899,6 +2135,13 @@
     },
     {
      "screen": [
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-79",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2079-03-03",
       "  Enter new date:",
@@ -1922,6 +2165,14 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-79",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
       "  Enter new date:",
       "  A>DATE 0-3-3",
       "  A>",
@@ -1944,6 +2195,14 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-79",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
       "  Enter new date:",
       "  A>DATE 0-3-3",
       "  A>",
@@ -1966,6 +2225,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 3-3-79",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
       "  A>DATE 0-3-3",
       "  A>",
       "  A>DATE",
@@ -1989,6 +2255,13 @@
     },
     {
      "screen": [
+      "  A>DATE 3-3-79",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
+      "  A>DATE 0-3-3",
       "  A>",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
@@ -2012,6 +2285,13 @@
     },
     {
      "screen": [
+      "  A>DATE 3-3-79",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
+      "  A>DATE 0-3-3",
       "  A>",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
@@ -2035,6 +2315,14 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
+      "  A>DATE 0-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
       "  Enter new date:",
       "  A>DATE 3-3-0",
       "  Invalid date",
@@ -2057,6 +2345,14 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
+      "  A>DATE 0-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
       "  A>DATE 3-3-0",
       "  Invalid date",
       "  Enter new date:",
@@ -2079,6 +2375,14 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Fri 2079-03-03",
+      "  Enter new date:",
+      "  A>DATE 0-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
       "  A>DATE 3-3-0",
       "  Invalid date",
       "  Enter new date:",
@@ -2101,6 +2405,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 0-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-0",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -2124,6 +2435,14 @@
     },
     {
      "screen": [
+      "  A>DATE 0-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-0",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
@@ -2146,6 +2465,14 @@
     },
     {
      "screen": [
+      "  A>DATE 0-3-3",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-0",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
@@ -2168,6 +2495,14 @@
     },
     {
      "screen": [
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-0",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
       "  A>DATE 85-2-30",
@@ -2190,6 +2525,14 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-0",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
       "  Enter new date:",
       "  A>DATE 85-2-30",
       "  Invalid date",
@@ -2212,6 +2555,14 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 3-3-0",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
       "  Enter new date:",
       "  A>DATE 85-2-30",
       "  Invalid date",
@@ -2234,6 +2585,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 3-3-0",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
       "  A>DATE 85-2-30",
       "  Invalid date",
       "  Enter new date:",
@@ -2257,6 +2615,13 @@
     },
     {
      "screen": [
+      "  A>DATE 3-3-0",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 85-2-30",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -2280,6 +2645,13 @@
     },
     {
      "screen": [
+      "  A>DATE 3-3-0",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 85-2-30",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -2303,6 +2675,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 85-2-30",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
@@ -2326,6 +2705,14 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 85-2-30",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
       "  Enter new date:",
       "  A>DATE 2-30-85",
       "  Invalid date",
@@ -2348,6 +2735,14 @@
     },
     {
      "screen": [
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 85-2-30",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
       "  Enter new date:",
       "  A>DATE 2-30-85",
       "  Invalid date",
@@ -2370,6 +2765,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 85-2-30",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
       "  A>DATE 2-30-85",
       "  Invalid date",
       "  Enter new date:",
@@ -2393,6 +2795,13 @@
     },
     {
      "screen": [
+      "  A>DATE 85-2-30",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 2-30-85",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -2416,6 +2825,13 @@
     },
     {
      "screen": [
+      "  A>DATE 85-2-30",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 2-30-85",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -2439,6 +2855,14 @@
     },
     {
      "screen": [
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 2-30-85",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
@@ -2461,6 +2885,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 2-30-85",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
@@ -2484,6 +2915,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 2-30-85",
+      "  Invalid date",
+      "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
@@ -2507,6 +2945,13 @@
     },
     {
      "screen": [
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 2-30-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
       "  Enter new date:",
       "  A>DATE 99-12-31",
       "  A>",
@@ -2530,6 +2975,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 2-30-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
       "  A>DATE 99-12-31",
       "  A>",
       "  A>DATE",
@@ -2553,6 +3005,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 2-30-85",
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
       "  A>DATE 99-12-31",
       "  A>",
       "  A>DATE",
@@ -2576,6 +3035,13 @@
     },
     {
      "screen": [
+      "  Invalid date",
+      "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 99-12-31",
+      "  A>",
       "  A>DATE",
       "  Current date is Fri 1999-12-31",
       "  Enter new date:",
@@ -2600,6 +3066,14 @@
     {
      "screen": [
       "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 99-12-31",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 1999-12-31",
+      "  Enter new date:",
       "  A>DATE 12-31-99",
       "  Invalid date",
       "  Enter new date:",
@@ -2622,6 +3096,14 @@
     {
      "screen": [
       "  Enter new date:",
+      "  A>DATE",
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 99-12-31",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 1999-12-31",
+      "  Enter new date:",
       "  A>DATE 12-31-99",
       "  Invalid date",
       "  Enter new date:",
@@ -2643,6 +3125,13 @@
     },
     {
      "screen": [
+      "  Current date is Fri 2000-03-03",
+      "  Enter new date:",
+      "  A>DATE 99-12-31",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 1999-12-31",
+      "  Enter new date:",
       "  A>DATE 12-31-99",
       "  Invalid date",
       "  Enter new date:",
@@ -2666,6 +3155,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 99-12-31",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 1999-12-31",
+      "  Enter new date:",
+      "  A>DATE 12-31-99",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -2689,6 +3185,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 99-12-31",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 1999-12-31",
+      "  Enter new date:",
+      "  A>DATE 12-31-99",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -2712,6 +3215,13 @@
     },
     {
      "screen": [
+      "  Enter new date:",
+      "  A>DATE 99-12-31",
+      "  A>",
+      "  A>DATE",
+      "  Current date is Fri 1999-12-31",
+      "  Enter new date:",
+      "  A>DATE 12-31-99",
       "  Invalid date",
       "  Enter new date:",
       "  A>DATE",
@@ -2735,101 +3245,101 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}DATE 85/3/3{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}DATE 85/3/3{0D}{0A}A>{BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1985-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 3/3/85{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1985-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 85.3.3{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}Current date is Sun 1985-03-03{0D}{0A}Enter new date: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1985-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 3.3.85{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Sun 1985-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 2001-3-3{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE 3/3/85{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Sat 2001-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 3-3-2001{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}Current date is Sun 1985-03-03{0D}{0A}Enter new date: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Thu 2003-03-20{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 79-3-3{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE 85.3.3{0D}{0A}A>{BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Fri 2079-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 3-3-79{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Fri 2079-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 0-3-3{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}Current date is Sun 1985-03-03{0D}{0A}Enter new date: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Fri 2000-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 3-3-0{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Fri 2000-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 85-2-30{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Fri 2000-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 2-30-85{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Fri 2000-03-03{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 99-12-31{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE 3.3.85{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Fri 1999-12-31{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 12-31-99{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Fri 1999-12-31{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
-    "",
-    "DATE 80-1-1{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}Current date is Sun 1985-03-03{0D}{0A}Enter new date: {BUFIN}",
     "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Tue 1980-01-01{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DATE 2001-3-3{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE 1-1-80{0D}{0A}{1B}x5{0D}{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}Current date is Sat 2001-03-03{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
-    "DATE{0D}{0A}{1B}x5{0D}Current date is Tue 1980-01-01{0D}{0A}Enter new date: {BUFIN}",
-    "{0D}{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DATE 3-3-2001{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Thu 2003-03-20{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 79-3-3{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Fri 2079-03-03{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 3-3-79{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Fri 2079-03-03{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 0-3-3{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Fri 2000-03-03{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 3-3-0{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Fri 2000-03-03{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 85-2-30{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Fri 2000-03-03{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 2-30-85{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Fri 2000-03-03{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 99-12-31{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Fri 1999-12-31{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 12-31-99{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Fri 1999-12-31{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 80-1-1{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Tue 1980-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE 1-1-80{0D}{0A}Invalid date{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    "DATE{0D}{0A}Current date is Tue 1980-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
     "",
     ""
    ]

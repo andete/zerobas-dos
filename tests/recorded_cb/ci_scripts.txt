@@ -4,7 +4,8 @@
 # type_regress_20261217.out;
 # cmd_attrs since it was written, cmd_attrs_20261218.out; cmd_fmtctlc and cmd_mode2 since they were written,
 # review_measure_20261219.out.)
-# The others are D-M3CBIOS's.
+# The others are D-M3CBIOS's. Recorded again with COMMAND.COM 1.11 on 2026-12-19 (D-CMD111): the same 20 agree
+# (cmd111_ours_20261219.out; 1.11 says no stale Write error, so cmd_drive needs no acceptance there now).
 cmd_batch
 cmd_copy2
 cmd_datewidth

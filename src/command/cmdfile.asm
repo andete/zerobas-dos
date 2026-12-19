@@ -5,7 +5,9 @@
 ; The names come parsed in the default FCBs: $005C the first parameter, $006C the second (program-environment.md).
 
 ; ---- TYPE: the file's bytes up to a Ctrl-Z or its end ---------------------------------------------------------------
-type:   call fcb1drv
+type:   ld a,1                  ; TYPE ends with CR LF, even after nothing (1.11: TYPE NUL)
+        ld (outf),a
+        call fcb1drv
         ld de,TPA               ; the DMA at $0100, then FOPEN, then one random block read of the whole buffer --
         ld c,F_SETDTA           ; $0100 up to just below the shell, COPY's -- printed, then the next (Microsoft's:
         call BDOS               ; type_read_20261217.out). No disk read between characters, so a Ctrl-C typed
@@ -92,6 +94,8 @@ del2:   ld de,t_sure            ; "Are you sure (Y/N)? ", one key echoed; asked 
         ret z                   ; another key asks again (the stream: cmd_delren, cmd_open_files)
         push af
         call crlf
+        xor a                   ; (the row ended: Y deletes with no CR LF at the prompt, 1.11)
+        ld (outf),a
         pop af
         cp 'Y'
         jr nz,del2

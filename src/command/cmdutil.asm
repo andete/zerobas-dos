@@ -22,6 +22,7 @@ pch:    push hl
         push de
         push bc
         ld e,a
+        ld (outf),a             ; printed (any character is non-zero but NUL, which is never printed)
         ld c,F_CONOUT
         call BDOS
         pop bc
@@ -32,6 +33,10 @@ pch:    push hl
 ; prs: print the '$'-ended text at DE (BC, HL kept)
 prs:    push hl
         push bc
+        push af
+        ld a,d                  ; printed (D: the text's page, never 0)
+        ld (outf),a
+        pop af
         ld c,F_STROUT
         call BDOS
         pop bc
@@ -43,6 +48,15 @@ prs:    push hl
 newl:   ld a,(CSRX)
         dec a
         ret z
+        jr crlf
+
+; rowend: DIR's row end as COMMAND.COM 1.11: at a row's start (the row wrapped by itself) the cursor up first --
+; ESC A by DIRIO, 06h -- then CR LF in any case (D-CMD111; 1.08: newl)
+rowend: ld a,(CSRX)
+        dec a
+        jr nz,crlf
+        ld a,'A'
+        call esc2
         ; fall into crlf
 
 crlf:   ld a,13

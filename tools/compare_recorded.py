@@ -278,6 +278,15 @@ def call_segments(ans):
     return segs
 
 
+def no_dirio(c):
+    """the calls without DIRIO (06h), console output runs joined again"""
+    out = []
+    for k in c:
+        if k != "06" and not (k == "out" and out and out[-1] == "out"):
+            out.append(k)
+    return out
+
+
 def calls_diffs(ref, sub, accepted=None):
     """the calls into $0005, command line by command line: the same functions in the same order (DE not compared:
     addresses are each program's own; SELDSK's drive is). A command line during which Ctrl-C / Ctrl-S was typed or
@@ -302,6 +311,10 @@ def calls_diffs(ref, sub, accepted=None):
                 if accepted is not None:
                     accepted.append(STALE)
                 continue
+        if rc != sc and n < len(texts) and UNDER_TEST_ROW.search(texts[n]) and no_dirio(rc) == no_dirio(sc):
+            if accepted is not None:                # DIR's ESC A (06h twice) after a row that wrapped: where it
+                accepted.append("a file under test in a listing")   # falls hangs on the files under test's rows
+            continue
         if rc != sc:
             k = next((j for j in range(min(len(rc), len(sc))) if rc[j] != sc[j]), min(len(rc), len(sc)))
             out.append(("calls", f"step {min(b, len(steps) - 1)} {steps[min(b, len(steps) - 1)]['step']!r}",
@@ -334,7 +347,8 @@ def show(t, n=60):
     return repr(t[:n] + ("..." if len(t) > n else ""))
 
 
-UNDER_TEST_ROW = re.compile(r"(?:MSXDOS   SYS|COMMAND  COM) +\d+(?: \d\d-\d\d-\d\d(?: +\d+:\d\d[ap])?)?(?:{0D}{0A})?")
+UNDER_TEST_ROW = re.compile(r"(?:MSXDOS   SYS|COMMAND  COM) +\d+(?: \d\d-\d\d-\d\d(?: +\d+:\d\d[ap])?)?"
+                            r"(?:{1B}A)?(?:{0D}{0A})?")   # (1.11: ESC A after a row that wrapped by itself)
 FREE = re.compile(r"(\d+)( bytes free)")
 
 
@@ -396,6 +410,7 @@ def cut_short(rt, st):
     """a line with Ctrl-C / Ctrl-S / CTRL+STOP: the two differ in one place only, and there in printed text (how far a
     listing got before the key took) -- not in line breaks alone, which are no timing, but for a ^C printed between a
     line's CR and its LF (where in the line the break took: both ways round in session_ctrl, command_slim_20261218.out)"""
+    rt, st = TOKEN.findall(rt), TOKEN.findall(st)     # whole characters: {0D} is one, never split
     p = 0
     while p < min(len(rt), len(st)) and rt[p] == st[p]:
         p += 1
@@ -403,9 +418,13 @@ def cut_short(rt, st):
     while q < min(len(rt), len(st)) - p and rt[-1 - q] == st[-1 - q]:
         q += 1
     mid = rt[p:len(rt) - q] + st[p:len(st) - q]
-    if mid == "{0A}" and (rt[p:] if len(rt) > len(st) else st[p:]).startswith("{0A}^C"):
+    longer = rt[p:] if len(rt) > len(st) else st[p:]
+    if mid == ["{0A}"] and longer[:2] == ["{0A}", "^"]:
         return True                     # the break took between a line's CR and its LF: timing too
-    return bool(re.sub(r"\{0D\}|\{0A\}", "", mid))
+    return any(t not in ("{0D}", "{0A}") for t in mid)
+
+
+TOKEN = re.compile(r"\{[0-9A-F]{2}\}|\{[A-Z]+\}|.", re.S)
 
 
 def stream_diffs(ref, sub, machine, wording=None, accepted=None):

@@ -11,9 +11,10 @@
      "02*14",
      "09",
      "0A",
-     "02*2",
+     "02",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A",
@@ -21,7 +22,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -48,6 +49,7 @@
      "02*7",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -57,7 +59,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -104,6 +106,7 @@
      "02*2",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -113,7 +116,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -123,6 +126,7 @@
      "02*8",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -132,7 +136,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -143,6 +147,7 @@
      "02*5",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -152,7 +157,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -162,13 +167,13 @@
      "02*8",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -180,7 +185,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -191,7 +195,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -201,6 +205,7 @@
      "02*8",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -210,7 +215,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -224,6 +229,7 @@
      "02*5",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -233,7 +239,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -244,6 +250,7 @@
      "02*5",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -253,7 +260,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -264,6 +271,7 @@
      "02*5",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -273,7 +281,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -284,6 +292,7 @@
      "02*5",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -293,7 +302,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -304,13 +313,13 @@
      "02*5",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -322,7 +331,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -330,7 +338,6 @@
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "0F",
@@ -342,7 +349,6 @@
      "10",
      "02*8",
      "09*2",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -353,7 +359,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -380,27 +386,23 @@
      "02*7",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "17",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "0F",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -408,10 +410,7 @@
     ],
     [
      "02",
-     "09",
      "13",
-     "0E:FF",
-     "02*2",
      "19",
      "02*2",
      "0A"
@@ -421,7 +420,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -446,6 +445,7 @@
      "02*7",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -455,7 +455,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -464,6 +464,7 @@
      "02*5",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -473,7 +474,7 @@
      "1A",
      "11",
      "0F",
-     "09",
+     "06*3",
      "1A",
      "27",
      "1A*2",
@@ -498,13 +499,13 @@
      "02*7",
      "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
     ],
     [
      "02",
-     "09",
      "1A",
      "11",
      "02*22",
@@ -533,7 +534,6 @@
      "1B",
      "02*8",
      "09",
-     "0E:FF",
      "02*2",
      "19",
      "02*2",
@@ -554,8 +554,8 @@
      "attr": 32,
      "date": 0,
      "name": "COMMAND.COM",
-     "sha256": "d2bf0a2bbc025554c331bb149bbd47c07ed814b5520924b0118c584062bcd8d7",
-     "size": 6528,
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
      "time": 0
     },
     {
@@ -630,7 +630,7 @@
     },
     {
      "name": "COMMAND.COM",
-     "size": 6528
+     "size": 6656
     },
     {
      "name": "FCBT.COM",
@@ -675,7 +675,7 @@
      "screen": [
       "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT S",
@@ -689,14 +689,14 @@
       "  BIG     ATR/00 20",
       "  BIG2    ATR/00 20",
       "  S:08",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT S",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.08",
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FCBT S",
@@ -715,7 +715,7 @@
       "  SYS:00 00 00",
       "  RO :00 00 00",
       "  T1 :00 00 00",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT O",
      "timeout": false
@@ -741,7 +741,7 @@
       "  T1 :00 00 00",
       "  A>FCBT F",
       "  F:02 B9",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT F",
      "timeout": false
@@ -767,7 +767,7 @@
       "  F:02 B9",
       "  A>FCBT B",
       "  B:00 00",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT B",
      "timeout": false
@@ -792,7 +792,7 @@
       "  B:00 00",
       "  A>FCBT F",
       "  F:02 B9",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT F",
      "timeout": false
@@ -841,7 +841,7 @@
       "         1 file copied",
       "  A>FCBT F",
       "  F:02 B8",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT F",
      "timeout": false
@@ -865,7 +865,7 @@
       "  F:02 B8",
       "  A>FCBT W",
       "  W:00 00 00",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT W",
      "timeout": false
@@ -888,7 +888,7 @@
       "  W:00 00 00",
       "  A>FCBT R",
       "  R:00 00",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT R",
      "timeout": false
@@ -911,7 +911,7 @@
       "  R:00 00",
       "  A>FCBT D",
       "  D:FF 00",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT D",
      "timeout": false
@@ -934,7 +934,7 @@
       "  D:FF 00",
       "  A>FCBT M",
       "  M:00 00",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT M",
      "timeout": false
@@ -957,7 +957,7 @@
       "  M:00 00",
       "  A>FCBT K",
       "  K:00 00",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT K",
      "timeout": false
@@ -1030,13 +1030,14 @@
       "  BIG     ATR/00 00",
       "  BIG2    ATR/00 00",
       "  S:08",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT S",
      "timeout": false
     },
     {
      "screen": [
+      "  A>FCBT M",
       "  M:00 00",
       "  A>FCBT K",
       "  K:00 00",
@@ -1090,6 +1091,8 @@
     },
     {
      "screen": [
+      "  A>FCBT K",
+      "  K:00 00",
       "  A>COPY T1.ATR RO3.ATR",
       "         1 file copied",
       "  A>COPY T1.ATR SYS.ATR",
@@ -1116,6 +1119,8 @@
     },
     {
      "screen": [
+      "  SYS     ATR/00 00",
+      "  HID     ATR/00 00",
       "  RO2     ATR/00 00",
       "  RO3     ATR/00 00",
       "  BIG     ATR/00 00",
@@ -1135,13 +1140,15 @@
       "  BIG     ATR/00 00",
       "  BIG2    ATR/00 00",
       "  S:07",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT S",
      "timeout": false
     },
     {
      "screen": [
+      "  RO3     ATR/00 00",
+      "  BIG     ATR/00 00",
       "  BIG2    ATR/00 00",
       "  S:08",
       "  A>REN HID.ATR HY.ATR",
@@ -1160,7 +1167,7 @@
       "  S:07",
       "  A>FCBT X",
       "  X:FF",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT X",
      "timeout": false
@@ -1187,7 +1194,7 @@
       "  BIG     ATR/00 00",
       "  BIG2    ATR/00 00",
       "  S:07",
-      "  A>."
+      "  A>"
      ],
      "step": "T:FCBT S",
      "timeout": false
@@ -1248,28 +1255,28 @@
     }
    ],
    "stream": [
-    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.08{0D}{0A}{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0D}{0A}{0D}{0A}A>{BUFIN}FCBT S{0D}{0A}{1B}y5{0D}S:08 {0D}{0A}T1      ATR/00 20 {0D}{0A}HID     ATR/00 02 {0D}{0A}SYS     ATR/00 04 {0D}{0A}RO      ATR/00 01 {0D}{0A}RO2     ATR/00 01 {0D}{0A}RO3     ATR/00 01 {0D}{0A}BIG     ATR/00 20 {0D}{0A}BIG2    ATR/00 20 {0D}{0A}S:08 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT O{0D}{0A}{1B}y5{0D}HID:00 00 00 {0D}{0A}SYS:00 00 00 {0D}{0A}RO :00 00 00 {0D}{0A}T1 :00 00 00 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT F{0D}{0A}{1B}y5{0D}F:02 B9 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT B{0D}{0A}{1B}y5{0D}B:00 00 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT F{0D}{0A}{1B}y5{0D}F:02 B9 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "COPY T1.ATR BIG2.ATR{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "FCBT F{0D}{0A}{1B}y5{0D}F:02 B8 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT W{0D}{0A}{1B}y5{0D}W:00 00 00 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT R{0D}{0A}{1B}y5{0D}R:00 00 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT D{0D}{0A}{1B}y5{0D}D:FF 00 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT M{0D}{0A}{1B}y5{0D}M:00 00 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT K{0D}{0A}{1B}y5{0D}K:00 00 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "COPY T1.ATR RO3.ATR{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.ATR SYS.ATR{0D}{0A}{1B}x5{0D}       1 file copied{0D}{0A}A>{BUFIN}",
-    "FCBT S{0D}{0A}{1B}y5{0D}S:08 {0D}{0A}T1      ATR/00 20 {0D}{0A}HX      ATR/00 02 {0D}{0A}SYS     ATR/00 00 {0D}{0A}HID     ATR/00 00 {0D}{0A}RO2     ATR/00 00 {0D}{0A}RO3     ATR/00 00 {0D}{0A}BIG     ATR/00 00 {0D}{0A}BIG2    ATR/00 00 {0D}{0A}S:08 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "REN HID.ATR HY.ATR{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "TYPE HID.ATR{0D}{0A}{1B}x5{0D}File not found{0D}{0A}A>{BUFIN}",
-    "DEL SYS.ATR{0D}{0A}{1B}x5{0D}{0D}{0A}A>{BUFIN}",
-    "FCBT S{0D}{0A}{1B}y5{0D}S:07 {0D}{0A}T1      ATR/00 20 {0D}{0A}HX      ATR/00 02 {0D}{0A}HY      ATR/00 00 {0D}{0A}RO2     ATR/00 00 {0D}{0A}RO3     ATR/00 00 {0D}{0A}BIG     ATR/00 00 {0D}{0A}BIG2    ATR/00 00 {0D}{0A}S:07 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT X{0D}{0A}{1B}y5{0D}X:FF {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "FCBT S{0D}{0A}{1B}y5{0D}S:07 {0D}{0A}T1      ATR/00 20 {0D}{0A}HX      ATR/00 02 {0D}{0A}HY      ATR/00 00 {0D}{0A}RO2     ATR/00 00 {0D}{0A}RO3     ATR/00 00 {0D}{0A}BIG     ATR/00 00 {0D}{0A}BIG2    ATR/00 00 {0D}{0A}S:07 {0D}{0A}{0D}{0A}A>{BUFIN}",
-    "DIR *.ATR{0D}{0A}{1B}x5{0D}T1       ATR       8{0D}{0A}HY       ATR       0 84-01-01{0D}{0A}RO2      ATR       0 84-01-01{0D}{0A}RO3      ATR       8{0D}{0A}BIG      ATR       0 84-01-01{0D}{0A}BIG2     ATR       8{0D}{0A}       6 files   702464 bytes free{0D}{0A}A>{BUFIN}",
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}FCBT S{0D}{0A}{1B}y5S:08 {0D}{0A}T1      ATR/00 20 {0D}{0A}HID     ATR/00 02 {0D}{0A}SYS     ATR/00 04 {0D}{0A}RO      ATR/00 01 {0D}{0A}RO2     ATR/00 01 {0D}{0A}RO3     ATR/00 01 {0D}{0A}BIG     ATR/00 20 {0D}{0A}BIG2    ATR/00 20 {0D}{0A}S:08 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT O{0D}{0A}{1B}y5HID:00 00 00 {0D}{0A}SYS:00 00 00 {0D}{0A}RO :00 00 00 {0D}{0A}T1 :00 00 00 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5F:02 B9 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT B{0D}{0A}{1B}y5B:00 00 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5F:02 B9 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "COPY T1.ATR BIG2.ATR{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5F:02 B8 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT W{0D}{0A}{1B}y5W:00 00 00 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT R{0D}{0A}{1B}y5R:00 00 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT D{0D}{0A}{1B}y5D:FF 00 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT M{0D}{0A}{1B}y5M:00 00 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT K{0D}{0A}{1B}y5K:00 00 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "COPY T1.ATR RO3.ATR{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.ATR SYS.ATR{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "FCBT S{0D}{0A}{1B}y5S:08 {0D}{0A}T1      ATR/00 20 {0D}{0A}HX      ATR/00 02 {0D}{0A}SYS     ATR/00 00 {0D}{0A}HID     ATR/00 00 {0D}{0A}RO2     ATR/00 00 {0D}{0A}RO3     ATR/00 00 {0D}{0A}BIG     ATR/00 00 {0D}{0A}BIG2    ATR/00 00 {0D}{0A}S:08 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "REN HID.ATR HY.ATR{0D}{0A}A>{BUFIN}",
+    "TYPE HID.ATR{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
+    "DEL SYS.ATR{0D}{0A}A>{BUFIN}",
+    "FCBT S{0D}{0A}{1B}y5S:07 {0D}{0A}T1      ATR/00 20 {0D}{0A}HX      ATR/00 02 {0D}{0A}HY      ATR/00 00 {0D}{0A}RO2     ATR/00 00 {0D}{0A}RO3     ATR/00 00 {0D}{0A}BIG     ATR/00 00 {0D}{0A}BIG2    ATR/00 00 {0D}{0A}S:07 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT X{0D}{0A}{1B}y5X:FF {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT S{0D}{0A}{1B}y5S:07 {0D}{0A}T1      ATR/00 20 {0D}{0A}HX      ATR/00 02 {0D}{0A}HY      ATR/00 00 {0D}{0A}RO2     ATR/00 00 {0D}{0A}RO3     ATR/00 00 {0D}{0A}BIG     ATR/00 00 {0D}{0A}BIG2    ATR/00 00 {0D}{0A}S:07 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "DIR *.ATR{0D}{0A}T1       ATR       8{0D}{0A}HY       ATR       0 84-01-01{0D}{0A}RO2      ATR       0 84-01-01{0D}{0A}RO3      ATR       8{0D}{0A}BIG      ATR       0 84-01-01{0D}{0A}BIG2     ATR       8{0D}{0A}       6 files   702464 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

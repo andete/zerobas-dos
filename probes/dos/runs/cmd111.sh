@@ -5,7 +5,7 @@
 # D-CMD111 (Joost, 2026-12-19): how COMMAND.COM 1.11 -- the fixed build, Tim Paterson's (the MSX Wiki's SHA1
 # af5f2ef3...; the one most MSX2 machines and drives shipped with) -- differs from the 1.08 our recorded answers
 # come from. Each recorded script is run on the reference machines with Microsoft's MSXDOS.SYS 1.03 and COMMAND.COM
-# 1.11 (session_probe's MS_COMMAND_IMAGE: the file copied image to image from CMD111_IMAGE, hashed, never read) and
+# 1.11 (session_probe's DOSCMD: the file copied image to image from CMD111_IMAGE, hashed, never read) and
 # recorded into the temp root; then judged by tools/compare_recorded.py with the 1.08 answer (tests/recorded/) as
 # the reference: every difference is 1.11's against 1.08's.
 #   DOSDISK=... CMD111_IMAGE=<an image with COMMAND.COM 1.11> bash probes/dos/runs/cmd111.sh [script ...]
@@ -24,7 +24,7 @@ for s in $SUITES; do
   machines=${CMD111_MACHINES:-CF HB M2 M5}
   if [ "$s" = cmd_twodrive ]; then machines=M5; fi
   if [ "$s" = cmd_copyab ]; then machines="CF HB M2"; fi
-  MS_COMMAND_IMAGE="$T/command111.dsk" python3 -u probes/dos/session_probe.py $machines \
+  DOSCMD="$T/command111.dsk" python3 -u probes/dos/session_probe.py $machines \
       --script probes/dos/runs/$s.txt --record $T/$s.json > $T/$s.log 2>&1
   echo "######## $s"
   for m in $machines; do
