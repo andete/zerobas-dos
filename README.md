@@ -79,7 +79,7 @@ Problems found on real hardware or with real programs are very welcome; see [Con
 Download the zip from the [releases page](https://github.com/andete/zerobas-dos/releases). It contains:
 - a bootable 720 KB disk image (double-sided) with our two files and nothing of Microsoft's, ready for an emulator
   or to write to a floppy;
-- the same as a 360 KB single-sided image, for the single-sided drives common on MSX1 (from 0.5 on; 0.1-preview
+- the same as a 360 KB single-sided image, for the single-sided drives common on MSX1 (from 1.0 on; 0.1-preview
   has the 720 KB image only). Both boot on the four machines and C-BIOS in openMSX
   ([release_boot_20261219.out](evidence/release_boot_20261219.out));
 - `MSXDOS.SYS` and `COMMAND.COM` on their own;

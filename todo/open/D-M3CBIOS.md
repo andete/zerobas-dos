@@ -167,7 +167,8 @@
       disk). The all-zero-disk DIR now gives "Unsupported media type" (zerobas's split ruling)
       ([zb_cd8668ff1_20261219.out](../../evidence/zb_cd8668ff1_20261219.out)). FMAKE over a file with a freed slot
       before it keeps the file's own slot on all three references, ours and zerobas's
-      ([fmkslot_20261219.out](../../evidence/fmkslot_20261219.out)). The fixes 0.5 waited for are in.
+      ([fmkslot_20261219.out](../../evidence/fmkslot_20261219.out)). The fixes the release waited for are in.
       ⏸️ 2026-12-18, Joost: the next release is **0.5**, a full release (no longer a pre-release: genuinely useful
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.
+      ➕ 2026-12-19, Joost: that release is called **1.0**, not 0.5 (the notes above say 0.5 as they were written).
