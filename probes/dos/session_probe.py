@@ -26,6 +26,9 @@ A script is a list of steps, one per argument after --steps (or a file with one 
 --subject DIR puts the MSXDOS.SYS and / or COMMAND.COM found in DIR (ours, e.g. build/) on the disk copy in place of
               Microsoft's (deleted, then added as new files); the one not in DIR stays Microsoft's (the swap matrix)
               ZB_KEEPDATE=1: ours get the replaced entries' time and date (DIR rows as long as the reference's)
+MS_COMMAND_IMAGE=IMG (environment) Microsoft's COMMAND.COM taken from the disk image IMG in place of the test disk's
+              1.08 (deleted, then copied image to image by copy_file: hashed, never read) -- COMMAND.COM 1.11 (Joost,
+              2026-12-19); the subject's COMMAND.COM, if any, still replaces it
 --trace SYM (with --subject) breakpoints on labels of OUR MSXDOS.SYS's resident part (SYM: its pasmo symbol file,
               build/resident.sym): each BDOS call's C / DE / SP, A / HL after the ROM, and the warm boot, the load,
               the disk-error handler -- lines "TR ..." in the output. Our own code only: no PC of anyone else's
@@ -783,6 +786,9 @@ def main():
                     fat12_add(img, *name.split("."), open(os.path.join(subject, name), "rb").read())
         else:
             img = bytearray(open(DOS, "rb").read())    # a copy: the original is never attached
+        if os.environ.get("MS_COMMAND_IMAGE") and not (base and both):   # another build of Microsoft's COMMAND.COM
+            delete_file(img, "COMMAND.COM")
+            DC.copy_file(open(os.path.expanduser(os.environ["MS_COMMAND_IMAGE"]), "rb").read(), img, "COMMAND.COM")
         for name, path in corpus:                      # not ours: on before the guard's list is taken
             fat12_add(img, *name.upper().split("."), open(path, "rb").read())
         shown = bytes(img)                             # the guard's list of files that are not ours

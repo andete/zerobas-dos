@@ -158,7 +158,7 @@ def _chain(img, p, first):
 
 def disk_contents(img, own_files=()):
     """The root directory of a FAT12 image: per live entry name, attribute, size, date, time, first cluster, cluster
-    chain and the SHA-256 of its bytes; the bytes themselves only for names in `own_files` (files the probe wrote or
+    chain and the SHA-256 (and SHA1) of its bytes; the bytes themselves only for names in `own_files` (files the probe wrote or
     put there). Microsoft's DOS files are never returned as bytes, whatever `own_files` says."""
     img = bytes(img)
     p = bpb(img)
@@ -177,7 +177,8 @@ def disk_contents(img, own_files=()):
         body = b"".join(img[p["data_off"] + (c - 2) * clus:p["data_off"] + (c - 1) * clus] for c in chain)[:size]
         tm, dt = struct.unpack_from("<HH", e, 22)
         row = {"slot": i, "name": name, "attr": e[11], "size": size, "date": dt, "time": tm,
-               "first": first, "chain": chain, "sha256": hashlib.sha256(body).hexdigest()}
+               "first": first, "chain": chain, "sha256": hashlib.sha256(body).hexdigest(),
+               "sha1": hashlib.sha1(body).hexdigest()}  # (SHA1 too: the MSX Wiki names COMMAND.COM builds by it)
         if name in own_files and name.upper() not in DOS_FILES:
             row["bytes"] = body
         entries.append(row)
