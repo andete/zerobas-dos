@@ -13,3 +13,8 @@
       date and time; COPY of an empty file makes a 0-byte file; DATE after "Invalid date" ends at a bare Enter; MODE
       80 accepted on MSX2. Calls: no 0Eh FFh before the prompt's 19h; three 06h before a program starts. Stream: one
       blank line less after the banner, ESC x5 before the prompt. Next: Joost decides which to follow.
+      ⏸️ 2026-12-19, Joost: **shift to 1.11** -- zerobas-dos 1.0 follows COMMAND.COM 1.11 (Tim Paterson's), with
+      MSXDOS.SYS 1.03; zerobas told, to adjust its tests too. Steps: record tests/recorded/ again with 1.11
+      (MS_COMMAND_IMAGE); change our COMMAND.COM to match (the five behaviours, the calls, the stream; the stack and
+      size checks still hold); record the C-BIOS answers (tests/recorded_cb/) again; update docs/command/*.md, the
+      interface pages and the README's "compatible with" lines. Before the 1.0 tag.
