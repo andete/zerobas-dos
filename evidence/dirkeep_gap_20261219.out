@@ -1,0 +1,19 @@
+Result: in cmd_progenv's PROGENV A row, Microsoft's pair on the three references asks "Not ready" with only 23-27 interrupts (0.44-0.48 s) between the last FDC command (COMMAND.COM's load of PROGENV.COM ending) and the program's FOPEN -- well under the ~60 of the disk ROMs' media-check timer zerobas measured in Disk BASIC: the CF-3300 and the NMS 8250 seek and read at once, the VG-8020 + HBD-F1 raises it with no FDC command. zerobas 6786e4305 holds the sector after 21 (R=FF, no FDC command). The only $0005 calls in between: 1Ah (COMMAND, DMA 0080h), 09h ("E"), 08h (the key wait)
+Run: DOSDISK=<the reference disk> python3 -u probes/dos/runs/dirkeep_gap.py CF HB M2 CB
+
+CF: last disk call (entry) t=79.1043  last FDC command t=79.8538 (7FB8=D0)  08h t=79.8999  FOPEN t=80.3049
+    interrupts from the last FDC command to FOPEN's entry: 27  (0.451 s)
+    FDC commands from the 08h wait to 0.5 s after FOPEN: 80.3103:7FB8=11 80.7544:7FB8=82 80.7545:7FB8=D0
+    -> Not ready question
+HB: last disk call (entry) t=67.5448  last FDC command t=68.0978 (7FF8=D0)  08h t=68.1495  FOPEN t=68.5416
+    interrupts from the last FDC command to FOPEN's entry: 23  (0.444 s)
+    FDC commands from the 08h wait to 0.5 s after FOPEN: none
+    -> Not ready question
+M2: last disk call (entry) t=71.254  last FDC command t=71.8029 (7FF8=D0)  08h t=71.8484  FOPEN t=72.2869
+    interrupts from the last FDC command to FOPEN's entry: 25  (0.484 s)
+    FDC commands from the 08h wait to 0.5 s after FOPEN: 72.2924:7FF8=10 72.5563:7FF8=82 72.5940:7FF8=82 72.6316:7FF8=82 72.6693:7FF8=82 72.7069:7FF8=82 72.7445:7FF8=82 72.7822:7FF8=82
+    -> Not ready question
+CB: last disk call (entry) t=61.6713  last FDC command t=61.8601 (7FB8=80)  08h t=61.9180  FOPEN t=62.2811
+    interrupts from the last FDC command to FOPEN's entry: 21  (0.421 s)
+    FDC commands from the 08h wait to 0.5 s after FOPEN: none
+    -> R=FF

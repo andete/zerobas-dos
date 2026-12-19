@@ -50,6 +50,8 @@ ZB_MSX2=1    (environment) whether the first program uses what only an MSX2 has 
               (reads EXBRSA $FAF8). SUB, SCREEN and VDP mean MSX2 is used; VER and EXB only that it is looked for
 ZB_IRQ=FROM:TO (environment) between emulated seconds FROM and TO, the time of every interrupt taken at the $0038
               vector, whatever page 0 shows: "CL IRQ t=..." (gaps: interrupts off; typed keys are held 1/15 s)
+ZB_FDCW=ADDR,... (environment) the time and value of every write to these memory-mapped FDC command registers (the
+              hardware's address, from openMSX's FDC sources; no PC): "CL ... FDCW t=... 7F80=80"
 ZB_POLLS=1   (environment) each poll of a T: / P: / S: wait: "CL ... POLL same=N atprompt=0|1 crc=... csr=y,x" (a poll
               while page 3 is off its usual slot is taken again 2 ms later, not counted, ZB_POLLS or not)
 ZB_CART=PATH (environment) a cartridge image of ours in the first cartridge slot (e.g. m4_claim.asm, D-M4RELOC)
@@ -398,6 +400,11 @@ def calls_tcl(out):
         frm, to = os.environ["ZB_IRQ"].split(":")   # $0038 (whatever page 0 shows): when interrupts were on, nothing of
         extra.append(f'debug set_bp 0x0038 {{[machine_info time] >= {float(frm)} && '   # the code there (D-M4RELOC 4)
                      f'[machine_info time] <= {float(to)}}} {{clsay [format "IRQ t=%.4f" [machine_info time]]}}')
+    if os.environ.get("ZB_FDCW"):                 # ADDR,ADDR,... (D-DIRKEEP 2026-12-19): the time of every write to a
+        for ad in os.environ["ZB_FDCW"].split(","):  # memory-mapped FDC command register (openMSX's NationalFDC /
+            extra.append(f'debug set_watchpoint write_mem {int(ad, 16)} {{}} '   # PhilipsFDC: the hardware's own
+                         f'{{clsay [format "FDCW t=%.4f %04X=%02X" [machine_info time] {int(ad, 16)} '  # address)
+                         f'$::wp_last_value]}}')
     if os.environ.get("ZB_FCB"):                  # ruling 2026-12-16: the 37 bytes of the FCB an SFIRST call passes
         c += " FCB=[cap::fcbarg]"                   # (C = 11h, at DE), at the $0005 / $F37D crossing only (capture.tcl)
     if os.environ.get("ZB_STACK"):                # which addresses of $D400-$D5FF changed between two BUFIN calls (C = 0Ah):

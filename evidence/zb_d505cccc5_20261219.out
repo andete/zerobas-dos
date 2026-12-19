@@ -1,0 +1,30 @@
+Result: zerobas d505cccc5 (after e419a0370's unformatted-disk mount and D-EJECTOPEN): ours agrees with Microsoft's pair on cmd_format2 and cmd_progenv; Microsoft's pair there against the references is unchanged -- DIR on the all-zero disk still "File not found" (the references: "Disk error" on the CF-3300, "Unsupported media type" on the other three), cmd_progenv still 14 differences (the held directory sector)
+
+#### ZB_REV=d505cccc5 m3_zbfix.sh cmd_format2 cmd_progenv
+zerobas d505cccc5: machine ZBDOS_d505cccc5
+######## cmd_format2
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_progenv
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+
+#### cb_vs_ref.py --cb <Microsoft's answers on ZBDOS_d505cccc5> cmd_format2 cmd_progenv
+######## cmd_format2: closest CF: 6 difference(s)
+   step 9 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+   step 11 'S:': reference ('BAD_PARAMETER', ()) / C-BIOS ('PROMPT', 'A')
+   step 14 'S:': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Disk'), ('op', 'reading'))) / C-BIOS ('FILE_NOT_FOUND', ())
+   step 16 'S:': reference ('DATE_CURRENT', (('date', (1984, 1, 1)), ('dow', 'Sun'))) / C-BIOS ('FORMAT_DRIVE', ())
+   step 22 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+   step 29 'S:': reference ('PAUSE', ()) / C-BIOS ('SWAP_KEY', ())
+######## cmd_progenv: closest HB: 14 difference(s)
+   step 0 'T:PROGENV 1': reference ('own-program-output', 'F37D 19 00 C419 0300 C400') / C-BIOS ('own-program-output', 'F37D 19 00 1919 0300 C924')
+   step 45 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / C-BIOS ('own-program-output', 'R=FF')
+   step 47 'S:': reference ('PROMPT', 'A') / C-BIOS (nothing)
+   step 52 'U:E': reference (nothing) / C-BIOS ('BAD_COMMAND', ())
+   step 55 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / C-BIOS (nothing)
+   step 58 'S:': reference ('own-program-output', 'R=FF') / C-BIOS (nothing)
+   step 61 'U:E': reference (nothing) / C-BIOS ('BAD_COMMAND', ())
+   step 64 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / C-BIOS (nothing)
+   step 67 'S:': reference ('own-program-output', 'R=00') / C-BIOS (nothing)
+   step 70 'U:E': reference (nothing) / C-BIOS ('BAD_COMMAND', ())
+   step 73 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / C-BIOS (nothing)
+   step 75 'U:Ignore?': reference ('DISK_ERROR', (('drive', 'A'), ('kind', 'Not ready'), ('op', 'reading'))) / C-BIOS (nothing)
