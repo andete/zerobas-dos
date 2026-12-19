@@ -172,3 +172,7 @@
       in the emulation environment), once zerobas's pending fixes are in and validated here -- D-WPABORT2, D-FMTKEYS,
       D-BUFINTEMPLATE and CONST's B / H. No 0.2-preview.
       ➕ 2026-12-19, Joost: that release is called **1.0**, not 0.5 (the notes above say 0.5 as they were written).
+      ⏸️ 2026-12-19, Joost: **1.0 waits for the new C-BIOS** (Joost's, in the next days). zerobas tags the disk ROM
+      that goes into it; then CI moves from C-BIOS 0.34 to it (cbios_machine.py at the new version, Microsoft's
+      answers recorded there again, all 28 scripts checked), the README's 8-of-28 limit is updated, and only then
+      the 1.0 prep (wording, a fresh clean-room audit, the tag).
