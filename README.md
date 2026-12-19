@@ -40,6 +40,8 @@ About this project:
   measured.
 - [docs/spec-completeness.md](docs/spec-completeness.md): what had to be known before the code was written (a map,
   kept as it was; what is open now is in [TODO.md](TODO.md)).
+- [docs/machines.md](docs/machines.md): the 32 openMSX machines with a disk drive that ours was run on against
+  Microsoft's pair, beyond the four reference machines, and what differed (only timing and the machines' own ways).
 - [TODO.md](TODO.md): the work list.
 
 ## Status

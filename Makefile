@@ -9,7 +9,7 @@ PASMO ?= pasmo
 
 .DELETE_ON_ERROR:
 
-.PHONY: all dos release check audit-citations evidence-check temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test capture-live transplant-selftest
+.PHONY: all dos release check audit-citations evidence-check machines-check temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test capture-live transplant-selftest
 
 all: check dos
 
@@ -57,7 +57,7 @@ build/COMMAND.COM: src/command/command.asm src/inc/reloc.inc tools/reloc.py buil
 release: dos
 	$(PYTHON) -u tools/make_release.py
 
-check: temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test audit-citations evidence-check
+check: temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test audit-citations evidence-check machines-check
 
 audit-citations:
 	$(PYTHON) -u tools/audit_citations.py
@@ -70,6 +70,10 @@ temp-root-check:
 
 todo-check:
 	$(PYTHON) -u tools/todo_items.py --check
+
+# docs/machines.md is generated from the machine sweep's evidence, with every difference sorted (D-MSWEEP)
+machines-check:
+	$(PYTHON) -u tools/machines_page.py --check
 
 # every row of every recorded reference screen is a catalogued message class or a named non-message (C12), with a
 # control row that must be caught

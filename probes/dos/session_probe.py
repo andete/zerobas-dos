@@ -191,6 +191,10 @@ def set_attr(img, name, attr):
 # then tens), then the timer started (0Dh = 08h). openMSX advances it with emulated time from there.
 CLOCKED = {"M2", "M5"}
 TWO_DRIVES = {"M5"}                                # the NMS 8255: drive B holds a disk of its own
+if os.environ.get("SWEEP_CLOCK") == "1":           # D-MSWEEP: the SW machine has a clock chip
+    CLOCKED.add("SW")
+if os.environ.get("SWEEP_TWO") == "1":             # ... and a second drive
+    TWO_DRIVES.add("SW")
 
 
 def empty_disk():
@@ -414,7 +418,7 @@ def calls_tcl(out):
     return "\n".join(lines)
 
 
-def build(steps, out, dsk, clock=False, dskb=None):
+def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False):
     """A Tcl state machine: each step acts, then waits -- T: / P: until a drive prompt, Q: / S: until the screen has not changed for 2 s
     (60 s at most), K: and D: 0.3 s, W: the given time -- then the screen is saved and the next step starts."""
     acts = []
@@ -536,7 +540,24 @@ def build(steps, out, dsk, clock=False, dskb=None):
         # (no max(): CI's openMSX 21.0 Tcl has no tcl::mathfunc::max)
         "  set d [expr {0.25 - $::lag}]; if {$d < 0} { set d 0 }; set ::lag 0; after time $d stable }",
         'set ::p3 {}; set ::lag 0; set ::p3off 0',
+    ] + ([
+        # D-MSWEEP (boot_wait, the SW machine only): Enter only when a date prompt shows, the script once A> does.
+        # The fixed Enter at 14 s raced each DOS's boot on machines that boot sooner or later than the four
+        # references (FS-5500F1, HB-F500, HB-F700P: one pair took it as an empty line, the other never saw it)
+        "proc ::bootwait {n} {",
+        "  if {$n <= 0} { clsay BOOT_TIMEOUT; set ::p3 [get_selected_slot 3]; step; return }",
+        "  if {!$::dated && [string match -nocase {*enter new date*} [lastline]]} { set ::dated 1; type \"\\r\" }",
+        "  if {[atprompt]} { set ::p3 [get_selected_slot 3]; after time 2 step; return }",
+        "  after time 0.5 [list ::bootwait [expr {$n - 1}]] }",
+        "set ::dated 0; after time 8 { ::bootwait %d }" % int(float(os.environ.get("SWEEP_BOOTWAIT", "60")) * 2),
+    ] + [
+        # SWEEP_BOOTKEYS="row:mask ..." (D-MSWEEP): keys held from power-on for 10 s -- the key a machine's built-in
+        # software checks to be skipped (machines_bootkey.py)
+        f"keymatrixdown {r} {m}; after time 10 {{keymatrixup {r} {m}}}"
+        for r, m in (k.split(":") for k in os.environ.get("SWEEP_BOOTKEYS", "").split())
+    ] if boot_wait else [
         'after time 14 { set ::p3 [get_selected_slot 3]; type "\\r"; after time 4 step }',
+    ]) + [
         "after time 900 exit", ""])
 
 
@@ -803,7 +824,7 @@ def main():
         # the files under test, cmd_open_files's DEL *.*)
         disk0 = [{"name": e["name"], "size": e["size"]} for e in DC.disk_contents(open(dsk, "rb").read())["entries"]]
         script = probe_tmp.tmp(f"session_{key}.tcl")
-        open(script, "w").write(build(steps, out, dsk, clock=key in CLOCKED, dskb=dskb))
+        open(script, "w").write(build(steps, out, dsk, clock=key in CLOCKED, dskb=dskb, boot_wait=key == "SW"))
         errf = open(probe_tmp.tmp(f"session_{key}.err"), "w+b")    # a file, not a pipe: openMSX blocks once a
         p = subprocess.Popen(omsx_preflight.guarded(                  # full pipe is never read (2026-12-18, a Tcl
             [OMSX] + MACHINES[key] + ["-diska", dsk] + (["-diskb", dskb] if two else []) + (["-cart", os.environ["ZB_CART"]] if os.environ.get("ZB_CART") else []) + ["-command", "set renderer none; set sound_driver null",

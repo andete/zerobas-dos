@@ -45,6 +45,8 @@ MACHINES = {
     # C-BIOS's release disk machine with the same disk ROM; ZB_MACHINE / CB_MACHINE name another build
     "ZB": ["-machine", os.environ.get("ZB_MACHINE", "ZBDOS_8e3c68c95")],
     "CB": ["-machine", os.environ.get("CB_MACHINE", "CBDOS_v0_34")],
+    # D-MSWEEP: any openMSX machine, named by SWEEP_MACHINE (its clock and second drive: session_probe.py)
+    "SW": ["-machine", os.environ.get("SWEEP_MACHINE", "National_CF-3300")],
 }
 STAT = {0: "read+write returned", 1: "write skipped (read not a FAT)", 2: "READ HUNG", 3: "WRITE HUNG"}
 

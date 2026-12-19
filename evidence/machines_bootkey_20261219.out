@@ -1,0 +1,11 @@
+Result: the FS-A1F skips A1 Cockpit with DEL held at power-on (MSX Wiki); the FS-4600F / FS-4700F do not reach A> with nothing or CTRL+STOP held -- their menu is skipped by DIP switches, which openMSX does not emulate
+Run: make dos && python3 -u probes/dos/runs/machines_bootkey.py
+
+######## Panasonic_FS-A1F
+  none       no A>
+  DEL        A> (MSX-DOS booted)
+######## National_FS-4600F
+  none       no A>
+  CTRL+STOP  no A>
+######## National_FS-4700F
+  none       no A>

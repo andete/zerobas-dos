@@ -1,0 +1,363 @@
+Result: 32 machines swept (8 scripts each, Microsoft's MSXDOS.SYS 1.03 + COMMAND.COM 1.08 against ours): no difference that is ours -- what differs is timing (COPY stamps a few seconds apart, the step-29/31 Ctrl-STOP race either way); the FS-4600F / FS-4700F stay in their built-in software (DIP switches, not emulated) and are not judged; the FS-A1F boots with DEL held
+Run: DOSDISK=<the reference disk> python3 -u probes/dos/runs/msweep_run.py  (then the FS-A1F / FS-4600F / FS-4700F again after machines_bootkey.py)
+
+######## Canon_V-30F  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (7 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (5 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (1 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Gradiente_Expert_DD_Plus  (MSX, WD2793, 1 drive(s), clock 0, mapper 0)
+cmd_dir (7 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (3 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (2 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (9 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (4 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## National_FS-4600F  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (17 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+cmd_type (11 s): SW: AGREE  [Microsoft's run: 9 timeout(s) -- the script does not fit this machine]
+cmd_copy (18 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+cmd_progenv (16 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+cmd_edit (15 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+cmd_open_wp (12 s): SW: AGREE  [Microsoft's run: 11 timeout(s) -- the script does not fit this machine]
+cmd_attrs (15 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+cmd_wpdel (15 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+
+######## National_FS-4700F  (MSX2, WD2793, 1 drive(s), clock 1, mapper 0)
+cmd_dir (13 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+cmd_type (9 s): SW: AGREE  [Microsoft's run: 9 timeout(s) -- the script does not fit this machine]
+cmd_copy (13 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+cmd_progenv (13 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+cmd_edit (15 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+cmd_open_wp (11 s): SW: AGREE  [Microsoft's run: 11 timeout(s) -- the script does not fit this machine]
+cmd_attrs (15 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+cmd_wpdel (12 s): SW: AGREE  [Microsoft's run: 14 timeout(s) -- the script does not fit this machine]
+
+######## National_FS-5000F2  (MSX2, WD2793, 2 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (3 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (6 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (1 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## National_FS-5500F1  (MSX2, WD2793, 1 drive(s), clock 1, mapper 0)
+cmd_dir (7 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (3 s): SW: 6 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+      effect      drive A's disk: C2.TXT: reference (23, 0, 23937, 20517, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject (23, 0, 23937, 20514, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d3
+      effect      drive A's disk: C3.DAT: reference (20, 0, 23937, 20524, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65449801191e4560e7') / subject (20, 0, 23937, 20520, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65
+      effect      drive A's disk: C4.DAT: reference (3, 0, 23937, 20529, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject (3, 0, 23937, 20525, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441
+      effect      drive A's disk: C6.TXT: reference (6, 0, 23937, 20554, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2686e15e9529dbd') / subject (6, 0, 23937, 20551, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2
+      effect      drive A's disk: T1.BAK: reference (15, 0, 23937, 20540, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 23937, 20536, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8
+      effect      drive A's disk: T2.BAK: reference (9, 0, 23937, 20545, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject (9, 0, 23937, 20538, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c
+cmd_progenv (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (2 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## National_FS-5500F2  (MSX2, WD2793, 2 drive(s), clock 1, mapper 0)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (5 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (3 s): SW: 6 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+      effect      drive A's disk: C2.TXT: reference (23, 0, 23937, 20514, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject (23, 0, 23937, 20509, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d3
+      effect      drive A's disk: C3.DAT: reference (20, 0, 23937, 20521, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65449801191e4560e7') / subject (20, 0, 23937, 20517, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65
+      effect      drive A's disk: C4.DAT: reference (3, 0, 23937, 20526, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject (3, 0, 23937, 20523, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441
+      effect      drive A's disk: C6.TXT: reference (6, 0, 23937, 20551, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2686e15e9529dbd') / subject (6, 0, 23937, 20548, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2
+      effect      drive A's disk: T1.BAK: reference (15, 0, 23937, 20537, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 23937, 20533, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8
+      effect      drive A's disk: T2.BAK: reference (9, 0, 23937, 20540, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject (9, 0, 23937, 20536, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c
+cmd_progenv (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (7 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (2 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (8 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Panasonic_FS-A1F  (MSX2, TC8566AF, 1 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (1 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (7 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Panasonic_FS-A1FM  (MSX2, TC8566AF, 1 drive(s), clock 1, mapper 1)
+cmd_dir (3 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (1 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (5 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Panasonic_FS-A1FX  (MSX2+, TC8566AF, 1 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (6 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (5 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Panasonic_FS-A1WSX  (MSX2+, TC8566AF, 1 drive(s), clock 1, mapper 1)
+cmd_dir (7 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (4 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (5 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_edit (3 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (6 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (5 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (5 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Panasonic_FS-A1WX  (MSX2+, TC8566AF, 1 drive(s), clock 1, mapper 1)
+cmd_dir (3 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (5 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (4 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (7 s): SW: 1 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+      information step 29 'S:': reference ('PROMPT', 'A') / subject ('BREAK', ())
+cmd_edit (3 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (2 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (8 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Philips_NMS_8245  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (3 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (4 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (7 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (2 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Philips_NMS_8245-16  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (6 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (8 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (7 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (5 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (8 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Philips_NMS_8250-16  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (6 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (2 s): SW: 1 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+      information step 29 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (5 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (1 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Philips_NMS_8250-19  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (7 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (2 s): SW: 1 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+      information step 29 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+cmd_edit (6 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (1 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Philips_VG_8230  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (6 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (3 s): SW: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (6 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Philips_VG_8235-00  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (15 s): SW: 1 difference(s); accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took  [Microsoft's run: 12 timeout(s) -- the script does not fit this machine]
+      information step 29 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+cmd_edit (3 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (2 s): SW: 1 difference(s); accepted 2 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+      information step 31 'P:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+cmd_attrs (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Philips_VG_8235-19  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (6 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (16 s): SW: 1 difference(s); accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took  [Microsoft's run: 12 timeout(s) -- the script does not fit this machine]
+      information step 29 'S:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (2 s): SW: 1 difference(s); accepted 2 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+      information step 31 'P:': reference ('BREAK', ()) / subject ('PROMPT', 'A')
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (1 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Philips_VG_8235-20  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (6 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (16 s): SW: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took  [Microsoft's run: 12 timeout(s) -- the script does not fit this machine]
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (2 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (1 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Sanyo_MPC-25FD  (MSX2, WD2793, 1 drive(s), clock 1, mapper 0)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (6 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (7 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording  [Microsoft's run: 1 timeout(s) -- the script does not fit this machine]
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (5 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Sanyo_MPC-25FS  (MSX2, WD2793, 1 drive(s), clock 1, mapper 0)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (15 s): SW: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took  [Microsoft's run: 12 timeout(s) -- the script does not fit this machine]
+cmd_edit (3 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (2 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (5 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Sony_HB-701FD  (MSX, WD2793, 1 drive(s), clock 0, mapper 0)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (15 s): SW: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took  [Microsoft's run: 12 timeout(s) -- the script does not fit this machine]
+cmd_edit (3 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (3 s): SW: 1 difference(s); accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took  [Microsoft's run: 1 timeout(s) -- the script does not fit this machine]
+      information step 31 'P:': reference ('PROMPT', 'A') / subject ('BREAK', ())
+cmd_attrs (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (4 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording  [Microsoft's run: 3 timeout(s) -- the script does not fit this machine]
+
+######## Sony_HB-F1XD  (MSX2, WD2793, 1 drive(s), clock 1, mapper 0)
+cmd_dir (6 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (6 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (1 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Sony_HB-F1XDmk2  (MSX2, WD2793, 1 drive(s), clock 1, mapper 0)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (7 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (6 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Sony_HB-F500  (MSX2, WD2793, 1 drive(s), clock 1, mapper 0)
+cmd_dir (6 s): SW: AGREE
+cmd_type (1 s): SW: AGREE
+cmd_copy (3 s): SW: 5 difference(s)
+      effect      drive A's disk: C3.DAT: reference (20, 0, 23937, 20517, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65449801191e4560e7') / subject (20, 0, 23937, 20514, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65
+      effect      drive A's disk: C4.DAT: reference (3, 0, 23937, 20522, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject (3, 0, 23937, 20518, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441
+      effect      drive A's disk: C6.TXT: reference (6, 0, 23937, 20540, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2686e15e9529dbd') / subject (6, 0, 23937, 20537, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2
+      effect      drive A's disk: T1.BAK: reference (15, 0, 23937, 20531, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 23937, 20527, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8
+      effect      drive A's disk: T2.BAK: reference (9, 0, 23937, 20532, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject (9, 0, 23937, 20529, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c
+cmd_progenv (6 s): SW: AGREE
+cmd_edit (2 s): SW: AGREE
+cmd_open_wp (2 s): SW: AGREE
+cmd_attrs (7 s): SW: AGREE
+cmd_wpdel (2 s): SW: AGREE
+
+######## Sony_HB-F500P  (MSX2, WD2793, 1 drive(s), clock 1, mapper 0)
+cmd_dir (2 s): SW: AGREE
+cmd_type (5 s): SW: AGREE
+cmd_copy (2 s): SW: AGREE
+cmd_progenv (2 s): SW: AGREE
+cmd_edit (7 s): SW: AGREE
+cmd_open_wp (1 s): SW: AGREE
+cmd_attrs (2 s): SW: AGREE
+cmd_wpdel (1 s): SW: AGREE
+
+######## Sony_HB-F500_v2  (MSX2, WD2793, 1 drive(s), clock 1, mapper 0)
+cmd_dir (7 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (3 s): SW: 5 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+      effect      drive A's disk: C3.DAT: reference (20, 0, 23937, 20517, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65449801191e4560e7') / subject (20, 0, 23937, 20514, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65
+      effect      drive A's disk: C4.DAT: reference (3, 0, 23937, 20522, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject (3, 0, 23937, 20518, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441
+      effect      drive A's disk: C6.TXT: reference (6, 0, 23937, 20541, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2686e15e9529dbd') / subject (6, 0, 23937, 20537, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2
+      effect      drive A's disk: T1.BAK: reference (15, 0, 23937, 20531, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 23937, 20527, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8
+      effect      drive A's disk: T2.BAK: reference (9, 0, 23937, 20533, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject (9, 0, 23937, 20529, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c
+cmd_progenv (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (2 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (7 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Sony_HB-F700D  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (4 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_edit (7 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (1 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (9 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Sony_HB-F700F  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (11 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (3 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (6 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_progenv (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (6 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (6 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Sony_HB-F700P  (MSX2, WD2793, 1 drive(s), clock 1, mapper 1)
+cmd_dir (3 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (7 s): SW: 7 difference(s); accepted 1 x own wording
+      effect      drive A's disk: C2.TXT: reference (23, 0, 23937, 20512, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb') / subject (23, 0, 23937, 20507, '48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d3
+      effect      drive A's disk: C3.DAT: reference (20, 0, 23937, 20518, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65449801191e4560e7') / subject (20, 0, 23937, 20515, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65
+      effect      drive A's disk: C4.DAT: reference (3, 0, 23937, 20522, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject (3, 0, 23937, 20519, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441
+      effect      drive A's disk: C6.TXT: reference (6, 0, 23937, 20541, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2686e15e9529dbd') / subject (6, 0, 23937, 20538, '04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2
+      effect      drive A's disk: T1.BAK: reference (15, 0, 23937, 20531, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 23937, 20528, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8
+      effect      drive A's disk: T2.BAK: reference (9, 0, 23937, 20533, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject (9, 0, 23937, 20530, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c
+      stream      step 17 'T:DIR C*.* ': line 2: reference '     TXT      23  1-12-26 10:01a{0D}{0A}C3       DAT      20...' / subject '     TXT      23  1-12-26 10:00a{0D}{0A}C3       DAT      20...'
+cmd_progenv (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (6 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (4 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (7 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+
+######## Sony_HB-F900  (MSX2, WD2793, 2 drive(s), clock 1, mapper 1)
+cmd_dir (2 s): SW: AGREE; accepted 1 x a file under test in a listing; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+cmd_type (1 s): SW: AGREE; accepted 1 x own wording
+cmd_copy (6 s): SW: 4 difference(s); accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+      effect      drive A's disk: C3.DAT: reference (20, 0, 23937, 20514, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65449801191e4560e7') / subject (20, 0, 23937, 20509, '07babbe5fcfa9608166ee129d20622e8d2cafd8ddd726c65
+      effect      drive A's disk: C4.DAT: reference (3, 0, 23937, 20519, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441f99063eb8e04ca') / subject (3, 0, 23937, 20515, 'eaaa975001f4e0ecfaa3a8f3c25a5e0e3d605f4f399557c441
+      effect      drive A's disk: T1.BAK: reference (15, 0, 23937, 20528, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67') / subject (15, 0, 23937, 20525, '12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8
+      effect      drive A's disk: T2.BAK: reference (9, 0, 23937, 20529, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c1e67b2c08eca1f') / subject (9, 0, 23937, 20526, '46c2fdd005123aea74a3ba8a1ef691e916371d2a866c79316c
+cmd_progenv (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+cmd_edit (2 s): SW: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+cmd_open_wp (6 s): SW: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+cmd_attrs (3 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+cmd_wpdel (2 s): SW: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
