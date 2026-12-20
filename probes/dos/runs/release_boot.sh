@@ -11,7 +11,7 @@
 # Our own files only; no DOSDISK.
 #   make release && bash probes/dos/runs/release_boot.sh
 # Output as committed: evidence/release_boot_20261216.out (720 KB only), evidence/release_boot_20261219.out,
-#                      evidence/release_boot_20261220.out (1.0)
+#                      evidence/release_boot_20261220.out (1.0), evidence/release_boot101_20261220.out (1.0.1)
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/release_boot"

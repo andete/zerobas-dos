@@ -192,6 +192,15 @@ not be black-box-verified. State plainly what was re-run vs what could not be ve
 
 Newest first.
 
+### 2026-12-20 — paper trail, the diff since 1.0 (before 1.0.1)
+
+Two files, 16 lines (D-BDOSREGS): resident.asm's FCB return order and the ROM entered with AF = `$0044`, shell.asm's
+HL = `$5800` at a program's start. Every changed line cites [bregs_20261220.out](../evidence/bregs_20261220.out)
+or an earlier run (m1_regs, m1_ramp1). The probe, [bregs.asm](../probes/dos/bregs.asm) with
+[runs/bregs.sh](../probes/dos/runs/bregs.sh), is our own program: it calls `$0005` with markers in its registers and
+prints what comes back, and dumps only its own memory -- black-box. Microsoft's COMMAND.COM is copied and hashed by
+session_probe's `DOSCMD`, as before. No break. The mechanical floor: `make audit-citations` green.
+
 ### 2026-12-20 — paper trail, whole tree (before 1.0)
 
 The same two targets, two read-only reviewers briefed from the template above, one per target; neither edited a file

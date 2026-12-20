@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "probes", "dos"))
 from disk_probe_bdos import fat12_add  # noqa: E402
 
-VERSION = "1.0"
+VERSION = "1.0.1"
 DATE = (2026, 12, 20, 12, 0, 0)          # the release's date: the zip members' and the disk entries' stamp
 NAME = f"zerobas-dos-msxdos1-{VERSION}"
 FILES = ("MSXDOS.SYS", "COMMAND.COM")

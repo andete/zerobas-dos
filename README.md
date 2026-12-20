@@ -46,7 +46,8 @@ About this project:
 
 ## Status
 
-Version **1.0** is the first full release: it boots, the commands work, and programs start and return to the
+Version **1.0.1** (1.0, 2026-12-20, was the first full release; 1.0.1 gives back the registers of a DOS call and a
+program's start as Microsoft's: [D-BDOSREGS](todo/done/D-BDOSREGS.md)): it boots, the commands work, and programs start and return to the
 prompt, in an emulator. (The earlier 0.1-preview followed COMMAND.COM 1.08.)
 
 It has been tested in the [openMSX](https://openmsx.org) emulator on a National CF-3300 and a Philips VG-8020 with
@@ -77,7 +78,7 @@ Download the zip from the [releases page](https://github.com/andete/zerobas-dos/
 - a bootable 720 KB disk image (double-sided) with our two files and nothing of Microsoft's, ready for an emulator
   or to write to a floppy;
 - the same as a 360 KB single-sided image, for the single-sided drives common on MSX1. Both boot on the four machines and C-BIOS in openMSX
-  ([release_boot_20261220.out](evidence/release_boot_20261220.out));
+  ([release_boot101_20261220.out](evidence/release_boot101_20261220.out));
 - `MSXDOS.SYS` and `COMMAND.COM` on their own;
 - a short `README.TXT` and the licence.
 
