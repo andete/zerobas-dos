@@ -7,10 +7,11 @@
 # the session probe builds from the same blank base (zerobas's cb_formatted disk; for 360 KB make_release's
 # single_sided() of it) with both files ours, by the same two fat12_add calls in the same order -- so the runs below
 # boot the release's layout. Then that disk on the CF-3300, the VG-8020 + HBD-F1, the NMS 8250, the NMS 8255 and
-# C-BIOS 0.34 + zerobas's disk ROM: the date prompt answered (no-op where the clock skips it), DIR, MODE 40, DIR.
+# C-BIOS (0.35 since 2026-12-20) + zerobas's disk ROM: the date prompt answered (no-op where the clock skips it), DIR, MODE 40, DIR.
 # Our own files only; no DOSDISK.
 #   make release && bash probes/dos/runs/release_boot.sh
-# Output as committed: evidence/release_boot_20261216.out (720 KB only), evidence/release_boot_20261219.out
+# Output as committed: evidence/release_boot_20261216.out (720 KB only), evidence/release_boot_20261219.out,
+#                      evidence/release_boot_20261220.out (1.0)
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/release_boot"
@@ -21,9 +22,9 @@ for size in 720k 360k; do
 import glob, gzip, os, struct, sys
 sys.path.insert(0, "probes/dos"); sys.path.insert(0, "tools")
 from disk_probe_bdos import fat12_add
-from make_release import single_sided
+from make_release import single_sided, NAME
 size, t = sys.argv[1], sys.argv[2]
-rel = open(glob.glob(f"build/release/zerobas-dos-msxdos1-*-{size}.dsk")[0], "rb").read()
+rel = open(f"build/release/{NAME}-{size}.dsk", "rb").read()   # this version's, not an older one left in build/
 base = bytearray(gzip.open("tests/base/cb_formatted.dsk.gz").read())
 base = base if size == "720k" else single_sided(base)
 open(os.path.join(t, f"base_{size}.dsk"), "wb").write(base)     # the blank disk the runs below boot from

@@ -192,6 +192,33 @@ not be black-box-verified. State plainly what was re-run vs what could not be ve
 
 Newest first.
 
+### 2026-12-20 — paper trail, whole tree (before 1.0)
+
+The same two targets, two read-only reviewers briefed from the template above, one per target; neither edited a file
+or ran a probe. They looked hardest at what changed since 0.1-preview: in MSXDOS.SYS the SSW subslot fix, CALSLT /
+CALLF's interrupt state (D-CALSLTEI) and the 12-byte slimming; in COMMAND.COM the move to 1.11 (D-CMD111). The
+mechanical floor: 435 files, 3 allowed hits.
+
+- **No break in either target**: no forbidden-source citation, no orphan asm, no finding that is not a contract, no
+  probe that is not black-box, no private-only citation, no citation that does not resolve. The 1.11 chain
+  ([cmd111.sh](../probes/dos/runs/cmd111.sh), [cmd111_ext.txt](../probes/dos/runs/cmd111_ext.txt), the `DOSCMD` copy
+  in session_probe.py) copies and hashes Microsoft's file and observes it at the interface only; MODE's MSX2 test reads
+  the published version byte at `$002D`, 1.11's own way not measured.
+- **Citation gaps, fixed** (comments and pages only; MSXDOS.SYS and COMMAND.COM byte for byte the same): comments
+  still describing 1.08 (the cursor-on before a program, DATE's empty answer, COPY onto itself / its dates / an empty
+  target); BREAKX and CALSLT / RDSLT tagged with the MSX2 Technical Handbook; the variables' range in msxdos.inc;
+  reloc.py's "measured with 1.08"; the lower-case Abort/Retry/Ignore keys now measured; program-environment.md's
+  interrupt rule for CALSLT / CALLF; COPY's bad-drive count on the next row in 1.11 (COPY.md, shell.md); FORMAT's
+  prompt row (FORMAT.md, shell.md).
+- **Left as they are:** `src/inc/bdos.inc` is used only by a probe (`probes/dos/stubsp.asm`), not by the shipped
+  files; the handbook section cited for `$002D` (ch.2) is not checkable from the repository's text (the byte itself is
+  published interface).
+- **For a ruling:** the MSX Wiki (on the ✗ list) is used only to tell which binary is which -- Tim Paterson's
+  COMMAND.COM 1.11 against Hal-F's build, by SHA1, and which machines shipped 1.11 (D-CMD111, cmd111.sh,
+  find_command.py). No code, finding or contract depends on it: every 1.11 behaviour was measured. Proposed: a ✗
+  source may name which binary is which, never describe behaviour. Still open from 2026-12-16: the statistics in
+  [rom-surface.md](interface/rom-surface.md) over the disk ROM's RAM bytes.
+
 ### 2026-12-16 — paper trail, whole tree (before the first public release)
 
 **In zerobas-dos** the targets are `src/msxdos/` (with `src/inc/msxdos.inc`, `bdos.inc`, `reloc.inc` and

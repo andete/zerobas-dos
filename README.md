@@ -46,8 +46,8 @@ About this project:
 
 ## Status
 
-Version **1.0**, the first full release, is being prepared: it boots, the commands work, and programs start and
-return to the prompt, in an emulator. Until it is tagged, the download is 0.1-preview.
+Version **1.0** is the first full release: it boots, the commands work, and programs start and return to the
+prompt, in an emulator. (The earlier 0.1-preview followed COMMAND.COM 1.08.)
 
 It has been tested in the [openMSX](https://openmsx.org) emulator on a National CF-3300 and a Philips VG-8020 with
 the HBD-F1 drive (MSX1), and a Philips NMS 8250 and NMS 8255 (MSX2). Each test session is recorded with Microsoft's two files, then
@@ -68,9 +68,6 @@ Known limits:
 - A cartridge that takes RAM from the disk ROM pushes MSX-DOS lower in memory. Microsoft's DOS copes with up to 27
   pages (256 bytes each) of this, ours with 25; beyond that ours stops with "not enough memory"
   (a known limit, as no known cartridge takes that much: [D-M4RELOC](todo/done/D-M4RELOC.md)).
-- One small difference from Microsoft's remains: `COPY` from a drive that does not exist, the first time after the
-  start: Microsoft's shows "Write error" after "Invalid drive specification" (it reads leftover memory), ours does
-  not ([COPY.md](docs/command/COPY.md)).
 
 Problems found on real hardware or with real programs are very welcome; see [Contributing](#contributing).
 
@@ -79,9 +76,8 @@ Problems found on real hardware or with real programs are very welcome; see [Con
 Download the zip from the [releases page](https://github.com/andete/zerobas-dos/releases). It contains:
 - a bootable 720 KB disk image (double-sided) with our two files and nothing of Microsoft's, ready for an emulator
   or to write to a floppy;
-- the same as a 360 KB single-sided image, for the single-sided drives common on MSX1 (from 1.0 on; 0.1-preview
-  has the 720 KB image only). Both boot on the four machines and C-BIOS in openMSX
-  ([release_boot_20261219.out](evidence/release_boot_20261219.out));
+- the same as a 360 KB single-sided image, for the single-sided drives common on MSX1. Both boot on the four machines and C-BIOS in openMSX
+  ([release_boot_20261220.out](evidence/release_boot_20261220.out));
 - `MSXDOS.SYS` and `COMMAND.COM` on their own;
 - a short `README.TXT` and the licence.
 
@@ -149,13 +145,13 @@ outputs in [evidence/](evidence/).
 Replay Microsoft's files against the recordings (this checks the test setup itself):
 
 ```bash
-DOSDISK=/path/to/msxdos103.dsk bash probes/dos/runs/recorded.sh verify
+DOSDISK=/path/to/msxdos103.dsk DOSCMD=/path/to/command111.dsk bash probes/dos/runs/recorded.sh verify
 ```
 
 Run our two files through one session, here `cmd_dir`:
 
 ```bash
-SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" DOSDISK=/path/to/msxdos103.dsk bash probes/dos/runs/subject.sh cmd_dir
+SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" DOSDISK=/path/to/msxdos103.dsk DOSCMD=/path/to/command111.dsk bash probes/dos/runs/subject.sh cmd_dir
 ```
 
 Run what CI runs, our files on C-BIOS, with no Microsoft file needed:

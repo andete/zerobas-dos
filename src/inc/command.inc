@@ -56,8 +56,8 @@ EXPTBL   equ 0FCC1h     ; the main ROM's slot (its first byte)               [MS
 DROMON   equ 0F368h     ; the disk ROM's RAM routine: the disk ROM into page 1               [rom-surface.md]
 DRBASIC  equ 4022h      ; the disk ROM's entry to Disk BASIC (BASIC)                         [rom-surface.md]
 DRFMT    equ 4025h      ; the disk ROM's FORMAT dialogue, returns                            [rom-surface.md]
-CALSLT   equ 001Ch      ; call IX in slot IYH (MSXDOS.SYS's page 0)
-RDSLT    equ 000Ch      ; read the byte at HL in slot A (MSXDOS.SYS's page 0); interrupts off after
+CALSLT   equ 001Ch      ; call IX in slot IYH (MSXDOS.SYS's page 0)                         [MSX2 TH ch.3, appx 1]
+RDSLT    equ 000Ch      ; read the byte at HL in slot A (MSXDOS.SYS's page 0); interrupts off after [MSX2 TH appx 1, program-environment.md]
 INITXT   equ 006Ch      ; SCREEN 0, the width LINL40, the screen cleared
 INIT32   equ 006Fh      ; SCREEN 1, the width LINL32, the screen cleared
 

@@ -9,9 +9,10 @@
 ; has wildcards). Text mode (/A) reads a source up to its first Ctrl-Z and ends the target with one; binary (/B)
 ; copies every byte. With no switch: text when several files go into one, else binary. The calls follow Microsoft's
 ; (COPY.md, "How it runs"): every source read into the buffer first, then each target made, written, closed; a full
-; buffer written out and the source and target opened again, so a file copied onto itself keeps one buffer's bytes.
-; The date and time are kept for one file read and written binary; a target nothing was read for is not made. All
-; measured: COPY.md, cmd_copy, cmd_copy2, cmd_open_files, m2_copycalls.
+; buffer written out and the source and target opened again. COMMAND.COM 1.11 (D-CMD111): a file copied onto itself
+; is refused ("File cannot be copied onto itself"); each target of a one-to-one copy, or one source into one target,
+; keeps its own source's date and time when read and written binary; a target nothing was read for is made empty
+; (0 bytes). All measured: COPY.md, cmd_copy, cmd_copy2, cmd_open_files, m2_copycalls, cmd111_20261219.out.
 
 CP_A    equ 1                   ; a mode: text
 CP_B    equ 2                   ; binary
@@ -179,7 +180,7 @@ cpd1:   ld a,c
         ld (cpout),hl
         xor a
         ld (cpidx),a
-        call cptmd              ; the date may be kept: one source, read and written binary, not a device (the one
+        call cptmd              ; the date may be kept: one-to-one or one source, binary, not a device (the one
         ld c,0                  ; file is counted when the target is closed)
         cp CP_B
         jr z,cpk1
@@ -507,7 +508,7 @@ cpreopen:
         ret
 
 ; cpwrite: every header in the buffer, in order: made (FMAKE) or opened again (FOPEN), its bytes written, the date
-; and time kept if they may be, closed. A target nothing was read for is not made. A target not yet
+; and time kept if they may be, closed. A target nothing was read for is made empty (1.11). A target not yet
 ; ended moves to the buffer's start, to go on
 cpwrite:
         ld hl,TPA

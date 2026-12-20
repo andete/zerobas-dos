@@ -47,6 +47,7 @@ A>
 | Ctrl-C at "Strike a key when ready" | "Aborted", back at `A>`; nothing written | `[M [cmd_open_wp.json](../../tests/recorded/cmd_open_wp.json), [cmd_format2.json](../../tests/recorded/cmd_format2.json)]` (all four) |
 | any other key, digit in the list | the disk is formatted; "Format complete"; back at `A>` -- no "format another?" question | `[M]` |
 | any other key, digit not in the list (`9`) | "Bad parameter", back at `A>`; the disk is untouched | `[M]` |
+| back at `A>`, every way | COMMAND.COM 1.11 starts a new row (CR LF) before the prompt after FORMAT always, as after TYPE ([shell.md](../interface/shell.md) item 4) | `[M [cmd111_20261219.out](../../evidence/cmd111_20261219.out)]` |
 
 ### The format list: the disk ROM's, per machine
 

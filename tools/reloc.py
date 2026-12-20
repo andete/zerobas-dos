@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: BSD-2-Clause
 """reloc -- the relocation table of MSXDOS.SYS or COMMAND.COM (D-M4RELOC, docs/build-design.md section 2, Relocation).
 
-Microsoft's MSX-DOS 1.03 moves down by whole pages when the disk ROM's RAM starts below $DC80, and COMMAND.COM 1.08
-moves with it (m4_claim_20261216.out, m4_cmdplace_20261216.out). Ours do the same: every address of ours is written
+Microsoft's MSX-DOS 1.03 moves down by whole pages when the disk ROM's RAM starts below $DC80, and COMMAND.COM moves
+with it (measured with 1.08: m4_claim_20261216.out, m4_cmdplace_20261216.out). Ours do the same: every address of ours is written
 as its value for MSX-DOS at $D606 less SHIFT (src/inc/msxdos.inc, command.inc). This tool assembles the file again
 with SHIFT = $100 and $200 (copies of src/ under build/r1_msxdos, build/r2_msxdos, ..., the same pasmo steps as the Makefile; their
 symbol files are the moved build's, for tracing a moved run: session_probe --trace build/r1_msxdos/build/resident.sym), checks

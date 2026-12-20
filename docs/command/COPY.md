@@ -65,7 +65,7 @@ otherwise, the row says so.
 | `COPY T1.TXT PRN`, `COPY T1.TXT LST` (no printer) | waits for the printer; **CTRL+STOP** ends it with `^C` (a typed Ctrl-C does not) | | `[M [cmd_more_20261213.out](../../evidence/cmd_more_20261213.out)]` |
 | onto a write-protected disk | "Write protect error writing drive A" / "Abort, Retry, Ignore?"; R asks again, I goes on to the next write (asked again), **A is followed by a second question** (a second A ends it) | nothing written | `[M [cmd_open_wp.json](../../tests/recorded/cmd_open_wp.json)]` |
 | over an existing file on a write-protected disk | the same question once; `A` ends it | nothing written, the old file kept whole | `[M [cmd_wpdel.json](../../tests/recorded/cmd_wpdel.json)]` |
-| a drive that is not there (`COPY C:X Y`, `COPY T1.TXT C:`, `COPY T1.TXT+C:X Z.TXT`, ...) | `Invalid drive specification` and the count on the same row: `Invalid drive specification       0 files copied` (1.08 also said `Write error` the first time after COMMAND.COM was loaded: Implementation notes; 1.11 does not) | nothing | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
+| a drive that is not there (`COPY C:X Y`, `COPY T1.TXT C:`, `COPY T1.TXT+C:X Z.TXT`, ...) | `Invalid drive specification`, then the count on the next row: `       0 files copied` (1.08 put the count on the same row, and also said `Write error` the first time after COMMAND.COM was loaded: Implementation notes; 1.11 does not) | nothing | `[M [cmd_drive.json](../../tests/recorded/cmd_drive.json)]` |
 
 Every file's bytes were identical on the three machines `[M]`.
 

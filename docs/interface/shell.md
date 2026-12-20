@@ -125,7 +125,7 @@ the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-1
 3. **A command's last line has no CR LF:** `File not found`, `Rename error`, `Invalid drive specification`, DIR's
    `bytes free`, COPY's `files copied`, `Bad command or file name` end at the cursor; the next prompt ends them.
    (1.08: `Bad command or file name` had its own CR LF, so an empty row followed it.)
-4. **The prompt:** CR LF **only when the command printed something** (TYPE always: `TYPE NUL` too), CURDRV, the
+4. **The prompt:** CR LF **only when the command printed something** (TYPE and FORMAT always: `TYPE NUL` too), CURDRV, the
    drive letter and `>`, BUFIN. So a command that prints nothing (ERASE, REN, VERIFY ON, a time set) leaves no
    empty row. After an **empty line**: LF after BUFIN, then the prompt on the next row (the calls: `0A 02 19 02*2
    0A`). The same for a line whose command name starts with a control character (`^B`, or `^A` from a batch file):
@@ -139,7 +139,7 @@ the four references (`calls` in [tests/recorded/](../../tests/recorded/), 2026-1
 5. **A drive named** is checked against that count, with no call (no LOGIN): `B:` alone is SELDSK with E = 1 and
    nothing more; a drive at or above the count -- `C:`, `H:`, `C:PROG`, `DIR C:`, `TYPE C:X`, `DEL C:X`, `REN C:X Y`,
    any name of a COPY -- is `Invalid drive specification`, before any file is touched (COPY: then its count, `0 files
-   copied`, on the same row; REN's second name is not checked: `REN X C:Y` is a Rename error). Recorded: cmd_drive
+   copied`, on the next row -- 1.08: on the same row; REN's second name is not checked: `REN X C:Y` is a Rename error). Recorded: cmd_drive
    on the four references. (1.08 also printed a stale `Write error` after COPY's; 1.11 does not.)
 6. **A program** (`FN0`): SETDTA, SFIRST of `FN0.???` (the first `.COM` or `.BAT` in the directory wins, others
    passed with SNEXT; none: `Bad command or file name`; [command-line.md](../command/command-line.md)), FOPEN, then

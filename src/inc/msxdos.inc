@@ -23,7 +23,7 @@ WARMF    equ 0D61Ah-SHIFT     ; COMMAND.COM's warm flag (0: start as at power-on
 CELLEND  equ 0D6D4h-SHIFT     ; the last of COMMAND.COM's cells, $D613-$D6D4: its batch area reaches $D6D4 (a full
                         ; command line, m1_batcharea_20261215.out)                      [build-design.md 3.2]
 SYSSTK   equ 0DC00h-SHIFT     ; our stack top; COMMAND.COM is entered with SP here            [shell.md]
-VARS     equ 0DC00h-SHIFT     ; our variables, $DC00-$DC5A (spare: nothing else writes there)  [build-design.md 3.1]
+VARS     equ 0DC00h-SHIFT     ; our variables, $DC00-$DC17 (spare: nothing else writes there)  [build-design.md 3.1]
 RTBASE   equ 0DC18h-SHIFT     ; the disk-error handler's long texts, copied there at the start (restext.asm)
 LDFCB    equ 0DC5Bh-SHIFT     ; the FCB COMMAND.COM is loaded with (IY at its entry)          [shell.md, rom-surface.md]
 RESEND   equ 0DC80h-SHIFT     ; the end of our part, as passed to $50A9 (DE)                  [rom-surface.md]

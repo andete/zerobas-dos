@@ -187,7 +187,7 @@ extern: ld hl,(cmdpos)          ; the name (and its drive) into an FCB of ours, 
         jp nz,badcmd
         ld hl,3F3Fh             ; as Microsoft's calls it (shell.md, m2_slice4): SETDTA, SFIRST of NAME.??? -- the
         ld (cmdfcb+9),hl        ; first entry in the directory that is a .COM or a .BAT wins, others are passed
-        ld hl,003Fh             ; with SNEXT (none: Bad command) -- FOPEN, the cursor on (ESC y5, CR); a .COM:
+        ld hl,003Fh             ; with SNEXT (none: Bad command) -- FOPEN; a .COM: the cursor on (ESC y5 by 06h, ext3),
         ld (cmdfcb+11),hl       ; SETDTA $0100, one RDBLK of bytes up to us, SETDTA $0080; a .BAT: its first line
                                 ; (+12, the extent, 0)
         ld de,TPA               ; the search's DMA: $0100, where the program goes ($0080 holds its tail)

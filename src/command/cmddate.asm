@@ -169,8 +169,8 @@ dpa3:   call getnum             ; BC, carry if no digit (DE kept)
         ex de,hl
         pop bc
         jr nc,dpa3a
-        ld a,b                  ; no digit here: no line; on the third field when it is the year (3-3- on format 1),
-        cp 2                    ; the next empty answer goes to SDATE (dtask)
+        ld a,b                  ; no digit here: no line (NZ). 1.08 sent the next empty answer to SDATE when this
+        cp 2                    ; was the year field; 1.11 does not (DATE.md, D-CMD111), so every path below returns NZ
         jr nz,nzret
         ld a,c
         or a

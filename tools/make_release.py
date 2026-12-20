@@ -22,8 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "probes", "dos"))
 from disk_probe_bdos import fat12_add  # noqa: E402
 
-VERSION = "0.1-preview"
-DATE = (2026, 12, 16, 12, 0, 0)          # the release's date: the zip members' and the disk entries' stamp
+VERSION = "1.0"
+DATE = (2026, 12, 20, 12, 0, 0)          # the release's date: the zip members' and the disk entries' stamp
 NAME = f"zerobas-dos-msxdos1-{VERSION}"
 FILES = ("MSXDOS.SYS", "COMMAND.COM")
 
@@ -32,15 +32,15 @@ README = f"""zerobas-dos {VERSION} -- an open-source MSX-DOS 1
 
 THIS IS MSX-DOS 1, NOT MSX-DOS 2 (and not Nextor).
 
-zerobas-dos is a clean-room, open-source replacement for Microsoft's MSXDOS.SYS 1.03 and COMMAND.COM 1.08, the
+zerobas-dos is a clean-room, open-source replacement for Microsoft's MSXDOS.SYS 1.03 and COMMAND.COM 1.11, the
 MSX-DOS 1 found on most MSX1 and MSX2 disk systems. It runs MSX-DOS 1 programs (.COM files) and batch files, and
 has the same built-in commands (DIR, TYPE, COPY, DEL, REN, DATE, TIME, MODE, VERIFY, PAUSE, REM, BASIC, FORMAT).
 It does not have MSX-DOS 2's subdirectories, memory mapper support or environment items.
 
-This is a PREVIEW. It boots, the command line works, and programs start and return. It has been tested only in
-the openMSX emulator, on four machines (National CF-3300, Philips VG-8020 with the HBD-F1 drive, Philips NMS 8250
-and NMS 8255) and on C-BIOS. It has NOT yet run on a real MSX. Known differences from Microsoft's are listed in
-the project's README.
+It boots, the command line works, and programs start and return. It has been tested in the openMSX emulator: on
+four machines (National CF-3300, Philips VG-8020 with the HBD-F1 drive, Philips NMS 8250 and NMS 8255), where it
+answers as Microsoft's files do in every recorded test session, and on C-BIOS 0.35. It has NOT yet run on a real
+MSX. Known differences from Microsoft's are listed in the project's README.
 
 
 What is in this zip
@@ -72,8 +72,8 @@ two files). The disk ROM starts MSXDOS.SYS, which loads COMMAND.COM.
 Your own programs and batch files go on the same disk; type a program's name at A> to run it.
 
 
-Known limits of this preview
-----------------------------
+Known limits
+------------
 
 - Not yet run on real hardware.
 - When a cartridge takes RAM from the disk ROM, MSX-DOS sits lower in memory. Ours handles 25 pages of 256 bytes

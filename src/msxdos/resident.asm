@@ -169,7 +169,8 @@ ftab:                ; from 01h: each function's de-facto entry (rom-surface.md,
         dw 46BAh           ; 2F RDABS
         dw 4720h           ; 30 WRABS
 
-; ---- the handlers the ROM reaches through $F323 and $F325 ----
+; ---- the handlers the ROM reaches through $F323 and $F325 (pointers to a word holding the address: rom-surface.md,
+; DISKVE / BREAKV; build-design.md 3.3) ----
 r_dskv: dw dskerr
 r_brkv: dw brk
 
@@ -179,9 +180,9 @@ r_brkv: dw brk
 ; code of COMMAND.COM's runs from the Ctrl-C to the answer): "Terminate batch file (Y/N)?" on a new row, the key
 ; echoed (no new row after Y or N; after another key one, and the question again); Y writes $D619 (0: the batch ends), N leaves it (the batch goes on), any other key asks again on the next
 ; row; then the warm boot, both ways (batch.md).
-brk:    ld iy,(0FCC0h)          ; first wait until CTRL+STOP is let go (BREAKX through CALSLT, the main ROM's
-                                ; slot from EXPTBL): the ROM's output checks it per character and would enter
-                                ; us again from inside our own "^C" (m1_more_20261215.out)
+brk:    ld iy,(EXPTBL-1)        ; first wait until CTRL+STOP is let go (BREAKX $00B7 through CALSLT, the main ROM's
+                                ; slot from EXPTBL; MSX2 TH appendix 1): the ROM's output checks it per character
+                                ; and would enter us again from inside our own "^C" (m1_more_20261215.out)
         ld ix,00B7h
         call 001Ch
         jr c,brk
@@ -357,8 +358,8 @@ de_x:   pop iy
         pop ix
         ret
 
-; ask: print HL's text, read a key (CONIN: echoed), then a new line; A = the key, lower case as upper case (a, r, i,
-; y, n: not measured on the references). pstr: print HL's text up to its character with bit 7 set. crlf: a new line.
+; ask: print HL's text, read a key (CONIN: echoed), then a new line; A = the key, lower case as upper case (a, r, i
+; as A, R, I on all four references: program-environment.md, review_measure_20261219.out; y, n: not measured). pstr: print HL's text up to its character with bit 7 set. crlf: a new line.
 ask:    call pstr               ; the question, then a key (echoed), upper case
         ld c,1
         call r_disp
