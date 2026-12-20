@@ -1,0 +1,917 @@
+Result: 2026-12-20, after the register fixes (D-BDOSREGS): every recorded script agrees -- both ours on the four references 116 / 116, our MSXDOS.SYS with Microsoft's COMMAND.COM 1.11 116 / 116, both ours on C-BIOS 0.35 28 / 28. bregs (the end): a program's entry AF, BC, DE, HL as Microsoft's under every pair (HL = $5800; the swap's AF = $0044, was $0108); after an FCB function BC = 0 and HL = 0, A as Microsoft's, DE = the FCB + 37 (Microsoft's: + 32 / 33 / 36 / 37 / 15, not matched), the same on the CF-3300, the NMS 8250 and C-BIOS but where the ROM itself sets them (SETRND's A on zerobas's ROM, a failed FOPEN's HL, SDATE); F, IX and IY stay the ROM's, as under Microsoft's. SETRND's A (Microsoft's 25h on the CF-3300) not matched: Microsoft enters each FCB function with its own A.
+
+#### DOSDISK=... DOSCMD=... bash probes/dos/runs/regs101.sh
+#### both ours, the references
+######## cmd_attrs
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_basic
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_batch
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_copy
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copy2
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 6 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copyab
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+######## cmd_datewidth
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_delren
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_dir
+CF: AGREE; accepted 2 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_edit
+CF: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_fmtctlc
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_mode2
+CF: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_more
+CF: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_date
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_open_files
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_misc
+CF: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_wp
+CF: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_progenv
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_reload_drive
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_twodrive
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_type
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_wpdel
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_wplower
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## session_ctrl
+CF: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_errors
+CF: AGREE; accepted 4 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 3 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 2 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## session_reload
+CF: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+#### our MSXDOS.SYS, Microsoft's COMMAND.COM 1.11, the references
+######## cmd_attrs
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_basic
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_batch
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_copy
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_copy2
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_copyab
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+######## cmd_datewidth
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_delren
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_dir
+CF: AGREE; accepted 2 x a file under test in a listing; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording
+M2: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording
+M5: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording
+######## cmd_drive
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_edit
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_fmtctlc
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_format
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_format2
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_misc
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_mode2
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_more
+CF: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_open_date
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_open_files
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_open_misc
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_open_wp
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_progenv
+CF: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_reload_drive
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_twodrive
+M5: AGREE; accepted 1 x own wording
+######## cmd_type
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_wpdel
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## cmd_wplower
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+######## session_ctrl
+CF: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+HB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M2: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+M5: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_errors
+CF: AGREE; accepted 4 x a file under test in a listing; accepted 1 x own wording
+HB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x own wording
+M2: AGREE; accepted 2 x a file under test in a listing; accepted 1 x own wording
+M5: AGREE; accepted 2 x a file under test in a listing; accepted 1 x own wording
+######## session_reload
+CF: AGREE; accepted 1 x own wording
+HB: AGREE; accepted 1 x own wording
+M2: AGREE; accepted 1 x own wording
+M5: AGREE; accepted 1 x own wording
+#### both ours, C-BIOS 0.35
+######## cmd_dir
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_type
+CB: AGREE; accepted 1 x own wording
+######## cmd_copy
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_delren
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CB: AGREE; accepted 1 x own wording
+######## cmd_batch
+CB: AGREE; accepted 1 x own wording
+######## cmd_format
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_date
+CB: AGREE; accepted 1 x own wording
+######## cmd_open_misc
+CB: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_files
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_wp
+CB: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copy2
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_reload_drive
+CB: AGREE; accepted 1 x own wording
+######## cmd_progenv
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_datewidth
+CB: AGREE; accepted 1 x own wording
+######## cmd_edit
+CB: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_more
+CB: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_ctrl
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_reload
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## session_errors
+CB: AGREE; accepted 2 x a file under test in a listing; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CB: AGREE; accepted 1 x own wording
+######## cmd_copyab
+CB: AGREE; accepted 1 x own wording
+######## cmd_attrs
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_wpdel
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_wplower
+CB: AGREE; accepted 1 x own wording
+######## cmd_fmtctlc
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_mode2
+CB: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording
+#### bregs
+######## CF ms
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F195 DA40
+   |DC70143A5C00E67F5F0E1BCD0500E55F
+   |4C83
+-- step 5: 'T:BREGS 1'
+   |13 FF45 0000052000FF F195 2468
+   |16 0044 000005200000 F195 EBF5
+   |15 0044 000005210000 F195 DA40
+   |15 0044 000005210000 F195 DA40
+   |10 0042 000005200000 F195 DA40
+   |0F 0044 000005200000 F195 EBF5
+   |14 0044 000005210000 F195 DA40
+   |14 0044 000005210000 F195 DA40
+   |23 0044 000005240000 DA40 EBF5
+   |24 2500 000005240025 1357 DA40
+   |21 0044 000005240000 F195 DA40
+   |22 0044 000005240000 F195 DA40
+   |10 0093 000005200000 F195 DA40
+-- step 6: 'T:BREGS 2'
+   |0F 0044 000005200000 F195 EBF5
+   |27 0042 00000525000A F195 DA40
+   |26 0042 00000525000A F195 DA40
+   |10 0093 000005200000 F195 DA40
+   |17 0044 000005500000 F195 EC00
+   |11 0044 0000053F0000 F195 EBF5
+   |12 FF45 0000053F00FF F195 2468
+   |13 0042 000005500000 F195 EBF5
+   |0F FF45 0000055000FF F195 2468
+   |13 FF45 0000055000FF F195 2468
+-- step 7: 'T:BREGS 3'
+   |0C 2244 000C9BDF0022 1357 2468
+   |19 0044 C4199BDFC400 1357 2468
+   |18 0344 00189BDF0003 1357 2468
+   |0E 0202 D50E9B00D502 1357 2468
+   |1B 0200 020002C902BC F195 E595
+   |2A 0040 0000010107C0 1357 2468
+   |2C 0044 000000000000 1357 2468
+   |2B 0044 011C00070100 1357 2468
+   |2D 0044 0C2238000C00 1357 2468
+   |2E 0044 FF2E9B00FF00 1357 2468
+   |0B 0042 3C0B9BDF3C00 1357 2468
+   |06 0044 54069BFF5400 1357 2468
+   |2F 0042 000100000000 F195 2468
+   |1A 0044 581A06005800 1357 2468
+   |0D 0042 9F0DF1AA9F00 F1AA 2468
+-- step 8: 'T:BREGS 4'
+   |0F 0044 000005200000 F195 EBF5
+   |14 0044 000005210000 F195 DA40
+   |14 0044 000005210000 F195 DA40
+   |14 0144 000005210001 F195 DA40
+   |10 0010 000005200000 1357 DA40
+timeouts: 0
+######## CF sys
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F195 DC5B
+   |DC70143A5C00E67F5F0E1BCD0500E55F
+   |4C83
+-- step 5: 'T:BREGS 1'
+   |13 FF45 0000052500FF F195 8768
+   |16 0044 000005250000 F195 EBF5
+   |15 0044 000005250000 F195 DC5B
+   |15 0044 000005250000 F195 DC5B
+   |10 0042 000005250000 F195 DC5B
+   |0F 0044 000005250000 F195 EBF5
+   |14 0044 000005250000 F195 DC5B
+   |14 0044 000005250000 F195 DC5B
+   |23 0044 000005250000 DC5B EBF5
+   |24 0000 000005250000 1357 DC5B
+   |21 0044 000005250000 F195 DC5B
+   |22 0044 000005250000 F195 DC5B
+   |10 0093 000005250000 F195 DC5B
+-- step 6: 'T:BREGS 2'
+   |0F 0044 000005250000 F195 EBF5
+   |27 0042 00000525000A F195 DC5B
+   |26 0042 00000525000A F195 DC5B
+   |10 0093 000005250000 F195 DC5B
+   |17 0044 000005550000 F195 EC00
+   |11 0044 000005550000 F195 EBF5
+   |12 FF45 0000055500FF F195 2468
+   |13 0042 000005550000 F195 EBF5
+   |0F FF45 0000055500FF F195 2468
+   |13 FF45 0000055500FF F195 8768
+-- step 7: 'T:BREGS 3'
+   |0C 2244 000C9BDF0022 1357 2468
+   |19 0044 C4199BDFC400 1357 2468
+   |18 0344 00189BDF0003 1357 2468
+   |0E 0202 D50E9B00D502 1357 2468
+   |1B 0200 020002C902BC F195 E595
+   |2A 0040 0000010107C0 1357 2468
+   |2C 0044 000000000000 1357 2468
+   |2B 0044 011C00070100 1357 2468
+   |2D 0044 0C2238000C00 1357 2468
+   |2E 0044 FF2E9B00FF00 1357 2468
+   |0B 0042 3C0B9BDF3C00 1357 2468
+   |06 0044 54069BFF5400 1357 2468
+   |2F 0042 000100000000 F195 2468
+   |1A 0044 581A06005800 1357 2468
+   |0D 0042 9F0DF1AA9F00 F1AA 2468
+-- step 8: 'T:BREGS 4'
+   |0F 0044 000005250000 F195 EBF5
+   |14 0044 000005250000 F195 DC5B
+   |14 0044 000005250000 F195 DC5B
+   |14 0144 000005250001 F195 DC5B
+   |10 0010 000005250000 1357 DC5B
+timeouts: 0
+######## CF cmd
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F195 DA40
+   |CC2AEED422ECD4EB21A0D4010C00EDB0
+   |7D1F
+-- step 5: 'T:BREGS 1'
+   |13 FF45 0000052000FF F195 2468
+   |16 0044 000005200000 F195 EBF5
+   |15 0044 000005210000 F195 DA40
+   |15 0044 000005210000 F195 DA40
+   |10 0042 000005200000 F195 DA40
+   |0F 0044 000005200000 F195 EBF5
+   |14 0044 000005210000 F195 DA40
+   |14 0044 000005210000 F195 DA40
+   |23 0044 000005240000 DA40 EBF5
+   |24 2500 000005240025 1357 DA40
+   |21 0044 000005240000 F195 DA40
+   |22 0044 000005240000 F195 DA40
+   |10 0093 000005200000 F195 DA40
+-- step 6: 'T:BREGS 2'
+   |0F 0044 000005200000 F195 EBF5
+   |27 0042 00000525000A F195 DA40
+   |26 0042 00000525000A F195 DA40
+   |10 0093 000005200000 F195 DA40
+   |17 0044 000005500000 F195 EC00
+   |11 0044 0000053F0000 F195 EBF5
+   |12 FF45 0000053F00FF F195 2468
+   |13 0042 000005500000 F195 EBF5
+   |0F FF45 0000055000FF F195 2468
+   |13 FF45 0000055000FF F195 2468
+-- step 7: 'T:BREGS 3'
+   |0C 2244 000C9BDF0022 1357 2468
+   |19 0044 C4199BDFC400 1357 2468
+   |18 0344 00189BDF0003 1357 2468
+   |0E 0202 D50E9B00D502 1357 2468
+   |1B 0200 020002C902BE F195 E595
+   |2A 0040 0000010107C0 1357 2468
+   |2C 0044 000000000000 1357 2468
+   |2B 0044 011C00070100 1357 2468
+   |2D 0044 0C2238000C00 1357 2468
+   |2E 0044 FF2E9B00FF00 1357 2468
+   |0B 0042 3C0B9BDF3C00 1357 2468
+   |06 0044 54069BFF5400 1357 2468
+   |2F 0042 000100000000 F195 2468
+   |1A 0044 581A06005800 1357 2468
+   |0D 0042 9F0DF1AA9F00 F1AA 2468
+-- step 8: 'T:BREGS 4'
+   |0F 0044 000005200000 F195 EBF5
+   |14 0044 000005210000 F195 DA40
+   |14 0044 000005210000 F195 DA40
+   |14 0144 000005210001 F195 DA40
+   |10 0010 000005200000 1357 DA40
+timeouts: 0
+######## CF both
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F195 DA40
+   |CC2AEED422ECD4EB21A0D4010C00EDB0
+   |7D1F
+-- step 5: 'T:BREGS 1'
+   |13 FF45 0000052500FF F195 8768
+   |16 0044 000005250000 F195 EBF5
+   |15 0044 000005250000 F195 DC5B
+   |15 0044 000005250000 F195 DC5B
+   |10 0042 000005250000 F195 DC5B
+   |0F 0044 000005250000 F195 EBF5
+   |14 0044 000005250000 F195 DC5B
+   |14 0044 000005250000 F195 DC5B
+   |23 0044 000005250000 DC5B EBF5
+   |24 0000 000005250000 1357 DC5B
+   |21 0044 000005250000 F195 DC5B
+   |22 0044 000005250000 F195 DC5B
+   |10 0093 000005250000 F195 DC5B
+-- step 6: 'T:BREGS 2'
+   |0F 0044 000005250000 F195 EBF5
+   |27 0042 00000525000A F195 DC5B
+   |26 0042 00000525000A F195 DC5B
+   |10 0093 000005250000 F195 DC5B
+   |17 0044 000005550000 F195 EC00
+   |11 0044 000005550000 F195 EBF5
+   |12 FF45 0000055500FF F195 2468
+   |13 0042 000005550000 F195 EBF5
+   |0F FF45 0000055500FF F195 2468
+   |13 FF45 0000055500FF F195 8768
+-- step 7: 'T:BREGS 3'
+   |0C 2244 000C9BDF0022 1357 2468
+   |19 0044 C4199BDFC400 1357 2468
+   |18 0344 00189BDF0003 1357 2468
+   |0E 0202 D50E9B00D502 1357 2468
+   |1B 0200 020002C902BE F195 E595
+   |2A 0040 0000010107C0 1357 2468
+   |2C 0044 000000000000 1357 2468
+   |2B 0044 011C00070100 1357 2468
+   |2D 0044 0C2238000C00 1357 2468
+   |2E 0044 FF2E9B00FF00 1357 2468
+   |0B 0042 3C0B9BDF3C00 1357 2468
+   |06 0044 54069BFF5400 1357 2468
+   |2F 0042 000100000000 F195 2468
+   |1A 0044 581A06005800 1357 2468
+   |0D 0042 9F0DF1AA9F00 F1AA 2468
+-- step 8: 'T:BREGS 4'
+   |0F 0044 000005250000 F195 EBF5
+   |14 0044 000005250000 F195 DC5B
+   |14 0044 000005250000 F195 DC5B
+   |14 0144 000005250001 F195 DC5B
+   |10 0010 000005250000 1357 DC5B
+timeouts: 0
+######## M2 ms
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F197 DA40
+   |DC70143A5C00E67F5F0E1BCD0500E55F
+   |4C83
+-- step 5: 'T:BREGS 1'
+   |13 FF45 0000052000FF F197 2468
+   |16 0044 000005200000 F197 EBF7
+   |15 0044 000005210000 F197 DA40
+   |15 0044 000005210000 F197 DA40
+   |10 0042 000005200000 F197 DA40
+   |0F 0044 000005200000 F197 EBF7
+   |14 0044 000005210000 F197 DA40
+   |14 0044 000005210000 F197 DA40
+   |23 0044 000005240000 DA40 EBF7
+   |24 2500 000005240025 1357 DA40
+   |21 0044 000005240000 F197 DA40
+   |22 0044 000005240000 F197 DA40
+   |10 0093 000005200000 F197 DA40
+-- step 6: 'T:BREGS 2'
+   |0F 0044 000005200000 F197 EBF7
+   |27 0042 00000525000A F197 DA40
+   |26 0042 00000525000A F197 DA40
+   |10 0093 000005200000 F197 DA40
+   |17 0044 000005500000 F197 EC02
+   |11 0044 0000053F0000 F197 EBF7
+   |12 FF45 0000053F00FF F197 2468
+   |13 0042 000005500000 F197 EBF7
+   |0F FF45 0000055000FF F197 2468
+   |13 FF45 0000055000FF F197 2468
+-- step 7: 'T:BREGS 3'
+   |0C 2244 000C9BDF0022 1357 2468
+   |19 0044 C4199BDFC400 1357 2468
+   |18 0344 00189BDF0003 1357 2468
+   |0E 0202 D50E9B00D502 1357 2468
+   |1B 0200 020002C902BC F197 E597
+   |2A 0244 0A000C0107EA 1357 2468
+   |2C 0044 0A0025000A00 1357 2468
+   |2B 0044 011C00070100 1357 2468
+   |2D 0044 0C2238060C00 1357 2468
+   |2E 0044 FF2E9B00FF00 1357 2468
+   |0B 0042 3C0B9BDF3C00 1357 2468
+   |06 0044 54069BFF5400 1357 2468
+   |2F 0042 000100000000 F197 2468
+   |1A 0044 581A06005800 1357 2468
+   |0D 0042 9F0DF1AC9F00 F1AC 2468
+-- step 8: 'T:BREGS 4'
+   |0F 0044 000005200000 F197 EBF7
+   |14 0044 000005210000 F197 DA40
+   |14 0044 000005210000 F197 DA40
+   |14 0144 000005210001 F197 DA40
+   |10 0010 000005200000 1357 DA40
+timeouts: 0
+######## M2 sys
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F197 DC5B
+   |DC70143A5C00E67F5F0E1BCD0500E55F
+   |4C83
+-- step 5: 'T:BREGS 1'
+   |13 FF45 0000052500FF F197 8F68
+   |16 0044 000005250000 F197 EBF7
+   |15 0044 000005250000 F197 DC5B
+   |15 0044 000005250000 F197 DC5B
+   |10 0042 000005250000 F197 DC5B
+   |0F 0044 000005250000 F197 EBF7
+   |14 0044 000005250000 F197 DC5B
+   |14 0044 000005250000 F197 DC5B
+   |23 0044 000005250000 DC5B EBF7
+   |24 0000 000005250000 1357 DC5B
+   |21 0044 000005250000 F197 DC5B
+   |22 0044 000005250000 F197 DC5B
+   |10 0093 000005250000 F197 DC5B
+-- step 6: 'T:BREGS 2'
+   |0F 0044 000005250000 F197 EBF7
+   |27 0042 00000525000A F197 DC5B
+   |26 0042 00000525000A F197 DC5B
+   |10 0093 000005250000 F197 DC5B
+   |17 0044 000005550000 F197 EC02
+   |11 0044 000005550000 F197 EBF7
+   |12 FF45 0000055500FF F197 2468
+   |13 0042 000005550000 F197 EBF7
+   |0F FF45 0000055500FF F197 2468
+   |13 FF45 0000055500FF F197 8F68
+-- step 7: 'T:BREGS 3'
+   |0C 2244 000C9BDF0022 1357 2468
+   |19 0044 C4199BDFC400 1357 2468
+   |18 0344 00189BDF0003 1357 2468
+   |0E 0202 D50E9B00D502 1357 2468
+   |1B 0200 020002C902BC F197 E597
+   |2A 0244 0A000C0107EA 1357 2468
+   |2C 0044 0A0025000A00 1357 2468
+   |2B 0044 011C00070100 1357 2468
+   |2D 0044 0C2238060C00 1357 2468
+   |2E 0044 FF2E9B00FF00 1357 2468
+   |0B 0042 3C0B9BDF3C00 1357 2468
+   |06 0044 54069BFF5400 1357 2468
+   |2F 0042 000100000000 F197 2468
+   |1A 0044 581A06005800 1357 2468
+   |0D 0042 9F0DF1AC9F00 F1AC 2468
+-- step 8: 'T:BREGS 4'
+   |0F 0044 000005250000 F197 EBF7
+   |14 0044 000005250000 F197 DC5B
+   |14 0044 000005250000 F197 DC5B
+   |14 0144 000005250001 F197 DC5B
+   |10 0010 000005250000 1357 DC5B
+timeouts: 0
+######## M2 cmd
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F197 DA40
+   |CC2AEED422ECD4EB21A0D4010C00EDB0
+   |7D1F
+-- step 5: 'T:BREGS 1'
+   |13 FF45 0000052000FF F197 2468
+   |16 0044 000005200000 F197 EBF7
+   |15 0044 000005210000 F197 DA40
+   |15 0044 000005210000 F197 DA40
+   |10 0042 000005200000 F197 DA40
+   |0F 0044 000005200000 F197 EBF7
+   |14 0044 000005210000 F197 DA40
+   |14 0044 000005210000 F197 DA40
+   |23 0044 000005240000 DA40 EBF7
+   |24 2500 000005240025 1357 DA40
+   |21 0044 000005240000 F197 DA40
+   |22 0044 000005240000 F197 DA40
+   |10 0093 000005200000 F197 DA40
+-- step 6: 'T:BREGS 2'
+   |0F 0044 000005200000 F197 EBF7
+   |27 0042 00000525000A F197 DA40
+   |26 0042 00000525000A F197 DA40
+   |10 0093 000005200000 F197 DA40
+   |17 0044 000005500000 F197 EC02
+   |11 0044 0000053F0000 F197 EBF7
+   |12 FF45 0000053F00FF F197 2468
+   |13 0042 000005500000 F197 EBF7
+   |0F FF45 0000055000FF F197 2468
+   |13 FF45 0000055000FF F197 2468
+-- step 7: 'T:BREGS 3'
+   |0C 2244 000C9BDF0022 1357 2468
+   |19 0044 C4199BDFC400 1357 2468
+   |18 0344 00189BDF0003 1357 2468
+   |0E 0202 D50E9B00D502 1357 2468
+   |1B 0200 020002C902BE F197 E597
+   |2A 0244 0A000C0107EA 1357 2468
+   |2C 0044 0A0024000A00 1357 2468
+   |2B 0044 011C00070100 1357 2468
+   |2D 0044 0C2238060C00 1357 2468
+   |2E 0044 FF2E9B00FF00 1357 2468
+   |0B 0042 3C0B9BDF3C00 1357 2468
+   |06 0044 54069BFF5400 1357 2468
+   |2F 0042 000100000000 F197 2468
+   |1A 0044 581A06005800 1357 2468
+   |0D 0042 9F0DF1AC9F00 F1AC 2468
+-- step 8: 'T:BREGS 4'
+   |0F 0044 000005200000 F197 EBF7
+   |14 0044 000005210000 F197 DA40
+   |14 0044 000005210000 F197 DA40
+   |14 0144 000005210001 F197 DA40
+   |10 0010 000005200000 1357 DA40
+timeouts: 0
+######## M2 both
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F197 DA40
+   |CC2AEED422ECD4EB21A0D4010C00EDB0
+   |7D1F
+-- step 5: 'T:BREGS 1'
+   |13 FF45 0000052500FF F197 8F68
+   |16 0044 000005250000 F197 EBF7
+   |15 0044 000005250000 F197 DC5B
+   |15 0044 000005250000 F197 DC5B
+   |10 0042 000005250000 F197 DC5B
+   |0F 0044 000005250000 F197 EBF7
+   |14 0044 000005250000 F197 DC5B
+   |14 0044 000005250000 F197 DC5B
+   |23 0044 000005250000 DC5B EBF7
+   |24 0000 000005250000 1357 DC5B
+   |21 0044 000005250000 F197 DC5B
+   |22 0044 000005250000 F197 DC5B
+   |10 0093 000005250000 F197 DC5B
+-- step 6: 'T:BREGS 2'
+   |0F 0044 000005250000 F197 EBF7
+   |27 0042 00000525000A F197 DC5B
+   |26 0042 00000525000A F197 DC5B
+   |10 0093 000005250000 F197 DC5B
+   |17 0044 000005550000 F197 EC02
+   |11 0044 000005550000 F197 EBF7
+   |12 FF45 0000055500FF F197 2468
+   |13 0042 000005550000 F197 EBF7
+   |0F FF45 0000055500FF F197 2468
+   |13 FF45 0000055500FF F197 8F68
+-- step 7: 'T:BREGS 3'
+   |0C 2244 000C9BDF0022 1357 2468
+   |19 0044 C4199BDFC400 1357 2468
+   |18 0344 00189BDF0003 1357 2468
+   |0E 0202 D50E9B00D502 1357 2468
+   |1B 0200 020002C902BE F197 E597
+   |2A 0244 0A000C0107EA 1357 2468
+   |2C 0044 0A0024000A00 1357 2468
+   |2B 0044 011C00070100 1357 2468
+   |2D 0044 0C2238060C00 1357 2468
+   |2E 0044 FF2E9B00FF00 1357 2468
+   |0B 0042 3C0B9BDF3C00 1357 2468
+   |06 0044 54069BFF5400 1357 2468
+   |2F 0042 000100000000 F197 2468
+   |1A 0044 581A06005800 1357 2468
+   |0D 0042 9F0DF1AC9F00 F1AC 2468
+-- step 8: 'T:BREGS 4'
+   |0F 0044 000005250000 F197 EBF7
+   |14 0044 000005250000 F197 DC5B
+   |14 0044 000005250000 F197 DC5B
+   |14 0144 000005250001 F197 DC5B
+   |10 0010 000005250000 1357 DC5B
+timeouts: 0
+######## CB ms
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F195 DA40
+   |DC70143A5C00E67F5F0E1BCD0500E55F
+   |4C83
+-- step 5: 'T:BREGS 1' TIMEOUT
+-- step 6: 'T:BREGS 2' TIMEOUT
+-- step 7: 'T:BREGS 3' TIMEOUT
+-- step 8: 'T:BREGS 4' TIMEOUT
+timeouts: 5
+######## CB sys
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F195 DC5B
+   |DC70143A5C00E67F5F0E1BCD0500E55F
+   |4C83
+-- step 5: 'T:BREGS 1'
+   |13 FF45 0000052500FF DC5B 8768
+   |16 0044 000005250000 DC5B 2468
+   |15 0044 000005250000 DC5B 2468
+   |15 0044 000005250000 DC5B 2468
+   |10 0042 000005250000 DC5B 2468
+   |0F 0044 000005250000 DC5B 2468
+   |14 0044 000005250000 DC5B 2468
+   |14 0044 000005250000 DC5B 2468
+   |23 0044 000005250000 DC5B 2468
+   |24 2544 000005250025 DC5B 2468
+   |21 0044 000005250000 DC5B 2468
+   |22 0044 000005250000 DC5B 2468
+   |10 0042 000005250000 DC5B 2468
+-- step 6: 'T:BREGS 2'
+   |0F 0044 000005250000 DC5B 2468
+   |27 0044 00000525000A F195 DC5B
+   |26 0044 00000525000A DC5B 2468
+   |10 0042 000005250000 DC5B 2468
+   |17 0044 000005550000 DC5B 2468
+   |11 0044 000005550000 1357 2468
+   |12 FF45 0000055500FF 1357 2468
+   |13 0044 000005550000 DC5B 8768
+   |0F FF45 00000555EC15 DC5B 2468
+   |13 FF45 0000055500FF DC5B 8768
+-- step 7: 'T:BREGS 3'
+   |0C 2244 000C9BDF0022 1357 2468
+   |19 0044 C4199BDFC400 1357 2468
+   |18 0300 00189BDF0003 1357 2468
+   |0E 0202 D50E9B00D502 1357 2468
+   |1B 0200 020002C902BC F195 E595
+   |2A 0044 0000010107C0 1357 2468
+   |2C 0044 000000000000 1357 2468
+   |2B 0044 0000016E0000 1357 2468
+   |2D 0042 0C2238000C00 1357 2468
+   |2E 0044 FF2E9B00FF00 1357 2468
+   |0B 0044 3C0B9BDF3C00 1357 2468
+   |06 0044 54069BFF5400 1357 2468
+   |2F 0042 000100000000 1357 2468
+   |1A 0044 581A06005800 1357 2468
+   |0D 0042 9F0DF1AA9F00 F1AA 2468
+-- step 8: 'T:BREGS 4'
+   |0F 0044 000005250000 DC5B 2468
+   |14 0044 000005250000 DC5B 2468
+   |14 0044 000005250000 DC5B 2468
+   |14 0141 000005250001 DC5B 2468
+   |10 0042 000005250000 1357 2468
+timeouts: 0
+######## CB cmd
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F195 DA40
+   |CC2AEED422ECD4EB21A0D4010C00EDB0
+   |7D1F
+-- step 5: 'T:BREGS 1' TIMEOUT
+   |13 FF45 0000052000FF DA40 2468
+   |16 0044 000005200000 DA40 2468
+   |15 0044 .
+-- step 6: 'T:BREGS 2' TIMEOUT
+   |13 FF45 0000052000FF DA40 2468
+   |16 0044 000005200000 DA40 2468
+   |15 0044 .
+-- step 7: 'T:BREGS 3' TIMEOUT
+   |13 FF45 0000052000FF DA40 2468
+   |16 0044 000005200000 DA40 2468
+   |15 0044 .
+-- step 8: 'T:BREGS 4' TIMEOUT
+   |13 FF45 0000052000FF DA40 2468
+   |16 0044 000005200000 DA40 2468
+   |15 0044 .
+timeouts: 5
+######## CB both
+-- step 4: 'T:BREGS 0'
+   |0044 581A 0080 5800 F195 DA40
+   |CC2AEED422ECD4EB21A0D4010C00EDB0
+   |7D1F
+-- step 5: 'T:BREGS 1'
+   |13 FF45 0000052500FF DC5B 8768
+   |16 0044 000005250000 DC5B 2468
+   |15 0044 000005250000 DC5B 2468
+   |15 0044 000005250000 DC5B 2468
+   |10 0042 000005250000 DC5B 2468
+   |0F 0044 000005250000 DC5B 2468
+   |14 0044 000005250000 DC5B 2468
+   |14 0044 000005250000 DC5B 2468
+   |23 0044 000005250000 DC5B 2468
+   |24 2544 000005250025 DC5B 2468
+   |21 0044 000005250000 DC5B 2468
+   |22 0044 000005250000 DC5B 2468
+   |10 0042 000005250000 DC5B 2468
+-- step 6: 'T:BREGS 2'
+   |0F 0044 000005250000 DC5B 2468
+   |27 0044 00000525000A F195 DC5B
+   |26 0044 00000525000A DC5B 2468
+   |10 0042 000005250000 DC5B 2468
+   |17 0044 000005550000 DC5B 2468
+   |11 0044 000005550000 1357 2468
+   |12 FF45 0000055500FF 1357 2468
+   |13 0044 000005550000 DC5B 8768
+   |0F FF45 00000555EC15 DC5B 2468
+   |13 FF45 0000055500FF DC5B 8768
+-- step 7: 'T:BREGS 3'
+   |0C 2244 000C9BDF0022 1357 2468
+   |19 0044 C4199BDFC400 1357 2468
+   |18 0300 00189BDF0003 1357 2468
+   |0E 0202 D50E9B00D502 1357 2468
+   |1B 0200 020002C902BE F195 E595
+   |2A 0044 0000010107C0 1357 2468
+   |2C 0044 000000000000 1357 2468
+   |2B 0044 0000016E0000 1357 2468
+   |2D 0042 0C2238000C00 1357 2468
+   |2E 0044 FF2E9B00FF00 1357 2468
+   |0B 0044 3C0B9BDF3C00 1357 2468
+   |06 0044 54069BFF5400 1357 2468
+   |2F 0042 000100000000 1357 2468
+   |1A 0044 581A06005800 1357 2468
+   |0D 0042 9F0DF1AA9F00 F1AA 2468
+-- step 8: 'T:BREGS 4'
+   |0F 0044 000005250000 DC5B 2468
+   |14 0044 000005250000 DC5B 2468
+   |14 0044 000005250000 DC5B 2468
+   |14 0141 000005250001 DC5B 2468
+   |10 0042 000005250000 1357 2468
+timeouts: 0

@@ -87,33 +87,34 @@ d_nf:   ld a,h                  ; the others: C = the function, B = the entry's 
         push hl                 ; the entry; d_ret under it
 d_go:   ld a,1                  ; the ROM's flag cell: set before every entry (rom-surface.md, m1_rdseq_20261215.out:
         ld (F306),a             ; left 0, RDSEQ ends after one record); the ROM's handler clears it or leaves it
-        ld hl,(rg_hl)
+        xor a                   ; AF = $0044 into the ROM: what a handler that sets no A gives back, as Microsoft's
+        ld hl,(rg_hl)           ; (SETDTA: AF = $0044, which Microsoft's COMMAND.COM hands a program; bregs_20261220.out)
         jp ROMP1                ; its RET enters the function
 
-d_retf: call d_ret              ; an FCB function's way back: d_ret, then
-d_cpb:  ex (sp),hl              ; the copy back to the caller's FCB (its address on the stack), every register kept
+; An FCB function's way back, in Microsoft's order (bregs_20261220.out): page 1 back, the copy back to the caller's
+; FCB (its address on the stack), then the HL rule -- so BC = 0 and DE = the caller's FCB + 37 from the copy, and
+; HL = 0, A while $F306 is still set (RDBLK / WRBLK clear it: HL their count), on every disk ROM. Microsoft's DE is
+; the FCB + 32 / 33 / 36 / 37 / 15 by function (not matched: program-environment.md); A, F, IX, IY the ROM's.
+d_retf: call RAMP1              ; page 1 back first: the caller's FCB may lie there
+d_cpb:  ex (sp),hl              ; (through $F37D: entered here) HL = the caller's FCB, the ROM's HL on the stack
         push af
-        push bc
-        push de
         ex de,hl
         ld hl,FCBBUF
         ld bc,37
-        ldir
-        pop de
-        pop bc
+        ldir                    ; BC = 0, DE = the FCB + 37
         pop af
-        pop hl
-        ret
+        pop hl                  ; the ROM's HL
+        jr d_hl
 
-d_ret:  push af
+d_ret:  call RAMP1              ; keeps every register, AF too, on the four references (m1_ramp1_20261215.out)
+d_hl:   push af
         ld a,(F306)             ; still set: HL := B, A, as $F37D returns it (m1_regs_20261215.out)
         or a
-        jr z,d_r1
+        jr z,d_r2
         pop hl
         push hl
         ld l,h
         ld h,b
-d_r1:   call RAMP1              ; keeps every register, AF too, on the four references (m1_ramp1_20261215.out)
 d_r2:   pop af
 d_rx:   ret                     ; (session_probe --trace: the registers the caller gets)
 

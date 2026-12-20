@@ -240,6 +240,8 @@ ext3:   ld a,'y'                ; a .COM: the cursor on, ESC y5 by 06h (1.08: by
         ld de,TAIL
         ld iy,PROGIY            ; IY and AF as Microsoft's at a program's entry: AF = $0044 (A = 0, Z set), which
         xor a                   ; corpus programs test (m4_entry_20261217.out); BC, IX are the SETDTA's, as theirs
+        ld h,b                  ; HL = B, A = $5800, the SETDTA's as 1.11 leaves it (1.08: $0000;
+        ld l,a                  ; bregs_20261220.out)
         ei
         jp TPA
 
