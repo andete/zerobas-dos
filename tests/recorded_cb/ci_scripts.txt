@@ -4,8 +4,9 @@
 # type_regress_20261217.out;
 # cmd_attrs since it was written, cmd_attrs_20261218.out; cmd_fmtctlc and cmd_mode2 since they were written,
 # review_measure_20261219.out.)
-# The others are D-M3CBIOS's. Recorded again with COMMAND.COM 1.11 on 2026-12-19 (D-CMD111): the same 20 agree
+# The others were D-M3CBIOS's. Recorded again with COMMAND.COM 1.11 on 2026-12-19 (D-CMD111): the same 20 agree
 # (cmd111_ours_20261219.out; 1.11 says no stale Write error, so cmd_drive needs no acceptance there now).
+# 2026-12-20, C-BIOS 0.35 (zerobas tag cbios-disk-rom-7): all 28 agree, the last eight added (cb035_ours_20261220.out).
 cmd_batch
 cmd_copy2
 cmd_datewidth
@@ -26,3 +27,11 @@ session_reload
 cmd_attrs
 cmd_fmtctlc
 cmd_mode2
+cmd_copy
+cmd_copyab
+cmd_open_wp
+cmd_progenv
+cmd_reload_drive
+session_errors
+cmd_wpdel
+cmd_wplower

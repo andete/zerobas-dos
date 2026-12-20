@@ -125,7 +125,7 @@
      "size": 6656
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -136,7 +136,7 @@
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -151,7 +151,7 @@
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -166,14 +166,14 @@
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
-      "A>"
+      "A>."
      ],
      "step": "T:MODE 40",
      "timeout": false
@@ -182,7 +182,7 @@
      "screen": [
       "A>DATE",
       "Current date is Sun 1984-01-01",
-      "Enter new date:"
+      "Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -192,7 +192,7 @@
       "A>DATE",
       "Current date is Sun 1984-01-01",
       "Enter new date:",
-      "A>"
+      "A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -202,14 +202,14 @@
       "A>DATE",
       "Current date is Sun 1984-01-01",
       "Enter new date:",
-      "A>"
+      "A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
-      "A>"
+      "A>."
      ],
      "step": "T:MODE 32",
      "timeout": false
@@ -218,7 +218,7 @@
      "screen": [
       "A>DATE",
       "Current date is Sun 1984-01-01",
-      "Enter new date:"
+      "Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -228,7 +228,7 @@
       "A>DATE",
       "Current date is Sun 1984-01-01",
       "Enter new date:",
-      "A>"
+      "A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -238,14 +238,14 @@
       "A>DATE",
       "Current date is Sun 1984-01-01",
       "Enter new date:",
-      "A>"
+      "A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
-      "  A>"
+      "  A>."
      ],
      "step": "T:MODE 36",
      "timeout": false
@@ -254,7 +254,7 @@
      "screen": [
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -264,7 +264,7 @@
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -274,7 +274,7 @@
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -284,7 +284,7 @@
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false

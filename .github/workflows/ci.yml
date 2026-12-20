@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # The push gate (docs/dev-workflow.md, "Test strategy"): the static checks and the build of our two files (static),
-# then M3's replay (replay): our MSXDOS.SYS and COMMAND.COM, no Microsoft file, on C-BIOS 0.34's disk machine (all open
+# then M3's replay (replay): our MSXDOS.SYS and COMMAND.COM, no Microsoft file, on C-BIOS 0.35's disk machine (all open
 # source: C-BIOS from its public repository, zerobas's disk ROM inside it), booted from the blank disk zerobas's FORMAT
 # wrote (tests/base/), judged against Microsoft's answers recorded there locally (tests/recorded_cb/).
 name: ci
@@ -49,11 +49,11 @@ jobs:
           make -s dos && sha256sum build/MSXDOS.SYS build/COMMAND.COM
           h=$(cat build/MSXDOS.SYS build/COMMAND.COM | sha256sum | cut -c1-64)
           [ "$h" = "${{ needs.static.outputs.dos }}" ] || { echo "pasmo 0.5.5 $h, 0.5.3 ${{ needs.static.outputs.dos }}"; exit 1; }
-      - name: C-BIOS 0.34's disk machine (CBDOS_v0_34), built from its public repository
+      - name: C-BIOS 0.35's disk machine (CBDOS_v0_35), built from its public repository
         run: |
           mkdir -p ~/.openMSX/share/machines        # openMSX's user folder: a fresh runner has none yet
           git clone -q https://github.com/cbios/cbios.git "$RUNNER_TEMP/cbios"
-          CBIOS_REPO="$RUNNER_TEMP/cbios" python3 -u probes/dos/cbios_machine.py v0.34
+          CBIOS_REPO="$RUNNER_TEMP/cbios" python3 -u probes/dos/cbios_machine.py v0.35
       - name: Replay the recorded answers against our files (SUBJECT_CB=1)
         env:
           SDL_VIDEODRIVER: dummy

@@ -28,15 +28,10 @@
      "02",
      "1A",
      "11",
-     "0F"
-    ],
-    [],
-    [
+     "0F",
      "06*3",
      "1A",
-     "27"
-    ],
-    [
+     "27",
      "1A",
      "02",
      "0E:FF",
@@ -44,14 +39,24 @@
      "06*3",
      "19",
      "02*2",
-     "0A",
+     "0A"
+    ],
+    [],
+    [
      "02",
      "1A",
-     "11"
+     "11",
+     "0F",
+     "06*3",
+     "1A",
+     "27",
+     "1A"
     ],
+    [],
     [
-     "09",
+     "0E:FF",
      "02*2",
+     "06*3",
      "19",
      "02*2",
      "0A"
@@ -117,7 +122,7 @@
      "size": 8
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -127,7 +132,7 @@
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>B:",
-      "  B>"
+      "  B>."
      ],
      "step": "T:B:",
      "timeout": false
@@ -141,11 +146,11 @@
       "  Enter new date:",
       "  A>B:",
       "  B>A:TINY",
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  T",
+      "  B>."
      ],
      "step": "T:A:TINY",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
@@ -156,8 +161,8 @@
       "  Enter new date:",
       "  A>B:",
       "  B>A:TINY",
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  T",
+      "  B>A:CL."
      ],
      "step": "K:A:CLOBBER\\r",
      "timeout": false
@@ -171,9 +176,10 @@
       "  Enter new date:",
       "  A>B:",
       "  B>A:TINY",
+      "  T",
+      "  B>A:CLOBBER",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready",
-      "  ."
+      "  and strike a key when ready."
      ],
      "step": "U:when ready",
      "timeout": false
@@ -187,10 +193,11 @@
       "  Enter new date:",
       "  A>B:",
       "  B>A:TINY",
+      "  T",
+      "  B>A:CLOBBER",
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
-      "  T",
-      "  B>OBER"
+      "  ."
      ],
      "step": "K:x",
      "timeout": false
@@ -204,12 +211,11 @@
       "  Enter new date:",
       "  A>B:",
       "  B>A:TINY",
+      "  T",
+      "  B>A:CLOBBER",
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
-      "  T",
-      "  B>OBER",
-      "  Bad command or file name",
-      "  B>"
+      "  B>."
      ],
      "step": "U:B>",
      "timeout": false
@@ -223,13 +229,12 @@
       "  Enter new date:",
       "  A>B:",
       "  B>A:TINY",
+      "  T",
+      "  B>A:CLOBBER",
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
-      "  T",
-      "  B>OBER",
-      "  Bad command or file name",
       "  B>A:",
-      "  A>"
+      "  A>."
      ],
      "step": "T:A:",
      "timeout": false
@@ -243,13 +248,12 @@
       "  Enter new date:",
       "  A>B:",
       "  B>A:TINY",
+      "  T",
+      "  B>A:CLOBBER",
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
-      "  T",
-      "  B>OBER",
-      "  Bad command or file name",
       "  B>A:",
-      "  A>"
+      "  A>."
      ],
      "step": "T:A:",
      "timeout": false
@@ -257,11 +261,11 @@
    ],
    "stream": [
     "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}B:{0D}{0A}B>{BUFIN}",
-    "A:TINY{0D}{0A}{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
+    "A:TINY{0D}{0A}{1B}y5T{0D}{0A}{1B}x5B>{BUFIN}",
+    "A:CL",
+    "OBBER{0D}{0A}{1B}y5{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
     "{0D}{0A}",
-    "{1B}y5",
-    "T{0D}{0A}{1B}x5B>{BUFIN}OBER{0D}{0A}",
-    "Bad command or file name{0D}{0A}B>{BUFIN}",
+    "{0D}{0A}{1B}x5B>{BUFIN}",
     "A:{0D}{0A}A>{BUFIN}",
     ""
    ]

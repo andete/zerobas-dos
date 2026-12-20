@@ -5,7 +5,7 @@
 
     python3 tools/make_release.py            # (make release) writes build/release/zerobas-dos-msxdos1-<VERSION>.zip
 
-The disk holds nothing of Microsoft's: it starts from the blank disk zerobas's FORMAT wrote on C-BIOS 0.34's disk
+The disk holds nothing of Microsoft's: it starts from the blank disk zerobas's FORMAT wrote on C-BIOS 0.34's (0.35's: the same bytes) disk
 machine (tests/base/cb_formatted.dsk.gz: zerobas's boot sector, empty FATs and root, BSD-2-Clause like this
 project), and our two files are added to it. The 360 KB single-sided disk (Joost 2026-12-19: for single-sided MSX1
 drives) is the same boot sector with its boot record set to one side -- 720 sectors, media byte F8h, 2-sector FATs --

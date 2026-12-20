@@ -503,7 +503,7 @@
      "size": 6656
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -513,7 +513,7 @@
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85/3/3",
-      "  A>"
+      "  A>."
      ],
      "step": "Q:DATE 85/3/3",
      "timeout": false
@@ -527,7 +527,7 @@
       "  Enter new date:",
       "  A>DATE 85/3/3",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -541,7 +541,7 @@
       "  Enter new date:",
       "  A>DATE 85/3/3",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -557,7 +557,7 @@
       "  A>",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -574,7 +574,7 @@
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -591,7 +591,7 @@
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -610,7 +610,7 @@
       "  Enter new date:",
       "  A>DATE 3/3/85",
       "  Invalid date",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE 3/3/85",
      "timeout": false
@@ -630,7 +630,7 @@
       "  A>DATE 3/3/85",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -650,7 +650,7 @@
       "  A>DATE 3/3/85",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -672,7 +672,7 @@
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -695,7 +695,7 @@
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -718,7 +718,7 @@
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -742,7 +742,7 @@
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
       "  A>DATE 85.3.3",
-      "  A>"
+      "  A>."
      ],
      "step": "Q:DATE 85.3.3",
      "timeout": false
@@ -767,7 +767,7 @@
       "  Enter new date:",
       "  A>DATE 85.3.3",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -792,7 +792,7 @@
       "  Enter new date:",
       "  A>DATE 85.3.3",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -819,7 +819,7 @@
       "  A>",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -847,7 +847,7 @@
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -875,7 +875,7 @@
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -903,7 +903,7 @@
       "  Enter new date:",
       "  A>DATE 3.3.85",
       "  Invalid date",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE 3.3.85",
      "timeout": false
@@ -932,7 +932,7 @@
       "  A>DATE 3.3.85",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -961,7 +961,7 @@
       "  A>DATE 3.3.85",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -990,7 +990,7 @@
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -1019,7 +1019,7 @@
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1048,7 +1048,7 @@
       "  A>DATE",
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1078,7 +1078,7 @@
       "  Current date is Sun 1985-03-03",
       "  Enter new date:",
       "  A>DATE 2001-3-3",
-      "  A>"
+      "  A>."
      ],
      "step": "Q:DATE 2001-3-3",
      "timeout": false
@@ -1108,7 +1108,7 @@
       "  Enter new date:",
       "  A>DATE 2001-3-3",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1138,7 +1138,7 @@
       "  Enter new date:",
       "  A>DATE 2001-3-3",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1168,7 +1168,7 @@
       "  A>",
       "  A>DATE",
       "  Current date is Sat 2001-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -1198,7 +1198,7 @@
       "  A>DATE",
       "  Current date is Sat 2001-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1228,7 +1228,7 @@
       "  A>DATE",
       "  Current date is Sat 2001-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1258,7 +1258,7 @@
       "  Current date is Sat 2001-03-03",
       "  Enter new date:",
       "  A>DATE 3-3-2001",
-      "  A>"
+      "  A>."
      ],
      "step": "Q:DATE 3-3-2001",
      "timeout": false
@@ -1288,7 +1288,7 @@
       "  Enter new date:",
       "  A>DATE 3-3-2001",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1318,7 +1318,7 @@
       "  Enter new date:",
       "  A>DATE 3-3-2001",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1348,7 +1348,7 @@
       "  A>",
       "  A>DATE",
       "  Current date is Thu 2003-03-20",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -1378,7 +1378,7 @@
       "  A>DATE",
       "  Current date is Thu 2003-03-20",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1408,7 +1408,7 @@
       "  A>DATE",
       "  Current date is Thu 2003-03-20",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1438,7 +1438,7 @@
       "  Current date is Thu 2003-03-20",
       "  Enter new date:",
       "  A>DATE 79-3-3",
-      "  A>"
+      "  A>."
      ],
      "step": "Q:DATE 79-3-3",
      "timeout": false
@@ -1468,7 +1468,7 @@
       "  Enter new date:",
       "  A>DATE 79-3-3",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1498,7 +1498,7 @@
       "  Enter new date:",
       "  A>DATE 79-3-3",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1528,7 +1528,7 @@
       "  A>",
       "  A>DATE",
       "  Current date is Fri 2079-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -1558,7 +1558,7 @@
       "  A>DATE",
       "  Current date is Fri 2079-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1588,7 +1588,7 @@
       "  A>DATE",
       "  Current date is Fri 2079-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1618,7 +1618,7 @@
       "  Enter new date:",
       "  A>DATE 3-3-79",
       "  Invalid date",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE 3-3-79",
      "timeout": false
@@ -1648,7 +1648,7 @@
       "  A>DATE 3-3-79",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1678,7 +1678,7 @@
       "  A>DATE 3-3-79",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1708,7 +1708,7 @@
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2079-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -1738,7 +1738,7 @@
       "  A>DATE",
       "  Current date is Fri 2079-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1768,7 +1768,7 @@
       "  A>DATE",
       "  Current date is Fri 2079-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1798,7 +1798,7 @@
       "  Current date is Fri 2079-03-03",
       "  Enter new date:",
       "  A>DATE 0-3-3",
-      "  A>"
+      "  A>."
      ],
      "step": "Q:DATE 0-3-3",
      "timeout": false
@@ -1828,7 +1828,7 @@
       "  Enter new date:",
       "  A>DATE 0-3-3",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1858,7 +1858,7 @@
       "  Enter new date:",
       "  A>DATE 0-3-3",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1888,7 +1888,7 @@
       "  A>",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -1918,7 +1918,7 @@
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -1948,7 +1948,7 @@
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1978,7 +1978,7 @@
       "  Enter new date:",
       "  A>DATE 3-3-0",
       "  Invalid date",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE 3-3-0",
      "timeout": false
@@ -2008,7 +2008,7 @@
       "  A>DATE 3-3-0",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2038,7 +2038,7 @@
       "  A>DATE 3-3-0",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2068,7 +2068,7 @@
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -2098,7 +2098,7 @@
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2128,7 +2128,7 @@
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2158,7 +2158,7 @@
       "  Enter new date:",
       "  A>DATE 85-2-30",
       "  Invalid date",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE 85-2-30",
      "timeout": false
@@ -2188,7 +2188,7 @@
       "  A>DATE 85-2-30",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2218,7 +2218,7 @@
       "  A>DATE 85-2-30",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2248,7 +2248,7 @@
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -2278,7 +2278,7 @@
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2308,7 +2308,7 @@
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2338,7 +2338,7 @@
       "  Enter new date:",
       "  A>DATE 2-30-85",
       "  Invalid date",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE 2-30-85",
      "timeout": false
@@ -2368,7 +2368,7 @@
       "  A>DATE 2-30-85",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2398,7 +2398,7 @@
       "  A>DATE 2-30-85",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2428,7 +2428,7 @@
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -2458,7 +2458,7 @@
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2488,7 +2488,7 @@
       "  A>DATE",
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2518,7 +2518,7 @@
       "  Current date is Fri 2000-03-03",
       "  Enter new date:",
       "  A>DATE 99-12-31",
-      "  A>"
+      "  A>."
      ],
      "step": "Q:DATE 99-12-31",
      "timeout": false
@@ -2548,7 +2548,7 @@
       "  Enter new date:",
       "  A>DATE 99-12-31",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2578,7 +2578,7 @@
       "  Enter new date:",
       "  A>DATE 99-12-31",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2608,7 +2608,7 @@
       "  A>",
       "  A>DATE",
       "  Current date is Fri 1999-12-31",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -2638,7 +2638,7 @@
       "  A>DATE",
       "  Current date is Fri 1999-12-31",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2668,7 +2668,7 @@
       "  A>DATE",
       "  Current date is Fri 1999-12-31",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2698,7 +2698,7 @@
       "  Enter new date:",
       "  A>DATE 12-31-99",
       "  Invalid date",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE 12-31-99",
      "timeout": false
@@ -2728,7 +2728,7 @@
       "  A>DATE 12-31-99",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2758,7 +2758,7 @@
       "  A>DATE 12-31-99",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2788,7 +2788,7 @@
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Fri 1999-12-31",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -2818,7 +2818,7 @@
       "  A>DATE",
       "  Current date is Fri 1999-12-31",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2848,7 +2848,7 @@
       "  A>DATE",
       "  Current date is Fri 1999-12-31",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2878,7 +2878,7 @@
       "  Current date is Fri 1999-12-31",
       "  Enter new date:",
       "  A>DATE 80-1-1",
-      "  A>"
+      "  A>."
      ],
      "step": "Q:DATE 80-1-1",
      "timeout": false
@@ -2908,7 +2908,7 @@
       "  Enter new date:",
       "  A>DATE 80-1-1",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -2938,7 +2938,7 @@
       "  Enter new date:",
       "  A>DATE 80-1-1",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -2968,7 +2968,7 @@
       "  A>",
       "  A>DATE",
       "  Current date is Tue 1980-01-01",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -2998,7 +2998,7 @@
       "  A>DATE",
       "  Current date is Tue 1980-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -3028,7 +3028,7 @@
       "  A>DATE",
       "  Current date is Tue 1980-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -3058,7 +3058,7 @@
       "  Enter new date:",
       "  A>DATE 1-1-80",
       "  Invalid date",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE 1-1-80",
      "timeout": false
@@ -3088,7 +3088,7 @@
       "  A>DATE 1-1-80",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -3118,7 +3118,7 @@
       "  A>DATE 1-1-80",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -3148,7 +3148,7 @@
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Tue 1980-01-01",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -3178,7 +3178,7 @@
       "  A>DATE",
       "  Current date is Tue 1980-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -3208,7 +3208,7 @@
       "  A>DATE",
       "  Current date is Tue 1980-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -3238,7 +3238,7 @@
       "  A>DATE",
       "  Current date is Tue 1980-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false

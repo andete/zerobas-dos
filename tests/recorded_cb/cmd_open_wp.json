@@ -53,6 +53,8 @@
     [
      "10"
     ],
+    [],
+    [],
     [
      "0E:FF",
      "02*2",
@@ -64,14 +66,25 @@
     [],
     [],
     [],
+    [
+     "02",
+     "13"
+    ],
+    [
+     "0E:FF",
+     "02*2",
+     "06*3",
+     "19",
+     "02*2",
+     "0A"
+    ],
     [],
     [],
     [
      "02",
-     "1A",
-     "11",
-     "09",
-     "02*2",
+     "17"
+    ],
+    [
      "19",
      "02*2",
      "0A"
@@ -83,20 +96,14 @@
      "02",
      "1A",
      "11",
-     "09",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [],
-    [],
-    [],
-    [
-     "02",
+     "02*22",
      "1A",
-     "11",
+     "12",
+     "02*8",
+     "09",
+     "02",
+     "1B",
+     "02*8",
      "09",
      "02*2",
      "19",
@@ -110,17 +117,42 @@
     [],
     [],
     [],
-    [],
-    [],
     [
      "02*2",
      "19",
      "02*2",
      "0A"
     ],
+    [],
+    [],
     []
    ],
-   "disk": [],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "COMMAND.COM",
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T1.TXT",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    }
+   ],
    "disk0": [
     {
      "name": "MSXDOS.SYS",
@@ -135,7 +167,7 @@
      "size": 8
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -144,7 +176,7 @@
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "D:ro",
      "timeout": false
@@ -159,7 +191,7 @@
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   718848 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
@@ -176,7 +208,7 @@
       "         1 file   718848 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "Q:COPY T1.TXT W1.TXT",
      "timeout": false
@@ -193,7 +225,7 @@
       "         1 file   718848 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "U:Ignore?",
      "timeout": false
@@ -212,7 +244,7 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "K:R",
      "timeout": false
@@ -231,7 +263,7 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "S:",
      "timeout": false
@@ -271,7 +303,7 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "S:",
      "timeout": false
@@ -293,7 +325,8 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "K:A",
      "timeout": false
@@ -315,14 +348,14 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
@@ -337,14 +370,15 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>A"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
      ],
      "step": "K:A",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
@@ -359,14 +393,15 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>A"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
@@ -381,14 +416,15 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>A"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
@@ -403,16 +439,15 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL ."
      ],
      "step": "K:DEL T1.TXT\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DIR T1.TXT",
@@ -425,20 +460,17 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "U:Ignore?",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   718848 bytes free",
@@ -449,20 +481,18 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>A"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
      ],
      "step": "K:A",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   718848 bytes free",
@@ -473,20 +503,18 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>A"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   718848 bytes free",
@@ -497,22 +525,18 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>REN ."
      ],
      "step": "K:REN T1.TXT T9.TXT\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
       "         1 file   718848 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
@@ -521,25 +545,20 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "U:Ignore?",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
-      "         1 file   718848 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? R",
@@ -547,25 +566,21 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>I"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>."
      ],
      "step": "K:I",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
-      "         1 file   718848 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? R",
@@ -573,25 +588,21 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>I"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
-      "         1 file   718848 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? R",
@@ -599,25 +610,21 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>I"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
-      "         1 file   718848 bytes free",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? R",
@@ -625,87 +632,79 @@
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>I"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>."
      ],
      "step": "D:main",
      "timeout": false
     },
     {
      "screen": [
-      "  Copyright 1984 by Microsoft",
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
-      "         1 file   718848 bytes free",
-      "  A>COPY T1.TXT W1.TXT",
-      "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>IDIR T*.TXT",
-      "  Bad command or file name",
-      "  A>"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
+      "  A>."
      ],
      "step": "T:DIR T*.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
-      "  A>DIR T1.TXT",
-      "  T1       TXT       8",
-      "         1 file   718848 bytes free",
-      "  A>COPY T1.TXT W1.TXT",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? R",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>IDIR T*.TXT",
-      "  Bad command or file name",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
       "  A>FORMAT",
-      "  Drive name? (A,B)"
+      "  Drive name? (A,B) ."
      ],
      "step": "Q:FORMAT",
      "timeout": false
     },
     {
      "screen": [
-      "  T1       TXT       8",
-      "         1 file   718848 bytes free",
-      "  A>COPY T1.TXT W1.TXT",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? R",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>IDIR T*.TXT",
-      "  Bad command or file name",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  Abort, Retry, Ignore? A",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -718,46 +717,40 @@
     },
     {
      "screen": [
-      "         1 file   718848 bytes free",
-      "  A>COPY T1.TXT W1.TXT",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? R",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? I",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>IDIR T*.TXT",
-      "  Bad command or file name",
+      "  A>DEL T1.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? A",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ?"
+      "  ? ."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
-      "  A>COPY T1.TXT W1.TXT",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? R",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? I",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>IDIR T*.TXT",
-      "  Bad command or file name",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -765,26 +758,23 @@
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
       "  ? 1",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "K:1",
      "timeout": false
     },
     {
      "screen": [
-      "  A>COPY T1.TXT W1.TXT",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? R",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? I",
+      "  Abort, Retry, Ignore? A",
+      "  A>DEL T1.TXT",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>IDIR T*.TXT",
-      "  Bad command or file name",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -792,25 +782,22 @@
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
       "  ? 1",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? R",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? I",
+      "  A>DEL T1.TXT",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>IDIR T*.TXT",
-      "  Bad command or file name",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -818,25 +805,24 @@
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
       "  ? 1",
-      "  and strike a key when ready"
+      "  and strike a key when ready",
+      "  Aborted",
+      "  A>."
      ],
      "step": "K:\\x03",
      "timeout": false
     },
     {
      "screen": [
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? R",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? I",
+      "  A>DEL T1.TXT",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>IDIR T*.TXT",
-      "  Bad command or file name",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -844,24 +830,24 @@
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
       "  ? 1",
-      "  and strike a key when ready"
+      "  and strike a key when ready",
+      "  Aborted",
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
-      "  Abort, Retry, Ignore? R",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? I",
+      "  A>DEL T1.TXT",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>IDIR T*.TXT",
-      "  Bad command or file name",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -870,25 +856,23 @@
       "  4 - 2 sides,double track",
       "  ? 1",
       "  and strike a key when ready",
-      "  Format complete",
-      "  A>"
+      "  Aborted",
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
-      "  Abort, Retry, Ignore? R",
-      "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore? I",
+      "  A>DEL T1.TXT",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>ADEL T1.TXT",
-      "  Bad command or file name",
-      "  A>AREN T1.TXT T9.TXT",
-      "  Bad command or file name",
-      "  A>IDIR T*.TXT",
-      "  Bad command or file name",
+      "  A>REN T1.TXT T9.TXT",
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? I",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
       "  A>FORMAT",
       "  Drive name? (A,B) A",
       "  1 - 1 side",
@@ -897,8 +881,8 @@
       "  4 - 2 sides,double track",
       "  ? 1",
       "  and strike a key when ready",
-      "  Format complete",
-      "  A>"
+      "  Aborted",
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -909,34 +893,34 @@
     "DIR T1.TXT{0D}{0A}T1       TXT       8{0D}{0A}       1 file   718848 bytes free{0D}{0A}A>{BUFIN}",
     "COPY T1.TXT W1.TXT{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
-    "R{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "R{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
-    "I",
+    "I{0D}{0A}",
     "{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "A{0D}{0A}{1B}x5A>{BUFIN}",
+    "A{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
-    "A",
+    "A{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     "DEL ",
-    "T1.TXT{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}",
-    "A",
+    "T1.TXT{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "A{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "REN ",
-    "T1.TXT T9.TXT{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}",
-    "I",
+    "T1.TXT T9.TXT{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "I{0D}{0A}A>{BUFIN}",
     "",
     "",
     "",
-    "DIR T*.TXT{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}",
+    "DIR T*.TXT{0D}{0A}T1       TXT       8{0D}{0A}       1 file   718848 bytes free{0D}{0A}A>{BUFIN}",
     "FORMAT{0D}{0A}Drive name? (A,B) ",
     "A{0D}{0A}{0D}{0A}1 - 1 side{0D}{0A}2 - 2 sides{0D}{0A}3 - 1 side, double track{0D}{0A}4 - 2 sides,double track{0D}{0A}",
     "{0D}{0A}? ",
     "1{0D}{0A}and strike a key when ready",
     "",
-    "{0D}{0A}",
+    "{0D}{0A}Aborted{0D}{0A}A>{BUFIN}",
     "",
-    "Format complete{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "",
     ""
    ]
   }

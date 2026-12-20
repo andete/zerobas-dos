@@ -4,12 +4,12 @@
 """cbios_machine -- an openMSX machine of our own from a C-BIOS release tag: C-BIOS's own disk machine, as openMSX
 users get it, that no C-BIOS or zerobas build rewrites.
 
-From C-BIOS 0.34 on, cbios_disk.rom is zerobas's disk ROM (pinned to a zerobas tag; 0.34: cbios-disk-rom-4). This
+From C-BIOS 0.34 on, cbios_disk.rom is zerobas's disk ROM (pinned to a zerobas tag; 0.34: cbios-disk-rom-4, 0.35: cbios-disk-rom-7). This
 clones C-BIOS at TAG into the temp root (read from the local repository; its working tree is never touched), runs
 `make` there (pasmo only), and writes the tag's configs/openMSX/<CONFIG>.xml as machine CBDOS_<tag> with copies of
 every ROM it names beside it (the config's relative names point at the copies).
 
-    python3 -u probes/dos/cbios_machine.py v0.34 [C-BIOS_MSX1_EU_DISK]    # prints the machine name
+    python3 -u probes/dos/cbios_machine.py v0.35 [C-BIOS_MSX1_EU_DISK]    # prints the machine name
 """
 import hashlib
 import os
@@ -35,7 +35,7 @@ def run(cmd, cwd, timeout=900):
 
 
 def main():
-    tag = sys.argv[1] if len(sys.argv) > 1 else "v0.34"
+    tag = sys.argv[1] if len(sys.argv) > 1 else "v0.35"
     config = sys.argv[2] if len(sys.argv) > 2 else "C-BIOS_MSX1_EU_DISK"
     full = run(["git", "rev-parse", tag + "^{commit}"], CBIOS).strip()
     if not run(["git", "tag", "--points-at", full], CBIOS).split():

@@ -123,7 +123,7 @@ zerobas learnt these writing probes for its BIOS pages; each cost a wrong rule t
   Philips NMS 8250 and NMS 8255 (MSX2; the 8255 has two drives), each with its own disk ROM. The openMSX machine
   names are in [dev-workflow.md](dev-workflow.md), "References". The VG-8020 with a Philips NMS 1200 was the first
   second MSX1 reference, dropped for an openMSX extension bug ([phase0-f37d.md](phase0-f37d.md) rule 6).
-- **zerobas's disk ROM** is a fifth machine, C-BIOS 0.34's disk machine: Microsoft's answers are recorded there too
+- **zerobas's disk ROM** is a fifth machine, C-BIOS's disk machine (0.35; 0.34 until 2026-12-20): Microsoft's answers are recorded there too
   ([tests/recorded_cb/](../tests/recorded_cb/)).
 - **When the references differ,** the page records each. Oddities every reference shows are matched; a quirk of one
   machine is documented as not reproduced ([build-design.md](build-design.md) section 7e).

@@ -241,7 +241,7 @@
      "size": 5
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -252,7 +252,7 @@
       "  Enter new date:",
       "  A>COPY T1.TXT D1.TMP",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT D1.TMP",
      "timeout": false
@@ -268,7 +268,7 @@
       "         1 file copied",
       "  A>COPY T1.TXT D2.TMP",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT D2.TMP",
      "timeout": false
@@ -286,7 +286,7 @@
       "         1 file copied",
       "  A>COPY T1.TXT D3.TMP",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT D3.TMP",
      "timeout": false
@@ -305,7 +305,7 @@
       "  A>COPY T1.TXT D3.TMP",
       "         1 file copied",
       "  A>DEL D1.TMP",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DEL D1.TMP",
      "timeout": false
@@ -326,7 +326,7 @@
       "  A>DEL D1.TMP",
       "  A>DEL NOSUCH.TMP",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DEL NOSUCH.TMP",
      "timeout": false
@@ -348,7 +348,7 @@
       "  A>DEL NOSUCH.TMP",
       "  File not found",
       "  A>ERASE D2.TMP",
-      "  A>"
+      "  A>."
      ],
      "step": "T:ERASE D2.TMP",
      "timeout": false
@@ -371,7 +371,7 @@
       "  File not found",
       "  A>ERASE D2.TMP",
       "  A>REN T2.TXT R2.TXT",
-      "  A>"
+      "  A>."
      ],
      "step": "T:REN T2.TXT R2.TXT",
      "timeout": false
@@ -396,7 +396,7 @@
       "  A>REN T2.TXT R2.TXT",
       "  A>REN R2.TXT T1.TXT",
       "  Rename error",
-      "  A>"
+      "  A>."
      ],
      "step": "T:REN R2.TXT T1.TXT",
      "timeout": false
@@ -423,7 +423,7 @@
       "  Rename error",
       "  A>REN NOSUCH.TXT X.TXT",
       "  Rename error",
-      "  A>"
+      "  A>."
      ],
      "step": "T:REN NOSUCH.TXT X.TXT",
      "timeout": false
@@ -451,7 +451,7 @@
       "  A>REN NOSUCH.TXT X.TXT",
       "  Rename error",
       "  A>REN *.TMP *.OLD",
-      "  A>"
+      "  A>."
      ],
      "step": "T:REN *.TMP *.OLD",
      "timeout": false
@@ -479,7 +479,7 @@
       "  Rename error",
       "  A>REN *.TMP *.OLD",
       "  A>RENAME D3.OLD D3.NEW",
-      "  A>"
+      "  A>."
      ],
      "step": "T:RENAME D3.OLD D3.NEW",
      "timeout": false
@@ -507,7 +507,7 @@
       "  A>REN *.TMP *.OLD",
       "  A>RENAME D3.OLD D3.NEW",
       "  A>DEL *.*",
-      "  Are you sure (Y/N)?"
+      "  Are you sure (Y/N)? ."
      ],
      "step": "Q:DEL *.*",
      "timeout": false
@@ -536,7 +536,7 @@
       "  A>DEL *.*",
       "  Are you sure (Y/N)? N",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:N\\r",
      "timeout": false
@@ -565,7 +565,7 @@
       "  A>DEL *.*",
       "  Are you sure (Y/N)? N",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -595,7 +595,7 @@
       "  A>DIR D*.*",
       "  D3       NEW      15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR D*.*",
      "timeout": false
@@ -625,7 +625,7 @@
       "  A>DIR D*.*",
       "  D3       NEW      15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR D*.*",
      "timeout": false

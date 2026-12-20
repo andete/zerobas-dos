@@ -117,7 +117,7 @@
      "size": 8
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -127,7 +127,7 @@
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
-      "  Drive name? (A,B)"
+      "  Drive name? (A,B) ."
      ],
      "step": "Q:FORMAT",
      "timeout": false
@@ -145,7 +145,7 @@
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ?"
+      "  ? ."
      ],
      "step": "K:A",
      "timeout": false
@@ -163,7 +163,7 @@
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ?"
+      "  ? ."
      ],
      "step": "S:",
      "timeout": false
@@ -182,7 +182,7 @@
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
       "  ? 2",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "K:2",
      "timeout": false
@@ -201,7 +201,7 @@
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
       "  ? 2",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "S:",
      "timeout": false
@@ -220,7 +220,7 @@
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
       "  ? 2",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "D:blank",
      "timeout": false
@@ -260,7 +260,7 @@
       "  ? 2",
       "  and strike a key when ready",
       "  Format complete",
-      "  A>"
+      "  A>."
      ],
      "step": "W:150",
      "timeout": false
@@ -281,7 +281,7 @@
       "  ? 2",
       "  and strike a key when ready",
       "  Format complete",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -304,7 +304,7 @@
       "  Format complete",
       "  A>DIR",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR",
      "timeout": false
@@ -327,7 +327,7 @@
       "  Format complete",
       "  A>DIR",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "D:main",
      "timeout": false
@@ -350,7 +350,7 @@
       "  Format complete",
       "  A>DIR",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -375,7 +375,7 @@
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   718848 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
@@ -400,7 +400,7 @@
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   718848 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false

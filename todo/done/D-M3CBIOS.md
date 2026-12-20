@@ -1,4 +1,4 @@
-- [ ] **SEVEN RECORDED SCRIPTS WAIT OUT OF CI FOR A NEWER ZEROBAS DISK ROM THAN C-BIOS 0.34'S (D-M3CBIOS).**
+- [x] **SEVEN RECORDED SCRIPTS WAIT OUT OF CI FOR A NEWER ZEROBAS DISK ROM THAN C-BIOS 0.34'S (D-M3CBIOS).**
       🎚️ TIER 2 — M3 ([build-design.md](../../docs/build-design.md) 5). Filed 2026-12-16.
       Microsoft's answers on C-BIOS 0.34 (zerobas's disk ROM) are recorded ([tests/recorded_cb/](../../tests/recorded_cb/),
       [recorded_cb.sh](../../probes/dos/runs/recorded_cb.sh)); our two files agree on 13 of 22 scripts there (17 since 2026-12-17: cmd_open_misc, cmd_drive, cmd_more and session_ctrl, below), which CI replays
@@ -176,3 +176,11 @@
       that goes into it; then CI moves from C-BIOS 0.34 to it (cbios_machine.py at the new version, Microsoft's
       answers recorded there again, all 28 scripts checked), the README's 8-of-28 limit is updated, and only then
       the 1.0 prep (wording, a fresh clean-room audit, the tag).
+      ➕ 2026-12-20, **C-BIOS 0.35** (Joost's release; its cbios_disk.rom is zerobas's tag cbios-disk-rom-7,
+      dc659e84c, byte for byte; FORMAT there writes the same blank base disk as 0.34:
+      [cbios035_20261220.out](../../evidence/cbios035_20261220.out), [cbios035.sh](../../probes/dos/runs/cbios035.sh)).
+      [pins/zerobas.pin](../../pins/zerobas.pin) and CI moved to it; Microsoft's answers recorded again there (1.03 +
+      COMMAND.COM 1.11, all 28 scripts). Both ours agree on **all 28**
+      ([cb035_ours_20261220.out](../../evidence/cb035_ours_20261220.out), [cb035_ours.sh](../../probes/dos/runs/cb035_ours.sh)),
+      so the eight held back (cmd_copy, cmd_copyab, cmd_open_wp, cmd_progenv, cmd_reload_drive, session_errors,
+      cmd_wpdel, cmd_wplower) join CI's list. Closed.

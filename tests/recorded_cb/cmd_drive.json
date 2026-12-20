@@ -266,7 +266,7 @@
      "size": 8
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -277,7 +277,7 @@
       "  Enter new date:",
       "  A>SD",
       "  20",
-      "  A>"
+      "  A>."
      ],
      "step": "T:SD",
      "timeout": false
@@ -293,7 +293,7 @@
       "  20",
       "  A>C:",
       "  Invalid drive specification",
-      "  A>"
+      "  A>."
      ],
      "step": "T:C:",
      "timeout": false
@@ -311,7 +311,7 @@
       "  Invalid drive specification",
       "  A>H:",
       "  Invalid drive specification",
-      "  A>"
+      "  A>."
      ],
      "step": "T:H:",
      "timeout": false
@@ -331,7 +331,7 @@
       "  Invalid drive specification",
       "  A>DIR C:",
       "  Invalid drive specification",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR C:",
      "timeout": false
@@ -353,7 +353,7 @@
       "  Invalid drive specification",
       "  A>DIR C:X.TXT",
       "  Invalid drive specification",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR C:X.TXT",
      "timeout": false
@@ -377,7 +377,7 @@
       "  Invalid drive specification",
       "  A>TYPE C:X",
       "  Invalid drive specification",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TYPE C:X",
      "timeout": false
@@ -403,7 +403,7 @@
       "  Invalid drive specification",
       "  A>DEL C:X",
       "  Invalid drive specification",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DEL C:X",
      "timeout": false
@@ -431,7 +431,7 @@
       "  Invalid drive specification",
       "  A>REN C:X Y",
       "  Invalid drive specification",
-      "  A>"
+      "  A>."
      ],
      "step": "T:REN C:X Y",
      "timeout": false
@@ -459,7 +459,7 @@
       "  Invalid drive specification",
       "  A>REN X C:Y",
       "  Rename error",
-      "  A>"
+      "  A>."
      ],
      "step": "T:REN X C:Y",
      "timeout": false
@@ -488,7 +488,7 @@
       "  A>COPY C:X Y",
       "  Invalid drive specification",
       "         0 files copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY C:X Y",
      "timeout": false
@@ -518,7 +518,7 @@
       "  A>COPY T1.TXT C:",
       "  Invalid drive specification",
       "         0 files copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT C:",
      "timeout": false
@@ -548,7 +548,7 @@
       "  A>COPY C:X T1.TXT",
       "  Invalid drive specification",
       "         0 files copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY C:X T1.TXT",
      "timeout": false
@@ -578,7 +578,7 @@
       "  A>COPY T1.TXT+C:X Z.TXT",
       "  Invalid drive specification",
       "         0 files copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT+C:X Z.TXT",
      "timeout": false
@@ -608,7 +608,7 @@
       "  A>COPY C:*.*",
       "  Invalid drive specification",
       "         0 files copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY C:*.* ",
      "timeout": false
@@ -638,7 +638,7 @@
       "         0 files copied",
       "  A>DIR Z.TXT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR Z.TXT",
      "timeout": false
@@ -668,7 +668,7 @@
       "  File not found",
       "  A>C:FN0",
       "  Invalid drive specification",
-      "  A>"
+      "  A>."
      ],
      "step": "T:C:FN0",
      "timeout": false
@@ -698,7 +698,7 @@
       "  Invalid drive specification",
       "  A>SD",
       "  20",
-      "  A>"
+      "  A>."
      ],
      "step": "T:SD",
      "timeout": false
@@ -728,7 +728,7 @@
       "  Invalid drive specification",
       "  A>SD",
       "  20",
-      "  A>"
+      "  A>."
      ],
      "step": "T:SD",
      "timeout": false

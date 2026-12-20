@@ -153,7 +153,7 @@
      "size": 5
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -165,7 +165,7 @@
       "  A>TYPE T1.TXT",
       "  HELLO",
       "  WORLD",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TYPE T1.TXT",
      "timeout": false
@@ -182,7 +182,7 @@
       "  WORLD",
       "  A>TYPE B1.DAT",
       "  AB",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TYPE B1.DAT",
      "timeout": false
@@ -201,7 +201,7 @@
       "  AB",
       "  A>TYPE NOSUCH.TXT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TYPE NOSUCH.TXT",
      "timeout": false
@@ -222,7 +222,7 @@
       "  File not found",
       "  A>TYPE",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TYPE",
      "timeout": false
@@ -246,7 +246,7 @@
       "  A>TYPE T?.TXT",
       "  HELLO",
       "  WORLD",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TYPE T?.TXT",
      "timeout": false
@@ -271,7 +271,7 @@
       "  WORLD",
       "  A>TYPE A:T2.TXT",
       "  SECOND",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TYPE A:T2.TXT",
      "timeout": false
@@ -297,7 +297,7 @@
       "  SECOND",
       "  A>TYPE T1",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TYPE T1",
      "timeout": false
@@ -323,7 +323,7 @@
       "  SECOND",
       "  A>TYPE T1",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TYPE T1",
      "timeout": false

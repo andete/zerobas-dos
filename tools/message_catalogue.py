@@ -36,6 +36,18 @@ def midprint(t, st, nxt):
     return any(re.match(pat, M.clean(r)) and (len(M.clean(r)) > len(t) or "." in t) for r in nxt[0]["screen"])
 
 
+def scrolltear(rows, i):
+    """a row caught half-moved by a scroll: the row below up to some column, the row above from there on (as
+    compare_recorded.untorn's half(); session_ctrl on C-BIOS 0.35: "Current version 1.11" between "COMMAND version
+    1.11" and "Current date is ...")"""
+    if not 0 < i < len(rows) - 1:
+        return False
+    a, b, o = rows[i].rstrip(), rows[i + 1].rstrip(), rows[i - 1].rstrip()
+    w = max(len(a), len(b), len(o))
+    a, b, o = a.ljust(w), b.ljust(w), o.ljust(w)
+    return a.strip() and a not in (b, o) and any(a[:c] == b[:c] and a[c:] == o[c:] for c in range(1, w))
+
+
 def scan(rec_dir=None):
     seen = {}              # class -> {"rows": {machine: set(wording)}, "scripts": set()}
     other = {}             # kind -> count
@@ -70,6 +82,8 @@ def scan(rec_dir=None):
                         tails.add(M.clean(r))
                     if c is None and midprint(M.clean(r), st, m["steps"][si + 1:si + 2]):
                         c = ("other", "mid-print", None)
+                    if c is None and scrolltear(rows, i):
+                        c = ("other", "scroll-tear", None)
                     if c is None:                               # decided after the scan: a confirmed tail, or not
                         top.setdefault(M.clean(r), set()).add((script, key))
                         continue
@@ -155,7 +169,7 @@ def main():
     if "--page" in sys.argv:
         page(seen)
         print("wrote docs/command/messages.md")
-    cb = os.path.join(ROOT, "tests", "recorded_cb")     # M3: the answers on C-BIOS 0.34's disk machine, the same rule
+    cb = os.path.join(ROOT, "tests", "recorded_cb")     # M3: the answers on C-BIOS 0.35's disk machine, the same rule
     if os.path.isdir(cb):
         for r, src in scan(cb)[2].items():
             bad.setdefault(r, set()).update(src)

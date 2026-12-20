@@ -112,7 +112,7 @@ be presentation.
 
 Each of the three parts can be swapped on its own, so every contract gets tested from both sides. On one machine that
 gives 8 configurations; the other reference machines repeat the set. As run (M1-M3): the reference rows on the four
-reference machines; the zerobas rows on C-BIOS 0.34's disk machine, which carries zerobas's disk ROM (Microsoft's pair
+reference machines; the zerobas rows on C-BIOS 0.35's disk machine, which carries zerobas's disk ROM (Microsoft's pair
 recorded there, ours replayed in CI: [dev-workflow.md](dev-workflow.md), "The C-BIOS answers").
 
 | MSXDOS.SYS | COMMAND.COM | Disk ROM | What it shows |

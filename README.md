@@ -61,11 +61,10 @@ Known limits:
   program depends on something MSX-DOS does not promise: memory it never loaded, COMMAND.COM's own code, or
   registers the published interface leaves open. These are documented as not supported
   ([D-P0CORPUS](todo/done/D-P0CORPUS.md)).
-- On C-BIOS 0.34 with its disk ROM (an older zerobas), 8 of the 28 test sessions differ between Microsoft's files and
-  ours, all because of that disk ROM: for example Retry after a disk error, or answers to a write-protected disk
-  ([cb034_out7_20261219.out](evidence/cb034_out7_20261219.out),
-  [review_measure_20261219.out](evidence/review_measure_20261219.out)). On zerobas's current disk ROM (cd8668ff1, 2026-12-19) ours agrees with Microsoft's in all 28
-  ([zb_cd8668ff1_20261219.out](evidence/zb_cd8668ff1_20261219.out), [D-M3CBIOS](todo/open/D-M3CBIOS.md)).
+- On C-BIOS 0.35 with its disk ROM (zerobas's), ours agrees with Microsoft's files in all 28 test sessions, and CI
+  replays all 28 there ([cb035_ours_20261220.out](evidence/cb035_ours_20261220.out)). C-BIOS 0.34 carried an older
+  zerobas disk ROM on which 8 of them differed (Retry after a disk error, a write-protected disk:
+  [D-M3CBIOS](todo/done/D-M3CBIOS.md)); use 0.35 or later.
 - A cartridge that takes RAM from the disk ROM pushes MSX-DOS lower in memory. Microsoft's DOS copes with up to 27
   pages (256 bytes each) of this, ours with 25; beyond that ours stops with "not enough memory"
   (a known limit, as no known cartridge takes that much: [D-M4RELOC](todo/done/D-M4RELOC.md)).

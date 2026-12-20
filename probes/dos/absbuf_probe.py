@@ -34,7 +34,7 @@ OMSX = os.environ.get("OPENMSX") or shutil.which("openmsx") or "/opt/homebrew/bi
 PASMO = os.environ.get("PASMO") or shutil.which("pasmo") or "pasmo"
 # the reference disk (MSX-DOS 1.03 / COMMAND 1.08), from $DOSDISK only; never attached itself, only copies of it. Unset:
 # opening it fails naming the variable. Runs with both files ours on a --base disk never open it (CI has none).
-DOS = os.environ.get("DOSDISK") or "$DOSDISK (unset: the path of an MSX-DOS 1.03 / COMMAND 1.08 disk image)"
+DOS = os.environ.get("DOSDISK") or "$DOSDISK (unset: the path of an MSX-DOS 1.03 disk image; COMMAND 1.11 from DOSCMD)"
 MACHINES = {
     "CF": ["-machine", "National_CF-3300"],
     "VG": ["-machine", "Philips_VG_8020", "-ext", "Philips_NMS_1200"],
@@ -44,7 +44,7 @@ MACHINES = {
     # zerobas's disk ROM, pinned (probes/dos/zb_machine.py, cbios_machine.py): its own machine at a pushed tag, and
     # C-BIOS's release disk machine with the same disk ROM; ZB_MACHINE / CB_MACHINE name another build
     "ZB": ["-machine", os.environ.get("ZB_MACHINE", "ZBDOS_8e3c68c95")],
-    "CB": ["-machine", os.environ.get("CB_MACHINE", "CBDOS_v0_34")],
+    "CB": ["-machine", os.environ.get("CB_MACHINE", "CBDOS_v0_35")],
     # D-MSWEEP: any openMSX machine, named by SWEEP_MACHINE (its clock and second drive: session_probe.py)
     "SW": ["-machine", os.environ.get("SWEEP_MACHINE", "National_CF-3300")],
 }

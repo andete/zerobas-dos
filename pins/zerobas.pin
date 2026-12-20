@@ -1,5 +1,6 @@
-# zerobas, the disk ROM we test against: tag cbios-disk-rom-4 (= C-BIOS 0.34's cbios_disk.rom, byte for byte).
+# zerobas, the disk ROM we test against: tag cbios-disk-rom-7 (= C-BIOS 0.35's cbios_disk.rom, byte for byte;
+# until 2026-12-20 tag cbios-disk-rom-4 = C-BIOS 0.34's).
 # Machines of our own, never zerobas's live build: ZBDOS_<commit> from probes/dos/zb_machine.py <tag>, and C-BIOS's
-# release disk machine CBDOS_v0_34 from probes/dos/cbios_machine.py v0.34 (probes/dos/absbuf_probe.py keys ZB / CB).
+# release disk machine CBDOS_v0_35 from probes/dos/cbios_machine.py v0.35 (probes/dos/absbuf_probe.py keys ZB / CB).
 # tag      commit
-cbios-disk-rom-4 8e3c68c95dba87507a98e9023fae9e198169fd6c
+cbios-disk-rom-7 dc659e84c0485031c64e3278ce079235cf1ce12f

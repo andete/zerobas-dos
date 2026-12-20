@@ -29,7 +29,7 @@
     [],
     [],
     [
-     "02*14",
+     "02*22",
      "1A",
      "12",
      "02*22",
@@ -159,7 +159,7 @@
      "size": 11201
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -168,7 +168,7 @@
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "D:eject",
      "timeout": false
@@ -182,7 +182,7 @@
       "  Enter new date:",
       "  A>DIR",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "Q:DIR",
      "timeout": false
@@ -198,7 +198,7 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "K:R",
      "timeout": false
@@ -214,7 +214,7 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "S:",
      "timeout": false
@@ -230,7 +230,7 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "D:main",
      "timeout": false
@@ -262,11 +262,12 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -282,11 +283,12 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "D:eject",
      "timeout": false
@@ -302,20 +304,20 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
       "  A>DIR",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "Q:DIR",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
@@ -324,7 +326,8 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -332,14 +335,13 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "K:I",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
@@ -348,7 +350,8 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -356,14 +359,13 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
@@ -372,7 +374,8 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -380,15 +383,13 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "D:main",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
@@ -396,7 +397,8 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -404,16 +406,14 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore?"
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "K:D",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
@@ -421,7 +421,8 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -429,22 +430,20 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? I"
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? I"
      ],
      "step": "K:I",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.11",
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
       "  A>DIR",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -452,24 +451,24 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? IMSXDOS   SYS    2432",
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? I",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
-      "  Enter new date:",
-      "  A>DIR",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -477,26 +476,26 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? IMSXDOS   SYS    2432",
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? I",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
       "  A>DIR SDR.TXT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR SDR.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  Enter new date:",
-      "  A>DIR",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  Abort, Retry, Ignore? R",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -504,14 +503,15 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? IMSXDOS   SYS    2432",
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? I",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
       "  A>DIR SDR.TXT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "D:eject",
      "timeout": false
@@ -520,8 +520,7 @@
      "screen": [
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? R",
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -529,8 +528,9 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? IMSXDOS   SYS    2432",
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? I",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -538,17 +538,14 @@
       "  File not found",
       "  A>TYPE LONG.TXT",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "Q:TYPE LONG.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? R",
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -556,8 +553,9 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? IMSXDOS   SYS    2432",
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? I",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -566,17 +564,14 @@
       "  A>TYPE LONG.TXT",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>"
+      "  A>."
      ],
      "step": "K:A",
      "timeout": false
     },
     {
      "screen": [
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? R",
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -584,8 +579,9 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? IMSXDOS   SYS    2432",
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? I",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -594,17 +590,14 @@
       "  A>TYPE LONG.TXT",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? R",
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -612,8 +605,9 @@
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? IMSXDOS   SYS    2432",
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? I",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -622,24 +616,22 @@
       "  A>TYPE LONG.TXT",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>"
+      "  A>."
      ],
      "step": "D:main",
      "timeout": false
     },
     {
      "screen": [
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
-      "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
       "  A>DIR",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? IMSXDOS   SYS    2432",
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? I",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -650,24 +642,22 @@
       "  Abort, Retry, Ignore? A",
       "  A>DIR SDR.TXT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR SDR.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? RMSXDOS   SYS",
-      "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
       "  A>DIR",
       "  Not ready error reading drive A",
       "  Abort, Retry, Ignore? I",
       "  Not ready error reading drive A",
-      "  Abort, Retry, Ignore? DAbort, Retry,",
-      "  Ignore? IMSXDOS   SYS    2432",
+      "  Abort, Retry, Ignore? D",
+      "  Abort, Retry, Ignore? I",
+      "  MSXDOS   SYS    2432",
       "  COMMAND  COM    6656",
       "  LONG     TXT   11201",
       "         3 files   708608 bytes free",
@@ -678,7 +668,7 @@
       "  Abort, Retry, Ignore? A",
       "  A>DIR SDR.TXT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR SDR.TXT",
      "timeout": false
@@ -687,23 +677,23 @@
    "stream": [
     "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "DIR{0D}{0A}{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "R{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "R{0D}{0A}{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
     "",
-    "R",
-    "MSXDOS   SYS{0D}{0A}COMMAND  COM    6656{0D}{0A}LONG     TXT   11201{0D}{0A}       3 files   708608 bytes free{0D}{0A}A>{BUFIN}",
+    "R{0D}{0A}",
+    "MSXDOS   SYS    2432{0D}{0A}COMMAND  COM    6656{0D}{0A}LONG     TXT   11201{0D}{0A}       3 files   708608 bytes free{0D}{0A}A>{BUFIN}",
     "",
     "DIR{0D}{0A}{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "I{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "I{0D}{0A}{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
     "",
-    "DAbort, Retry, Ignore? ",
-    "I",
+    "D{0D}{0A}Abort, Retry, Ignore? ",
+    "I{0D}{0A}",
     "MSXDOS   SYS    2432{0D}{0A}COMMAND  COM    6656{0D}{0A}LONG     TXT   11201{0D}{0A}       3 files   708608 bytes free{0D}{0A}A>{BUFIN}",
     "DIR SDR.TXT{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
     "",
     "TYPE LONG.TXT{0D}{0A}{0D}{0A}Not ready error reading drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "A{0D}{0A}{1B}x5A>{BUFIN}",
+    "A{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     "DIR SDR.TXT{0D}{0A}File not found{0D}{0A}A>{BUFIN}",

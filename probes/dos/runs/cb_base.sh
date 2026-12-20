@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # M3's boot disk (build-design.md 5): a blank 720 KB disk formatted by zerobas's disk ROM on C-BIOS 0.34's disk machine
+# (0.35 writes the same bytes: evidence/cbios035_20261220.out, cbios035.sh)
 # (CB: Microsoft's COMMAND.COM hands FORMAT to the ROM's $4025, cmd_zbformat.txt), kept gzipped as
 # tests/base/cb_formatted.dsk.gz. Its sector 0 is zerobas's boot code, the rest FATs, an empty root and FORMAT's fill:
 # no byte of Microsoft's. session_probe --base cb boots from it -- with Microsoft's two files copied on to record the

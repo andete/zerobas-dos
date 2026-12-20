@@ -38,14 +38,14 @@
      "02",
      "1A",
      "11",
-     "0F"
-    ],
-    [
+     "0F",
      "19",
      "02*2",
      "0F",
      "1A",
-     "27",
+     "27"
+    ],
+    [
      "02",
      "27",
      "02",
@@ -158,10 +158,11 @@
      "27",
      "16",
      "1A",
-     "26",
-     "10"
+     "26"
     ],
+    [],
     [
+     "10",
      "02*8",
      "09*2",
      "02*2",
@@ -169,6 +170,50 @@
      "02*2",
      "0A"
     ],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "1A",
+     "27",
+     "16",
+     "1A",
+     "26"
+    ],
+    [],
+    [
+     "10",
+     "02*8",
+     "09*2",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    [],
+    [
+     "02",
+     "1A",
+     "11",
+     "0F",
+     "1A",
+     "27",
+     "16",
+     "1A",
+     "26",
+     "10",
+     "02*8",
+     "09*2",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
     [
      "0E:FF",
      "02*2",
@@ -189,9 +234,7 @@
      "16",
      "1A",
      "26",
-     "10"
-    ],
-    [
+     "10",
      "02*8",
      "09*2",
      "02*2",
@@ -200,70 +243,25 @@
      "0A"
     ],
     [
-     "0E:FF",
+     "02",
+     "1A",
+     "11",
+     "02*39",
+     "09",
+     "02",
+     "1B",
+     "02*8",
+     "09",
      "02*2",
-     "06*3",
      "19",
      "02*2",
      "0A"
     ],
-    [],
-    [],
     [
      "02",
      "1A",
-     "11",
      "0F",
-     "1A",
      "27",
-     "16",
-     "1A",
-     "26",
-     "10"
-    ],
-    [
-     "02*8",
-     "09*2",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "0E:FF",
-     "02*2",
-     "06*3",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [],
-    [],
-    [
-     "02",
-     "1A",
-     "11",
-     "09",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "1A",
-     "11",
-     "09",
-     "02*2",
-     "19",
-     "02*2",
-     "0A"
-    ],
-    [
-     "02",
-     "1A",
-     "0F",
-     "09",
      "02*2",
      "19",
      "02*2",
@@ -275,10 +273,10 @@
      "1A",
      "0F",
      "27",
-     "02*559"
+     "02*56"
     ],
     [
-     "02*30",
+     "02*58",
      "0E:FF",
      "02*2",
      "06*3",
@@ -365,26 +363,10 @@
     },
     {
      "attr": 0,
-     "date": 0,
-     "name": "PRN.",
-     "sha256": "739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae",
-     "size": 6,
-     "time": 0
-    },
-    {
-     "attr": 0,
-     "date": 0,
-     "name": "LST.",
-     "sha256": "739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae",
-     "size": 6,
-     "time": 0
-    },
-    {
-     "attr": 0,
-     "date": 0,
-     "name": "AUX.",
-     "sha256": "739606d29c560af6ad89610705804a8c0c3c137b5a6188534751184e9c700bae",
-     "size": 6,
+     "date": 2081,
+     "name": "T9.TXT",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "size": 0,
      "time": 0
     }
    ],
@@ -426,7 +408,7 @@
      "size": 11201
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -437,7 +419,7 @@
       "  Enter new date:",
       "  A>SAME",
       "  T",
-      "  A>"
+      "  A>."
      ],
      "step": "T:SAME",
      "timeout": false
@@ -451,7 +433,8 @@
       "  Enter new date:",
       "  A>SAME",
       "  T",
-      "  A>N1"
+      "  A>N1",
+      "  A>"
      ],
      "step": "K:N1\\r",
      "timeout": false
@@ -471,7 +454,7 @@
       "  A>N2",
       "  A>REM IN N2",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "E:",
      "timeout": false
@@ -495,7 +478,7 @@
       "  T1       TXT       6",
       "  T2       TXT       6",
       "         2 files   702464 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T*.TXT",
      "timeout": false
@@ -543,9 +526,7 @@
       "  T1       TXT       6",
       "  T2       TXT       6",
       "         2 files   702464 bytes free",
-      "  A>COPY T1.TXT PRN",
-      "         1 file copied",
-      "  A>"
+      "  A>COPY T1.TXT PRN"
      ],
      "step": "S:",
      "timeout": false
@@ -571,8 +552,7 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
-      "  A>"
+      "  A>."
      ],
      "step": "X:stop",
      "timeout": false
@@ -598,8 +578,7 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
-      "  A>"
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
@@ -625,14 +604,14 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
@@ -651,7 +630,6 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST"
      ],
      "step": "Q:COPY T1.TXT LST",
@@ -659,6 +637,8 @@
     },
     {
      "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
@@ -676,16 +656,14 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
-      "  A>COPY T1.TXT LST",
-      "         1 file copied",
-      "  A>"
+      "  A>COPY T1.TXT LST"
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
@@ -703,17 +681,16 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
-      "  A>"
+      "  A>."
      ],
      "step": "X:stop",
      "timeout": false
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
@@ -731,17 +708,16 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
-      "  A>"
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
+      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
@@ -759,17 +735,16 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>SAME",
@@ -786,17 +761,19 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
-      "  A>COPY T1.TXT AUX"
+      "  A>COPY T1.TXT AUX",
+      "         1 file copied",
+      "  A>."
      ],
      "step": "Q:COPY T1.TXT AUX",
      "timeout": false
     },
     {
      "screen": [
+      "  COMMAND version 1.11",
+      "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>SAME",
       "  T",
@@ -812,19 +789,19 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT AUX",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -839,20 +816,20 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT AUX",
       "         1 file copied",
       "  A>^C",
-      "  A>"
+      "  A>."
      ],
      "step": "X:stop",
      "timeout": false
     },
     {
      "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -867,20 +844,20 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT AUX",
       "         1 file copied",
       "  A>^C",
-      "  A>"
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
       "  A>SAME",
       "  T",
       "  A>N1",
@@ -895,20 +872,19 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT AUX",
       "         1 file copied",
       "  A>^C",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
+      "  A>SAME",
       "  T",
       "  A>N1",
       "  A>TYPE T1.TXT",
@@ -922,22 +898,21 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT AUX",
       "         1 file copied",
       "  A>^C",
       "  A>COPY NUL T9.TXT",
-      "  File not found",
-      "  A>"
+      "         1 file copied",
+      "  A>."
      ],
      "step": "T:COPY NUL T9.TXT",
      "timeout": false
     },
     {
      "screen": [
+      "  A>N1",
       "  A>TYPE T1.TXT",
       "  ONE",
       "  A>N2",
@@ -949,24 +924,24 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT AUX",
       "         1 file copied",
       "  A>^C",
       "  A>COPY NUL T9.TXT",
-      "  File not found",
+      "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
-      "  A>"
+      "  T9       TXT       0 84-01-01",
+      "         1 file   702464 bytes free",
+      "  A>."
      ],
      "step": "T:DIR T9.TXT",
      "timeout": false
     },
     {
      "screen": [
+      "  ONE",
       "  A>N2",
       "  A>REM IN N2",
       "  A>",
@@ -976,26 +951,25 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT AUX",
       "         1 file copied",
       "  A>^C",
       "  A>COPY NUL T9.TXT",
-      "  File not found",
+      "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 84-01-01",
+      "         1 file   702464 bytes free",
       "  A>TYPE NUL",
-      "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TYPE NUL",
      "timeout": false
     },
     {
      "screen": [
+      "  ONE",
       "  A>N2",
       "  A>REM IN N2",
       "  A>",
@@ -1005,170 +979,162 @@
       "         2 files   702464 bytes free",
       "  A>COPY T1.TXT PRN",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT LST",
       "         1 file copied",
-      "  A>^C",
       "  A>COPY T1.TXT AUX",
       "         1 file copied",
       "  A>^C",
       "  A>COPY NUL T9.TXT",
-      "  File not found",
+      "         1 file copied",
       "  A>DIR T9.TXT",
-      "  File not found",
+      "  T9       TXT       0 84-01-01",
+      "         1 file   702464 bytes free",
       "  A>TYPE NUL",
-      "  File not found",
-      "  A>TYPE"
+      "  A>TYP."
      ],
      "step": "K:TYPE LONG.TXT\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  File not found",
+      "  A>REM IN N2",
+      "  A>",
+      "  A>DIR T*.TXT",
+      "  T1       TXT       6",
+      "  T2       TXT       6",
+      "         2 files   702464 bytes free",
+      "  A>COPY T1.TXT PRN",
+      "         1 file copied",
+      "  A>COPY T1.TXT LST",
+      "         1 file copied",
+      "  A>COPY T1.TXT AUX",
+      "         1 file copied",
+      "  A>^C",
+      "  A>COPY NUL T9.TXT",
+      "         1 file copied",
+      "  A>DIR T9.TXT",
+      "  T9       TXT       0 84-01-01",
+      "         1 file   702464 bytes free",
       "  A>TYPE NUL",
-      "  File not found",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
-      "  LINE 0002 OF THE LONG FILE",
-      "  LINE 0003 OF THE LONG FILE",
-      "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG FILE",
-      "  LINE 0006 OF THE LONG FILE",
-      "  LINE 0007 OF THE LONG FILE",
-      "  LINE 0008 OF THE LONG FILE",
-      "  LINE 0009 OF THE LONG FILE",
-      "  LINE 0010 OF THE LONG FILE",
-      "  LINE 0011 OF THE LONG FILE",
-      "  LINE 0012 OF THE LONG FILE",
-      "  LINE 0013 OF THE LONG FILE",
-      "  LINE 0014 OF THE LONG FILE",
-      "  LINE 0015 OF THE LONG FILE",
-      "  LINE 0016 OF THE LONG FILE",
-      "  LINE 0017 OF THE LONG FILE",
-      "  LINE 0018 OF THE LONG FILE",
-      "  LINE 0019 OF THE LONG FILE",
-      "  LINE 0020 OF THE LONG FILE"
+      "  LINE 0002 OF THE LONG FILE"
      ],
      "step": "U:OF THE LONG FILE",
      "timeout": false
     },
     {
      "screen": [
+      "  T1       TXT       6",
+      "  T2       TXT       6",
+      "         2 files   702464 bytes free",
+      "  A>COPY T1.TXT PRN",
+      "         1 file copied",
+      "  A>COPY T1.TXT LST",
+      "         1 file copied",
+      "  A>COPY T1.TXT AUX",
+      "         1 file copied",
+      "  A>^C",
+      "  A>COPY NUL T9.TXT",
+      "         1 file copied",
+      "  A>DIR T9.TXT",
+      "  T9       TXT       0 84-01-01",
+      "         1 file   702464 bytes free",
+      "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG FILE",
-      "  LINE 0006 OF THE LONG FILE",
-      "  LINE 0007 OF THE LONG FILE",
-      "  LINE 0008 OF THE LONG FILE",
-      "  LINE 0009 OF THE LONG FILE",
-      "  LINE 0010 OF THE LONG FILE",
-      "  LINE 0011 OF THE LONG FILE",
-      "  LINE 0012 OF THE LONG FILE",
-      "  LINE 0013 OF THE LONG FILE",
-      "  LINE 0014 OF THE LONG FILE",
-      "  LINE 0015 OF THE LONG FILE",
-      "  LINE 0016 OF THE LONG FILE",
-      "  LINE 0017 OF THE LONG FILE",
-      "  LINE 0018 OF THE LONG FILE",
-      "  LINE 0019 OF THE LONG FILE",
-      "  LINE 0020 OF THE LONG FILE",
-      "  LINE 0021 OF THE LONG FILE",
-      "  ^C",
-      "  A>"
+      "  L^C",
+      "  A>."
      ],
      "step": "K:\\x03",
      "timeout": false
     },
     {
      "screen": [
+      "  T1       TXT       6",
+      "  T2       TXT       6",
+      "         2 files   702464 bytes free",
+      "  A>COPY T1.TXT PRN",
+      "         1 file copied",
+      "  A>COPY T1.TXT LST",
+      "         1 file copied",
+      "  A>COPY T1.TXT AUX",
+      "         1 file copied",
+      "  A>^C",
+      "  A>COPY NUL T9.TXT",
+      "         1 file copied",
+      "  A>DIR T9.TXT",
+      "  T9       TXT       0 84-01-01",
+      "         1 file   702464 bytes free",
+      "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG FILE",
-      "  LINE 0006 OF THE LONG FILE",
-      "  LINE 0007 OF THE LONG FILE",
-      "  LINE 0008 OF THE LONG FILE",
-      "  LINE 0009 OF THE LONG FILE",
-      "  LINE 0010 OF THE LONG FILE",
-      "  LINE 0011 OF THE LONG FILE",
-      "  LINE 0012 OF THE LONG FILE",
-      "  LINE 0013 OF THE LONG FILE",
-      "  LINE 0014 OF THE LONG FILE",
-      "  LINE 0015 OF THE LONG FILE",
-      "  LINE 0016 OF THE LONG FILE",
-      "  LINE 0017 OF THE LONG FILE",
-      "  LINE 0018 OF THE LONG FILE",
-      "  LINE 0019 OF THE LONG FILE",
-      "  LINE 0020 OF THE LONG FILE",
-      "  LINE 0021 OF THE LONG FILE",
-      "  ^C",
-      "  A>"
+      "  L^C",
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
     },
     {
      "screen": [
+      "  T1       TXT       6",
+      "  T2       TXT       6",
+      "         2 files   702464 bytes free",
+      "  A>COPY T1.TXT PRN",
+      "         1 file copied",
+      "  A>COPY T1.TXT LST",
+      "         1 file copied",
+      "  A>COPY T1.TXT AUX",
+      "         1 file copied",
+      "  A>^C",
+      "  A>COPY NUL T9.TXT",
+      "         1 file copied",
+      "  A>DIR T9.TXT",
+      "  T9       TXT       0 84-01-01",
+      "         1 file   702464 bytes free",
+      "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG FILE",
-      "  LINE 0006 OF THE LONG FILE",
-      "  LINE 0007 OF THE LONG FILE",
-      "  LINE 0008 OF THE LONG FILE",
-      "  LINE 0009 OF THE LONG FILE",
-      "  LINE 0010 OF THE LONG FILE",
-      "  LINE 0011 OF THE LONG FILE",
-      "  LINE 0012 OF THE LONG FILE",
-      "  LINE 0013 OF THE LONG FILE",
-      "  LINE 0014 OF THE LONG FILE",
-      "  LINE 0015 OF THE LONG FILE",
-      "  LINE 0016 OF THE LONG FILE",
-      "  LINE 0017 OF THE LONG FILE",
-      "  LINE 0018 OF THE LONG FILE",
-      "  LINE 0019 OF THE LONG FILE",
-      "  LINE 0020 OF THE LONG FILE",
-      "  LINE 0021 OF THE LONG FILE",
-      "  ^C",
-      "  A>"
+      "  L^C",
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
+      "  T1       TXT       6",
+      "  T2       TXT       6",
+      "         2 files   702464 bytes free",
+      "  A>COPY T1.TXT PRN",
+      "         1 file copied",
+      "  A>COPY T1.TXT LST",
+      "         1 file copied",
+      "  A>COPY T1.TXT AUX",
+      "         1 file copied",
+      "  A>^C",
+      "  A>COPY NUL T9.TXT",
+      "         1 file copied",
+      "  A>DIR T9.TXT",
+      "  T9       TXT       0 84-01-01",
+      "         1 file   702464 bytes free",
+      "  A>TYPE NUL",
       "  A>TYPE LONG.TXT",
       "  LINE 0001 OF THE LONG FILE",
       "  LINE 0002 OF THE LONG FILE",
       "  LINE 0003 OF THE LONG FILE",
       "  LINE 0004 OF THE LONG FILE",
-      "  LINE 0005 OF THE LONG FILE",
-      "  LINE 0006 OF THE LONG FILE",
-      "  LINE 0007 OF THE LONG FILE",
-      "  LINE 0008 OF THE LONG FILE",
-      "  LINE 0009 OF THE LONG FILE",
-      "  LINE 0010 OF THE LONG FILE",
-      "  LINE 0011 OF THE LONG FILE",
-      "  LINE 0012 OF THE LONG FILE",
-      "  LINE 0013 OF THE LONG FILE",
-      "  LINE 0014 OF THE LONG FILE",
-      "  LINE 0015 OF THE LONG FILE",
-      "  LINE 0016 OF THE LONG FILE",
-      "  LINE 0017 OF THE LONG FILE",
-      "  LINE 0018 OF THE LONG FILE",
-      "  LINE 0019 OF THE LONG FILE",
-      "  LINE 0020 OF THE LONG FILE",
-      "  LINE 0021 OF THE LONG FILE",
-      "  ^C",
-      "  A>"
+      "  L^C",
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1176,30 +1142,30 @@
    ],
    "stream": [
     "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}SAME{0D}{0A}{1B}y5T{0D}{0A}{1B}x5A>{BUFIN}",
-    "N1{0D}{0A}",
-    "A>TYPE T1.TXT{0D}{0A}ONE{0D}{0A}{0D}{0A}A>N2{0D}{0A}A>REM IN N2{0D}{0A}A>{0D}{0A}A>{BUFIN}",
+    "N1{0D}{0A}A>",
+    "TYPE T1.TXT{0D}{0A}ONE{0D}{0A}{0D}{0A}A>N2{0D}{0A}A>REM IN N2{0D}{0A}A>{0D}{0A}A>{BUFIN}",
     "DIR T*.TXT{0D}{0A}T1       TXT       6{0D}{0A}T2       TXT       6{0D}{0A}       2 files   702464 bytes free{0D}{0A}A>{BUFIN}",
     "COPY T1.TXT PRN{0D}{0A}",
+    "",
     "       1 file copied{0D}{0A}A>{BUFIN}",
-    "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     "COPY T1.TXT LST{0D}{0A}",
+    "",
     "       1 file copied{0D}{0A}A>{BUFIN}",
+    "",
+    "",
+    "COPY T1.TXT AUX{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "",
     "^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
-    "COPY T1.TXT AUX{0D}{0A}",
-    "       1 file copied{0D}{0A}A>{BUFIN}",
-    "^C{0D}{0A}{1B}x5A>{BUFIN}",
-    "",
-    "",
-    "COPY NUL T9.TXT{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
-    "DIR T9.TXT{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
-    "TYPE NUL{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
-    "TYPE",
-    " LONG.TXT{0D}{0A}LINE 0001 OF THE LONG FILE{0D}{0A}LINE 0002 OF THE LONG FILE{0D}{0A}LINE 0003 OF THE LONG FILE{0D}{0A}LINE 0004 OF THE LONG FILE{0D}{0A}LINE 0005 OF THE LONG FILE{0D}{0A}LINE 0006 OF THE LONG FILE{0D}{0A}LINE 0007 OF THE LONG FILE{0D}{0A}LINE 0008 OF THE LONG FILE{0D}{0A}LINE 0009 OF THE LONG FILE{0D}{0A}LINE 0010 OF THE LONG FILE{0D}{0A}LINE 0011 OF THE LONG FILE{0D}{0A}LINE 0012 OF THE LONG FILE{0D}{0A}LINE 0013 OF THE LONG FILE{0D}{0A}LINE 0014 OF THE LONG FILE{0D}{0A}LINE 0015 OF THE LONG FILE{0D}{0A}LINE 0016 OF THE LONG FILE{0D}{0A}LINE 0017 OF THE LONG FILE{0D}{0A}LINE 0018 OF THE LONG FILE{0D}{0A}LINE 0019 OF THE LONG FILE{0D}{0A}LINE 0020 OF THE LONG FILE{0D}",
-    "{0A}LINE 0021 OF THE LONG FILE{0D}{0A}^C{0D}{0A}{1B}x5A>{BUFIN}",
+    "COPY NUL T9.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "DIR T9.TXT{0D}{0A}T9       TXT       0 84-01-01{0D}{0A}       1 file   702464 bytes free{0D}{0A}A>{BUFIN}",
+    "TYPE NUL{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "TYP",
+    "E LONG.TXT{0D}{0A}LINE 0001 OF THE LONG FILE{0D}{0A}LINE 0002 OF THE LONG FILE{0D}{0A}",
+    "LINE 0003 OF THE LONG FILE{0D}{0A}LINE 0004 OF THE LONG FILE{0D}{0A}L^C{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     ""

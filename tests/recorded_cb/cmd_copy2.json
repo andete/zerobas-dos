@@ -167,7 +167,15 @@
      "02",
      "1A",
      "11",
-     "09",
+     "0F",
+     "1A",
+     "27",
+     "16",
+     "1A",
+     "26",
+     "10",
+     "02*8",
+     "09*2",
      "02*2",
      "19",
      "02*2",
@@ -221,6 +229,9 @@
      "1A",
      "12",
      "02*22",
+     "1A",
+     "12",
+     "02*31",
      "1A",
      "12",
      "02*8",
@@ -238,9 +249,6 @@
      "02",
      "1A",
      "11",
-     "02*22",
-     "1A",
-     "12",
      "02*22",
      "1A",
      "12",
@@ -395,22 +403,6 @@
     },
     {
      "attr": 0,
-     "date": 0,
-     "name": "CON.TXT",
-     "sha256": "12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67",
-     "size": 15,
-     "time": 0
-    },
-    {
-     "attr": 0,
-     "date": 0,
-     "name": "NUL.XYZ",
-     "sha256": "12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67",
-     "size": 15,
-     "time": 0
-    },
-    {
-     "attr": 0,
      "date": 2081,
      "name": "C1.TXT",
      "sha256": "0c5b8ce9bb678be8c220575909f8d947cc9e90c2aa45d41b498b7faca9dda25d",
@@ -440,6 +432,14 @@
      "sha256": "48d7bda88ca992ad97df915465d600a9cfabe16cb58b55d346a0e6021a9944fb",
      "size": 23,
      "time": 0
+    },
+    {
+     "attr": 0,
+     "date": 2081,
+     "name": "E2.TXT",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "size": 0,
+     "time": 0
     }
    ],
    "disk0": [
@@ -468,7 +468,7 @@
      "size": 0
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -479,7 +479,7 @@
       "  Enter new date:",
       "  A>COPY E0.TXT E1.TXT",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY E0.TXT E1.TXT",
      "timeout": false
@@ -494,8 +494,10 @@
       "  A>COPY E0.TXT E1.TXT",
       "         1 file copied",
       "  A>COPY T1.TXT CON.TXT",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT CON.TXT",
      "timeout": false
@@ -510,10 +512,12 @@
       "  A>COPY E0.TXT E1.TXT",
       "         1 file copied",
       "  A>COPY T1.TXT CON.TXT",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY T1.TXT NUL.XYZ",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT NUL.XYZ",
      "timeout": false
@@ -528,12 +532,14 @@
       "  A>COPY E0.TXT E1.TXT",
       "         1 file copied",
       "  A>COPY T1.TXT CON.TXT",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY T1.TXT NUL.XYZ",
       "         1 file copied",
       "  A>COPY T1.TXT C1.TXT/A",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT C1.TXT/A",
      "timeout": false
@@ -548,6 +554,8 @@
       "  A>COPY E0.TXT E1.TXT",
       "         1 file copied",
       "  A>COPY T1.TXT CON.TXT",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY T1.TXT NUL.XYZ",
       "         1 file copied",
@@ -555,7 +563,7 @@
       "         1 file copied",
       "  A>COPY B1.DAT/A C2.DAT/B",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY B1.DAT/A C2.DAT/B",
      "timeout": false
@@ -570,6 +578,8 @@
       "  A>COPY E0.TXT E1.TXT",
       "         1 file copied",
       "  A>COPY T1.TXT CON.TXT",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY T1.TXT NUL.XYZ",
       "         1 file copied",
@@ -579,7 +589,7 @@
       "         1 file copied",
       "  A>COPY /A B1.DAT C3.DAT",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY /A B1.DAT C3.DAT",
      "timeout": false
@@ -594,6 +604,8 @@
       "  A>COPY E0.TXT E1.TXT",
       "         1 file copied",
       "  A>COPY T1.TXT CON.TXT",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY T1.TXT NUL.XYZ",
       "         1 file copied",
@@ -605,21 +617,21 @@
       "         1 file copied",
       "  A>COPY T1.TXT+T2.TXT *.CAT",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT+T2.TXT *.CAT",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY E0.TXT E1.TXT",
       "         1 file copied",
       "  A>COPY T1.TXT CON.TXT",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY T1.TXT NUL.XYZ",
       "         1 file copied",
@@ -633,19 +645,20 @@
       "         1 file copied",
       "  A>COPY T1.TXT+NOSUCH.TXT C4.TXT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT+NOSUCH.TXT C4.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>COPY E0.TXT E1.TXT",
       "         1 file copied",
       "  A>COPY T1.TXT CON.TXT",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY T1.TXT NUL.XYZ",
       "         1 file copied",
@@ -660,18 +673,19 @@
       "  A>COPY T1.TXT+NOSUCH.TXT C4.TXT",
       "  File not found",
       "  A>COPY NUL E2.TXT",
-      "  File not found",
-      "  A>"
+      "         1 file copied",
+      "  A>."
      ],
      "step": "T:COPY NUL E2.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  Enter new date:",
       "  A>COPY E0.TXT E1.TXT",
       "         1 file copied",
       "  A>COPY T1.TXT CON.TXT",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY T1.TXT NUL.XYZ",
       "         1 file copied",
@@ -686,20 +700,20 @@
       "  A>COPY T1.TXT+NOSUCH.TXT C4.TXT",
       "  File not found",
       "  A>COPY NUL E2.TXT",
-      "  File not found",
+      "         1 file copied",
       "  A>COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM B",
       "  IG.DAT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT",
      "timeout": false
     },
     {
      "screen": [
-      "  A>COPY E0.TXT E1.TXT",
-      "         1 file copied",
       "  A>COPY T1.TXT CON.TXT",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY T1.TXT NUL.XYZ",
       "         1 file copied",
@@ -714,20 +728,20 @@
       "  A>COPY T1.TXT+NOSUCH.TXT C4.TXT",
       "  File not found",
       "  A>COPY NUL E2.TXT",
-      "  File not found",
+      "         1 file copied",
       "  A>COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM B",
       "  IG.DAT",
       "  File not found",
       "  A>COPY BIG.DAT BIG2.DAT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY BIG.DAT BIG2.DAT",
      "timeout": false
     },
     {
      "screen": [
-      "  A>COPY T1.TXT CON.TXT",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY T1.TXT NUL.XYZ",
       "         1 file copied",
@@ -742,7 +756,7 @@
       "  A>COPY T1.TXT+NOSUCH.TXT C4.TXT",
       "  File not found",
       "  A>COPY NUL E2.TXT",
-      "  File not found",
+      "         1 file copied",
       "  A>COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM B",
       "  IG.DAT",
       "  File not found",
@@ -750,7 +764,7 @@
       "  File not found",
       "  A>DIR BIG*.*",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR BIG*.*",
      "timeout": false
@@ -770,7 +784,7 @@
       "  A>COPY T1.TXT+NOSUCH.TXT C4.TXT",
       "  File not found",
       "  A>COPY NUL E2.TXT",
-      "  File not found",
+      "         1 file copied",
       "  A>COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM B",
       "  IG.DAT",
       "  File not found",
@@ -780,14 +794,13 @@
       "  File not found",
       "  A>COPY BIG2.DAT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY BIG2.DAT",
      "timeout": false
     },
     {
      "screen": [
-      "  A>COPY B1.DAT/A C2.DAT/B",
       "         1 file copied",
       "  A>COPY /A B1.DAT C3.DAT",
       "         1 file copied",
@@ -796,7 +809,7 @@
       "  A>COPY T1.TXT+NOSUCH.TXT C4.TXT",
       "  File not found",
       "  A>COPY NUL E2.TXT",
-      "  File not found",
+      "         1 file copied",
       "  A>COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM B",
       "  IG.DAT",
       "  File not found",
@@ -809,8 +822,9 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
-      "  A>"
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
+      "  A>."
      ],
      "step": "T:DIR E*.*",
      "timeout": false
@@ -819,7 +833,7 @@
      "screen": [
       "  File not found",
       "  A>COPY NUL E2.TXT",
-      "  File not found",
+      "         1 file copied",
       "  A>COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM B",
       "  IG.DAT",
       "  File not found",
@@ -832,15 +846,15 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
-      "  A>"
+      "         4 files   711680 bytes free",
+      "  A>."
      ],
      "step": "T:DIR C*.*",
      "timeout": false
@@ -859,18 +873,18 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
-      "  A>"
+      "         1 file   711680 bytes free",
+      "  A>."
      ],
      "step": "T:DIR *.CAT",
      "timeout": false
@@ -887,20 +901,20 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
+      "         1 file   711680 bytes free",
       "  A>DIR BIG*.*",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR BIG*.*",
      "timeout": false
@@ -916,21 +930,21 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
+      "         1 file   711680 bytes free",
       "  A>DIR BIG*.*",
       "  File not found",
       "  A>DEL *.*",
-      "  Are you sure (Y/N)?"
+      "  Are you sure (Y/N)? ."
      ],
      "step": "Q:DEL *.*",
      "timeout": false
@@ -945,22 +959,22 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
+      "         1 file   711680 bytes free",
       "  A>DIR BIG*.*",
       "  File not found",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? n",
-      "  A>"
+      "  A>."
      ],
      "step": "K:n",
      "timeout": false
@@ -975,22 +989,22 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
+      "         1 file   711680 bytes free",
       "  A>DIR BIG*.*",
       "  File not found",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? n",
-      "  A>"
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
@@ -1005,22 +1019,22 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
+      "         1 file   711680 bytes free",
       "  A>DIR BIG*.*",
       "  File not found",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? n",
-      "  A>N"
+      "  A>N."
      ],
      "step": "K:N",
      "timeout": false
@@ -1035,22 +1049,22 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
+      "         1 file   711680 bytes free",
       "  A>DIR BIG*.*",
       "  File not found",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? n",
-      "  A>N"
+      "  A>N."
      ],
      "step": "S:",
      "timeout": false
@@ -1064,23 +1078,23 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
+      "         1 file   711680 bytes free",
       "  A>DIR BIG*.*",
       "  File not found",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? n",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\x08\\r",
      "timeout": false
@@ -1094,23 +1108,23 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
+      "         1 file   711680 bytes free",
       "  A>DIR BIG*.*",
       "  File not found",
       "  A>DEL *.*",
       "  Are you sure (Y/N)? n",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1120,17 +1134,17 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
+      "         1 file   711680 bytes free",
       "  A>DIR BIG*.*",
       "  File not found",
       "  A>DEL *.*",
@@ -1139,8 +1153,8 @@
       "  A>DIR T*.TXT",
       "  T1       TXT      15",
       "  T2       TXT       9",
-      "         2 files   709632 bytes free",
-      "  A>"
+      "         2 files   711680 bytes free",
+      "  A>."
      ],
      "step": "T:DIR T*.TXT",
      "timeout": false
@@ -1150,17 +1164,17 @@
       "  A>DIR E*.*",
       "  E0       TXT       0",
       "  E1       TXT       0",
-      "         2 files   709632 bytes free",
+      "  E2       TXT       0 84-01-01",
+      "         3 files   711680 bytes free",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
-      "  CON      TXT      15",
       "  C1       TXT      16 84-01-01",
       "  C2       DAT       2 84-01-01",
       "  C3       DAT       3 84-01-01",
-      "         5 files   709632 bytes free",
+      "         4 files   711680 bytes free",
       "  A>DIR *.CAT",
       "  T1       CAT      23 84-01-01",
-      "         1 file   709632 bytes free",
+      "         1 file   711680 bytes free",
       "  A>DIR BIG*.*",
       "  File not found",
       "  A>DEL *.*",
@@ -1169,8 +1183,8 @@
       "  A>DIR T*.TXT",
       "  T1       TXT      15",
       "  T2       TXT       9",
-      "         2 files   709632 bytes free",
-      "  A>"
+      "         2 files   711680 bytes free",
+      "  A>."
      ],
      "step": "T:DIR T*.TXT",
      "timeout": false
@@ -1178,21 +1192,21 @@
    ],
    "stream": [
     "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}COPY E0.TXT E1.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT CON.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON.TXT{0D}{0A}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
     "COPY T1.TXT NUL.XYZ{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
     "COPY T1.TXT C1.TXT/A{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
     "COPY B1.DAT/A C2.DAT/B{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
     "COPY /A B1.DAT C3.DAT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
     "COPY T1.TXT+T2.TXT *.CAT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
     "COPY T1.TXT+NOSUCH.TXT C4.TXT{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
-    "COPY NUL E2.TXT{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
+    "COPY NUL E2.TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
     "COPY /B MSXBUNSE.ROM+MSXBUNSE.ROM BIG.DAT{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
     "COPY BIG.DAT BIG2.DAT{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
     "DIR BIG*.*{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
     "COPY BIG2.DAT{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
-    "DIR E*.*{0D}{0A}E0       TXT       0{0D}{0A}E1       TXT       0{0D}{0A}       2 files   709632 bytes free{0D}{0A}A>{BUFIN}",
-    "DIR C*.*{0D}{0A}COMMAND  COM    6656{0D}{0A}CON      TXT      15{0D}{0A}C1       TXT      16 84-01-01{0D}{0A}C2       DAT       2 84-01-01{0D}{0A}C3       DAT       3 84-01-01{0D}{0A}       5 files   709632 bytes free{0D}{0A}A>{BUFIN}",
-    "DIR *.CAT{0D}{0A}T1       CAT      23 84-01-01{0D}{0A}       1 file   709632 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR E*.*{0D}{0A}E0       TXT       0{0D}{0A}E1       TXT       0{0D}{0A}E2       TXT       0 84-01-01{0D}{0A}       3 files   711680 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR C*.*{0D}{0A}COMMAND  COM    6656{0D}{0A}C1       TXT      16 84-01-01{0D}{0A}C2       DAT       2 84-01-01{0D}{0A}C3       DAT       3 84-01-01{0D}{0A}       4 files   711680 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR *.CAT{0D}{0A}T1       CAT      23 84-01-01{0D}{0A}       1 file   711680 bytes free{0D}{0A}A>{BUFIN}",
     "DIR BIG*.*{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
     "DEL *.*{0D}{0A}Are you sure (Y/N)? ",
     "n{0D}{0A}A>{BUFIN}",
@@ -1201,7 +1215,7 @@
     "",
     "{08} {08}{0D}{0A}A>{BUFIN}",
     "",
-    "DIR T*.TXT{0D}{0A}T1       TXT      15{0D}{0A}T2       TXT       9{0D}{0A}       2 files   709632 bytes free{0D}{0A}A>{BUFIN}",
+    "DIR T*.TXT{0D}{0A}T1       TXT      15{0D}{0A}T2       TXT       9{0D}{0A}       2 files   711680 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

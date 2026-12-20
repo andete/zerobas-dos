@@ -359,11 +359,11 @@
      "size": 8
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
-      "     A>"
+      "     A>."
      ],
      "step": "T:MODE 22",
      "timeout": false
@@ -374,14 +374,14 @@
       "     T1       TXT       8",
       "            1 file",
       "       718848 bytes free",
-      "     A>"
+      "     A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "     A>"
+      "     A>."
      ],
      "step": "T:MODE 23",
      "timeout": false
@@ -392,14 +392,14 @@
       "     T1       TXT       8",
       "            1 file",
       "       718848 bytes free",
-      "     A>"
+      "     A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "    A>"
+      "    A>."
      ],
      "step": "T:MODE 24",
      "timeout": false
@@ -410,14 +410,14 @@
       "    T1       TXT       8",
       "           1 file",
       "      718848 bytes free",
-      "    A>"
+      "    A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "    A>"
+      "    A>."
      ],
      "step": "T:MODE 25",
      "timeout": false
@@ -428,14 +428,14 @@
       "    T1       TXT       8",
       "           1 file",
       "      718848 bytes free",
-      "    A>"
+      "    A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "   A>"
+      "   A>."
      ],
      "step": "T:MODE 26",
      "timeout": false
@@ -446,14 +446,14 @@
       "   T1       TXT       8",
       "          1 file",
       "     718848 bytes free",
-      "   A>"
+      "   A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "   A>"
+      "   A>."
      ],
      "step": "T:MODE 27",
      "timeout": false
@@ -464,14 +464,14 @@
       "   T1       TXT       8",
       "          1 file",
       "     718848 bytes free",
-      "   A>"
+      "   A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  A>"
+      "  A>."
      ],
      "step": "T:MODE 28",
      "timeout": false
@@ -482,14 +482,14 @@
       "  T1       TXT       8",
       "         1 file",
       "    718848 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "    A>"
+      "    A>."
      ],
      "step": "T:MODE 33",
      "timeout": false
@@ -500,14 +500,14 @@
       "    T1       TXT       8",
       "           1 file",
       "      718848 bytes free",
-      "    A>"
+      "    A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "   A>"
+      "   A>."
      ],
      "step": "T:MODE 34",
      "timeout": false
@@ -517,14 +517,14 @@
       "   A>DIR T1.TXT",
       "   T1       TXT       8",
       "          1 file   718848 bytes free",
-      "   A>"
+      "   A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "   A>"
+      "   A>."
      ],
      "step": "T:MODE 35",
      "timeout": false
@@ -534,14 +534,14 @@
       "   A>DIR T1.TXT",
       "   T1       TXT       8",
       "          1 file   718848 bytes free",
-      "   A>"
+      "   A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  A>"
+      "  A>."
      ],
      "step": "T:MODE 36",
      "timeout": false
@@ -551,14 +551,14 @@
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   718848 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  A>"
+      "  A>."
      ],
      "step": "T:MODE 37",
      "timeout": false
@@ -568,14 +568,14 @@
       "  A>DIR T1.TXT",
       "  T1       TXT       8",
       "         1 file   718848 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      " A>"
+      " A>."
      ],
      "step": "T:MODE 38",
      "timeout": false
@@ -585,14 +585,14 @@
       " A>DIR T1.TXT",
       " T1       TXT       8",
       "        1 file   718848 bytes free",
-      " A>"
+      " A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      " A>"
+      " A>."
      ],
      "step": "T:MODE 39",
      "timeout": false
@@ -602,21 +602,21 @@
       " A>DIR T1.TXT",
       " T1       TXT       8",
       "        1 file   718848 bytes free",
-      " A>"
+      " A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "A>"
+      "A>."
      ],
      "step": "T:MODE 40",
      "timeout": false
     },
     {
      "screen": [
-      "A>"
+      "A>."
      ],
      "step": "T:MODE 40",
      "timeout": false

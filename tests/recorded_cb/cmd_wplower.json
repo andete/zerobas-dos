@@ -38,6 +38,8 @@
     [
      "10"
     ],
+    [],
+    [],
     [
      "0E:FF",
      "02*2",
@@ -46,8 +48,6 @@
      "02*2",
      "0A"
     ],
-    [],
-    [],
     [],
     [],
     []
@@ -92,7 +92,7 @@
      "size": 8
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -101,7 +101,7 @@
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "D:ro",
      "timeout": false
@@ -115,7 +115,7 @@
       "  Enter new date:",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "Q:COPY T1.TXT W1.TXT",
      "timeout": false
@@ -129,7 +129,7 @@
       "  Enter new date:",
       "  A>COPY T1.TXT W1.TXT",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "U:Ignore?",
      "timeout": false
@@ -145,7 +145,7 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? r",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "K:r",
      "timeout": false
@@ -161,7 +161,7 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? r",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "S:",
      "timeout": false
@@ -195,7 +195,7 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? i",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "S:",
      "timeout": false
@@ -214,7 +214,8 @@
       "  Abort, Retry, Ignore? i",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? a",
-      "  A>"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "K:a",
      "timeout": false
@@ -233,7 +234,8 @@
       "  Abort, Retry, Ignore? i",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? a",
-      "  A>"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "S:",
      "timeout": false
@@ -252,7 +254,9 @@
       "  Abort, Retry, Ignore? i",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? a",
-      "  A>a"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? a",
+      "  A>."
      ],
      "step": "K:a",
      "timeout": false
@@ -271,7 +275,9 @@
       "  Abort, Retry, Ignore? i",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? a",
-      "  A>a"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? a",
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
@@ -290,10 +296,12 @@
       "  Abort, Retry, Ignore? i",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? a",
-      "  A>a"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? a",
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
@@ -309,23 +317,25 @@
       "  Abort, Retry, Ignore? i",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? a",
-      "  A>a"
+      "  Write protect error writing drive A",
+      "  Abort, Retry, Ignore? a",
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     }
    ],
    "stream": [
     "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "COPY T1.TXT W1.TXT{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
-    "r{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "r{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
-    "i",
+    "i{0D}{0A}",
     "{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "a{0D}{0A}{1B}x5A>{BUFIN}",
+    "a{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
     "",
-    "a",
+    "a{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "",
     ""

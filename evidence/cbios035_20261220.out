@@ -1,0 +1,5 @@
+Result: SAME disk ROM as zerobas tag 7; base disk SAME
+machine CBDOS_v0_35: C-BIOS v0.35 (fde59b757), C-BIOS_MSX1_EU_DISK; cbios_disk.rom sha256 206429d797478d23; ROMs in /Users/joost/.openMSX/share/machines/CBDOS_v0_35
+machine ZBDOS_dc659e84c: zerobas dc659e84c0485031c64e3278ce079235cf1ce12f (on origin/HEAD), ROMs in /Users/joost/.openMSX/share/machines/ZBDOS_dc659e84c
+disk ROM: 0.35 206429d797478d23 | zerobas tag 7 206429d797478d23 -> SAME
+base disk: 0.35 5aca178f4daca430 | committed (0.34) 5aca178f4daca430 -> SAME

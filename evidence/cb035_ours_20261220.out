@@ -1,0 +1,59 @@
+Result: 2026-12-20, both ours on C-BIOS 0.35's disk machine against Microsoft's answers recorded there: 28 of 28 agree
+
+#### SUBJECT_CB=1 bash probes/dos/runs/subject.sh cmd_dir cmd_type cmd_copy cmd_delren cmd_misc cmd_batch cmd_format cmd_format2 cmd_open_date cmd_open_misc cmd_open_files cmd_open_wp cmd_copy2 cmd_reload_drive cmd_progenv cmd_datewidth cmd_edit cmd_more session_ctrl session_reload session_errors cmd_drive cmd_copyab cmd_attrs cmd_wpdel cmd_wplower cmd_fmtctlc cmd_mode2
+######## cmd_dir
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 15 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_type
+CB: AGREE; accepted 1 x own wording
+######## cmd_copy
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_delren
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_misc
+CB: AGREE; accepted 1 x own wording
+######## cmd_batch
+CB: AGREE; accepted 1 x own wording
+######## cmd_format
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_format2
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_date
+CB: AGREE; accepted 1 x own wording
+######## cmd_open_misc
+CB: AGREE; accepted 5 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_files
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_open_wp
+CB: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_copy2
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_reload_drive
+CB: AGREE; accepted 1 x own wording
+######## cmd_progenv
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## cmd_datewidth
+CB: AGREE; accepted 1 x own wording
+######## cmd_edit
+CB: AGREE; accepted 24 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_more
+CB: AGREE; accepted 2 x free bytes: the files under test; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_ctrl
+CB: AGREE; accepted 1 x own wording; accepted 1 x timing: how much printed before Ctrl-C / Ctrl-S / CTRL+STOP took
+######## session_reload
+CB: AGREE; accepted 1 x a file under test in a listing; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## session_errors
+CB: AGREE; accepted 2 x a file under test in a listing; accepted 2 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_drive
+CB: AGREE; accepted 1 x own wording
+######## cmd_copyab
+CB: AGREE; accepted 1 x own wording
+######## cmd_attrs
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_wpdel
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_wplower
+CB: AGREE; accepted 1 x own wording
+######## cmd_fmtctlc
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_mode2
+CB: AGREE; accepted 14 x free bytes: the files under test; accepted 1 x own wording

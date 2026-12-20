@@ -59,7 +59,7 @@ One file per item, as in zerobas: `todo/open/<id>.md`, a stub line in [TODO.md](
 | --- | --- | --- |
 | Primary MSX1 + its own disk ROM | `National_CF-3300` | `CF` |
 | Second MSX1 disk reference (the first plan) | `Philips_VG_8020` with `-ext Philips_NMS_1200`: replaced by the HBD-F1 machine below; openMSX's NMS 1200 extension had a bug (fixed upstream in 6f9fe7250, [phase0-f37d.md](phase0-f37d.md) rule 6) | -- |
-| zerobas's disk ROM | machines of our own at the tag in [pins/zerobas.pin](../pins/zerobas.pin): `ZBDOS_<commit>` ([zb_machine.py](../probes/dos/zb_machine.py), zerobas's machine) and `CBDOS_v0_34` ([cbios_machine.py](../probes/dos/cbios_machine.py), C-BIOS's release disk machine, the same disk ROM); never zerobas's live `C-BIOS_MSX1_EU_REPACK_DISK`, which its builds rewrite | `CB` (C-BIOS 0.34), `ZBDOS_<commit>` |
+| zerobas's disk ROM | machines of our own at the tag in [pins/zerobas.pin](../pins/zerobas.pin): `ZBDOS_<commit>` ([zb_machine.py](../probes/dos/zb_machine.py), zerobas's machine) and `CBDOS_v0_35` ([cbios_machine.py](../probes/dos/cbios_machine.py), C-BIOS's release disk machine, the same disk ROM); never zerobas's live `C-BIOS_MSX1_EU_REPACK_DISK`, which its builds rewrite | `CB` (C-BIOS 0.35), `ZBDOS_<commit>` |
 | MSX1 reference (Sony disk interface) | `Philips_VG_8020_HBDF1` (zerobas's machine file: the VG-8020 with a Sony HBD-F1) | `HB` |
 | MSX2 reference | `Philips_NMS_8250` (one drive, a clock chip) | `M2` |
 | Two-drive reference (2026-12-13) | `Philips_NMS_8255`: the NMS 8250 with two drives; drive B holds a disk of its own in the probes (`TWO_DRIVES`) | `M5` |
@@ -133,7 +133,7 @@ have lasting value"):
   MSXDOS.SYS instead: a difference that comes and goes with the build, not with the code's meaning, is timing). Its controls
   ([test_comparator.py](../tools/test_comparator.py), in `make check`) mutate a recorded answer: presentation changes
   must agree, information and effect changes must differ.
-- **The C-BIOS answers (M3, 2026-12-16).** Microsoft's answers on C-BIOS 0.34's disk machine (CB: zerobas's disk ROM),
+- **The C-BIOS answers (M3, 2026-12-16).** Microsoft's answers on C-BIOS's disk machine (0.35 since 2026-12-20; CB: zerobas's disk ROM),
   recorded locally into [tests/recorded_cb/](../tests/recorded_cb/) by [recorded_cb.sh](../probes/dos/runs/recorded_cb.sh)
   (not cmd_twodrive, two drives; not cmd_basic, C-BIOS has no BASIC), every script booted from the blank disk zerobas's
   FORMAT wrote there ([tests/base/cb_formatted.dsk.gz](../tests/base/cb_formatted.dsk.gz), made by
@@ -147,7 +147,7 @@ have lasting value"):
 - **Three runs.** On commit: `make check` (seconds). On push: GitHub CI ([ci.yml](../.github/workflows/ci.yml)) runs
   `make check` and builds our files with Ubuntu's pasmo 0.5.3; then (as zerobas's CI: Ubuntu's openMSX, pasmo 0.5.5 built
   from its source) checks that 0.5.5 gives the same bytes -- an EQU on a label not yet seen came out 0 under 0.5.3
-  ([m3_pasmo053_20261216.out](../evidence/m3_pasmo053_20261216.out)), so define a symbol after what it names -- builds C-BIOS 0.34's disk machine from its public repository and replays the C-BIOS answers in
+  ([m3_pasmo053_20261216.out](../evidence/m3_pasmo053_20261216.out)), so define a symbol after what it names -- builds C-BIOS 0.35's disk machine from its public repository and replays the C-BIOS answers in
   [ci_scripts.txt](../tests/recorded_cb/ci_scripts.txt) against our two files (the others: D-M3CBIOS). By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
   recorded answer that no longer holds is found.
   Off the gate, by hand: `make release` (the release zip, [make_release.py](../tools/make_release.py)), `make capture-live`

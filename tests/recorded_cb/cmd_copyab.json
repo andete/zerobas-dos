@@ -115,12 +115,29 @@
      "02",
      "1A",
      "11",
+     "0F",
+     "1A",
+     "27",
+     "16"
+    ],
+    [],
+    [],
+    [
+     "1A",
+     "26",
+     "10",
      "0F"
     ],
     [],
     [],
     [
-     "16",
+     "1A",
+     "27",
+     "0F"
+    ],
+    [],
+    [],
+    [
      "1A",
      "26",
      "10",
@@ -131,12 +148,6 @@
      "02*2",
      "0A"
     ],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
     []
    ],
    "disk": [
@@ -184,8 +195,8 @@
      "attr": 0,
      "date": 0,
      "name": "HUGE2.TXT",
-     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-     "size": 0,
+     "sha256": "2307e954eb8971c7560f206283f4feffe8dd6c67a7d908f0eafd7232d285c853",
+     "size": 67201,
      "time": 0
     }
    ],
@@ -237,7 +248,7 @@
      "time": 0
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -246,7 +257,7 @@
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>COP"
+      "  A>COP."
      ],
      "step": "K:COPY SMALL.TXT B:\\r",
      "timeout": false
@@ -260,7 +271,7 @@
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "U:drive B:\\nand strike a key when ready",
      "timeout": false
@@ -274,7 +285,7 @@
       "  Enter new date:",
       "  A>COPY SMALL.TXT B:",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "D:med=F9:F9FFFF",
      "timeout": false
@@ -304,7 +315,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -320,7 +331,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "         1 file copied",
-      "  A>COPY"
+      "  A>COPY."
      ],
      "step": "K:COPY BIG.TXT B:\\r",
      "timeout": false
@@ -338,7 +349,7 @@
       "         1 file copied",
       "  A>COPY BIG.TXT B:",
       "  Insert diskette for drive A:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "U:drive A:\\nand strike a key when ready",
      "timeout": false
@@ -356,7 +367,7 @@
       "         1 file copied",
       "  A>COPY BIG.TXT B:",
       "  Insert diskette for drive A:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "D:main",
      "timeout": false
@@ -394,7 +405,7 @@
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "U:drive B:\\nand strike a key when ready",
      "timeout": false
@@ -414,7 +425,7 @@
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "D:med=F9:F9FFFF",
      "timeout": false
@@ -456,7 +467,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -478,7 +489,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "         1 file copied",
-      "  A>COPY"
+      "  A>COPY."
      ],
      "step": "K:COPY HUGE.TXT B:HUGEB.TXT\\r",
      "timeout": false
@@ -502,7 +513,7 @@
       "         1 file copied",
       "  A>COPY HUGE.TXT B:HUGEB.TXT",
       "  Insert diskette for drive A:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "U:drive A:\\nand strike a key when ready",
      "timeout": false
@@ -526,7 +537,7 @@
       "         1 file copied",
       "  A>COPY HUGE.TXT B:HUGEB.TXT",
       "  Insert diskette for drive A:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "D:main",
      "timeout": false
@@ -573,7 +584,7 @@
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "U:drive B:\\nand strike a key when ready",
      "timeout": false
@@ -597,7 +608,7 @@
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "D:med=F9:F9FFFF",
      "timeout": false
@@ -643,7 +654,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "  Insert diskette for drive A:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "U:drive A:\\nand strike a key when ready",
      "timeout": false
@@ -666,7 +677,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "  Insert diskette for drive A:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "D:main",
      "timeout": false
@@ -713,7 +724,7 @@
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "U:drive B:\\nand strike a key when ready",
      "timeout": false
@@ -737,7 +748,7 @@
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "D:med=F9:F9FFFF",
      "timeout": false
@@ -784,7 +795,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -808,7 +819,7 @@
       "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "         1 file copied",
-      "  A>COPY"
+      "  A>COPY."
      ],
      "step": "K:COPY B:HUGEB.TXT A:HUGE2.TXT\\r",
      "timeout": false
@@ -832,7 +843,7 @@
       "         1 file copied",
       "  A>COPY B:HUGEB.TXT A:HUGE2.TXT",
       "  Insert diskette for drive A:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "U:drive A:\\nand strike a key when ready",
      "timeout": false
@@ -856,7 +867,7 @@
       "         1 file copied",
       "  A>COPY B:HUGEB.TXT A:HUGE2.TXT",
       "  Insert diskette for drive A:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "D:main",
      "timeout": false
@@ -902,11 +913,11 @@
       "  A>COPY B:HUGEB.TXT A:HUGE2.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
-      "         1 file copied",
-      "  A>"
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready."
      ],
      "step": "U:drive B:\\nand strike a key when ready",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
@@ -926,15 +937,14 @@
       "  A>COPY B:HUGEB.TXT A:HUGE2.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
-      "         1 file copied",
-      "  A>"
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready."
      ],
      "step": "D:med=F9:F9FFFF",
      "timeout": false
     },
     {
      "screen": [
-      "  Insert diskette for drive B:",
       "  and strike a key when ready",
       "         1 file copied",
       "  A>COPY HUGE.TXT B:HUGEB.TXT",
@@ -950,17 +960,14 @@
       "  A>COPY B:HUGEB.TXT A:HUGE2.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
-      "         1 file copied",
-      "  A>x"
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready"
      ],
      "step": "K:x",
      "timeout": false
     },
     {
      "screen": [
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready",
-      "         1 file copied",
       "  A>COPY HUGE.TXT B:HUGEB.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
@@ -974,17 +981,16 @@
       "  A>COPY B:HUGEB.TXT A:HUGE2.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
-      "         1 file copied",
-      "  A>x"
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  Insert diskette for drive A:",
+      "  and strike a key when ready."
      ],
      "step": "U:drive A:\\nand strike a key when ready",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready",
-      "         1 file copied",
       "  A>COPY HUGE.TXT B:HUGEB.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
@@ -998,18 +1004,16 @@
       "  A>COPY B:HUGEB.TXT A:HUGE2.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
-      "         1 file copied",
-      "  A>x"
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  Insert diskette for drive A:",
+      "  and strike a key when ready."
      ],
      "step": "D:main",
      "timeout": false
     },
     {
      "screen": [
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready",
-      "         1 file copied",
-      "  A>COPY HUGE.TXT B:HUGEB.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
       "  Insert diskette for drive B:",
@@ -1022,18 +1026,16 @@
       "  A>COPY B:HUGEB.TXT A:HUGE2.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
-      "         1 file copied",
-      "  A>xx"
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  Insert diskette for drive A:",
+      "  and strike a key when ready"
      ],
      "step": "K:x",
      "timeout": false
     },
     {
      "screen": [
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready",
-      "         1 file copied",
-      "  A>COPY HUGE.TXT B:HUGEB.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
       "  Insert diskette for drive B:",
@@ -1046,18 +1048,18 @@
       "  A>COPY B:HUGEB.TXT A:HUGE2.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  Insert diskette for drive A:",
+      "  and strike a key when ready",
       "         1 file copied",
-      "  A>xx"
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "  Insert diskette for drive B:",
-      "  and strike a key when ready",
-      "         1 file copied",
-      "  A>COPY HUGE.TXT B:HUGEB.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
       "  Insert diskette for drive B:",
@@ -1070,11 +1072,15 @@
       "  A>COPY B:HUGEB.TXT A:HUGE2.TXT",
       "  Insert diskette for drive A:",
       "  and strike a key when ready",
+      "  Insert diskette for drive B:",
+      "  and strike a key when ready",
+      "  Insert diskette for drive A:",
+      "  and strike a key when ready",
       "         1 file copied",
-      "  A>xx"
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     }
    ],
    "stream": [
@@ -1109,13 +1115,13 @@
     " B:HUGEB.TXT A:HUGE2.TXT{0D}{0A}{0D}{0A}Insert diskette for drive A:{0D}{0A}and strike a key when ready",
     "",
     "{0D}{0A}",
+    "{0D}{0A}Insert diskette for drive B:{0D}{0A}and strike a key when ready",
+    "",
+    "{0D}{0A}",
+    "{0D}{0A}Insert diskette for drive A:{0D}{0A}and strike a key when ready",
+    "",
+    "{0D}{0A}",
     "       1 file copied{0D}{0A}A>{BUFIN}",
-    "",
-    "x",
-    "",
-    "",
-    "x",
-    "",
     ""
    ]
   }

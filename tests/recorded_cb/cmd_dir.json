@@ -429,7 +429,7 @@
      "size": 15
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -441,7 +441,7 @@
       "  A>DIR T1.TXT",
       "  T1       TXT      15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T1.TXT",
      "timeout": false
@@ -461,7 +461,7 @@
       "  T1       TXT    T2       TXT",
       "  B1       DAT    NOEXT",
       "         6 files   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR /W",
      "timeout": false
@@ -485,7 +485,7 @@
       "  T1       TXT      15",
       "  T2       TXT       9",
       "         2 files   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR *.TXT",
      "timeout": false
@@ -512,7 +512,7 @@
       "  A>DIR T1",
       "  T1       TXT      15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T1",
      "timeout": false
@@ -541,7 +541,7 @@
       "  T1       TXT      15",
       "  T2       TXT       9",
       "         2 files   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR .TXT",
      "timeout": false
@@ -571,7 +571,7 @@
       "  T1       TXT      15",
       "  T2       TXT       9",
       "         2 files   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR A:T?.TXT",
      "timeout": false
@@ -601,7 +601,7 @@
       "         2 files   715776 bytes free",
       "  A>DIR NOSUCH.XYZ",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR NOSUCH.XYZ",
      "timeout": false
@@ -631,7 +631,7 @@
       "  A>DIR T*.TXT /W",
       "  T1       TXT    T2       TXT",
       "         2 files   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T*.TXT /W",
      "timeout": false
@@ -661,7 +661,7 @@
       "  A>DIR T1.TXT /P",
       "  T1       TXT      15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T1.TXT /P",
      "timeout": false
@@ -691,7 +691,7 @@
       "  B1       DAT       5",
       "  NOEXT             15",
       "         6 files   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "Q:DIR /P",
      "timeout": false
@@ -721,7 +721,7 @@
       "  B1       DAT       5",
       "  NOEXT             15",
       "         6 files   715776 bytes free",
-      "  A>x"
+      "  A>x."
      ],
      "step": "K:x",
      "timeout": false
@@ -751,7 +751,7 @@
       "  B1       DAT       5",
       "  NOEXT             15",
       "         6 files   715776 bytes free",
-      "  A>x"
+      "  A>x."
      ],
      "step": "S:",
      "timeout": false
@@ -781,7 +781,7 @@
       "  NOEXT             15",
       "         6 files   715776 bytes free",
       "  A>x^C",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\x03",
      "timeout": false
@@ -811,7 +811,7 @@
       "  NOEXT             15",
       "         6 files   715776 bytes free",
       "  A>x^C",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -840,7 +840,7 @@
       "  A>x^C",
       "  A>DIR B:T1.TXT",
       "  Insert diskette for drive B:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "Q:DIR B:T1.TXT",
      "timeout": false
@@ -897,7 +897,7 @@
       "  and strike a key when ready",
       "  T1       TXT      15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -925,7 +925,7 @@
       "         1 file   715776 bytes free",
       "  A>DIR T1.TXT",
       "  Insert diskette for drive A:",
-      "  and strike a key when ready"
+      "  and strike a key when ready."
      ],
      "step": "Q:DIR T1.TXT",
      "timeout": false
@@ -980,7 +980,7 @@
       "  and strike a key when ready",
       "  T1       TXT      15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1008,7 +1008,7 @@
       "         1 file   715776 bytes free",
       "  A>DIR T1.",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR T1.",
      "timeout": false
@@ -1036,7 +1036,7 @@
       "  A>DIR .",
       "  NOEXT             15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR .",
      "timeout": false
@@ -1064,7 +1064,7 @@
       "  A>DIR *.",
       "  NOEXT             15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR *.",
      "timeout": false
@@ -1092,7 +1092,7 @@
       "  A>DIR NOEXT.",
       "  NOEXT             15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR NOEXT.",
      "timeout": false
@@ -1121,7 +1121,7 @@
       "  A>DIR NOEXT",
       "  NOEXT             15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR NOEXT",
      "timeout": false
@@ -1150,7 +1150,7 @@
       "  A>DIR NOEXT",
       "  NOEXT             15",
       "         1 file   715776 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR NOEXT",
      "timeout": false

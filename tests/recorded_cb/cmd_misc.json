@@ -282,7 +282,7 @@
      "size": 6656
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -293,7 +293,7 @@
       "  Enter new date:",
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -308,7 +308,7 @@
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -323,7 +323,7 @@
       "  A>DATE",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -339,7 +339,7 @@
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>DATE 85-02-03",
-      "  A>"
+      "  A>."
      ],
      "step": "Q:DATE 85-02-03",
      "timeout": false
@@ -356,7 +356,7 @@
       "  Enter new date:",
       "  A>DATE 85-02-03",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -373,7 +373,7 @@
       "  Enter new date:",
       "  A>DATE 85-02-03",
       "  A>",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -392,7 +392,7 @@
       "  A>",
       "  A>DATE",
       "  Current date is Sun 1985-02-03",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE",
      "timeout": false
@@ -412,7 +412,7 @@
       "  A>DATE",
       "  Current date is Sun 1985-02-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -432,7 +432,7 @@
       "  A>DATE",
       "  Current date is Sun 1985-02-03",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -454,7 +454,7 @@
       "  Enter new date:",
       "  A>DATE 13-13-13",
       "  Invalid date",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE 13-13-13",
      "timeout": false
@@ -477,7 +477,7 @@
       "  A>DATE 13-13-13",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -500,7 +500,7 @@
       "  A>DATE 13-13-13",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -525,7 +525,7 @@
       "  Enter new date:",
       "  A>DATE 2-3-85",
       "  Invalid date",
-      "  Enter new date:"
+      "  Enter new date: ."
      ],
      "step": "Q:DATE 2-3-85",
      "timeout": false
@@ -551,7 +551,7 @@
       "  A>DATE 2-3-85",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -577,7 +577,7 @@
       "  A>DATE 2-3-85",
       "  Invalid date",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -605,7 +605,7 @@
       "  Enter new date:",
       "  A>TIME",
       "  Current time is 12:00:00.00a",
-      "  Enter new time:"
+      "  Enter new time: ."
      ],
      "step": "Q:TIME",
      "timeout": false
@@ -633,7 +633,7 @@
       "  A>TIME",
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -661,7 +661,7 @@
       "  A>TIME",
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -689,7 +689,7 @@
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
       "  A>TIME 12:34:56",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TIME 12:34:56",
      "timeout": false
@@ -718,7 +718,7 @@
       "  A>TIME 12:34:56",
       "  A>TIME 25:00",
       "  Invalid time",
-      "  Enter new time:"
+      "  Enter new time: ."
      ],
      "step": "Q:TIME 25:00",
      "timeout": false
@@ -747,7 +747,7 @@
       "  A>TIME 25:00",
       "  Invalid time",
       "  Enter new time:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -776,7 +776,7 @@
       "  A>TIME 25:00",
       "  Invalid time",
       "  Enter new time:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -805,7 +805,7 @@
       "  Invalid time",
       "  Enter new time:",
       "  A>TIME 7",
-      "  A>"
+      "  A>."
      ],
      "step": "T:TIME 7",
      "timeout": false
@@ -835,7 +835,7 @@
       "  A>TIME 7",
       "  A>TIME",
       "  Current time is 12:00:00.00a",
-      "  Enter new time:"
+      "  Enter new time: ."
      ],
      "step": "Q:TIME",
      "timeout": false
@@ -865,7 +865,7 @@
       "  A>TIME",
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
-      "  A>"
+      "  A>."
      ],
      "step": "K:\\r",
      "timeout": false
@@ -895,21 +895,21 @@
       "  A>TIME",
       "  Current time is 12:00:00.00a",
       "  Enter new time:",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
-      "A>"
+      "A>."
      ],
      "step": "T:MODE 32",
      "timeout": false
     },
     {
      "screen": [
-      "A>"
+      "A>."
      ],
      "step": "T:MODE 40",
      "timeout": false
@@ -918,7 +918,7 @@
      "screen": [
       "A>MODE 80",
       "Invalid parameter",
-      "A>"
+      "A>."
      ],
      "step": "T:MODE 80",
      "timeout": false
@@ -929,7 +929,7 @@
       "Invalid parameter",
       "A>MODE",
       "Invalid parameter",
-      "A>"
+      "A>."
      ],
      "step": "T:MODE",
      "timeout": false
@@ -942,7 +942,7 @@
       "Invalid parameter",
       "A>VERIFY",
       "Invalid parameter",
-      "A>"
+      "A>."
      ],
      "step": "T:VERIFY",
      "timeout": false
@@ -956,7 +956,7 @@
       "A>VERIFY",
       "Invalid parameter",
       "A>VERIFY ON",
-      "A>"
+      "A>."
      ],
      "step": "T:VERIFY ON",
      "timeout": false
@@ -972,7 +972,7 @@
       "A>VERIFY ON",
       "A>VERIFY",
       "Invalid parameter",
-      "A>"
+      "A>."
      ],
      "step": "T:VERIFY",
      "timeout": false
@@ -990,7 +990,7 @@
       "Invalid parameter",
       "A>VERIFY XYZ",
       "Invalid parameter",
-      "A>"
+      "A>."
      ],
      "step": "T:VERIFY XYZ",
      "timeout": false
@@ -1009,7 +1009,7 @@
       "A>VERIFY XYZ",
       "Invalid parameter",
       "A>VERIFY OFF",
-      "A>"
+      "A>."
      ],
      "step": "T:VERIFY OFF",
      "timeout": false
@@ -1029,7 +1029,7 @@
       "Invalid parameter",
       "A>VERIFY OFF",
       "A>PAUSE look here",
-      "Strike a key when ready"
+      "Strike a key when ready ."
      ],
      "step": "Q:PAUSE look here",
      "timeout": false
@@ -1050,7 +1050,7 @@
       "A>VERIFY OFF",
       "A>PAUSE look here",
       "Strike a key when ready",
-      "A>"
+      "A>."
      ],
      "step": "K:x",
      "timeout": false
@@ -1071,7 +1071,7 @@
       "A>VERIFY OFF",
       "A>PAUSE look here",
       "Strike a key when ready",
-      "A>"
+      "A>."
      ],
      "step": "P:",
      "timeout": false
@@ -1093,7 +1093,7 @@
       "A>PAUSE look here",
       "Strike a key when ready",
       "A>REM anything at all",
-      "A>"
+      "A>."
      ],
      "step": "T:REM anything at all",
      "timeout": false
@@ -1117,7 +1117,7 @@
       "A>REM anything at all",
       "A>NOSUCH",
       "Bad command or file name",
-      "A>"
+      "A>."
      ],
      "step": "T:NOSUCH",
      "timeout": false
@@ -1142,7 +1142,7 @@
       "A>NOSUCH",
       "Bad command or file name",
       "A>B:",
-      "B>"
+      "B>."
      ],
      "step": "T:B:",
      "timeout": false
@@ -1168,7 +1168,7 @@
       "Bad command or file name",
       "A>B:",
       "B>A:",
-      "A>"
+      "A>."
      ],
      "step": "T:A:",
      "timeout": false
@@ -1194,7 +1194,7 @@
       "Bad command or file name",
       "A>B:",
       "B>A:",
-      "A>"
+      "A>."
      ],
      "step": "T:A:",
      "timeout": false

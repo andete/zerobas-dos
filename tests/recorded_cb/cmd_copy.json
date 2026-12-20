@@ -266,9 +266,9 @@
     [
      "02",
      "1A",
-     "11",
-     "09",
-     "02*2",
+     "0F",
+     "27",
+     "02*7",
      "19",
      "02*2",
      "0A"
@@ -295,10 +295,7 @@
      "02*22",
      "1A",
      "12",
-     "02*22",
-     "1A",
-     "12",
-     "02*22",
+     "02*31",
      "1A",
      "12",
      "02*8",
@@ -413,26 +410,10 @@
     },
     {
      "attr": 0,
-     "date": 0,
-     "name": "NUL.",
-     "sha256": "12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67",
-     "size": 15,
-     "time": 0
-    },
-    {
-     "attr": 0,
-     "date": 0,
-     "name": "CON.",
-     "sha256": "12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67",
-     "size": 15,
-     "time": 0
-    },
-    {
-     "attr": 0,
-     "date": 0,
+     "date": 2081,
      "name": "C6.TXT",
-     "sha256": "12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67",
-     "size": 15,
+     "sha256": "04a291364d4c2da3bd0bf1eb69d41cadb2750169fc6acdcef2686e15e9529dbd",
+     "size": 6,
      "time": 0
     }
    ],
@@ -458,7 +439,7 @@
      "size": 5
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -469,7 +450,7 @@
       "  Enter new date:",
       "  A>COPY T1.TXT C1.TXT",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT C1.TXT",
      "timeout": false
@@ -485,7 +466,7 @@
       "         1 file copied",
       "  A>COPY T2.TXT C1.TXT",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T2.TXT C1.TXT",
      "timeout": false
@@ -504,7 +485,7 @@
       "  A>COPY T1.TXT",
       "  File cannot be copied onto itself",
       "         0 files copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT",
      "timeout": false
@@ -526,7 +507,7 @@
       "  A>COPY T1.TXT T1.TXT",
       "  File cannot be copied onto itself",
       "         0 files copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT T1.TXT",
      "timeout": false
@@ -550,7 +531,7 @@
       "         0 files copied",
       "  A>COPY T1.TXT+T2.TXT C2.TXT",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT+T2.TXT C2.TXT",
      "timeout": false
@@ -576,7 +557,7 @@
       "         1 file copied",
       "  A>COPY /B T1.TXT+B1.DAT C3.DAT",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY /B T1.TXT+B1.DAT C3.DAT",
      "timeout": false
@@ -604,7 +585,7 @@
       "         1 file copied",
       "  A>COPY B1.DAT/A C4.DAT",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY B1.DAT/A C4.DAT",
      "timeout": false
@@ -632,7 +613,7 @@
       "         1 file copied",
       "  A>COPY B1.DAT C5.DAT",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY B1.DAT C5.DAT",
      "timeout": false
@@ -661,7 +642,7 @@
       "  T1       TXT",
       "  T2       TXT",
       "         2 files copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T*.TXT *.BAK",
      "timeout": false
@@ -691,7 +672,7 @@
       "         2 files copied",
       "  A>COPY NOSUCH.TXT X.TXT",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY NOSUCH.TXT X.TXT",
      "timeout": false
@@ -721,15 +702,13 @@
       "  File not found",
       "  A>COPY T1.TXT NUL",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT NUL",
      "timeout": false
     },
     {
      "screen": [
-      "  File cannot be copied onto itself",
-      "         0 files copied",
       "  A>COPY T1.TXT T1.TXT",
       "  File cannot be copied onto itself",
       "         0 files copied",
@@ -750,16 +729,16 @@
       "  A>COPY T1.TXT NUL",
       "         1 file copied",
       "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.TXT CON",
      "timeout": false
     },
     {
      "screen": [
-      "  File cannot be copied onto itself",
-      "         0 files copied",
       "  A>COPY T1.TXT T1.TXT",
       "  File cannot be copied onto itself",
       "         0 files copied",
@@ -780,16 +759,16 @@
       "  A>COPY T1.TXT NUL",
       "         1 file copied",
       "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
-      "  A>COP"
+      "  A>COPY."
      ],
      "step": "K:COPY CON C6.TXT\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  File cannot be copied onto itself",
-      "         0 files copied",
       "  A>COPY T1.TXT T1.TXT",
       "  File cannot be copied onto itself",
       "         0 files copied",
@@ -810,16 +789,16 @@
       "  A>COPY T1.TXT NUL",
       "         1 file copied",
       "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
-      "  A>COPY CON"
+      "  A>COPY CON."
      ],
      "step": "K:ABC\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  File cannot be copied onto itself",
-      "         0 files copied",
       "  A>COPY T1.TXT T1.TXT",
       "  File cannot be copied onto itself",
       "         0 files copied",
@@ -840,18 +819,16 @@
       "  A>COPY T1.TXT NUL",
       "         1 file copied",
       "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
-      "  A>COPY CON C6."
+      "  A>COPY CON C6.T."
      ],
      "step": "K:\\x1a\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  A>COPY T1.TXT T1.TXT",
-      "  File cannot be copied onto itself",
-      "         0 files copied",
-      "  A>COPY T1.TXT+T2.TXT C2.TXT",
       "         1 file copied",
       "  A>COPY /B T1.TXT+B1.DAT C3.DAT",
       "         1 file copied",
@@ -868,21 +845,20 @@
       "  A>COPY T1.TXT NUL",
       "         1 file copied",
       "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY CON C6.TXT",
+      "  ABC",
+      "  ^Z",
       "         1 file copied",
-      "  A>C"
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
-      "         0 files copied",
-      "  A>COPY T1.TXT+T2.TXT C2.TXT",
-      "         1 file copied",
-      "  A>COPY /B T1.TXT+B1.DAT C3.DAT",
-      "         1 file copied",
       "  A>COPY B1.DAT/A C4.DAT",
       "         1 file copied",
       "  A>COPY B1.DAT C5.DAT",
@@ -896,31 +872,35 @@
       "  A>COPY T1.TXT NUL",
       "         1 file copied",
       "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY CON C6.TXT",
+      "  ABC",
+      "  ^Z",
       "         1 file copied",
-      "  A>CTYPE C6.TXT",
-      "  Bad command or file name",
-      "  A>"
+      "  A>TYPE C6.TXT",
+      "  ABC",
+      "  A>."
      ],
      "step": "T:TYPE C6.TXT",
      "timeout": false
     },
     {
      "screen": [
-      "  T1       TXT",
-      "  T2       TXT",
-      "         2 files copied",
-      "  A>COPY NOSUCH.TXT X.TXT",
       "  File not found",
       "  A>COPY T1.TXT NUL",
       "         1 file copied",
       "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY CON C6.TXT",
+      "  ABC",
+      "  ^Z",
       "         1 file copied",
-      "  A>CTYPE C6.TXT",
-      "  Bad command or file name",
+      "  A>TYPE C6.TXT",
+      "  ABC",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
       "  C1       TXT       9",
@@ -928,29 +908,28 @@
       "  C3       DAT      20 84-01-01",
       "  C4       DAT       3 84-01-01",
       "  C5       DAT       5",
-      "  CON               15",
-      "  C6       TXT      15",
-      "         8 files   705536 bytes free",
-      "  A>"
+      "  C6       TXT       6 84-01-01",
+      "         7 files   708608 bytes free",
+      "  A>."
      ],
      "step": "T:DIR C*.* ",
      "timeout": false
     },
     {
      "screen": [
-      "  T1       TXT",
-      "  T2       TXT",
-      "         2 files copied",
-      "  A>COPY NOSUCH.TXT X.TXT",
       "  File not found",
       "  A>COPY T1.TXT NUL",
       "         1 file copied",
       "  A>COPY T1.TXT CON",
+      "  HELLO",
+      "  WORLD",
       "         1 file copied",
       "  A>COPY CON C6.TXT",
+      "  ABC",
+      "  ^Z",
       "         1 file copied",
-      "  A>CTYPE C6.TXT",
-      "  Bad command or file name",
+      "  A>TYPE C6.TXT",
+      "  ABC",
       "  A>DIR C*.*",
       "  COMMAND  COM    6656",
       "  C1       TXT       9",
@@ -958,10 +937,9 @@
       "  C3       DAT      20 84-01-01",
       "  C4       DAT       3 84-01-01",
       "  C5       DAT       5",
-      "  CON               15",
-      "  C6       TXT      15",
-      "         8 files   705536 bytes free",
-      "  A>"
+      "  C6       TXT       6 84-01-01",
+      "         7 files   708608 bytes free",
+      "  A>."
      ],
      "step": "T:DIR C*.* ",
      "timeout": false
@@ -979,13 +957,13 @@
     "COPY T*.TXT *.BAK{0D}{0A}T1       TXT{0D}{0A}T2       TXT{0D}{0A}       2 files copied{0D}{0A}A>{BUFIN}",
     "COPY NOSUCH.TXT X.TXT{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
     "COPY T1.TXT NUL{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COPY T1.TXT CON{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
-    "COP",
-    "Y CON",
-    " C6.",
-    "TXT{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}C",
-    "TYPE C6.TXT{0D}{0A}Bad command or file name{0D}{0A}A>{BUFIN}",
-    "DIR C*.* {0D}{0A}COMMAND  COM    6656{0D}{0A}C1       TXT       9{0D}{0A}C2       TXT      23 84-01-01{0D}{0A}C3       DAT      20 84-01-01{0D}{0A}C4       DAT       3 84-01-01{0D}{0A}C5       DAT       5{0D}{0A}CON               15{0D}{0A}C6       TXT      15{0D}{0A}       8 files   705536 bytes free{0D}{0A}A>{BUFIN}",
+    "COPY T1.TXT CON{0D}{0A}HELLO{0D}{0A}WORLD{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "COPY",
+    " CON",
+    " C6.T",
+    "XT{0D}{0A}ABC{0D}{0A}^Z{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
+    "TYPE C6.TXT{0D}{0A}ABC{0D}{0A}{0D}{0A}A>{BUFIN}",
+    "DIR C*.* {0D}{0A}COMMAND  COM    6656{0D}{0A}C1       TXT       9{0D}{0A}C2       TXT      23 84-01-01{0D}{0A}C3       DAT      20 84-01-01{0D}{0A}C4       DAT       3 84-01-01{0D}{0A}C5       DAT       5{0D}{0A}C6       TXT       6 84-01-01{0D}{0A}       7 files   708608 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

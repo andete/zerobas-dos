@@ -182,7 +182,7 @@
      "1A*2",
      "02*2",
      "0F",
-     "14*9",
+     "14*33",
      "10",
      "02*14",
      "0E:FF",
@@ -247,7 +247,7 @@
      "attr": 32,
      "date": 0,
      "name": "BIG.ATR",
-     "sha256": "7832fafa6a35d451612f8872b2971138e240597618d4dd15c8e7504b642906c7",
+     "sha256": "b608bb56a8501391894c5f6baec33d10025bb6986c39efd8e8aee9423fac5d5b",
      "size": 4096,
      "time": 0
     },
@@ -290,7 +290,7 @@
      "size": 8
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -301,7 +301,7 @@
       "  Enter new date:",
       "  A>FCBT C",
       "  C:01 20 D7 AC",
-      "  A>"
+      "  A>."
      ],
      "step": "T:FCBT C",
      "timeout": false
@@ -317,7 +317,7 @@
       "  C:01 20 D7 AC",
       "  A>FCBT F",
       "  F:02 C2",
-      "  A>"
+      "  A>."
      ],
      "step": "T:FCBT F",
      "timeout": false
@@ -333,7 +333,7 @@
       "  C:01 20 D7 AC",
       "  A>FCBT F",
       "  F:02 C2",
-      "  A>"
+      "  A>."
      ],
      "step": "D:ro",
      "timeout": false
@@ -349,7 +349,7 @@
       "  C:01 20 D7 AC",
       "  A>FCBT F",
       "  F:02 C2",
-      "  A>DEL"
+      "  A>DEL."
      ],
      "step": "K:DEL BIG.ATR\\r",
      "timeout": false
@@ -367,7 +367,7 @@
       "  F:02 C2",
       "  A>DEL BIG.ATR",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "U:Ignore?",
      "timeout": false
@@ -386,7 +386,7 @@
       "  A>DEL BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>"
+      "  A>."
      ],
      "step": "K:A",
      "timeout": false
@@ -405,7 +405,7 @@
       "  A>DEL BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -425,8 +425,8 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
-      "  A>"
+      "  F:02 C2",
+      "  A>."
      ],
      "step": "T:FCBT F",
      "timeout": false
@@ -446,15 +446,14 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
-      "  A>COPY"
+      "  F:02 C2",
+      "  A>COPY."
      ],
      "step": "K:COPY T1.ATR BIG.ATR\\r",
      "timeout": false
     },
     {
      "screen": [
-      "  MSX-DOS version 1.03",
       "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
@@ -467,17 +466,16 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR BIG.ATR",
       "  Write protect error writing drive A",
-      "  Abort, Retry, Ignore?"
+      "  Abort, Retry, Ignore? ."
      ],
      "step": "U:Ignore?",
      "timeout": false
     },
     {
      "screen": [
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
@@ -489,18 +487,17 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>"
+      "  A>."
      ],
      "step": "K:A",
      "timeout": false
     },
     {
      "screen": [
-      "  Copyright 1984 by Microsoft",
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
@@ -512,19 +509,17 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
     },
     {
      "screen": [
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
       "  A>FCBT C",
       "  C:01 20 D7 AC",
       "  A>FCBT F",
@@ -533,21 +528,19 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
-      "  A>"
+      "  F:02 C2",
+      "  A>."
      ],
      "step": "T:FCBT F",
      "timeout": false
     },
     {
      "screen": [
-      "  Current date is Sun 1984-01-01",
-      "  Enter new date:",
       "  A>FCBT C",
       "  C:01 20 D7 AC",
       "  A>FCBT F",
@@ -556,20 +549,19 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
-      "  A>"
+      "  F:02 C2",
+      "  A>."
      ],
      "step": "D:main",
      "timeout": false
     },
     {
      "screen": [
-      "  A>FCBT C",
       "  C:01 20 D7 AC",
       "  A>FCBT F",
       "  F:02 C2",
@@ -577,111 +569,107 @@
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR NEW.ATR",
       "         1 file copied",
-      "  A>"
+      "  A>."
      ],
      "step": "T:COPY T1.ATR NEW.ATR",
      "timeout": false
     },
     {
      "screen": [
-      "  A>FCBT F",
       "  F:02 C2",
       "  A>DEL BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR NEW.ATR",
       "         1 file copied",
       "  A>FCBT F",
-      "  F:02 C5",
-      "  A>"
+      "  F:02 C1",
+      "  A>."
      ],
      "step": "T:FCBT F",
      "timeout": false
     },
     {
      "screen": [
-      "  A>DEL BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR NEW.ATR",
       "         1 file copied",
       "  A>FCBT F",
-      "  F:02 C5",
+      "  F:02 C1",
       "  A>FCBT C",
-      "  C:01 08 35 31",
-      "  A>"
+      "  C:01 20 D7 AC",
+      "  A>."
      ],
      "step": "T:FCBT C",
      "timeout": false
     },
     {
      "screen": [
-      "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR NEW.ATR",
       "         1 file copied",
       "  A>FCBT F",
-      "  F:02 C5",
+      "  F:02 C1",
       "  A>FCBT C",
-      "  C:01 08 35 31",
+      "  C:01 20 D7 AC",
       "  A>DIR *.ATR",
       "  BIG      ATR    4096",
       "  T1       ATR       8",
       "  NEW      ATR       8",
-      "         3 files   715776 bytes free",
-      "  A>"
+      "         3 files   711680 bytes free",
+      "  A>."
      ],
      "step": "T:DIR *.ATR",
      "timeout": false
     },
     {
      "screen": [
-      "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR BIG.ATR",
       "  Write protect error writing drive A",
       "  Abort, Retry, Ignore? A",
       "  A>FCBT F",
-      "  F:02 C6",
+      "  F:02 C2",
       "  A>COPY T1.ATR NEW.ATR",
       "         1 file copied",
       "  A>FCBT F",
-      "  F:02 C5",
+      "  F:02 C1",
       "  A>FCBT C",
-      "  C:01 08 35 31",
+      "  C:01 20 D7 AC",
       "  A>DIR *.ATR",
       "  BIG      ATR    4096",
       "  T1       ATR       8",
       "  NEW      ATR       8",
-      "         3 files   715776 bytes free",
-      "  A>"
+      "         3 files   711680 bytes free",
+      "  A>."
      ],
      "step": "T:DIR *.ATR",
      "timeout": false
@@ -691,21 +679,21 @@
     "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}FCBT C{0D}{0A}{1B}y5C:01 20 D7 AC {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "FCBT F{0D}{0A}{1B}y5F:02 C2 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
-    "DEL ",
-    "BIG.ATR{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "A{0D}{0A}{1B}x5A>{BUFIN}",
+    "DEL",
+    " BIG.ATR{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
+    "A{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
-    "FCBT F{0D}{0A}{1B}y5F:02 C6 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5F:02 C2 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "COPY",
     " T1.ATR BIG.ATR{0D}{0A}{0D}{0A}Write protect error writing drive A{0D}{0A}Abort, Retry, Ignore? ",
-    "A{0D}{0A}{1B}x5A>{BUFIN}",
+    "A{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
-    "FCBT F{0D}{0A}{1B}y5F:02 C6 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5F:02 C2 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
     "",
     "COPY T1.ATR NEW.ATR{0D}{0A}       1 file copied{0D}{0A}A>{BUFIN}",
-    "FCBT F{0D}{0A}{1B}y5F:02 C5 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
-    "FCBT C{0D}{0A}{1B}y5C:01 08 35 31 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
-    "DIR *.ATR{0D}{0A}BIG      ATR    4096{0D}{0A}T1       ATR       8{0D}{0A}NEW      ATR       8{0D}{0A}       3 files   715776 bytes free{0D}{0A}A>{BUFIN}",
+    "FCBT F{0D}{0A}{1B}y5F:02 C1 {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "FCBT C{0D}{0A}{1B}y5C:01 20 D7 AC {0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}",
+    "DIR *.ATR{0D}{0A}BIG      ATR    4096{0D}{0A}T1       ATR       8{0D}{0A}NEW      ATR       8{0D}{0A}       3 files   711680 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

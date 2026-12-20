@@ -25,11 +25,25 @@
     ],
     [],
     [],
-    [],
+    [
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
     [],
     [],
     [],
     [
+     "02",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02",
+     "1B",
+     "02*8",
+     "09",
      "02*2",
      "19",
      "02*2",
@@ -37,7 +51,32 @@
     ],
     []
    ],
-   "disk": [],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "COMMAND.COM",
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T1.TXT",
+     "sha256": "764018edee996ffb38f8047a5621a2759de52e1249dd9a3704c7213f3e96ebf9",
+     "size": 8,
+     "time": 0
+    }
+   ],
    "disk0": [
     {
      "name": "MSXDOS.SYS",
@@ -52,7 +91,7 @@
      "size": 8
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -61,7 +100,7 @@
       "  COMMAND version 1.11",
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
-      "  A>"
+      "  A>."
      ],
      "step": "D:blank",
      "timeout": false
@@ -74,7 +113,7 @@
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FORMAT",
-      "  Drive name? (A,B)"
+      "  Drive name? (A,B) ."
      ],
      "step": "Q:FORMAT",
      "timeout": false
@@ -92,7 +131,7 @@
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ?"
+      "  ? ."
      ],
      "step": "K:A",
      "timeout": false
@@ -110,7 +149,7 @@
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ?"
+      "  ? ."
      ],
      "step": "S:",
      "timeout": false
@@ -128,7 +167,9 @@
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ?"
+      "  ?",
+      "  Aborted",
+      "  A>."
      ],
      "step": "K:\\x03",
      "timeout": false
@@ -146,7 +187,9 @@
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ?"
+      "  ?",
+      "  Aborted",
+      "  A>."
      ],
      "step": "S:",
      "timeout": false
@@ -164,10 +207,12 @@
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ?"
+      "  ?",
+      "  Aborted",
+      "  A>."
      ],
      "step": "P:",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
@@ -182,7 +227,9 @@
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ?"
+      "  ?",
+      "  Aborted",
+      "  A>."
      ],
      "step": "D:main",
      "timeout": false
@@ -200,13 +247,15 @@
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ? 1",
-      "  and strike a key when ready",
-      "  Format complete",
-      "  A>T"
+      "  ?",
+      "  Aborted",
+      "  A>DIR T1.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
+      "  A>."
      ],
      "step": "T:DIR T1.TXT",
-     "timeout": true
+     "timeout": false
     },
     {
      "screen": [
@@ -221,13 +270,15 @@
       "  2 - 2 sides",
       "  3 - 1 side, double track",
       "  4 - 2 sides,double track",
-      "  ? 1",
-      "  and strike a key when ready",
-      "  Format complete",
-      "  A>T"
+      "  ?",
+      "  Aborted",
+      "  A>DIR T1.TXT",
+      "  T1       TXT       8",
+      "         1 file   718848 bytes free",
+      "  A>."
      ],
      "step": "T:DIR T1.TXT",
-     "timeout": true
+     "timeout": false
     }
    ],
    "stream": [
@@ -235,11 +286,11 @@
     "FORMAT{0D}{0A}Drive name? (A,B) ",
     "A{0D}{0A}{0D}{0A}1 - 1 side{0D}{0A}2 - 2 sides{0D}{0A}3 - 1 side, double track{0D}{0A}4 - 2 sides,double track{0D}{0A}{0D}{0A}? ",
     "",
+    "{0D}{0A}Aborted{0D}{0A}A>{BUFIN}",
     "",
     "",
     "",
-    "",
-    "1{0D}{0A}and strike a key when ready{0D}{0A}Format complete{0D}{0A}{0D}{0A}A>{BUFIN}T",
+    "DIR T1.TXT{0D}{0A}T1       TXT       8{0D}{0A}       1 file   718848 bytes free{0D}{0A}A>{BUFIN}",
     ""
    ]
   }

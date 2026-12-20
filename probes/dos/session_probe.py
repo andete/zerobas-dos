@@ -671,7 +671,7 @@ CB_BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 
 
 def base_image(base):
-    """--base PATH (a .gz is unpacked) or --base cb: the blank disk zerobas's FORMAT wrote on C-BIOS 0.34's disk
+    """--base PATH (a .gz is unpacked) or --base cb: the blank disk zerobas's FORMAT wrote on C-BIOS 0.34's (0.35's: the same bytes) disk
     machine (tests/base/, made by probes/dos/runs/cb_base.sh): zerobas's boot sector, empty FATs and root"""
     import gzip
     path = CB_BASE if base == "cb" else base

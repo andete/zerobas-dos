@@ -135,7 +135,7 @@
      "size": 28
     }
    ],
-   "machine": "CBDOS_v0_34",
+   "machine": "CBDOS_v0_35",
    "steps": [
     {
      "screen": [
@@ -145,7 +145,7 @@
       "  Current date is Sun 1984-01-01",
       "  Enter new date:",
       "  A>FN0",
-      "  A>"
+      "  A>."
      ],
      "step": "T:FN0",
      "timeout": false
@@ -159,7 +159,7 @@
       "  Enter new date:",
       "  A>FN0",
       "  A>DEL COMMAND.COM",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DEL COMMAND.COM",
      "timeout": false
@@ -175,7 +175,7 @@
       "  A>DEL COMMAND.COM",
       "  A>DIR COMMAND.COM",
       "  File not found",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR COMMAND.COM",
      "timeout": false
@@ -191,7 +191,7 @@
       "  A>DEL COMMAND.COM",
       "  A>DIR COMMAND.COM",
       "  File not found",
-      "  A>CLO"
+      "  A>CLOB."
      ],
      "step": "K:CLOBBER\\r",
      "timeout": false
@@ -229,7 +229,9 @@
       "  A>CLOBBER",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
-      "  Insert DOS disk in defa."
+      "  Insert DOS disk in default drive",
+      "  and strike any key when ready",
+      "  ."
      ],
      "step": "K:x",
      "timeout": false
@@ -313,7 +315,7 @@
       "  and strike any key when ready",
       "  Insert DOS disk in default drive",
       "  and strike any key when ready",
-      "  A>"
+      "  A>."
      ],
      "step": "P:",
      "timeout": false
@@ -337,7 +339,7 @@
       "  A>DIR COMMAND.COM",
       "  COMMAND  COM    6656",
       "         1 file   717824 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR COMMAND.COM",
      "timeout": false
@@ -361,7 +363,7 @@
       "  A>DIR COMMAND.COM",
       "  COMMAND  COM    6656",
       "         1 file   717824 bytes free",
-      "  A>"
+      "  A>."
      ],
      "step": "T:DIR COMMAND.COM",
      "timeout": false
@@ -371,10 +373,10 @@
     "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}{0D}{0A}{0D}{0A}{1B}x5A>{BUFIN}FN0{0D}{0A}{1B}y5{0D}{0A}{1B}x5A>{BUFIN}",
     "DEL COMMAND.COM{0D}{0A}A>{BUFIN}",
     "DIR COMMAND.COM{0D}{0A}File not found{0D}{0A}A>{BUFIN}",
-    "CLO",
-    "BBER{0D}{0A}{1B}y5{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
-    "{0D}{0A}Insert DOS disk in defa",
-    "ult drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    "CLOB",
+    "BER{0D}{0A}{1B}y5{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    "{0D}{0A}Insert DOS disk in default drive{0D}{0A}and strike any key when ready{0D}{0A}",
+    "",
     "",
     "",
     "{0D}{0A}{1B}x5A>{BUFIN}",
