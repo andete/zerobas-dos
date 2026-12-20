@@ -147,3 +147,8 @@ of rating quality and admissibility separately.
 - the **MSX Wiki, MSX Resource Center**, and other community reverse-engineering
   compilations — where they restate a published interface, cite that published source
   instead; where they reveal proprietary internals, they are out.
+  **One allowed use (Joost, 2026-12-20):** such a source may *identify which binary is
+  which* -- a version, a build, its whole-file hash, which machines shipped it -- so the
+  right oracle is run (e.g. Tim Paterson's COMMAND.COM 1.11 against Hal-F's build, by
+  SHA1: D-CMD111). It never describes behaviour: every behaviour is measured on the
+  oracle, and no code, finding or contract may rest on it.

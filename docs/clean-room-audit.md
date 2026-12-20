@@ -215,8 +215,8 @@ mechanical floor: 435 files, 3 allowed hits.
   published interface).
 - **For a ruling:** the MSX Wiki (on the ✗ list) is used only to tell which binary is which -- Tim Paterson's
   COMMAND.COM 1.11 against Hal-F's build, by SHA1, and which machines shipped 1.11 (D-CMD111, cmd111.sh,
-  find_command.py). No code, finding or contract depends on it: every 1.11 behaviour was measured. Proposed: a ✗
-  source may name which binary is which, never describe behaviour. Still open from 2026-12-16: the statistics in
+  find_command.py). No code, finding or contract depends on it: every 1.11 behaviour was measured. Ruled (Joost, 2026-12-20): a ✗
+  source may name which binary is which, never describe behaviour ([allowed-sources.md](allowed-sources.md), ✗ list). Still open from 2026-12-16: the statistics in
   [rom-surface.md](interface/rom-surface.md) over the disk ROM's RAM bytes.
 
 ### 2026-12-16 — paper trail, whole tree (before the first public release)
