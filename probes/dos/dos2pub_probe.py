@@ -31,7 +31,7 @@ def step(c):
 
 def main():
     orig = "--original" in sys.argv
-    keys = [a for a in sys.argv[1:] if not a.startswith("--")] or list(L.KERNELS)
+    keys = [a for a in sys.argv[1:] if not a.startswith("--")] or list(L.REFERENCES)
     files = [("OWN", "TXT", b"a file of ours\r\n\x1a"), ("HELLO", "COM", HELLO), ("DOS2RD", "COM", L.assemble("dos2rd.asm")[0]),
              ("DATA", "BIN", bytes((n ^ n >> 8) & 255 for n in range(0x8000)))]
     if not orig:

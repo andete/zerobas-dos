@@ -1,0 +1,22 @@
+# BASIC with a program, and back
+F:OURS.BAS="10 PRINT \"OURS RAN\"\r\n20 PRINT 6*7\r\n"
+F:ONE.TXT="one\r\n"
+T:MODE 40
+T:SET FOO=kept
+Q:BASIC OURS.BAS
+S:
+Q:FILES "ONE.*"
+Q:CALL SYSTEM
+S:
+P:
+T:SET FOO
+Q:BASIC NONE.BAS
+S:
+Q:CALL SYSTEM("ECHO from basic")
+S:
+P:
+Q:BASIC
+S:
+Q:_SYSTEM("NOSUCH")
+S:
+P:

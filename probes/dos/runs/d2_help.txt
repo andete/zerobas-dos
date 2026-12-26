@@ -1,0 +1,29 @@
+# HELP, with help files of ours
+F:ENV.HLP="Our own help on ENV\r\n"
+F:LONG.HLP="help line 01\r\nhelp line 02\r\nhelp line 03\r\nhelp line 04\r\nhelp line 05\r\nhelp line 06\r\nhelp line 07\r\nhelp line 08\r\nhelp line 09\r\nhelp line 10\r\nhelp line 11\r\nhelp line 12\r\nhelp line 13\r\nhelp line 14\r\nhelp line 15\r\nhelp line 16\r\nhelp line 17\r\nhelp line 18\r\nhelp line 19\r\nhelp line 20\r\nhelp line 21\r\nhelp line 22\r\nhelp line 23\r\nhelp line 24\r\nhelp line 25\r\nhelp line 26\r\nhelp line 27\r\nhelp line 28\r\nhelp line 29\r\nhelp line 30\r\n"
+F:HELP.HLP="Our own help on HELP\r\n"
+T:MODE 80
+Q:HELP
+K: 
+K: 
+P:
+T:MD HELP
+T:COPY *.HLP HELP
+Q:HELP
+K: 
+K: 
+P:
+T:HELP ENV
+T:HELP env.hlp
+T:HELP NOSUCH
+Q:HELP LONG
+K: 
+P:
+T:SET HELP=A:\
+T:DEL HELP\ENV.HLP
+T:HELP ENV
+T:SET HELP=A:\NONE
+T:HELP ENV
+T:SET HELP=
+T:HELP ENV
+T:HELP X Y

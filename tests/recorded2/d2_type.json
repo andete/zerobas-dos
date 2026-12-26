@@ -1,0 +1,2000 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "TWO.TXT",
+      "sha256": "1b4b64bacc68f347d69e3f2f87652ca9a244d85ea6b4a01454c7cc8bdd3f69ca",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "EOF.TXT",
+      "sha256": "a3e05e3a97ce17024c521304099dfba6090f57a54d36d483a31793514bffdc19",
+      "size": 16,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "TAB.TXT",
+      "sha256": "feb0a1fd31a0e01176507641b06aadfdfd9ef9f0198b9b96e4de69a1a0501198",
+      "size": 7,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CTL.TXT",
+      "sha256": "a0d57884171c5905ba4139d9e02ea9b9eb9993de3bf3a49c8982473cb56c209c",
+      "size": 7,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "NOEOL.TXT",
+      "sha256": "c1d16127cad537c209c827bed8db2fd11ab51476ffba289ab9269bb52c076354",
+      "size": 6,
+      "time": 0
+     },
+     {
+      "attr": 2,
+      "date": 0,
+      "path": "HID.TXT",
+      "sha256": "0eab384eb0562f1469b76c3bf5d6ee07151fbc1151152b873dee30efde43f7e3",
+      "size": 8,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20508
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "SUB\\ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 324,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>."
+     ],
+     "step": "T:TYPE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>TYPE ONE.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>TYPE ONE.TXT",
+      "one",
+      "A>TYPE ONE.TXT TWO.TXT",
+      "*** Too many parameters",
+      "A>."
+     ],
+     "step": "T:TYPE ONE.TXT TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>TYPE ONE.TXT",
+      "one",
+      "A>TYPE ONE.TXT TWO.TXT",
+      "*** Too many parameters",
+      "A>TYPE ONE.TXT + TWO.TXT",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>."
+     ],
+     "step": "T:TYPE ONE.TXT + TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "one",
+      "A>TYPE ONE.TXT TWO.TXT",
+      "*** Too many parameters",
+      "A>TYPE ONE.TXT + TWO.TXT",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>."
+     ],
+     "step": "T:TYPE T*.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Too many parameters",
+      "A>TYPE ONE.TXT + TWO.TXT",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE NONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>."
+     ],
+     "step": "T:TYPE EOF.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>."
+     ],
+     "step": "T:TYPE EOF.TXT/B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>."
+     ],
+     "step": "T:TYPE /B EOF.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>."
+     ],
+     "step": "T:TYPE TAB.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>."
+     ],
+     "step": "T:TYPE CTL.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>."
+     ],
+     "step": "T:TYPE CTL.TXT/B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>."
+     ],
+     "step": "T:TYPE NOEOL.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE HID.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>."
+     ],
+     "step": "T:TYPE HID.TXT/H",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>."
+     ],
+     "step": "T:MD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>."
+     ],
+     "step": "T:COPY ONE.TXT SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE SUB\\ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE ONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>."
+     ],
+     "step": "T:TYPE NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>TYPE /X ONE.TXT",
+      "*** Invalid option",
+      "A>."
+     ],
+     "step": "T:TYPE /X ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>TYPE /X ONE.TXT",
+      "*** Invalid option",
+      "A>TYPE Z:ONE.TXT",
+      "*** Invalid drive",
+      "A>."
+     ],
+     "step": "T:TYPE Z:ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>TYPE /X ONE.TXT",
+      "*** Invalid option",
+      "A>TYPE Z:ONE.TXT",
+      "*** Invalid drive",
+      "A>."
+     ],
+     "step": "T:TYPE Z:ONE.TXT",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Missing parameter{0D}{0A}A>{1B}x4",
+    "TYPE ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE ONE.TXT TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Too many parameters{0D}{0A}A>{1B}x4",
+    "TYPE ONE.TXT + TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}ONE.TXT{0D}{0A}-------{0D}{0A}one{0D}{0A}{0D}{0A}TWO.TXT{0D}{0A}-------{0D}{0A}two two{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE T*.TXT{1B}K{1B}x4{0D}{0D}{0A}TWO.TXT{0D}{0A}-------{0D}{0A}two two{0D}{0A}{0D}{0A}TAB.TXT{0D}{0A}-------{0D}{0A}a       b       c{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE NONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}A>{1B}x4",
+    "TYPE EOF.TXT{1B}K{1B}x4{0D}{0D}{0A}before{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE EOF.TXT/B{1B}K{1B}x4{0D}{0D}{0A}before{0D}{0A}{1A}after{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE /B EOF.TXT{1B}K{1B}x4{0D}{0D}{0A}before{0D}{0A}{1A}after{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE TAB.TXT{1B}K{1B}x4{0D}{0D}{0A}a       b       c{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE CTL.TXT{1B}K{1B}x4{0D}{0D}{0A}x^Ay^Gz{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE CTL.TXT/B{1B}K{1B}x4{0D}{0D}{0A}x{01}y{07}z{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE NOEOL.TXT{1B}K{1B}x4{0D}{0D}{0A}no end{0D}{0A}A>{1B}x4",
+    "TYPE HID.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}A>{1B}x4",
+    "TYPE HID.TXT/H{1B}K{1B}x4{0D}{0D}{0A}hidden{0D}{0A}{0D}{0A}A>{1B}x4",
+    "MD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY ONE.TXT SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE SUB\\ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE SUB{1B}K{1B}x4{0D}{0D}{0A}ONE.TXT{0D}{0A}-------{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE ONE{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}A>{1B}x4",
+    "TYPE NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE /X ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid option{0D}{0A}A>{1B}x4",
+    "TYPE Z:ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid drive{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "TWO.TXT",
+      "sha256": "1b4b64bacc68f347d69e3f2f87652ca9a244d85ea6b4a01454c7cc8bdd3f69ca",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "EOF.TXT",
+      "sha256": "a3e05e3a97ce17024c521304099dfba6090f57a54d36d483a31793514bffdc19",
+      "size": 16,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "TAB.TXT",
+      "sha256": "feb0a1fd31a0e01176507641b06aadfdfd9ef9f0198b9b96e4de69a1a0501198",
+      "size": 7,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CTL.TXT",
+      "sha256": "a0d57884171c5905ba4139d9e02ea9b9eb9993de3bf3a49c8982473cb56c209c",
+      "size": 7,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "NOEOL.TXT",
+      "sha256": "c1d16127cad537c209c827bed8db2fd11ab51476ffba289ab9269bb52c076354",
+      "size": 6,
+      "time": 0
+     },
+     {
+      "attr": 2,
+      "date": 0,
+      "path": "HID.TXT",
+      "sha256": "0eab384eb0562f1469b76c3bf5d6ee07151fbc1151152b873dee30efde43f7e3",
+      "size": 8,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20502
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "SUB\\ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 324,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>."
+     ],
+     "step": "T:TYPE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>TYPE ONE.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>TYPE ONE.TXT",
+      "one",
+      "A>TYPE ONE.TXT TWO.TXT",
+      "*** Too many parameters",
+      "A>."
+     ],
+     "step": "T:TYPE ONE.TXT TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>TYPE ONE.TXT",
+      "one",
+      "A>TYPE ONE.TXT TWO.TXT",
+      "*** Too many parameters",
+      "A>TYPE ONE.TXT + TWO.TXT",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>."
+     ],
+     "step": "T:TYPE ONE.TXT + TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "one",
+      "A>TYPE ONE.TXT TWO.TXT",
+      "*** Too many parameters",
+      "A>TYPE ONE.TXT + TWO.TXT",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>."
+     ],
+     "step": "T:TYPE T*.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Too many parameters",
+      "A>TYPE ONE.TXT + TWO.TXT",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE NONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>."
+     ],
+     "step": "T:TYPE EOF.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>."
+     ],
+     "step": "T:TYPE EOF.TXT/B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>."
+     ],
+     "step": "T:TYPE /B EOF.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>."
+     ],
+     "step": "T:TYPE TAB.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>."
+     ],
+     "step": "T:TYPE CTL.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>."
+     ],
+     "step": "T:TYPE CTL.TXT/B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>."
+     ],
+     "step": "T:TYPE NOEOL.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE HID.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>."
+     ],
+     "step": "T:TYPE HID.TXT/H",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>."
+     ],
+     "step": "T:MD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>."
+     ],
+     "step": "T:COPY ONE.TXT SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE SUB\\ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE ONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>."
+     ],
+     "step": "T:TYPE NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>TYPE /X ONE.TXT",
+      "*** Invalid option",
+      "A>."
+     ],
+     "step": "T:TYPE /X ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>TYPE /X ONE.TXT",
+      "*** Invalid option",
+      "A>TYPE Z:ONE.TXT",
+      "*** Invalid drive",
+      "A>."
+     ],
+     "step": "T:TYPE Z:ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>TYPE /X ONE.TXT",
+      "*** Invalid option",
+      "A>TYPE Z:ONE.TXT",
+      "*** Invalid drive",
+      "A>."
+     ],
+     "step": "T:TYPE Z:ONE.TXT",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Missing parameter{0D}{0A}A>{1B}x4",
+    "TYPE ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE ONE.TXT TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Too many parameters{0D}{0A}A>{1B}x4",
+    "TYPE ONE.TXT + TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}ONE.TXT{0D}{0A}-------{0D}{0A}one{0D}{0A}{0D}{0A}TWO.TXT{0D}{0A}-------{0D}{0A}two two{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE T*.TXT{1B}K{1B}x4{0D}{0D}{0A}TWO.TXT{0D}{0A}-------{0D}{0A}two two{0D}{0A}{0D}{0A}TAB.TXT{0D}{0A}-------{0D}{0A}a       b       c{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE NONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}A>{1B}x4",
+    "TYPE EOF.TXT{1B}K{1B}x4{0D}{0D}{0A}before{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE EOF.TXT/B{1B}K{1B}x4{0D}{0D}{0A}before{0D}{0A}{1A}after{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE /B EOF.TXT{1B}K{1B}x4{0D}{0D}{0A}before{0D}{0A}{1A}after{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE TAB.TXT{1B}K{1B}x4{0D}{0D}{0A}a       b       c{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE CTL.TXT{1B}K{1B}x4{0D}{0D}{0A}x^Ay^Gz{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE CTL.TXT/B{1B}K{1B}x4{0D}{0D}{0A}x{01}y{07}z{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE NOEOL.TXT{1B}K{1B}x4{0D}{0D}{0A}no end{0D}{0A}A>{1B}x4",
+    "TYPE HID.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}A>{1B}x4",
+    "TYPE HID.TXT/H{1B}K{1B}x4{0D}{0D}{0A}hidden{0D}{0A}{0D}{0A}A>{1B}x4",
+    "MD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY ONE.TXT SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE SUB\\ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE SUB{1B}K{1B}x4{0D}{0D}{0A}ONE.TXT{0D}{0A}-------{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE ONE{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}A>{1B}x4",
+    "TYPE NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE /X ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid option{0D}{0A}A>{1B}x4",
+    "TYPE Z:ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid drive{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "TWO.TXT",
+      "sha256": "1b4b64bacc68f347d69e3f2f87652ca9a244d85ea6b4a01454c7cc8bdd3f69ca",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "EOF.TXT",
+      "sha256": "a3e05e3a97ce17024c521304099dfba6090f57a54d36d483a31793514bffdc19",
+      "size": 16,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "TAB.TXT",
+      "sha256": "feb0a1fd31a0e01176507641b06aadfdfd9ef9f0198b9b96e4de69a1a0501198",
+      "size": 7,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CTL.TXT",
+      "sha256": "a0d57884171c5905ba4139d9e02ea9b9eb9993de3bf3a49c8982473cb56c209c",
+      "size": 7,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "NOEOL.TXT",
+      "sha256": "c1d16127cad537c209c827bed8db2fd11ab51476ffba289ab9269bb52c076354",
+      "size": 6,
+      "time": 0
+     },
+     {
+      "attr": 2,
+      "date": 0,
+      "path": "HID.TXT",
+      "sha256": "0eab384eb0562f1469b76c3bf5d6ee07151fbc1151152b873dee30efde43f7e3",
+      "size": 8,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20502
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "SUB\\ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 324,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>."
+     ],
+     "step": "T:TYPE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>TYPE ONE.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>TYPE ONE.TXT",
+      "one",
+      "A>TYPE ONE.TXT TWO.TXT",
+      "*** Too many parameters",
+      "A>."
+     ],
+     "step": "T:TYPE ONE.TXT TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE",
+      "*** Missing parameter",
+      "A>TYPE ONE.TXT",
+      "one",
+      "A>TYPE ONE.TXT TWO.TXT",
+      "*** Too many parameters",
+      "A>TYPE ONE.TXT + TWO.TXT",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>."
+     ],
+     "step": "T:TYPE ONE.TXT + TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "one",
+      "A>TYPE ONE.TXT TWO.TXT",
+      "*** Too many parameters",
+      "A>TYPE ONE.TXT + TWO.TXT",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>."
+     ],
+     "step": "T:TYPE T*.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Too many parameters",
+      "A>TYPE ONE.TXT + TWO.TXT",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE NONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE.TXT",
+      "-------",
+      "one",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>."
+     ],
+     "step": "T:TYPE EOF.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>."
+     ],
+     "step": "T:TYPE EOF.TXT/B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE T*.TXT",
+      "TWO.TXT",
+      "-------",
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>."
+     ],
+     "step": "T:TYPE /B EOF.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "two two",
+      "TAB.TXT",
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>."
+     ],
+     "step": "T:TYPE TAB.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "-------",
+      "a       b       c",
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>."
+     ],
+     "step": "T:TYPE CTL.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE NONE.TXT",
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>."
+     ],
+     "step": "T:TYPE CTL.TXT/B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** File not found",
+      "A>TYPE EOF.TXT",
+      "before",
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>."
+     ],
+     "step": "T:TYPE NOEOL.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE EOF.TXT/B",
+      "before",
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE HID.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "after",
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>."
+     ],
+     "step": "T:TYPE HID.TXT/H",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>."
+     ],
+     "step": "T:MD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE /B EOF.TXT",
+      "before",
+      "after",
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>."
+     ],
+     "step": "T:COPY ONE.TXT SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE TAB.TXT",
+      "a       b       c",
+      "A>TYPE CTL.TXT",
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE SUB\\ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "x^Ay^Gz",
+      "A>TYPE CTL.TXT/B",
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "xyz",
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE ONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE NOEOL.TXT",
+      "no end",
+      "A>TYPE HID.TXT",
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>."
+     ],
+     "step": "T:TYPE NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** File not found",
+      "A>TYPE HID.TXT/H",
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>TYPE /X ONE.TXT",
+      "*** Invalid option",
+      "A>."
+     ],
+     "step": "T:TYPE /X ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>TYPE /X ONE.TXT",
+      "*** Invalid option",
+      "A>TYPE Z:ONE.TXT",
+      "*** Invalid drive",
+      "A>."
+     ],
+     "step": "T:TYPE Z:ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "hidden",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>TYPE SUB\\ONE.TXT",
+      "one",
+      "A>TYPE SUB",
+      "ONE.TXT",
+      "-------",
+      "one",
+      "A>TYPE ONE",
+      "*** File not found",
+      "A>TYPE NUL",
+      "A>TYPE /X ONE.TXT",
+      "*** Invalid option",
+      "A>TYPE Z:ONE.TXT",
+      "*** Invalid drive",
+      "A>."
+     ],
+     "step": "T:TYPE Z:ONE.TXT",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Missing parameter{0D}{0A}A>{1B}x4",
+    "TYPE ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE ONE.TXT TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Too many parameters{0D}{0A}A>{1B}x4",
+    "TYPE ONE.TXT + TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}ONE.TXT{0D}{0A}-------{0D}{0A}one{0D}{0A}{0D}{0A}TWO.TXT{0D}{0A}-------{0D}{0A}two two{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE T*.TXT{1B}K{1B}x4{0D}{0D}{0A}TWO.TXT{0D}{0A}-------{0D}{0A}two two{0D}{0A}{0D}{0A}TAB.TXT{0D}{0A}-------{0D}{0A}a       b       c{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE NONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}A>{1B}x4",
+    "TYPE EOF.TXT{1B}K{1B}x4{0D}{0D}{0A}before{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE EOF.TXT/B{1B}K{1B}x4{0D}{0D}{0A}before{0D}{0A}{1A}after{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE /B EOF.TXT{1B}K{1B}x4{0D}{0D}{0A}before{0D}{0A}{1A}after{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE TAB.TXT{1B}K{1B}x4{0D}{0D}{0A}a       b       c{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE CTL.TXT{1B}K{1B}x4{0D}{0D}{0A}x^Ay^Gz{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE CTL.TXT/B{1B}K{1B}x4{0D}{0D}{0A}x{01}y{07}z{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE NOEOL.TXT{1B}K{1B}x4{0D}{0D}{0A}no end{0D}{0A}A>{1B}x4",
+    "TYPE HID.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}A>{1B}x4",
+    "TYPE HID.TXT/H{1B}K{1B}x4{0D}{0D}{0A}hidden{0D}{0A}{0D}{0A}A>{1B}x4",
+    "MD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY ONE.TXT SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE SUB\\ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE SUB{1B}K{1B}x4{0D}{0D}{0A}ONE.TXT{0D}{0A}-------{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE ONE{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}A>{1B}x4",
+    "TYPE NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE /X ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid option{0D}{0A}A>{1B}x4",
+    "TYPE Z:ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid drive{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:ONE.TXT=\"one\\r\\n\"",
+  "F:TWO.TXT=\"two two\\r\\n\"",
+  "F:EOF.TXT=\"before\\r\\n\\x1aafter\\r\\n\"",
+  "F:TAB.TXT=\"a\\tb\\tc\\r\\n\"",
+  "F:CTL.TXT=\"x\\x01y\\x07z\\r\\n\"",
+  "F:NOEOL.TXT=\"no end\"",
+  "F:HID.TXT@02=\"hidden\\r\\n\"",
+  "T:MODE 80",
+  "T:TYPE",
+  "T:TYPE ONE.TXT",
+  "T:TYPE ONE.TXT TWO.TXT",
+  "T:TYPE ONE.TXT + TWO.TXT",
+  "T:TYPE T*.TXT",
+  "T:TYPE NONE.TXT",
+  "T:TYPE EOF.TXT",
+  "T:TYPE EOF.TXT/B",
+  "T:TYPE /B EOF.TXT",
+  "T:TYPE TAB.TXT",
+  "T:TYPE CTL.TXT",
+  "T:TYPE CTL.TXT/B",
+  "T:TYPE NOEOL.TXT",
+  "T:TYPE HID.TXT",
+  "T:TYPE HID.TXT/H",
+  "T:MD SUB",
+  "T:COPY ONE.TXT SUB",
+  "T:TYPE SUB\\ONE.TXT",
+  "T:TYPE SUB",
+  "T:TYPE ONE",
+  "T:TYPE NUL",
+  "T:TYPE /X ONE.TXT",
+  "T:TYPE Z:ONE.TXT"
+ ]
+}

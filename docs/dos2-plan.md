@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # MSX-DOS 2 — plan (DRAFT, 2026-12-26)
 
-Phase 1 is done: **go** (below). Nothing of the product is built yet, and MSX-DOS 1 stays as it is. Points marked **ruled** are Joost's; the rest is proposed.
+Phases 1 (**go**) and 2 are done (below). Nothing of the product is built yet, and MSX-DOS 1 stays as it is. Points marked **ruled** are Joost's; the rest is proposed.
 
 ## Scope
 
@@ -67,6 +67,8 @@ The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
    COMMAND2.COM works on a 1 KB stand-in that uses only published kernel entries, the same on the three kernels.
    So MSXDOS2.SYS is the small part, and most of the work is COMMAND2.COM.
 2. **Record.** Sessions for every command under the original files on the reference kernels: the acceptance bar.
+   **Done 2026-12-26:** 28 scripts, 82 runs, the six separate programs included; the three kernels answer alike but for the date
+   format, VERIFY's start value, VER and FORMAT's questions. The pages: [docs/command2](command2/README.md).
 3. **MSXDOS2.SYS**, tested with the original COMMAND2.COM.
 4. **COMMAND2.COM**: line editor and simple commands; directories and file commands; batch files and environment;
    redirection and pipes. Tested with the original MSXDOS2.SYS too.
@@ -80,7 +82,7 @@ without them is not finished.
 ## Risks
 
 - Going through `$F37D` may cost speed, or differ in a case not tried yet: Ctrl-C, retry and ignore, the disk-change
-  question, `BASIC` and back are open. The unpublished direct way stays a fallback, and would need a ruling first.
+  question, `BASIC` and back are open there (with the original files they are recorded now). The unpublished direct way stays a fallback, and would need a ruling first.
 - CHKDSK, FIXDISK and UNDEL repair disks: a mistake there loses data. They come last and need the hardest tests.
 - COMMAND2.COM is about three times COMMAND.COM (15.5 KB against 5 KB).
 - CI has no free DOS 2 kernel of ours to run on. Whether a Nextor ROM may be used there has to be checked against its
@@ -89,4 +91,5 @@ without them is not finished.
 ## To rule
 
 1. The repository layout above.
-2. When: before or after the first real-hardware test of DOS 1 (2027-03-20 at the earliest).
+2. Whether COMMAND2.COM's calls into MSXDOS2.SYS may be recorded, as was ruled for DOS 1. The recordings leave them out.
+3. When: before or after the first real-hardware test of DOS 1 (2027-03-20 at the earliest).

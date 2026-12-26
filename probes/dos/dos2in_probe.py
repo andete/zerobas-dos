@@ -23,7 +23,7 @@ FN = {0x6F: "DOSVER", 0x19: "CURDRV", 0x0C: "CPMVER", 0x18: "LOGIN", 0x57: "GETD
 
 def main():
     com = "--com" in sys.argv
-    keys = [a for a in sys.argv[1:] if not a.startswith("--")] or list(L.KERNELS)
+    keys = [a for a in sys.argv[1:] if not a.startswith("--")] or list(L.REFERENCES)
     binary, syms = L.assemble("dos2in.asm")
     if com:
         img = L.make_disk(files=[("D2IN", "COM", binary), ("AUTOEXEC", "BAT", b"D2IN one Two\r\n")],

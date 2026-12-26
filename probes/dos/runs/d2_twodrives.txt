@@ -1,0 +1,45 @@
+# two drives: FORMAT and DISKCOPY to drive B, XCOPY and COPY between the drives
+M:D20
+O:DISKCOPY.COM
+O:XCOPY.COM
+F:ONE.TXT="one\r\n"
+FB:BEE.TXT="on b\r\n"
+T:MODE 80
+T:DIR B:
+T:COPY ONE.TXT B:
+T:XCOPY B:*.* A:
+T:B:
+T:DIR
+T:COPY A:ONE.TXT TWO.TXT
+T:A:ONE
+T:ASSIGN A: B:
+T:DIR A:
+T:ASSIGN
+T:A:
+Q:DISKCOPY A: B:
+K: 
+S:
+P:
+B:blank
+Q:DIR B:
+K:A
+P:
+Q:FORMAT
+K:B
+K:1
+K: 
+W:40
+P:
+T:DIR B:
+Q:DISKCOPY A: B:
+K: 
+W:60
+U:(Y/N)?
+K:N
+P:
+T:DIR B:
+Q:DISKCOPY B: A:
+K:\x03
+P:
+B:main
+T:DIR B:

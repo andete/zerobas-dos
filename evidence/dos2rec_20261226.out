@@ -1,0 +1,96 @@
+Result: 2026-12-26, every recorded MSX-DOS 2 session (28 scripts, 82 runs: kernels 2.20, 2.30, 2.31, one script on a two-drive machine) gives the same screens, console output and disk when run again; control: with the 2.20 pair of files 0 of 9 agree. The files: MSXDOS2.SYS 2.30, COMMAND2.COM 2.31 (hashes on docs/interface/dos2.md)
+
+autoexec C20: AGREE
+autoexec ST: AGREE
+autoexec GT: AGREE
+basic C20: AGREE
+basic ST: AGREE
+basic GT: AGREE
+batch C20: AGREE
+batch ST: AGREE
+batch GT: AGREE
+chkdsk C20: AGREE
+chkdsk ST: AGREE
+chkdsk GT: AGREE
+concat C20: AGREE
+concat ST: AGREE
+concat GT: AGREE
+copy C20: AGREE
+copy ST: AGREE
+copy GT: AGREE
+ctrlc C20: AGREE
+ctrlc ST: AGREE
+ctrlc GT: AGREE
+datetime C20: AGREE
+datetime ST: AGREE
+datetime GT: AGREE
+dir C20: AGREE
+dir ST: AGREE
+dir GT: AGREE
+dirp C20: AGREE
+dirp ST: AGREE
+dirp GT: AGREE
+dirs C20: AGREE
+dirs ST: AGREE
+dirs GT: AGREE
+diskcopy C20: AGREE
+diskcopy ST: AGREE
+diskcopy GT: AGREE
+edit C20: AGREE
+edit ST: AGREE
+edit GT: AGREE
+env C20: AGREE
+env ST: AGREE
+env GT: AGREE
+errors C20: AGREE
+errors ST: AGREE
+errors GT: AGREE
+files C20: AGREE
+files ST: AGREE
+files GT: AGREE
+fixdisk C20: AGREE
+fixdisk ST: AGREE
+fixdisk GT: AGREE
+format C20: AGREE
+format ST: AGREE
+format GT: AGREE
+help C20: AGREE
+help ST: AGREE
+help GT: AGREE
+ramdisk C20: AGREE
+ramdisk ST: AGREE
+ramdisk GT: AGREE
+redir C20: AGREE
+redir ST: AGREE
+redir GT: AGREE
+shell C20: AGREE
+shell ST: AGREE
+shell GT: AGREE
+system C20: AGREE
+system ST: AGREE
+system GT: AGREE
+twodrives D20: AGREE
+type C20: AGREE
+type ST: AGREE
+type GT: AGREE
+undel C20: AGREE
+undel ST: AGREE
+undel GT: AGREE
+xcopy C20: AGREE
+xcopy ST: AGREE
+xcopy GT: AGREE
+xdir C20: AGREE
+xdir ST: AGREE
+xdir GT: AGREE
+-- 82 of 82 agree
+== control: the 2.20 pair
+system C20: DIFFERS: step 0 'T:MODE 80': the console stream
+system ST: DIFFERS: step 0 'T:MODE 80': the console stream
+system GT: DIFFERS: step 0 'T:MODE 80': the console stream
+edit C20: DIFFERS: step 0 'T:MODE 80': the console stream
+edit ST: DIFFERS: step 0 'T:MODE 80': the console stream
+edit GT: DIFFERS: step 0 'T:MODE 80': the console stream
+shell C20: DIFFERS: step 0 'T:MODE 80': the console stream
+shell ST: DIFFERS: step 0 'T:MODE 80': the console stream
+shell GT: DIFFERS: step 0 'T:MODE 80': the console stream
+-- 0 of 9 agree

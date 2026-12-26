@@ -1,0 +1,52 @@
+# disk errors: no disk, a write-protected one; the answers A, R, I
+F:ONE.TXT="one\r\n"
+F:HELLO.COM=1109010E09CD0500C948454c4c4f2052414e0d0a24
+T:MODE 80
+D:eject
+Q:DIR
+K:X
+K:A
+S:
+P:
+Q:DIR
+K:R
+S:
+D:main
+K:R
+S:
+P:
+D:eject
+Q:TYPE ONE.TXT
+K:I
+S:
+K:A
+S:
+D:main
+P:
+D:ro
+Q:COPY ONE.TXT TWO.TXT
+K:A
+S:
+P:
+Q:DEL ONE.TXT
+K:I
+S:
+K:A
+S:
+P:
+D:main
+T:DIR
+D:eject
+Q:HELLO
+K:A
+S:
+D:main
+P:
+T:HELLO
+D:blank
+Q:DIR
+K:A
+S:
+D:main
+P:
+T:DIR ONE.TXT

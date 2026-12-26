@@ -1,0 +1,25 @@
+# FORMAT (a blank disk), one side and two
+T:MODE 80
+Q:FORMAT
+K:A
+K:\x03
+P:
+Q:FORMAT
+K:A
+D:blank
+K:1
+K: 
+U:A>
+T:DIR
+T:MD SUB
+Q:FORMAT
+K:A
+K:2
+K: 
+W:60
+U:A>
+T:DIR
+T:MD SUB
+T:FORMAT X
+D:main
+T:DIR

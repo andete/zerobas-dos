@@ -93,6 +93,10 @@ have lasting value"):
   output got before a Ctrl-C) are counted and printed with every judgement ("accepted 2 x ..."), never silent.
   Microsoft against itself repeated exactly on all 23 scripts of 2026-12-15 and the four machines; every script
   recorded since is verified the same way when it is added (`recorded.sh verify`). `ZB_NOCALLS=1` turns both off.
+- **MSX-DOS 2 has a recorder of its own**, [session2_probe.py](../probes/dos/session2_probe.py): scripts `probes/dos/runs/d2_*.txt`,
+  answers `tests/recorded2/`, kernels 2.20, 2.30 and 2.31. `show`, `record` or `verify`, a script's name or `all` (82 runs in
+  about a minute, eight at a time). [dos2rec.sh](../probes/dos/runs/dos2rec.sh) verifies all and runs the control;
+  `make session2-test` checks its guard and the recordings without an emulator.
 - **What earns a place.** A script tests behaviour that stays true -- a command's effect, the error class and the keys
   it takes, an edge case -- and waits on markers (`P:`, `U:`, `E:`), never on time. A batch file ends at `E:`, not
   `P:`: COMMAND.COM prints `A>` before reading each batch line, so a prompt wait can return between two lines (cmd_batch

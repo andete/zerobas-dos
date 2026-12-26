@@ -1,0 +1,40 @@
+# batch files
+F:HELLO.COM=1109010E09CD0500C948454c4c4f2052414e0d0a24
+F:TAIL.COM=218000460405280D235EC5E50E02CD0500E1C110F3C9
+F:P.BAT="ECHO 0=%0 1=%1 2=%2 9=%9\r\nECHO 100%% %%1\r\n"
+F:PA.BAT="ECHO before\r\nPAUSE\r\nECHO between\r\nPAUSE Our comment\r\nECHO after\r\n"
+F:NEST.BAT="COMMAND2 P.BAT x y\r\nECHO back in nest\r\nHELLO\r\nP chained\r\nECHO not reached\r\n"
+F:ERRS.BAT="REM a comment\r\nNOSUCH\r\nTYPE NONE.TXT\r\nECHO went on\r\n"
+F:EXITB.BAT="ECHO one\r\nEXIT 5\r\nECHO two\r\n"
+F:NOEOL.BAT="ECHO no line end"
+F:EMPTY.BAT=""
+F:PROMPTS.BAT="SET ECHO ON\r\nECHO shown\r\nREM shown too\r\nSET ECHO OFF\r\nECHO quiet\r\n"
+T:MODE 80
+T:P
+T:P a b c d e f g h i j
+T:P.BAT "a b",c;d=e
+Q:PA
+K: 
+K: 
+P:
+Q:PA
+K:\x03
+K:N
+K: 
+P:
+Q:PA
+K:\x03
+K:Y
+P:
+T:NEST
+T:ERRS
+T:NOEOL
+T:EMPTY
+T:PROMPTS
+T:P >OUT.TXT
+T:TYPE OUT.TXT
+T:REM comment
+Q:PAUSE
+K: 
+P:
+T:EXITB

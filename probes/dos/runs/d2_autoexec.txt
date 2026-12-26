@@ -1,0 +1,15 @@
+# AUTOEXEC.BAT at the start, REBOOT.BAT after BASIC
+F:AUTOEXEC.BAT="ECHO autoexec %0 %1\r\nMODE 80\r\nREBOOT %1 x\r\n"
+F:REBOOT.BAT="ECHO reboot %0 %1 %2\r\n"
+P:
+T:SET
+Q:BASIC
+S:
+Q:CALL SYSTEM
+S:
+P:
+Q:BASIC
+S:
+Q:_SYSTEM("VER")
+S:
+P:

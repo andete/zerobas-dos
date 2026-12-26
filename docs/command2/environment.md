@@ -1,0 +1,46 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# Environment items: SET, PATH and the items
+
+## `SET` `[M [env](../../tests/recorded2/d2_env.json)]`
+
+`SET` lists all items, `SET NAME` shows one value, `SET NAME=value` or `SET NAME value` sets it, `SET NAME=` removes it. The case of the value
+is kept; the name's does not matter. An item that is not there shows an empty line. A name with characters that are not allowed in a
+filename is refused `[P]`; `SET A*B=1` printed nothing here, and whether the item was made was not looked at.
+
+At the start `[M [env](../../tests/recorded2/d2_env.json), [autoexec](../../tests/recorded2/d2_autoexec.json)]`:
+
+| item | value | what it does |
+| --- | --- | --- |
+| REDIR | `ON` | OFF: `>` is not special, and goes to the program as typed; `<` and <code>&#124;</code> too `[P]` |
+| UPPER | `OFF` | ON: a program finds its command line at `$0080` in capitals |
+| ECHO | `OFF` | ON: each line of a batch file is shown before it runs, after the prompt |
+| PROMPT | `OFF` | ON: the prompt shows the directory, `A:\SUB>` |
+| PATH | `;` | where commands are looked for |
+| TIME | `12` | 24: times as 24 hours |
+| DATE | `yy-mm-dd` or `mm-dd-yy` | by the machine; the order in DIR and DATE |
+| TEMP | `A:\` | where the files for pipes are made |
+| KHELP, HELP | `A:\KHELP`, `A:\HELP` | where HELP looks |
+| SHELL | `A:\COMMAND2.COM` | what is loaded again after a program |
+
+- **SHELL is missing from the list when no AUTOEXEC.BAT has run**, and there when one has: the manual lists it always.
+- Only `ON` turns an item on; anything else is off (`SET PROMPT=x`).
+- The manual does not list KHELP.
+
+## `PATH` `[M [env](../../tests/recorded2/d2_env.json)]`
+
+`PATH` shows the list, `;` alone or `; \BIN; A:\OTHER`; the `;` in front stands for the current directory. `PATH \BIN` sets a new list, `PATH
++A:\OTHER` adds, `PATH -A:\OTHER` takes away. A path that does not exist is taken without an error. `PATH ;` changed nothing: the list
+stayed `; \BIN`.
+
+## SHELL and loading again `[M [shell](../../tests/recorded2/d2_shell.json)]`
+
+After a program that has used the memory, COMMAND2.COM loads the rest of itself from the file SHELL names. With SHELL set to a copy in
+another directory and the first file renamed away, programs still end at a prompt.
+
+## Open
+
+PROGRAM, PARAMETERS and APPEND; a full environment; what happens when COMMAND2.COM is not found.

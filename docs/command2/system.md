@@ -1,0 +1,72 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# Disk and system: VOL, FORMAT, RAMDISK, ASSIGN, VERIFY, BUFFERS, VER, MODE, CLS, DATE, TIME, HELP
+
+## `VOL` `[M [system](../../tests/recorded2/d2_system.json), [ramdisk](../../tests/recorded2/d2_ramdisk.json)]`
+
+`VOL [d:]` shows ` Volume in drive A: has no name` or ` Volume in drive A: is MY DISK    ` (11 characters, blanks included).
+`VOL [d:]name` sets it, blanks allowed. The name is an entry with attribute 28h in the root.
+
+## `FORMAT` `[M [format](../../tests/recorded2/d2_format.json), [twodrives](../../tests/recorded2/d2_twodrives.json)]`
+
+`FORMAT` alone; a parameter is `*** Invalid parameter`. It asks `Drive name? (A,B) `, then the disk ROM's own question (sides), then
+`All data on drive A: will be destroyed` / `Press any key to continue `. There is no message at the end. Two sides: 1440 sectors,
+2 per cluster, two FATs of 3, 112 root entries, media byte F9h, 713K free. One side: 354K free.
+
+## `RAMDISK` `[M [ramdisk](../../tests/recorded2/d2_ramdisk.json)]`
+
+Drive H:, made of 16 KB segments. `RAMDISK` shows the size, `RAMDISK=32K`, or `*** RAM disk does not exist`. `RAMDISK 32` makes one of
+at most 32 KB (29K free when empty), and prints nothing. If one is there: `Destroy all data on RAM disk (Y/N)? `; one key is enough;
+`/D` takes away the question. `RAMDISK 0 /D` removes it.
+
+## `ASSIGN` `[M [system](../../tests/recorded2/d2_system.json), [twodrives](../../tests/recorded2/d2_twodrives.json)]`
+
+`ASSIGN A: B:` lets A: mean B: from then on; `ASSIGN` alone undoes all. A drive that is not there: `*** Invalid drive`.
+
+## `VERIFY`, `BUFFERS` `[M [system](../../tests/recorded2/d2_system.json)]`
+
+`VERIFY` shows `VERIFY=ON`; `VERIFY ON` / `OFF` sets it. `BUFFERS` shows `BUFFERS=5`, the start value; `BUFFERS 10` or `BUFFERS=10` sets it.
+`BUFFERS 0` is taken without an error and shows 5 afterwards; 300 is `*** Invalid parameter`.
+
+## `VER` `[M [system](../../tests/recorded2/d2_system.json)]`
+
+```
+MSX-DOS kernel version 2.31
+MSXDOS2.SYS version 2.30
+COMMAND2.COM version 2.31
+Copyright 1991 ASCII Corporation
+```
+
+The second line is MSXDOS2.SYS's own text ([dos2.md](../interface/dos2.md)).
+
+## `MODE`, `CLS` `[M [system](../../tests/recorded2/d2_system.json), [dir](../../tests/recorded2/d2_dir.json)]`
+
+`MODE number`; 25, 32, 40 and 80 are measured. 0 and 81: `*** Invalid parameter`. MODE needs a number. CLS sends one 0Ch.
+
+## `DATE` `[M [datetime](../../tests/recorded2/d2_datetime.json)]`
+
+`DATE` shows `Current date is Tue 2026-12-01` and asks `Enter new date (yy-mm-dd): `; Return alone keeps it. A date after the command
+is set without a question. The order and the text between the brackets are the DATE item's, letters as typed there
+(`SET DATE=DD/MM/YY`: `(DD/MM/YY)`), **but the date itself is shown with `-`** (`29-02-2000`).
+
+- The numbers may be parted by `-` or `.`, whatever the item says; the manual has more `[P]`. Left out numbers keep their value: ` - -19` changes the day only.
+- Two digits: 86 is 1986, 3 is 2003.
+- A wrong date, also after the command, is `*** Invalid date`, and **the question comes again** until it is answered. `DATE 85` is
+  wrong with the order year-month-day.
+
+## `TIME` `[M [datetime](../../tests/recorded2/d2_datetime.json)]`
+
+The same with `Enter new time: `. `16:45`, `11p`, `12:30a` and `1:2:3:4` are taken. A wrong one: `*** Invalid time`, and the question again.
+
+## `HELP` `[M [help](../../tests/recorded2/d2_help.json)]`
+
+`HELP` alone shows COMMAND2.COM's own list of the commands, three screens at 80 columns. `HELP ENV` shows the file ENV.HLP in the
+directory of the HELP item, with a pause at each full screen. No such file: `*** File for HELP not found`. With a file named HELP.HLP
+in place, `HELP` still shows its own list. The sessions use help files of our own.
+
+## Open
+
+FORMAT on a write-protected disk and on a drive that cannot; the largest RAM disk; DATE and TIME shown at other settings.

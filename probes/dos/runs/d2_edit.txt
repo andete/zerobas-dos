@@ -1,0 +1,47 @@
+# editing a line, and the history
+T:MODE 80
+K:ECHO abd
+K:\x08c\r
+P:
+K:ECHO xyz
+K:\x1d\x1dQ\r
+P:
+K:ECHO xyz
+K:\x1d\x1d\x12NEW\r
+P:
+K:ECHO xyz
+K:\x1d\x1d\x7f\r
+P:
+K:CHO home
+K:\x0b\x12E\r
+P:
+K:garbage
+K:\x1bECHO after esc\r
+P:
+K:garbage
+K:\x15ECHO after ctrl-u\r
+P:
+K:garbage
+K:\x18ECHO after ctrl-x\r
+P:
+K:\x1e
+K:\x1e
+K:\x1e
+K:\r
+P:
+K:\x1e
+K:\x1f
+K:\r
+P:
+K:\x1f
+K:\x1b
+K:ECHO a\x01b\r
+P:
+K:ECHO tab\x09x\r
+P:
+K:half\x03
+P:
+K:ECHO xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+K:yz123\r
+K:\r
+P:

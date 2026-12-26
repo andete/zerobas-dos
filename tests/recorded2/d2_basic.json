@@ -1,0 +1,1087 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "OURS.BAS",
+      "sha256": "11ee3b6edbce00fd45590badcecb2edbe9aa34719a7743353d9ba189732b5925",
+      "size": 35,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 331,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 40",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET FOO=kept",
+      "A>."
+     ],
+     "step": "T:SET FOO=kept",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  .",
+      "  color  auto   goto   list   run"
+     ],
+     "step": "Q:BASIC OURS.BAS",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  .",
+      "  color  auto   goto   list   run"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  .",
+      "  color  auto   goto   list   run"
+     ],
+     "step": "Q:FILES \"ONE.*\"",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "Q:CALL SYSTEM",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>SET FOO",
+      "  kept",
+      "  A>."
+     ],
+     "step": "T:SET FOO",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  .",
+      "  color  auto   goto   list   run"
+     ],
+     "step": "Q:BASIC NONE.BAS",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  .",
+      "  color  auto   goto   list   run"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  CALL SYSTEM(\"ECHO from basic\")",
+      "  from basic",
+      "  A>."
+     ],
+     "step": "Q:CALL SYSTEM(\"ECHO from basic\")",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  CALL SYSTEM(\"ECHO from basic\")",
+      "  from basic",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  CALL SYSTEM(\"ECHO from basic\")",
+      "  from basic",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  .",
+      "  color  auto   goto   list   run"
+     ],
+     "step": "Q:BASIC",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  .",
+      "  color  auto   goto   list   run"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "Q:_SYSTEM(\"NOSUCH\")",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 2.1",
+      "  Copyright 1986 by Microsoft",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 40{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET FOO=kept{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "BASIC OURS.BAS{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Disk BASIC version 2.01{0D}{0A}",
+    "",
+    "",
+    "A>{1B}x4",
+    "",
+    "",
+    "SET FOO{1B}K{1B}x4{0D}{0D}{0A}kept{0D}{0A}A>{1B}x4",
+    "BASIC NONE.BAS{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Disk BASIC version 2.01{0D}{0A}",
+    "",
+    "from basic{0D}{0A}A>{1B}x4",
+    "",
+    "",
+    "BASIC{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Disk BASIC version 2.01{0D}{0A}",
+    "",
+    "A>{1B}x4",
+    "",
+    "",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "OURS.BAS",
+      "sha256": "11ee3b6edbce00fd45590badcecb2edbe9aa34719a7743353d9ba189732b5925",
+      "size": 35,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 331,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 40",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET FOO=kept",
+      "A>."
+     ],
+     "step": "T:SET FOO=kept",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "Q:BASIC OURS.BAS",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "Q:FILES \"ONE.*\"",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "Q:CALL SYSTEM",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>SET FOO",
+      "  kept",
+      "  A>."
+     ],
+     "step": "T:SET FOO",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "Q:BASIC NONE.BAS",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  CALL SYSTEM(\"ECHO from basic\"",
+      "  )",
+      "  from basic",
+      "  A>."
+     ],
+     "step": "Q:CALL SYSTEM(\"ECHO from basic\")",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  CALL SYSTEM(\"ECHO from basic\"",
+      "  )",
+      "  from basic",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  CALL SYSTEM(\"ECHO from basic\"",
+      "  )",
+      "  from basic",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "Q:BASIC",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "Q:_SYSTEM(\"NOSUCH\")",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.1",
+      "  Copyright 1990 by Microsoft",
+      "  25271 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 40{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET FOO=kept{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "BASIC OURS.BAS{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Disk BASIC version 2.01{0D}{0A}",
+    "",
+    "",
+    "A>{1B}x4",
+    "",
+    "",
+    "SET FOO{1B}K{1B}x4{0D}{0D}{0A}kept{0D}{0A}A>{1B}x4",
+    "BASIC NONE.BAS{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Disk BASIC version 2.01{0D}{0A}",
+    "",
+    "from basic{0D}{0A}A>{1B}x4",
+    "",
+    "",
+    "BASIC{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Disk BASIC version 2.01{0D}{0A}",
+    "",
+    "A>{1B}x4",
+    "",
+    "",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "OURS.BAS",
+      "sha256": "11ee3b6edbce00fd45590badcecb2edbe9aa34719a7743353d9ba189732b5925",
+      "size": 35,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 331,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 40",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET FOO=kept",
+      "A>."
+     ],
+     "step": "T:SET FOO=kept",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "Q:BASIC OURS.BAS",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "Q:FILES \"ONE.*\"",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "Q:CALL SYSTEM",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  OURS RAN",
+      "   42",
+      "  Ok",
+      "  FILES \"ONE.*\"",
+      "  A:\\",
+      "  ONE     .TXT",
+      "  Ok",
+      "  CALL SYSTEM",
+      "  A>SET FOO",
+      "  kept",
+      "  A>."
+     ],
+     "step": "T:SET FOO",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "Q:BASIC NONE.BAS",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  CALL SYSTEM(\"ECHO from basic\"",
+      "  )",
+      "  from basic",
+      "  A>."
+     ],
+     "step": "Q:CALL SYSTEM(\"ECHO from basic\")",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  CALL SYSTEM(\"ECHO from basic\"",
+      "  )",
+      "  from basic",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  File not found",
+      "  Ok",
+      "  CALL SYSTEM(\"ECHO from basic\"",
+      "  )",
+      "  from basic",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "Q:BASIC",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  .",
+      "  color auto  goto  list  run"
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "Q:_SYSTEM(\"NOSUCH\")",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "S:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX BASIC version 4.0",
+      "  Copyright 1990 by Microsoft",
+      "  25276 Bytes free",
+      "  Disk BASIC version 2.01",
+      "  Ok",
+      "  _SYSTEM(\"NOSUCH\")",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 40{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET FOO=kept{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "BASIC OURS.BAS{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Disk BASIC version 2.01{0D}{0A}",
+    "",
+    "",
+    "A>{1B}x4",
+    "",
+    "",
+    "SET FOO{1B}K{1B}x4{0D}{0D}{0A}kept{0D}{0A}A>{1B}x4",
+    "BASIC NONE.BAS{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Disk BASIC version 2.01{0D}{0A}",
+    "",
+    "from basic{0D}{0A}A>{1B}x4",
+    "",
+    "",
+    "BASIC{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Disk BASIC version 2.01{0D}{0A}",
+    "",
+    "A>{1B}x4",
+    "",
+    "",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:OURS.BAS=\"10 PRINT \\\"OURS RAN\\\"\\r\\n20 PRINT 6*7\\r\\n\"",
+  "F:ONE.TXT=\"one\\r\\n\"",
+  "T:MODE 40",
+  "T:SET FOO=kept",
+  "Q:BASIC OURS.BAS",
+  "S:",
+  "Q:FILES \"ONE.*\"",
+  "Q:CALL SYSTEM",
+  "S:",
+  "P:",
+  "T:SET FOO",
+  "Q:BASIC NONE.BAS",
+  "S:",
+  "Q:CALL SYSTEM(\"ECHO from basic\")",
+  "S:",
+  "P:",
+  "Q:BASIC",
+  "S:",
+  "Q:_SYSTEM(\"NOSUCH\")",
+  "S:",
+  "P:"
+ ]
+}

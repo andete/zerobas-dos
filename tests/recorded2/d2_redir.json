@@ -1,0 +1,2952 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 1,
+      "date": 0,
+      "path": "RO.TXT",
+      "sha256": "0d3ac02672ea7f318bb49d84a4533874c67f1b8a50d44bd347084045deecaf73",
+      "size": 11,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "FILT.COM",
+      "sha256": "044330db430be370d4a2c8dd329994bcf70ba64f5f676e3a64de36cff8b48f2d",
+      "size": 31,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "HELLO.COM",
+      "sha256": "a526239ca0c9423fc6e3b29cb0d622f047463c5235fe3063a05d555a2aa64174",
+      "size": 21,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ANS.TXT",
+      "sha256": "e6846e7167674754cb66bb35d378a2b211eb343174445089c9a1fff785c98645",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 3154,
+      "path": "R.TXT",
+      "sha256": "569ff616b5784767c12a7ca92af847a73ce77a885b5be2cce9b09c03b817ef12",
+      "size": 8,
+      "time": 20523
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "NEW.TXT",
+      "sha256": "8e0b4864d9e72830c5d44af591db38f396e5c12c3a4c1dc1389cdec059eb5a79",
+      "size": 6,
+      "time": 20498
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "H.TXT",
+      "sha256": "c49ab2ec3d93bfdab09a3a074c023a5f4100ce1f3e941083aa7e40f6e887d83f",
+      "size": 11,
+      "time": 20512
+     },
+     {
+      "attr": 32,
+      "date": 3154,
+      "path": "E.TXT",
+      "sha256": "32d350c262e685413e8d93388947c75d4b4fd14068fe298761842d2f192f1211",
+      "size": 22,
+      "time": 20539
+     },
+     {
+      "attr": 16,
+      "date": 3154,
+      "path": "TMP",
+      "size": 0,
+      "time": 20546
+     }
+    ],
+    "free": 323,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO first >R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO second >>R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO third>R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO new >>NEW.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>."
+     ],
+     "step": "T:TYPE NEW.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:FILT <ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>."
+     ],
+     "step": "T:FILT <ONE.TXT >R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>."
+     ],
+     "step": "T:FILT <NONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>."
+     ],
+     "step": "T:ECHO x >RO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>."
+     ],
+     "step": "T:ECHO x >NOWHERE\\X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>."
+     ],
+     "step": "T:ECHO x >",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>."
+     ],
+     "step": "T:HELLO >H.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>."
+     ],
+     "step": "T:TYPE H.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>."
+     ],
+     "step": "T:SET DATE=YY-MM-DD",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>."
+     ],
+     "step": "T:DATE <ANS.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>."
+     ],
+     "step": "T:ECHO piped | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO piped | FILT | FILT >R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>."
+     ],
+     "step": "T:DIR ONE.TXT | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>."
+     ],
+     "step": "T:HELLO | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:ECHO x | NOSUCH",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:NOSUCH | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>."
+     ],
+     "step": "T:TYPE NONE.TXT >E.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE E.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>."
+     ],
+     "step": "T:ECHO x >NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>."
+     ],
+     "step": "T:FILT <NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>."
+     ],
+     "step": "T:MD TMP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>."
+     ],
+     "step": "T:SET TEMP=A:\\TMP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>."
+     ],
+     "step": "T:ECHO y | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>."
+     ],
+     "step": "T:SET TEMP=A:\\NONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>."
+     ],
+     "step": "T:ECHO z | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>."
+     ],
+     "step": "T:SET REDIR=OFF",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>ECHO a >B",
+      "a >B",
+      "A>."
+     ],
+     "step": "T:ECHO a >B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>ECHO a >B",
+      "a >B",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "ONE      TXT         5",
+      "RO       TXT r      11",
+      "FILT     COM        31",
+      "HELLO    COM        21",
+      "ANS      TXT         9",
+      "R        TXT         8 86-02-18 10:01a",
+      "NEW      TXT         6 26-12-01 10:00a",
+      "H        TXT        11 26-12-01 10:01a",
+      "E        TXT        22 86-02-18 10:01a",
+      "TMP             <dir>  86-02-18 10:02a",
+      " 20K in 12 files        323K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>ECHO a >B",
+      "a >B",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "ONE      TXT         5",
+      "RO       TXT r      11",
+      "FILT     COM        31",
+      "HELLO    COM        21",
+      "ANS      TXT         9",
+      "R        TXT         8 86-02-18 10:01a",
+      "NEW      TXT         6 26-12-01 10:00a",
+      "H        TXT        11 26-12-01 10:01a",
+      "E        TXT        22 86-02-18 10:01a",
+      "TMP             <dir>  86-02-18 10:02a",
+      " 20K in 12 files        323K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO first >R.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}first {0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO second >>R.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}first {0D}{0A}second {0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO third>R.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}third{0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO new >>NEW.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE NEW.TXT{1B}K{1B}x4{0D}{0D}{0A}new {0D}{0A}{0D}{0A}A>{1B}x4",
+    "FILT <ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "FILT <ONE.TXT >R.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "FILT <NONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: File not found{0D}{0A}A>{1B}x4",
+    "ECHO x >RO.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: Read only file{0D}{0A}A>{1B}x4",
+    "ECHO x >NOWHERE\\X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: Directory not found{0D}{0A}A>{1B}x4",
+    "ECHO x >{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: Invalid filename{0D}{0A}A>{1B}x4",
+    "HELLO >H.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE H.TXT{1B}K{1B}x4{0D}{0D}{0A}HELLO RAN{0D}{0A}{0D}{0A}A>{1B}x4",
+    "SET DATE=YY-MM-DD{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE <ANS.TXT{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date (YY-MM-DD): 86-2-18{0D}{0D}{0A}A>{1B}x4",
+    "ECHO piped | FILT{1B}K{1B}x4{0D}{0D}{0A}piped {0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO piped | FILT | FILT >R.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}piped {0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR ONE.TXT | FILT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}ONE      TXT         5{0D}{0A} 5 bytes in 1 file   324K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "HELLO | FILT{1B}K{1B}x4{0D}{0D}{0A}HELLO RAN{0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO x | NOSUCH{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}A>{1B}x4",
+    "NOSUCH | FILT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE NONE.TXT >E.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE E.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO x >NUL{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "FILT <NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "MD TMP{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET TEMP=A:\\TMP{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO y | FILT{1B}K{1B}x4{0D}{0D}{0A}y {0D}{0A}{0D}{0A}A>{1B}x4",
+    "SET TEMP=A:\\NONE{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO z | FILT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Piping error: Directory not found{0D}{0A}A>{1B}x4",
+    "SET REDIR=OFF{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO a >B{1B}K{1B}x4{0D}{0D}{0A}a >B{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}ONE      TXT         5{0D}{0A}RO       TXT r      11{0D}{0A}FILT     COM        31{0D}{0A}HELLO    COM        21{0D}{0A}ANS      TXT         9{0D}{0A}R        TXT         8 86-02-18 10:01a{0D}{0A}NEW      TXT         6 26-12-01 10:00a{0D}{0A}H        TXT        11 26-12-01 10:01a{0D}{0A}E        TXT        22 86-02-18 10:01a{0D}{0A}TMP             <dir>  86-02-18 10:02a{0D}{0A} 20K in 12 files        323K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 1,
+      "date": 0,
+      "path": "RO.TXT",
+      "sha256": "0d3ac02672ea7f318bb49d84a4533874c67f1b8a50d44bd347084045deecaf73",
+      "size": 11,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "FILT.COM",
+      "sha256": "044330db430be370d4a2c8dd329994bcf70ba64f5f676e3a64de36cff8b48f2d",
+      "size": 31,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "HELLO.COM",
+      "sha256": "a526239ca0c9423fc6e3b29cb0d622f047463c5235fe3063a05d555a2aa64174",
+      "size": 21,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ANS.TXT",
+      "sha256": "e6846e7167674754cb66bb35d378a2b211eb343174445089c9a1fff785c98645",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 3154,
+      "path": "R.TXT",
+      "sha256": "569ff616b5784767c12a7ca92af847a73ce77a885b5be2cce9b09c03b817ef12",
+      "size": 8,
+      "time": 20521
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "NEW.TXT",
+      "sha256": "8e0b4864d9e72830c5d44af591db38f396e5c12c3a4c1dc1389cdec059eb5a79",
+      "size": 6,
+      "time": 20497
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "H.TXT",
+      "sha256": "c49ab2ec3d93bfdab09a3a074c023a5f4100ce1f3e941083aa7e40f6e887d83f",
+      "size": 11,
+      "time": 20507
+     },
+     {
+      "attr": 32,
+      "date": 3154,
+      "path": "E.TXT",
+      "sha256": "32d350c262e685413e8d93388947c75d4b4fd14068fe298761842d2f192f1211",
+      "size": 22,
+      "time": 20538
+     },
+     {
+      "attr": 16,
+      "date": 3154,
+      "path": "TMP",
+      "size": 0,
+      "time": 20544
+     }
+    ],
+    "free": 323,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO first >R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO second >>R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO third>R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO new >>NEW.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>."
+     ],
+     "step": "T:TYPE NEW.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:FILT <ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>."
+     ],
+     "step": "T:FILT <ONE.TXT >R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>."
+     ],
+     "step": "T:FILT <NONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>."
+     ],
+     "step": "T:ECHO x >RO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>."
+     ],
+     "step": "T:ECHO x >NOWHERE\\X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>."
+     ],
+     "step": "T:ECHO x >",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>."
+     ],
+     "step": "T:HELLO >H.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>."
+     ],
+     "step": "T:TYPE H.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>."
+     ],
+     "step": "T:SET DATE=YY-MM-DD",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>."
+     ],
+     "step": "T:DATE <ANS.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>."
+     ],
+     "step": "T:ECHO piped | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO piped | FILT | FILT >R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>."
+     ],
+     "step": "T:DIR ONE.TXT | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>."
+     ],
+     "step": "T:HELLO | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:ECHO x | NOSUCH",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:NOSUCH | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>."
+     ],
+     "step": "T:TYPE NONE.TXT >E.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE E.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>."
+     ],
+     "step": "T:ECHO x >NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>."
+     ],
+     "step": "T:FILT <NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>."
+     ],
+     "step": "T:MD TMP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>."
+     ],
+     "step": "T:SET TEMP=A:\\TMP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>."
+     ],
+     "step": "T:ECHO y | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>."
+     ],
+     "step": "T:SET TEMP=A:\\NONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>."
+     ],
+     "step": "T:ECHO z | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>."
+     ],
+     "step": "T:SET REDIR=OFF",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>ECHO a >B",
+      "a >B",
+      "A>."
+     ],
+     "step": "T:ECHO a >B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>ECHO a >B",
+      "a >B",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "ONE      TXT         5",
+      "RO       TXT r      11",
+      "FILT     COM        31",
+      "HELLO    COM        21",
+      "ANS      TXT         9",
+      "R        TXT         8 86-02-18 10:01a",
+      "NEW      TXT         6 26-12-01 10:00a",
+      "H        TXT        11 26-12-01 10:00a",
+      "E        TXT        22 86-02-18 10:01a",
+      "TMP             <dir>  86-02-18 10:02a",
+      " 20K in 12 files        323K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>ECHO a >B",
+      "a >B",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "ONE      TXT         5",
+      "RO       TXT r      11",
+      "FILT     COM        31",
+      "HELLO    COM        21",
+      "ANS      TXT         9",
+      "R        TXT         8 86-02-18 10:01a",
+      "NEW      TXT         6 26-12-01 10:00a",
+      "H        TXT        11 26-12-01 10:00a",
+      "E        TXT        22 86-02-18 10:01a",
+      "TMP             <dir>  86-02-18 10:02a",
+      " 20K in 12 files        323K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO first >R.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}first {0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO second >>R.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}first {0D}{0A}second {0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO third>R.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}third{0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO new >>NEW.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE NEW.TXT{1B}K{1B}x4{0D}{0D}{0A}new {0D}{0A}{0D}{0A}A>{1B}x4",
+    "FILT <ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "FILT <ONE.TXT >R.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "FILT <NONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: File not found{0D}{0A}A>{1B}x4",
+    "ECHO x >RO.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: Read only file{0D}{0A}A>{1B}x4",
+    "ECHO x >NOWHERE\\X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: Directory not found{0D}{0A}A>{1B}x4",
+    "ECHO x >{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: Invalid filename{0D}{0A}A>{1B}x4",
+    "HELLO >H.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE H.TXT{1B}K{1B}x4{0D}{0D}{0A}HELLO RAN{0D}{0A}{0D}{0A}A>{1B}x4",
+    "SET DATE=YY-MM-DD{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE <ANS.TXT{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date (YY-MM-DD): 86-2-18{0D}{0D}{0A}A>{1B}x4",
+    "ECHO piped | FILT{1B}K{1B}x4{0D}{0D}{0A}piped {0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO piped | FILT | FILT >R.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}piped {0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR ONE.TXT | FILT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}ONE      TXT         5{0D}{0A} 5 bytes in 1 file   324K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "HELLO | FILT{1B}K{1B}x4{0D}{0D}{0A}HELLO RAN{0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO x | NOSUCH{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}A>{1B}x4",
+    "NOSUCH | FILT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE NONE.TXT >E.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE E.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO x >NUL{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "FILT <NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "MD TMP{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET TEMP=A:\\TMP{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO y | FILT{1B}K{1B}x4{0D}{0D}{0A}y {0D}{0A}{0D}{0A}A>{1B}x4",
+    "SET TEMP=A:\\NONE{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO z | FILT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Piping error: Directory not found{0D}{0A}A>{1B}x4",
+    "SET REDIR=OFF{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO a >B{1B}K{1B}x4{0D}{0D}{0A}a >B{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}ONE      TXT         5{0D}{0A}RO       TXT r      11{0D}{0A}FILT     COM        31{0D}{0A}HELLO    COM        21{0D}{0A}ANS      TXT         9{0D}{0A}R        TXT         8 86-02-18 10:01a{0D}{0A}NEW      TXT         6 26-12-01 10:00a{0D}{0A}H        TXT        11 26-12-01 10:00a{0D}{0A}E        TXT        22 86-02-18 10:01a{0D}{0A}TMP             <dir>  86-02-18 10:02a{0D}{0A} 20K in 12 files        323K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 1,
+      "date": 0,
+      "path": "RO.TXT",
+      "sha256": "0d3ac02672ea7f318bb49d84a4533874c67f1b8a50d44bd347084045deecaf73",
+      "size": 11,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "FILT.COM",
+      "sha256": "044330db430be370d4a2c8dd329994bcf70ba64f5f676e3a64de36cff8b48f2d",
+      "size": 31,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "HELLO.COM",
+      "sha256": "a526239ca0c9423fc6e3b29cb0d622f047463c5235fe3063a05d555a2aa64174",
+      "size": 21,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ANS.TXT",
+      "sha256": "e6846e7167674754cb66bb35d378a2b211eb343174445089c9a1fff785c98645",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 3154,
+      "path": "R.TXT",
+      "sha256": "569ff616b5784767c12a7ca92af847a73ce77a885b5be2cce9b09c03b817ef12",
+      "size": 8,
+      "time": 20521
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "NEW.TXT",
+      "sha256": "8e0b4864d9e72830c5d44af591db38f396e5c12c3a4c1dc1389cdec059eb5a79",
+      "size": 6,
+      "time": 20497
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "H.TXT",
+      "sha256": "c49ab2ec3d93bfdab09a3a074c023a5f4100ce1f3e941083aa7e40f6e887d83f",
+      "size": 11,
+      "time": 20507
+     },
+     {
+      "attr": 32,
+      "date": 3154,
+      "path": "E.TXT",
+      "sha256": "32d350c262e685413e8d93388947c75d4b4fd14068fe298761842d2f192f1211",
+      "size": 22,
+      "time": 20538
+     },
+     {
+      "attr": 16,
+      "date": 3154,
+      "path": "TMP",
+      "size": 0,
+      "time": 20544
+     }
+    ],
+    "free": 323,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO first >R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO second >>R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO third>R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO new >>NEW.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>."
+     ],
+     "step": "T:TYPE NEW.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:FILT <ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO first >R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>."
+     ],
+     "step": "T:FILT <ONE.TXT >R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "first",
+      "A>ECHO second >>R.TXT",
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE R.TXT",
+      "first",
+      "second",
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>."
+     ],
+     "step": "T:FILT <NONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO third>R.TXT",
+      "A>TYPE R.TXT",
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>."
+     ],
+     "step": "T:ECHO x >RO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "third",
+      "A>ECHO new >>NEW.TXT",
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>."
+     ],
+     "step": "T:ECHO x >NOWHERE\\X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE NEW.TXT",
+      "new",
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>."
+     ],
+     "step": "T:ECHO x >",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>FILT <ONE.TXT",
+      "one",
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>."
+     ],
+     "step": "T:HELLO >H.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>."
+     ],
+     "step": "T:TYPE H.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>FILT <ONE.TXT >R.TXT",
+      "A>TYPE R.TXT",
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>."
+     ],
+     "step": "T:SET DATE=YY-MM-DD",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "one",
+      "A>FILT <NONE.TXT",
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>."
+     ],
+     "step": "T:DATE <ANS.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Redirection error: File not found",
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>."
+     ],
+     "step": "T:ECHO piped | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x >RO.TXT",
+      "*** Redirection error: Read only file",
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>."
+     ],
+     "step": "T:ECHO piped | FILT | FILT >R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x >NOWHERE\\X",
+      "*** Redirection error: Directory not found",
+      "A>ECHO x >",
+      "*** Redirection error: Invalid filename",
+      "A>HELLO >H.TXT",
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>."
+     ],
+     "step": "T:TYPE R.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>TYPE H.TXT",
+      "HELLO RAN",
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>."
+     ],
+     "step": "T:DIR ONE.TXT | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=YY-MM-DD",
+      "A>DATE <ANS.TXT",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>."
+     ],
+     "step": "T:HELLO | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Current date is Tue 2026-12-01",
+      "Enter new date (YY-MM-DD): 86-2-18",
+      "A>ECHO piped | FILT",
+      "piped",
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:ECHO x | NOSUCH",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:NOSUCH | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO piped | FILT | FILT >R.TXT",
+      "A>TYPE R.TXT",
+      "piped",
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>."
+     ],
+     "step": "T:TYPE NONE.TXT >E.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:TYPE E.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR ONE.TXT | FILT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>."
+     ],
+     "step": "T:ECHO x >NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>."
+     ],
+     "step": "T:FILT <NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>."
+     ],
+     "step": "T:MD TMP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      TXT         5",
+      " 5 bytes in 1 file   324K free",
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>."
+     ],
+     "step": "T:SET TEMP=A:\\TMP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>HELLO | FILT",
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>."
+     ],
+     "step": "T:ECHO y | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "HELLO RAN",
+      "A>ECHO x | NOSUCH",
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>."
+     ],
+     "step": "T:SET TEMP=A:\\NONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>."
+     ],
+     "step": "T:ECHO z | FILT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Unrecognized command",
+      "A>NOSUCH | FILT",
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>."
+     ],
+     "step": "T:SET REDIR=OFF",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Unrecognized command",
+      "A>TYPE NONE.TXT >E.TXT",
+      "A>TYPE E.TXT",
+      "*** File not found",
+      "A>ECHO x >NUL",
+      "A>FILT <NUL",
+      "A>MD TMP",
+      "A>SET TEMP=A:\\TMP",
+      "A>ECHO y | FILT",
+      "y",
+      "A>SET TEMP=A:\\NONE",
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>ECHO a >B",
+      "a >B",
+      "A>."
+     ],
+     "step": "T:ECHO a >B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>ECHO a >B",
+      "a >B",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "ONE      TXT         5",
+      "RO       TXT r      11",
+      "FILT     COM        31",
+      "HELLO    COM        21",
+      "ANS      TXT         9",
+      "R        TXT         8 86-02-18 10:01a",
+      "NEW      TXT         6 26-12-01 10:00a",
+      "H        TXT        11 26-12-01 10:00a",
+      "E        TXT        22 86-02-18 10:01a",
+      "TMP             <dir>  86-02-18 10:02a",
+      " 20K in 12 files        323K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO z | FILT",
+      "*** Piping error: Directory not found",
+      "A>SET REDIR=OFF",
+      "A>ECHO a >B",
+      "a >B",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "ONE      TXT         5",
+      "RO       TXT r      11",
+      "FILT     COM        31",
+      "HELLO    COM        21",
+      "ANS      TXT         9",
+      "R        TXT         8 86-02-18 10:01a",
+      "NEW      TXT         6 26-12-01 10:00a",
+      "H        TXT        11 26-12-01 10:00a",
+      "E        TXT        22 86-02-18 10:01a",
+      "TMP             <dir>  86-02-18 10:02a",
+      " 20K in 12 files        323K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO first >R.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}first {0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO second >>R.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}first {0D}{0A}second {0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO third>R.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}third{0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO new >>NEW.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE NEW.TXT{1B}K{1B}x4{0D}{0D}{0A}new {0D}{0A}{0D}{0A}A>{1B}x4",
+    "FILT <ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "FILT <ONE.TXT >R.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}{0D}{0A}A>{1B}x4",
+    "FILT <NONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: File not found{0D}{0A}A>{1B}x4",
+    "ECHO x >RO.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: Read only file{0D}{0A}A>{1B}x4",
+    "ECHO x >NOWHERE\\X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: Directory not found{0D}{0A}A>{1B}x4",
+    "ECHO x >{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Redirection error: Invalid filename{0D}{0A}A>{1B}x4",
+    "HELLO >H.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE H.TXT{1B}K{1B}x4{0D}{0D}{0A}HELLO RAN{0D}{0A}{0D}{0A}A>{1B}x4",
+    "SET DATE=YY-MM-DD{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE <ANS.TXT{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date (YY-MM-DD): 86-2-18{0D}{0D}{0A}A>{1B}x4",
+    "ECHO piped | FILT{1B}K{1B}x4{0D}{0D}{0A}piped {0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO piped | FILT | FILT >R.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE R.TXT{1B}K{1B}x4{0D}{0D}{0A}piped {0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR ONE.TXT | FILT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}ONE      TXT         5{0D}{0A} 5 bytes in 1 file   324K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "HELLO | FILT{1B}K{1B}x4{0D}{0D}{0A}HELLO RAN{0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO x | NOSUCH{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}A>{1B}x4",
+    "NOSUCH | FILT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}{0D}{0A}A>{1B}x4",
+    "TYPE NONE.TXT >E.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "TYPE E.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "ECHO x >NUL{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "FILT <NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "MD TMP{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET TEMP=A:\\TMP{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO y | FILT{1B}K{1B}x4{0D}{0D}{0A}y {0D}{0A}{0D}{0A}A>{1B}x4",
+    "SET TEMP=A:\\NONE{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO z | FILT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Piping error: Directory not found{0D}{0A}A>{1B}x4",
+    "SET REDIR=OFF{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO a >B{1B}K{1B}x4{0D}{0D}{0A}a >B{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}ONE      TXT         5{0D}{0A}RO       TXT r      11{0D}{0A}FILT     COM        31{0D}{0A}HELLO    COM        21{0D}{0A}ANS      TXT         9{0D}{0A}R        TXT         8 86-02-18 10:01a{0D}{0A}NEW      TXT         6 26-12-01 10:00a{0D}{0A}H        TXT        11 26-12-01 10:00a{0D}{0A}E        TXT        22 86-02-18 10:01a{0D}{0A}TMP             <dir>  86-02-18 10:02a{0D}{0A} 20K in 12 files        323K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:ONE.TXT=\"one\\r\\n\"",
+  "F:RO.TXT@01=\"read only\\r\\n\"",
+  "F:FILT.COM=11008021010006000E48CD0500B7C011008021010006010E49CD0500C30001",
+  "F:HELLO.COM=1109010E09CD0500C948454c4c4f2052414e0d0a24",
+  "F:ANS.TXT=\"86-2-18\\r\\n\"",
+  "T:MODE 80",
+  "T:ECHO first >R.TXT",
+  "T:TYPE R.TXT",
+  "T:ECHO second >>R.TXT",
+  "T:TYPE R.TXT",
+  "T:ECHO third>R.TXT",
+  "T:TYPE R.TXT",
+  "T:ECHO new >>NEW.TXT",
+  "T:TYPE NEW.TXT",
+  "T:FILT <ONE.TXT",
+  "T:FILT <ONE.TXT >R.TXT",
+  "T:TYPE R.TXT",
+  "T:FILT <NONE.TXT",
+  "T:ECHO x >RO.TXT",
+  "T:ECHO x >NOWHERE\\X",
+  "T:ECHO x >",
+  "T:HELLO >H.TXT",
+  "T:TYPE H.TXT",
+  "T:SET DATE=YY-MM-DD",
+  "T:DATE <ANS.TXT",
+  "T:ECHO piped | FILT",
+  "T:ECHO piped | FILT | FILT >R.TXT",
+  "T:TYPE R.TXT",
+  "T:DIR ONE.TXT | FILT",
+  "T:HELLO | FILT",
+  "T:ECHO x | NOSUCH",
+  "T:NOSUCH | FILT",
+  "T:TYPE NONE.TXT >E.TXT",
+  "T:TYPE E.TXT",
+  "T:ECHO x >NUL",
+  "T:FILT <NUL",
+  "T:MD TMP",
+  "T:SET TEMP=A:\\TMP",
+  "T:ECHO y | FILT",
+  "T:SET TEMP=A:\\NONE",
+  "T:ECHO z | FILT",
+  "T:SET REDIR=OFF",
+  "T:ECHO a >B",
+  "T:DIR"
+ ]
+}

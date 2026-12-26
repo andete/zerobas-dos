@@ -1,0 +1,12 @@
+# FIXDISK (the separate program)
+O:FIXDISK.COM
+T:MODE 80
+Q:FIXDISK
+K: 
+P:
+Q:FIXDISK /S
+K: 
+P:
+T:FIXDISK Z:
+T:FIXDISK /X
+T:DIR

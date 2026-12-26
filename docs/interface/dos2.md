@@ -75,4 +75,5 @@ segments 3, 2, 1, 0. The low bytes 06h and 03h are published.
   text, ended by a zero byte. COMMAND2.COM's VER prints it; without the word that line is garbage `[M pub]`.
 - "Not ready reading drive A:" and "Abort or Retry (A/R)?" do not appear with the stand-in, which leaves that answer out;
   "*** Disk operation aborted" does, so it is COMMAND2.COM's `[M pub]`.
-- Reloading COMMAND2.COM after a program, and the SHELL item's part in it, are not measured `[A]`.
+- After a program that used the memory, COMMAND2.COM is loaded again from the file the SHELL item names
+  ([environment.md](../command2/environment.md)); who does the loading is not measured `[A]`.

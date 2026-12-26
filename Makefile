@@ -9,7 +9,7 @@ PASMO ?= pasmo
 
 .DELETE_ON_ERROR:
 
-.PHONY: all dos release check audit-citations evidence-check machines-check temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test capture-live transplant-selftest
+.PHONY: all dos release check audit-citations evidence-check machines-check temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test capture-live transplant-selftest
 
 all: check dos
 
@@ -57,7 +57,7 @@ build/COMMAND.COM: src/command/command.asm src/inc/reloc.inc tools/reloc.py buil
 release: dos
 	$(PYTHON) -u tools/make_release.py
 
-check: temp-root-check todo-check doc-links msg-catalogue comparator-test capture-check capture-test audit-citations evidence-check machines-check
+check: temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test audit-citations evidence-check machines-check
 
 audit-citations:
 	$(PYTHON) -u tools/audit_citations.py
@@ -84,6 +84,11 @@ msg-catalogue:
 # and effects must differ
 comparator-test:
 	$(PYTHON) -u tools/test_comparator.py
+
+# the MSX-DOS 2 session recorder (probes/dos/session2_probe.py), offline: its clean-room guard, its comparison, and
+# every recording belongs to its script
+session2-test:
+	$(PYTHON) -u tools/test_session2.py
 
 # every relative link in the docs points at a file that exists
 doc-links:

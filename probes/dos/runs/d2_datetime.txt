@@ -1,0 +1,54 @@
+# DATE and TIME
+# (no month 03-09 typed after month 10-12: openMSX 21 normalises the clock chip between the two digits, RP5C01.cc)
+T:MODE 80
+Q:DATE
+K:\r
+P:
+T:SET DATE=YY-MM-DD
+T:DATE 86-2-18
+Q:DATE
+K: - -19\r
+P:
+Q:DATE
+K:99-99-99\r
+K:\r
+P:
+T:DATE 2000-2-29
+Q:DATE 2001-2-29
+K:\r
+P:
+Q:DATE X
+K:\r
+P:
+Q:DATE 85
+K:\r
+P:
+T:SET DATE=DD/MM/YY
+Q:DATE
+K:3.4.87\r
+P:
+Q:DATE
+K:\r
+P:
+T:SET DATE=MM-DD-YY
+Q:DATE
+K:\r
+P:
+T:DATE 1-2-3
+Q:DATE
+K:\r
+P:
+T:TIME 16:45
+Q:TIME 25:00
+K:\r
+P:
+Q:TIME X
+K:\r
+P:
+T:TIME 1:2:3:4
+T:TIME 11p
+T:TIME 12:30a
+T:SET TIME=24
+T:TIME 3:15p
+T:SET DATE=YY-MM-DD
+T:DATE 2026-12-01

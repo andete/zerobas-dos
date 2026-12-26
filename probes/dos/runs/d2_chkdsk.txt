@@ -1,0 +1,13 @@
+# CHKDSK (the separate program): a good disk
+O:CHKDSK.COM
+F:ONE.TXT="one\r\n"
+T:MODE 80
+T:CHKDSK
+T:CHKDSK A:
+T:CHKDSK /F
+T:CHKDSK Z:
+T:CHKDSK /X
+T:MD SUB
+T:COPY ONE.TXT SUB
+T:CHKDSK
+T:CHKDSK A: B:

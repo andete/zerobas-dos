@@ -1,0 +1,1304 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "LONG.TXT",
+      "sha256": "5980325bb3da1665913854ae260f0c49361a535af811757335c16897430efae2",
+      "size": 270,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "B.BAT",
+      "sha256": "79d21f535ae375ec45aab9b1bc8d1c4bf34fcc74ae29025f406e0a4ba1744d83",
+      "size": 27,
+      "time": 0
+     }
+    ],
+    "free": 331,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:ECHO x\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "."
+     ],
+     "step": "Q:COPY CON T.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:abc\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "."
+     ],
+     "step": "Q:COPY CON T.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (mm-dd-yy): ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue ."
+     ],
+     "step": "Q:PAUSE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue ."
+     ],
+     "step": "Q:B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? ."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>."
+     ],
+     "step": "K:N",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "LONG     TXT       270",
+      "B        BAT        27",
+      " 20K in 4 files 331K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Enter new date (mm-dd-yy):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "LONG     TXT       270",
+      "B        BAT        27",
+      " 20K in 4 files 331K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO x{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}A>{1B}x4",
+    "",
+    "COPY CON T.TXT{1B}K{1B}x4{0D}{0D}{0A}{1B}x4",
+    "abc{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}A>{1B}x4",
+    "",
+    "COPY CON T.TXT{1B}K{1B}x4{0D}{0D}{0A}{1B}x4",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}A>{1B}x4",
+    "",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 12-01-2026{0D}{0A}Enter new date (mm-dd-yy): {1B}x4",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}A>{1B}x4",
+    "",
+    "PAUSE{1B}K{1B}x4{0D}{0D}{0A}Press any key to continue ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}A>{1B}x4",
+    "",
+    "B{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}Press any key to continue ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}Terminate batch file (Y/N)? ",
+    "N{0D}{0A}two{0D}{0A}A>{1B}x4",
+    "",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}LONG     TXT       270{0D}{0A}B        BAT        27{0D}{0A} 20K in 4 files 331K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "LONG.TXT",
+      "sha256": "5980325bb3da1665913854ae260f0c49361a535af811757335c16897430efae2",
+      "size": 270,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "B.BAT",
+      "sha256": "79d21f535ae375ec45aab9b1bc8d1c4bf34fcc74ae29025f406e0a4ba1744d83",
+      "size": 27,
+      "time": 0
+     }
+    ],
+    "free": 331,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:ECHO x\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "."
+     ],
+     "step": "Q:COPY CON T.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:abc\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "."
+     ],
+     "step": "Q:COPY CON T.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd): ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue ."
+     ],
+     "step": "Q:PAUSE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue ."
+     ],
+     "step": "Q:B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? ."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>."
+     ],
+     "step": "K:N",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "LONG     TXT       270",
+      "B        BAT        27",
+      " 20K in 4 files 331K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "LONG     TXT       270",
+      "B        BAT        27",
+      " 20K in 4 files 331K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO x{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}A>{1B}x4",
+    "",
+    "COPY CON T.TXT{1B}K{1B}x4{0D}{0D}{0A}{1B}x4",
+    "abc{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}A>{1B}x4",
+    "",
+    "COPY CON T.TXT{1B}K{1B}x4{0D}{0D}{0A}{1B}x4",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}A>{1B}x4",
+    "",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date (yy-mm-dd): {1B}x4",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}A>{1B}x4",
+    "",
+    "PAUSE{1B}K{1B}x4{0D}{0D}{0A}Press any key to continue ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}A>{1B}x4",
+    "",
+    "B{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}Press any key to continue ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}Terminate batch file (Y/N)? ",
+    "N{0D}{0A}two{0D}{0A}A>{1B}x4",
+    "",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}LONG     TXT       270{0D}{0A}B        BAT        27{0D}{0A} 20K in 4 files 331K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "LONG.TXT",
+      "sha256": "5980325bb3da1665913854ae260f0c49361a535af811757335c16897430efae2",
+      "size": 270,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "B.BAT",
+      "sha256": "79d21f535ae375ec45aab9b1bc8d1c4bf34fcc74ae29025f406e0a4ba1744d83",
+      "size": 27,
+      "time": 0
+     }
+    ],
+    "free": 331,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:ECHO x\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "."
+     ],
+     "step": "Q:COPY CON T.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:abc\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "."
+     ],
+     "step": "Q:COPY CON T.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd): ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue ."
+     ],
+     "step": "Q:PAUSE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>ECHO x",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue ."
+     ],
+     "step": "Q:B",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? ."
+     ],
+     "step": "X:stop",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>."
+     ],
+     "step": "K:N",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "abc",
+      "*** Ctrl-C pressed",
+      "A>COPY CON T.TXT",
+      "*** Ctrl-STOP pressed",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "LONG     TXT       270",
+      "B        BAT        27",
+      " 20K in 4 files 331K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Enter new date (yy-mm-dd):",
+      "*** Ctrl-STOP pressed",
+      "A>PAUSE",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "A>B",
+      "one",
+      "Press any key to continue",
+      "*** Ctrl-STOP pressed",
+      "Terminate batch file (Y/N)? N",
+      "two",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "LONG     TXT       270",
+      "B        BAT        27",
+      " 20K in 4 files 331K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "ECHO x{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}A>{1B}x4",
+    "",
+    "COPY CON T.TXT{1B}K{1B}x4{0D}{0D}{0A}{1B}x4",
+    "abc{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}A>{1B}x4",
+    "",
+    "COPY CON T.TXT{1B}K{1B}x4{0D}{0D}{0A}{1B}x4",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}A>{1B}x4",
+    "",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date (yy-mm-dd): {1B}x4",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}A>{1B}x4",
+    "",
+    "PAUSE{1B}K{1B}x4{0D}{0D}{0A}Press any key to continue ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}A>{1B}x4",
+    "",
+    "B{1B}K{1B}x4{0D}{0D}{0A}one{0D}{0A}Press any key to continue ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}Terminate batch file (Y/N)? ",
+    "N{0D}{0A}two{0D}{0A}A>{1B}x4",
+    "",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}LONG     TXT       270{0D}{0A}B        BAT        27{0D}{0A} 20K in 4 files 331K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:LONG.TXT=\"line 01\\r\\nline 02\\r\\nline 03\\r\\nline 04\\r\\nline 05\\r\\nline 06\\r\\nline 07\\r\\nline 08\\r\\nline 09\\r\\nline 10\\r\\nline 11\\r\\nline 12\\r\\nline 13\\r\\nline 14\\r\\nline 15\\r\\nline 16\\r\\nline 17\\r\\nline 18\\r\\nline 19\\r\\nline 20\\r\\nline 21\\r\\nline 22\\r\\nline 23\\r\\nline 24\\r\\nline 25\\r\\nline 26\\r\\nline 27\\r\\nline 28\\r\\nline 29\\r\\nline 30\\r\\n\"",
+  "F:B.BAT=\"ECHO one\\r\\nPAUSE\\r\\nECHO two\\r\\n\"",
+  "T:MODE 80",
+  "K:ECHO x\\x03",
+  "P:",
+  "Q:COPY CON T.TXT",
+  "K:abc\\x03",
+  "P:",
+  "Q:COPY CON T.TXT",
+  "X:stop",
+  "P:",
+  "Q:DATE",
+  "X:stop",
+  "P:",
+  "Q:PAUSE",
+  "X:stop",
+  "P:",
+  "Q:B",
+  "X:stop",
+  "K:N",
+  "P:",
+  "T:DIR"
+ ]
+}

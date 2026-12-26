@@ -29,7 +29,10 @@ KERNELS = {
     "C20": (["-machine", "Philips_NMS_8250", "-ext", "msxdos2"], 8),      # kernel 2.20
     "ST": (["-machine", "Panasonic_FS-A1ST"], 16),                          # 2.30
     "GT": (["-machine", "Panasonic_FS-A1GT"], 32),                          # 2.31
+    "D20": (["-machine", "Philips_NMS_8255", "-ext", "msxdos2"], 8),      # kernel 2.20, two drives
 }
+REFERENCES = ("C20", "ST", "GT")               # the three kernels every answer is recorded on
+TWO_DRIVES = ("D20",)
 TPA = (3, 2, 1)
 
 
@@ -88,6 +91,22 @@ def assemble(src, *equ):
     return open(out, "rb").read(), syms
 
 
+def boot(args, dsk, script, wall):
+    """openMSX with a disk and a Tcl script, until it exits or `wall` seconds; what it said on stderr"""
+    err = script + ".err"                        # a file, not a pipe: a full pipe that nobody reads blocks openMSX
+    with open(err, "w+b") as errf:
+        proc = subprocess.Popen(omsx_preflight.guarded(
+            [OMSX] + args + ["-diska", dsk, "-command", "set renderer none; set sound_driver null", "-script", script]),
+            stdout=subprocess.DEVNULL, stderr=errf, start_new_session=True)
+        end = time.time() + wall
+        while proc.poll() is None and time.time() < end:
+            time.sleep(0.1)
+        if proc.poll() is None:
+            os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+            proc.wait()
+    return open(err, "rb").read().decode(errors="replace")[-400:]
+
+
 def run(kernel, img, tcl, tag, own=(), wall=180):
     """Boot `img` on a kernel with `tcl` ({OUT} is the output file, in append mode by the script); its lines, stderr."""
     args, segs = KERNELS[kernel]
@@ -96,16 +115,8 @@ def run(kernel, img, tcl, tag, own=(), wall=180):
         os.unlink(out)
     open(dsk, "wb").write(img)
     open(script, "w").write("set throttle off\n" + DC.tcl_prelude(own=own, mapper=(TPA, segs)) + tcl.replace("{OUT}", out))
-    proc = subprocess.Popen(omsx_preflight.guarded(
-        [OMSX] + args + ["-diska", dsk, "-command", "set renderer none; set sound_driver null", "-script", script]),
-        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
-    end = time.time() + wall
-    while proc.poll() is None and time.time() < end:
-        time.sleep(0.2)
-    if proc.poll() is None:
-        os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
-    lines = open(out).read().splitlines() if os.path.exists(out) else []
-    return lines, proc.stderr.read().decode(errors="replace")[-400:]
+    said = boot(args, dsk, script, wall)
+    return (open(out).read().splitlines() if os.path.exists(out) else []), said
 
 
 def on_all(kernels, fn):

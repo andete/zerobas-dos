@@ -51,7 +51,8 @@ CODE = [
 ]
 
 # Microsoft's DOS files: on a disk image they are hashed, never read
-DOS_FILES = ("MSXDOS.SYS", "COMMAND.COM", "MSXDOS2.SYS", "COMMAND2.COM", "NEXTOR.SYS")
+DOS_FILES = ("MSXDOS.SYS", "COMMAND.COM", "MSXDOS2.SYS", "COMMAND2.COM", "NEXTOR.SYS",
+             "XCOPY.COM", "XDIR.COM", "CHKDSK.COM", "DISKCOPY.COM", "FIXDISK.COM", "UNDEL.COM", "KMODE.COM")
 
 
 def _tcl_list(rows):
@@ -189,6 +190,53 @@ def disk_contents(img, own_files=()):
             row["bytes"] = body
         entries.append(row)
     return {"bpb": {k: v for k, v in p.items() if not k.endswith("_off")}, "entries": entries}
+
+
+def disk_tree(img):
+    """Every live entry of a FAT12 image, subdirectories too (MSX-DOS 2), as rows: path (\\-joined), attribute, size,
+    date, time and, for a file, the SHA-256 of its bytes -- never a byte. "." and ".." are left out; a volume name is
+    a row with attribute bit 3. Also the count of free clusters, and of clusters in use that no entry reaches (lost)."""
+    img = bytes(img)
+    p = bpb(img)
+    clus = p["sectors_per_cluster"] * p["bytes_per_sector"]
+    rows, used = [], set()
+
+    def data(chain):
+        return b"".join(img[p["data_off"] + (c - 2) * clus:p["data_off"] + (c - 1) * clus] for c in chain)
+
+    def walk(d, path, depth):
+        for i in range(0, len(d) - 31, 32):
+            e = d[i:i + 32]
+            if e[0] == 0:
+                break
+            if e[0] == 0xE5:
+                continue
+            base, ext = e[0:8].decode("latin-1").rstrip(), e[8:11].decode("latin-1").rstrip()
+            if base in (".", ".."):
+                continue
+            tm, dt = struct.unpack_from("<HH", e, 22)
+            row = {"attr": e[11], "date": dt, "time": tm}
+            if e[11] & 0x08:
+                rows.append(dict(row, path=path + e[0:11].decode("latin-1").rstrip()))
+                continue
+            row["path"] = path + base + ("." + ext if ext else "")
+            row["size"] = struct.unpack_from("<I", e, 28)[0]
+            chain = _chain(img, p, struct.unpack_from("<H", e, 26)[0])
+            used.update(chain)
+            if not e[11] & 0x10:
+                row["sha256"] = hashlib.sha256(data(chain)[:row["size"]]).hexdigest()
+            rows.append(row)
+            if e[11] & 0x10 and depth < 8:
+                walk(data(chain), row["path"] + "\\", depth + 1)
+
+    walk(img[p["root_off"]:p["data_off"]], "", 0)
+    fat = img[p["fat_off"]:p["fat_off"] + p["sectors_per_fat"] * p["bytes_per_sector"]]
+    total = (p["total_sectors"] * p["bytes_per_sector"] - p["data_off"]) // clus
+    vals = []
+    for c in range(2, 2 + total):
+        v = struct.unpack_from("<H", fat, c * 3 // 2)[0]
+        vals.append((c, (v >> 4) if c & 1 else (v & 0xFFF)))
+    return {"entries": rows, "free": sum(v == 0 for _, v in vals), "lost": sum(v != 0 and c not in used for c, v in vals)}
 
 
 def copy_file(src, dst, name):

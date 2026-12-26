@@ -374,7 +374,7 @@ debug set_watchpoint write_io {0x9A 0x9B} {$::m2_on && [m2_prog [reg pc]]} { m2_
 """
 
 
-def calls_tcl(out):
+def calls_tcl(out, dos2=False):
     """ZB_CALLS=1: every call into $0005 and $F37D, whoever's MSXDOS.SYS runs -- the interface crossing only: the
     caller's C and DE and the time, never a PC or a byte of the callee ($0005 only while page 0 is RAM)"""
     if os.environ.get("ZB_NOCALLS"):              # always on: every answer records its $0005 calls (answer())
@@ -416,7 +416,8 @@ def calls_tcl(out):
         extra.append('cap::snap stk 0xD400 0xD600')   # our shell's variables and stack -- addresses only, never a value
         extra.append('debug set_bp 0x0005 {[get_selected_slot 0] eq [get_selected_slot 3] && ([reg bc] & 255) == 10} '
                      '{clsay "STK [cap::changed stk]"; cap::snap stk 0xD400 0xD600}')   # (cap::snap / cap::changed)
-    lines = [say] + extra + [f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
+    # MSX-DOS 2 (session2_probe): the console stream only; COMMAND2's calls into MSXDOS2.SYS are not recorded (not ruled)
+    lines = [say] if dos2 else [say] + extra + [f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
              f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}']
     # every character the console prints, at the BIOS's published CHPUT entry ($00A2, MSX2 TH) while page 0 is the
     # BIOS: always (the "stream" of an answer); ZB_CHPUT=1 adds the cursor before each, for a measuring script
@@ -430,9 +431,12 @@ def calls_tcl(out):
     return "\n".join(lines)
 
 
-def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False):
+def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False, mapper=None):
     """A Tcl state machine: each step acts, then waits -- T: / P: until a drive prompt, Q: / S: until the screen has not changed for 2 s
-    (60 s at most), K: and D: 0.3 s, W: the given time -- then the screen is saved and the next step starts."""
+    (60 s at most), K: and D: 0.3 s, W: the given time -- then the screen is saved and the next step starts.
+    `mapper` (session2_probe, MSX-DOS 2): dos_capture.tcl_prelude's; the prompt may then show a path ("A:\\SUB>"),
+    and K: / X: wait for a still screen, so that a step's output does not depend on how fast the typing goes; still is 6 s
+    there, not 2 (the 2.20 kernel's drive loads XCOPY for longer than 2 s without a character)."""
     acts = []
     for st in steps:
         kind, _, arg = st.partition(":")
@@ -445,7 +449,7 @@ def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False):
         elif kind == "E":
             acts.append(("", "batchend"))
         elif kind == "K":
-            acts.append(("type " + tcl_text(arg), "0.3"))
+            acts.append(("type " + tcl_text(arg), "stable" if mapper else "0.3"))
         elif kind == "B":
             if arg not in ("eject", "main", "dos", "blank"):
                 raise SystemExit(f"unknown drive-B step {st!r}")
@@ -469,7 +473,7 @@ def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False):
             if arg != "stop":
                 raise SystemExit(f"unknown key step {st!r}")
             acts.append(("keymatrixdown 6 0x02; keymatrixdown 7 0x10; after time 0.2 {keymatrixup 7 0x10; keymatrixup 6 0x02}",
-                         "0.6"))
+                         "stable" if mapper else "0.6"))
         elif kind == "U":
             acts.append(("set ::want " + tcl_text(arg).replace("\\\\n", "\\n"), "until"))
         else:
@@ -480,7 +484,7 @@ def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False):
                        + ([(TRACE["RESEND"], TRACE["RESEND"] + 0x80, "below every floor: painted by our measuring build (STKPAINT)")]
                           if "r_fend" in TRACE else []))
         if TRACE else DC.tcl_prelude(own=[(0x100, 0x100 + len(TRACE_CMD[1]), "our COMMAND.COM as loaded (--trace-cmd)")])
-        if TRACE_CMD else DC.tcl_prelude(), trace_tcl(out), trace_cmd_tcl(out), calls_tcl(out),
+        if TRACE_CMD else DC.tcl_prelude(mapper=mapper), trace_tcl(out), trace_cmd_tcl(out), calls_tcl(out, bool(mapper)),
         f"proc shot {{tag}} {{ set s [cap::screen]; set ::lastw [lindex $s 0]; set f [open {{{out}}} a]; "
         + ("puts $f \"PCS PC=[format %04X [reg pc]] SLOTS=[get_selected_slot 0]/[get_selected_slot 1]/"
            "[get_selected_slot 2]/[get_selected_slot 3] IFF=[reg iff]\"; " if os.environ.get("ZB_PCSAMPLE") else "")
@@ -504,7 +508,11 @@ def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False):
         # the row's text starts after the screen's left margin (the BIOS shows 29 of 32 / 37 of 40 columns): skip blanks
         "  set row [string range $h [expr {($y-1)*$w*2}] [expr {$y*$w*2-1}]]",
         "  while {[string range $row 0 1] eq {20}} { set row [string range $row 2 end] }",
-        "  expr {$x == 3 && [regexp {^4[1-8]3e} $row]} }",
+        "  expr {$x == 3 && [regexp {^4[1-8]3e} $row]} }" if not mapper else
+        # the row up to the cursor, its margin and trailing blanks off, is d> or d:\\path>
+        "  set t [string trim [binary format H* [string range $h [expr {($y-1)*$w*2}] [expr {$y*$w*2-1}]]]];"
+        " regsub {[^\\x20-\\x7e]+$} $t {} t; set t [string trimright $t];"
+        " expr {$x == [string length $t] + 1 && [regexp {^[A-H](:\\\\[^>]*)?>$} $t]} }",
         # E: at the prompt, and the row above reads a prompt alone (the margin's blanks skipped, trailing blanks allowed)
         "proc batchend {} {",
         "  if {![atprompt]} { return 0 }",
@@ -544,7 +552,7 @@ def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False):
         '  clsay [format "POLL same=%d atprompt=%d crc=%08X csr=%d,%d" $::same [atprompt] [zlib crc32 $s] '
         '[cap::byte 0xF3DC] [cap::byte 0xF3DD]]',
     ] if os.environ.get("ZB_POLLS") else []) + [
-        "  if {($::waitmode eq {prompt} && $::same >= 2 && [atprompt]) || ($::waitmode eq {batchend} && $::same >= 2 && [batchend]) || ($::waitmode eq {stable} && $::same >= 8)",
+        "  if {($::waitmode eq {prompt} && $::same >= 2 && [atprompt]) || ($::waitmode eq {batchend} && $::same >= 2 && [batchend]) || ($::waitmode eq {stable} && $::same >= %d)" % (24 if mapper else 8),
         # U: a picture at another width than the last one only when two polls agree (the HBD-F1 once read a 40-column
         # screen as 32 columns for one poll: cmd_misc, cmd_progenv under our COMMAND.COM); the usual case unchanged
         "      || ($::waitmode eq {until} && [string match \"*$::want\" [lastline]] && ([lindex $s 0] == $::lastw || $::same >= 1))",

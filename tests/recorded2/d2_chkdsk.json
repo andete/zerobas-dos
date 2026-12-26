@@ -1,0 +1,805 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20499
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "SUB\\ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 322,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>."
+     ],
+     "step": "T:CHKDSK Z:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK /X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>."
+     ],
+     "step": "T:MD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>."
+     ],
+     "step": "T:COPY ONE.TXT SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      31K in 5 user files",
+      "       1K in 1 directory",
+      "     322K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      31K in 5 user files",
+      "       1K in 1 directory",
+      "     322K available disk space",
+      "A>CHKDSK A: B:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK A: B:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      31K in 5 user files",
+      "       1K in 1 directory",
+      "     322K available disk space",
+      "A>CHKDSK A: B:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK A: B:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      30K in 4 user files{0D}{0A}     324K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK A:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      30K in 4 user files{0D}{0A}     324K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      30K in 4 user files{0D}{0A}     324K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK Z:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid drive{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK /X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "MD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY ONE.TXT SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      31K in 5 user files{0D}{0A}       1K in 1 directory{0D}{0A}     322K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK A: B:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20497
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "SUB\\ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 322,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>."
+     ],
+     "step": "T:CHKDSK Z:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK /X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>."
+     ],
+     "step": "T:MD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>."
+     ],
+     "step": "T:COPY ONE.TXT SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      31K in 5 user files",
+      "       1K in 1 directory",
+      "     322K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      31K in 5 user files",
+      "       1K in 1 directory",
+      "     322K available disk space",
+      "A>CHKDSK A: B:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK A: B:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      31K in 5 user files",
+      "       1K in 1 directory",
+      "     322K available disk space",
+      "A>CHKDSK A: B:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK A: B:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      30K in 4 user files{0D}{0A}     324K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK A:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      30K in 4 user files{0D}{0A}     324K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      30K in 4 user files{0D}{0A}     324K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK Z:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid drive{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK /X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "MD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY ONE.TXT SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      31K in 5 user files{0D}{0A}       1K in 1 directory{0D}{0A}     322K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK A: B:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20497
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "SUB\\ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 322,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>."
+     ],
+     "step": "T:CHKDSK Z:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK /X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK A:",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>."
+     ],
+     "step": "T:MD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK /F",
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>."
+     ],
+     "step": "T:COPY ONE.TXT SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      30K in 4 user files",
+      "     324K available disk space",
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      31K in 5 user files",
+      "       1K in 1 directory",
+      "     322K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      31K in 5 user files",
+      "       1K in 1 directory",
+      "     322K available disk space",
+      "A>CHKDSK A: B:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK A: B:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK Z:",
+      "*** Invalid drive",
+      "A>CHKDSK /X",
+      "*** Invalid parameter",
+      "A>MD SUB",
+      "A>COPY ONE.TXT SUB",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      31K in 5 user files",
+      "       1K in 1 directory",
+      "     322K available disk space",
+      "A>CHKDSK A: B:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK A: B:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      30K in 4 user files{0D}{0A}     324K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK A:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      30K in 4 user files{0D}{0A}     324K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      30K in 4 user files{0D}{0A}     324K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK Z:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid drive{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK /X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "MD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY ONE.TXT SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      31K in 5 user files{0D}{0A}       1K in 1 directory{0D}{0A}     322K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK A: B:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:CHKDSK.COM",
+  "F:ONE.TXT=\"one\\r\\n\"",
+  "T:MODE 80",
+  "T:CHKDSK",
+  "T:CHKDSK A:",
+  "T:CHKDSK /F",
+  "T:CHKDSK Z:",
+  "T:CHKDSK /X",
+  "T:MD SUB",
+  "T:COPY ONE.TXT SUB",
+  "T:CHKDSK",
+  "T:CHKDSK A: B:"
+ ]
+}
