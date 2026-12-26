@@ -6,8 +6,8 @@ SPDX-License-Identifier: BSD-2-Clause
 # MSX-DOS 2 — how our MSXDOS2.SYS is built
 
 The interface it keeps to is [interface/dos2.md](interface/dos2.md); the plan is [dos2-plan.md](dos2-plan.md). It follows ASCII's
-MSXDOS2.SYS 2.30, needs a kernel 2.20 or later, and is tested with the original COMMAND2.COM 2.31, as ours is not written
-yet. Tested on emulated machines only. It is **not in a release yet**.
+MSXDOS2.SYS 2.30, needs a kernel 2.20 or later, and is tested with the original COMMAND2.COM 2.31 and with
+[ours](command2-build.md). Tested on emulated machines only. It is **not in a release yet**.
 
 `make dos2` makes `build/MSXDOS2.SYS`: 2273 bytes (the original: 4870).
 
@@ -54,4 +54,6 @@ Repeat everything with [dos2sys.sh](../probes/dos/runs/dos2sys.sh); the original
 
 - A machine whose disk interfaces take more memory: ours stops with a message below `$E6EF`; not tried on one.
 - Real hardware; a printer or serial driver on the BIOS table; kanji mode.
+- The call test on the 2.20 machine now and then shows a difference in calls that return a file's time (two of six runs
+  on 2026-12-26; the others agree in all 786). The test does not set the emulated clock; not traced further.
 - Programs: only the six separate tools and our own test programs have run on it so far (phase 6 of the plan).

@@ -3,23 +3,28 @@
 # SPDX-License-Identifier: BSD-2-Clause
 r"""session2_probe -- scripted MSX-DOS 2 sessions, recorded and verified: session_probe's steps, on the DOS 2 kernels.
 
-    DOS2DISK=... DOS2SYS=... python3 -u probes/dos/session2_probe.py show|record|verify [--on C20,ST,GT] SCRIPT ...
+    DOS2DISK=... DOS2SYS=... python3 -u probes/dos/session2_probe.py show|calls|record|verify [--on C20,ST,GT] SCRIPT ...
 
 SCRIPT is a name (probes/dos/runs/d2_NAME.txt; its answer: tests/recorded2/d2_NAME.json) or `all`. Every script and
-kernel is a run of its own; several run side by side. `show` prints the screens and writes nothing. $DOS2SYS is the pair
+kernel is a run of its own; several run side by side. `show` prints the screens and writes nothing. `calls` prints per step
+the system calls through $0005, COMMAND2.COM's and the programs' alike: the function and the registers, in and out (ruling of
+2026-12-26, docs/spec-plan.md) -- never what they point at, never a PC; with --brief only the functions, in order. $DOS2SYS is the pair
 under test (dos2_lib.system_files): the original MSXDOS2.SYS 2.30 + COMMAND2.COM 2.31 for the reference.
 
 The disk is an emptied copy of $DOS2DISK with the pair and the script's own files. Lines besides session_probe's steps:
   F:NAME.EXT=...     a file of ours in the root (session_probe's form, @HH the attribute)
   O:NAME.COM         an original tool ($DOS2TOOLS, a folder), copied on as it is: hashed, never read or shown
   M:D20              the script runs on these machines only (D20: the two-drive one; B: steps and FB: files work there)
-  #  ...             a comment
+  #  ...             a comment; `# show only`: no recording, `all` leaves it out
 
 An answer: each step's whole screen, the console stream (CHPUT), and the disk afterwards with its subdirectories --
 names, attributes, dates, sizes, hashes, free and lost clusters; the D:blank disk the same if the script formats it.
-$DOS2SUBJECT, a folder with a system file of OURS (build/): it takes the original's place, for `verify` only. Three
-things may then differ, and only these: the second line of the start banner, which is each one's own copyright, and
-the file's hash on the disk (it is padded to the original's size), and a time stamp by at most 4 s.
+$DOS2SUBJECT, a folder with system files of OURS (build/): they take the originals' place, for `verify` only. Five
+things may then differ, and only these: the second line of the start banner and the last one of VER, which are each
+one's own copyright, the file's
+hash on the disk (it is padded to the original's size), a time stamp by at most 16 s (a long session's commands
+add up), on the screen by a minute, and the name CONCAT makes from a target
+with wildcards (d2_concat; docs/command2/files.md).
 The original files' own help texts are never put on a disk: d2_help uses help files of ours.
 """
 import fnmatch
@@ -106,9 +111,13 @@ def session(sc, kernel):
     open(script, "w").write(SP.build(sc["steps"], out, dsk, clock=True, dskb=dskb, boot_wait=True, mapper=(L.TPA, segs)))
     said = L.boot(args, dsk, script, 240)
     ans = {"steps": [], "stream": []}
-    text = []
+    text, calls, ans_calls = [], {}, []
     for l in open(out, encoding="latin-1").read().splitlines() if os.path.exists(out) else []:
         if l.startswith("CL "):
+            f = l.split()
+            if f[2] in ("CALL2", "BACK2"):
+                calls.setdefault(f[3], []).append(dict(x.split("=") for x in f[4:]))
+                continue
             c = SP.stream_char(l)
             if c:
                 text.append(c)
@@ -119,6 +128,11 @@ def session(sc, kernel):
                                  "screen": L.screen_text(scr)})
             ans["stream"].append("".join(text))
             text = []
+            ans_calls.append(calls)
+            calls = {}
+    if ans_calls:
+        CALLS[sc["name"], kernel] = ans_calls
+
     def tree(data):
         t = DC.disk_tree(L.as_original(data))
         for e in t["entries"]:
@@ -136,19 +150,86 @@ def session(sc, kernel):
     return ans, said
 
 
+CALLS = {}
+QUIET = ("02", "06", "0B", "5D")                  # printed as a count
+
+
+def show_calls(calls):
+    """one step's calls: function, registers in -> out (those that changed); console output and polls counted only"""
+    quiet = None
+    for c in list(calls.values()) + [None]:
+        fn = c and c[0]["BC"][2:]
+        if fn in QUIET and (quiet is None or quiet[0] == fn):
+            quiet = (fn, quiet[1] + 1 if quiet else 1)
+            continue
+        if quiet:
+            print(f"      {quiet[0]} x{quiet[1]}")
+            quiet = None
+        if fn in QUIET:
+            quiet = (fn, 1)
+        elif c:
+            i = c[0]
+            o = c[1] if len(c) > 1 else None
+            print(f"      {fn} A={i['AF'][:2]} B={i['BC'][:2]} DE={i['DE']} HL={i['HL']} IX={i['IX']} -> " + (
+                f"A={o['AF'][:2]} " + " ".join(f"{r}={o[r]}" for r in ("BC", "DE", "HL", "IX") if o[r] != i[r]) if o else "no return"))
+
+
+def brief_calls(calls):
+    """one step's functions in order, one line: a run of the same one as xN; the console output and the polls left out"""
+    out = []
+    for c in calls.values():
+        fn = c[0]["BC"][2:]
+        if fn in QUIET:
+            continue
+        if out and out[-1][0] == fn:
+            out[-1][1] += 1
+        else:
+            out.append([fn, 1])
+    print("      " + " ".join(f if n == 1 else f"{f}x{n}" for f, n in out))
+
+
 THEIRS, OURS = "Copyright (1990) ASCII Corporation", "zerobas-dos, BSD-2-Clause"
+THEIRS_VER, OURS_VER = "Copyright 1991 ASCII Corporation", "Copyright 2026 zerobas-dos (BSD)"  # equally long, so that they wrap alike
 
 
-def as_ours(want):
-    """a recorded answer as it should read with our MSXDOS2.SYS in the original's place: our copyright line"""
+def as_ours(want, folder):
+    """a recorded answer as it should read with the files of FOLDER in the originals' place: our copyright lines, in
+    the banner (MSXDOS2.SYS) and under VER (COMMAND2.COM)"""
     text = json.dumps(want)
-    w = json.loads(text.replace("version 2.30{0D}{0A}" + THEIRS, "version 2.30{0D}{0A}" + OURS))
+    sys2, com2 = (os.path.exists(os.path.join(folder, n)) for n in ("MSXDOS2.SYS", "COMMAND2.COM"))
+    if sys2:
+        text = text.replace("version 2.30{0D}{0A}" + THEIRS, "version 2.30{0D}{0A}" + OURS)
+    if com2:
+        text = text.replace("{0D}{0A}" + THEIRS_VER, "{0D}{0A}" + OURS_VER)
+        if "T:CONCAT *.DOC *.OUT" in [st["step"] for st in want["steps"]]:     # theirs: a name left from the command before
+            text = text.replace("ALL3     OUT", "A1       OUT").replace("ALL3.OUT", "A1.OUT")
+    w = json.loads(text)
     for st in w["steps"]:                         # the start's screen, before anything clears it
         rows = st["screen"]
         for i in range(1, len(rows)):
-            if rows[i - 1].strip() == "MSX-DOS version 2.30" and rows[i].strip() == THEIRS:
+            if sys2 and rows[i - 1].strip() == "MSX-DOS version 2.30" and rows[i].strip() == THEIRS:
                 rows[i] = rows[i].replace(THEIRS, OURS)
+        if com2:                                  # VER's last line may have become the top one
+            for i, r in enumerate(rows):
+                t = r.strip()
+                if len(t) > 20 and THEIRS_VER.startswith(t):
+                    rows[i] = r.replace(t, OURS_VER[:len(t)])
+                    rest = THEIRS_VER[len(t):]
+                    if rest and i + 1 < len(rows) and rows[i + 1].strip() == rest:
+                        rows[i + 1] = rows[i + 1].replace(rest, OURS_VER[len(t):])
     return w
+
+
+CLOCK = re.compile(r"\b(\d\d):(\d\d)([ap]?)\b")
+
+
+def near(a, b):
+    """equal, or only by times of day that are a minute apart: a file's stamp near the end of a minute, when a session with
+    a file of ours runs a few seconds ahead of the recorded one or behind it"""
+    if a == b or not os.environ.get("DOS2SUBJECT") or CLOCK.sub("#", a) != CLOCK.sub("#", b):
+        return a == b
+    return all(p[2] == q[2] and abs(int(p[0]) * 60 + int(p[1]) - int(q[0]) * 60 - int(q[1])) <= 1
+               for p, q in zip(CLOCK.findall(a), CLOCK.findall(b)))
 
 
 def difference(want, got):
@@ -157,9 +238,9 @@ def difference(want, got):
         if w["timeout"] != g["timeout"]:
             return f"step {i} {w['step']!r}: timeout {g['timeout']}, recorded {w['timeout']}"
         for r, (a, b) in enumerate(zip(w["screen"] + [""] * 30, g["screen"] + [""] * 30)):
-            if a != b:
+            if not near(a, b):
                 return f"step {i} {w['step']!r} row {r}: recorded {a!r}, now {b!r}"
-        if want["stream"][i] != got["stream"][i]:
+        if not near(want["stream"][i], got["stream"][i]):
             a, b = want["stream"][i], got["stream"][i]
             n = next((n for n, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
             return f"step {i} {w['step']!r}: the console stream at {n}: recorded {a[max(0, n - 30):n + 50]!r}, now {b[max(0, n - 30):n + 50]!r}"
@@ -168,9 +249,9 @@ def difference(want, got):
     for part in ("disk", "diskb", "blank"):
         w, g = want.get(part), got.get(part)
         if w != g and os.environ.get("DOS2SUBJECT") and isinstance(w, dict) and isinstance(g, dict):
-            old = {e["path"]: e for e in w["entries"]}     # a stamp the run's clock made: ours may start 4 s apart
+            old = {e["path"]: e for e in w["entries"]}     # a stamp the run's clock made: ours may run apart from it
             g = dict(g, entries=[dict(e, time=old[e["path"]]["time"]) if e["path"] in old and e["date"] == old[e["path"]]["date"]
-                                 and abs(e["time"] - old[e["path"]]["time"]) <= 2 else e for e in g["entries"]])
+                                 and abs(e["time"] - old[e["path"]]["time"]) <= 8 else e for e in g["entries"]])
         if w != g:
             if isinstance(w, dict) and isinstance(g, dict):
                 a, b = ({e["path"]: e for e in x["entries"]} for x in (w, g))
@@ -184,8 +265,12 @@ def difference(want, got):
 def main():
     argv = sys.argv[1:]
     mode = argv.pop(0) if argv else ""
-    if mode not in ("show", "record", "verify"):
+    if mode not in ("show", "calls", "record", "verify"):
         raise SystemExit(__doc__)
+    brief = "--brief" in argv
+    argv = [a for a in argv if a != "--brief"]
+    if mode == "calls":
+        os.environ["DOS2CALLS"] = "1"
     on = None
     if "--on" in argv:
         i = argv.index("--on")
@@ -194,7 +279,8 @@ def main():
     if os.environ.get("DOS2SUBJECT") and mode == "record":
         raise SystemExit("answers are recorded under the original files only: unset DOS2SUBJECT")
     if argv == ["all"]:
-        argv = sorted(f[3:-4] for f in os.listdir(RUNS) if f.startswith("d2_") and f.endswith(".txt"))
+        argv = sorted(f[3:-4] for f in os.listdir(RUNS) if f.startswith("d2_") and f.endswith(".txt")
+                      and "# show only" not in open(os.path.join(RUNS, f)).read())
     scripts = [load(n) for n in argv]
     jobs = [(sc, k) for sc in scripts for k in sc["on"] or L.REFERENCES if not on or k in on]
     bad = 0
@@ -212,6 +298,12 @@ def main():
             short = len(ans["steps"]) != len(sc["steps"]) + 1      # and the closing picture (session_probe.build)
             note = (f"; TIMEOUT at {late}" if late else "") + (f"; only {len(ans['steps'])} of {len(sc['steps'])} steps: {said}"
                                                                if short else "")
+            if mode == "calls":
+                print(f"\n===== {sc['name']} {k}{note}")
+                for i, st in enumerate(ans["steps"]):
+                    print(f"-- {st['step']}")
+                    (brief_calls if brief else show_calls)(CALLS[sc["name"], k][i])
+                continue
             if mode == "show":
                 print(f"\n===== {sc['name']} {k}{note}")
                 for i, st in enumerate(ans["steps"]):
@@ -232,7 +324,7 @@ def main():
             else:
                 want = rec["machines"].get(k)
                 if want and os.environ.get("DOS2SUBJECT"):
-                    want = as_ours(want)
+                    want = as_ours(want, os.environ["DOS2SUBJECT"])
                 d = "NOT RECORDED" if want is None else difference(want, ans)
                 bad += d is not None
                 print(f"{sc['name']} {k}: " + ("AGREE" if d is None else f"DIFFERS: {d}"))

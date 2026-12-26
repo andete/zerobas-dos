@@ -26,7 +26,7 @@ def main():
     for who in ("original", "ours"):
         os.environ.pop("DOS2SUBJECT", None)
         if who == "ours":
-            os.environ["DOS2SUBJECT"] = os.path.join(L.HERE, "..", "..", "build")
+            os.environ["DOS2SUBJECT"] = L.ours("MSXDOS2.SYS")
         img[who] = L.make_disk(files=[("TIMES", "COM", com)], original=("MSXDOS2.SYS", "COMMAND2.COM"))
     ours = {l.split()[0]: int(l.split()[2].rstrip("H"), 16) for l in open(os.path.join(L.HERE, "..", "..", "build", "resident2.sym"))
             if "EQU" in l}

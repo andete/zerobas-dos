@@ -1,0 +1,25 @@
+# phase 4: shells inside each other. TOP prints Y if a program still has the memory up to $B200, what the originals leave in the seventh
+F:HELLO.COM=1109010E09CD0500C948454c4c4f2052414e0d0a24
+F:TOP.COM=3a0700feb21e5930021e4e0e02cd05001e0d0e02cd05001e0a0e02c30500
+T:MODE 80
+T:TOP
+T:COMMAND2
+T:TOP
+T:COMMAND2
+T:TOP
+T:COMMAND2
+T:TOP
+T:COMMAND2
+T:TOP
+T:COMMAND2
+T:TOP
+T:COMMAND2
+T:TOP
+T:SET A=1
+T:EXIT
+T:SET A
+T:EXIT
+T:EXIT
+T:EXIT
+T:EXIT
+T:HELLO

@@ -1,0 +1,66 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# MSX-DOS 2 — how our COMMAND2.COM is built
+
+What it does is described command by command in [command2/](command2/README.md); the plan is [dos2-plan.md](dos2-plan.md); its
+other half is [dos2-build.md](dos2-build.md). It follows ASCII's COMMAND2.COM 2.31 and runs on our MSXDOS2.SYS and on the
+original one. Tested on emulated machines only. It is **not in a release yet**.
+
+`make dos2` makes `build/COMMAND2.COM`: 12672 bytes (the original: 15708).
+
+## In memory
+
+| from the first shell | |
+| --- | --- |
+| `$0100` | the transient part: prompt, commands, batch files. Never written to. Every program is loaded over it |
+| `$3300` | its variables, one line buffer, and up to `$4000` COPY's first record |
+| `$4000` | the buffer of COPY, CONCAT, TYPE and FORMAT, up to `$D400` |
+| `$A280` | a copy of the transient part |
+| `$D400` | 512 bytes for the stack |
+| `$D600` | the resident part, 1024 bytes: it loads a program, takes over at its end; the state of the batch file and the pipe |
+| `$DA00` | the environment as it was before this shell, put back at EXIT |
+
+A program finds `$D600` in `($0006)`, as with the original. Another shell inside this one goes right below `$D600`.
+
+## Decisions
+
+- **Back after a program.** The resident part takes a checksum of the copy and moves it to `$0100`. If the program has overwritten the
+  copy, it looks whether `$0100` still holds us, which is so after a shell inside this one; only then is the file read
+  again, by the SHELL item, else from the root of the drive we came from, else after asking for the disk.
+- **Buffers on sector and page boundaries.** The kernel splits a transfer where a 16K page ends, and each split costs a turn of the
+  disk. So the buffer begins at `$4000` and each file's data on a multiple of 512.
+- **COPY reads as many files as fit before it writes**, 32 at most. The source is still open when the target is
+  made: that is how a copy onto itself is noticed.
+- **Only published calls and addresses**: the 40h-70h functions, EXTBIO for the mapper, and the BIOS for MODE. FORMAT, BASIC and the
+  rest go through the kernel. Which calls the original makes, and in what order, was looked at
+  ([dos2cmd_calls](../evidence/dos2cmd_calls_20261226.out); allowed by the ruling of 2026-12-26, [spec-plan.md](spec-plan.md)); nothing they point at was.
+- **Screen texts** a user has to recognise are the original's, HELP's list of commands included. The copyright line under VER is ours.
+
+## How it compares
+
+Repeat everything with [dos2cmd.sh](../probes/dos/runs/dos2cmd.sh).
+
+| | |
+| --- | --- |
+| recorded sessions | 109 of 109 agree on the original MSXDOS2.SYS ([dos2cmd_rec](../evidence/dos2cmd_rec_20261226.out)) and 109 of 109 on ours ([dos2cmd_both](../evidence/dos2cmd_both_20261226.out)): 36 scripts on the kernels 2.20, 2.30 and 2.31, one on a machine with two drives |
+| allowed to differ there | the copyright lines, the file's own hash, a file's time by up to 16 s and on the screen by a minute, and one CONCAT name (below) |
+| what a program finds | the same memory, page 0, stack, FCBs, environment and handles; IX, IY and the alternate registers hold something else ([dos2cmd_in](../evidence/dos2cmd_in_20261226.out)) |
+| speed | 24 command lines: 72 to 74 s, the original 73 to 77 s. The largest loss is 0.3 s, for a DIR on the 3.5 MHz machine ([dos2cmd_time](../evidence/dos2cmd_time_20261226.out)) |
+
+## Differences on purpose
+
+- `CONCAT *.DOC *.OUT` makes A1.OUT, after the first source. The original takes a name that seems left over from an earlier command; the manual
+  asks for a target without wildcards ([files.md](command2/files.md)).
+- 17 shells fit inside the first one, 23 with the original ([dos2cmd_deep](../evidence/dos2cmd_deep_20261226.out)): ours needs its resident part above `$8000`.
+
+## Open
+
+- Real hardware; a machine whose disk interfaces take more memory; kanji mode with 16-bit characters.
+- `/P` of the file commands, a disk changed in the middle of a command, and the other points under **Open** on the command pages: written by the
+  manual, not compared.
+- How deep the stack goes has not been measured.
+- Help files for `HELP name`.
+- Programs: only the six separate tools and our own test programs have run on it (phase 6 of the plan).

@@ -374,6 +374,24 @@ debug set_watchpoint write_io {0x9A 0x9B} {$::m2_on && [m2_prog [reg pc]]} { m2_
 """
 
 
+# MSX-DOS 2, $0005 while page 0 is RAM: the registers going in and coming back, nothing they point at. cap::onreturn
+# notices the return (with the stack back where it was) and leaves MSXDOS2.SYS's own calls out, which the
+# ruling does not cover: its resident part begins at ($0006) = $DB06, and its start-up part, entered at $0100 with the
+# kernel's stack (SP = $C1F8 / $C1FA), runs before c2on is set. No address is written down.
+CALLS2_TCL = """
+proc c2regs {} { format "AF=%04X BC=%04X DE=%04X HL=%04X IX=%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] }
+proc c2call {} {
+    set n [expr {[info exists ::c2n] ? $::c2n + 1 : 1}]
+    if {!$::c2on || ![cap::onreturn 0xDB00 "clsay \\"BACK2 $n \\[c2regs\\]\\""]} { return }
+    set ::c2n $n
+    clsay "CALL2 $n [c2regs]"
+}
+set ::c2on 0
+debug set_bp 0x0100 {[get_selected_slot 0] eq [get_selected_slot 3]} { set ::c2on [expr {[reg sp] >= 0xD000 || [reg sp] < 0xC000}] }
+debug set_bp 0x0005 {[get_selected_slot 0] eq [get_selected_slot 3]} { c2call }
+"""
+
+
 def calls_tcl(out, dos2=False):
     """ZB_CALLS=1: every call into $0005 and $F37D, whoever's MSXDOS.SYS runs -- the interface crossing only: the
     caller's C and DE and the time, never a PC or a byte of the callee ($0005 only while page 0 is RAM)"""
@@ -416,7 +434,8 @@ def calls_tcl(out, dos2=False):
         extra.append('cap::snap stk 0xD400 0xD600')   # our shell's variables and stack -- addresses only, never a value
         extra.append('debug set_bp 0x0005 {[get_selected_slot 0] eq [get_selected_slot 3] && ([reg bc] & 255) == 10} '
                      '{clsay "STK [cap::changed stk]"; cap::snap stk 0xD400 0xD600}')   # (cap::snap / cap::changed)
-    # MSX-DOS 2 (session2_probe): the console stream only; COMMAND2's calls into MSXDOS2.SYS are not recorded (not ruled)
+    if dos2 and os.environ.get("DOS2CALLS"):      # ruling 2026-12-26: the system calls at $0005, the function and the
+        say += "\n" + CALLS2_TCL                   # registers at the call and at its return
     lines = [say] if dos2 else [say] + extra + [f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
              f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}']
     # every character the console prints, at the BIOS's published CHPUT entry ($00A2, MSX2 TH) while page 0 is the

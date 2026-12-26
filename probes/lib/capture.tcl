@@ -252,3 +252,15 @@ proc cap::fcbarg {} {
     binary scan [debug read_block memory [reg de] 37] H* h
     return [string toupper $h]
 }
+
+# cap::onreturn -- ruling 2026-12-26 (Joost: "Allow it"; docs/spec-plan.md): COMMAND2.COM's system calls with the registers
+# at the call and at its return. At the $0005 crossing only, and only for a caller below `limit`: runs `script` once, when
+# that call has come back. 1 if it will, else 0. The return address stays in here: it is neither answered nor written.
+proc cap::onreturn {limit script} {
+    if {[reg pc] != 5} { return 0 }
+    set sp [reg sp]
+    set back [expr {[debug read memory $sp] | [debug read memory [expr {($sp + 1) & 0xFFFF}]] << 8}]
+    if {$back >= $limit} { return 0 }
+    debug set_bp -once $back "\[reg sp\] == [expr {($sp + 2) & 0xFFFF}]" $script
+    return 1
+}

@@ -10,6 +10,7 @@ SPDX-License-Identifier: BSD-2-Clause
 A name that is not a command is looked for as `.COM`, then as `.BAT` `[P]`, in the current directory and along the PATH. A name with another extension, or
 one not found: `*** Unrecognized command`. `BIN\HELLO` works. `A:` changes the drive; one that is not there gives `*** Invalid drive`. A `;` after a command is allowed
 (`VER;`). A program's command line is passed as typed, blank in front included.
+An empty `.COM`: `*** End of file`; one too large: `*** Not enough memory`; `"VER"` in quotes does nothing at all `[M [odd1](../../tests/recorded2/d2_odd1.json)]`.
 
 ## Editing `[M [edit](../../tests/recorded2/d2_edit.json)]`
 

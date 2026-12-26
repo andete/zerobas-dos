@@ -27,7 +27,7 @@ directory as the source, each name is printed, then `      7 files copied`.
 | `COPY *.TXT SUB`, `COPY ONE.TXT SUB\` | into the directory |
 | `COPY SUB` | everything in SUB, to the current directory |
 | `COPY SUB\*.TXT *.CPY` | each under its new name |
-| `COPY ONE.TXT + TWO.TXT SUM.TXT` | **does not join**: ONE.TXT is copied, then `SUM.TXT -- Cannot overwrite previous destination file`, `1 file copied`. Joining is CONCAT's |
+| `COPY ONE.TXT + TWO.TXT SUM.TXT` | **does not join**: ONE.TXT is copied, then `SUM.TXT -- Cannot overwrite previous destination file` for each later one, `1 file copied`. Joining is CONCAT's |
 | `COPY ONE.TXT RO.TXT` (RO.TXT read-only) | `RO.TXT -- Read only file` |
 | a read-only source | copied; the copy is **not** read-only |
 | `COPY HID.TXT H2.TXT` (hidden) | `*** File not found`; with `/H` it is copied, and the copy is not hidden |
@@ -37,6 +37,8 @@ directory as the source, each name is printed, then `      7 files copied`.
 | `COPY ONE.TXT TWO.TXT THREE.TXT` | `*** Invalid pathname` |
 | `COPY EMPTY.TXT EE.TXT`, `COPY NUL N.TXT` | a file of 0 bytes |
 | `COPY ONE.TXT CON` | shown |
+| `COPY + ONE.TXT X`, `COPY ONE.TXT +` | nothing before the `+`: all files; nothing behind it: `*** Missing parameter` `[M [odd3](../../tests/recorded2/d2_odd3.json)]` |
+| the disk gets full | `*** Disk full`, and the unfinished copy is deleted `[M [odd3](../../tests/recorded2/d2_odd3.json)]` |
 | `COPY CON TYPED.TXT`, a line, Ctrl-Z, Return | the line with CR LF, no Ctrl-Z (12 bytes for `typed line`) |
 
 `/T` gives the copy today's date. `/V` turns verify on for this copy `[P]`; nothing is seen of it.
@@ -69,7 +71,7 @@ A1.DOC is `aaa` CR LF Ctrl-Z `hidden` (12 bytes), A2.DOC and A3.DOC are 5 bytes 
 | `CONCAT A1.DOC + A2.DOC MIXD.TXT/B` | 5 + 5 = 10: no Ctrl-Z at the end |
 | `CONCAT A1.DOC + NONE.X ALL3.TXT` | `*** File not found`, and no ALL3.TXT |
 | `CONCAT A1.DOC CON` | shown |
-| `CONCAT *.DOC *.OUT` | one file, named **ALL3.OUT**: the `*` is not filled from the source. It looks like the name of the target before it `[A]` |
+| `CONCAT *.DOC *.OUT` | one file, named **ALL3.OUT**: the `*` is not filled from the source. It looks like the name of the target before it `[A]`. **Ours names it A1.OUT, after the first source**; the manual asks for a target without wildcards |
 | no target | `*** Missing parameter` |
 
 ## `TYPE` `[M [type](../../tests/recorded2/d2_type.json), [dirp](../../tests/recorded2/d2_dirp.json)]`
@@ -87,7 +89,7 @@ A1.DOC is `aaa` CR LF Ctrl-Z `hidden` (12 bytes), A2.DOC and A3.DOC are 5 bytes 
 `DEL [/H] [/P] files` `[P]`.
 
 - `DEL SUB` and `DEL SUB\*.*` ask `Erase all files (Y/N)? `; one key is enough, any key but Y and N asks again. `DEL *.TXT` does
-  not ask.
+  not ask, nor does `DEL *` (the files without an extension) or a list with `+` `[M [odd3](../../tests/recorded2/d2_odd3.json), [odd6](../../tests/recorded2/d2_odd6.json)]`.
 - `DEL SUB` empties the directory and leaves it.
 - A read-only file: `TWO.TXT -- Read only file`. A hidden one: `*** File not found`.
 
@@ -106,9 +108,10 @@ printed when it works.
 ## `ATTRIB` `[M [files](../../tests/recorded2/d2_files.json)]`
 
 `ATTRIB +R|-R|+H|-H [/H] [/P] files`: read-only and hidden, on and off; several at once (`ATTRIB -R -H TWO.TXT/H`). It does **not**
-show attributes: `ATTRIB TWO.TXT` is `*** Missing parameter`; DIR shows them. `+X`: `*** Invalid attributes`.
+show attributes: `ATTRIB TWO.TXT` is `*** Missing parameter`; DIR shows them. `+X` and
+`+R -R`: `*** Invalid attributes`; `+RH` is not taken for two `[M [odd3](../../tests/recorded2/d2_odd3.json)]`.
 
 ## Open
 
-`/P` of COPY, CONCAT, DEL, REN, MOVE and ATTRIB; Ctrl-C in the middle of a copy; a full disk; copying more than fits in
+`/P` of COPY, CONCAT, DEL, REN, MOVE and ATTRIB; Ctrl-C in the middle of a copy; copying more than fits in
 memory; where CONCAT's `*` comes from.

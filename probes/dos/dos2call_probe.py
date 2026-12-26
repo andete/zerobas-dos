@@ -18,7 +18,7 @@ import threading
 import dos2_lib as L
 
 LOCSETS = ((0x3000, 0x4800, 0x3F20, 0x3FF8, 0x9000), (0xC800,))         # two runs: the records of six would not fit
-SUBJECT = os.environ.get("DOS2SUBJECT", os.path.join(L.HERE, "..", "..", "build"))
+SUBJECT = os.environ.get("DOS2SUBJECT") or L.ours("MSXDOS2.SYS")
 LOCK = threading.Lock()
 D, H, X, LAST, KEEP, FILL, STR = 1, 2, 4, 8, 16, 32, 64
 Z = lambda s: s.encode() + b"\0"  # noqa: E731

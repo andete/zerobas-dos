@@ -109,7 +109,7 @@ and entered with SP = `$DCFE`, 0 on the stack, AF = `$0044`, BC = `$00FF`, DE = 
 | cell | |
 | --- | --- |
 | `$0080` | the first time a length and a command: `A:\AUTOEXEC.BAT A:` at a boot, whether that file exists or not; from BASIC the command of `CALL SYSTEM`, else `A:\REBOOT.BAT A:`. Every later time the length is 0 and the text still there |
-| `$0037` | **FFh when the shell was loaded, 0 when it runs again as it is in memory** (below). In no specification. COMMAND2.COM needs it: with 0 at the start there is no SHELL item after AUTOEXEC.BAT |
+| `$0037` | **FFh when the shell was loaded, 0 when it runs again as it is in memory** (below). It is LOAD_FLAG of the Program Interface, 3.5 `[P]`. COMMAND2.COM needs it: with 0 at the start there is no SHELL item after AUTOEXEC.BAT |
 | `($0001) - 3 + $33` | the address of MSXDOS2.SYS's version text, ended by a zero byte. VER prints it `[M pub]` |
 
 **When the shell ends** `[M shell]`, by RET, `JP 0`, 00h or 62h:

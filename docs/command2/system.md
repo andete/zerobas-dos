@@ -7,7 +7,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 ## `VOL` `[M [system](../../tests/recorded2/d2_system.json), [ramdisk](../../tests/recorded2/d2_ramdisk.json)]`
 
-`VOL [d:]` shows ` Volume in drive A: has no name` or ` Volume in drive A: is MY DISK    ` (11 characters, blanks included).
+`VOL [d:]` shows ` Volume in drive A: has no name` or ` Volume in drive A: is MY DISK    ` (11 characters, blanks included; a longer name is cut).
 `VOL [d:]name` sets it, blanks allowed. The name is an entry with attribute 28h in the root.
 
 ## `FORMAT` `[M [format](../../tests/recorded2/d2_format.json), [twodrives](../../tests/recorded2/d2_twodrives.json)]`
@@ -20,7 +20,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 Drive H:, made of 16 KB segments. `RAMDISK` shows the size, `RAMDISK=32K`, or `*** RAM disk does not exist`. `RAMDISK 32` makes one of
 at most 32 KB (29K free when empty), and prints nothing. If one is there: `Destroy all data on RAM disk (Y/N)? `; one key is enough;
-`/D` takes away the question. `RAMDISK 0 /D` removes it.
+any size is rounded up to 16 KB; `/D` takes away the question. `RAMDISK 0 /D` and `RAMDISK /D` alone remove it `[M [odd2](../../tests/recorded2/d2_odd2.json)]`.
 
 ## `ASSIGN` `[M [system](../../tests/recorded2/d2_system.json), [twodrives](../../tests/recorded2/d2_twodrives.json)]`
 
@@ -40,7 +40,7 @@ COMMAND2.COM version 2.31
 Copyright 1991 ASCII Corporation
 ```
 
-The second line is MSXDOS2.SYS's own text ([dos2.md](../interface/dos2.md)).
+The second line is MSXDOS2.SYS's own text ([dos2.md](../interface/dos2.md)). Ours has its own last line, `Copyright 2026 zerobas-dos (BSD)`.
 
 ## `MODE`, `CLS` `[M [system](../../tests/recorded2/d2_system.json), [dir](../../tests/recorded2/d2_dir.json)]`
 
@@ -49,7 +49,7 @@ The second line is MSXDOS2.SYS's own text ([dos2.md](../interface/dos2.md)).
 ## `DATE` `[M [datetime](../../tests/recorded2/d2_datetime.json)]`
 
 `DATE` shows `Current date is Tue 2026-12-01` and asks `Enter new date (yy-mm-dd): `; Return alone keeps it. A date after the command
-is set without a question. The order and the text between the brackets are the DATE item's, letters as typed there
+is set without a question. Without a DATE item there are no brackets `[M [odd4](../../tests/recorded2/d2_odd4.json)]`. The order and the text between them are the DATE item's, letters as typed there
 (`SET DATE=DD/MM/YY`: `(DD/MM/YY)`), **but the date itself is shown with `-`** (`29-02-2000`).
 
 - The numbers may be parted by `-` or `.`, whatever the item says; the manual has more `[P]`. Left out numbers keep their value: ` - -19` changes the day only.
@@ -66,6 +66,7 @@ The same with `Enter new time: `. `16:45`, `11p`, `12:30a` and `1:2:3:4` are tak
 `HELP` alone shows COMMAND2.COM's own list of the commands, three screens at 80 columns. `HELP ENV` shows the file ENV.HLP in the
 directory of the HELP item, with a pause at each full screen. No such file: `*** File for HELP not found`. With a file named HELP.HLP
 in place, `HELP` still shows its own list. The sessions use help files of our own.
+Ours shows the same list in its own copy; it has no help files yet, so a name gives the `not found` until some are in place.
 
 ## Open
 

@@ -6,8 +6,8 @@ SPDX-License-Identifier: BSD-2-Clause
 # COMMAND2.COM — the commands of MSX-DOS 2
 
 What each command of MSX-DOS 2 does, as measured on ASCII's files: **MSXDOS2.SYS 2.30 with COMMAND2.COM 2.31**, on the
-kernels 2.20 (Philips NMS 8250 with ASCII's cartridge), 2.30 (Panasonic FS-A1ST) and 2.31 (FS-A1GT). zerobas-dos has an
-MSXDOS2.SYS ([dos2-build.md](../dos2-build.md)) but no COMMAND2.COM yet: these pages are what ours will have to do. MSX-DOS 1's commands are in [docs/command](../command/README.md).
+kernels 2.20 (Philips NMS 8250 with ASCII's cartridge), 2.30 (Panasonic FS-A1ST) and 2.31 (FS-A1GT). zerobas-dos's own
+pair ([MSXDOS2.SYS](../dos2-build.md), [COMMAND2.COM](../command2-build.md)) does the same; where ours differs, the page says so. It is in no release yet. MSX-DOS 1's commands are in [docs/command](../command/README.md).
 
 Measured on emulated machines only.
 
@@ -46,6 +46,10 @@ Whether the first two belong to the kernel or to the machine is not known.
 ## The recordings
 
 [session2_probe.py](../../probes/dos/session2_probe.py) runs the scripts `probes/dos/runs/d2_*.txt` and keeps the answers in
-`tests/recorded2/`. All 82 repeat exactly, and the older 2.20 pair of files gives other answers
+`tests/recorded2/`. The 82 runs of phase 2 repeat exactly, and the older 2.20 pair of files gives other answers
 ([dos2rec_20261226.out](../../evidence/dos2rec_20261226.out), [dos2rec.sh](../../probes/dos/runs/dos2rec.sh)). The answers hold no
-byte of ASCII's files: names, sizes and hashes only. These sessions do not record what COMMAND2.COM asks of MSXDOS2.SYS.
+byte of ASCII's files: names, sizes and hashes only.
+Which system calls the original makes for each command is in [dos2cmd_calls_20261226.out](../../evidence/dos2cmd_calls_20261226.out).
+
+`d2_odd1` to `d2_odd6` and `d2_nest` were added for our own COMMAND2.COM: odd forms the first sessions left open. All 109 runs
+agree with it: [command2-build.md](../command2-build.md).

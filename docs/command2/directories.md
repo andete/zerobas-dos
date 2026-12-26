@@ -20,11 +20,11 @@ RO       TXT r      11
 ```
 
 - The letters after the name: `h` hidden (only with `/H`), `r` read-only. **A file without a date shows none.**
-- The last line gives the bytes in the files shown, as `20K` from some size on, and the free space. `.`, `..` and directories count
+- The last line gives the bytes in the files shown and the free space, from 1024 bytes on in K, rounded down (`0 bytes free`). `.`, `..` and directories count
   as files there: `1 byte in 2 files`. Nothing found is no error: ` 0 bytes in 0 files`.
 - `/W`: names only, `NAME    .EXT` in columns of 16: five at 80 columns, two at 40. Directories are left out.
-- On a narrower screen (40, 32, 25) the lines are the same and wrap. The files shown there had no date; rows with one are not
-  measured.
+- **A narrow screen shows less of a file:** the time from 39 columns on, the date from 32, the size from 23, the letters from 14 `[M [odd4](../../tests/recorded2/d2_odd4.json)]`.
+- A file with the system attribute is never shown, with `/H` neither, and no other command finds one `[M [odd2](../../tests/recorded2/d2_odd2.json)]`.
 - `/P` waits at a full screen with `Press any key to continue `.
 - A name without an extension means any extension; `ONE.` means none. `DIR SUB + ONE.TXT` lists both under one heading, SUB's.
 - `DIR .` does not list the current directory: it lists files with no extension. `DIR ..` lists the parent.
@@ -59,4 +59,4 @@ if it is not the current drive. A name that is not a directory: `*** Directory n
 
 ## Open
 
-`/P` of RD, RNDIR, MVDIR and ATDIR; DIR rows with a date below 80 columns; from what size DIR prints `K`; a full root directory.
+`/P` of RD, RNDIR, MVDIR and ATDIR; a full root directory.

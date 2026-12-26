@@ -1,0 +1,2877 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE",
+      "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "size": 1,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "DAT.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 20489
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20506
+     }
+    ],
+    "free": 329,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>."
+     ],
+     "step": "T:COPY /T ONE.TXT DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>."
+     ],
+     "step": "T:SET TIME=24",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>."
+     ],
+     "step": "T:SET TIME=12",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>."
+     ],
+     "step": "T:SET DATE=DD/MM/YY",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>."
+     ],
+     "step": "T:SET DATE=dmy",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>."
+     ],
+     "step": "T:SET DATE=X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>."
+     ],
+     "step": "T:SET DATE=",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>DIR ONE",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      "ONE                  1",
+      " 6 bytes in 2 files     330K free",
+      "A>."
+     ],
+     "step": "T:DIR ONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>DIR ONE",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      "ONE                  1",
+      " 6 bytes in 2 files     330K free",
+      "A>MD SUB",
+      "A>."
+     ],
+     "step": "T:MD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 39",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT + SUB",
+      "  Volume in drive A: has no name",
+      "  Directory of A:\\",
+      " DAT      TXT         5 12-01-26 10:00a",
+      " .               <dir>  12-01-26 10:00a",
+      " ..              <dir>  12-01-26 10:00a",
+      "  5 bytes in 3 files     329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT + SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 38",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT",
+      "  Volume in drive A: has no name",
+      "  Directory of A:\\",
+      " DAT      TXT         5 12-01-26",
+      "  5 bytes in 1 file   329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>."
+     ],
+     "step": "T:MODE 37",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DIR DAT.TXT",
+      "   Volume in drive A: has no name",
+      "   Directory of A:\\",
+      "  DAT      TXT         5 12-01-26",
+      "   5 bytes in 1 file   329K free",
+      "  A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 12-01-26",
+      " 5 bytes in 1 file   329K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 31",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT",
+      "  Volume in drive A: has no name",
+      "  Directory of A:\\",
+      " DAT      TXT         5",
+      "  5 bytes in 1 file   329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 30",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT",
+      "  Volume in drive A: has no nam",
+      " e",
+      "  Directory of A:\\",
+      " DAT      TXT         5",
+      "  5 bytes in 1 file   329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>."
+     ],
+     "step": "T:MODE 23",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>DIR DAT.TXT",
+      "      Volume in drive A: has",
+      "      no name",
+      "      Directory of A:\\",
+      "     DAT      TXT         5",
+      "      5 bytes in 1 file   32",
+      "     9K free",
+      "     A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>."
+     ],
+     "step": "T:MODE 22",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>DIR DAT.TXT",
+      "      Volume in drive A: ha",
+      "     s no name",
+      "      Directory of A:\\",
+      "     DAT      TXT",
+      "      5 bytes in 1 file   3",
+      "     29K free",
+      "     A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "      A>."
+     ],
+     "step": "T:MODE 21",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "      A>DIR DAT.TXT",
+      "       Volume in drive A: h",
+      "      as no name",
+      "       Directory of A:\\",
+      "      DAT      TXT",
+      "       5 bytes in 1 file",
+      "      329K free",
+      "      A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         A>."
+     ],
+     "step": "T:MODE 15",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         A>DIR DAT.TXT",
+      "          Volume in driv",
+      "         e A: has no nam",
+      "         e",
+      "          Directory of A",
+      "         :\\",
+      "         DAT      TXT",
+      "          5 bytes in 1 f",
+      "         ile   329K free",
+      "         A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         A>DIR DAT.TXT",
+      "          Volume in driv",
+      "         e A: has no nam",
+      "         e",
+      "          Directory of A",
+      "         :\\",
+      "         DAT      TXT",
+      "          5 bytes in 1 f",
+      "         ile   329K free",
+      "         A>DIR DAT.TXT/W",
+      "          Volume in driv",
+      "         e A: has no nam",
+      "         e",
+      "          Directory of A",
+      "         :\\",
+      "         DAT     .TXT",
+      "          5 bytes in 1 f",
+      "         ile   329K free",
+      "         A>."
+     ],
+     "step": "T:DIR DAT.TXT/W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "          A>."
+     ],
+     "step": "T:MODE 12",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "          A>DIR DAT.TX",
+      "          T",
+      "           Volume in d",
+      "          rive A: has",
+      "          no name",
+      "           Directory o",
+      "          f A:\\",
+      "          DAT      TXT",
+      "           5 bytes in",
+      "          1 file   329",
+      "          K free",
+      "          A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "          rive A: has",
+      "          no name",
+      "           Directory o",
+      "          f A:\\",
+      "          DAT      TXT",
+      "           5 bytes in",
+      "          1 file   329",
+      "          K free",
+      "          A>DIR DAT.TX",
+      "          T/W",
+      "           Volume in d",
+      "          rive A: has",
+      "          no name",
+      "           Directory o",
+      "          f A:\\",
+      "          DAT     .TXT",
+      "           5 bytes in",
+      "          1 file   329",
+      "          K free",
+      "          A>."
+     ],
+     "step": "T:DIR DAT.TXT/W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>."
+     ],
+     "step": "T:SET DATE=",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date: ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>."
+     ],
+     "step": "T:SET DATE=X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (X): ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (X):",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (X):",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>."
+     ],
+     "step": "T:SET DATE=yMMD",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD): ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD):",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD):",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 12-01-2026",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD):",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY /T ONE.TXT DAT.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 12-01-26 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET TIME=24{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 12-01-26 10:00 {0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET TIME=12{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET DATE=DD/MM/YY{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 01-12-26 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET DATE=dmy{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 01-12-26 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET DATE=X{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 12-01-26 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET DATE={1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 12-01-26 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "DIR ONE{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}ONE      TXT         5{0D}{0A}ONE                  1{0D}{0A} 6 bytes in 2 files     330K free{0D}{0A}A>{1B}x4",
+    "MD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "MODE 39{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT + SUB{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 12-01-26 10:00a{0D}{0A}.               <dir>  12-01-26 10:00a{0D}{0A}..              <dir>  12-01-26 10:00a{0D}{0A} 5 bytes in 3 files     329K free{0D}{0A}A>{1B}x4",
+    "MODE 38{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 12-01-26{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 37{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 12-01-26{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 12-01-26{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 31{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 30{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 23{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 22{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT  {0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 21{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT  {0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 15{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT  {0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT/W{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT     .TXT{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 12{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT/W{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT     .TXT{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET DATE={1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 12-01-2026{0D}{0A}Enter new date: {1B}x4",
+    "{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "",
+    "SET DATE=X{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 12-01-2026{0D}{0A}Enter new date (X): {1B}x4",
+    "{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "",
+    "SET DATE=yMMD{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date (yMMD): {1B}x4",
+    "{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE",
+      "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "size": 1,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "DAT.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 20489
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20501
+     }
+    ],
+    "free": 329,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>."
+     ],
+     "step": "T:COPY /T ONE.TXT DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>."
+     ],
+     "step": "T:SET TIME=24",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>."
+     ],
+     "step": "T:SET TIME=12",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>."
+     ],
+     "step": "T:SET DATE=DD/MM/YY",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>."
+     ],
+     "step": "T:SET DATE=dmy",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>."
+     ],
+     "step": "T:SET DATE=X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>."
+     ],
+     "step": "T:SET DATE=",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>DIR ONE",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      "ONE                  1",
+      " 6 bytes in 2 files     330K free",
+      "A>."
+     ],
+     "step": "T:DIR ONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>DIR ONE",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      "ONE                  1",
+      " 6 bytes in 2 files     330K free",
+      "A>MD SUB",
+      "A>."
+     ],
+     "step": "T:MD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 39",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT + SUB",
+      "  Volume in drive A: has no name",
+      "  Directory of A:\\",
+      " DAT      TXT         5 26-12-01 10:00a",
+      " .               <dir>  26-12-01 10:00a",
+      " ..              <dir>  26-12-01 10:00a",
+      "  5 bytes in 3 files     329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT + SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 38",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT",
+      "  Volume in drive A: has no name",
+      "  Directory of A:\\",
+      " DAT      TXT         5 26-12-01",
+      "  5 bytes in 1 file   329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>."
+     ],
+     "step": "T:MODE 37",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DIR DAT.TXT",
+      "   Volume in drive A: has no name",
+      "   Directory of A:\\",
+      "  DAT      TXT         5 26-12-01",
+      "   5 bytes in 1 file   329K free",
+      "  A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01",
+      " 5 bytes in 1 file   329K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 31",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT",
+      "  Volume in drive A: has no name",
+      "  Directory of A:\\",
+      " DAT      TXT         5",
+      "  5 bytes in 1 file   329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 30",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT",
+      "  Volume in drive A: has no nam",
+      " e",
+      "  Directory of A:\\",
+      " DAT      TXT         5",
+      "  5 bytes in 1 file   329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>."
+     ],
+     "step": "T:MODE 23",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>DIR DAT.TXT",
+      "      Volume in drive A: has",
+      "      no name",
+      "      Directory of A:\\",
+      "     DAT      TXT         5",
+      "      5 bytes in 1 file   32",
+      "     9K free",
+      "     A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>."
+     ],
+     "step": "T:MODE 22",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>DIR DAT.TXT",
+      "      Volume in drive A: ha",
+      "     s no name",
+      "      Directory of A:\\",
+      "     DAT      TXT",
+      "      5 bytes in 1 file   3",
+      "     29K free",
+      "     A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "      A>."
+     ],
+     "step": "T:MODE 21",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "      A>DIR DAT.TXT",
+      "       Volume in drive A: h",
+      "      as no name",
+      "       Directory of A:\\",
+      "      DAT      TXT",
+      "       5 bytes in 1 file",
+      "      329K free",
+      "      A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         A>."
+     ],
+     "step": "T:MODE 15",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         A>DIR DAT.TXT",
+      "          Volume in driv",
+      "         e A: has no nam",
+      "         e",
+      "          Directory of A",
+      "         :\\",
+      "         DAT      TXT",
+      "          5 bytes in 1 f",
+      "         ile   329K free",
+      "         A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         A>DIR DAT.TXT",
+      "          Volume in driv",
+      "         e A: has no nam",
+      "         e",
+      "          Directory of A",
+      "         :\\",
+      "         DAT      TXT",
+      "          5 bytes in 1 f",
+      "         ile   329K free",
+      "         A>DIR DAT.TXT/W",
+      "          Volume in driv",
+      "         e A: has no nam",
+      "         e",
+      "          Directory of A",
+      "         :\\",
+      "         DAT     .TXT",
+      "          5 bytes in 1 f",
+      "         ile   329K free",
+      "         A>."
+     ],
+     "step": "T:DIR DAT.TXT/W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "          A>."
+     ],
+     "step": "T:MODE 12",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "          A>DIR DAT.TX",
+      "          T",
+      "           Volume in d",
+      "          rive A: has",
+      "          no name",
+      "           Directory o",
+      "          f A:\\",
+      "          DAT      TXT",
+      "           5 bytes in",
+      "          1 file   329",
+      "          K free",
+      "          A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "          rive A: has",
+      "          no name",
+      "           Directory o",
+      "          f A:\\",
+      "          DAT      TXT",
+      "           5 bytes in",
+      "          1 file   329",
+      "          K free",
+      "          A>DIR DAT.TX",
+      "          T/W",
+      "           Volume in d",
+      "          rive A: has",
+      "          no name",
+      "           Directory o",
+      "          f A:\\",
+      "          DAT     .TXT",
+      "           5 bytes in",
+      "          1 file   329",
+      "          K free",
+      "          A>."
+     ],
+     "step": "T:DIR DAT.TXT/W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>."
+     ],
+     "step": "T:SET DATE=",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date: ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>."
+     ],
+     "step": "T:SET DATE=X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X): ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>."
+     ],
+     "step": "T:SET DATE=yMMD",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD): ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD):",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD):",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD):",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY /T ONE.TXT DAT.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET TIME=24{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01 10:00 {0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET TIME=12{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET DATE=DD/MM/YY{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 01-12-26 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET DATE=dmy{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 01-12-26 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET DATE=X{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET DATE={1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "DIR ONE{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}ONE      TXT         5{0D}{0A}ONE                  1{0D}{0A} 6 bytes in 2 files     330K free{0D}{0A}A>{1B}x4",
+    "MD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "MODE 39{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT + SUB{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01 10:00a{0D}{0A}.               <dir>  26-12-01 10:00a{0D}{0A}..              <dir>  26-12-01 10:00a{0D}{0A} 5 bytes in 3 files     329K free{0D}{0A}A>{1B}x4",
+    "MODE 38{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 37{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 31{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 30{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 23{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 22{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT  {0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 21{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT  {0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 15{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT  {0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT/W{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT     .TXT{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 12{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT/W{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT     .TXT{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET DATE={1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date: {1B}x4",
+    "{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "",
+    "SET DATE=X{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date (X): {1B}x4",
+    "{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "",
+    "SET DATE=yMMD{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date (yMMD): {1B}x4",
+    "{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE",
+      "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "size": 1,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "DAT.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 20489
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20501
+     }
+    ],
+    "free": 329,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>."
+     ],
+     "step": "T:COPY /T ONE.TXT DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>."
+     ],
+     "step": "T:SET TIME=24",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>."
+     ],
+     "step": "T:SET TIME=12",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>."
+     ],
+     "step": "T:SET DATE=DD/MM/YY",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY /T ONE.TXT DAT.TXT",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>."
+     ],
+     "step": "T:SET DATE=dmy",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET TIME=24",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00",
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>."
+     ],
+     "step": "T:SET DATE=X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 5 bytes in 1 file   330K free",
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET TIME=12",
+      "A>SET DATE=DD/MM/YY",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>."
+     ],
+     "step": "T:SET DATE=",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=dmy",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "DAT      TXT         5 01-12-26 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>DIR ONE",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      "ONE                  1",
+      " 6 bytes in 2 files     330K free",
+      "A>."
+     ],
+     "step": "T:DIR ONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=X",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>SET DATE=",
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01 10:00a",
+      " 5 bytes in 1 file   330K free",
+      "A>DIR ONE",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "ONE      TXT         5",
+      "ONE                  1",
+      " 6 bytes in 2 files     330K free",
+      "A>MD SUB",
+      "A>."
+     ],
+     "step": "T:MD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 39",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT + SUB",
+      "  Volume in drive A: has no name",
+      "  Directory of A:\\",
+      " DAT      TXT         5 26-12-01 10:00a",
+      " .               <dir>  26-12-01 10:00a",
+      " ..              <dir>  26-12-01 10:00a",
+      "  5 bytes in 3 files     329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT + SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 38",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT",
+      "  Volume in drive A: has no name",
+      "  Directory of A:\\",
+      " DAT      TXT         5 26-12-01",
+      "  5 bytes in 1 file   329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>."
+     ],
+     "step": "T:MODE 37",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  A>DIR DAT.TXT",
+      "   Volume in drive A: has no name",
+      "   Directory of A:\\",
+      "  DAT      TXT         5 26-12-01",
+      "   5 bytes in 1 file   329K free",
+      "  A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR DAT.TXT",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "DAT      TXT         5 26-12-01",
+      " 5 bytes in 1 file   329K free",
+      "A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 31",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT",
+      "  Volume in drive A: has no name",
+      "  Directory of A:\\",
+      " DAT      TXT         5",
+      "  5 bytes in 1 file   329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>."
+     ],
+     "step": "T:MODE 30",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " A>DIR DAT.TXT",
+      "  Volume in drive A: has no nam",
+      " e",
+      "  Directory of A:\\",
+      " DAT      TXT         5",
+      "  5 bytes in 1 file   329K free",
+      " A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>."
+     ],
+     "step": "T:MODE 23",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>DIR DAT.TXT",
+      "      Volume in drive A: has",
+      "      no name",
+      "      Directory of A:\\",
+      "     DAT      TXT         5",
+      "      5 bytes in 1 file   32",
+      "     9K free",
+      "     A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>."
+     ],
+     "step": "T:MODE 22",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     A>DIR DAT.TXT",
+      "      Volume in drive A: ha",
+      "     s no name",
+      "      Directory of A:\\",
+      "     DAT      TXT",
+      "      5 bytes in 1 file   3",
+      "     29K free",
+      "     A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "      A>."
+     ],
+     "step": "T:MODE 21",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "      A>DIR DAT.TXT",
+      "       Volume in drive A: h",
+      "      as no name",
+      "       Directory of A:\\",
+      "      DAT      TXT",
+      "       5 bytes in 1 file",
+      "      329K free",
+      "      A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         A>."
+     ],
+     "step": "T:MODE 15",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         A>DIR DAT.TXT",
+      "          Volume in driv",
+      "         e A: has no nam",
+      "         e",
+      "          Directory of A",
+      "         :\\",
+      "         DAT      TXT",
+      "          5 bytes in 1 f",
+      "         ile   329K free",
+      "         A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "         A>DIR DAT.TXT",
+      "          Volume in driv",
+      "         e A: has no nam",
+      "         e",
+      "          Directory of A",
+      "         :\\",
+      "         DAT      TXT",
+      "          5 bytes in 1 f",
+      "         ile   329K free",
+      "         A>DIR DAT.TXT/W",
+      "          Volume in driv",
+      "         e A: has no nam",
+      "         e",
+      "          Directory of A",
+      "         :\\",
+      "         DAT     .TXT",
+      "          5 bytes in 1 f",
+      "         ile   329K free",
+      "         A>."
+     ],
+     "step": "T:DIR DAT.TXT/W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "          A>."
+     ],
+     "step": "T:MODE 12",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "          A>DIR DAT.TX",
+      "          T",
+      "           Volume in d",
+      "          rive A: has",
+      "          no name",
+      "           Directory o",
+      "          f A:\\",
+      "          DAT      TXT",
+      "           5 bytes in",
+      "          1 file   329",
+      "          K free",
+      "          A>."
+     ],
+     "step": "T:DIR DAT.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "          rive A: has",
+      "          no name",
+      "           Directory o",
+      "          f A:\\",
+      "          DAT      TXT",
+      "           5 bytes in",
+      "          1 file   329",
+      "          K free",
+      "          A>DIR DAT.TX",
+      "          T/W",
+      "           Volume in d",
+      "          rive A: has",
+      "          no name",
+      "           Directory o",
+      "          f A:\\",
+      "          DAT     .TXT",
+      "           5 bytes in",
+      "          1 file   329",
+      "          K free",
+      "          A>."
+     ],
+     "step": "T:DIR DAT.TXT/W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>."
+     ],
+     "step": "T:SET DATE=",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date: ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>."
+     ],
+     "step": "T:SET DATE=X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X): ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>."
+     ],
+     "step": "T:SET DATE=yMMD",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD): ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD):",
+      "A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD):",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>SET DATE=",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date:",
+      "A>SET DATE=X",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (X):",
+      "A>SET DATE=yMMD",
+      "A>DATE",
+      "Current date is Tue 2026-12-01",
+      "Enter new date (yMMD):",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY /T ONE.TXT DAT.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET TIME=24{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01 10:00 {0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET TIME=12{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET DATE=DD/MM/YY{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 01-12-26 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET DATE=dmy{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 01-12-26 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET DATE=X{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "SET DATE={1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01 10:00a{0D}{0A} 5 bytes in 1 file   330K free{0D}{0A}A>{1B}x4",
+    "DIR ONE{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}ONE      TXT         5{0D}{0A}ONE                  1{0D}{0A} 6 bytes in 2 files     330K free{0D}{0A}A>{1B}x4",
+    "MD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "MODE 39{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT + SUB{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01 10:00a{0D}{0A}.               <dir>  26-12-01 10:00a{0D}{0A}..              <dir>  26-12-01 10:00a{0D}{0A} 5 bytes in 3 files     329K free{0D}{0A}A>{1B}x4",
+    "MODE 38{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 37{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5 26-12-01{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 31{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 30{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 23{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT         5{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 22{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT  {0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 21{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT  {0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 15{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT  {0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT/W{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT     .TXT{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 12{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT      TXT{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "DIR DAT.TXT/W{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}DAT     .TXT{0D}{0A} 5 bytes in 1 file   329K free{0D}{0A}A>{1B}x4",
+    "MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "SET DATE={1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date: {1B}x4",
+    "{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "",
+    "SET DATE=X{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date (X): {1B}x4",
+    "{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "",
+    "SET DATE=yMMD{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DATE{1B}K{1B}x4{0D}{0D}{0A}Current date is Tue 2026-12-01{0D}{0A}Enter new date (yMMD): {1B}x4",
+    "{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:ONE.TXT=\"one\\r\\n\"",
+  "F:ONE=\"x\"",
+  "T:MODE 80",
+  "T:COPY /T ONE.TXT DAT.TXT",
+  "T:DIR DAT.TXT",
+  "T:SET TIME=24",
+  "T:DIR DAT.TXT",
+  "T:SET TIME=12",
+  "T:SET DATE=DD/MM/YY",
+  "T:DIR DAT.TXT",
+  "T:SET DATE=dmy",
+  "T:DIR DAT.TXT",
+  "T:SET DATE=X",
+  "T:DIR DAT.TXT",
+  "T:SET DATE=",
+  "T:DIR DAT.TXT",
+  "T:DIR ONE",
+  "T:MD SUB",
+  "T:MODE 39",
+  "T:DIR DAT.TXT + SUB",
+  "T:MODE 38",
+  "T:DIR DAT.TXT",
+  "T:MODE 37",
+  "T:DIR DAT.TXT",
+  "T:MODE 32",
+  "T:DIR DAT.TXT",
+  "T:MODE 31",
+  "T:DIR DAT.TXT",
+  "T:MODE 30",
+  "T:DIR DAT.TXT",
+  "T:MODE 23",
+  "T:DIR DAT.TXT",
+  "T:MODE 22",
+  "T:DIR DAT.TXT",
+  "T:MODE 21",
+  "T:DIR DAT.TXT",
+  "T:MODE 15",
+  "T:DIR DAT.TXT",
+  "T:DIR DAT.TXT/W",
+  "T:MODE 12",
+  "T:DIR DAT.TXT",
+  "T:DIR DAT.TXT/W",
+  "T:MODE 80",
+  "T:MODE 80",
+  "T:SET DATE=",
+  "Q:DATE",
+  "K:\\r",
+  "P:",
+  "T:SET DATE=X",
+  "Q:DATE",
+  "K:\\r",
+  "P:",
+  "T:SET DATE=yMMD",
+  "Q:DATE",
+  "K:\\r",
+  "P:"
+ ]
+}

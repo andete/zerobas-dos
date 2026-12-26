@@ -1,0 +1,44 @@
+# phase 4: % in batch files and typed lines, quotes, a batch file in a pipe, input that ends, PAUSE
+F:HELLO.COM=1109010E09CD0500C948454c4c4f2052414e0d0a24
+F:FILT.COM=11008021010006000E48CD0500B7C011008021010006010E49CD0500C30001
+F:V.BAT="ECHO [%V%] [%v%] [%V] [%V %] [%PATH%] [%1%V%] [%a%b%c%]\r\nECHO %V% %\r\nECHO %1x%2y% z\r\n"
+F:NIL.BAT="ECHO bat %1\r\nHELLO\r\n"
+F:Q.BAT="ECHO 1=%1 2=%2 3=%3 4=%4\r\n"
+F:ANS.TXT="n"
+F:NONL.TXT="ECHO x"
+T:MODE 80
+T:SET V=val
+T:V p q
+T:ECHO [%V%] [%V] %% %1 %x
+T:NIL x | HELLO
+T:ECHO x | NIL y | HELLO
+T:NIL z >O.TXT | HELLO
+T:TYPE O.TXT
+T:Q a "b c"d e
+T:Q "" b
+T:Q "a b
+T:Q a"b c" d
+T:Q /X,,b /Y
+T:Q/X y
+T:ECHO "a|b" | FILT
+T:ECHO "a > O2.TXT
+T:ECHO a" >O3.TXT "b
+T:TYPE O3.TXT
+T:SET Z="q"
+T:SET Z
+Q:PAUSE  two blanks
+K:x
+P:
+Q:PAUSE,
+K:\r
+P:
+T:PAUSE <ANS.TXT
+T:DEL NONL.TXT + *.* <ANS.TXT
+T:DATE <ANS.TXT
+T:DIR *.TXT
+T:SET ECHO=ON
+T:NIL z
+T:SET PROMPT=ON
+T:NIL z >O4.TXT
+T:TYPE O4.TXT
+T:SET ECHO=OFF

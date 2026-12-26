@@ -667,7 +667,7 @@ wboot:  ld sp,STKW
         ld (errh),hl
         ld a,(code+1)           ; .OKCMD, .BADCM: a shell that ran the command it was given, or did not find it. It runs
         cp 8Ch                  ; again as it is in memory: nothing loaded, no handle closed; $0037 = 0 tells it so, $FF:
-        jr z,silent             ; loaded. Not documented (dos2shell_20261226.out)
+        jr z,silent             ; loaded. LOAD_FLAG (Program Interface, 3.5; dos2shell_20261226.out)
         cp 8Eh
         jr z,silent
         ld bc,0061h             ; join 0: handles, segments and processes of whatever ran before are gone

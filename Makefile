@@ -55,7 +55,7 @@ build/COMMAND.COM: src/command/command.asm src/inc/reloc.inc tools/reloc.py buil
 	$(PYTHON) -u tools/reloc.py command
 
 # MSX-DOS 2 (docs/dos2-plan.md): the resident part is assembled for $DB00 on its own, as DOS 1's
-dos2: build/MSXDOS2.SYS
+dos2: build/MSXDOS2.SYS build/COMMAND2.COM
 
 build/resident2.bin: src/msxdos2/resident.asm src/inc/msxdos2.inc Makefile
 	@mkdir -p build
@@ -67,6 +67,21 @@ build/MSXDOS2.SYS: src/msxdos2/msxdos2.asm build/resident2.bin src/inc/msxdos2.i
 	cd src/msxdos2 && $(PASMO) msxdos2.asm ../../$@ ../../build/msxdos2.sym > ../../build/msxdos2.log 2>&1 || { cat ../../build/msxdos2.log; exit 1; }
 	@$(PYTHON) -c "import os; s={l.split()[0]:int(l.split()[2].rstrip('H'),16) for l in open('build/resident2.sym') if ' EQU ' in l.replace(chr(9),' ')}; \
 	  print('MSXDOS2.SYS: %d bytes; resident %04X-%04X, variables and stacks to %04X' % (os.path.getsize('build/MSXDOS2.SYS'), s['RBASE'], s['r_fend'], s['r_vend']))"
+
+# COMMAND2.COM (docs/command2-build.md): the resident part for $D600 and for $D500, what differs its relocation table;
+# the file, with both in it, without the variables behind it
+build/c2res.bin: src/command2/resident.asm src/inc/command2.inc tools/reltab.py
+	@mkdir -p build
+	@printf 'RORG equ 0D600h\n include "resident.asm"\n' > build/c2res_d6.asm
+	@printf 'RORG equ 0D500h\n include "resident.asm"\n' > build/c2res_d5.asm
+	cd src/command2 && for p in d6 d5; do $(PASMO) -I . -I ../inc ../../build/c2res_$$p.asm ../../build/c2res_$$p.bin ../../build/c2res_$$p.sym > ../../build/c2res.log 2>&1 || { cat ../../build/c2res.log; exit 1; }; done
+	@$(PYTHON) tools/reltab.py build/c2res_d6.bin build/c2res_d5.bin build/c2res.rel
+	@cp build/c2res_d6.bin $@
+
+build/COMMAND2.COM: src/command2/*.asm src/inc/command2.inc build/c2res.bin
+	cd src/command2 && $(PASMO) shell.asm ../../$@ ../../build/command2.sym > ../../build/command2.log 2>&1 || { cat ../../build/command2.log; exit 1; }
+	@$(PYTHON) -c "import os; s={l.split()[0]:int(l.split()[2].rstrip('H'),16) for l in open('build/command2.sym') if ' EQU ' in l.replace(chr(9),' ')}; \
+	  os.truncate('$@', s['tr_top']-s['TR']); assert s['VARSEND']<=s['CREC'] and s['CBUF']+s['STKGAP']+s['TRLEN']<0x7E00; print('COMMAND2.COM: %d bytes; variables %04X-%04X' % (os.path.getsize('$@'), s['VARS'], s['VARSEND']))"
 
 release: dos
 	$(PYTHON) -u tools/make_release.py

@@ -9,7 +9,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 `SET` lists all items, `SET NAME` shows one value, `SET NAME=value` or `SET NAME value` sets it, `SET NAME=` removes it. The case of the value
 is kept; the name's does not matter. An item that is not there shows an empty line. A name with characters that are not allowed in a
-filename is refused `[P]`; `SET A*B=1` printed nothing here, and whether the item was made was not looked at.
+filename is refused `[P]`; `SET A:B=1` and `SET /X` are `*** Invalid environment string` `[M [odd2](../../tests/recorded2/d2_odd2.json)]`.
 
 At the start `[M [env](../../tests/recorded2/d2_env.json), [autoexec](../../tests/recorded2/d2_autoexec.json)]`:
 
@@ -21,7 +21,7 @@ At the start `[M [env](../../tests/recorded2/d2_env.json), [autoexec](../../test
 | PROMPT | `OFF` | ON: the prompt shows the directory, `A:\SUB>` |
 | PATH | `;` | where commands are looked for |
 | TIME | `12` | 24: times as 24 hours |
-| DATE | `yy-mm-dd` or `mm-dd-yy` | by the machine; the order in DIR and DATE |
+| DATE | `yy-mm-dd` or `mm-dd-yy` | by the machine; the order in DIR and DATE, from its first letter, D, M or Y. Empty or anything else: the machine's own order `[M [odd4](../../tests/recorded2/d2_odd4.json)]` |
 | TEMP | `A:\` | where the files for pipes are made |
 | KHELP, HELP | `A:\KHELP`, `A:\HELP` | where HELP looks |
 | SHELL | `A:\COMMAND2.COM` | what is loaded again after a program |
@@ -35,12 +35,15 @@ At the start `[M [env](../../tests/recorded2/d2_env.json), [autoexec](../../test
 
 `PATH` shows the list, `;` alone or `; \BIN; A:\OTHER`; the `;` in front stands for the current directory. `PATH \BIN` sets a new list, `PATH
 +A:\OTHER` adds, `PATH -A:\OTHER` takes away. A path that does not exist is taken without an error. `PATH ;` changed nothing: the list
-stayed `; \BIN`.
+stayed `; \BIN`. The list is kept in capitals; adding a path that is in it moves that to the end; taking away one that is not is `*** Invalid
+pathname`. After `SET PATH=` there is no list, and `PATH` shows nothing `[M [odd2](../../tests/recorded2/d2_odd2.json)]`.
 
 ## SHELL and loading again `[M [shell](../../tests/recorded2/d2_shell.json)]`
 
 After a program that has used the memory, COMMAND2.COM loads the rest of itself from the file SHELL names. With SHELL set to a copy in
 another directory and the first file renamed away, programs still end at a prompt.
+
+Ours keeps a copy of itself in memory below the program's stack, and reads the file only when a program has used that.
 
 ## Open
 

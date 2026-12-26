@@ -1,0 +1,7 @@
+Result: 36 shells started inside each other: the original refuses 13, ours 19 (Not enough memory), and both go on
+Command: sh probes/dos/runs/dos2cmd.sh deep (2026-12-26; MSXDOS2.SYS 2.30 3da0efc5 with COMMAND2.COM 2.31 1d780393; ours: 4f6e4a4b, 12672 bytes)
+
+== 
+13
+== ours
+19

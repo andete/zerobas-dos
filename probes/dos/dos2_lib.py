@@ -9,6 +9,7 @@ for, image to image (dos_capture.copy_file: hashed, never read).
 """
 import hashlib
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -78,6 +79,14 @@ def system_files():
             fat12_add(b, *name.split("."), open(os.path.join(p, name), "rb").read())
         return bytes(b)
     return open(p, "rb").read()
+
+
+def ours(name):
+    """a folder for $DOS2SUBJECT with this one file from build/: the other system file stays the original"""
+    d = probe_tmp.tmp("ours_" + name[:3])
+    os.makedirs(d, exist_ok=True)
+    shutil.copy(os.path.join(HERE, "..", "..", "build", name), d)
+    return d
 
 
 def make_disk(files=(), original=(), src=None, himem=None):

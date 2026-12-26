@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # MSX-DOS 2 — plan (DRAFT, 2026-12-26)
 
-Phases 1 (**go**), 2 and 3 are done (below): MSXDOS2.SYS is written, COMMAND2.COM is next. MSX-DOS 1 stays as it is. Points marked **ruled** are Joost's; the rest is proposed.
+Phases 1 (**go**) to 4 are done (below): MSXDOS2.SYS and COMMAND2.COM are written, the separate tools are next. MSX-DOS 1 stays as it is. Points marked **ruled** are Joost's; the rest is proposed.
 
 ## Scope
 
@@ -74,7 +74,8 @@ The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
 3. **MSXDOS2.SYS**, tested with the original COMMAND2.COM. **Done 2026-12-26:** 2273 bytes, on published kernel entries
    only; all 88 recorded sessions agree with it in the original's place ([dos2-build.md](dos2-build.md)).
 4. **COMMAND2.COM**: line editor and simple commands; directories and file commands; batch files and environment;
-   redirection and pipes. Tested with the original MSXDOS2.SYS too.
+   redirection and pipes. **Done 2026-12-26:** 12672 bytes; all 109 recorded sessions agree with it, on the original
+   MSXDOS2.SYS and on ours, as fast as the original ([command2-build.md](command2-build.md)).
 5. **The separate tools:** XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK, UNDEL, each with its page and recorded answers.
 6. **Programs, real hardware, release.** Later: zerobas's kernel.
 
@@ -87,7 +88,7 @@ without them is not finished.
 - Going through `$F37D` costs 0.1 to 0.2 ms a call and no difference in behaviour was found ([dos2-build.md](dos2-build.md)). The
   unpublished direct way stays a fallback, and would need a ruling first.
 - CHKDSK, FIXDISK and UNDEL repair disks: a mistake there loses data. They come last and need the hardest tests.
-- COMMAND2.COM is about three times COMMAND.COM (15.5 KB against 5 KB).
+- COMMAND2.COM is about three times COMMAND.COM (15.5 KB against 5 KB); ours is 12.4 KB.
 - CI has no free DOS 2 kernel of ours to run on. Whether a Nextor ROM may be used there has to be checked against its
   licence.
 

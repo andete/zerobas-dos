@@ -14,6 +14,7 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "probes", "dos"))
 sys.path.insert(0, os.path.join(REPO, "probes", "lib"))
+import probe_tmp  # noqa: E402
 import session2_probe as S  # noqa: E402
 
 REFUSED = [["T:TYPE *.*"], ["T:TYPE COMMAND2"], ["T:COPY *.COM CON"], ["T:CONCAT *.SYS X"], ["T:FILT <MSXDOS2.SYS"],
@@ -58,16 +59,27 @@ def main():
             bad.append(f"not seen: {what}")
     copyright = copy.deepcopy(a)                  # what ours may differ in ($DOS2SUBJECT), and nothing more
     copyright["stream"][0] = "MSX-DOS version 2.30{0D}{0A}" + S.THEIRS + "{0D}{0A}"
-    if S.THEIRS in S.as_ours(copyright)["stream"][0] or S.as_ours(a)["steps"] != a["steps"]:
+    ours = probe_tmp.tmp("ours")                  # a folder with both files of ours
+    os.makedirs(ours, exist_ok=True)
+    for n in ("MSXDOS2.SYS", "COMMAND2.COM"):
+        open(os.path.join(ours, n), "w").close()
+    if S.THEIRS in S.as_ours(copyright, ours)["stream"][0] or S.as_ours(a, ours)["steps"] != a["steps"]:
         bad.append("as_ours: not only the copyright line")
     stamped = next(i for i, e in enumerate(a["disk"]["entries"]) if e["time"])
-    for late, ours, same in ((2, "x", True), (3, "x", False), (2, "", False)):
+    for late, subject, same in ((8, "x", True), (9, "x", False), (2, "", False)):
         b = copy.deepcopy(a)
         b["disk"]["entries"][stamped]["time"] += late
-        os.environ["DOS2SUBJECT"] = ours
+        os.environ["DOS2SUBJECT"] = subject
         if (S.difference(a, b) is None) != same:
-            bad.append(f"a time {late * 2} s later, ours={bool(ours)}: judged wrongly")
+            bad.append(f"a time {late * 2} s later, ours={bool(subject)}: judged wrongly")
+    os.environ["DOS2SUBJECT"] = "x"
+    for x, y, same in (("9 10:01a", "9 10:02a", True), ("9 10:01a", "9 10:03a", False), ("8 10:01a", "9 10:01a", False),
+                       ("10:59a", "11:00a", True)):
+        if S.near(x, y) != same:
+            bad.append(f"near({x!r}, {y!r}): judged wrongly")
     del os.environ["DOS2SUBJECT"]
+    if S.near("10:01a", "10:02a"):
+        bad.append("near: a minute allowed without a file of ours")
     print("\n".join(bad) if bad else f"session2: guard and comparison OK, {len(names)} recordings match their scripts")
     return 1 if bad else 0
 
