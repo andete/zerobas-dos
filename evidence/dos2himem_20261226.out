@@ -1,0 +1,36 @@
+Result: from CALL SYSTEM MSXDOS2.SYS finds the command at $0080 or a zero, and $F340 = F3h; the original places itself at the same addresses however low HIMEM is
+Command: sh probes/dos/runs/dos2sys.sh in (2026-12-26; MSXDOS2.SYS 2.30 3da0efc5 with COMMAND2.COM 2.31 1d780393; ours: 1a7c6d10, 2273 bytes)
+
+CALL SYSTEM C20: SP=C1FA $F340=F3 $0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ........................
+CALL SYSTEM ST: SP=C1FA $F340=F3 $0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ........................
+CALL SYSTEM GT: SP=C1FA $F340=F3 $0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ........................
+CALL SYSTEM(\"ECHO from Basic\") C20: SP=C1FA $F340=F3 $0080: 0f 45 43 48 4f 20 66 72 6f 6d 20 42 61 73 69 63 00 00 00 00 00 00 00 00 .ECHO from Basic........
+CALL SYSTEM(\"ECHO from Basic\") ST: SP=C1FA $F340=F3 $0080: 0f 45 43 48 4f 20 66 72 6f 6d 20 42 61 73 69 63 00 00 00 00 00 00 00 00 .ECHO from Basic........
+CALL SYSTEM(\"ECHO from Basic\") GT: SP=C1FA $F340=F3 $0080: 0f 45 43 48 4f 20 66 72 6f 6d 20 42 61 73 69 63 00 00 00 00 00 00 00 00 .ECHO from Basic........
+CALL SYSTEM(\"\") C20: SP=C1FA $F340=F3 $0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ........................
+CALL SYSTEM(\"\") ST: SP=C1FA $F340=F3 $0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ........................
+CALL SYSTEM(\"\") GT: SP=C1FA $F340=F3 $0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ........................
+== HIMEM lowered to E780 by the boot sector
+MSXDOS2.SYS 3da0efc5 4870 bytes
+COMMAND2.COM 1d780393 15708 bytes
+D2IN.COM: 5281 bytes
+
+===== ST: done resumed=
+   $F340=F3
+   HIMEM=E780 $0000 -> DD03  $0005 -> D606  SP=D5FE
+== HIMEM lowered to E300 by the boot sector
+MSXDOS2.SYS 3da0efc5 4870 bytes
+COMMAND2.COM 1d780393 15708 bytes
+D2IN.COM: 5281 bytes
+
+===== ST: done resumed=
+   $F340=F3
+   HIMEM=E300 $0000 -> DD03  $0005 -> D606  SP=D5FE
+== HIMEM lowered to DF00 by the boot sector
+MSXDOS2.SYS 3da0efc5 4870 bytes
+COMMAND2.COM 1d780393 15708 bytes
+D2IN.COM: 5281 bytes
+
+===== ST: done resumed=
+   $F340=F3
+   HIMEM=DF00 $0000 -> DD03  $0005 -> D606  SP=D5FE

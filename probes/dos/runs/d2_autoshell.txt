@@ -1,0 +1,12 @@
+# the SHELL item: inside AUTOEXEC.BAT, after it, and after a command given to CALL SYSTEM
+F:AUTOEXEC.BAT="MODE 80\r\nSET SHELL\r\nECHO --\r\nSET NEW=1\r\n"
+P:
+T:SET
+T:SET SHELL=
+Q:BASIC
+S:
+Q:CALL SYSTEM("SET SHELL")
+S:
+P:
+T:SET SHELL
+T:SET NEW

@@ -11,6 +11,9 @@ next one.
     DOS2DISK=... DOS2SYS=... python3 -u probes/dos/dos2in_probe.py --com [C20 ST GT]
 --com: the original MSXDOS2.SYS and COMMAND2.COM (from $DOS2SYS, an image or a folder, by default $DOS2DISK) start the same program
 as D2IN.COM, from AUTOEXEC.BAT: what a program finds, contract C.
+--basic: the disk boots into Disk BASIC (no MSXDOS2.SYS), where NAME makes our file MSXDOS2.SYS and CALL SYSTEM starts
+it, without and with a command: what stands at $0080 then.
+--himem=E500: our boot sector code sets HIMEM to that first; one line per kernel: where the two jumps and SP ended up.
 """
 import struct
 import sys
@@ -23,18 +26,35 @@ FN = {0x6F: "DOSVER", 0x19: "CURDRV", 0x0C: "CPMVER", 0x18: "LOGIN", 0x57: "GETD
 
 def main():
     com = "--com" in sys.argv
+    himem = next((int(a[8:], 16) for a in sys.argv if a.startswith("--himem=")), None)
     keys = [a for a in sys.argv[1:] if not a.startswith("--")] or list(L.REFERENCES)
     binary, syms = L.assemble("dos2in.asm")
+    basic = "--basic" in sys.argv
+    if basic:
+        img = L.make_disk(files=[("X", "SYS", binary)])
+        for cmd in ('CALL SYSTEM', 'CALL SYSTEM(\\"ECHO from Basic\\")', 'CALL SYSTEM(\\"\\")'):
+            tcl = "\n".join(['after time 16 { type "NAME \\"X.SYS\\" AS \\"MSXDOS2.SYS\\"\\r" }',
+                             f'after time 22 {{ type "{cmd}\\r" }}',
+                             'after time 34 { set f [open {OUT} w]; puts $f "REC [cap::read 0x8000 0x200]"; '
+                             'puts $f "SCREEN [cap::screen]"; close $f; exit }', ""])
+            for k, (lines, err) in L.on_all(keys, lambda k: L.run(k, img, tcl, f"dos2in_b{len(cmd)}", [(0x8000, 0x8200, "dos2in's records")])):
+                kv = {l.split(" ", 1)[0]: l.split(" ", 1)[1] for l in lines}
+                seg = [s for s in L.DC.segments(kv.get("REC", "")) if s["kind"] == "D"]
+                r = seg[0]["data"] if seg else b""
+                print(f"{cmd} {k}: " + (f"SP={struct.unpack_from('<H', r, 20)[0]:04X} $F340={r[496]:02X} $0080: {r[400:424].hex(' ')} "
+                      f"{''.join(chr(c) if 32 <= c < 127 else '.' for c in r[400:424])}" if r[:4] == b"D2IN" else f"NOT ENTERED {err}"
+                      + str(L.screen_text(kv.get("SCREEN", ""))[-6:] if "SCREEN" in kv else "")))
+        return
     if com:
         img = L.make_disk(files=[("D2IN", "COM", binary), ("AUTOEXEC", "BAT", b"D2IN one Two\r\n")],
-                          original=("MSXDOS2.SYS", "COMMAND2.COM"))
+                          original=("MSXDOS2.SYS", "COMMAND2.COM"), himem=himem)
         for e in L.DC.disk_contents(img)["entries"][:2]:
             print(f"{e['name']} {e['sha1'][:8]} {e['size']} bytes")
     else:
         img = L.make_disk(files=[("MSXDOS2", "SYS", binary)])
     tcl = "\n".join([
         "set ::last {}; set ::same 0; set ::polls 0; set ::resumed {}",
-        "proc dump {why} { set f [open {{OUT}} w]; puts $f \"WHY $why\"; puts $f \"REC [cap::read 0x8000 0x180]\"",
+        "proc dump {why} { set f [open {{OUT}} w]; puts $f \"WHY $why\"; puts $f \"REC [cap::read 0x8000 0x200]\"",
         "  puts $f \"SCREEN [cap::screen]\"; close $f; exit }",
         "proc poll {} { incr ::polls",
         "  set armed [expr {[cap::word 0x8000] eq 12868}]",          # "D2"
@@ -45,19 +65,23 @@ def main():
         "  if {$::polls > 160} { dump timeout; return }",
         "  after time 0.5 poll }",
         "after time 5 poll", ""])
-    own = [(0x8000, 0x8180, "dos2in's records"), (syms["testi"], syms["testi"] + 1, "dos2in's test counter")]
+    own = [(0x8000, 0x8200, "dos2in's records"), (syms["testi"], syms["testi"] + 1, "dos2in's test counter")]
     print(f"{'D2IN.COM' if com else 'stand-in MSXDOS2.SYS'}: {len(binary)} bytes")
-    for k, (lines, err) in L.on_all(keys, lambda k: L.run(k, img, tcl, "dos2in", own)):
+    for k, (lines, err) in L.on_all(keys, lambda k: L.run(k, img, tcl, f"dos2in{himem or 0:04X}", own)):
         kv = {l.split(" ", 1)[0]: l.split(" ", 1)[1] for l in lines}
         print(f"\n===== {k}: {kv.get('WHY', 'NO OUTPUT ' + err)}")
         seg = [s for s in L.DC.segments(kv.get("REC", "")) if s["kind"] == "D"]
         r = seg[0]["data"] if seg else b""
-        if r[:4] != b"D2IN" or len(r) != 0x180:
+        if r[:4] != b"D2IN" or len(r) != 0x200:
             print("   NOT ENTERED (no record)")
             for line in L.screen_text(kv["SCREEN"])[-6:] if "SCREEN" in kv else []:
                 print(f"   |{line}")
             continue
+        print(f"   $F340={r[496]:02X}")
         w = lambda o: struct.unpack_from("<H", r, o)[0]  # noqa: E731
+        if himem:
+            print(f"   HIMEM={w(48):04X} $0000 -> {w(39):04X}  $0005 -> {w(42):04X}  SP={w(20):04X}")
+            continue
         print(f"   entry AF={w(8):04X} BC={w(10):04X} DE={w(12):04X} HL={w(14):04X} IX={w(16):04X} IY={w(18):04X} SP={w(20):04X}"
               f"  AF'={w(22):04X} BC'={w(24):04X} DE'={w(26):04X} HL'={w(28):04X} I={r[30]:02X} interrupts={'on' if r[31] else 'off'}")
         print(f"   A8h={r[32]:02X} FFFFh={r[33]:02X}  mapper ports={r[34:38].hex(' ')}  HIMEM={w(48):04X}  HOKVLD={r[51]:02X}"

@@ -1,0 +1,18 @@
+Result: ours starts within 0.1 s of the original, CALL SYSTEM within 0.2 s; a call costs 0.1-0.2 ms more at 3.5 MHz, printing by 02h takes about a tenth longer
+Command: sh probes/dos/runs/dos2sys.sh time (2026-12-26; MSXDOS2.SYS 2.30 3da0efc5 with COMMAND2.COM 2.31 1d780393; ours: 1a7c6d10, 2273 bytes)
+
+C20 original: first character 10.22 s, prompt 13.37 s; CALL SYSTEM to the prompt 5.65 s
+C20 ours    : first character 10.18 s, prompt 13.40 s; CALL SYSTEM to the prompt 5.49 s
+C20 our warm boots: wboot 10.25 wb1 10.35 wbread 10.38 wbclos 12.04 wbgo 12.04 wboot 12.87 wb1 12.87 wbgo 12.87 wboot 34.28 wb1 34.39 wbread 34.42 wbclos 35.94 wbgo 35.94 wboot 36.94 wb1 36.94 wbgo 36.94
+C20 original ticks: 2000 x 19h: 70, 1000 x 02h: 79, 1000 x 06h: 39, 100 x 09h: 379, 500 x 6Bh, page 2: 259, 500 x 6Bh, page 1: 29, 500 x 2Ch: 30
+C20 ours     ticks: 2000 x 19h: 87, 1000 x 02h: 87, 1000 x 06h: 47, 100 x 09h: 383, 500 x 6Bh, page 2: 263, 500 x 6Bh, page 1: 33, 500 x 2Ch: 34
+ST original: first character 10.72 s, prompt 12.67 s; CALL SYSTEM to the prompt 4.20 s
+ST ours    : first character 10.71 s, prompt 12.66 s; CALL SYSTEM to the prompt 4.22 s
+ST our warm boots: wboot 10.73 wb1 10.74 wbread 10.75 wbclos 12.44 wbgo 12.44 wboot 12.58 wb1 12.58 wbgo 12.58 wboot 34.25 wb1 34.26 wbread 34.27 wbclos 35.96 wbgo 35.96 wboot 36.13 wb1 36.13 wbgo 36.13
+ST original ticks: 2000 x 19h: 17, 1000 x 02h: 20, 1000 x 06h: 9, 100 x 09h: 158, 500 x 6Bh, page 2: 55, 500 x 6Bh, page 1: 6, 500 x 2Ch: 7
+ST ours     ticks: 2000 x 19h: 27, 1000 x 02h: 26, 1000 x 06h: 14, 100 x 09h: 159, 500 x 6Bh, page 2: 58, 500 x 6Bh, page 1: 9, 500 x 2Ch: 10
+GT original: first character 11.42 s, prompt 13.36 s; CALL SYSTEM to the prompt 4.19 s
+GT ours    : first character 11.41 s, prompt 13.36 s; CALL SYSTEM to the prompt 4.21 s
+GT our warm boots: wboot 11.43 wb1 11.45 wbread 11.45 wbclos 13.14 wbgo 13.14 wboot 13.28 wb1 13.28 wbgo 13.28 wboot 34.25 wb1 34.26 wbread 34.27 wbclos 35.96 wbgo 35.96 wboot 36.13 wb1 36.13 wbgo 36.13
+GT original ticks: 2000 x 19h: 17, 1000 x 02h: 20, 1000 x 06h: 9, 100 x 09h: 158, 500 x 6Bh, page 2: 54, 500 x 6Bh, page 1: 6, 500 x 2Ch: 7
+GT ours     ticks: 2000 x 19h: 27, 1000 x 02h: 26, 1000 x 06h: 14, 100 x 09h: 159, 500 x 6Bh, page 2: 56, 500 x 6Bh, page 1: 9, 500 x 2Ch: 10

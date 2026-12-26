@@ -6,8 +6,8 @@ SPDX-License-Identifier: BSD-2-Clause
 # COMMAND2.COM — the commands of MSX-DOS 2
 
 What each command of MSX-DOS 2 does, as measured on ASCII's files: **MSXDOS2.SYS 2.30 with COMMAND2.COM 2.31**, on the
-kernels 2.20 (Philips NMS 8250 with ASCII's cartridge), 2.30 (Panasonic FS-A1ST) and 2.31 (FS-A1GT). zerobas-dos has no
-COMMAND2.COM yet: these pages are what ours will have to do. MSX-DOS 1's commands are in [docs/command](../command/README.md).
+kernels 2.20 (Philips NMS 8250 with ASCII's cartridge), 2.30 (Panasonic FS-A1ST) and 2.31 (FS-A1GT). zerobas-dos has an
+MSXDOS2.SYS ([dos2-build.md](../dos2-build.md)) but no COMMAND2.COM yet: these pages are what ours will have to do. MSX-DOS 1's commands are in [docs/command](../command/README.md).
 
 Measured on emulated machines only.
 

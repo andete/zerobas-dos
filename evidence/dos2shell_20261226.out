@@ -1,0 +1,906 @@
+Result: what the original MSXDOS2.SYS gives its shell and does when that ends: 98 runs, 34 cases; ours the same in all but the copyright line, SP, DE and IX
+Command: sh probes/dos/runs/dos2sys.sh shell (2026-12-26; MSXDOS2.SYS 2.30 3da0efc5 with COMMAND2.COM 2.31 1d780393; ours: 1a7c6d10, 2273 bytes)
+
+ours: the same in all 98 runs
+
+===== ret C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== ret ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== ret GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== jp0 C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== jp0 ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== jp0 GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 40{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term0 C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term0 ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term0 GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== auto C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== auto ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== auto GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== ctrlc C20: 3 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}shell 3{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== ctrlc ST: 3 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}shell 3{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== ctrlc GT: 3 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}shell 3{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== shell C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      env: [('SHELL', 'A:\\OTHER.COM')]
+
+===== shell ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      env: [('SHELL', 'A:\\OTHER.COM')]
+
+===== shell GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      env: [('SHELL', 'A:\\OTHER.COM')]
+
+===== stop C20: 2 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}shell 2{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== stop ST: 2 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}shell 2{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== stop GT: 2 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Ctrl-STOP pressed{0D}{0A}shell 2{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_01 C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_01 ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_01 GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 1{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_1F C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_1F ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_1F GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 31{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_20 C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_20 ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_20 GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 32{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_9D C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_9D ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_9D GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8C C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8C ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8C GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8D C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8D ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8D GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Command too long{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8E C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8E ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8E GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8F C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8F ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_8F GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Wrong version of command{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_C1 C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_C1 ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== term_C1 GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== none C20: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+
+===== none ST: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+
+===== none GT: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+
+===== drive D20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 01 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=1 $F340=F3 $0037=FF loaded
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== fromb D20: 0 starts
+   '{0D}{0A}Disk BASIC version 2.01{0D}{0A}'
+
+===== rename C20: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== rename ST: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== rename GT: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== handle_8C C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 6; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 7; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 8; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 9; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 10; parent process 1; 65h 00
+
+===== handle_8C ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 6; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 7; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 8; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 9; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 10; parent process 1; 65h 00
+
+===== handle_8C GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 6; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 7; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 8; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 9; parent process 1; 65h 00
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 10; parent process 1; 65h 00
+
+===== handle_14 C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== handle_14 ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== handle_14 GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 2{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 3{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 4{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 5{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}shell 6{0D}{0A}{0D}{0A}*** User error 20{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== rename_8C C20: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== rename_8C ST: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== rename_8C GT: 6 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}shell 2{0D}{0A}shell 3{0D}{0A}shell 4{0D}{0A}shell 5{0D}{0A}shell 6{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=00 the same copy again
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== abort C20: 2 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? Q{0D}{0A}Abort or Retry (A/R)? I{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? A{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 2{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== abort ST: 2 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? Q{0D}{0A}Abort or Retry (A/R)? I{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? A{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 2{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== abort GT: 2 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? Q{0D}{0A}Abort or Retry (A/R)? I{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? A{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}shell 2{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== akeys C20: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? 5{0D}{0A}Abort or Retry (A/R)?  {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {7F}{0D}{0A}Abort or Retry (A/R)? a{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== akeys ST: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? 5{0D}{0A}Abort or Retry (A/R)?  {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {7F}{0D}{0A}Abort or Retry (A/R)? a{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== akeys GT: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? 5{0D}{0A}Abort or Retry (A/R)?  {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {0D}{0A}Abort or Retry (A/R)? {7F}{0D}{0A}Abort or Retry (A/R)? a{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== actrlc C20: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? {0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? x{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== actrlc ST: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? {0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? x{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== actrlc GT: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? {0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? x{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== astop C20: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? {0D}{0A}*** Ctrl-STOP pressed{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? x{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== astop ST: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? {0D}{0A}*** Ctrl-STOP pressed{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? x{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== astop GT: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? {0D}{0A}*** Ctrl-STOP pressed{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? x{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== aahead C20: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== aahead ST: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== aahead GT: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== ikeys C20: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue...  {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+
+===== ikeys ST: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue...  {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+
+===== ikeys GT: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue...  {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+
+===== ictrlc C20: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}*** Ctrl-STOP pressed{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+
+===== ictrlc ST: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}*** Ctrl-STOP pressed{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+
+===== ictrlc GT: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... {0D}{0A}*** Ctrl-STOP pressed{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+
+===== iahead C20: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== iahead ST: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== iahead GT: 1 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... '
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+
+===== inodisk C20: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? R{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? A{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? '
+
+===== inodisk ST: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? R{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? A{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? '
+
+===== inodisk GT: 0 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}{0D}{0A}Insert COMMAND2.COM disk in drive A:{0D}{0A}Press any key to continue... x{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? R{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? A{0D}{0A}{0D}{0A}*** Disk operation aborted{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? '
+
+===== retry C20: 2 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? r{0D}{0A}shell 2{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== retry ST: 2 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? r{0D}{0A}shell 2{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+
+===== retry GT: 2 starts
+   'MSX-DOS version 2.30{0D}{0A}LINE2{0D}{0A}{0D}{0A}shell 1{0D}{0A}{0D}{0A}Not ready reading drive A:{0D}{0A}Abort or Retry (A/R)? r{0D}{0A}shell 2{0D}{0A}'
+AF=0044 BC=00FF HL=0000 IY=BB80 (SP)=0000
+      $0000: c3 03 dd 00 00 c3 06 db  FCBs: 000000000000000000000000 000000000000000000000000  DMA=0080 drive=0 $F340=F3 $0037=FF loaded
+      $0080: 12 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............
+      after it, to $00FF: zero
+      env: []
+      5Eh: 'COMMAND2.COM' error 00; HL, DE after it 0000 0000; free handle 5; parent process 1; 65h 00
+      $0080: 00 41 3a 5c 41 55 54 4f 45 58 45 43 2e 42 41 54 20 41 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 .A:\AUTOEXEC.BAT A:.............

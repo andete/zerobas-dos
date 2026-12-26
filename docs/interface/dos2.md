@@ -5,10 +5,14 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # MSX-DOS 2 — how MSXDOS2.SYS is started and what it can use
 
-The first DOS 2 page: what phase 1 of [dos2-plan.md](../dos2-plan.md) measured. `[P]` is published by ASCII: System 2.00
+What phases 1 and 3 of [dos2-plan.md](../dos2-plan.md) measured. How ours is built: [dos2-build.md](../dos2-build.md). `[P]` is published by ASCII: System 2.00
 (the MSX-DOS 2 System Specification, 1986), Function and Program Interface (2.20). `[M]` is measured black-box:
 **in** = [dos2in_20261226.out](../../evidence/dos2in_20261226.out), **pub** =
-[dos2pub_20261226.out](../../evidence/dos2pub_20261226.out). `[A]` is open. The kernels: 2.20 (cartridge in an NMS 8250,
+[dos2pub_20261226.out](../../evidence/dos2pub_20261226.out), **shell** =
+[dos2shell_20261226.out](../../evidence/dos2shell_20261226.out) (a program of ours in COMMAND2.COM's place), **hand** =
+[dos2hand_20261226.out](../../evidence/dos2hand_20261226.out), **call** =
+[dos2call_20261226.out](../../evidence/dos2call_20261226.out), **himem** =
+[dos2himem_20261226.out](../../evidence/dos2himem_20261226.out). `[A]` is open. The kernels: 2.20 (cartridge in an NMS 8250,
 128 KB), 2.30 (FS-A1ST), 2.31 (FS-A1GT).
 
 ## A. The start
@@ -29,8 +33,16 @@ then of every drive, reads it to `$0100` and jumps there `[P System 2.00, 2.2]`.
 | the mapper variable table (EXTBIO D = 4, E = 1) | | `$EF78` / `$EF66` / `$EF61` |
 | segments: all, free, the system's | | 8, 2, 6 / 16, 6, 10 / 32, 22, 10 |
 
-A file of 5266 bytes is loaded whole. How large it may be is not measured `[A]`; nor is a start from Disk BASIC by
-`CALL SYSTEM`, with a command or without `[A]`.
+A file of 5266 bytes is loaded whole. How large it may be is not measured `[A]`.
+
+**From Disk BASIC**, `CALL SYSTEM` starts the file again: SP = `$C1FA`, and `$F340` is not 0 (F3h), as it is at a boot.
+A command given to it, `CALL SYSTEM("DIR")`, is at `$0080` as a length byte and the text; without one, or with an empty
+one, the length is 0 `[M himem]`.
+
+**HIMEM is not looked at.** With HIMEM lowered beforehand to as little as `$DF00` the original places itself at the same
+addresses `[M himem]`, and `CALL SYSTEM` works after `CLEAR 200,&HD000` `[M [clear](../../tests/recorded2/d2_clear.json)]`. The
+cell `$F349` keeps the value HIMEM had when the kernel had taken its memory `[M]`; what the original does on a machine
+whose disk interfaces leave less memory is not measured `[A]`.
 
 ## B. The kernel's entries
 
@@ -49,11 +61,16 @@ What `$F37D` leaves to MSXDOS2.SYS:
 | 63h (abort routine), 64h (disk-error routine) | not available there: 63h `[P Function, 3.79]`, 64h (error `$DC`, seen while writing the stand-in). MSXDOS2.SYS keeps both |
 | 61h (join) | does not give the ended program's code: MSXDOS2.SYS remembers it `[P Function, 3.78]` |
 | 6Fh (version) | gives BC, the kernel's; DE = 0 `[M in]`: MSXDOS2.SYS puts its own version in DE |
-| a disk error | the kernel calls the routine behind `$F323`: A = the drive, C = the DOS 1 error code, **A' = the DOS 2 error code**, B = flags, DE = the sector; it returns C = 0 ignore, 1 retry, 2 abort `[P System 2.00, 2.3.2]`. `$F323` holds the address of a word that holds the routine's address, as on [DOS 1](rom-surface.md); aborting works `[M pub]` |
+| a disk error | the kernel calls the routine behind `$F323`: A = the drive, C = the DOS 1 error code, **A' = the DOS 2 error code**, B = flags, DE = the sector; it returns C = 0 ignore, 1 retry, 2 abort `[P System 2.00, 2.3.2]`. IX, IY and the alternate registers must come back as they were `[M hand]`. `$F323` holds the address of a word that holds the routine's address, as on [DOS 1](rom-surface.md); aborting works `[M pub]` |
 | a program's end | the kernel jumps to the routine behind `$F325`, A = the error, B = a second one, the stack as at the call `[P System 2.00, 2.3.3]` |
 
-Open `[A]`: Ctrl-C and Ctrl-STOP; retry and ignore; the disk-change question; what is slower than the direct way; `BASIC`
-and coming back from it.
+| 0Eh (select a drive) | the kernel gives E + 1 back; MSXDOS2.SYS gives E as it was, and keeps the drive at `$0004` when it exists `[M call]` |
+| 1Ch-20h | no functions: A = 0 through `$0005`, error `$DC` at `$F37D` `[M call]` |
+| AUX in the BIOS table | the kernel's jumps `$F371` (in) and `$F374` (out), to the routines at `$F327` and `$F32C`; without a serial driver they give 1Ah and do nothing `[M hand]` |
+
+Ctrl-C, CTRL+STOP, abort, retry and ignore, the disk-change question, `BASIC` and back all work through these entries:
+every recorded session agrees with ours in the original's place ([dos2ours_20261226.out](../../evidence/dos2ours_20261226.out)).
+What it costs in time is in [dos2-build.md](../dos2-build.md).
 
 ## C. What a program finds
 
@@ -67,13 +84,48 @@ Under the original files, from AUTOEXEC.BAT as `D2IN one Two` `[M in]`:
 | AF, BC, DE, HL | `$0044`, `$00FF`, `$DDFF`, `$0000` | `$0044`, `$00FF`, `$DCFF`, `$0000` |
 
 The same on the three kernels: **the size of a program's memory does not depend on the kernel.** All four pages are RAM,
-segments 3, 2, 1, 0. The low bytes 06h and 03h are published.
+segments 3, 2, 1, 0. The low bytes 06h and 03h are published. `$D606` is COMMAND2.COM's: its resident part, `$0500`
+below MSXDOS2.SYS's own entry, `$DB06`; the BIOS table at `$DD00` is MSXDOS2.SYS's `[M shell]`.
+
+**The program's own routines** `[M hand]`. The disk-error routine (64h) is called with A = the error, B = the drive (1 = A:),
+C = the flags, DE = the sector (`$FFFF`: none) and may make the calls marked `*` in the Function Specification, with
+strings in page 1 too. Its answer: 0 the system asks, 1 abort, 2 retry, 3 ignore; **any other value aborts**, without a
+question. The abort routine (63h) is called with A = the code and B = the second one (after a disk error `$9D` and the
+error itself; after 62h the program's code and 0), and with IX, IY and the alternate registers as they were at the call.
+What it returns in A and B is the program's end code; `POP HL`, `RET` goes on behind the call that failed. Both routines
+are gone when the program has ended.
+
+**The BIOS table** `[M hand]` goes straight to the machine's own routines: no redirection, a tab is not turned into
+spaces, Ctrl-C is a key like any other (03h). CONST gives 0 or FFh; CONOUT and PUNCH give the character back in A; READER
+1Ah without a serial driver; LSTST 0 without a printer; the disk entries FFh. LIST waits for a printer. All registers but
+AF and HL come back.
 
 ## D. Between MSXDOS2.SYS and COMMAND2.COM
 
-- After the 17 entries of the jump table at `($0001) - 3` comes a word at offset `$33`: the address of MSXDOS2.SYS's version
-  text, ended by a zero byte. COMMAND2.COM's VER prints it; without the word that line is garbage `[M pub]`.
-- "Not ready reading drive A:" and "Abort or Retry (A/R)?" do not appear with the stand-in, which leaves that answer out;
-  "*** Disk operation aborted" does, so it is COMMAND2.COM's `[M pub]`.
-- After a program that used the memory, COMMAND2.COM is loaded again from the file the SHELL item names
-  ([environment.md](../command2/environment.md)); who does the loading is not measured `[A]`.
+**What the shell is given** `[M shell]`. The file is loaded at `$0100` from the root of the drive the system was started from,
+and entered with SP = `$DCFE`, 0 on the stack, AF = `$0044`, BC = `$00FF`, DE = `$DCFF`, HL = 0; `($0006)` = `$DB06`,
+`($0001)` = `$DD03`, DMA `$0080`, both FCBs zero, the environment empty, no handle open but the standard five.
+
+| cell | |
+| --- | --- |
+| `$0080` | the first time a length and a command: `A:\AUTOEXEC.BAT A:` at a boot, whether that file exists or not; from BASIC the command of `CALL SYSTEM`, else `A:\REBOOT.BAT A:`. Every later time the length is 0 and the text still there |
+| `$0037` | **FFh when the shell was loaded, 0 when it runs again as it is in memory** (below). In no specification. COMMAND2.COM needs it: with 0 at the start there is no SHELL item after AUTOEXEC.BAT |
+| `($0001) - 3 + $33` | the address of MSXDOS2.SYS's version text, ended by a zero byte. VER prints it `[M pub]` |
+
+**When the shell ends** `[M shell]`, by RET, `JP 0`, 00h or 62h:
+
+| it ended with | |
+| --- | --- |
+| 0 | COMMAND2.COM is loaded again |
+| 8Ch (.OKCMD), 8Eh (.BADCM) | nothing is printed or loaded: the copy in memory is entered again, its handles still open, `$0037` = 0. So COMMAND2.COM ends once it has run the command it was given |
+| any other code | an empty line, `*** `, the code's text (66h), then loaded again: `*** Ctrl-C pressed`, `*** Ctrl-STOP pressed`, `*** Disk operation aborted` |
+
+- MSXDOS2.SYS does not look at the SHELL item, nor at the current drive: always `\COMMAND2.COM` on the start drive. Loading by
+  the SHELL item ([environment.md](../command2/environment.md)) is done by COMMAND2.COM's own resident part.
+- **Without the file**: an empty line, `Insert COMMAND2.COM disk in drive A:`, `Press any key to continue... `, a key, and
+  again.
+- **A disk error** that no routine of the program takes: an empty line, `Not ready reading drive A:`, then
+  `Abort or Retry (A/R)? `. A, R or I, in lower case too; I works though it is not named. Another key repeats only the
+  question. A key from 20h up is shown. Ctrl-C and CTRL+STOP abort.
+- The start prints `MSX-DOS version 2.30`, a copyright line and an empty line; nothing when `CALL SYSTEM` started it.
+- With the system on drive B only, the kernel starts Disk BASIC.

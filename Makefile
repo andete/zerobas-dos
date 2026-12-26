@@ -9,9 +9,9 @@ PASMO ?= pasmo
 
 .DELETE_ON_ERROR:
 
-.PHONY: all dos release check audit-citations evidence-check machines-check temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test capture-live transplant-selftest
+.PHONY: all dos dos2 release check audit-citations evidence-check machines-check temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test capture-live transplant-selftest
 
-all: check dos
+all: check dos dos2
 
 # our two files, from src/msxdos/*.asm and src/command/*.asm (the first file of each includes the rest)
 dos: build/MSXDOS.SYS build/COMMAND.COM
@@ -53,6 +53,20 @@ build/COMMAND.COM: src/command/command.asm src/inc/reloc.inc tools/reloc.py buil
 	@printf '\0\0' > build/command.rel
 	cd src/command && $(PASMO) command.asm ../../$@ ../../build/command.sym > ../../build/command.log 2>&1 || { cat ../../build/command.log; exit 1; }
 	$(PYTHON) -u tools/reloc.py command
+
+# MSX-DOS 2 (docs/dos2-plan.md): the resident part is assembled for $DB00 on its own, as DOS 1's
+dos2: build/MSXDOS2.SYS
+
+build/resident2.bin: src/msxdos2/resident.asm src/inc/msxdos2.inc Makefile
+	@mkdir -p build
+	cd src/msxdos2 && $(PASMO) resident.asm ../../$@ ../../build/resident2.sym > ../../build/resident2.log 2>&1 || { cat ../../build/resident2.log; exit 1; }
+	@$(PYTHON) -c "import os; s={l.split()[0]:int(l.split()[2].rstrip('H'),16) for l in open('build/resident2.sym') if ' EQU ' in l.replace(chr(9),' ')}; \
+	  os.truncate('$@', s['r_fend']-s['RBASE'])"  # the variables behind it: the start clears them
+
+build/MSXDOS2.SYS: src/msxdos2/msxdos2.asm build/resident2.bin src/inc/msxdos2.inc
+	cd src/msxdos2 && $(PASMO) msxdos2.asm ../../$@ ../../build/msxdos2.sym > ../../build/msxdos2.log 2>&1 || { cat ../../build/msxdos2.log; exit 1; }
+	@$(PYTHON) -c "import os; s={l.split()[0]:int(l.split()[2].rstrip('H'),16) for l in open('build/resident2.sym') if ' EQU ' in l.replace(chr(9),' ')}; \
+	  print('MSXDOS2.SYS: %d bytes; resident %04X-%04X, variables and stacks to %04X' % (os.path.getsize('build/MSXDOS2.SYS'), s['RBASE'], s['r_fend'], s['r_vend']))"
 
 release: dos
 	$(PYTHON) -u tools/make_release.py

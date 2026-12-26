@@ -56,6 +56,18 @@ def main():
         change(b)
         if S.difference(a, b) is None:
             bad.append(f"not seen: {what}")
+    copyright = copy.deepcopy(a)                  # what ours may differ in ($DOS2SUBJECT), and nothing more
+    copyright["stream"][0] = "MSX-DOS version 2.30{0D}{0A}" + S.THEIRS + "{0D}{0A}"
+    if S.THEIRS in S.as_ours(copyright)["stream"][0] or S.as_ours(a)["steps"] != a["steps"]:
+        bad.append("as_ours: not only the copyright line")
+    stamped = next(i for i, e in enumerate(a["disk"]["entries"]) if e["time"])
+    for late, ours, same in ((2, "x", True), (3, "x", False), (2, "", False)):
+        b = copy.deepcopy(a)
+        b["disk"]["entries"][stamped]["time"] += late
+        os.environ["DOS2SUBJECT"] = ours
+        if (S.difference(a, b) is None) != same:
+            bad.append(f"a time {late * 2} s later, ours={bool(ours)}: judged wrongly")
+    del os.environ["DOS2SUBJECT"]
     print("\n".join(bad) if bad else f"session2: guard and comparison OK, {len(names)} recordings match their scripts")
     return 1 if bad else 0
 

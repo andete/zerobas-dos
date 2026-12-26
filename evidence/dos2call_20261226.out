@@ -1,0 +1,9 @@
+Result: 786 function calls (131 rows, parameters and stack in pages 0, 1, 2, 3 and across $4000) answered alike by the original and ours on 2.20, 2.30 and 2.31
+Command: sh probes/dos/runs/dos2sys.sh call (2026-12-26; MSXDOS2.SYS 2.30 3da0efc5 with COMMAND2.COM 2.31 1d780393; ours: 1a7c6d10, 2273 bytes)
+
+C20: 655 of 655 calls answered alike
+ST: 655 of 655 calls answered alike
+GT: 655 of 655 calls answered alike
+C20: 131 of 131 calls answered alike
+ST: 131 of 131 calls answered alike
+GT: 131 of 131 calls answered alike

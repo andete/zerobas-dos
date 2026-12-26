@@ -17,6 +17,9 @@ The disk is an emptied copy of $DOS2DISK with the pair and the script's own file
 
 An answer: each step's whole screen, the console stream (CHPUT), and the disk afterwards with its subdirectories --
 names, attributes, dates, sizes, hashes, free and lost clusters; the D:blank disk the same if the script formats it.
+$DOS2SUBJECT, a folder with a system file of OURS (build/): it takes the original's place, for `verify` only. Three
+things may then differ, and only these: the second line of the start banner, which is each one's own copyright, and
+the file's hash on the disk (it is padded to the original's size), and a time stamp by at most 4 s.
 The original files' own help texts are never put on a disk: d2_help uses help files of ours.
 """
 import fnmatch
@@ -116,14 +119,36 @@ def session(sc, kernel):
                                  "screen": L.screen_text(scr)})
             ans["stream"].append("".join(text))
             text = []
-    ans["disk"] = DC.disk_tree(open(dsk, "rb").read())
+    def tree(data):
+        t = DC.disk_tree(L.as_original(data))
+        for e in t["entries"]:
+            if e.get("sha256") in L.STANDS_FOR:
+                e["sha256"] = L.STANDS_FOR[e["sha256"]]
+        return t
+
+    ans["disk"] = tree(open(dsk, "rb").read())
     if dskb:
-        ans["diskb"] = DC.disk_tree(open(dskb, "rb").read())
+        ans["diskb"] = tree(open(dskb, "rb").read())
     if "D:blank" in sc["steps"] or "B:blank" in sc["steps"]:
         b = open((dsk if "D:blank" in sc["steps"] else dskb) + ".blank", "rb").read()
-        ans["blank"] = "zero" if not any(b) else dict(DC.disk_tree(b), bpb={
+        ans["blank"] = "zero" if not any(b) else dict(tree(b), bpb={
             k: v for k, v in DC.bpb(b).items() if not k.endswith("_off")})
     return ans, said
+
+
+THEIRS, OURS = "Copyright (1990) ASCII Corporation", "zerobas-dos, BSD-2-Clause"
+
+
+def as_ours(want):
+    """a recorded answer as it should read with our MSXDOS2.SYS in the original's place: our copyright line"""
+    text = json.dumps(want)
+    w = json.loads(text.replace("version 2.30{0D}{0A}" + THEIRS, "version 2.30{0D}{0A}" + OURS))
+    for st in w["steps"]:                         # the start's screen, before anything clears it
+        rows = st["screen"]
+        for i in range(1, len(rows)):
+            if rows[i - 1].strip() == "MSX-DOS version 2.30" and rows[i].strip() == THEIRS:
+                rows[i] = rows[i].replace(THEIRS, OURS)
+    return w
 
 
 def difference(want, got):
@@ -135,16 +160,23 @@ def difference(want, got):
             if a != b:
                 return f"step {i} {w['step']!r} row {r}: recorded {a!r}, now {b!r}"
         if want["stream"][i] != got["stream"][i]:
-            return f"step {i} {w['step']!r}: the console stream"
+            a, b = want["stream"][i], got["stream"][i]
+            n = next((n for n, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+            return f"step {i} {w['step']!r}: the console stream at {n}: recorded {a[max(0, n - 30):n + 50]!r}, now {b[max(0, n - 30):n + 50]!r}"
     if len(want["steps"]) != len(got["steps"]):
         return f"{len(got['steps'])} steps, recorded {len(want['steps'])}"
     for part in ("disk", "diskb", "blank"):
         w, g = want.get(part), got.get(part)
+        if w != g and os.environ.get("DOS2SUBJECT") and isinstance(w, dict) and isinstance(g, dict):
+            old = {e["path"]: e for e in w["entries"]}     # a stamp the run's clock made: ours may start 4 s apart
+            g = dict(g, entries=[dict(e, time=old[e["path"]]["time"]) if e["path"] in old and e["date"] == old[e["path"]]["date"]
+                                 and abs(e["time"] - old[e["path"]]["time"]) <= 2 else e for e in g["entries"]])
         if w != g:
             if isinstance(w, dict) and isinstance(g, dict):
                 a, b = ({e["path"]: e for e in x["entries"]} for x in (w, g))
                 bad = [n for n in sorted(set(a) | set(b)) if a.get(n) != b.get(n)]
-                return f"{part}: {bad[:3] or [k for k in w if w.get(k) != g.get(k)]}"
+                return f"{part}: " + ("; ".join(f"{n}: recorded {a.get(n)}, now {b.get(n)}" for n in bad[:3])
+                                      or str([k for k in w if w.get(k) != g.get(k)]))
             return f"{part} differs"
     return None
 
@@ -159,6 +191,8 @@ def main():
         i = argv.index("--on")
         on = argv[i + 1].split(",")
         del argv[i:i + 2]
+    if os.environ.get("DOS2SUBJECT") and mode == "record":
+        raise SystemExit("answers are recorded under the original files only: unset DOS2SUBJECT")
     if argv == ["all"]:
         argv = sorted(f[3:-4] for f in os.listdir(RUNS) if f.startswith("d2_") and f.endswith(".txt"))
     scripts = [load(n) for n in argv]
@@ -197,6 +231,8 @@ def main():
                 print(f"{sc['name']} {k}: recorded, {len(ans['steps'])} steps{note}")
             else:
                 want = rec["machines"].get(k)
+                if want and os.environ.get("DOS2SUBJECT"):
+                    want = as_ours(want)
                 d = "NOT RECORDED" if want is None else difference(want, ans)
                 bad += d is not None
                 print(f"{sc['name']} {k}: " + ("AGREE" if d is None else f"DIFFERS: {d}"))

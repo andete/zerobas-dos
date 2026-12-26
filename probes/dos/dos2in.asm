@@ -18,6 +18,7 @@
 ;   +74 GET_P0..GET_P3
 ;   +80 tests, 12 bytes each: status (0 returned, 2 did not), fn, AF, BC, DE, HL, IX as found after:
 ;       $F37D: 6Fh DOSVER, 19h CURDRV, 0Ch CPMVER and the rest of `tests`; then the same through $0005 where it says so
+; +400  $0080-$00DF as found (a command line), +496 the cell $F340 (MSX-DOS 1's warm flag, rom-surface.md)
 ;   +240 ports FCh-FFh and A8h after the tests
 
 REC     equ 8000h
@@ -99,6 +100,12 @@ i0:     ld (REC+31),a
         ld hl,80h
         ld bc,4
         ldir
+        ld hl,80h
+        ld de,REC+400
+        ld bc,96
+        ldir
+        ld a,(0F340h)
+        ld (de),a
         ld hl,(0FC4Ah)          ; HIMEM (MSX2 TH appendix 4)
         ld (REC+48),hl
         ; which published page-0 entries are filled in (not what they hold)

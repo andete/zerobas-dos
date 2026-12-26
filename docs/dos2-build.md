@@ -1,0 +1,57 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# MSX-DOS 2 — how our MSXDOS2.SYS is built
+
+The interface it keeps to is [interface/dos2.md](interface/dos2.md); the plan is [dos2-plan.md](dos2-plan.md). It follows ASCII's
+MSXDOS2.SYS 2.30, needs a kernel 2.20 or later, and is tested with the original COMMAND2.COM 2.31, as ours is not written
+yet. Tested on emulated machines only. It is **not in a release yet**.
+
+`make dos2` makes `build/MSXDOS2.SYS`: 2273 bytes (the original: 4870).
+
+## Two files
+
+- [msxdos2.asm](../src/msxdos2/msxdos2.asm), the start: runs once at `$0100`. It checks the memory, copies the resident part up,
+  asks the kernel for the mapper routines, puts the disk-error and end routines in `$F323` and `$F325`, works out the first
+  command line, prints the banner and goes to the warm boot.
+- [resident.asm](../src/msxdos2/resident.asm), from `$DB00`: the `$0005` entry, the CP/M BIOS table (`$DD00`), the disk-error
+  question, the end of a program and the warm boot, which loads the shell. Code to `$E278`, variables and two stacks to
+  `$E6EF`. The kernel's memory begins at `$E7B5` or higher on the three kernels; the start stops with a message if it does
+  not (it reads `$F349`, not HIMEM, which BASIC's `CLEAR` lowers).
+
+## Decisions
+
+- **Only the kernel's published entry**, `$F37D`. The original is described as calling the kernel directly, through
+  entries that are not published; we did not look for them and do not need them.
+- **A short way for most calls.** A table says for each function what it points at. Where that is nothing, the registers
+  are saved, the kernel called and the registers put back. Otherwise a string, FCB, line buffer or file info block that
+  lies in page 1 or may reach into it goes through a buffer in page 3, and pointers the kernel gives back are made the
+  program's own again. File data needs no buffer.
+- **Calls from inside a disk-error routine** must stay on the kernel's stack, as the kernel starts its own afresh for any
+  other. While such a routine runs, the first instruction of the short way is a jump to the long one. It is not done at
+  the entry's own jump, because COMMAND2.COM's `$0005` does not come by it.
+- **Our own text**: the second line of the banner is ours. The messages a user has to recognise (the disk-error question, "Insert
+  COMMAND2.COM disk") are the original's.
+- **Not copied:** what registers hold by accident after a call (addresses in the system's own memory), the two
+  undocumented flag bits, and SP at the shell's start (`$DAFE`; the original's is `$DCFE`, inside its own memory).
+
+## How it compares
+
+Repeat everything with [dos2sys.sh](../probes/dos/runs/dos2sys.sh); the original runs beside ours each time.
+
+| | |
+| --- | --- |
+| recorded sessions | 88 of 88 agree, on the kernels 2.20, 2.30, 2.31 and a machine with two drives ([dos2ours](../evidence/dos2ours_20261226.out)). Two differences are allowed: the copyright line, and a file's time by up to 4 s |
+| function calls | 786 of 786 answered alike on each of the three kernels: 131 calls with data and stack in pages 0, 1, 2 and 3 and across `$4000` ([dos2call](../evidence/dos2call_20261226.out)) |
+| the shell's start and end | the same in 98 runs ([dos2shell](../evidence/dos2shell_20261226.out)) |
+| own error and abort routines, BIOS table | the same, 56 records ([dos2hand](../evidence/dos2hand_20261226.out)); only on the 2.20 kernel |
+| speed ([dos2time](../evidence/dos2time_20261226.out)) | from power-on to the prompt within 0.1 s, `CALL SYSTEM` within 0.2 s. A call costs 0.1 to 0.2 ms more: printing by function 02h takes a tenth longer on a 3.5 MHz machine and a third longer on a turbo R, though in time that is the smaller difference; printing by 09h and file work the same |
+| our stacks | 30 of 128 and 148 of 288 bytes used ([dos2hand](../evidence/dos2hand_20261226.out)) |
+
+## Open
+
+- A machine whose disk interfaces take more memory: ours stops with a message below `$E6EF`; not tried on one.
+- Real hardware; a printer or serial driver on the BIOS table; kanji mode.
+- Programs: only the six separate tools and our own test programs have run on it so far (phase 6 of the plan).

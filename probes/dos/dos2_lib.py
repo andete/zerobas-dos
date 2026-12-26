@@ -7,6 +7,7 @@ The disk: $DOS2DISK, an MSX-DOS 2 system disk image, passed inline and never wri
 COPY of it with every file taken off and its FAT emptied; ours are added, and the original system files only when asked
 for, image to image (dos_capture.copy_file: hashed, never read).
 """
+import hashlib
 import os
 import signal
 import subprocess
@@ -34,6 +35,17 @@ KERNELS = {
 REFERENCES = ("C20", "ST", "GT")               # the three kernels every answer is recorded on
 TWO_DRIVES = ("D20",)
 TPA = (3, 2, 1)
+STANDS_FOR = {}                                # a file of ours in an original's place ($DOS2SUBJECT): its hash -> the original's
+
+SECTORS = {}                                   # the same per sector, for a disk that holds a part of the file
+
+
+def as_original(img):
+    """a disk image with every sector of OUR file replaced by the original's at that place (a copy broken off halfway
+    leaves parts of files): only for hashing"""
+    if not SECTORS:
+        return img
+    return b"".join(SECTORS.get(img[i:i + 512], img[i:i + 512]) for i in range(0, len(img), 512))
 
 
 def disk():
@@ -68,14 +80,37 @@ def system_files():
     return open(p, "rb").read()
 
 
-def make_disk(files=(), original=(), src=None):
+def make_disk(files=(), original=(), src=None, himem=None):
     """An emptied copy of $DOS2DISK with `original` system files copied on (from `src`, an image, or system_files())
-    and our `files` ((name, ext, bytes) ...)."""
+    and our `files` ((name, ext, bytes) ...). $DOS2SUBJECT, a folder: a system file of OURS found there takes the
+    original's place. himem: our own code in the boot sector, which the kernel calls at $C01E before it loads
+    MSXDOS2.SYS (System Specification 2.00, 2.2), sets HIMEM to it."""
     base = disk()
     b = emptied(base)
     src = src or (system_files() if original else None)
+    ours = os.environ.get("DOS2SUBJECT")
     for name in original:
-        DC.copy_file(src, b, name)
+        own = ours and os.path.join(ours, name)
+        if own and os.path.exists(own):           # padded to the original's size: DIR and the free space stay alike
+            was = next(e for e in DC.disk_contents(src)["entries"] if e["name"] == name)
+            data = open(own, "rb").read()
+            if len(data) > was["size"]:
+                raise SystemExit(f"our {name} is larger than the original")
+            pad = b"".join(b"padding %03d of ours " % n for n in range(300))      # no two sectors alike: see as_original()
+            if not os.environ.get("DOS2NOPAD"):
+                data += pad[:was["size"] - len(data)]
+            STANDS_FOR[hashlib.sha256(data).hexdigest()] = was["sha256"]
+            ref = bytearray(b)                    # the original's file in the same place on the same disk
+            DC.copy_file(src, ref, name)
+            fat12_add(b, *name.split("."), data)
+            for i in range(0, len(b), 512):
+                if b[i:i + 512] != ref[i:i + 512] and any(b[i:i + 512]):
+                    SECTORS[bytes(b[i:i + 512])] = bytes(ref[i:i + 512])
+        else:
+            DC.copy_file(src, b, name)
+    if himem:                                     # JR to $C040: LD HL,himem / LD (HIMEM),HL / RET
+        b[0x1E:0x20] = b"\x18\x20"
+        b[0x40:0x47] = b"\x21" + himem.to_bytes(2, "little") + b"\x22\x4a\xfc\xc9"
     for name, ext, data in files:
         fat12_add(b, name, ext, data)
     return bytes(b)
@@ -107,7 +142,7 @@ def boot(args, dsk, script, wall):
     return open(err, "rb").read().decode(errors="replace")[-400:]
 
 
-def run(kernel, img, tcl, tag, own=(), wall=180):
+def run(kernel, img, tcl, tag, own=(), wall=180, extra=()):
     """Boot `img` on a kernel with `tcl` ({OUT} is the output file, in append mode by the script); its lines, stderr."""
     args, segs = KERNELS[kernel]
     out, dsk, script = (probe_tmp.tmp(f"{tag}_{kernel}.{x}") for x in ("out", "dsk", "tcl"))
@@ -115,7 +150,7 @@ def run(kernel, img, tcl, tag, own=(), wall=180):
         os.unlink(out)
     open(dsk, "wb").write(img)
     open(script, "w").write("set throttle off\n" + DC.tcl_prelude(own=own, mapper=(TPA, segs)) + tcl.replace("{OUT}", out))
-    said = boot(args, dsk, script, wall)
+    said = boot([*args, *extra], dsk, script, wall)
     return (open(out).read().splitlines() if os.path.exists(out) else []), said
 
 

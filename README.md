@@ -8,7 +8,7 @@ SPDX-License-Identifier: BSD-2-Clause
 An open-source MSX-DOS 1 for MSX computers: a new `MSXDOS.SYS` and `COMMAND.COM`, written from scratch and
 compatible with Microsoft's MSX-DOS 1.03 and COMMAND.COM 1.11 (Tim Paterson's fixed build of 1.08).
 
-This is MSX-DOS 1, **not MSX-DOS 2**. There are no subdirectories, no memory mapper support and no DOS 2 function
+This is MSX-DOS 1, **not MSX-DOS 2** (that is [being worked on](docs/dos2-plan.md), and in no release yet). There are no subdirectories, no memory mapper support and no DOS 2 function
 calls, so it does not replace MSX-DOS 2 or Nextor. It is the small DOS that runs on any MSX with a disk drive and
 64 KB of RAM, MSX1 included.
 

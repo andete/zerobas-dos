@@ -26,7 +26,8 @@ At the start `[M [env](../../tests/recorded2/d2_env.json), [autoexec](../../test
 | KHELP, HELP | `A:\KHELP`, `A:\HELP` | where HELP looks |
 | SHELL | `A:\COMMAND2.COM` | what is loaded again after a program |
 
-- **SHELL is missing from the list when no AUTOEXEC.BAT has run**, and there when one has: the manual lists it always.
+- **SHELL is missing from the list when no AUTOEXEC.BAT has run**, and there when one has, already while it runs, or after
+  `COMMAND2` with a command: the manual lists it always `[M [autoshell](../../tests/recorded2/d2_autoshell.json)]`.
 - Only `ON` turns an item on; anything else is off (`SET PROMPT=x`).
 - The manual does not list KHELP.
 
