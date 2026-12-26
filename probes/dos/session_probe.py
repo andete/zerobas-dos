@@ -392,6 +392,55 @@ debug set_bp 0x0005 {[get_selected_slot 0] eq [get_selected_slot 3]} { c2call }
 """
 
 
+# DOS2MOVES=1, for a program our loader evenram.asm starts (all registers 0 at $0100): its first 16 moves of control out of
+# $0100-$D5FF, as the address it goes to, SP, and how many instructions of its own it had run. Nothing is followed outside:
+# until its own code runs again with the stack as after a return (a move that never returns is the last one).
+# Interrupts and ROM in pages 0-2 are outside too; it stops after 400000 instructions of any kind. The corpus ruling of 2026-12-03: where a third-party program leaves its
+# memory, addresses only. And READ2, WRITE2: the addresses below $0100 and from $D600 up that its own code reads and writes, each once, the first
+# 60 (the same ruling: "which kernel-RAM addresses it touches. Addresses only, never values").
+MOVES2_TCL = r"""
+set ::mv_on 0; set ::mv_n 0; set ::mv_out 0; set ::mv_back 0; set ::mv_i 0; set ::mv_c ""; set ::mv_all 0
+set ::mv_said 0
+proc mv_regs {} { format "AF=%04X BC=%04X DE=%04X HL=%04X IX=%04X IY=%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] }
+proc mv_end {} { set ::mv_on 0; after realtime 0 { catch { debug remove_condition $::mv_c } } }
+proc mv_step {} {
+  if {!$::mv_on} { return 0 }
+  if {[incr ::mv_all] > 400000} { clsay "MOVE2 (looked no further)"; mv_end; return 0 }
+  set pc [reg pc]
+  if {$pc >= 0x0100 && $pc < 0xD600 && [get_selected_slot [expr {$pc >> 14}]] eq [get_selected_slot 3]} {
+    if {$::mv_out} { if {[reg sp] != $::mv_back} { return 0 }; set ::mv_out 0; if {$::mv_said} { clsay "MOVE2 back [mv_regs]"; set ::mv_said 0 } }
+    incr ::mv_i
+    return 0 }
+  if {$::mv_out} { return 0 }
+  set ::mv_out 1; set ::mv_back [expr {([reg sp] + 2) & 0xFFFF}]
+  if {$pc == 0x0038} { return 0 }
+  set ::mv_said 1
+  clsay [format "MOVE2 %04X SP=%04X IFF=%d IM=%d %s after=%d" $pc [reg sp] [expr {[reg iff] & 1}] [reg im] [mv_regs] $::mv_i]
+  if {[incr ::mv_n] >= 16} { mv_end }
+  return 0 }
+proc mv_read {} {
+  set a $::wp_last_address; set pc [reg pc]
+  if {!$::mv_on || $::mv_out || $pc < 0x0100 || $pc >= 0xD600 || [info exists ::mv_r($a)] || [array size ::mv_r] >= 60} { return }
+  if {[get_selected_slot [expr {$pc >> 14}]] ne [get_selected_slot 3]} { return }
+  set ::mv_r($a) 1
+  clsay [format "READ2 %04X" $a] }
+array set ::mv_r {}
+proc mv_write {} {
+  set a $::wp_last_address; set pc [reg pc]
+  if {!$::mv_on || $::mv_out || $pc < 0x0100 || $pc >= 0xD600 || [info exists ::mv_w($a)] || [array size ::mv_w] >= 60} { return }
+  if {[get_selected_slot [expr {$pc >> 14}]] ne [get_selected_slot 3]} { return }
+  set ::mv_w($a) 1
+  clsay [format "WRITE2 %04X" $a] }
+array set ::mv_w {}
+debug set_bp 0x0100 {[get_selected_slot 0] eq [get_selected_slot 3] && !([reg af] >> 8) && ![reg bc] && ![reg de] && ![reg hl]} {
+  if {$::mv_c eq ""} { set ::mv_on 1; set ::mv_c [debug set_condition {[mv_step]} {}]
+    debug set_watchpoint read_mem {0xD600 0xFFFF} {} { mv_read }
+    debug set_watchpoint read_mem {0x0000 0x00FF} {} { mv_read }
+    debug set_watchpoint write_mem {0xD600 0xFFFF} {} { mv_write }
+    debug set_watchpoint write_mem {0x0000 0x00FF} {} { mv_write } } }
+"""
+
+
 def calls_tcl(out, dos2=False):
     """ZB_CALLS=1: every call into $0005 and $F37D, whoever's MSXDOS.SYS runs -- the interface crossing only: the
     caller's C and DE and the time, never a PC or a byte of the callee ($0005 only while page 0 is RAM)"""
@@ -436,6 +485,8 @@ def calls_tcl(out, dos2=False):
                      '{clsay "STK [cap::changed stk]"; cap::snap stk 0xD400 0xD600}')   # (cap::snap / cap::changed)
     if dos2 and os.environ.get("DOS2CALLS"):      # ruling 2026-12-26: the system calls at $0005, the function and the
         say += "\n" + CALLS2_TCL                   # registers at the call and at its return
+    if dos2 and os.environ.get("DOS2MOVES"):
+        say += "\n" + MOVES2_TCL
     lines = [say] if dos2 else [say] + extra + [f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
              f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}']
     # every character the console prints, at the BIOS's published CHPUT entry ($00A2, MSX2 TH) while page 0 is the
@@ -575,7 +626,8 @@ def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False, mapper=None)
         # U: a picture at another width than the last one only when two polls agree (the HBD-F1 once read a 40-column
         # screen as 32 columns for one poll: cmd_misc, cmd_progenv under our COMMAND.COM); the usual case unchanged
         "      || ($::waitmode eq {until} && [string match \"*$::want\" [lastline]] && ([lindex $s 0] == $::lastw || $::same >= 1))",
-        "      || $::waited > 240} { if {$::waited > 240} { shot \"$::i TIMEOUT\" } else { shot $::i }; step; return }",
+        # ZB_WAITMAX: the quarter seconds a step waits at most (corpus2_probe: programs that never stand still)
+        "      || $::waited > WAITMAX} { if {$::waited > WAITMAX} { shot \"$::i TIMEOUT\" } else { shot $::i }; step; return }".replace("WAITMAX", str(int(os.environ.get("ZB_WAITMAX", "240")))),
         # (no max(): CI's openMSX 21.0 Tcl has no tcl::mathfunc::max)
         "  set d [expr {0.25 - $::lag}]; if {$d < 0} { set d 0 }; set ::lag 0; after time $d stable }",
         'set ::p3 {}; set ::lag 0; set ::p3off 0',

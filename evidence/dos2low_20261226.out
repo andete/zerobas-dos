@@ -1,0 +1,44 @@
+Result: MSXDOS2.SYS places itself by the cell $F349: the BIOS table on the page of ($F349) - $0A07, two pages less for its bottom; ours goes to the same address as the original in all 12 cases on 2.30 and on 2.31, and works in all on 2.20
+Command: sh probes/dos/runs/dos2prog.sh place (2026-12-26; MSXDOS2.SYS 2.30 3da0efc5 with COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS c7bd9963, 2595 bytes; COMMAND2.COM 6d857e7b)
+
+ST, the original, as it starts:   (6)=D606 (1)=DD03 SP=D5FE F349=E7BA HIMEM=E7BA
+ST, the original, memory from E7B0 taken: (6)=D506 (1)=DD03 SP=D4FE F349=E7B0 HIMEM=E5A3; a prompt, DIR works
+ST, the original, memory from E720 taken: (6)=D506 (1)=DD03 SP=D4FE F349=E720 HIMEM=E513; a prompt, DIR works
+ST, the original, memory from E707 taken: (6)=D506 (1)=DD03 SP=D4FE F349=E707 HIMEM=E4FA; a prompt, DIR works
+ST, the original, memory from E706 taken: (6)=D406 (1)=DC03 SP=D3FE F349=E706 HIMEM=E4F9; a prompt, DIR works
+ST, the original, memory from E600 taken: (6)=D306 (1)=DB03 SP=D2FE F349=E600 HIMEM=E3F3; a prompt, DIR works
+ST, the original, memory from E200 taken: (6)=CF06 (1)=D703 SP=CEFE F349=E200 HIMEM=DFF3; a prompt, DIR works
+ST, the original, memory from DC00 taken: (6)=C906 (1)=D103 SP=C8FE F349=DC00 HIMEM=D9F3; a prompt, DIR works
+ST, the original, memory from D800 taken: (6)=C506 (1)=CD03 SP=C4FE F349=D800 HIMEM=D5F3; a prompt, DIR works
+ST, the original, memory from D000 taken: (6)=BD06 (1)=C503 SP=BCFE F349=D000 HIMEM=CDF3; a prompt, DIR works
+ST, the original, memory from CD80 taken: (6)=BB06 (1)=C303 SP=BAFE F349=CD80 HIMEM=CB73; a prompt, DIR works
+ST, the original, memory from CC80 taken: (6)=BA06 (1)=C203 SP=B9FE F349=CC80 HIMEM=CA73; a prompt, DIR works
+ST, the original, memory from CC20 taken: (6)=BA06 (1)=C203 SP=B9FE F349=CC20 HIMEM=CA13; a prompt, DIR works
+ST, our MSXDOS2.SYS under the same COMMAND2.COM: the same
+GT, the original, as it starts:   (6)=D606 (1)=DD03 SP=D5FE F349=E7B5 HIMEM=E7B5
+GT, the original, memory from E7B0 taken: (6)=D506 (1)=DD03 SP=D4FE F349=E7B0 HIMEM=E5A3; a prompt, DIR works
+GT, the original, memory from E720 taken: (6)=D506 (1)=DD03 SP=D4FE F349=E720 HIMEM=E513; a prompt, DIR works
+GT, the original, memory from E707 taken: (6)=D506 (1)=DD03 SP=D4FE F349=E707 HIMEM=E4FA; a prompt, DIR works
+GT, the original, memory from E706 taken: (6)=D406 (1)=DC03 SP=D3FE F349=E706 HIMEM=E4F9; a prompt, DIR works
+GT, the original, memory from E600 taken: (6)=D306 (1)=DB03 SP=D2FE F349=E600 HIMEM=E3F3; a prompt, DIR works
+GT, the original, memory from E200 taken: (6)=CF06 (1)=D703 SP=CEFE F349=E200 HIMEM=DFF3; a prompt, DIR works
+GT, the original, memory from DC00 taken: (6)=C906 (1)=D103 SP=C8FE F349=DC00 HIMEM=D9F3; a prompt, DIR works
+GT, the original, memory from D800 taken: (6)=C506 (1)=CD03 SP=C4FE F349=D800 HIMEM=D5F3; a prompt, DIR works
+GT, the original, memory from D000 taken: (6)=BD06 (1)=C503 SP=BCFE F349=D000 HIMEM=CDF3; a prompt, DIR works
+GT, the original, memory from CD80 taken: (6)=BB06 (1)=C303 SP=BAFE F349=CD80 HIMEM=CB73; a prompt, DIR works
+GT, the original, memory from CC80 taken: (6)=BA06 (1)=C203 SP=B9FE F349=CC80 HIMEM=CA73; a prompt, DIR works
+GT, the original, memory from CC20 taken: (6)=BA06 (1)=C203 SP=B9FE F349=CC20 HIMEM=CA13; a prompt, DIR works
+GT, our MSXDOS2.SYS under the same COMMAND2.COM: the same
+C20, ours, as it starts:   (6)=D606 (1)=DD03 SP=D5FE F349=E7F5 HIMEM=E7F5
+C20, ours, memory from E7B0 taken: (6)=D606 (1)=DD03 SP=D5FE F349=E7B0 HIMEM=E5A3; a prompt, DIR works
+C20, ours, memory from E720 taken: (6)=D606 (1)=DD03 SP=D5FE F349=E720 HIMEM=E513; a prompt, DIR works
+C20, ours, memory from E707 taken: (6)=D606 (1)=DD03 SP=D5FE F349=E707 HIMEM=E4FA; a prompt, DIR works
+C20, ours, memory from E706 taken: (6)=D506 (1)=DC03 SP=D4FE F349=E706 HIMEM=E4F9; a prompt, DIR works
+C20, ours, memory from E600 taken: (6)=D406 (1)=DB03 SP=D3FE F349=E600 HIMEM=E3F3; a prompt, DIR works
+C20, ours, memory from E200 taken: (6)=D006 (1)=D703 SP=CFFE F349=E200 HIMEM=DFF3; a prompt, DIR works
+C20, ours, memory from DC00 taken: (6)=CA06 (1)=D103 SP=C9FE F349=DC00 HIMEM=D9F3; a prompt, DIR works
+C20, ours, memory from D800 taken: (6)=C606 (1)=CD03 SP=C5FE F349=D800 HIMEM=D5F3; a prompt, DIR works
+C20, ours, memory from D000 taken: (6)=BE06 (1)=C503 SP=BDFE F349=D000 HIMEM=CDF3; a prompt, DIR works
+C20, ours, memory from CD80 taken: (6)=BC06 (1)=C303 SP=BBFE F349=CD80 HIMEM=CB73; a prompt, DIR works
+C20, ours, memory from CC80 taken: (6)=BB06 (1)=C203 SP=BAFE F349=CC80 HIMEM=CA73; a prompt, DIR works
+C20, ours, memory from CC20 taken: (6)=BB06 (1)=C203 SP=BAFE F349=CC20 HIMEM=CA13; a prompt, DIR works

@@ -5,15 +5,35 @@
 ; page 3, interrupts on, page 0 and 2 our RAM (page 1 perhaps not), page 0 with its slot and interrupt jumps, $0080 the
 ; command CALL SYSTEM was given, if any. This part runs once, below $4000, and COMMAND2.COM overwrites it.
 
-        include "../../build/resident2.sym"
+; The file is this, the resident part as made for $DB00, and a table of the bytes to move by, in both, when that goes to
+; another page (tools/make_sys2.py, which also brings in the resident part's labels).
 
         org TPA
-start:  ld hl,(KRNLOW)          ; the kernel's own RAM must begin above ours: $F37D copies through it
-        ld de,r_vend
+start:  ld hl,(KRNLOW)          ; as high as goes, below the kernel's own RAM, through which $F37D copies, and below what a
+        ld de,BELOW             ; resident program took from it
         or a
         sbc hl,de
         ld de,memtxt
+        ld a,h
+        cp LOWEST
         jp c,fail
+        sub HOME
+        ld c,a                  ; pages to move by
+        ld hl,resimg+r_fend-RBASE
+        ld de,TPA
+mv1:    ld a,(hl)               ; how far to the next byte; 0 ends it
+        inc hl
+        or a
+        jr z,mvend
+        add a,e
+        ld e,a
+        jr nc,mv2
+        inc d
+mv2:    ld a,(de)
+        add a,c
+        ld (de),a
+        jr mv1
+mvend:  ld sp,STKW              ; the kernel's stack is at $C1FA: low down we may land on it
         ld hl,resimg
         ld de,RBASE
         ld bc,r_fend-RBASE
@@ -53,7 +73,6 @@ seg:    push af
         ld de,0401h
         call EXTBIO             ; (A = 0) A: the primary mapper's slot
         ld (ramslt),a
-        ld sp,STKW
         ld hl,diskw
         ld (DISKVE),hl
         ld hl,brkw
@@ -108,4 +127,4 @@ banner: db "MSX-DOS version 2.30", 13, 10, "zerobas-dos, BSD-2-Clause", 13, 10, 
 memtxt: db "MSXDOS2.SYS: not enough memory", 13, 10, "$"
 maptxt: db "MSXDOS2.SYS: no MSX-DOS 2 kernel", 13, 10, "$"
 
-resimg: incbin "../../build/resident2.bin"
+resimg:                         ; the resident part, and the table behind it

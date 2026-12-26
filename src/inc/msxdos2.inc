@@ -4,8 +4,13 @@
 ; MSXDOS2.SYS: addresses. [P] published, [M] measured (docs/interface/dos2.md).
 
 TPA     equ 0100h
-RBASE   equ 0DB00h              ; ($0006) = RBASE + 6 while the shell runs; COMMAND2.COM puts its own $0500 lower [M]
-BIOS    equ 0DD00h              ; ($0001) = BIOS + 3 [M]
+LOADFL  equ 0037h               ; LOAD_FLAG [P Program Interface, 3.5]: every $0005 call clears it [M dos2flag]
+; RBASE, the resident part's start, comes from tools/make_sys2.py: $DB00, and the start moves it by whole pages.
+; ($0006) = RBASE + 6 while the shell runs; COMMAND2.COM puts its own $0500 lower [M]
+HOME    equ 0DDh                ; BIOS / 256 in the file
+LOWEST  equ 0C2h                ; the lowest page it goes to [M dos2low]
+BELOW   equ 0A07h               ; from BIOS to ($F349), at least [M dos2low]
+BIOS    equ RBASE+0200h             ; ($0001) = BIOS + 3 [M]
 F37D    equ 0F37Dh              ; the kernel's function entry [P]
 DISKVE  equ 0F323h              ; holds the address of a word with the disk-error routine's address [M]
 BREAKV  equ 0F325h              ; the same, a program's end [M]

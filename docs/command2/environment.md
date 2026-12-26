@@ -11,6 +11,10 @@ SPDX-License-Identifier: BSD-2-Clause
 is kept; the name's does not matter. An item that is not there shows an empty line. A name with characters that are not allowed in a
 filename is refused `[P]`; `SET A:B=1` and `SET /X` are `*** Invalid environment string` `[M [odd2](../../tests/recorded2/d2_odd2.json)]`.
 
+The newest item comes first. A shell that ends puts back the items it found when it started, from the first to the last, so
+after an inner COMMAND2 and EXIT the list is in the opposite order, and after another one as it was. After
+`COMMAND2 command` the order stays `[M [envorder](../../tests/recorded2/d2_envorder.json)]`.
+
 At the start `[M [env](../../tests/recorded2/d2_env.json), [autoexec](../../tests/recorded2/d2_autoexec.json)]`:
 
 | item | value | what it does |

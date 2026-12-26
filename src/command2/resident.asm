@@ -11,7 +11,7 @@
         include "../inc/command2.inc"
 
         org RORG
-rs:     db 22h,0,0,0,0,0        ; as at MSXDOS2.SYS's entry (Program Interface 2.3): copied from there
+rs:     db 0,16h,0,0,0,0        ; a version and a serial number for CP/M (Program Interface 2.3); these values [M dos2f37d]
 rentry: jp 0                    ; ($0005) of a program: on to the entry above us
 
 rstate: ds S_RUN                ; IY

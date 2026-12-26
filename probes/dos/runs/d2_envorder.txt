@@ -1,0 +1,21 @@
+# the order SET lists in: after an inner shell has ended, inside one, after BASIC and CALL SYSTEM, with items of one's own
+M:ST,C20
+T:MODE 80
+T:SET ZB=1
+T:COMMAND2
+T:SET
+T:SET IN=2
+T:EXIT
+T:SET
+T:COMMAND2 VER
+T:SET
+T:COMMAND2
+T:COMMAND2
+T:EXIT
+T:EXIT
+T:SET
+Q:BASIC
+W:4
+Q:CALL SYSTEM
+P:
+T:SET

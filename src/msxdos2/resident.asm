@@ -46,6 +46,8 @@ fast:   ld (u_sp),sp
         exx                     ; SP = STK0
         push hl
         push af
+        xor a
+        ld (LOADFL),a
         ld a,c
         cp PTABN
         jr nc,slow
@@ -95,6 +97,8 @@ nested: ld (u_sp),sp
         ld (alt_af),hl
         exx
         ex af,af'
+        xor a
+        ld (LOADFL),a
 d0:     ld (u_de),de
         ld (u_bc),bc
         ld (u_ix),ix
@@ -673,7 +677,7 @@ wboot:  ld sp,STKW
         ld bc,0061h             ; join 0: handles, segments and processes of whatever ran before are gone
         call entry
         ld a,0FFh
-        ld (37h),a
+        ld (lflag),a
         ld a,b
         or a
         jr z,wb1
@@ -688,7 +692,7 @@ wboot:  ld sp,STKW
 silent: ld hl,0
         ld (code),hl
         xor a
-        ld (37h),a
+        ld (lflag),a
 wb1:    ld a,0C3h
         ld (0),a
         ld (5),a
@@ -699,7 +703,7 @@ wb1:    ld a,0C3h
         ld de,80h
         ld c,1Ah
         call entry
-        ld a,(37h)
+        ld a,(lflag)
         or a
         jr z,wbrun
         ld de,cmdnam            ; COMMAND2.COM in the root of the drive we were started from; not the SHELL item, which
@@ -724,6 +728,8 @@ wbrun:  ld hl,once              ; the command line stands for the first start on
         ld a,(hl)
         ld (hl),0
         ld (80h),a
+        ld a,(lflag)
+        ld (LOADFL),a
         ld sp,RBASE
         ld hl,0
         push hl                 ; a RET ends it
@@ -741,7 +747,7 @@ insert: call crlf
         ld hl,t_key
         call puts
         call key
-        jr wb1
+        jp wb1
 
 ; ---- small ones ----
 key:    ld c,8                  ; a key, shown if it has a picture, and a new line (Enter, ESC, BS, TAB show nothing: measured)
@@ -806,6 +812,7 @@ nest:   ds 1                    ; not 0 inside DISKVECT
 abrt:   ds 2                    ; 63h's routine
 errh:   ds 2                    ; 64h's
 code:   ds 2                    ; how the last program ended: second code, code
+lflag:  ds 1                    ; LOAD_FLAG for the shell: its calls below would clear the cell itself
 ramslt: ds 1
 seg0:   ds 1                    ; the TPA's segments
 seg1:   ds 1

@@ -79,7 +79,9 @@ The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
 5. **The separate tools:** XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK, UNDEL, each with its page and recorded answers.
    **Done 2026-12-26:** 500 to 3991 bytes each; 156 of 156 sessions agree, damaged disks included, and so do CHKDSK and UNDEL on
    disks made at random ([tools2-build.md](tools2-build.md)).
-6. **Programs, real hardware, release.** Later: zerobas's kernel.
+6. **Programs, real hardware, release.** Under way since 2026-12-26: other people's programs in the emulator, the original
+   system files beside ours. Found and fixed so far: room for resident programs in high memory, and LOAD_FLAG
+   ([dos2-build.md](dos2-build.md)). Later: zerobas's kernel.
 
 **The documentation is as much part of the release as the files (Joost, 2026-12-26), as for DOS 1.** Every phase ends
 with its pages: the interfaces as they are measured, one page per command, each statement with its evidence. A release

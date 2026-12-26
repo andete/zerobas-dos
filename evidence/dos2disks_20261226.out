@@ -1,0 +1,27 @@
+Result: the corpus's four disks with MSX-DOS 2 on them, on 2.20, 2.30 and 2.31, 12 starts: everything printed is the same as under the original in 11; the last one's program starts MSX-DOS again and again on the 2.20 machine, 2 times under the original and 4 under ours. Where a program shows a picture, the screen itself cannot be compared
+Command: CORPUS_DIR=(private) sh probes/dos/runs/dos2prog.sh disks (2026-12-26; MSXDOS2.SYS 2.30 3da0efc5 with COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS c7bd9963, COMMAND2.COM 6d857e7b)
+
+disk cfcd8ba8e7 ST: differs (step 1: the screen, but all that is printed is the same) [a picture, not compared, at 1 of 9 steps] [82 characters printed] [does not get to a prompt]
+      original: characters printed per step [82, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 1
+      original again: characters printed per step [82, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 1
+      ours: characters printed per step [73, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 1
+disk 1a8eaf7793 ST: differs (step 1: the screen, but all that is printed is the same) [a picture, not compared, at 6 of 9 steps] [396 characters printed] [does not get to a prompt]
+      original: characters printed per step [396, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 1
+      original again: characters printed per step [396, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 1
+      ours: characters printed per step [387, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 1
+disk 2f3d23e1aa ST: agree [883 characters printed]
+disk d62a9735a0 ST: agree [452 characters printed] [does not get to a prompt]
+disk cfcd8ba8e7 GT: differs (step 1: the screen, but all that is printed is the same) [82 characters printed] [does not get to a prompt]
+      original: characters printed per step [82, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 1
+      original again: characters printed per step [82, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 1
+      ours: characters printed per step [73, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 1
+disk 1a8eaf7793 GT: agree [a picture, not compared, at 9 of 9 steps] [403 characters printed] [does not get to a prompt]
+disk 2f3d23e1aa GT: agree [883 characters printed]
+disk d62a9735a0 GT: agree [452 characters printed] [does not get to a prompt]
+disk cfcd8ba8e7 C20: agree [82 characters printed] [does not get to a prompt]
+disk 1a8eaf7793 C20: differs (step 0: the screen, printed: 308 and 616 characters, the same up to 308) [326 characters printed] [does not get to a prompt]
+      original: characters printed per step [326, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 2
+      original again: characters printed per step [326, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 2
+      ours: characters printed per step [616, 0, 0, 0, 0, 0, 0, 0, 0], starts of MSX-DOS 4
+disk 2f3d23e1aa C20: agree [928 characters printed]
+disk d62a9735a0 C20: agree [4000 characters printed]

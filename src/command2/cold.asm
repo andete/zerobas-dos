@@ -92,8 +92,6 @@ co4a:   ld a,(de)
 co5:    pop de
         ld a,d
         pop hl
-        ld bc,6
-        ldir                    ; the six bytes in front of the entry
         ld (iy+S_PAGE),a
         ld hl,(6)
         ld (iy-2),l
@@ -302,41 +300,22 @@ se1:    ld de,1                 ; every item off
         jr z,se2
         call delenv
         jr se1
-se2:    ld a,(iy+S_PAGE)        ; the saved ones, the last first: a new item goes in front
-        add a,RSIZE/256
+se2:    ld a,(iy+S_PAGE)        ; the saved ones, the first one first: a new item goes in front, so SET lists them in the
+        add a,RSIZE/256         ; opposite order from now on, as with the original [M d2_envorder]
         ld h,a
         ld l,0
-        ld c,l
-se3:    ld a,(hl)               ; C = how many
-        or a
-        jr z,se4
-        call strend
-        call strend
-        inc c
-        jr se3
-se4:    ld a,c
+se3:    ld a,(hl)
         or a
         jr z,se5
-        dec c
-        push bc
-        ld a,(iy+S_PAGE)
-        add a,RSIZE/256
-        ld h,a
-        ld l,0
-se4a:   ld a,c
-        or a
-        jr z,se4b
+        push hl
         call strend
-        call strend
-        dec c
-        jr se4a
-se4b:   ld d,h
-        ld e,l
-        call strend
-        ex de,hl
+        ex de,hl                ; DE the value
+        pop hl
+        push de
         dos 6Ch
-        pop bc
-        jr se4
+        pop hl
+        call strend
+        jr se3
 se5:    ld de,0                 ; (after $8C and $8E MSXDOS2.SYS enters us again at $0100, without loading)
         dos 63h
         pop bc

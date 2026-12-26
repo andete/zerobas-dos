@@ -40,6 +40,7 @@ from concurrent.futures import ThreadPoolExecutor
 import dos2_lib as L
 import disk_damage as DD
 import session_probe as SP
+from bootin_probe import delete_file
 from dos2_lib import DC
 
 REPO = SP.REPO
@@ -91,6 +92,11 @@ def session(sc, kernel):
     """one script on one kernel: its answer, and what openMSX said"""
     args, segs = L.KERNELS[kernel]
     img = bytearray(L.make_disk(original=("MSXDOS2.SYS", "COMMAND2.COM")))
+    if sc.get("image"):                              # corpus2_probe: somebody's own disk, the pair under test on it
+        img = bytearray(sc["image"])
+        for n in ("MSXDOS2.SYS", "COMMAND2.COM"):
+            delete_file(img, n)
+            L.stand_in(img, n, L.system_files(), os.environ.get("DOS2SUBJECT"))
     for t in sc["tools"]:
         if t.upper() not in DC.DOS_FILES:
             raise SystemExit(f"O:{t}: not one of the original tools dos_capture protects")
@@ -98,6 +104,8 @@ def session(sc, kernel):
         L.fat12_add(only, *t.split("."), open(os.path.join(os.environ["DOS2TOOLS"], t), "rb").read())
         L.stand_in(img, t, only, os.environ.get("DOS2SUBJECT"))
     SP.add_files(img, sc["files"])
+    for name, ext, data in sc.get("raw", []):        # corpus2_probe: a program not ours, never shown
+        L.fat12_add(img, name, ext, data)
     other = bytearray(img)
     DD.apply(img, sc["damage"])
     DD.apply(other, sc["other"])
@@ -120,7 +128,7 @@ def session(sc, kernel):
     if os.path.exists(out):
         os.unlink(out)
     open(script, "w").write(SP.build(sc["steps"], out, dsk, clock=True, dskb=dskb, boot_wait=True, mapper=(L.TPA, segs)))
-    said = L.boot(args, dsk, script, 240)
+    said = L.boot(args, dsk, script, int(os.environ.get("ZB_WALL", "240")))
     ans = {"steps": [], "stream": []}
     text, calls, ans_calls = [], {}, []
     for l in open(out, encoding="latin-1").read().splitlines() if os.path.exists(out) else []:
@@ -128,6 +136,9 @@ def session(sc, kernel):
             f = l.split()
             if f[2] in ("CALL2", "BACK2"):
                 calls.setdefault(f[3], []).append(dict(x.split("=") for x in f[4:]))
+                continue
+            if f[2] in ("MOVE2", "READ2", "WRITE2"):
+                MOVES.setdefault((sc["name"], kernel, f[2]), []).append(" ".join(f[3:]))
                 continue
             c = SP.stream_char(l)
             if c:
@@ -170,7 +181,7 @@ def session(sc, kernel):
     return ans, said
 
 
-CALLS = {}
+CALLS, MOVES = {}, {}
 QUIET = ("02", "06", "0B", "5D")                  # printed as a count
 
 
