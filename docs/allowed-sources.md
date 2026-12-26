@@ -66,7 +66,8 @@ that keeps it clean:
 disk-equipped machines · `ext` extension-cartridge hardware (not a built-in part
 of any generation — present only when the cartridge is). zerobas-dos covers **MSX1
 and MSX2 running MSX-DOS 1**; the `2+`/`R`/`ext` rows are catalogued as zerobas rated
-them and are not in this project's scope (nor is MSX-DOS 2).
+them and are not in this project's scope. MSX-DOS 2's two system files are planned
+([`dos2-plan.md`](dos2-plan.md)); its rows below apply to that work.
 
 ---
 

@@ -51,7 +51,7 @@ CODE = [
 ]
 
 # Microsoft's DOS files: on a disk image they are hashed, never read
-DOS_FILES = ("MSXDOS.SYS", "COMMAND.COM")
+DOS_FILES = ("MSXDOS.SYS", "COMMAND.COM", "MSXDOS2.SYS", "COMMAND2.COM", "NEXTOR.SYS")
 
 
 def _tcl_list(rows):

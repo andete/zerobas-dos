@@ -1,0 +1,224 @@
+Result: 2026-12-26, MSX-DOS 2 files on hand: MSXDOS2.SYS 2.30 + COMMAND2.COM 2.31 (both ASCII's by their own text) start and answer VER on kernels 2.20 (NMS 8250 + cartridge), 2.30 (FS-A1ST) and 2.31 (FS-A1GT); so do MSXDOS2.SYS 2.31 with COMMAND2.COM 2.31, and with COMMAND2.COM 2.40 (C.P.U., 1995). A dump of an FS-A1GT system disk carries the same MSXDOS2.SYS 2.30 (3da0efc5) and COMMAND2.COM 2.30 (07817918): started from its own disk they leave the screen in a graphics mode, no text to read; behind another DOS 2 disk's boot sector they start and answer VER on all three kernels. COMMAND2.COM 2.31 (1d780393, dated 1991-06-19) also came in a loose file set of a Japanese system disk (kanji help texts, KMODE), beside the same MSXDOS2.SYS 2.30 (1990-09-03): a second, matching copy, though not an untouched disk dump (its two batch files are dated 2003 and 2012); the original 2.20 pair (MSXDOS2.SYS 42ee104c, 4480 bytes, 1988-10-14; COMMAND2.COM 3d13089b, 14976 bytes, 1988-10-25; ASCII 1988 by its own text), on an English DOS 2 disk, starts and answers VER on all three kernels too.
+
+#### python3 -u probes/dos/dos2_ver.py DIR      (each pair from its own disk)
+
+#### MSXDOS2.SYS 3da0efc5 + COMMAND2.COM 07817918
+-- C20
+   BOOT: 24 other rows
+   VER: 24 other rows
+-- ST
+   BOOT: 24 other rows
+   VER: 24 other rows
+-- GT
+   BOOT: 24 other rows
+   VER: 24 other rows
+
+#### MSXDOS2.SYS 3da0efc5 + COMMAND2.COM 1d780393
+-- C20
+   BOOT: 0 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corporation
+   |  A>.
+   VER: 0 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corporation
+   |  A>VER
+   |  MSX-DOS kernel version 2.20
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporation
+   |  A>.
+-- ST
+   BOOT: 1 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corpor
+   |  A>.
+   VER: 2 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corpor
+   |  A>VER
+   |  MSX-DOS kernel version 2.30
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  A>.
+-- GT
+   BOOT: 1 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corpor
+   |  A>.
+   VER: 2 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corpor
+   |  A>VER
+   |  MSX-DOS kernel version 2.31
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  A>.
+
+#### MSXDOS2.SYS b53c22a9 + COMMAND2.COM 6fbc2d47
+-- C20
+   BOOT: 0 other rows
+   |  a:\>.
+   VER: 0 other rows
+   |  a:\>VER
+   |  MSX-DOS kernel version 2.20
+   |  MSXDOS2.SYS version 2.31
+   |  COMMAND2.COM version 2.40
+   |  Copyright (c) 1995 by C.P.U.
+   |  a:\>.
+-- ST
+   BOOT: 0 other rows
+   |  a:\>.
+   VER: 0 other rows
+   |  a:\>VER
+   |  MSX-DOS kernel version 2.30
+   |  MSXDOS2.SYS version 2.31
+   |  COMMAND2.COM version 2.40
+   |  Copyright (c) 1995 by C.P.U.
+   |  a:\>.
+-- GT
+   BOOT: 0 other rows
+   |  a:\>.
+   VER: 0 other rows
+   |  a:\>VER
+   |  MSX-DOS kernel version 2.31
+   |  MSXDOS2.SYS version 2.31
+   |  COMMAND2.COM version 2.40
+   |  Copyright (c) 1995 by C.P.U.
+   |  a:\>.
+
+#### MSXDOS2.SYS b53c22a9 + COMMAND2.COM 1d780393
+-- C20
+   BOOT: 0 other rows
+   |  A>.
+   VER: 0 other rows
+   |  A>VER
+   |  MSX-DOS kernel version 2.20
+   |  MSXDOS2.SYS version 2.31
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporation
+   |  A>.
+-- ST
+   BOOT: 0 other rows
+   |  A>.
+   VER: 1 other rows
+   |  A>VER
+   |  MSX-DOS kernel version 2.30
+   |  MSXDOS2.SYS version 2.31
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  A>.
+-- GT
+   BOOT: 0 other rows
+   |  A>.
+   VER: 1 other rows
+   |  A>VER
+   |  MSX-DOS kernel version 2.31
+   |  MSXDOS2.SYS version 2.31
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  A>.
+
+#### python3 -u probes/dos/dos2_ver.py GTDIR --base DIR --bare --rows      (the FS-A1GT disk's pair)
+
+#### MSXDOS2.SYS 3da0efc5 + COMMAND2.COM 07817918
+-- C20
+   BOOT: 0 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corporation
+   |  A>.
+   VER: 0 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corporation
+   |  A>VER
+   |  MSX-DOS kernel version 2.20
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.30
+   |  Copyright 1990 ASCII Corporation
+   |  A>.
+-- ST
+   BOOT: 0 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corpor
+   |  ation
+   |  A>.
+   VER: 0 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corpor
+   |  ation
+   |  A>VER
+   |  MSX-DOS kernel version 2.30
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.30
+   |  Copyright 1990 ASCII Corporat
+   |  ion
+   |  A>.
+-- GT
+   BOOT: 0 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corpor
+   |  ation
+   |  A>.
+   VER: 0 other rows
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corpor
+   |  ation
+   |  A>VER
+   |  MSX-DOS kernel version 2.31
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.30
+   |  Copyright 1990 ASCII Corporat
+   |  ion
+   |  A>.
+
+#### python3 -u probes/dos/dos2_ver.py DIR2      (an English MSX-DOS 2.20 disk)
+
+#### MSXDOS2.SYS 42ee104c + COMMAND2.COM 3d13089b
+-- C20
+   BOOT: 0 other rows
+   |  MSX-DOS version 2.20
+   |  Copyright (1988) ASCII Corporation
+   |  A>.
+   VER: 0 other rows
+   |  MSX-DOS version 2.20
+   |  Copyright (1988) ASCII Corporation
+   |  A>VER
+   |  MSX-DOS kernel version 2.20
+   |  MSXDOS2.SYS version 2.20
+   |  COMMAND2.COM version 2.20
+   |  Copyright 1988 ASCII Corporation
+   |  A>.
+-- ST
+   BOOT: 1 other rows
+   |  MSX-DOS version 2.20
+   |  Copyright (1988) ASCII Corpor
+   |  A>.
+   VER: 2 other rows
+   |  MSX-DOS version 2.20
+   |  Copyright (1988) ASCII Corpor
+   |  A>VER
+   |  MSX-DOS kernel version 2.30
+   |  MSXDOS2.SYS version 2.20
+   |  COMMAND2.COM version 2.20
+   |  Copyright 1988 ASCII Corporat
+   |  A>.
+-- GT
+   BOOT: 1 other rows
+   |  MSX-DOS version 2.20
+   |  Copyright (1988) ASCII Corpor
+   |  A>.
+   VER: 2 other rows
+   |  MSX-DOS version 2.20
+   |  Copyright (1988) ASCII Corpor
+   |  A>VER
+   |  MSX-DOS kernel version 2.31
+   |  MSXDOS2.SYS version 2.20
+   |  COMMAND2.COM version 2.20
+   |  Copyright 1988 ASCII Corporat
+   |  A>.
+
+#### shasum COMMAND2.COM MSXDOS2.SYS ; ls -lT      (the loose 2.31 file set; whole-file hashes, names, dates)
+1d780393dd2551fa3b90547a9825e88b01d182ca  COMMAND2.COM  15708 bytes  1991-06-19 21:11:26
+3da0efc5437c87806fe22f968e723ac9bd0ee90b  MSXDOS2.SYS    4870 bytes  1990-09-03 17:58:40

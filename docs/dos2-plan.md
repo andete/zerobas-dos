@@ -1,0 +1,84 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+-->
+
+# MSX-DOS 2 — plan (DRAFT, 2026-12-26)
+
+Nothing is built yet, and MSX-DOS 1 stays as it is. Points marked **ruled** are Joost's; the rest is proposed.
+
+## Scope
+
+- **Ruled (2026-12-26):** zerobas-dos writes the two system files, MSXDOS2.SYS and COMMAND2.COM. The kernel ROM is
+  zerobas's, later. Until then ours run on existing DOS 2 kernels.
+- Proposed: in this repository, beside MSX-DOS 1. Shared: the probes, the comparator, the clean-room rules, CI, the
+  release script. Its own: `src/msxdos2/`, `src/command2/`, `tests/recorded2/`, doc pages, a release zip and a version
+  number.
+- Not in scope: the kernel, Disk BASIC 2, FAT16, hard-disk drivers. The separate tools of the DOS 2 disk
+  (CHKDSK and others) are for later.
+
+## Versions
+
+| | role |
+| --- | --- |
+| kernel 2.20 (ASCII's cartridge) | first reference: the published specifications describe 2.20 |
+| kernels 2.30 / 2.31 (turbo R) | second reference |
+| MSXDOS2.SYS 2.30 and COMMAND2.COM 2.31 | **ruled (2026-12-26):** what ours follow, as 1.11 was for DOS 1: the last of ASCII's; they start on all three kernels |
+| Nextor | a machine to run ours on, never a source |
+| club releases and patched files (2.22, 2.32 to 2.4x) | not followed |
+
+Measured with [dos2_ver.py](../probes/dos/dos2_ver.py) ([dos2_ver_20261226.out](../evidence/dos2_ver_20261226.out)): the
+pair 2.30 + 2.31 starts and answers VER on kernels 2.20, 2.30 and 2.31. There is also an MSXDOS2.SYS that reports 2.31;
+who made it is not known. The FS-A1GT's own system disk has the same MSXDOS2.SYS 2.30, but COMMAND2.COM **2.30** (1990);
+2.31 (1991-06-19, ASCII's by its own text) is on hand in identical copies from two places, one with a full Japanese
+file set; neither is an untouched disk dump. The original 2.20 pair (1988) is on hand and starts on all three kernels as
+well: it shows which of 2.30 / 2.31's answers are later changes from the 2.20 specifications.
+
+## Sources
+
+- Published, used for the interface: the MSX-DOS 2.20 Program Interface and Function specifications (rated in
+  [allowed-sources.md](allowed-sources.md)), and ASCII's 2.20 command manual, all three in the MSX Assembly
+  Page's `dos2info.lzh`. The System Specification: version 2.00 (1986-11-26) as a scan on archive.org, older than the
+  files we follow, so what it says is checked by measuring; 2.20's is not found.
+- **Not a source: Nextor's code, and any source of the MSX-DOS 2 kernel or COMMAND2.** They derive from the original,
+  and Nextor's licence allows neither commercial use nor forks without permission. Running Nextor is fine.
+- Everything else is measured black-box, as for DOS 1.
+
+The machine: an MSX2 or later with at least 128 KB of mapped RAM (System 2.00, 1.1). MSX1 is out.
+
+## The contracts
+
+The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
+
+| | contract | new for DOS 2 |
+| --- | --- | --- |
+| A | boot-in | published (System 2.00, 2.2): the kernel looks for MSXDOS2.SYS in the root of the boot drive, then of every drive, reads it to `$0100` and jumps there; page 0 is already set up. The boot sector is called once first, so a disk can start something of its own, but unlike DOS 1 it does not load the system |
+| B | kernel surface | outline published (System 2.00, 2.4): MSXDOS2.SYS moves itself to the top of page 3, points `$0005` and `$F37D` at its own entry, copies parameters through its own page-3 buffers, pages in the kernel's code and data segments and calls it in page 0; it takes disk errors and aborts from `KDSK_VECT` and `KAB_VECT`. Not published as far as read: the addresses and registers. Those are the main thing to measure |
+| C | program environment | 49 calls 40h-70h beside the CP/M-style ones; mapper support routines; abort and disk-error handlers; environment strings; standard file handles |
+| D | shell loading | the SHELL item, fork / join around a program, reload after it, the "Insert COMMAND2.COM disk" path |
+| E | user | 33 internal commands (39 names) by the 2.20 manual; CHKDSK, DISKCOPY, FIXDISK, UNDEL, XCOPY and XDIR are separate programs; paths, pipes and redirection, history and line editing, environment items, AUTOEXEC / REBOOT |
+
+## Phases
+
+1. **Size it.** Versions on hand; the call list MSXDOS2.SYS makes at boot and per function; which functions it handles
+   itself. Ends with a go / no-go on contract B.
+2. **Record.** Sessions for every command under the original files on the reference kernels: the acceptance bar.
+3. **MSXDOS2.SYS**, tested with the original COMMAND2.COM.
+4. **COMMAND2.COM**: line editor and simple commands; directories and file commands; batch files and environment;
+   redirection and pipes. Tested with the original MSXDOS2.SYS too.
+5. **Programs, real hardware, release.** Later: zerobas's kernel.
+
+## Risks
+
+- Contract B needs addresses that no document read so far names, and they may differ between kernels 2.20, 2.30 and
+  2.31. DOS 1 had the same problem and it was solved by measuring.
+- The capture tool's list of readable memory is DOS 1's. It must be redrawn for DOS 2, where memory is switched by the
+  mapper, before any memory is read.
+- COMMAND2.COM is about three times COMMAND.COM (15.5 KB against 5 KB).
+- CI has no free DOS 2 kernel of ours to run on. Whether a Nextor ROM may be used there has to be checked against its
+  licence.
+
+## To rule
+
+1. The repository layout above.
+2. When: before or after the first real-hardware test of DOS 1 (2027-03-20 at the earliest).

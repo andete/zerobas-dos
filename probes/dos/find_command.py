@@ -9,7 +9,7 @@ hashed whole (SHA1, as the wiki gives them; no byte is read as code or shown). P
 its size, the wiki's name for it where it matches, and how many images carry it; with --where, the images' paths
 too (for the user's eyes only: corpus image names never go into the repository or its evidence).
 
-    python3 probes/dos/find_command.py DIR [DIR ...] [--where]
+    python3 probes/dos/find_command.py DIR [DIR ...] [--where] [--dos2]      --dos2: MSX-DOS 2's files instead
 """
 import collections
 import glob
@@ -28,6 +28,7 @@ KNOWN = {
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     where = "--where" in sys.argv
+    names = ("COMMAND2.COM", "MSXDOS2.SYS", "NEXTOR.SYS") if "--dos2" in sys.argv else ("COMMAND.COM", "MSXDOS.SYS")
     seen = collections.defaultdict(list)          # (file, sha1, size) -> image paths
     for root in args:
         for p in sorted(glob.glob(os.path.join(os.path.expanduser(root), "**", "*"), recursive=True)):
@@ -38,7 +39,7 @@ def main():
                 ents = {e["name"]: e for e in DC.disk_contents(img)["entries"]}   # hashes only: no DOS file's bytes
             except Exception:
                 continue
-            for n in ("COMMAND.COM", "MSXDOS.SYS"):
+            for n in names:
                 if n in ents:
                     seen[(n, ents[n]["sha1"], ents[n]["size"])].append(p)
     for (n, h, size), paths in sorted(seen.items(), key=lambda kv: (kv[0][0], -len(kv[1]))):
