@@ -10,3 +10,5 @@
       [tools2-build.md](../../docs/tools2-build.md) (sizes, "not in a release yet", Open), [command2/](../../docs/command2/README.md), [dos2-plan.md](../../docs/dos2-plan.md);
       (3) the version, and whether to publish before the first real-hardware test: Joost's decision. Nothing is tagged or published
       without it.
+      ✅ 2026-12-27: (1) and (2) done. `make release` packs both; the MSX-DOS 2 disk was started on seven machines
+      ([dos2rel](../../evidence/dos2rel_20261227.out)). The zip is called "unreleased" until (3), which is open.
