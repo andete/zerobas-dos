@@ -28,7 +28,8 @@ jobs:
       - name: make dos dos2 (our two pairs of system files, the six MSX-DOS 2 tools and the boot sector, with Ubuntu's pasmo 0.5.3)
         id: dos
         run: |
-          make dos dos2 && ls -l build/*.COM build/*.SYS
+          make dos dos2
+          ls -l build/*.COM build/*.SYS
           echo "sha=$(cat build/*.COM build/*.SYS | sha256sum | cut -c1-64)" >> "$GITHUB_OUTPUT"
 
   replay:
@@ -46,7 +47,8 @@ jobs:
           pasmo 2>&1 | head -1
       - name: Our files, the same bytes under pasmo 0.5.5 as under Ubuntu's 0.5.3 (the static job)
         run: |
-          make -s dos dos2 && sha256sum build/*.COM build/*.SYS
+          make -s dos dos2
+          sha256sum build/*.COM build/*.SYS
           h=$(cat build/*.COM build/*.SYS | sha256sum | cut -c1-64)
           [ "$h" = "${{ needs.static.outputs.dos }}" ] || { echo "pasmo 0.5.5 $h, 0.5.3 ${{ needs.static.outputs.dos }}"; exit 1; }
       - name: C-BIOS 0.35's disk machine (CBDOS_v0_35), built from its public repository

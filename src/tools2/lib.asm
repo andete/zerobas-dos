@@ -109,7 +109,10 @@ prexpl: push af
         jp puts
 
 ; a key, shown, as a capital in A; a new line behind it
-key:    dos 0Bh                 ; keys typed before the question do not answer it (keynow: they do, for CHKDSK [M wkchk])
+key:    ld a,(oldkey)
+        or a
+        jr nz,keynow
+        dos 0Bh                 ; keys typed before the question do not answer it
         or a
         jr z,keynow
         dos 8
@@ -127,16 +130,13 @@ upper:  cp 'a'
         ret nc
         sub 32
         ret
+oldkey: db 0                    ; not 0: they do
 ; the question that the routine HL prints, until Y or N: Z for Y
 askyn:  push hl
         call jphl
         call prt
         db " (Y/N)? ",0
-    ifdef KEEPKEYS
-        call keynow
-    else
         call key
-    endif
         pop hl
         cp 'Y'
         ret z

@@ -9,7 +9,6 @@
 ; 3. Clusters that two files have: a second walk names every file that has one. Nothing is done about them.
 ; Without /F all is done alike, but nothing is written.
 
-KEEPKEYS equ 1                  ; its question takes a key that was already waiting, as the original's [M wkchk]
         include "../inc/tools2.inc"
 
 ; STATE, a byte for each cluster
@@ -847,6 +846,8 @@ dolost: call head
         call plural
         call prt
         db ".",13,10,0
+        ld a,1                  ; a key that was already waiting does answer, as with the original [M wkchk]
+        ld (oldkey),a
         ld hl,q_conv
         call askyn
         push af

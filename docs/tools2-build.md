@@ -13,12 +13,12 @@ They are in the release build (`make release`), **not published yet**.
 
 | | bytes | the original | source |
 | --- | --- | --- | --- |
-| XCOPY.COM | 2346 | 9992 | `xcopy.asm`, `spec.asm`, `walk.asm` |
-| XDIR.COM | 1401 | 7062 | `xdir.asm`, `spec.asm`, `walk.asm` |
-| CHKDSK.COM | 4006 | 7701 | `chkdsk.asm`, `fat.asm` |
-| DISKCOPY.COM | 1046 | 7259 | `diskcopy.asm` |
-| FIXDISK.COM | 515 | 646 | `fixdisk.asm` |
-| UNDEL.COM | 2027 | 3953 | `undel.asm`, `spec.asm`, `fat.asm` |
+| XCOPY.COM | 2353 | 9992 | `xcopy.asm`, `spec.asm`, `walk.asm` |
+| XDIR.COM | 1408 | 7062 | `xdir.asm`, `spec.asm`, `walk.asm` |
+| CHKDSK.COM | 4018 | 7701 | `chkdsk.asm`, `fat.asm` |
+| DISKCOPY.COM | 1053 | 7259 | `diskcopy.asm` |
+| FIXDISK.COM | 522 | 646 | `fixdisk.asm` |
+| UNDEL.COM | 2034 | 3953 | `undel.asm`, `spec.asm`, `fat.asm` |
 
 `lib.asm` is in all of them: output, questions, the command line. `spec.asm` splits a file specification, `walk.asm` goes through directories, `fat.asm` reads
 and writes a disk by its sectors.

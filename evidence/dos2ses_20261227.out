@@ -1,5 +1,5 @@
 Result: 287 of 287 recorded sessions agree, on the kernels 2.20, 2.30, 2.31 and a machine with two drives: with our MSXDOS2.SYS alone, with our COMMAND2.COM alone, and with all our files and tools
-Command: DOS2SUBJECT=(a folder with only that file; build/) python3 -u probes/dos/session2_probe.py verify all (2026-12-27; MSXDOS2.SYS 2.30 3da0efc5, COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM 12341c1a, XCOPY.COM e101c3a0, XDIR.COM 67dba464, CHKDSK.COM 328a0278, DISKCOPY.COM 3eaf5cc9, FIXDISK.COM d82b31a4, UNDEL.COM a8849094)
+Command: DOS2SUBJECT=(a folder with only that file; build/) python3 -u probes/dos/session2_probe.py verify all (2026-12-27; MSXDOS2.SYS 2.30 3da0efc5, COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM 12341c1a, XCOPY.COM 5cd25dd3, XDIR.COM 51189da8, CHKDSK.COM cfa3b3d5, DISKCOPY.COM cb6285ca, FIXDISK.COM 0eae796b, UNDEL.COM 71569fc9)
 
 == our MSXDOS2.SYS, the rest original
 ours: MSXDOS2.SYS dbed5e2d
@@ -584,7 +584,7 @@ xdirodd GT: AGREE
 -- 287 of 287 agree
 
 == all ours
-ours: CHKDSK.COM 328a0278 COMMAND2.COM 12341c1a DISKCOPY.COM 3eaf5cc9 FIXDISK.COM d82b31a4 MSXDOS2.SYS dbed5e2d UNDEL.COM a8849094 XCOPY.COM e101c3a0 XDIR.COM 67dba464
+ours: CHKDSK.COM cfa3b3d5 COMMAND2.COM 12341c1a DISKCOPY.COM cb6285ca FIXDISK.COM 0eae796b MSXDOS2.SYS dbed5e2d UNDEL.COM 71569fc9 XCOPY.COM 5cd25dd3 XDIR.COM 51189da8
 autoexec C20: AGREE
 autoexec ST: AGREE
 autoexec GT: AGREE
