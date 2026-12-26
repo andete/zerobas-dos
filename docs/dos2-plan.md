@@ -44,7 +44,9 @@ well: it shows which of 2.30 / 2.31's answers are later changes from the 2.20 sp
   files we follow, so what it says is checked by measuring; 2.20's is not found.
 - **Not a source: Nextor's code, and any source of the MSX-DOS 2 kernel or COMMAND2.** They derive from the original,
   and Nextor's licence allows neither commercial use nor forks without permission. Running Nextor is fine.
-- Everything else is measured black-box, as for DOS 1.
+- Everything else is measured black-box, as for DOS 1. **Ruled (2026-12-26):** which system calls the original COMMAND2.COM
+  makes may be recorded, with their registers ([spec-plan.md](spec-plan.md), Rulings, has the limits). Phases 2 and 3 were
+  done without it.
 
 The machine: an MSX2 or later with at least 128 KB of mapped RAM (System 2.00, 1.1). MSX1 is out.
 
@@ -92,6 +94,4 @@ without them is not finished.
 ## To rule
 
 1. The repository layout above.
-2. Whether COMMAND2.COM's calls into MSXDOS2.SYS may be recorded, as was ruled for DOS 1. The recordings leave them out, and phase 3 was
-   done without them.
-3. When: before or after the first real-hardware test of DOS 1 (2027-03-20 at the earliest).
+2. When: before or after the first real-hardware test of DOS 1 (2027-03-20 at the earliest).

@@ -48,4 +48,4 @@ Whether the first two belong to the kernel or to the machine is not known.
 [session2_probe.py](../../probes/dos/session2_probe.py) runs the scripts `probes/dos/runs/d2_*.txt` and keeps the answers in
 `tests/recorded2/`. All 82 repeat exactly, and the older 2.20 pair of files gives other answers
 ([dos2rec_20261226.out](../../evidence/dos2rec_20261226.out), [dos2rec.sh](../../probes/dos/runs/dos2rec.sh)). The answers hold no
-byte of ASCII's files: names, sizes and hashes only. What COMMAND2.COM asks of MSXDOS2.SYS is not recorded.
+byte of ASCII's files: names, sizes and hashes only. These sessions do not record what COMMAND2.COM asks of MSXDOS2.SYS.
