@@ -55,6 +55,7 @@ Repeat everything with [dos2cmd.sh](../probes/dos/runs/dos2cmd.sh).
 - `CONCAT *.DOC *.OUT` makes A1.OUT, after the first source. The original takes a name that seems left over from an earlier command; the manual
   asks for a target without wildcards ([files.md](command2/files.md)).
 - 17 shells fit inside the first one, 23 with the original ([dos2cmd_deep](../evidence/dos2cmd_deep_20261226.out)): ours needs its resident part above `$8000`.
+- A program on a disk without a volume id, as MSX-DOS 1 formats it, starts; the original refuses it ([command2/README.md](command2/README.md)). Ruled by Joost, 2026-12-26.
 
 ## Open
 
@@ -63,5 +64,4 @@ Repeat everything with [dos2cmd.sh](../probes/dos/runs/dos2cmd.sh).
   manual, not compared.
 - How deep the stack goes has not been measured.
 - Help files for `HELP name`.
-- A program on a disk without a volume id starts; the original refuses it ([command2/README.md](command2/README.md)). To be ruled.
 - Programs: only the six separate tools and our own test programs have run on it (phase 6 of the plan).

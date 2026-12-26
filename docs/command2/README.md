@@ -46,7 +46,7 @@ Whether the first two belong to the kernel or to the machine is not known.
 ## Programs on a disk without a volume id
 
 A disk that MSX-DOS 1 formatted has no volume id. **The original COMMAND2.COM 2.31 starts no `.COM` file from such a disk**: `*** Wrong version of MSX-DOS`. The same
-program starts from another drive, and batch files run. **Ours starts it.** Measured on disks of which we took the id
+program starts from another drive, and batch files run. **Ours starts it**, on purpose (Joost, 2026-12-26). Measured on disks of which we took the id
 away, on 2.20 and 2.30, not on one that MSX-DOS 1 really formatted
 ([dos2tools_prot](../../evidence/dos2tools_prot_20261226.out)). FIXDISK `/S` gives a disk its id ([utilities.md](utilities.md)).
 
