@@ -56,7 +56,12 @@ build/COMMAND.COM: src/command/command.asm src/inc/reloc.inc tools/reloc.py buil
 
 # MSX-DOS 2 (docs/dos2-plan.md): tools/make_sys2.py puts its parts together
 TOOLS2 = XCOPY XDIR CHKDSK DISKCOPY FIXDISK UNDEL
-dos2: build/MSXDOS2.SYS build/COMMAND2.COM $(TOOLS2:%=build/%.COM)
+dos2: build/MSXDOS2.SYS build/COMMAND2.COM $(TOOLS2:%=build/%.COM) build/boot2.bin
+
+# the release disk's boot sector, from byte 1Eh on
+build/boot2.bin: src/msxdos2/boot2.asm
+	@mkdir -p build
+	$(PASMO) $< $@
 
 build/MSXDOS2.SYS: src/msxdos2/*.asm src/inc/msxdos2.inc tools/make_sys2.py tools/reltab.py
 	@$(PYTHON) tools/make_sys2.py $(PASMO)
@@ -68,6 +73,7 @@ build/c2res.bin: src/command2/resident.asm src/inc/command2.inc tools/reltab.py
 	@printf 'RORG equ 0D600h\n include "resident.asm"\n' > build/c2res_d6.asm
 	@printf 'RORG equ 0D500h\n include "resident.asm"\n' > build/c2res_d5.asm
 	cd src/command2 && for p in d6 d5; do $(PASMO) -I . -I ../inc ../../build/c2res_$$p.asm ../../build/c2res_$$p.bin ../../build/c2res_$$p.sym > ../../build/c2res.log 2>&1 || { cat ../../build/c2res.log; exit 1; }; done
+	@rm -f $@
 	@$(PYTHON) tools/reltab.py build/c2res_d6.bin build/c2res_d5.bin build/c2res.rel
 	@cp build/c2res_d6.bin $@
 
@@ -81,7 +87,7 @@ $(TOOLS2:%=build/%.COM): build/%.COM: src/tools2/*.asm src/inc/tools2.inc
 	cd src/tools2 && f=$$(echo $* | tr A-Z a-z) && $(PASMO) $$f.asm ../../$@ ../../build/$$f.sym > ../../build/$$f.log 2>&1 || { cat ../../build/$$f.log; exit 1; }
 	@echo "$*.COM: $$(wc -c < $@ | tr -d ' ') bytes"
 
-release: dos
+release: dos dos2
 	$(PYTHON) -u tools/make_release.py
 
 check: temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test audit-citations evidence-check machines-check

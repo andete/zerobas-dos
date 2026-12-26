@@ -18,18 +18,18 @@ rstate: ds S_RUN                ; IY
         jp r_run
         jp r_csum
         ds 3                    ; S_COPY, S_DIRTY
-r_csum: ld (s_p),hl             ; HL = the sum of the transient part's words, at HL (at S_CSUM)
+r_csum: ld (cs3+1),hl            ; HL = the sum of the transient part's words, at HL (at S_CSUM)
         ld (s_sp+1),sp
         ld hl,0
         ld a,(rstate+S_CHK)
         ld c,a
 cs1:    di                      ; 64 words at a time, or an interrupt would push into them
-        ld sp,(s_p)
+cs3:    ld sp,0
         ld b,64
 cs2:    pop de
         add hl,de
         djnz cs2
-        ld (s_p),sp
+        ld (cs3+1),sp
 s_sp:   ld sp,0
         ei
         dec c
@@ -101,9 +101,7 @@ re1:    ld a,(bc)
         inc hl
         ld (hl),d
         ld de,0
-        push de
-        dos 64h
-        pop de
+        dos 64h                 ; (DE stays)
         dos 63h
         ld a,(rstate+S_PPRG)
         ld b,a
@@ -126,17 +124,23 @@ rl1:
 again:  ld de,TPA
         ld hl,t_shell
         ld b,255
-        dos 6Bh
-        ld de,TPA
+        dos 6Bh                 ; (DE stays)
         call load
         ld de,t_file
-        ld a,(rstate+S_DRV)
-        ld (de),a
+        ld (de),a               ; (load gave the drive we came from)
         call load
         ld de,t_ins
         ld (t_insd),a
         dos 9
-        dos 8
+ag1:    dos 0Bh
+        ld c,8                  ; keys already waiting do not count: read until one had to be waited for
+        or a
+        push af
+        call DOS
+        pop af
+        jr nz,ag1
+        ld de,t_nl
+        dos 9
         jr again
 jphl:   jp (hl)
 
@@ -177,8 +181,8 @@ check:  push hl
 t_shell: db "SHELL",0
 t_file: db 'A:\COMMAND2.COM',0
 t_ins:  db 13,10,"Insert COMMAND2.COM disk in drive "
-t_insd: db "A:",13,10,"Press any key to continue... $"
-s_p:    dw 0
+t_insd: db "A:",13,10,"Press any key to continue $"
+t_nl:   db 13,10,"$"
 r_codend:
         ds 512-(r_codend-rs)
 bbuf:   ds 256

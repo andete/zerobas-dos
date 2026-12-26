@@ -1,0 +1,466 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XCOPY.COM",
+      "sha256": "466cfc30d7193b97a2e2ef591121f1f6bfb1a21ee89f40199a7c2c78ce8973b7",
+      "size": 9992,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "WAIT.COM",
+      "sha256": "c65d052ebab8e206e369428a2ea80f6c3649c3bfbb4c6c65fd5a6f951bcf83d2",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "LONG.TXT",
+      "sha256": "d273e10d15eee3d18bcde6ab2bf8b3c7afc7ca54814b7b14a7536c3cf8771209",
+      "size": 111,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "W.BAT",
+      "sha256": "91e1f2f1735ff7bba01c651438a9dc90f47e630cd904de7e40640b0757553e94",
+      "size": 48,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20492
+     }
+    ],
+    "free": 319,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W"
+     ],
+     "step": "Q:W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? ."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? ."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "W{1B}K{1B}x4{0D}{0D}{0A}",
+    "{0D}{0A}LONG.TXT - Copy (Y/N)? ",
+    "",
+    "n{0D}{0A} 0 files copied{0D}{0A}done{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XCOPY.COM",
+      "sha256": "466cfc30d7193b97a2e2ef591121f1f6bfb1a21ee89f40199a7c2c78ce8973b7",
+      "size": 9992,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "WAIT.COM",
+      "sha256": "c65d052ebab8e206e369428a2ea80f6c3649c3bfbb4c6c65fd5a6f951bcf83d2",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "LONG.TXT",
+      "sha256": "d273e10d15eee3d18bcde6ab2bf8b3c7afc7ca54814b7b14a7536c3cf8771209",
+      "size": 111,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "W.BAT",
+      "sha256": "91e1f2f1735ff7bba01c651438a9dc90f47e630cd904de7e40640b0757553e94",
+      "size": 48,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20491
+     }
+    ],
+    "free": 319,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W"
+     ],
+     "step": "Q:W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? ."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? ."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "W{1B}K{1B}x4{0D}{0D}{0A}",
+    "{0D}{0A}LONG.TXT - Copy (Y/N)? ",
+    "",
+    "n{0D}{0A} 0 files copied{0D}{0A}done{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XCOPY.COM",
+      "sha256": "466cfc30d7193b97a2e2ef591121f1f6bfb1a21ee89f40199a7c2c78ce8973b7",
+      "size": 9992,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "WAIT.COM",
+      "sha256": "c65d052ebab8e206e369428a2ea80f6c3649c3bfbb4c6c65fd5a6f951bcf83d2",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "LONG.TXT",
+      "sha256": "d273e10d15eee3d18bcde6ab2bf8b3c7afc7ca54814b7b14a7536c3cf8771209",
+      "size": 111,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "W.BAT",
+      "sha256": "91e1f2f1735ff7bba01c651438a9dc90f47e630cd904de7e40640b0757553e94",
+      "size": 48,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20491
+     }
+    ],
+    "free": 319,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W"
+     ],
+     "step": "Q:W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? ."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? ."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "LONG.TXT - Copy (Y/N)? n",
+      " 0 files copied",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "W{1B}K{1B}x4{0D}{0D}{0A}",
+    "{0D}{0A}LONG.TXT - Copy (Y/N)? ",
+    "",
+    "n{0D}{0A} 0 files copied{0D}{0A}done{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "M:ST,C20,GT",
+  "F:WAIT.COM=0E0BCD0500B728F8C9",
+  "O:XCOPY.COM",
+  "F:LONG.TXT=\"1\\r\\n2\\r\\n3\\r\\n4\\r\\n5\\r\\n6\\r\\n7\\r\\n8\\r\\n9\\r\\n10\\r\\n11\\r\\n12\\r\\n13\\r\\n14\\r\\n15\\r\\n16\\r\\n17\\r\\n18\\r\\n19\\r\\n20\\r\\n21\\r\\n22\\r\\n23\\r\\n24\\r\\n25\\r\\n26\\r\\n27\\r\\n28\\r\\n29\\r\\n30\\r\\n\"",
+  "F:W.BAT=\"WAIT\\r\\nMD SUB\\r\\nXCOPY LONG.TXT SUB /P\\r\\nECHO done\\r\\n\"",
+  "T:MODE 80",
+  "Q:W",
+  "K:n",
+  "W:2",
+  "K:n",
+  "W:2",
+  "P:"
+ ]
+}

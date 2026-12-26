@@ -16,6 +16,7 @@ import sys
 import threading
 
 import dos2_lib as L
+from session_probe import CLOCK_TCL  # the emulated clock at a fixed time: some calls return a file's
 
 LOCSETS = ((0x3000, 0x4800, 0x3F20, 0x3FF8, 0x9000), (0xC800,))         # two runs: the records of six would not fit
 SUBJECT = os.environ.get("DOS2SUBJECT") or L.ours("MSXDOS2.SYS")
@@ -120,6 +121,9 @@ def program():
     return out, syms
 
 
+SECOND = next((a[9:] for a in sys.argv if a.startswith("--second=")), "1")     # where the clock starts: a file's time counts in steps of 2 s
+
+
 def main():
     keys = [a for a in sys.argv[1:] if not a.startswith("--")] or list(L.REFERENCES)
     com, syms = program()
@@ -148,7 +152,7 @@ def compare(keys, com, syms, LOCS):
                 os.environ["DOS2SUBJECT"] = sub
             img[who] = L.make_disk(files=[("CALLS", "COM", com), ("DATA", "TXT", bytes(33 + n % 90 for n in range(300))),
                                           ("OTHER", "TXT", b"other\r\n")], original=("MSXDOS2.SYS", "COMMAND2.COM"))
-    tcl = "\n".join(['after time 16 { type "MD SUB\\r" }', 'after time 19 { type "COPY DATA.TXT SUB\\r" }', 'after time 24 { type "CALLS\\r" }',
+    tcl = "\n".join([CLOCK_TCL.replace("13 0  0 0 ", f"13 0  0 {SECOND} "), 'after time 16 { type "MD SUB\\r" }', 'after time 19 { type "COPY DATA.TXT SUB\\r" }', 'after time 24 { type "CALLS\\r" }',
                      "proc poll {} { if {[cap::byte 0x9FFF] == 1} { set f [open {OUT} w]; "
                      f"puts $f \"REC [cap::read 0x9FFF 0x{1 + 16 * n:X}]\"; puts $f \"SCREEN [cap::screen]\"; close $f; exit }}; after time 0.5 poll }}",
                      # function 0Ah waits: a line for it. Our own label: from outside, page 0 is the kernel's while it waits

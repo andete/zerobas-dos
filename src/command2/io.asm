@@ -50,8 +50,16 @@ pc9:    pop hl
         pop af
         ret
 
+; keys typed before the question do not answer it
+nokeys: dos 0Bh
+        or a
+        ret z
+        dos 8
+        jr nokeys
+
 anykey: call prt
         db "Press any key to continue ",0
+        call nokeys
         dos 1
 crlf:   call prt
         db 13,10,0
@@ -150,6 +158,7 @@ nerr:   push af
 ; the question at HL until the answer is Y or N; Z: yes
 yesno:  push hl
         call puts
+        call nokeys
         dos 1
         push af
         call crlf

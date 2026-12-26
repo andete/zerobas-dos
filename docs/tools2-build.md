@@ -7,18 +7,18 @@ SPDX-License-Identifier: BSD-2-Clause
 
 XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK and UNDEL. What they do is described in [command2/utilities.md](command2/utilities.md); the plan is
 [dos2-plan.md](dos2-plan.md). They follow ASCII's programs of the 2.31 set, and run on our system files and on the original ones. Tested on emulated machines only.
-**Not in a release yet.**
+They are in the release build (`make release`), **not published yet**.
 
 `make dos2` makes them in `build/` from [src/tools2](../src/tools2):
 
 | | bytes | the original | source |
 | --- | --- | --- | --- |
-| XCOPY.COM | 2331 | 9992 | `xcopy.asm`, `spec.asm`, `walk.asm` |
-| XDIR.COM | 1386 | 7062 | `xdir.asm`, `spec.asm`, `walk.asm` |
-| CHKDSK.COM | 3991 | 7701 | `chkdsk.asm`, `fat.asm` |
-| DISKCOPY.COM | 1031 | 7259 | `diskcopy.asm` |
-| FIXDISK.COM | 500 | 646 | `fixdisk.asm` |
-| UNDEL.COM | 2012 | 3953 | `undel.asm`, `spec.asm`, `fat.asm` |
+| XCOPY.COM | 2346 | 9992 | `xcopy.asm`, `spec.asm`, `walk.asm` |
+| XDIR.COM | 1401 | 7062 | `xdir.asm`, `spec.asm`, `walk.asm` |
+| CHKDSK.COM | 4006 | 7701 | `chkdsk.asm`, `fat.asm` |
+| DISKCOPY.COM | 1046 | 7259 | `diskcopy.asm` |
+| FIXDISK.COM | 515 | 646 | `fixdisk.asm` |
+| UNDEL.COM | 2027 | 3953 | `undel.asm`, `spec.asm`, `fat.asm` |
 
 `lib.asm` is in all of them: output, questions, the command line. `spec.asm` splits a file specification, `walk.asm` goes through directories, `fat.asm` reads
 and writes a disk by its sectors.

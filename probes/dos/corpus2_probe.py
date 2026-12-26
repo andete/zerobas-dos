@@ -13,7 +13,7 @@ named by an id (sha256 of its bytes, 10 digits), and no name, screen text or byt
         default build/). A program for which ours differs from both
         is started again by a loader of ours that first fills the memory (evenram.asm), C9 (RET) under both and 00 under the original:
         many short ones run on into what a shell left behind them. --disk: each with a copy of the disk it came
-        from in the drive, so that it finds its files. --detail: the first step that differs, of a program's own text the shape only. DIFFERS: ours does not do what the original does both times
+        from in the drive, so that it finds its files, and COMMAND2.COM is there only if it was. --detail: the first step that differs, of a program's own text the shape only; --plain: of the runs as they are. DIFFERS: ours does not do what the original does both times
     CORPUS_DIR=... DOS2DISK=... DOS2SYS=... python3 -u probes/dos/corpus2_probe.py trace [--on ST] --ids ID,ID
         with the same memory: the system calls the program makes under both, functions and registers, where they part; and where it leaves its own memory
     CORPUS_DIR=... DOS2DISK=... DOS2SYS=... python3 -u probes/dos/corpus2_probe.py disks [--on ST]
@@ -161,6 +161,10 @@ def sweep(root, a, trace=False):
             own = L.probe_tmp.tmp(f"own{n}{t}.dsk")          # original starts no program from one without (docs/command2)
             b = bytearray(img)
             b[0x20:0x26], b[0x26:0x2B] = b"VOL_ID", bytes([0, 1, 2, 3, 4])
+            for f in ("MSXDOS2.SYS", "COMMAND2.COM"):        # a disk with system files: the pair under test on it, or the
+                if any(e["path"].upper() == f for e in DC.disk_tree(bytes(b))["entries"]):      # original shell finds itself
+                    S2.delete_file(b, f)
+                    L.stand_in(b, f, L.system_files(), os.environ.get("DOS2SUBJECT"))
             open(own, "wb").write(b)
             run_it = f"Q:EVENRAM {path}" if fill else f"Q:{path.rsplit('.', 1)[0]}"
             steps = ["T:MODE 80", "W:3" if t == "b" else "W:1"] + (["T:RAMDISK 32", "T:COPY EVENRAM.COM H:"] if fill else [])
@@ -211,6 +215,7 @@ def sweep(root, a, trace=False):
         for s in (x, y, z):                                   # the W: step differs by design
             for st in s["steps"]:
                 st["step"] = ""
+        x0, z0 = x, z
         d, own = kind(S2.as_ours(x, ours), z), kind(x, y)
         back = not x["steps"][-1]["timeout"] if x["steps"] else False
         v = "agree" if not d else "varies by itself" if own else "DIFFERS"
@@ -225,12 +230,20 @@ def sweep(root, a, trace=False):
         tally[v] = tally.get(v, 0) + 1
         tally["back at the prompt"] = tally.get("back at the prompt", 0) + back
         print(f"{p[0]:3} {p[1]} {len(p[3]):6} {k}: {v}" + (f" ({d})" if d else "") + (f" [the original twice: {own}]" if own else "")
-              + ("" if back else " [stays in the program]"))
+              + ("" if back else " [stays in the program]") + asking(x0, z0))
+        if "--plain" in a and kind(S2.as_ours(x0, ours), z0):
+            print("\n".join(detail(S2.as_ours(x0, ours), z0, p[2].partition(".")[0])))
         if "--detail" in a and "DIFFERS" in v:
             print("\n".join(detail(S2.as_ours(x, ours), z, p[2].partition(".")[0])))
         sys.stdout.flush()
     print("-- " + ", ".join(f"{n} {v}" for v, n in tally.items()))
     return any("DIFFERS" in v for v in tally)
+
+
+def asking(x, z):
+    """who asks for the disk with COMMAND2.COM at the end, if not both do the same"""
+    w, g = ("Insert COMMAND2" in "\n".join(r for st in s["steps"] for r in st["screen"]) for s in (x, z))
+    return "" if w == g else f" [asks for COMMAND2.COM: {'the original' if w else 'ours'} only]"
 
 
 def plain(rows):

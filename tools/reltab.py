@@ -25,6 +25,8 @@ def table(a, b):
 
 if __name__ == "__main__":
     a, b = (open(p, "rb").read() for p in sys.argv[1:3])
+    if len(a) != 1024:
+        sys.exit("reltab: the resident part is %d bytes, not 1024: its code is past the 512 it has" % len(a))
     t = table(a, b)
     open(sys.argv[3], "wb").write(t)
     print("resident part: %d bytes, %d of them relocated" % (len(a), len(t) - 1))

@@ -81,8 +81,8 @@ The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
    disks made at random ([tools2-build.md](tools2-build.md)).
 6. **Programs, real hardware, release.** Under way since 2026-12-26: other people's programs in the emulator, the original
    system files beside ours. Found and fixed so far: room for resident programs in high memory, and LOAD_FLAG
-   ([dos2-build.md](dos2-build.md)). At the end the MSX-DOS 2 files and
-   their documentation go into `make release`, which packs only MSX-DOS 1 now. Later: zerobas's kernel.
+   ([dos2-build.md](dos2-build.md)). `make release` packs the
+   MSX-DOS 2 files and a disk with them since then; publishing waits for Joost's word. Later: zerobas's kernel.
 
 **The documentation is as much part of the release as the files (Joost, 2026-12-26), as for DOS 1.** Every phase ends
 with its pages: the interfaces as they are measured, one page per command, each statement with its evidence. A release

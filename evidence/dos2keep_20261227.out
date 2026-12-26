@@ -1,0 +1,32 @@
+Result: the original comes back without its file as long as either $9800-$D5FF or $0300-$3EFF is whole; ours needs $A280-$D3FF
+Command: python3 -u probes/dos/dos2keep_probe.py with --step 0400 | --up --step 0800 | --down --step 0800 | --also 0200-4200 --from 9000 --to D600 --step 0200 | --also 9000-D400 --to 4200 --step 0100 | --also 0200-0600 --from 9600 --to D600 --step 0200; ours: --step 0800 [the --up and --down runs' last block ends past $D5FF and says nothing] (2026-12-27; MSXDOS2.SYS 2.30 3da0efc5, COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM 12341c1a, XCOPY.COM e101c3a0, XDIR.COM 67dba464, CHKDSK.COM 328a0278, DISKCOPY.COM 3eaf5cc9, FIXDISK.COM d82b31a4, UNDEL.COM a8849094)
+
+== one block at a time
+ST the original: 0200-D5FF -
+
+== from $0200 up
+ST the original up to: 0200-91FF -
+ST the original up to: 9200-D1FF asks
+ST the original up to: D200-D9FF -
+
+== down from $D400
+ST the original down to: 0200-41FF asks
+ST the original down to: 4200-D9FF -
+
+== a block and $0200-$41FF
+ST the original (and 0200-4200): 9000-97FF -
+ST the original (and 0200-4200): 9800-D5FF asks
+
+== a block and $9000-$D3FF
+ST the original (and 9000-D400): 0200-02FF -
+ST the original (and 9000-D400): 0300-3EFF asks
+ST the original (and 9000-D400): 3F00-41FF -
+
+== a block and $0200-$05FF
+ST the original (and 0200-0600): 9600-97FF -
+ST the original (and 0200-0600): 9800-D5FF asks
+
+== ours, one block at a time
+ST ours: 0200-A1FF -
+ST ours: A200-D1FF asks
+ST ours: D200-D9FF ? (the block reaches into the resident part)

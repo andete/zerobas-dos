@@ -1,0 +1,28 @@
+# the shell is gone from memory and from the disk: CLOB waits for a key, then clears $0200-$D3FF. The question for the disk, asked again
+# after a key while the file is still missing, with a disk that has it, and after a program that ended with an error
+M:ST,C20,GT
+F:CLOB.COM=0E08CD05002100021101020100D13600EDB0C9
+F:CLOBERR.COM=0E08CD05002100021101020100D13600EDB006630E62CD0500
+T:MODE 80
+T:REN COMMAND2.COM X.COM
+Q:CLOB
+W:2
+K:z
+W:3
+K:z
+W:3
+K:\r
+W:3
+D:fresh
+K:z
+P:
+T:VER
+T:REN COMMAND2.COM X.COM
+Q:CLOBERR
+W:2
+K:z
+W:3
+D:ro
+K:z
+P:
+T:VER

@@ -11,7 +11,7 @@ What phases 1 and 3 of [dos2-plan.md](../dos2-plan.md) measured. How ours is bui
 [dos2pub_20261226.out](../../evidence/dos2pub_20261226.out), **shell** =
 [dos2shell_20261226.out](../../evidence/dos2shell_20261226.out) (a program of ours in COMMAND2.COM's place), **hand** =
 [dos2hand_20261226.out](../../evidence/dos2hand_20261226.out), **call** =
-[dos2call_20261226.out](../../evidence/dos2call_20261226.out), **low** = [dos2low_20261226.out](../../evidence/dos2low_20261226.out), **flag** = [dos2flag_20261226.out](../../evidence/dos2flag_20261226.out), **himem** =
+[dos2call_20261226.out](../../evidence/dos2call_20261226.out), **low** = [dos2low_20261227.out](../../evidence/dos2low_20261227.out), **flag** = [dos2flag_20261227.out](../../evidence/dos2flag_20261227.out), **himem** =
 [dos2himem_20261226.out](../../evidence/dos2himem_20261226.out). `[A]` is open. The kernels: 2.20 (cartridge in an NMS 8250,
 128 KB), 2.30 (FS-A1ST), 2.31 (FS-A1GT).
 
@@ -133,6 +133,8 @@ and entered with SP = `$DCFE`, 0 on the stack, AF = `$0044`, BC = `$00FF`, DE = 
   the SHELL item ([environment.md](../command2/environment.md)) is done by COMMAND2.COM's own resident part.
 - **Without the file**: an empty line, `Insert COMMAND2.COM disk in drive A:`, `Press any key to continue... `, a key, and
   again.
+- **Keys typed before such a question do not answer it**: they are read (`08h`) for as long as `0Bh` says one is waiting. So a key hit too early does
+  not abort a program `[M [wkerr](../../tests/recorded2/d2_wkerr.json)]`.
 - **A disk error** that no routine of the program takes: an empty line, `Not ready reading drive A:`, then
   `Abort or Retry (A/R)? `. A, R or I, in lower case too; I works though it is not named. Another key repeats only the
   question. A key from 20h up is shown. Ctrl-C and CTRL+STOP abort.

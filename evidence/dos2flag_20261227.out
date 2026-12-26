@@ -1,5 +1,5 @@
 Result: every $0005 call clears LOAD_FLAG, $0037 (FFh at the start of a program typed at the prompt), on 2.20, 2.30 and 2.31; $F37D called by a program gives the kernel's own answers; ($0006) - 6 holds 00 16 00 00 00 00. Ours: the same, but for what happens to be in DE and HL' after a call to $F37D on 2.20
-Command: sh probes/dos/runs/dos2prog.sh flag (2026-12-26; MSXDOS2.SYS 2.30 3da0efc5 with COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS c7bd9963, 2595 bytes; COMMAND2.COM 6d857e7b)
+Command: sh probes/dos/runs/dos2prog.sh flag (2026-12-27; MSXDOS2.SYS 2.30 3da0efc5, COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM 12341c1a, XCOPY.COM e101c3a0, XDIR.COM 67dba464, CHKDSK.COM 328a0278, DISKCOPY.COM 3eaf5cc9, FIXDISK.COM d82b31a4, UNDEL.COM a8849094)
 
 ST FLAG             : 00=FF 0B=00 19=00 1A=00 2A=00 43=00 48=00 45=00 59=00 6F=00
 ST EVENRAM FLAG.COM : 00=00 0B=00 19=00 1A=00 2A=00 43=00 48=00 45=00 59=00 6F=00

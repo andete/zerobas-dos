@@ -475,7 +475,8 @@ fo8:    pop bc
         dos 67h
         jp ckerr
 ; a key, shown, and a new line
-key:    dos 1
+key:    call nokeys
+        dos 1
         jp crlf
 
 ; BASIC [file]: by the disk ROM, with the FCBs and the tail as for a program

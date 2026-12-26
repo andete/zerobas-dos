@@ -7,7 +7,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 What it does is described command by command in [command2/](command2/README.md); the plan is [dos2-plan.md](dos2-plan.md); its
 other half is [dos2-build.md](dos2-build.md). It follows ASCII's COMMAND2.COM 2.31 and runs on our MSXDOS2.SYS and on the
-original one. Tested on emulated machines only. It is **not in a release yet**.
+original one. Tested on emulated machines only. It is in the release build (`make release`), **not published yet**.
 
 `make dos2` makes `build/COMMAND2.COM`: 12672 bytes (the original: 15708).
 
@@ -45,7 +45,7 @@ Repeat everything with [dos2cmd.sh](../probes/dos/runs/dos2cmd.sh).
 
 | | |
 | --- | --- |
-| recorded sessions | 109 of 109 agree on the original MSXDOS2.SYS ([dos2cmd_rec](../evidence/dos2cmd_rec_20261226.out)) and 109 of 109 on ours ([dos2cmd_both](../evidence/dos2cmd_both_20261226.out)): 36 scripts on the kernels 2.20, 2.30 and 2.31, one on a machine with two drives |
+| recorded sessions | 287 of 287 agree on the original MSXDOS2.SYS and 287 of 287 on ours ([dos2ses](../evidence/dos2ses_20261227.out); the first 109: [dos2cmd_rec](../evidence/dos2cmd_rec_20261226.out), [dos2cmd_both](../evidence/dos2cmd_both_20261226.out)) |
 | allowed to differ there | the copyright lines, the file's own hash, a file's time by up to 16 s and on the screen by a minute, and one CONCAT name (below) |
 | what a program finds | the same memory, page 0, stack, FCBs, environment and handles; IX, IY and the alternate registers hold something else ([dos2cmd_in](../evidence/dos2cmd_in_20261226.out)) |
 | speed | 24 command lines: 72 to 74 s, the original 73 to 77 s. The largest loss is 0.3 s, for a DIR on the 3.5 MHz machine ([dos2cmd_time](../evidence/dos2cmd_time_20261226.out)) |
@@ -56,6 +56,10 @@ Repeat everything with [dos2cmd.sh](../probes/dos/runs/dos2cmd.sh).
   asks for a target without wildcards ([files.md](command2/files.md)).
 - 17 shells fit inside the first one, 23 with the original ([dos2cmd_deep](../evidence/dos2cmd_deep_20261226.out)): ours needs its resident part above `$8000`.
 - A program on a disk without a volume id, as MSX-DOS 1 formats it, starts; the original refuses it ([command2/README.md](command2/README.md)). Ruled by Joost, 2026-12-26.
+
+- **When the disk is needed after a program.** The original finds itself again as long as `$9800-$D5FF` or `$0300-$3EFF` is whole, so a program
+  of at most 512 bytes may overwrite all high memory; ours needs `$A280-$D3FF` ([dos2keep](../evidence/dos2keep_20261227.out)). On the other side ours lets a program use 2.5 KB
+  more before the disk is needed.
 
 ## Open
 

@@ -47,8 +47,12 @@ pathname`. After `SET PATH=` there is no list, and `PATH` shows nothing `[M [odd
 After a program that has used the memory, COMMAND2.COM loads the rest of itself from the file SHELL names. With SHELL set to a copy in
 another directory and the first file renamed away, programs still end at a prompt.
 
+If the file is not there: an empty line, `Insert COMMAND2.COM disk in drive A:`, `Press any key to continue ` and no dots, unlike
+MSXDOS2.SYS's own question. Any key tries again, on a new line. The text of a program's end code (`*** System error 99`)
+comes after the file has been found `[M [insert](../../tests/recorded2/d2_insert.json)]`.
+
 Ours keeps a copy of itself in memory below the program's stack, and reads the file only when a program has used that.
 
 ## Open
 
-PROGRAM, PARAMETERS and APPEND; a full environment; what happens when COMMAND2.COM is not found.
+PROGRAM, PARAMETERS and APPEND; a full environment.

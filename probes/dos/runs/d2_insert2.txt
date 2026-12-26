@@ -1,0 +1,14 @@
+# the shell is gone from memory and from the disk, and a key is already waiting when the program ends: does the question for the
+# disk take that key? CLOBKEY waits for a key without reading it (0Bh), then clears $0200-$D3FF
+M:ST,C20,GT
+F:CLOBKEY.COM=0E0BCD0500B728F821000211010201FFD13600EDB0C9
+T:MODE 80
+T:REN COMMAND2.COM X.COM
+Q:CLOBKEY
+W:2
+K:z
+W:3
+D:fresh
+K:z
+P:
+T:VER

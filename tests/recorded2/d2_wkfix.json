@@ -1,0 +1,389 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "FIXDISK.COM",
+      "sha256": "9326660430be30ca8d63d303a09bbf98a6a3104e0b65c06c3aa2eb79c4b921e9",
+      "size": 646,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "WAIT.COM",
+      "sha256": "c65d052ebab8e206e369428a2ea80f6c3649c3bfbb4c6c65fd5a6f951bcf83d2",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "W.BAT",
+      "sha256": "f686527cb44f5367b365f5ea041dbb6fcf0539c80f0237641be425867bcd7c9a",
+      "size": 26,
+      "time": 0
+     }
+    ],
+    "free": 330,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W"
+     ],
+     "step": "Q:W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... ."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... ."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... z",
+      "done",
+      "A>."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... z",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... z",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "W{1B}K{1B}x4{0D}{0D}{0A}",
+    "Disk in drive A: will only be able to boot MSX-DOS{0D}{0A}Press any key to continue... ",
+    "",
+    "z{0D}{0A}done{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "FIXDISK.COM",
+      "sha256": "9326660430be30ca8d63d303a09bbf98a6a3104e0b65c06c3aa2eb79c4b921e9",
+      "size": 646,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "WAIT.COM",
+      "sha256": "c65d052ebab8e206e369428a2ea80f6c3649c3bfbb4c6c65fd5a6f951bcf83d2",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "W.BAT",
+      "sha256": "f686527cb44f5367b365f5ea041dbb6fcf0539c80f0237641be425867bcd7c9a",
+      "size": 26,
+      "time": 0
+     }
+    ],
+    "free": 330,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W"
+     ],
+     "step": "Q:W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... ."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... ."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... z",
+      "done",
+      "A>."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... z",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... z",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "W{1B}K{1B}x4{0D}{0D}{0A}",
+    "Disk in drive A: will only be able to boot MSX-DOS{0D}{0A}Press any key to continue... ",
+    "",
+    "z{0D}{0A}done{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "FIXDISK.COM",
+      "sha256": "9326660430be30ca8d63d303a09bbf98a6a3104e0b65c06c3aa2eb79c4b921e9",
+      "size": 646,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "WAIT.COM",
+      "sha256": "c65d052ebab8e206e369428a2ea80f6c3649c3bfbb4c6c65fd5a6f951bcf83d2",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "W.BAT",
+      "sha256": "f686527cb44f5367b365f5ea041dbb6fcf0539c80f0237641be425867bcd7c9a",
+      "size": 26,
+      "time": 0
+     }
+    ],
+    "free": 330,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W"
+     ],
+     "step": "Q:W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... ."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... ."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... z",
+      "done",
+      "A>."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... z",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W",
+      "Disk in drive A: will only be able to boot MSX-DOS",
+      "Press any key to continue... z",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "W{1B}K{1B}x4{0D}{0D}{0A}",
+    "Disk in drive A: will only be able to boot MSX-DOS{0D}{0A}Press any key to continue... ",
+    "",
+    "z{0D}{0A}done{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "M:ST,C20,GT",
+  "F:WAIT.COM=0E0BCD0500B728F8C9",
+  "O:FIXDISK.COM",
+  "F:W.BAT=\"WAIT\\r\\nFIXDISK\\r\\nECHO done\\r\\n\"",
+  "T:MODE 80",
+  "Q:W",
+  "K:z",
+  "W:2",
+  "K:z",
+  "P:"
+ ]
+}

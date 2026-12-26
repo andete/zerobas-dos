@@ -1,5 +1,5 @@
 Result: MSXDOS2.SYS places itself by the cell $F349: the BIOS table on the page of ($F349) - $0A07, two pages less for its bottom; ours goes to the same address as the original in all 12 cases on 2.30 and on 2.31, and works in all on 2.20
-Command: sh probes/dos/runs/dos2prog.sh place (2026-12-26; MSXDOS2.SYS 2.30 3da0efc5 with COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS c7bd9963, 2595 bytes; COMMAND2.COM 6d857e7b)
+Command: sh probes/dos/runs/dos2prog.sh place (2026-12-27; MSXDOS2.SYS 2.30 3da0efc5, COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM 12341c1a, XCOPY.COM e101c3a0, XDIR.COM 67dba464, CHKDSK.COM 328a0278, DISKCOPY.COM 3eaf5cc9, FIXDISK.COM d82b31a4, UNDEL.COM a8849094)
 
 ST, the original, as it starts:   (6)=D606 (1)=DD03 SP=D5FE F349=E7BA HIMEM=E7BA
 ST, the original, memory from E7B0 taken: (6)=D506 (1)=DD03 SP=D4FE F349=E7B0 HIMEM=E5A3; a prompt, DIR works

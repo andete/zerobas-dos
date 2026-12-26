@@ -750,7 +750,14 @@ insert: call crlf
         jp wb1
 
 ; ---- small ones ----
-key:    ld c,8                  ; a key, shown if it has a picture, and a new line (Enter, ESC, BS, TAB show nothing: measured)
+key:    ld c,0Bh                ; keys typed before the question do not answer it [M wkerr]
+        call entry
+        or a
+        jr z,key1
+        ld c,8
+        call entry
+        jr key
+key1:   ld c,8                  ; a key, shown if it has a picture, and a new line (Enter, ESC, BS, TAB show nothing: measured)
         call entry
         push af
         cp ' '

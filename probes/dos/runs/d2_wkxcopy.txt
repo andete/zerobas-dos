@@ -1,0 +1,13 @@
+# a key is already waiting when a command asks for one: does it count? WAIT waits for a key without reading it (0Bh)
+M:ST,C20,GT
+F:WAIT.COM=0E0BCD0500B728F8C9
+O:XCOPY.COM
+F:LONG.TXT="1\r\n2\r\n3\r\n4\r\n5\r\n6\r\n7\r\n8\r\n9\r\n10\r\n11\r\n12\r\n13\r\n14\r\n15\r\n16\r\n17\r\n18\r\n19\r\n20\r\n21\r\n22\r\n23\r\n24\r\n25\r\n26\r\n27\r\n28\r\n29\r\n30\r\n"
+F:W.BAT="WAIT\r\nMD SUB\r\nXCOPY LONG.TXT SUB /P\r\nECHO done\r\n"
+T:MODE 80
+Q:W
+K:n
+W:2
+K:n
+W:2
+P:

@@ -1,0 +1,28 @@
+Result: 786 of 786 function calls answered alike on 2.20, 2.30 and 2.31 when the clock starts at second 1. At second 0 five calls on 2.20 differ, always the same: a file's time on the edge of a 2-second step
+Command: python3 -u probes/dos/dos2call_probe.py --second=1, then --second=0 (2026-12-27; MSXDOS2.SYS 2.30 3da0efc5, COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM 12341c1a, XCOPY.COM e101c3a0, XDIR.COM 67dba464, CHKDSK.COM 328a0278, DISKCOPY.COM 3eaf5cc9, FIXDISK.COM d82b31a4, UNDEL.COM a8849094)
+
+== second 1
+C20: 655 of 655 calls answered alike
+ST: 655 of 655 calls answered alike
+GT: 655 of 655 calls answered alike
+C20: 131 of 131 calls answered alike
+ST: 131 of 131 calls answered alike
+GT: 131 of 131 calls answered alike
+
+== second 0
+C20 LOC=3FF8 #114 fn 12: AF=0044 BC=0000 DE=4138 HL=0000 IX=0000 IY=4321 alt,$0004=0001 data=29BC
+                  ours: AF=0044 BC=0000 DE=4138 HL=0000 IX=0000 IY=4321 alt,$0004=0001 data=13A6
+C20 LOC=3FF8 #121 fn 17: AF=0044 BC=0000 DE=A951 HL=0000 IX=0000 IY=4321 alt,$0004=0001 data=C1D4
+                  ours: AF=0044 BC=0000 DE=A951 HL=0000 IX=0000 IY=4321 alt,$0004=0001 data=9427
+C20 LOC=9000 #63 fn 41: AF=0044 BC=0000 DE=90C0 HL=DC1C IX=9080 IY=4321 alt,$0004=0001 data=5467
+                  ours: AF=0044 BC=0000 DE=90C0 HL=E899 IX=9080 IY=4321 alt,$0004=0001 data=9427
+C20 LOC=9000 #114 fn 12: AF=0044 BC=0000 DE=9140 HL=0000 IX=0000 IY=4321 alt,$0004=0001 data=29BC
+                  ours: AF=0044 BC=0000 DE=9140 HL=0000 IX=0000 IY=4321 alt,$0004=0001 data=13A6
+C20 LOC=9000 #121 fn 17: AF=0044 BC=0000 DE=A951 HL=0000 IX=0000 IY=4321 alt,$0004=0001 data=C1D4
+                  ours: AF=0044 BC=0000 DE=A951 HL=0000 IX=0000 IY=4321 alt,$0004=0001 data=9427
+C20: 650 of 655 calls answered alike
+ST: 655 of 655 calls answered alike
+GT: 655 of 655 calls answered alike
+C20: 131 of 131 calls answered alike
+ST: 131 of 131 calls answered alike
+GT: 131 of 131 calls answered alike

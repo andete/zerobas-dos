@@ -739,6 +739,7 @@ wd1:    push bc
         call putc
         call prt
         db 13,10,"Press any key to continue... ",0
+        call nokeys
         dos 8
         call crlf
         ld a,2                  ; again

@@ -1,0 +1,14 @@
+# a key is already waiting when MSXDOS2.SYS asks about a disk error: does it count? WAIT waits for a key without reading it (0Bh)
+M:ST,C20,GT
+F:WAIT.COM=0E0BCD0500B728F8C9
+F:W.BAT="WAIT\r\nTYPE X.TXT\r\nECHO done\r\n"
+F:X.TXT="x\r\n"
+T:MODE 80
+Q:W
+D:eject
+K:a
+W:6
+D:main
+K:r
+W:4
+P:

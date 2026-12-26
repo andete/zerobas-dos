@@ -109,7 +109,12 @@ prexpl: push af
         jp puts
 
 ; a key, shown, as a capital in A; a new line behind it
-key:    dos 8
+key:    dos 0Bh                 ; keys typed before the question do not answer it (keynow: they do, for CHKDSK [M wkchk])
+        or a
+        jr z,keynow
+        dos 8
+        jr key
+keynow: dos 8
         push af
         cp ' '                  ; (a RETURN: just the new line)
         call nc,putc
@@ -127,7 +132,11 @@ askyn:  push hl
         call jphl
         call prt
         db " (Y/N)? ",0
+    ifdef KEEPKEYS
+        call keynow
+    else
         call key
+    endif
         pop hl
         cp 'Y'
         ret z

@@ -1,0 +1,668 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "WAIT.COM",
+      "sha256": "c65d052ebab8e206e369428a2ea80f6c3649c3bfbb4c6c65fd5a6f951bcf83d2",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "LONG.TXT",
+      "sha256": "d273e10d15eee3d18bcde6ab2bf8b3c7afc7ca54814b7b14a7536c3cf8771209",
+      "size": 111,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "W.BAT",
+      "sha256": "187e78328cb783d917ff1f197e496fe8526dabcad806ece6d5a67c0db196b3df",
+      "size": 35,
+      "time": 0
+     }
+    ],
+    "free": 330,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W"
+     ],
+     "step": "Q:W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue ."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue ."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue z",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "done",
+      "A>."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue z",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue z",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "W{1B}K{1B}x4{0D}{0D}{0A}",
+    "1{0D}{0A}2{0D}{0A}3{0D}{0A}4{0D}{0A}5{0D}{0A}6{0D}{0A}7{0D}{0A}8{0D}{0A}9{0D}{0A}10{0D}{0A}11{0D}{0A}12{0D}{0A}13{0D}{0A}14{0D}{0A}15{0D}{0A}16{0D}{0A}17{0D}{0A}18{0D}{0A}19{0D}{0A}20{0D}{0A}21{0D}{0A}22{0D}{0A}23{0D}{0A}Press any key to continue ",
+    "",
+    "z{0D}{0A}24{0D}{0A}25{0D}{0A}26{0D}{0A}27{0D}{0A}28{0D}{0A}29{0D}{0A}30{0D}{0A}{0D}{0A}done{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "WAIT.COM",
+      "sha256": "c65d052ebab8e206e369428a2ea80f6c3649c3bfbb4c6c65fd5a6f951bcf83d2",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "LONG.TXT",
+      "sha256": "d273e10d15eee3d18bcde6ab2bf8b3c7afc7ca54814b7b14a7536c3cf8771209",
+      "size": 111,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "W.BAT",
+      "sha256": "187e78328cb783d917ff1f197e496fe8526dabcad806ece6d5a67c0db196b3df",
+      "size": 35,
+      "time": 0
+     }
+    ],
+    "free": 330,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W"
+     ],
+     "step": "Q:W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue ."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue ."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue z",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "done",
+      "A>."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue z",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue z",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "W{1B}K{1B}x4{0D}{0D}{0A}",
+    "1{0D}{0A}2{0D}{0A}3{0D}{0A}4{0D}{0A}5{0D}{0A}6{0D}{0A}7{0D}{0A}8{0D}{0A}9{0D}{0A}10{0D}{0A}11{0D}{0A}12{0D}{0A}13{0D}{0A}14{0D}{0A}15{0D}{0A}16{0D}{0A}17{0D}{0A}18{0D}{0A}19{0D}{0A}20{0D}{0A}21{0D}{0A}22{0D}{0A}23{0D}{0A}Press any key to continue ",
+    "",
+    "z{0D}{0A}24{0D}{0A}25{0D}{0A}26{0D}{0A}27{0D}{0A}28{0D}{0A}29{0D}{0A}30{0D}{0A}{0D}{0A}done{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "WAIT.COM",
+      "sha256": "c65d052ebab8e206e369428a2ea80f6c3649c3bfbb4c6c65fd5a6f951bcf83d2",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "LONG.TXT",
+      "sha256": "d273e10d15eee3d18bcde6ab2bf8b3c7afc7ca54814b7b14a7536c3cf8771209",
+      "size": 111,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "W.BAT",
+      "sha256": "187e78328cb783d917ff1f197e496fe8526dabcad806ece6d5a67c0db196b3df",
+      "size": 35,
+      "time": 0
+     }
+    ],
+    "free": 330,
+    "lost": 0
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>W"
+     ],
+     "step": "Q:W",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue ."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue ."
+     ],
+     "step": "W:2",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue z",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "done",
+      "A>."
+     ],
+     "step": "K:z",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue z",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Press any key to continue z",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "done",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "W{1B}K{1B}x4{0D}{0D}{0A}",
+    "1{0D}{0A}2{0D}{0A}3{0D}{0A}4{0D}{0A}5{0D}{0A}6{0D}{0A}7{0D}{0A}8{0D}{0A}9{0D}{0A}10{0D}{0A}11{0D}{0A}12{0D}{0A}13{0D}{0A}14{0D}{0A}15{0D}{0A}16{0D}{0A}17{0D}{0A}18{0D}{0A}19{0D}{0A}20{0D}{0A}21{0D}{0A}22{0D}{0A}23{0D}{0A}Press any key to continue ",
+    "",
+    "z{0D}{0A}24{0D}{0A}25{0D}{0A}26{0D}{0A}27{0D}{0A}28{0D}{0A}29{0D}{0A}30{0D}{0A}{0D}{0A}done{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "M:ST,C20,GT",
+  "F:WAIT.COM=0E0BCD0500B728F8C9",
+  "F:LONG.TXT=\"1\\r\\n2\\r\\n3\\r\\n4\\r\\n5\\r\\n6\\r\\n7\\r\\n8\\r\\n9\\r\\n10\\r\\n11\\r\\n12\\r\\n13\\r\\n14\\r\\n15\\r\\n16\\r\\n17\\r\\n18\\r\\n19\\r\\n20\\r\\n21\\r\\n22\\r\\n23\\r\\n24\\r\\n25\\r\\n26\\r\\n27\\r\\n28\\r\\n29\\r\\n30\\r\\n\"",
+  "F:W.BAT=\"WAIT\\r\\nTYPE LONG.TXT /P\\r\\nECHO done\\r\\n\"",
+  "T:MODE 80",
+  "Q:W",
+  "K:z",
+  "W:2",
+  "K:z",
+  "P:"
+ ]
+}

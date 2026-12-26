@@ -19,7 +19,8 @@ and an unclosed quote gives everything behind it to that parameter and all later
 - `P >OUT.TXT`, typed, writes the output of all its commands to the file. From another batch file the file is made, but stays empty `[M [odd5](../../tests/recorded2/d2_odd5.json)]`.
 - A line ends at its CR; an LF does nothing, a Ctrl-Z ends the file `[M [odd5](../../tests/recorded2/d2_odd5.json)]`. A line that becomes too long: `*** Command too long`, and the next one runs.
 
-**`PAUSE`** prints `Press any key to continue `; a text after it is shown above that, without the blanks in front. **`REM`** does nothing. **`ECHO`** prints the rest of the line behind **one** separator (`ECHO,,a` gives `,a`); alone, an
+**`PAUSE`** prints `Press any key to continue `; a text after it is shown above that, without the blanks in front. **Keys typed before the question do not
+answer it**; that holds for every question of COMMAND2.COM and of the tools, except CHKDSK's `(Y/N)?` `[M [wkpause](../../tests/recorded2/d2_wkpause.json), [wkhelp](../../tests/recorded2/d2_wkhelp.json), [wktype](../../tests/recorded2/d2_wktype.json), [wkdel](../../tests/recorded2/d2_wkdel.json), [wkform](../../tests/recorded2/d2_wkform.json), [wkchk](../../tests/recorded2/d2_wkchk.json)]`. **`REM`** does nothing. **`ECHO`** prints the rest of the line behind **one** separator (`ECHO,,a` gives `,a`); alone, an
 empty line `[M [env](../../tests/recorded2/d2_env.json)]`.
 
 **Ctrl-C or CTRL+STOP** in a command gives `*** Ctrl-C pressed` or `*** Ctrl-STOP pressed`, then `Terminate batch file (Y/N)? `. N goes on with the

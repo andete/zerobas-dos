@@ -8,9 +8,12 @@ SPDX-License-Identifier: BSD-2-Clause
 An open-source MSX-DOS 1 for MSX computers: a new `MSXDOS.SYS` and `COMMAND.COM`, written from scratch and
 compatible with Microsoft's MSX-DOS 1.03 and COMMAND.COM 1.11 (Tim Paterson's fixed build of 1.08).
 
-This is MSX-DOS 1, **not MSX-DOS 2** (that is [being worked on](docs/dos2-plan.md), and in no release yet). There are no subdirectories, no memory mapper support and no DOS 2 function
-calls, so it does not replace MSX-DOS 2 or Nextor. It is the small DOS that runs on any MSX with a disk drive and
-64 KB of RAM, MSX1 included.
+What is released is MSX-DOS 1, **not MSX-DOS 2**: no subdirectories, no memory mapper support and no DOS 2 function
+calls. It is the small DOS that runs on any MSX with a disk drive and 64 KB of RAM, MSX1 included.
+
+**MSX-DOS 2 is in this repository too, not published yet**: `MSXDOS2.SYS`, `COMMAND2.COM` and the tools `XCOPY`, `XDIR`, `CHKDSK`,
+`DISKCOPY`, `FIXDISK` and `UNDEL`, compatible with ASCII's 2.30 / 2.31. They need an MSX-DOS 2 kernel (2.20 or later) in ROM, as in an
+MSX turbo R or an MSX-DOS 2 cartridge; the kernel is not part of this project. See [MSX-DOS 2](#msx-dos-2).
 
 It is the companion of [zerobas](https://github.com/andete/zerobas), an open-source MSX1 BASIC and disk ROM. Together
 they give a bootable MSX-DOS system without any Microsoft code. The two DOS files also run on an ordinary MSX1 or
@@ -44,7 +47,20 @@ About this project:
   Microsoft's pair, beyond the four reference machines, and what differed (only timing and the machines' own ways).
 - [TODO.md](TODO.md): the work list.
 
+## MSX-DOS 2
+
+`make release` packs these files too, with a bootable 720 KB disk ([make_release.py](tools/make_release.py)). That disk starts, and all
+its tools run, on the kernels 2.20, 2.30 and 2.31 in openMSX ([dos2rel](evidence/dos2rel_20261227.out)). It has not run on a real MSX.
+
+- **[The commands and tools](docs/command2/README.md)**: what each one does, measured on ASCII's own files.
+- **[The interface](docs/interface/dos2.md)**: what MSXDOS2.SYS offers a program and COMMAND2.COM.
+- How ours are built and how they compare: [MSXDOS2.SYS](docs/dos2-build.md), [COMMAND2.COM](docs/command2-build.md),
+  [the tools](docs/tools2-build.md).
+- [The plan](docs/dos2-plan.md).
+
 ## Status
+
+This section is about MSX-DOS 1.
 
 Version **1.0.1** (1.0, 2026-12-20, was the first full release; 1.0.1 gives back the registers of a DOS call and a
 program's start as Microsoft's: [D-BDOSREGS](todo/done/D-BDOSREGS.md)): it boots, the commands work, and programs start and return to the
@@ -110,14 +126,14 @@ You need `pasmo` (0.5.3 or newer), `python3` and `make`.
 make dos
 ```
 
-This writes `build/MSXDOS.SYS` and `build/COMMAND.COM`.
+This writes `build/MSXDOS.SYS` and `build/COMMAND.COM`. `make dos2` writes the MSX-DOS 2 files.
 
 ```bash
 make release
 ```
 
-This builds the release zip into `build/release/` ([make_release.py](tools/make_release.py)). The same source
-always gives the same zip.
+This builds the two release zips, MSX-DOS 1 and MSX-DOS 2, into `build/release/` ([make_release.py](tools/make_release.py)). The same
+source always gives the same zips.
 
 ```bash
 make check
