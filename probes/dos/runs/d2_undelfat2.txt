@@ -1,0 +1,23 @@
+# UNDEL where the second FAT's chain is not what it was: into a file in use, into a deleted one, in a circle, to an invalid cell
+O:UNDEL.COM
+Z:big KEEP.BIN 3
+Z:big A.BIN 3
+Z:big B.BIN 3
+Z:big C.BIN 3
+Z:big D.BIN 3
+Z:big E.BIN 3
+Z:big F.BIN 3
+Z:fat2 A.BIN+0 KEEP.BIN+0
+Z:fat2 B.BIN+1 C.BIN+1
+Z:fat2 D.BIN+1 D.BIN+0
+Z:fat2 E.BIN+1 900
+Z:fat2 F.BIN+1 bad
+T:MODE 80
+T:DEL ?.BIN
+T:UNDEL A.BIN
+T:UNDEL B.BIN
+T:UNDEL C.BIN
+T:UNDEL D.BIN
+T:UNDEL E.BIN
+T:UNDEL F.BIN
+T:DIR

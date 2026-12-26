@@ -1,0 +1,21 @@
+# the keys other than Y and N, at CHKDSK's and XCOPY's question; CHKDSK's option before the drive
+O:CHKDSK.COM
+O:XCOPY.COM
+Z:lost 5
+Z:big A.BIN 1
+T:MODE 80
+Q:CHKDSK
+K:q
+K:\r
+K:y
+T:CD
+Q:CHKDSK /F A:
+K:n
+T:MD T
+Q:XCOPY *.BIN T /P
+K:q
+K:\r
+K:y
+T:CHKDSK /F /X
+Q:CHKDSK a:
+K:n

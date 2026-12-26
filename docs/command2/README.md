@@ -7,7 +7,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 What each command of MSX-DOS 2 does, as measured on ASCII's files: **MSXDOS2.SYS 2.30 with COMMAND2.COM 2.31**, on the
 kernels 2.20 (Philips NMS 8250 with ASCII's cartridge), 2.30 (Panasonic FS-A1ST) and 2.31 (FS-A1GT). zerobas-dos's own
-pair ([MSXDOS2.SYS](../dos2-build.md), [COMMAND2.COM](../command2-build.md)) does the same; where ours differs, the page says so. It is in no release yet. MSX-DOS 1's commands are in [docs/command](../command/README.md).
+pair ([MSXDOS2.SYS](../dos2-build.md), [COMMAND2.COM](../command2-build.md)) and [separate programs](../tools2-build.md) do the same; where ours differs, the page says so. It is in no release yet. MSX-DOS 1's commands are in [docs/command](../command/README.md).
 
 Measured on emulated machines only.
 
@@ -43,6 +43,13 @@ The three kernels gave the same answers in every session but for `[M [system](..
 
 Whether the first two belong to the kernel or to the machine is not known.
 
+## Programs on a disk without a volume id
+
+A disk that MSX-DOS 1 formatted has no volume id. **The original COMMAND2.COM 2.31 starts no `.COM` file from such a disk**: `*** Wrong version of MSX-DOS`. The same
+program starts from another drive, and batch files run. **Ours starts it.** Measured on disks of which we took the id
+away, on 2.20 and 2.30, not on one that MSX-DOS 1 really formatted
+([dos2tools_prot](../../evidence/dos2tools_prot_20261226.out)). FIXDISK `/S` gives a disk its id ([utilities.md](utilities.md)).
+
 ## The recordings
 
 [session2_probe.py](../../probes/dos/session2_probe.py) runs the scripts `probes/dos/runs/d2_*.txt` and keeps the answers in
@@ -52,4 +59,4 @@ byte of ASCII's files: names, sizes and hashes only.
 Which system calls the original makes for each command is in [dos2cmd_calls_20261226.out](../../evidence/dos2cmd_calls_20261226.out).
 
 `d2_odd1` to `d2_odd6` and `d2_nest` were added for our own COMMAND2.COM: odd forms the first sessions left open. All 109 runs
-agree with it: [command2-build.md](../command2-build.md).
+agree with it: [command2-build.md](../command2-build.md). Another 50 were added for the separate programs, with damaged disks: [tools2-build.md](../tools2-build.md).

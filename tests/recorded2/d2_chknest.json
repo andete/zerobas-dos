@@ -1,0 +1,1251 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB\\DEEP",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\A.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\C.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\B.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "D.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "TWO",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "TWO\\E.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "F.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "TWIN",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "TWIN\\E.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "af33cd91b05b51004505b0bbf8cc9c1b37518d0a2295c1352430a89a4419984e",
+      "size": 1024,
+      "time": 20505
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0002.CHK",
+      "sha256": "9b6ce55f379e9771551de6939556a7e6b949814ae27c2f5cfd5dbeb378ce7c2a",
+      "size": 1024,
+      "time": 20506
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0003.CHK",
+      "sha256": "9b6ce55f379e9771551de6939556a7e6b949814ae27c2f5cfd5dbeb378ce7c2a",
+      "size": 1024,
+      "time": 20506
+     }
+    ],
+    "free": 309,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF FFF 022 FFF 024 FFF 026 FFF 028 FFF FFF 024 FFF 026 FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 SUB:31 DBIN:39 TWO:41 FBIN:44 TWIN:41 FILE0001CHK:46 FILE0002CHK:45 FILE0003CHK:43",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "\\SUB\\DEEP\\A.BIN",
+      "   Allocation error, file size would be adjusted.",
+      "\\SUB\\B.BIN",
+      "   Allocation error, file size would be adjusted.",
+      "\\D.BIN",
+      "   Allocation error, file size would be adjusted.",
+      "3 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K would be in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K would be in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K would be in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>CHKDSK /F",
+      "\\SUB\\DEEP\\A.BIN",
+      "   Allocation error, file size adjusted.",
+      "\\SUB\\B.BIN",
+      "   Allocation error, file size adjusted.",
+      "\\D.BIN",
+      "   Allocation error, file size adjusted.",
+      "3 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "      42K in 13 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      42K in 13 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D        BIN      2048 12-01-26 10:00a",
+      "TWO             <dir>  12-01-26 10:00a",
+      "F        BIN      2048 12-01-26 10:00a",
+      "TWIN            <dir>  12-01-26 10:00a",
+      "FILE0001 CHK      1024 12-01-26 10:00a",
+      "FILE0002 CHK      1024 12-01-26 10:00a",
+      "FILE0003 CHK      1024 12-01-26 10:00a",
+      " 34K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      42K in 13 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D        BIN      2048 12-01-26 10:00a",
+      "TWO             <dir>  12-01-26 10:00a",
+      "F        BIN      2048 12-01-26 10:00a",
+      "TWIN            <dir>  12-01-26 10:00a",
+      "FILE0001 CHK      1024 12-01-26 10:00a",
+      "FILE0002 CHK      1024 12-01-26 10:00a",
+      "FILE0003 CHK      1024 12-01-26 10:00a",
+      " 34K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}\\SUB\\DEEP\\A.BIN{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\D.BIN{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}{0D}{0A}3 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 1K{0D}{0A}\\FILE0002.CHK would be recovered, size 1K{0D}{0A}\\FILE0003.CHK would be recovered, size 1K{0D}{0A}{0D}{0A}\\TWIN\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWIN{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\F.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}\\TWO\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWO{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Is cross linked at cluster 36.{0D}{0A}\\SUB\\DEEP\\C.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       3K would be in 3 recovered files{0D}{0A}      39K in 10 user files{0D}{0A}       3K in 4 directories{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}\\SUB\\DEEP\\A.BIN{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\D.BIN{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}{0D}{0A}3 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 1K{0D}{0A}\\FILE0002.CHK recovered, size 1K{0D}{0A}\\FILE0003.CHK recovered, size 1K{0D}{0A}{0D}{0A}\\TWIN\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWIN{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\F.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}\\TWO\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWO{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Is cross linked at cluster 36.{0D}{0A}\\SUB\\DEEP\\C.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       3K in 3 recovered files{0D}{0A}      39K in 10 user files{0D}{0A}       3K in 4 directories{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}\\TWIN\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWIN{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\F.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}\\TWO\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWO{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Is cross linked at cluster 36.{0D}{0A}\\SUB\\DEEP\\C.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      42K in 13 user files{0D}{0A}       3K in 4 directories{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}SUB             <dir>  12-01-26 10:00a{0D}{0A}D        BIN      2048 12-01-26 10:00a{0D}{0A}TWO             <dir>  12-01-26 10:00a{0D}{0A}F        BIN      2048 12-01-26 10:00a{0D}{0A}TWIN            <dir>  12-01-26 10:00a{0D}{0A}FILE0001 CHK      1024 12-01-26 10:00a{0D}{0A}FILE0002 CHK      1024 12-01-26 10:00a{0D}{0A}FILE0003 CHK      1024 12-01-26 10:00a{0D}{0A} 34K in 11 files        309K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB\\DEEP",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\A.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\C.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\B.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "D.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "TWO",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "TWO\\E.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "F.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "TWIN",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "TWIN\\E.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "af33cd91b05b51004505b0bbf8cc9c1b37518d0a2295c1352430a89a4419984e",
+      "size": 1024,
+      "time": 20503
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0002.CHK",
+      "sha256": "9b6ce55f379e9771551de6939556a7e6b949814ae27c2f5cfd5dbeb378ce7c2a",
+      "size": 1024,
+      "time": 20503
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0003.CHK",
+      "sha256": "9b6ce55f379e9771551de6939556a7e6b949814ae27c2f5cfd5dbeb378ce7c2a",
+      "size": 1024,
+      "time": 20503
+     }
+    ],
+    "free": 309,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF FFF 022 FFF 024 FFF 026 FFF 028 FFF FFF 024 FFF 026 FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 SUB:31 DBIN:39 TWO:41 FBIN:44 TWIN:41 FILE0001CHK:46 FILE0002CHK:45 FILE0003CHK:43",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "\\SUB\\DEEP\\A.BIN",
+      "   Allocation error, file size would be adjusted.",
+      "\\SUB\\B.BIN",
+      "   Allocation error, file size would be adjusted.",
+      "\\D.BIN",
+      "   Allocation error, file size would be adjusted.",
+      "3 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K would be in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K would be in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K would be in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>CHKDSK /F",
+      "\\SUB\\DEEP\\A.BIN",
+      "   Allocation error, file size adjusted.",
+      "\\SUB\\B.BIN",
+      "   Allocation error, file size adjusted.",
+      "\\D.BIN",
+      "   Allocation error, file size adjusted.",
+      "3 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "      42K in 13 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      42K in 13 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D        BIN      2048 26-12-01 10:00a",
+      "TWO             <dir>  26-12-01 10:00a",
+      "F        BIN      2048 26-12-01 10:00a",
+      "TWIN            <dir>  26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      "FILE0002 CHK      1024 26-12-01 10:00a",
+      "FILE0003 CHK      1024 26-12-01 10:00a",
+      " 34K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      42K in 13 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D        BIN      2048 26-12-01 10:00a",
+      "TWO             <dir>  26-12-01 10:00a",
+      "F        BIN      2048 26-12-01 10:00a",
+      "TWIN            <dir>  26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      "FILE0002 CHK      1024 26-12-01 10:00a",
+      "FILE0003 CHK      1024 26-12-01 10:00a",
+      " 34K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}\\SUB\\DEEP\\A.BIN{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\D.BIN{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}{0D}{0A}3 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 1K{0D}{0A}\\FILE0002.CHK would be recovered, size 1K{0D}{0A}\\FILE0003.CHK would be recovered, size 1K{0D}{0A}{0D}{0A}\\TWIN\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWIN{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\F.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}\\TWO\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWO{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Is cross linked at cluster 36.{0D}{0A}\\SUB\\DEEP\\C.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       3K would be in 3 recovered files{0D}{0A}      39K in 10 user files{0D}{0A}       3K in 4 directories{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}\\SUB\\DEEP\\A.BIN{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\D.BIN{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}{0D}{0A}3 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 1K{0D}{0A}\\FILE0002.CHK recovered, size 1K{0D}{0A}\\FILE0003.CHK recovered, size 1K{0D}{0A}{0D}{0A}\\TWIN\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWIN{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\F.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}\\TWO\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWO{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Is cross linked at cluster 36.{0D}{0A}\\SUB\\DEEP\\C.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       3K in 3 recovered files{0D}{0A}      39K in 10 user files{0D}{0A}       3K in 4 directories{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}\\TWIN\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWIN{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\F.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}\\TWO\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWO{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Is cross linked at cluster 36.{0D}{0A}\\SUB\\DEEP\\C.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      42K in 13 user files{0D}{0A}       3K in 4 directories{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}SUB             <dir>  26-12-01 10:00a{0D}{0A}D        BIN      2048 26-12-01 10:00a{0D}{0A}TWO             <dir>  26-12-01 10:00a{0D}{0A}F        BIN      2048 26-12-01 10:00a{0D}{0A}TWIN            <dir>  26-12-01 10:00a{0D}{0A}FILE0001 CHK      1024 26-12-01 10:00a{0D}{0A}FILE0002 CHK      1024 26-12-01 10:00a{0D}{0A}FILE0003 CHK      1024 26-12-01 10:00a{0D}{0A} 34K in 11 files        309K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB\\DEEP",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\A.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\C.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\B.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "D.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "TWO",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "TWO\\E.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "F.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "TWIN",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "TWIN\\E.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "af33cd91b05b51004505b0bbf8cc9c1b37518d0a2295c1352430a89a4419984e",
+      "size": 1024,
+      "time": 20503
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0002.CHK",
+      "sha256": "9b6ce55f379e9771551de6939556a7e6b949814ae27c2f5cfd5dbeb378ce7c2a",
+      "size": 1024,
+      "time": 20503
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0003.CHK",
+      "sha256": "9b6ce55f379e9771551de6939556a7e6b949814ae27c2f5cfd5dbeb378ce7c2a",
+      "size": 1024,
+      "time": 20503
+     }
+    ],
+    "free": 309,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF FFF 022 FFF 024 FFF 026 FFF 028 FFF FFF 024 FFF 026 FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 SUB:31 DBIN:39 TWO:41 FBIN:44 TWIN:41 FILE0001CHK:46 FILE0002CHK:45 FILE0003CHK:43",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "\\SUB\\DEEP\\A.BIN",
+      "   Allocation error, file size would be adjusted.",
+      "\\SUB\\B.BIN",
+      "   Allocation error, file size would be adjusted.",
+      "\\D.BIN",
+      "   Allocation error, file size would be adjusted.",
+      "3 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K would be in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K would be in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K would be in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>CHKDSK /F",
+      "\\SUB\\DEEP\\A.BIN",
+      "   Allocation error, file size adjusted.",
+      "\\SUB\\B.BIN",
+      "   Allocation error, file size adjusted.",
+      "\\D.BIN",
+      "   Allocation error, file size adjusted.",
+      "3 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "       3K in 3 recovered files",
+      "      39K in 10 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "\\TWIN\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWIN",
+      "   Is cross linked at cluster 41.",
+      "\\F.BIN",
+      "   Is cross linked at cluster 38.",
+      "\\TWO\\E.BIN",
+      "   Is cross linked at cluster 42.",
+      "\\TWO",
+      "   Is cross linked at cluster 41.",
+      "\\SUB\\B.BIN",
+      "   Is cross linked at cluster 36.",
+      "\\SUB\\DEEP\\C.BIN",
+      "   Is cross linked at cluster 38.",
+      "     354K total disk space",
+      "      42K in 13 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      42K in 13 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D        BIN      2048 26-12-01 10:00a",
+      "TWO             <dir>  26-12-01 10:00a",
+      "F        BIN      2048 26-12-01 10:00a",
+      "TWIN            <dir>  26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      "FILE0002 CHK      1024 26-12-01 10:00a",
+      "FILE0003 CHK      1024 26-12-01 10:00a",
+      " 34K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "      42K in 13 user files",
+      "       3K in 4 directories",
+      "     309K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D        BIN      2048 26-12-01 10:00a",
+      "TWO             <dir>  26-12-01 10:00a",
+      "F        BIN      2048 26-12-01 10:00a",
+      "TWIN            <dir>  26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      "FILE0002 CHK      1024 26-12-01 10:00a",
+      "FILE0003 CHK      1024 26-12-01 10:00a",
+      " 34K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}\\SUB\\DEEP\\A.BIN{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\D.BIN{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}{0D}{0A}3 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 1K{0D}{0A}\\FILE0002.CHK would be recovered, size 1K{0D}{0A}\\FILE0003.CHK would be recovered, size 1K{0D}{0A}{0D}{0A}\\TWIN\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWIN{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\F.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}\\TWO\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWO{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Is cross linked at cluster 36.{0D}{0A}\\SUB\\DEEP\\C.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       3K would be in 3 recovered files{0D}{0A}      39K in 10 user files{0D}{0A}       3K in 4 directories{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}\\SUB\\DEEP\\A.BIN{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\D.BIN{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}{0D}{0A}3 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 1K{0D}{0A}\\FILE0002.CHK recovered, size 1K{0D}{0A}\\FILE0003.CHK recovered, size 1K{0D}{0A}{0D}{0A}\\TWIN\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWIN{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\F.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}\\TWO\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWO{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Is cross linked at cluster 36.{0D}{0A}\\SUB\\DEEP\\C.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       3K in 3 recovered files{0D}{0A}      39K in 10 user files{0D}{0A}       3K in 4 directories{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}\\TWIN\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWIN{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\F.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}\\TWO\\E.BIN{0D}{0A}   Is cross linked at cluster 42.{0D}{0A}\\TWO{0D}{0A}   Is cross linked at cluster 41.{0D}{0A}\\SUB\\B.BIN{0D}{0A}   Is cross linked at cluster 36.{0D}{0A}\\SUB\\DEEP\\C.BIN{0D}{0A}   Is cross linked at cluster 38.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      42K in 13 user files{0D}{0A}       3K in 4 directories{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}SUB             <dir>  26-12-01 10:00a{0D}{0A}D        BIN      2048 26-12-01 10:00a{0D}{0A}TWO             <dir>  26-12-01 10:00a{0D}{0A}F        BIN      2048 26-12-01 10:00a{0D}{0A}TWIN            <dir>  26-12-01 10:00a{0D}{0A}FILE0001 CHK      1024 26-12-01 10:00a{0D}{0A}FILE0002 CHK      1024 26-12-01 10:00a{0D}{0A}FILE0003 CHK      1024 26-12-01 10:00a{0D}{0A} 34K in 11 files        309K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:CHKDSK.COM",
+  "Z:dir SUB",
+  "Z:dir SUB\\DEEP",
+  "Z:big SUB\\DEEP\\A.BIN 2",
+  "Z:big SUB\\B.BIN 2",
+  "Z:big SUB\\DEEP\\C.BIN 2",
+  "Z:big D.BIN 2",
+  "Z:size SUB\\DEEP\\A.BIN 1",
+  "Z:size SUB\\B.BIN 1",
+  "Z:size D.BIN 1",
+  "Z:dir TWO",
+  "Z:big TWO\\E.BIN 2",
+  "Z:fat TWO\\E.BIN+0 SUB\\B.BIN+1",
+  "Z:big F.BIN 2",
+  "Z:fat F.BIN+0 SUB\\DEEP\\C.BIN+1",
+  "Z:dir TWIN",
+  "Z:start TWIN TWO",
+  "T:MODE 80",
+  "Q:CHKDSK",
+  "K:Y",
+  "P:",
+  "Q:CHKDSK /F",
+  "K:Y",
+  "P:",
+  "T:CHKDSK",
+  "T:DIR"
+ ]
+}

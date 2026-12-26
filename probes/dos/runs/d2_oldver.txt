@@ -1,0 +1,21 @@
+# programs and a batch file of ours on a disk with no volume id, started from there and from the RAM disk
+# show only
+N:noid
+N:file OK.COM="\x0e\x02\x1e\x4f\xcd\x05\x00\xc9"
+N:file B.BAT="ECHO batch\r\nOK\r\n"
+T:MODE 80
+T:RAMDISK 32
+D:blank
+T:OK
+T:B
+T:COPY OK.COM H:
+T:H:OK
+T:PATH H:\
+T:OK
+T:H:
+T:OK
+T:A:OK
+T:COMMAND2 ECHO x
+T:DIR A:
+D:main
+T:VER

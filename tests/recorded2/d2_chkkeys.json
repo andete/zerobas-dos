@@ -1,0 +1,1290 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XCOPY.COM",
+      "sha256": "466cfc30d7193b97a2e2ef591121f1f6bfb1a21ee89f40199a7c2c78ce8973b7",
+      "size": 9992,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "A.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "T",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     }
+    ],
+    "free": 308,
+    "lost": 5
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 021 022 023 024 025 026 027 028 FFF 02A 02B 02C 02D FFF FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 XCOPYCOM:31 ABIN:46 T:47",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "K:q",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "K:y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>."
+     ],
+     "step": "T:CD",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "Q:CHKDSK /F A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>n."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:MD T",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? ."
+     ],
+     "step": "Q:XCOPY *.BIN T /P",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)? ."
+     ],
+     "step": "K:q",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? ."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "K:y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK /F /X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>CHKDSK a:",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK a:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>CHKDSK a:",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? n",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      41K in 6 user files",
+      "     308K available disk space",
+      "A>."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>CHKDSK a:",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? n",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      41K in 6 user files",
+      "     308K available disk space",
+      "A>."
+     ],
+     "step": "K:n",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "q{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 5K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       5K would be in 1 recovered file{0D}{0A}      40K in 5 user files{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CD{1B}K{1B}x4{0D}{0D}{0A}A:\\{0D}{0A}A>{1B}x4",
+    "CHKDSK /F A:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "n",
+    "MD T{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}A>{1B}x4",
+    "XCOPY *.BIN T /P{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.BIN - Copy (Y/N)? ",
+    "q{0D}{0A}A.BIN - Copy (Y/N)? ",
+    "{0D}{0A}A.BIN - Copy (Y/N)? ",
+    "y{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK /F /X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK a:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "n{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       5K disk space would be freed{0D}{0A}      41K in 6 user files{0D}{0A}     308K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XCOPY.COM",
+      "sha256": "466cfc30d7193b97a2e2ef591121f1f6bfb1a21ee89f40199a7c2c78ce8973b7",
+      "size": 9992,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "A.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "T",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     }
+    ],
+    "free": 308,
+    "lost": 5
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 021 022 023 024 025 026 027 028 FFF 02A 02B 02C 02D FFF FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 XCOPYCOM:31 ABIN:46 T:47",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "K:q",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "K:y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>."
+     ],
+     "step": "T:CD",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "Q:CHKDSK /F A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>n."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:MD T",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? ."
+     ],
+     "step": "Q:XCOPY *.BIN T /P",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)? ."
+     ],
+     "step": "K:q",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? ."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "K:y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK /F /X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>CHKDSK a:",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK a:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>CHKDSK a:",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? n",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      41K in 6 user files",
+      "     308K available disk space",
+      "A>."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>CHKDSK a:",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? n",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      41K in 6 user files",
+      "     308K available disk space",
+      "A>."
+     ],
+     "step": "K:n",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "q{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 5K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       5K would be in 1 recovered file{0D}{0A}      40K in 5 user files{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CD{1B}K{1B}x4{0D}{0D}{0A}A:\\{0D}{0A}A>{1B}x4",
+    "CHKDSK /F A:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "n",
+    "MD T{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}A>{1B}x4",
+    "XCOPY *.BIN T /P{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.BIN - Copy (Y/N)? ",
+    "q{0D}{0A}A.BIN - Copy (Y/N)? ",
+    "{0D}{0A}A.BIN - Copy (Y/N)? ",
+    "y{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK /F /X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK a:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "n{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       5K disk space would be freed{0D}{0A}      41K in 6 user files{0D}{0A}     308K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XCOPY.COM",
+      "sha256": "466cfc30d7193b97a2e2ef591121f1f6bfb1a21ee89f40199a7c2c78ce8973b7",
+      "size": 9992,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "A.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "T",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     }
+    ],
+    "free": 308,
+    "lost": 5
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 021 022 023 024 025 026 027 028 FFF 02A 02B 02C 02D FFF FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 XCOPYCOM:31 ABIN:46 T:47",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "K:q",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>."
+     ],
+     "step": "K:y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>."
+     ],
+     "step": "T:CD",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "Q:CHKDSK /F A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>n."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:MD T",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Convert lost chain to a file (Y/N)? q",
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? ."
+     ],
+     "step": "Q:XCOPY *.BIN T /P",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Convert lost chain to a file (Y/N)?",
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)? ."
+     ],
+     "step": "K:q",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Convert lost chain to a file (Y/N)? y",
+      "\\FILE0001.CHK would be recovered, size 5K",
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? ."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       5K would be in 1 recovered file",
+      "      40K in 5 user files",
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "K:y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     309K available disk space",
+      "A>CD",
+      "A:\\",
+      "A>CHKDSK /F A:",
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:CHKDSK /F /X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid parameter",
+      "A>nMD T",
+      "*** Unrecognized command",
+      "A>XCOPY *.BIN T /P",
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>CHKDSK a:",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK a:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>CHKDSK a:",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? n",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      41K in 6 user files",
+      "     308K available disk space",
+      "A>."
+     ],
+     "step": "K:n",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.BIN - Copy (Y/N)? q",
+      "A.BIN - Copy (Y/N)?",
+      "A.BIN - Copy (Y/N)? y",
+      " 1 file copied",
+      "A>CHKDSK /F /X",
+      "*** Invalid parameter",
+      "A>CHKDSK a:",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? n",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      41K in 6 user files",
+      "     308K available disk space",
+      "A>."
+     ],
+     "step": "K:n",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "q{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 5K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       5K would be in 1 recovered file{0D}{0A}      40K in 5 user files{0D}{0A}     309K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CD{1B}K{1B}x4{0D}{0D}{0A}A:\\{0D}{0A}A>{1B}x4",
+    "CHKDSK /F A:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "n",
+    "MD T{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}A>{1B}x4",
+    "XCOPY *.BIN T /P{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.BIN - Copy (Y/N)? ",
+    "q{0D}{0A}A.BIN - Copy (Y/N)? ",
+    "{0D}{0A}A.BIN - Copy (Y/N)? ",
+    "y{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK /F /X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK a:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "n{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       5K disk space would be freed{0D}{0A}      41K in 6 user files{0D}{0A}     308K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:CHKDSK.COM",
+  "O:XCOPY.COM",
+  "Z:lost 5",
+  "Z:big A.BIN 1",
+  "T:MODE 80",
+  "Q:CHKDSK",
+  "K:q",
+  "K:\\r",
+  "K:y",
+  "T:CD",
+  "Q:CHKDSK /F A:",
+  "K:n",
+  "T:MD T",
+  "Q:XCOPY *.BIN T /P",
+  "K:q",
+  "K:\\r",
+  "K:y",
+  "T:CHKDSK /F /X",
+  "Q:CHKDSK a:",
+  "K:n"
+ ]
+}

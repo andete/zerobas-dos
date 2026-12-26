@@ -1,0 +1,20 @@
+# XDIR: hidden directories of longer names, a hidden and read-only file, forty columns, bytes from 1000 on
+O:XDIR.COM
+Z:dir SUB
+Z:dir SUB\LONGNAME.EXT
+Z:dir SUB\LONGNAME.EXT\LOWEST
+Z:file SUB\X.TXT="x"
+Z:big SUB\K.BIN 1
+T:MODE 80
+T:ATTRIB +H +R SUB\X.TXT
+T:ATTRIB +H SUB\X.TXT
+T:ATTRIB +R SUB\X.TXT
+T:ATDIR +H SUB\LONGNAME.EXT\LOWEST
+T:ATDIR +H SUB\LONGNAME.EXT
+T:XDIR /H
+T:XDIR
+T:XDIR /H/H
+T:XDIR SUB\*.BIN
+T:XDIR *
+T:XDIR A:
+T:XDIR X*.?X?/H

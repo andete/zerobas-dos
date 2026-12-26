@@ -1,0 +1,9 @@
+# DISKCOPY: its odd forms, and a disk onto itself
+O:DISKCOPY.COM
+T:MODE 80
+T:DISKCOPY A: A:
+T:DISKCOPY A: B: C:
+T:DISKCOPY FOO
+T:DISKCOPY A:
+T:DISKCOPY /X A: A:
+T:DIR

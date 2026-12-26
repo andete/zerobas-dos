@@ -1,0 +1,14 @@
+# CHKDSK: the lost clusters are given back; its odd forms
+O:CHKDSK.COM
+Z:lost 5
+T:MODE 80
+Q:CHKDSK A:/F
+K:N
+T:CHKDSK
+T:CHKDSK A:\
+T:CHKDSK FOO
+T:CHKDSK /F/F A:
+T:RAMDISK 32
+T:CHKDSK H:
+T:COPY COMMAND2.COM H:
+T:CHKDSK H:/F

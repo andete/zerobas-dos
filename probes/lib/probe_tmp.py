@@ -61,6 +61,7 @@ import atexit
 import os
 import shutil
 import tempfile
+import threading
 
 # 🔴 ONE ROOT, AND IT IS A LITERAL PATH ON PURPOSE. `tempfile.gettempdir()` is
 # `$TMPDIR`, which on macOS is a per-user `/var/folders/…` path nobody can type
@@ -79,6 +80,9 @@ BASE = os.environ.get("ZB_TEST_TMP") or ROOT
 _dir: str | None = None
 
 
+_LOCK = threading.Lock()                       # threads that ask at the same moment get one directory, not one each
+
+
 def _own() -> str:
     global _dir
     if _dir is None:
@@ -92,4 +96,5 @@ def _own() -> str:
 
 def tmp(name: str) -> str:
     """A path under this process's own scratch directory."""
-    return os.path.join(_own(), name)
+    with _LOCK:
+        return os.path.join(_own(), name)

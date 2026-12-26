@@ -1,0 +1,21 @@
+# CHKDSK on a disk without a volume id: its line about that, whole and damaged, with /F; UNDEL there
+O:CHKDSK.COM
+O:UNDEL.COM
+N:big A.BIN 2
+N:lost 2
+N:size A.BIN 1
+N:noid
+T:MODE 80
+T:RAMDISK 30 /D
+T:COPY CHKDSK.COM H:
+T:COPY UNDEL.COM H:
+D:blank
+T:H:
+Q:CHKDSK A:
+K:N
+P:
+Q:CHKDSK A: /F
+K:N
+P:
+T:CHKDSK A:
+T:UNDEL A:

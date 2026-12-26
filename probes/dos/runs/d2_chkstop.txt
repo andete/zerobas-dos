@@ -1,0 +1,13 @@
+# CHKDSK /F stopped at its question: what is on the disk then
+O:CHKDSK.COM
+Z:big A.BIN 3
+Z:big B.BIN 3
+Z:lost 2
+Z:size A.BIN 1
+Z:fat B.BIN+1 0
+Z:dir SUB
+Z:file SUB\X.TXT="x"
+Z:size SUB\X.TXT 5000
+T:MODE 80
+T:CHKDSK /F <NUL
+T:DIR

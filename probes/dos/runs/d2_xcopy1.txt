@@ -1,0 +1,28 @@
+# XCOPY from drive A to drive B of a machine with one drive (show only: the disk changes depend on the memory)
+# show only
+O:XCOPY.COM
+F:A.TXT="a"
+F:B.TXT="b"
+F:C.TXT="c"
+N:wipe
+T:MODE 80
+Q:XCOPY *.TXT B:
+W:4
+D:blank
+K: 
+W:4
+D:main
+K: 
+W:4
+D:blank
+K: 
+W:4
+D:main
+K: 
+W:4
+D:blank
+K: 
+W:4
+D:main
+K: 
+W:4

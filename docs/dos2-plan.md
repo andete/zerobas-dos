@@ -77,6 +77,8 @@ The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
    redirection and pipes. **Done 2026-12-26:** 12672 bytes; all 109 recorded sessions agree with it, on the original
    MSXDOS2.SYS and on ours, as fast as the original ([command2-build.md](command2-build.md)).
 5. **The separate tools:** XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK, UNDEL, each with its page and recorded answers.
+   **Done 2026-12-26:** 500 to 3991 bytes each; 156 of 156 sessions agree, damaged disks included, and so do CHKDSK and UNDEL on
+   disks made at random ([tools2-build.md](tools2-build.md)).
 6. **Programs, real hardware, release.** Later: zerobas's kernel.
 
 **The documentation is as much part of the release as the files (Joost, 2026-12-26), as for DOS 1.** Every phase ends
@@ -87,7 +89,7 @@ without them is not finished.
 
 - Going through `$F37D` costs 0.1 to 0.2 ms a call and no difference in behaviour was found ([dos2-build.md](dos2-build.md)). The
   unpublished direct way stays a fallback, and would need a ruling first.
-- CHKDSK, FIXDISK and UNDEL repair disks: a mistake there loses data. They come last and need the hardest tests.
+- CHKDSK, FIXDISK and UNDEL repair disks: a mistake there loses data. So they were tested on random damage too, and judged without the original ([tools2-build.md](tools2-build.md)). Hard disks and real ones are still untried.
 - COMMAND2.COM is about three times COMMAND.COM (15.5 KB against 5 KB); ours is 12.4 KB.
 - CI has no free DOS 2 kernel of ours to run on. Whether a Nextor ROM may be used there has to be checked against its
   licence.

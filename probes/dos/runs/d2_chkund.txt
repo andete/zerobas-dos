@@ -1,0 +1,12 @@
+# CHKDSK, and CHKDSK /F with nothing to repair, between DEL and UNDEL
+O:CHKDSK.COM
+O:UNDEL.COM
+Z:file ONE.TXT="one"
+T:MODE 80
+T:DEL ONE.TXT
+T:CHKDSK
+T:UNDEL
+T:DEL ONE.TXT
+T:CHKDSK /F
+T:UNDEL
+T:DIR

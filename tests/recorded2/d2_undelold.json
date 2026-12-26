@@ -1,0 +1,857 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "blank": {
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     }
+    ],
+    "free": 329,
+    "lost": 0
+   },
+   "blankfacts": {
+    "boot": "1cc2bc03601fc2c5",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [
+     "ONE     TXT 27 5"
+    ],
+    "dirty": null,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23",
+    "vol_id": false
+   },
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     }
+    ],
+    "free": 329,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>."
+     ],
+     "step": "T:RAMDISK 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>."
+     ],
+     "step": "T:COPY UNDEL.COM H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>."
+     ],
+     "step": "T:H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>."
+     ],
+     "step": "D:blank",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>."
+     ],
+     "step": "T:DEL A:ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>."
+     ],
+     "step": "T:UNDEL A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>."
+     ],
+     "step": "T:UNDEL A:ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:NONE.X",
+      "*** Can't undelete on this disk",
+      "H>."
+     ],
+     "step": "T:UNDEL A:NONE.X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:NONE.X",
+      "*** Can't undelete on this disk",
+      "H>DIR A:",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      " 23K in 3 files 329K free",
+      "H>."
+     ],
+     "step": "T:DIR A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:NONE.X",
+      "*** Can't undelete on this disk",
+      "H>DIR A:",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      " 23K in 3 files 329K free",
+      "H>."
+     ],
+     "step": "T:DIR A:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "RAMDISK 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY UNDEL.COM H:{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "H:{1B}K{1B}x4{0D}{0D}{0A}H>{1B}x4",
+    "",
+    "DEL A:ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}H>{1B}x4",
+    "UNDEL A:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Can't undelete on this disk{0D}{0A}{0D}{0A}H>{1B}x4",
+    "UNDEL A:ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Can't undelete on this disk{0D}{0A}{0D}{0A}H>{1B}x4",
+    "UNDEL A:NONE.X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Can't undelete on this disk{0D}{0A}{0D}{0A}H>{1B}x4",
+    "DIR A:{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A} 23K in 3 files 329K free{0D}{0A}H>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "blank": {
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     }
+    ],
+    "free": 329,
+    "lost": 0
+   },
+   "blankfacts": {
+    "boot": "1cc2bc03601fc2c5",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [
+     "ONE     TXT 27 5"
+    ],
+    "dirty": null,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23",
+    "vol_id": false
+   },
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     }
+    ],
+    "free": 329,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>."
+     ],
+     "step": "T:RAMDISK 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>."
+     ],
+     "step": "T:COPY UNDEL.COM H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>."
+     ],
+     "step": "T:H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>."
+     ],
+     "step": "D:blank",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>."
+     ],
+     "step": "T:DEL A:ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>."
+     ],
+     "step": "T:UNDEL A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>."
+     ],
+     "step": "T:UNDEL A:ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:NONE.X",
+      "*** Can't undelete on this disk",
+      "H>."
+     ],
+     "step": "T:UNDEL A:NONE.X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:NONE.X",
+      "*** Can't undelete on this disk",
+      "H>DIR A:",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      " 23K in 3 files 329K free",
+      "H>."
+     ],
+     "step": "T:DIR A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:NONE.X",
+      "*** Can't undelete on this disk",
+      "H>DIR A:",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      " 23K in 3 files 329K free",
+      "H>."
+     ],
+     "step": "T:DIR A:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "RAMDISK 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY UNDEL.COM H:{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "H:{1B}K{1B}x4{0D}{0D}{0A}H>{1B}x4",
+    "",
+    "DEL A:ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}H>{1B}x4",
+    "UNDEL A:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Can't undelete on this disk{0D}{0A}{0D}{0A}H>{1B}x4",
+    "UNDEL A:ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Can't undelete on this disk{0D}{0A}{0D}{0A}H>{1B}x4",
+    "UNDEL A:NONE.X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Can't undelete on this disk{0D}{0A}{0D}{0A}H>{1B}x4",
+    "DIR A:{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A} 23K in 3 files 329K free{0D}{0A}H>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "blank": {
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     }
+    ],
+    "free": 329,
+    "lost": 0
+   },
+   "blankfacts": {
+    "boot": "1cc2bc03601fc2c5",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [
+     "ONE     TXT 27 5"
+    ],
+    "dirty": null,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23",
+    "vol_id": false
+   },
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     }
+    ],
+    "free": 329,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>."
+     ],
+     "step": "T:RAMDISK 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>."
+     ],
+     "step": "T:COPY UNDEL.COM H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>."
+     ],
+     "step": "T:H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>."
+     ],
+     "step": "D:blank",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>."
+     ],
+     "step": "T:DEL A:ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>."
+     ],
+     "step": "T:UNDEL A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>."
+     ],
+     "step": "T:UNDEL A:ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:NONE.X",
+      "*** Can't undelete on this disk",
+      "H>."
+     ],
+     "step": "T:UNDEL A:NONE.X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:NONE.X",
+      "*** Can't undelete on this disk",
+      "H>DIR A:",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      " 23K in 3 files 329K free",
+      "H>."
+     ],
+     "step": "T:DIR A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY UNDEL.COM H:",
+      "A>H:",
+      "H>DEL A:ONE.TXT",
+      "H>UNDEL A:",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:ONE.TXT",
+      "*** Can't undelete on this disk",
+      "H>UNDEL A:NONE.X",
+      "*** Can't undelete on this disk",
+      "H>DIR A:",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      " 23K in 3 files 329K free",
+      "H>."
+     ],
+     "step": "T:DIR A:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "RAMDISK 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY UNDEL.COM H:{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "H:{1B}K{1B}x4{0D}{0D}{0A}H>{1B}x4",
+    "",
+    "DEL A:ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}H>{1B}x4",
+    "UNDEL A:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Can't undelete on this disk{0D}{0A}{0D}{0A}H>{1B}x4",
+    "UNDEL A:ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Can't undelete on this disk{0D}{0A}{0D}{0A}H>{1B}x4",
+    "UNDEL A:NONE.X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Can't undelete on this disk{0D}{0A}{0D}{0A}H>{1B}x4",
+    "DIR A:{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A} 23K in 3 files 329K free{0D}{0A}H>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:UNDEL.COM",
+  "N:noid",
+  "N:file ONE.TXT=\"one\\r\\n\"",
+  "T:MODE 80",
+  "T:RAMDISK 32",
+  "T:COPY UNDEL.COM H:",
+  "T:H:",
+  "D:blank",
+  "T:DEL A:ONE.TXT",
+  "T:UNDEL A:",
+  "T:UNDEL A:ONE.TXT",
+  "T:UNDEL A:NONE.X",
+  "T:DIR A:"
+ ]
+}

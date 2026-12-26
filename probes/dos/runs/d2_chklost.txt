@@ -1,0 +1,12 @@
+# CHKDSK on a damaged disk: lost 20
+O:CHKDSK.COM
+Z:lost 20
+T:MODE 80
+Q:CHKDSK
+K:Y
+P:
+Q:CHKDSK /F
+K:Y
+P:
+T:CHKDSK
+T:DIR

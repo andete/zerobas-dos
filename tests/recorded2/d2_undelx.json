@@ -1,0 +1,1497 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "K.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "A.BIN",
+      "sha256": "cbb7a6e7cc23eb16656a540b68405b91f8fe28492290ecf60aa9f048a8b9c9b1",
+      "size": 5120,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "C.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "D.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "F.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "G.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "I.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "J.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     }
+    ],
+    "free": 309,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "2cc4c3a1616f2c69",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [
+     "B       BIN 33 3072",
+     "E       BIN 42 3072"
+    ],
+    "dirty": 1,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF 01C 01D FFF 01F 021 000 022 023 FFF FFF 000 000 028 029 FFF 000 000 000 FFF 000 000 031 032 FFF 034 035 FFF FFF",
+    "fat2": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF 031 01D 033 01F 021 FFF 022 023 FFF 029 026 FFF 028 029 FFF 000 02C FFF 02E 000 FFF 031 032 FFF 034 035 FFF FF7 038 FFF",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23 KBIN:27 ABIN:30 CBIN:36 DBIN:39 FBIN:45 GBIN:48 IBIN:51 JBIN:54",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>."
+     ],
+     "step": "T:DEL A.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>."
+     ],
+     "step": "T:DEL B.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>."
+     ],
+     "step": "T:DEL C.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>."
+     ],
+     "step": "T:DEL D.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>."
+     ],
+     "step": "T:DEL E.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>."
+     ],
+     "step": "T:DEL F.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>."
+     ],
+     "step": "T:DEL G.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>."
+     ],
+     "step": "T:DEL I.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>."
+     ],
+     "step": "T:DEL J.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:UNDEL B.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL A.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>."
+     ],
+     "step": "T:UNDEL D.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL C.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:UNDEL E.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL F.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>UNDEL G.BIN",
+      "G.BIN",
+      "A>."
+     ],
+     "step": "T:UNDEL G.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>UNDEL G.BIN",
+      "G.BIN",
+      "A>UNDEL I.BIN",
+      "I.BIN",
+      "A>."
+     ],
+     "step": "T:UNDEL I.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>UNDEL G.BIN",
+      "G.BIN",
+      "A>UNDEL I.BIN",
+      "I.BIN",
+      "A>UNDEL J.BIN",
+      "J.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL J.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "I.BIN",
+      "A>UNDEL J.BIN",
+      "J.BIN         file size adjusted",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "K        BIN      3072 12-01-26 10:00a",
+      "A        BIN      5120 12-01-26 10:00a",
+      "C        BIN      1024 12-01-26 10:00a",
+      "D        BIN      3072 12-01-26 10:00a",
+      "F        BIN      1024 12-01-26 10:00a",
+      "G        BIN      3072 12-01-26 10:00a",
+      "I        BIN      3072 12-01-26 10:00a",
+      "J        BIN      1024 12-01-26 10:00a",
+      " 43K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "I.BIN",
+      "A>UNDEL J.BIN",
+      "J.BIN         file size adjusted",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "K        BIN      3072 12-01-26 10:00a",
+      "A        BIN      5120 12-01-26 10:00a",
+      "C        BIN      1024 12-01-26 10:00a",
+      "D        BIN      3072 12-01-26 10:00a",
+      "F        BIN      1024 12-01-26 10:00a",
+      "G        BIN      3072 12-01-26 10:00a",
+      "I        BIN      3072 12-01-26 10:00a",
+      "J        BIN      1024 12-01-26 10:00a",
+      " 43K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL A.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL B.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL C.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL D.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL E.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL F.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL G.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL I.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL J.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL B.BIN{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL A.BIN{1B}K{1B}x4{0D}{0D}{0A}A.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL D.BIN{1B}K{1B}x4{0D}{0D}{0A}D.BIN       {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL C.BIN{1B}K{1B}x4{0D}{0D}{0A}C.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL E.BIN{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL F.BIN{1B}K{1B}x4{0D}{0D}{0A}F.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL G.BIN{1B}K{1B}x4{0D}{0D}{0A}G.BIN       {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL I.BIN{1B}K{1B}x4{0D}{0D}{0A}I.BIN       {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL J.BIN{1B}K{1B}x4{0D}{0D}{0A}J.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}K        BIN      3072 12-01-26 10:00a{0D}{0A}A        BIN      5120 12-01-26 10:00a{0D}{0A}C        BIN      1024 12-01-26 10:00a{0D}{0A}D        BIN      3072 12-01-26 10:00a{0D}{0A}F        BIN      1024 12-01-26 10:00a{0D}{0A}G        BIN      3072 12-01-26 10:00a{0D}{0A}I        BIN      3072 12-01-26 10:00a{0D}{0A}J        BIN      1024 12-01-26 10:00a{0D}{0A} 43K in 11 files        309K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "K.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "A.BIN",
+      "sha256": "cbb7a6e7cc23eb16656a540b68405b91f8fe28492290ecf60aa9f048a8b9c9b1",
+      "size": 5120,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "C.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "D.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "F.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "G.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "I.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "J.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     }
+    ],
+    "free": 309,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "2cc4c3a1616f2c69",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [
+     "B       BIN 33 3072",
+     "E       BIN 42 3072"
+    ],
+    "dirty": 1,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF 01C 01D FFF 01F 021 000 022 023 FFF FFF 000 000 028 029 FFF 000 000 000 FFF 000 000 031 032 FFF 034 035 FFF FFF",
+    "fat2": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF 031 01D 033 01F 021 FFF 022 023 FFF 029 026 FFF 028 029 FFF 000 02C FFF 02E 000 FFF 031 032 FFF 034 035 FFF FF7 038 FFF",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23 KBIN:27 ABIN:30 CBIN:36 DBIN:39 FBIN:45 GBIN:48 IBIN:51 JBIN:54",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>."
+     ],
+     "step": "T:DEL A.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>."
+     ],
+     "step": "T:DEL B.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>."
+     ],
+     "step": "T:DEL C.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>."
+     ],
+     "step": "T:DEL D.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>."
+     ],
+     "step": "T:DEL E.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>."
+     ],
+     "step": "T:DEL F.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>."
+     ],
+     "step": "T:DEL G.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>."
+     ],
+     "step": "T:DEL I.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>."
+     ],
+     "step": "T:DEL J.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:UNDEL B.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL A.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>."
+     ],
+     "step": "T:UNDEL D.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL C.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:UNDEL E.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL F.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>UNDEL G.BIN",
+      "G.BIN",
+      "A>."
+     ],
+     "step": "T:UNDEL G.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>UNDEL G.BIN",
+      "G.BIN",
+      "A>UNDEL I.BIN",
+      "I.BIN",
+      "A>."
+     ],
+     "step": "T:UNDEL I.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>UNDEL G.BIN",
+      "G.BIN",
+      "A>UNDEL I.BIN",
+      "I.BIN",
+      "A>UNDEL J.BIN",
+      "J.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL J.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "I.BIN",
+      "A>UNDEL J.BIN",
+      "J.BIN         file size adjusted",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "K        BIN      3072 26-12-01 10:00a",
+      "A        BIN      5120 26-12-01 10:00a",
+      "C        BIN      1024 26-12-01 10:00a",
+      "D        BIN      3072 26-12-01 10:00a",
+      "F        BIN      1024 26-12-01 10:00a",
+      "G        BIN      3072 26-12-01 10:00a",
+      "I        BIN      3072 26-12-01 10:00a",
+      "J        BIN      1024 26-12-01 10:00a",
+      " 43K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "I.BIN",
+      "A>UNDEL J.BIN",
+      "J.BIN         file size adjusted",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "K        BIN      3072 26-12-01 10:00a",
+      "A        BIN      5120 26-12-01 10:00a",
+      "C        BIN      1024 26-12-01 10:00a",
+      "D        BIN      3072 26-12-01 10:00a",
+      "F        BIN      1024 26-12-01 10:00a",
+      "G        BIN      3072 26-12-01 10:00a",
+      "I        BIN      3072 26-12-01 10:00a",
+      "J        BIN      1024 26-12-01 10:00a",
+      " 43K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL A.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL B.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL C.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL D.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL E.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL F.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL G.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL I.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL J.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL B.BIN{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL A.BIN{1B}K{1B}x4{0D}{0D}{0A}A.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL D.BIN{1B}K{1B}x4{0D}{0D}{0A}D.BIN       {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL C.BIN{1B}K{1B}x4{0D}{0D}{0A}C.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL E.BIN{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL F.BIN{1B}K{1B}x4{0D}{0D}{0A}F.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL G.BIN{1B}K{1B}x4{0D}{0D}{0A}G.BIN       {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL I.BIN{1B}K{1B}x4{0D}{0D}{0A}I.BIN       {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL J.BIN{1B}K{1B}x4{0D}{0D}{0A}J.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}K        BIN      3072 26-12-01 10:00a{0D}{0A}A        BIN      5120 26-12-01 10:00a{0D}{0A}C        BIN      1024 26-12-01 10:00a{0D}{0A}D        BIN      3072 26-12-01 10:00a{0D}{0A}F        BIN      1024 26-12-01 10:00a{0D}{0A}G        BIN      3072 26-12-01 10:00a{0D}{0A}I        BIN      3072 26-12-01 10:00a{0D}{0A}J        BIN      1024 26-12-01 10:00a{0D}{0A} 43K in 11 files        309K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "K.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "A.BIN",
+      "sha256": "cbb7a6e7cc23eb16656a540b68405b91f8fe28492290ecf60aa9f048a8b9c9b1",
+      "size": 5120,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "C.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "D.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "F.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "G.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "I.BIN",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "J.BIN",
+      "sha256": "6ab72eeb9e77b07540897e0c8d6d23ec8eef0f8c3a47e1b3f4e93443d9536bed",
+      "size": 1024,
+      "time": 20480
+     }
+    ],
+    "free": 309,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "2cc4c3a1616f2c69",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [
+     "B       BIN 33 3072",
+     "E       BIN 42 3072"
+    ],
+    "dirty": 1,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF 01C 01D FFF 01F 021 000 022 023 FFF FFF 000 000 028 029 FFF 000 000 000 FFF 000 000 031 032 FFF 034 035 FFF FFF",
+    "fat2": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF 031 01D 033 01F 021 FFF 022 023 FFF 029 026 FFF 028 029 FFF 000 02C FFF 02E 000 FFF 031 032 FFF 034 035 FFF FF7 038 FFF",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23 KBIN:27 ABIN:30 CBIN:36 DBIN:39 FBIN:45 GBIN:48 IBIN:51 JBIN:54",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>."
+     ],
+     "step": "T:DEL A.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>."
+     ],
+     "step": "T:DEL B.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>."
+     ],
+     "step": "T:DEL C.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>."
+     ],
+     "step": "T:DEL D.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>."
+     ],
+     "step": "T:DEL E.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>."
+     ],
+     "step": "T:DEL F.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>."
+     ],
+     "step": "T:DEL G.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>."
+     ],
+     "step": "T:DEL I.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>."
+     ],
+     "step": "T:DEL J.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:UNDEL B.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL A.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL A.BIN",
+      "A>DEL B.BIN",
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>."
+     ],
+     "step": "T:UNDEL D.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL C.BIN",
+      "A>DEL D.BIN",
+      "A>DEL E.BIN",
+      "A>DEL F.BIN",
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL C.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL G.BIN",
+      "A>DEL I.BIN",
+      "A>DEL J.BIN",
+      "A>UNDEL B.BIN",
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>."
+     ],
+     "step": "T:UNDEL E.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** File not found",
+      "A>UNDEL A.BIN",
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL F.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.BIN         file size adjusted",
+      "A>UNDEL D.BIN",
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>UNDEL G.BIN",
+      "G.BIN",
+      "A>."
+     ],
+     "step": "T:UNDEL G.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "D.BIN",
+      "A>UNDEL C.BIN",
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>UNDEL G.BIN",
+      "G.BIN",
+      "A>UNDEL I.BIN",
+      "I.BIN",
+      "A>."
+     ],
+     "step": "T:UNDEL I.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "C.BIN         file size adjusted",
+      "A>UNDEL E.BIN",
+      "*** File not found",
+      "A>UNDEL F.BIN",
+      "F.BIN         file size adjusted",
+      "A>UNDEL G.BIN",
+      "G.BIN",
+      "A>UNDEL I.BIN",
+      "I.BIN",
+      "A>UNDEL J.BIN",
+      "J.BIN         file size adjusted",
+      "A>."
+     ],
+     "step": "T:UNDEL J.BIN",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "I.BIN",
+      "A>UNDEL J.BIN",
+      "J.BIN         file size adjusted",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "K        BIN      3072 26-12-01 10:00a",
+      "A        BIN      5120 26-12-01 10:00a",
+      "C        BIN      1024 26-12-01 10:00a",
+      "D        BIN      3072 26-12-01 10:00a",
+      "F        BIN      1024 26-12-01 10:00a",
+      "G        BIN      3072 26-12-01 10:00a",
+      "I        BIN      3072 26-12-01 10:00a",
+      "J        BIN      1024 26-12-01 10:00a",
+      " 43K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "I.BIN",
+      "A>UNDEL J.BIN",
+      "J.BIN         file size adjusted",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "K        BIN      3072 26-12-01 10:00a",
+      "A        BIN      5120 26-12-01 10:00a",
+      "C        BIN      1024 26-12-01 10:00a",
+      "D        BIN      3072 26-12-01 10:00a",
+      "F        BIN      1024 26-12-01 10:00a",
+      "G        BIN      3072 26-12-01 10:00a",
+      "I        BIN      3072 26-12-01 10:00a",
+      "J        BIN      1024 26-12-01 10:00a",
+      " 43K in 11 files        309K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL A.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL B.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL C.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL D.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL E.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL F.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL G.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL I.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL J.BIN{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL B.BIN{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL A.BIN{1B}K{1B}x4{0D}{0D}{0A}A.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL D.BIN{1B}K{1B}x4{0D}{0D}{0A}D.BIN       {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL C.BIN{1B}K{1B}x4{0D}{0D}{0A}C.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL E.BIN{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** File not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL F.BIN{1B}K{1B}x4{0D}{0D}{0A}F.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL G.BIN{1B}K{1B}x4{0D}{0D}{0A}G.BIN       {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL I.BIN{1B}K{1B}x4{0D}{0D}{0A}I.BIN       {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL J.BIN{1B}K{1B}x4{0D}{0D}{0A}J.BIN         file size adjusted{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}K        BIN      3072 26-12-01 10:00a{0D}{0A}A        BIN      5120 26-12-01 10:00a{0D}{0A}C        BIN      1024 26-12-01 10:00a{0D}{0A}D        BIN      3072 26-12-01 10:00a{0D}{0A}F        BIN      1024 26-12-01 10:00a{0D}{0A}G        BIN      3072 26-12-01 10:00a{0D}{0A}I        BIN      3072 26-12-01 10:00a{0D}{0A}J        BIN      1024 26-12-01 10:00a{0D}{0A} 43K in 11 files        309K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:UNDEL.COM",
+  "Z:big K.BIN 3",
+  "Z:big A.BIN 3",
+  "Z:big B.BIN 3",
+  "Z:big C.BIN 3",
+  "Z:big D.BIN 3",
+  "Z:big E.BIN 3",
+  "Z:big F.BIN 3",
+  "Z:big G.BIN 3",
+  "Z:big I.BIN 3",
+  "Z:big J.BIN 3",
+  "Z:fat2 A.BIN+1 B.BIN+0",
+  "Z:fat2 C.BIN+0 D.BIN+2",
+  "Z:fat2 E.BIN+0 0",
+  "Z:fat2 F.BIN+1 0",
+  "Z:fat2 K.BIN+0 G.BIN+1",
+  "Z:fat2 K.BIN+2 I.BIN+0",
+  "Z:fat2 J.BIN+0 bad",
+  "T:MODE 80",
+  "T:DEL A.BIN",
+  "T:DEL B.BIN",
+  "T:DEL C.BIN",
+  "T:DEL D.BIN",
+  "T:DEL E.BIN",
+  "T:DEL F.BIN",
+  "T:DEL G.BIN",
+  "T:DEL I.BIN",
+  "T:DEL J.BIN",
+  "T:UNDEL B.BIN",
+  "T:UNDEL A.BIN",
+  "T:UNDEL D.BIN",
+  "T:UNDEL C.BIN",
+  "T:UNDEL E.BIN",
+  "T:UNDEL F.BIN",
+  "T:UNDEL G.BIN",
+  "T:UNDEL I.BIN",
+  "T:UNDEL J.BIN",
+  "T:DIR"
+ ]
+}

@@ -1,0 +1,12 @@
+# CHKDSK /F on a write-protected disk: with something to repair, stopped at the first error
+# show only
+O:CHKDSK.COM
+Z:big A.BIN 2
+Z:lost 2
+Z:size A.BIN 1
+T:MODE 80
+D:ro
+Q:CHKDSK /F
+Q:Y
+T:A
+T:CHKDSK /F <NUL

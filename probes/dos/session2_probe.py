@@ -8,12 +8,14 @@ r"""session2_probe -- scripted MSX-DOS 2 sessions, recorded and verified: sessio
 SCRIPT is a name (probes/dos/runs/d2_NAME.txt; its answer: tests/recorded2/d2_NAME.json) or `all`. Every script and
 kernel is a run of its own; several run side by side. `show` prints the screens and writes nothing. `calls` prints per step
 the system calls through $0005, COMMAND2.COM's and the programs' alike: the function and the registers, in and out (ruling of
-2026-12-26, docs/spec-plan.md) -- never what they point at, never a PC; with --brief only the functions, in order. $DOS2SYS is the pair
+2026-12-26, docs/spec-plan.md) -- never what they point at, never a PC; scripts with an O: line are left out; with --brief only the functions, in order. $DOS2SYS is the pair
 under test (dos2_lib.system_files): the original MSXDOS2.SYS 2.30 + COMMAND2.COM 2.31 for the reference.
 
 The disk is an emptied copy of $DOS2DISK with the pair and the script's own files. Lines besides session_probe's steps:
   F:NAME.EXT=...     a file of ours in the root (session_probe's form, @HH the attribute)
   O:NAME.COM         an original tool ($DOS2TOOLS, a folder), copied on as it is: hashed, never read or shown
+  Z:WHAT ...         something changed on the disk before it starts (disk_damage.py); the answer then has its FATs too
+  N:WHAT ...         the same on a second copy of the disk, which D:blank then inserts (`noid`: as MSX-DOS 1 leaves it)
   M:D20              the script runs on these machines only (D20: the two-drive one; B: steps and FB: files work there)
   #  ...             a comment; `# show only`: no recording, `all` leaves it out
 
@@ -28,6 +30,7 @@ with wildcards (d2_concat; docs/command2/files.md).
 The original files' own help texts are never put on a disk: d2_help uses help files of ours.
 """
 import fnmatch
+import hashlib
 import json
 import os
 import re
@@ -35,6 +38,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import dos2_lib as L
+import disk_damage as DD
 import session_probe as SP
 from dos2_lib import DC
 
@@ -77,9 +81,9 @@ def guard(steps, tools):
 def load(name):
     lines = [l.rstrip("\n") for l in open(os.path.join(RUNS, f"d2_{name}.txt")) if l.strip() and not l.startswith("#")]
     pick = lambda k: [l[len(k):] for l in lines if l.startswith(k)]  # noqa: E731
-    steps = [l for l in lines if not re.match(r"(F|FB|O|M):", l)]
+    steps = [l for l in lines if not re.match(r"(F|FB|O|M|Z|N):", l)]
     guard(steps, [t.upper() for t in pick("O:")])
-    return {"name": name, "lines": lines, "files": pick("F:"), "filesb": pick("FB:"), "tools": pick("O:"), "steps": steps,
+    return {"name": name, "lines": lines, "files": pick("F:"), "filesb": pick("FB:"), "damage": pick("Z:"), "other": pick("N:"), "tools": pick("O:"), "steps": steps,
             "on": pick("M:")[0].split(",") if pick("M:") else None}
 
 
@@ -90,11 +94,17 @@ def session(sc, kernel):
     for t in sc["tools"]:
         if t.upper() not in DC.DOS_FILES:
             raise SystemExit(f"O:{t}: not one of the original tools dos_capture protects")
-        L.fat12_add(img, *t.split("."), open(os.path.join(os.environ["DOS2TOOLS"], t), "rb").read())
+        only = L.emptied(L.disk())                   # the original, alone on an emptied disk: from there as the system files
+        L.fat12_add(only, *t.split("."), open(os.path.join(os.environ["DOS2TOOLS"], t), "rb").read())
+        L.stand_in(img, t, only, os.environ.get("DOS2SUBJECT"))
     SP.add_files(img, sc["files"])
+    other = bytearray(img)
+    DD.apply(img, sc["damage"])
+    DD.apply(other, sc["other"])
+    other = other if sc["other"] else bytes(737280)
     tag = f"s2_{sc['name']}_{kernel}"
     out, dsk, script = (L.probe_tmp.tmp(f"{tag}.{x}") for x in ("txt", "dsk", "tcl"))
-    for path, data in ((dsk, img), (dsk + ".fresh", img), (dsk + ".blank", bytes(737280)), (dsk + ".ro", img)):
+    for path, data in ((dsk, img), (dsk + ".fresh", img), (dsk + ".blank", other), (dsk + ".ro", img)):
         if os.path.exists(path):
             os.chmod(path, 0o644)
         open(path, "wb").write(data)
@@ -103,7 +113,8 @@ def session(sc, kernel):
     if kernel in L.TWO_DRIVES:
         dskb, b = dsk + "_b", SP.empty_disk()
         SP.add_files(b, sc["filesb"])
-        for path, data in ((dskb, b), (dskb + ".blank", bytes(737280))):
+        DD.apply(b, sc.get("damageb", []))
+        for path, data in ((dskb, b), (dskb + ".blank", other)):
             open(path, "wb").write(data)
         args = args + ["-diskb", dskb]
     if os.path.exists(out):
@@ -141,12 +152,21 @@ def session(sc, kernel):
         return t
 
     ans["disk"] = tree(open(dsk, "rb").read())
+    if sc["damage"] or sc["other"]:
+        ans["facts"] = DD.facts(L.as_original(open(dsk, "rb").read()))
     if dskb:
         ans["diskb"] = tree(open(dskb, "rb").read())
+        if sc.get("damageb"):
+            ans["factsb"] = DD.facts(open(dskb, "rb").read())
+        ids = [open(p, "rb").read()[0x27:0x2B] for p in (dsk, dskb, dskb + ".blank")]
+        if sc["other"]:                              # DISKCOPY: whose volume id the target has (never which it is)
+            ans["ids"] = "drive A's" if ids[2] == ids[0] else "its own" if ids[2] == bytes.fromhex("01020304") else "another"
     if "D:blank" in sc["steps"] or "B:blank" in sc["steps"]:
         b = open((dsk if "D:blank" in sc["steps"] else dskb) + ".blank", "rb").read()
         ans["blank"] = "zero" if not any(b) else dict(tree(b), bpb={
             k: v for k, v in DC.bpb(b).items() if not k.endswith("_off")})
+        if sc["other"]:
+            ans["blankfacts"] = DD.facts(L.as_original(b))
     return ans, said
 
 
@@ -246,13 +266,15 @@ def difference(want, got):
             return f"step {i} {w['step']!r}: the console stream at {n}: recorded {a[max(0, n - 30):n + 50]!r}, now {b[max(0, n - 30):n + 50]!r}"
     if len(want["steps"]) != len(got["steps"]):
         return f"{len(got['steps'])} steps, recorded {len(want['steps'])}"
-    for part in ("disk", "diskb", "blank"):
+    for part in ("disk", "diskb", "blank", "facts", "factsb", "blankfacts", "ids"):
         w, g = want.get(part), got.get(part)
-        if w != g and os.environ.get("DOS2SUBJECT") and isinstance(w, dict) and isinstance(g, dict):
+        if w != g and os.environ.get("DOS2SUBJECT") and all(isinstance(x, dict) and "entries" in x for x in (w, g)):
             old = {e["path"]: e for e in w["entries"]}     # a stamp the run's clock made: ours may run apart from it
             g = dict(g, entries=[dict(e, time=old[e["path"]]["time"]) if e["path"] in old and e["date"] == old[e["path"]]["date"]
                                  and abs(e["time"] - old[e["path"]]["time"]) <= 8 else e for e in g["entries"]])
         if w != g:
+            if "facts" in part:
+                return "; ".join(f"{k}: recorded {w.get(k)}, now {g.get(k)}" for k in w if not g or w[k] != g[k])
             if isinstance(w, dict) and isinstance(g, dict):
                 a, b = ({e["path"]: e for e in x["entries"]} for x in (w, g))
                 bad = [n for n in sorted(set(a) | set(b)) if a.get(n) != b.get(n)]
@@ -282,6 +304,13 @@ def main():
         argv = sorted(f[3:-4] for f in os.listdir(RUNS) if f.startswith("d2_") and f.endswith(".txt")
                       and "# show only" not in open(os.path.join(RUNS, f)).read())
     scripts = [load(n) for n in argv]
+    if os.environ.get("DOS2SUBJECT"):
+        sub = os.environ["DOS2SUBJECT"]
+        print("ours: " + " ".join(f"{n} {hashlib.sha256(open(os.path.join(sub, n), 'rb').read()).hexdigest()[:8]}"
+                                  for n in sorted(os.listdir(sub)) if n.upper() in DC.DOS_FILES))
+    if mode == "calls" and any(sc["tools"] for sc in scripts):      # the ruling covers COMMAND2.COM's calls, not the tools'
+        print("left out, they start a separate tool: " + " ".join(sc["name"] for sc in scripts if sc["tools"]))
+        scripts = [sc for sc in scripts if not sc["tools"]]
     jobs = [(sc, k) for sc in scripts for k in sc["on"] or L.REFERENCES if not on or k in on]
     bad = 0
     with ThreadPoolExecutor(WORKERS) as ex:
@@ -311,6 +340,10 @@ def main():
                     said_ = ans["stream"][i].replace("{0D}", "").replace("{0A}", "\n")
                     for row in said_.split("\n") if said_ else ["(screen) " + r for r in st["screen"][-6:]]:
                         print(f"   |{row}")
+                if "ids" in ans:
+                    print(f"-- the volume id of the disk copied to: {ans['ids']}")
+                for part in ("facts", "blankfacts"):
+                    print("\n".join(f"-- {part} {k}: {v}" for k, v in ans.get(part, {}).items() if k != "bpb"))
                 for part in ("disk", "diskb", "blank"):
                     if part in ans:
                         d = ans[part]

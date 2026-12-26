@@ -63,4 +63,5 @@ Repeat everything with [dos2cmd.sh](../probes/dos/runs/dos2cmd.sh).
   manual, not compared.
 - How deep the stack goes has not been measured.
 - Help files for `HELP name`.
+- A program on a disk without a volume id starts; the original refuses it ([command2/README.md](command2/README.md)). To be ruled.
 - Programs: only the six separate tools and our own test programs have run on it (phase 6 of the plan).

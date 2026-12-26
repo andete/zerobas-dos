@@ -1,0 +1,10 @@
+# CHKDSK: N without /F, Ctrl-C at the question
+O:CHKDSK.COM
+Z:lost 5
+T:MODE 80
+Q:CHKDSK
+K:N
+Q:CHKDSK/F
+K:\x03
+T:CHKDSK/F <NUL
+T:DIR

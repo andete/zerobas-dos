@@ -1,0 +1,13 @@
+# UNDEL: a deleted file's first cluster was used again, by a file that is deleted too
+O:UNDEL.COM
+Z:file ONE.TXT="one"
+Z:big BIG.BIN 3
+Z:dir SUB
+T:MODE 80
+T:DEL BIG.BIN
+T:COPY ONE.TXT SUB\N.TXT
+T:DEL SUB\N.TXT
+T:UNDEL
+T:UNDEL SUB
+T:DIR
+T:DIR SUB

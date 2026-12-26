@@ -1,0 +1,7 @@
+# a program on a disk with the volume id 000000ff
+# show only
+N:id 000000ff
+N:file OK.COM="\x0e\x02\x1e\x4f\xcd\x05\x00\xc9"
+T:MODE 80
+D:blank
+T:OK

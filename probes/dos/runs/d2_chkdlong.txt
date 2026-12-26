@@ -1,0 +1,13 @@
+# CHKDSK: a directory of more clusters, whose second one is cut off; one whose chain has a bad cluster in it
+O:CHKDSK.COM
+Z:dir SUB
+Z:fat SUB free+0
+Z:fat free+0 end
+Z:dir CUT
+Z:fat CUT 900
+Z:file CUT\X.TXT="x"
+T:MODE 80
+T:CHKDSK
+T:CHKDSK /F
+T:CHKDSK
+T:DIR

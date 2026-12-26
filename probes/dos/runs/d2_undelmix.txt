@@ -1,0 +1,29 @@
+# UNDEL: deleted before and after a new file took clusters; names in use twice; a directory whose name is in use
+O:UNDEL.COM
+Z:file ONE.TXT="one"
+Z:file TWO.TXT="two"
+Z:file THREE.TXT="three"
+Z:big BIG.BIN 3
+Z:dir SUB
+Z:dir D
+Z:file D\X.TXT="x"
+T:MODE 80
+T:DEL ONE.TXT
+T:COPY TWO.TXT SUB\A.TXT
+T:DEL TWO.TXT
+T:UNDEL
+T:DIR
+T:DEL TWO.TXT
+T:DEL THREE.TXT
+T:REN BIG.BIN TWO.TXT
+T:REN SUB THREE.TXT
+T:UNDEL
+T:DIR
+T:DEL FILE*.UDL
+T:UNDEL FILE*.*
+T:DEL D\X.TXT
+T:RD D
+T:REN TWO.TXT D
+T:UNDEL
+T:UNDEL FILE0001.UDL\*.*
+T:DIR /H

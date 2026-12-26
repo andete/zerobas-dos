@@ -1,0 +1,16 @@
+# FIXDISK /S, run from the RAM disk, on a disk with no volume id; then a file is deleted and comes back
+O:FIXDISK.COM
+O:UNDEL.COM
+N:noid
+N:file ONE.TXT="one\r\n"
+T:MODE 80
+T:RAMDISK 32
+T:COPY FIXDISK.COM H:
+T:COPY UNDEL.COM H:
+T:H:
+D:blank
+Q:FIXDISK A: /S
+K: 
+T:DEL A:ONE.TXT
+T:UNDEL A:
+T:DIR A:

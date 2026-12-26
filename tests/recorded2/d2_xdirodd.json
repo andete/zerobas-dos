@@ -1,0 +1,1320 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XDIR.COM",
+      "sha256": "e6ef02b42757baef4f6c014b7325785e19a8ea12abca0cd240e4f877986fcd9a",
+      "size": 7062,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB\\DEEP",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\B.TXT",
+      "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+      "size": 1,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\BIG.BIN",
+      "sha256": "947219140bf2dc67f227314d961021025b6c657cdc7e07f29278d1003818eae6",
+      "size": 102400,
+      "time": 20480
+     },
+     {
+      "attr": 40,
+      "date": 23937,
+      "path": "MYDISK",
+      "time": 20507
+     }
+    ],
+    "free": 222,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D FFF FFF FFF FFF FFF 023 024 025 026 027 028 029 02A 02B 02C 02D 02E 02F 030 031 032 033 034 035 036 037 038 039 03A 03B 03C 03D 03E 03F 040 041 042 043 044 045 046 047 048 049 04A 04B 04C 04D 04E 04F 050 051 052 053 054 055 056 057 058 059 05A 05B 05C 05D 05E 05F 060 061 062 063 064 065 066 067 068 069 06A 06B 06C 06D 06E 06F 070 071 072 073 074 075 076 077 078 079 07A 07B 07C 07D 07E 07F 080 081 082 083 084 085 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 XDIRCOM:23 ONETXT:30 SUB:31 MYDISK:0",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR ONE.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "5 bytes in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:XDIR ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR ONE.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "5 bytes in 1 file    222K free",
+      "A>XDIR SUB\\DEEP\\B.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:XDIR SUB\\DEEP\\B.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "X-Directory of A:\\",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "5 bytes in 1 file    222K free",
+      "A>XDIR SUB\\DEEP\\B.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>XDIR SUB\\",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB",
+      "BIG.BIN           102400",
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>."
+     ],
+     "step": "T:XDIR SUB\\",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "5 bytes in 1 file    222K free",
+      "A>XDIR SUB\\DEEP\\B.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>XDIR SUB\\",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB",
+      "BIG.BIN           102400",
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:XDIR SUB+ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>XDIR SUB\\",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB",
+      "BIG.BIN           102400",
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>."
+     ],
+     "step": "T:XDIR NODIR\\*.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>."
+     ],
+     "step": "T:XDIR NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>."
+     ],
+     "step": "T:RAMDISK 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>."
+     ],
+     "step": "T:XDIR H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>."
+     ],
+     "step": "T:VOL A:MYDISK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>XDIR SUB\\DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:XDIR SUB\\DEEP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>XDIR SUB\\DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>CD SUB",
+      "A>."
+     ],
+     "step": "T:CD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>XDIR SUB\\DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>CD SUB",
+      "A>\\XDIR DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:\\XDIR DEEP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CD SUB",
+      "A>\\XDIR DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>\\XDIR ..",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\",
+      "MSXDOS2.SYS         4870",
+      "COMMAND2.COM       15708",
+      "XDIR.COM            7062",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   BIG.BIN           102400",
+      "   \\SUB\\DEEP",
+      "      B.TXT                  1",
+      "126K in 6 files   222K free",
+      "A>."
+     ],
+     "step": "T:\\XDIR ..",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CD SUB",
+      "A>\\XDIR DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>\\XDIR ..",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\",
+      "MSXDOS2.SYS         4870",
+      "COMMAND2.COM       15708",
+      "XDIR.COM            7062",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   BIG.BIN           102400",
+      "   \\SUB\\DEEP",
+      "      B.TXT                  1",
+      "126K in 6 files   222K free",
+      "A>."
+     ],
+     "step": "T:\\XDIR ..",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XDIR ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\{0D}{0A}{0D}{0A}ONE.TXT                5{0D}{0A}\\SUB{0D}{0A}   \\SUB\\DEEP{0D}{0A}5 bytes in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR SUB\\DEEP\\B.TXT{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\SUB\\DEEP{0D}{0A}{0D}{0A}B.TXT                  1{0D}{0A}1 byte in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR SUB\\{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\SUB{0D}{0A}{0D}{0A}BIG.BIN           102400{0D}{0A}\\SUB\\DEEP{0D}{0A}   B.TXT                  1{0D}{0A}100K in 2 files   222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR SUB+ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR NODIR\\*.*{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}{0D}{0A}{0D}{0A}*** Directory not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR NUL{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\{0D}{0A}{0D}{0A}\\SUB{0D}{0A}   \\SUB\\DEEP{0D}{0A}0 bytes in 0 files   222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "RAMDISK 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XDIR H:{1B}K{1B}x4{0D}{0D}{0A}Volume in drive H: has no name{0D}{0A}X-Directory of H:\\{0D}{0A}{0D}{0A}0 bytes in 0 files   29K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "VOL A:MYDISK{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XDIR SUB\\DEEP{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: is MYDISK     {0D}{0A}X-Directory of A:\\SUB\\DEEP{0D}{0A}{0D}{0A}B.TXT                  1{0D}{0A}1 byte in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "\\XDIR DEEP{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: is MYDISK     {0D}{0A}X-Directory of A:\\SUB\\DEEP{0D}{0A}{0D}{0A}B.TXT                  1{0D}{0A}1 byte in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "\\XDIR ..{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: is MYDISK     {0D}{0A}X-Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2.SYS         4870{0D}{0A}COMMAND2.COM       15708{0D}{0A}XDIR.COM            7062{0D}{0A}ONE.TXT                5{0D}{0A}\\SUB{0D}{0A}   BIG.BIN           102400{0D}{0A}   \\SUB\\DEEP{0D}{0A}      B.TXT                  1{0D}{0A}126K in 6 files   222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XDIR.COM",
+      "sha256": "e6ef02b42757baef4f6c014b7325785e19a8ea12abca0cd240e4f877986fcd9a",
+      "size": 7062,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB\\DEEP",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\B.TXT",
+      "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+      "size": 1,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\BIG.BIN",
+      "sha256": "947219140bf2dc67f227314d961021025b6c657cdc7e07f29278d1003818eae6",
+      "size": 102400,
+      "time": 20480
+     },
+     {
+      "attr": 40,
+      "date": 23937,
+      "path": "MYDISK",
+      "time": 20500
+     }
+    ],
+    "free": 222,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D FFF FFF FFF FFF FFF 023 024 025 026 027 028 029 02A 02B 02C 02D 02E 02F 030 031 032 033 034 035 036 037 038 039 03A 03B 03C 03D 03E 03F 040 041 042 043 044 045 046 047 048 049 04A 04B 04C 04D 04E 04F 050 051 052 053 054 055 056 057 058 059 05A 05B 05C 05D 05E 05F 060 061 062 063 064 065 066 067 068 069 06A 06B 06C 06D 06E 06F 070 071 072 073 074 075 076 077 078 079 07A 07B 07C 07D 07E 07F 080 081 082 083 084 085 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 XDIRCOM:23 ONETXT:30 SUB:31 MYDISK:0",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR ONE.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "5 bytes in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:XDIR ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR ONE.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "5 bytes in 1 file    222K free",
+      "A>XDIR SUB\\DEEP\\B.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:XDIR SUB\\DEEP\\B.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "X-Directory of A:\\",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "5 bytes in 1 file    222K free",
+      "A>XDIR SUB\\DEEP\\B.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>XDIR SUB\\",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB",
+      "BIG.BIN           102400",
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>."
+     ],
+     "step": "T:XDIR SUB\\",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "5 bytes in 1 file    222K free",
+      "A>XDIR SUB\\DEEP\\B.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>XDIR SUB\\",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB",
+      "BIG.BIN           102400",
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:XDIR SUB+ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>XDIR SUB\\",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB",
+      "BIG.BIN           102400",
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>."
+     ],
+     "step": "T:XDIR NODIR\\*.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>."
+     ],
+     "step": "T:XDIR NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>."
+     ],
+     "step": "T:RAMDISK 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>."
+     ],
+     "step": "T:XDIR H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>."
+     ],
+     "step": "T:VOL A:MYDISK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>XDIR SUB\\DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:XDIR SUB\\DEEP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>XDIR SUB\\DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>CD SUB",
+      "A>."
+     ],
+     "step": "T:CD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>XDIR SUB\\DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>CD SUB",
+      "A>\\XDIR DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:\\XDIR DEEP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CD SUB",
+      "A>\\XDIR DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>\\XDIR ..",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\",
+      "MSXDOS2.SYS         4870",
+      "COMMAND2.COM       15708",
+      "XDIR.COM            7062",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   BIG.BIN           102400",
+      "   \\SUB\\DEEP",
+      "      B.TXT                  1",
+      "126K in 6 files   222K free",
+      "A>."
+     ],
+     "step": "T:\\XDIR ..",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CD SUB",
+      "A>\\XDIR DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>\\XDIR ..",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\",
+      "MSXDOS2.SYS         4870",
+      "COMMAND2.COM       15708",
+      "XDIR.COM            7062",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   BIG.BIN           102400",
+      "   \\SUB\\DEEP",
+      "      B.TXT                  1",
+      "126K in 6 files   222K free",
+      "A>."
+     ],
+     "step": "T:\\XDIR ..",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XDIR ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\{0D}{0A}{0D}{0A}ONE.TXT                5{0D}{0A}\\SUB{0D}{0A}   \\SUB\\DEEP{0D}{0A}5 bytes in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR SUB\\DEEP\\B.TXT{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\SUB\\DEEP{0D}{0A}{0D}{0A}B.TXT                  1{0D}{0A}1 byte in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR SUB\\{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\SUB{0D}{0A}{0D}{0A}BIG.BIN           102400{0D}{0A}\\SUB\\DEEP{0D}{0A}   B.TXT                  1{0D}{0A}100K in 2 files   222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR SUB+ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR NODIR\\*.*{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}{0D}{0A}{0D}{0A}*** Directory not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR NUL{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\{0D}{0A}{0D}{0A}\\SUB{0D}{0A}   \\SUB\\DEEP{0D}{0A}0 bytes in 0 files   222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "RAMDISK 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XDIR H:{1B}K{1B}x4{0D}{0D}{0A}Volume in drive H: has no name{0D}{0A}X-Directory of H:\\{0D}{0A}{0D}{0A}0 bytes in 0 files   29K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "VOL A:MYDISK{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XDIR SUB\\DEEP{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: is MYDISK     {0D}{0A}X-Directory of A:\\SUB\\DEEP{0D}{0A}{0D}{0A}B.TXT                  1{0D}{0A}1 byte in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "\\XDIR DEEP{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: is MYDISK     {0D}{0A}X-Directory of A:\\SUB\\DEEP{0D}{0A}{0D}{0A}B.TXT                  1{0D}{0A}1 byte in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "\\XDIR ..{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: is MYDISK     {0D}{0A}X-Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2.SYS         4870{0D}{0A}COMMAND2.COM       15708{0D}{0A}XDIR.COM            7062{0D}{0A}ONE.TXT                5{0D}{0A}\\SUB{0D}{0A}   BIG.BIN           102400{0D}{0A}   \\SUB\\DEEP{0D}{0A}      B.TXT                  1{0D}{0A}126K in 6 files   222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XDIR.COM",
+      "sha256": "e6ef02b42757baef4f6c014b7325785e19a8ea12abca0cd240e4f877986fcd9a",
+      "size": 7062,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB\\DEEP",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\B.TXT",
+      "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+      "size": 1,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\BIG.BIN",
+      "sha256": "947219140bf2dc67f227314d961021025b6c657cdc7e07f29278d1003818eae6",
+      "size": 102400,
+      "time": 20480
+     },
+     {
+      "attr": 40,
+      "date": 23937,
+      "path": "MYDISK",
+      "time": 20499
+     }
+    ],
+    "free": 222,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D FFF FFF FFF FFF FFF 023 024 025 026 027 028 029 02A 02B 02C 02D 02E 02F 030 031 032 033 034 035 036 037 038 039 03A 03B 03C 03D 03E 03F 040 041 042 043 044 045 046 047 048 049 04A 04B 04C 04D 04E 04F 050 051 052 053 054 055 056 057 058 059 05A 05B 05C 05D 05E 05F 060 061 062 063 064 065 066 067 068 069 06A 06B 06C 06D 06E 06F 070 071 072 073 074 075 076 077 078 079 07A 07B 07C 07D 07E 07F 080 081 082 083 084 085 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 XDIRCOM:23 ONETXT:30 SUB:31 MYDISK:0",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR ONE.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "5 bytes in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:XDIR ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR ONE.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "5 bytes in 1 file    222K free",
+      "A>XDIR SUB\\DEEP\\B.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:XDIR SUB\\DEEP\\B.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "X-Directory of A:\\",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "5 bytes in 1 file    222K free",
+      "A>XDIR SUB\\DEEP\\B.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>XDIR SUB\\",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB",
+      "BIG.BIN           102400",
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>."
+     ],
+     "step": "T:XDIR SUB\\",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "5 bytes in 1 file    222K free",
+      "A>XDIR SUB\\DEEP\\B.TXT",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>XDIR SUB\\",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB",
+      "BIG.BIN           102400",
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:XDIR SUB+ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>XDIR SUB\\",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\SUB",
+      "BIG.BIN           102400",
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>."
+     ],
+     "step": "T:XDIR NODIR\\*.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\SUB\\DEEP",
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>."
+     ],
+     "step": "T:XDIR NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   B.TXT                  1",
+      "100K in 2 files   222K free",
+      "A>XDIR SUB+ONE.TXT",
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>."
+     ],
+     "step": "T:RAMDISK 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid parameter",
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>."
+     ],
+     "step": "T:XDIR H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR NODIR\\*.*",
+      "Volume in drive A: has no name",
+      "*** Directory not found",
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>."
+     ],
+     "step": "T:VOL A:MYDISK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XDIR NUL",
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>XDIR SUB\\DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:XDIR SUB\\DEEP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Volume in drive A: has no name",
+      "X-Directory of A:\\",
+      "\\SUB",
+      "   \\SUB\\DEEP",
+      "0 bytes in 0 files   222K free",
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>XDIR SUB\\DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>CD SUB",
+      "A>."
+     ],
+     "step": "T:CD SUB",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XDIR H:",
+      "Volume in drive H: has no name",
+      "X-Directory of H:\\",
+      "0 bytes in 0 files   29K free",
+      "A>VOL A:MYDISK",
+      "A>XDIR SUB\\DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>CD SUB",
+      "A>\\XDIR DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>."
+     ],
+     "step": "T:\\XDIR DEEP",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CD SUB",
+      "A>\\XDIR DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>\\XDIR ..",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\",
+      "MSXDOS2.SYS         4870",
+      "COMMAND2.COM       15708",
+      "XDIR.COM            7062",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   BIG.BIN           102400",
+      "   \\SUB\\DEEP",
+      "      B.TXT                  1",
+      "126K in 6 files   222K free",
+      "A>."
+     ],
+     "step": "T:\\XDIR ..",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CD SUB",
+      "A>\\XDIR DEEP",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\SUB\\DEEP",
+      "B.TXT                  1",
+      "1 byte in 1 file    222K free",
+      "A>\\XDIR ..",
+      "Volume in drive A: is MYDISK",
+      "X-Directory of A:\\",
+      "MSXDOS2.SYS         4870",
+      "COMMAND2.COM       15708",
+      "XDIR.COM            7062",
+      "ONE.TXT                5",
+      "\\SUB",
+      "   BIG.BIN           102400",
+      "   \\SUB\\DEEP",
+      "      B.TXT                  1",
+      "126K in 6 files   222K free",
+      "A>."
+     ],
+     "step": "T:\\XDIR ..",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XDIR ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\{0D}{0A}{0D}{0A}ONE.TXT                5{0D}{0A}\\SUB{0D}{0A}   \\SUB\\DEEP{0D}{0A}5 bytes in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR SUB\\DEEP\\B.TXT{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\SUB\\DEEP{0D}{0A}{0D}{0A}B.TXT                  1{0D}{0A}1 byte in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR SUB\\{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\SUB{0D}{0A}{0D}{0A}BIG.BIN           102400{0D}{0A}\\SUB\\DEEP{0D}{0A}   B.TXT                  1{0D}{0A}100K in 2 files   222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR SUB+ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR NODIR\\*.*{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}{0D}{0A}{0D}{0A}*** Directory not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XDIR NUL{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: has no name{0D}{0A}X-Directory of A:\\{0D}{0A}{0D}{0A}\\SUB{0D}{0A}   \\SUB\\DEEP{0D}{0A}0 bytes in 0 files   222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "RAMDISK 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XDIR H:{1B}K{1B}x4{0D}{0D}{0A}Volume in drive H: has no name{0D}{0A}X-Directory of H:\\{0D}{0A}{0D}{0A}0 bytes in 0 files   29K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "VOL A:MYDISK{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XDIR SUB\\DEEP{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: is MYDISK     {0D}{0A}X-Directory of A:\\SUB\\DEEP{0D}{0A}{0D}{0A}B.TXT                  1{0D}{0A}1 byte in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CD SUB{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "\\XDIR DEEP{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: is MYDISK     {0D}{0A}X-Directory of A:\\SUB\\DEEP{0D}{0A}{0D}{0A}B.TXT                  1{0D}{0A}1 byte in 1 file    222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    "\\XDIR ..{1B}K{1B}x4{0D}{0D}{0A}Volume in drive A: is MYDISK     {0D}{0A}X-Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2.SYS         4870{0D}{0A}COMMAND2.COM       15708{0D}{0A}XDIR.COM            7062{0D}{0A}ONE.TXT                5{0D}{0A}\\SUB{0D}{0A}   BIG.BIN           102400{0D}{0A}   \\SUB\\DEEP{0D}{0A}      B.TXT                  1{0D}{0A}126K in 6 files   222K free{0D}{0A}{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:XDIR.COM",
+  "F:ONE.TXT=\"one\\r\\n\"",
+  "Z:dir SUB",
+  "Z:dir SUB\\DEEP",
+  "Z:file SUB\\DEEP\\B.TXT=\"b\"",
+  "Z:big SUB\\BIG.BIN 100",
+  "T:MODE 80",
+  "T:XDIR ONE.TXT",
+  "T:XDIR SUB\\DEEP\\B.TXT",
+  "T:XDIR SUB\\",
+  "T:XDIR SUB+ONE.TXT",
+  "T:XDIR NODIR\\*.*",
+  "T:XDIR NUL",
+  "T:RAMDISK 32",
+  "T:XDIR H:",
+  "T:VOL A:MYDISK",
+  "T:XDIR SUB\\DEEP",
+  "T:CD SUB",
+  "T:\\XDIR DEEP",
+  "T:\\XDIR .."
+ ]
+}

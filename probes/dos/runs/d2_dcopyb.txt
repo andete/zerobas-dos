@@ -1,0 +1,19 @@
+# DISKCOPY with two drives: twice, the answers Y and N
+O:DISKCOPY.COM
+F:ONE.TXT="one\r\n"
+M:D20
+N:wipe
+N:id 01020304
+T:MODE 80
+B:blank
+Q:DISKCOPY A: B:
+K: 
+W:40
+U:(Y/N)?
+K:Y
+K: 
+W:40
+U:(Y/N)?
+K:N
+P:
+T:DIR B:

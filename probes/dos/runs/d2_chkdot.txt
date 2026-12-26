@@ -1,0 +1,23 @@
+# CHKDSK: directories: one without its dots, one with the wrong parent, one that is a file's data, one with a wrong start in its dot
+O:CHKDSK.COM
+Z:dir ONE
+Z:data ONE 0 58
+Z:dir TWO
+Z:data TWO 58 0900
+Z:dir THREE
+Z:data THREE 26 0900
+Z:dir SUB
+Z:dir SUB\DEEP
+Z:file SUB\DEEP\X.TXT="x"
+Z:big BIG.BIN 1
+Z:dir FOUR
+Z:start FOUR BIG.BIN
+T:MODE 80
+Q:CHKDSK
+K:Y
+P:
+Q:CHKDSK /F
+K:Y
+P:
+T:CHKDSK
+T:DIR

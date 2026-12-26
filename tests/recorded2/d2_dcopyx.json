@@ -1,0 +1,332 @@
+{
+ "format": 2,
+ "machines": {
+  "D20": {
+   "blank": {
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "DISKCOPY.COM",
+      "sha256": "a9cbb31577543ea2974fbd1ed80a81c3382fa8aea3fb384649326914bad3c736",
+      "size": 7259,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 324,
+    "lost": 0
+   },
+   "blankfacts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 DISKCOPYCOM:23 ONETXT:31",
+    "vol_id": true
+   },
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "DISKCOPY.COM",
+      "sha256": "a9cbb31577543ea2974fbd1ed80a81c3382fa8aea3fb384649326914bad3c736",
+      "size": 7259,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     }
+    ],
+    "free": 324,
+    "lost": 0
+   },
+   "diskb": {
+    "entries": [],
+    "free": 713,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 DISKCOPYCOM:23 ONETXT:31",
+    "vol_id": true
+   },
+   "ids": "its own",
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "B:blank",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DISKCOPY A: B: /X"
+     ],
+     "step": "Q:DISKCOPY A: B: /X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DISKCOPY A: B: /X"
+     ],
+     "step": "W:40",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DISKCOPY A: B: /X",
+      "Diskcopy finished ok",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DISKCOPY A: B: /X",
+      "Diskcopy finished ok",
+      "A>DIR B:",
+      " Volume in drive B: has no name",
+      " Directory of B:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "DISKCOPY COM      7259",
+      "ONE      TXT         5",
+      " 27K in 4 files 324K free",
+      "A>."
+     ],
+     "step": "T:DIR B:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DISKCOPY A: B: /X",
+      "Diskcopy finished ok",
+      "A>DIR B:",
+      " Volume in drive B: has no name",
+      " Directory of B:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "DISKCOPY COM      7259",
+      "ONE      TXT         5",
+      " 27K in 4 files 324K free",
+      "A>DISKCOPY B: /X"
+     ],
+     "step": "Q:DISKCOPY B: /X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DISKCOPY A: B: /X",
+      "Diskcopy finished ok",
+      "A>DIR B:",
+      " Volume in drive B: has no name",
+      " Directory of B:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "DISKCOPY COM      7259",
+      "ONE      TXT         5",
+      " 27K in 4 files 324K free",
+      "A>DISKCOPY B: /X"
+     ],
+     "step": "W:40",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DISKCOPY A: B: /X",
+      "Diskcopy finished ok",
+      "A>DIR B:",
+      " Volume in drive B: has no name",
+      " Directory of B:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "DISKCOPY COM      7259",
+      "ONE      TXT         5",
+      " 27K in 4 files 324K free",
+      "A>DISKCOPY B: /X",
+      "Diskcopy finished ok",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR B:",
+      " Volume in drive B: has no name",
+      " Directory of B:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "DISKCOPY COM      7259",
+      "ONE      TXT         5",
+      " 27K in 4 files 324K free",
+      "A>DISKCOPY B: /X",
+      "Diskcopy finished ok",
+      "A>DIR A:",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "DISKCOPY COM      7259",
+      "ONE      TXT         5",
+      " 27K in 4 files 324K free",
+      "A>."
+     ],
+     "step": "T:DIR A:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR B:",
+      " Volume in drive B: has no name",
+      " Directory of B:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "DISKCOPY COM      7259",
+      "ONE      TXT         5",
+      " 27K in 4 files 324K free",
+      "A>DISKCOPY B: /X",
+      "Diskcopy finished ok",
+      "A>DIR A:",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "DISKCOPY COM      7259",
+      "ONE      TXT         5",
+      " 27K in 4 files 324K free",
+      "A>."
+     ],
+     "step": "T:DIR A:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "",
+    "DISKCOPY A: B: /X{1B}K{1B}x4{0D}{0D}{0A}",
+    "",
+    "{0D}{0A}Diskcopy finished ok{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR B:{1B}K{1B}x4{0D}{0D}{0A} Volume in drive B: has no name{0D}{0A} Directory of B:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}DISKCOPY COM      7259{0D}{0A}ONE      TXT         5{0D}{0A} 27K in 4 files 324K free{0D}{0A}A>{1B}x4",
+    "DISKCOPY B: /X{1B}K{1B}x4{0D}{0D}{0A}",
+    "",
+    "{0D}{0A}Diskcopy finished ok{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR A:{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}DISKCOPY COM      7259{0D}{0A}ONE      TXT         5{0D}{0A} 27K in 4 files 324K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:DISKCOPY.COM",
+  "F:ONE.TXT=\"one\\r\\n\"",
+  "M:D20",
+  "N:wipe",
+  "N:id 01020304",
+  "T:MODE 80",
+  "B:blank",
+  "Q:DISKCOPY A: B: /X",
+  "W:40",
+  "P:",
+  "T:DIR B:",
+  "Q:DISKCOPY B: /X",
+  "W:40",
+  "P:",
+  "T:DIR A:"
+ ]
+}

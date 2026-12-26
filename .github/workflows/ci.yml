@@ -25,11 +25,11 @@ jobs:
           pasmo --version || true
       - name: make check
         run: make check
-      - name: make dos dos2 (our MSXDOS.SYS, COMMAND.COM, MSXDOS2.SYS and COMMAND2.COM, with Ubuntu's pasmo 0.5.3)
+      - name: make dos dos2 (our two pairs of system files and the six MSX-DOS 2 tools, with Ubuntu's pasmo 0.5.3)
         id: dos
         run: |
-          make dos dos2 && ls -l build/MSXDOS.SYS build/COMMAND.COM build/MSXDOS2.SYS build/COMMAND2.COM
-          echo "sha=$(cat build/MSXDOS.SYS build/COMMAND.COM build/MSXDOS2.SYS build/COMMAND2.COM | sha256sum | cut -c1-64)" >> "$GITHUB_OUTPUT"
+          make dos dos2 && ls -l build/*.COM build/*.SYS
+          echo "sha=$(cat build/*.COM build/*.SYS | sha256sum | cut -c1-64)" >> "$GITHUB_OUTPUT"
 
   replay:
     runs-on: ubuntu-latest
@@ -44,10 +44,10 @@ jobs:
           curl -sSfL -o /tmp/pasmo.tgz https://pasmo.speccy.org/bin/pasmo-0.5.5.tar.gz && sha256sum /tmp/pasmo.tgz
           tar -C /tmp -xzf /tmp/pasmo.tgz && (cd /tmp/pasmo-0.5.5 && ./configure -q && make -s && sudo make -s install)
           pasmo 2>&1 | head -1
-      - name: Our four files, the same bytes under pasmo 0.5.5 as under Ubuntu's 0.5.3 (the static job)
+      - name: Our files, the same bytes under pasmo 0.5.5 as under Ubuntu's 0.5.3 (the static job)
         run: |
-          make -s dos dos2 && sha256sum build/MSXDOS.SYS build/COMMAND.COM build/MSXDOS2.SYS build/COMMAND2.COM
-          h=$(cat build/MSXDOS.SYS build/COMMAND.COM build/MSXDOS2.SYS build/COMMAND2.COM | sha256sum | cut -c1-64)
+          make -s dos dos2 && sha256sum build/*.COM build/*.SYS
+          h=$(cat build/*.COM build/*.SYS | sha256sum | cut -c1-64)
           [ "$h" = "${{ needs.static.outputs.dos }}" ] || { echo "pasmo 0.5.5 $h, 0.5.3 ${{ needs.static.outputs.dos }}"; exit 1; }
       - name: C-BIOS 0.35's disk machine (CBDOS_v0_35), built from its public repository
         run: |

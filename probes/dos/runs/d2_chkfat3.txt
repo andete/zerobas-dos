@@ -1,0 +1,7 @@
+# CHKDSK without /F where the second FAT differs: it writes nothing
+O:CHKDSK.COM
+Z:big A.BIN 3
+Z:fat2 A.BIN+1 end
+T:MODE 80
+T:CHKDSK
+T:DIR

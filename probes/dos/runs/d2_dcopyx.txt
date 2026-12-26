@@ -1,0 +1,16 @@
+# DISKCOPY /X with two drives
+O:DISKCOPY.COM
+F:ONE.TXT="one\r\n"
+M:D20
+N:wipe
+N:id 01020304
+T:MODE 80
+B:blank
+Q:DISKCOPY A: B: /X
+W:40
+P:
+T:DIR B:
+Q:DISKCOPY B: /X
+W:40
+P:
+T:DIR A:

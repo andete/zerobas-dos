@@ -1,0 +1,1059 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "A.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "7f4be8f319b7b7c8d64ac689741d868e8a00d2037ed70277943a10c59c9643a3",
+      "size": 1024,
+      "time": 20502
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0002.CHK",
+      "sha256": "5e19ecfeeb8109a7b9960fbfe745af1235838a106b4469024a41208bfab32e2e",
+      "size": 2048,
+      "time": 20502
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0003.CHK",
+      "sha256": "28d906ba7e6fca4382c99d607120504bc8386f0f408af7353da5cf273fea23d9",
+      "size": 2048,
+      "time": 20502
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0004.CHK",
+      "sha256": "b4aa56ff7b4a18a091943ea38a1a3d0c2a0f89dd501fbf495c1ce72aae7da955",
+      "size": 1024,
+      "time": 20502
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0005.CHK",
+      "sha256": "13557c6bd91f65d8326c92f7175013fe330a3fb348a38aa7ad0f18505c7cfb84",
+      "size": 2048,
+      "time": 20502
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0006.CHK",
+      "sha256": "5879cdf44425e5b6b0838680e94be86cd5412b14006ec205f5daf5b915cc9113",
+      "size": 1024,
+      "time": 20503
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0007.CHK",
+      "sha256": "220e5ff9602619096c18bf493361b1becb7fc48ba5177058b3ef24ffff9b7017",
+      "size": 3072,
+      "time": 20503
+     }
+    ],
+    "free": 310,
+    "lost": 1
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 FFF 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 037 000 000 000 000 FFF 000 000 000 000 032 000 000 000 000 000 000 000 000 000 FFF FFF 047 000 000 000 000 000 000 000 FFF 000 000 000 000 000 000 000 000 000 05B FFF 000 000 000 000 000 000 000 000 0C8 000 000 000 000 000 000 000 000 000 FF7 000 000 000 000 000 000 000 000 000 FFF 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 ABIN:31 FILE0001CHK:120 FILE0002CHK:100 FILE0003CHK:90 FILE0004CHK:80 FILE0005CHK:72 FILE0006CHK:70 FILE0007CHK:60",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "\\FILE0002.CHK would be recovered, size 2K",
+      "\\FILE0003.CHK would be recovered, size 2K",
+      "\\FILE0004.CHK would be recovered, size 1K",
+      "\\FILE0005.CHK would be recovered, size 2K",
+      "\\FILE0006.CHK would be recovered, size 1K",
+      "\\FILE0007.CHK would be recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K would be in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "\\FILE0002.CHK would be recovered, size 2K",
+      "\\FILE0003.CHK would be recovered, size 2K",
+      "\\FILE0004.CHK would be recovered, size 1K",
+      "\\FILE0005.CHK would be recovered, size 2K",
+      "\\FILE0006.CHK would be recovered, size 1K",
+      "\\FILE0007.CHK would be recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K would be in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "\\FILE0002.CHK would be recovered, size 2K",
+      "\\FILE0003.CHK would be recovered, size 2K",
+      "\\FILE0004.CHK would be recovered, size 1K",
+      "\\FILE0005.CHK would be recovered, size 2K",
+      "\\FILE0006.CHK would be recovered, size 1K",
+      "\\FILE0007.CHK would be recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K would be in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>CHKDSK /F",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     310K available disk space",
+      "A>CHKDSK /F",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "\\FILE0002.CHK recovered, size 2K",
+      "\\FILE0003.CHK recovered, size 2K",
+      "\\FILE0004.CHK recovered, size 1K",
+      "\\FILE0005.CHK recovered, size 2K",
+      "\\FILE0006.CHK recovered, size 1K",
+      "\\FILE0007.CHK recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     310K available disk space",
+      "A>CHKDSK /F",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "\\FILE0002.CHK recovered, size 2K",
+      "\\FILE0003.CHK recovered, size 2K",
+      "\\FILE0004.CHK recovered, size 1K",
+      "\\FILE0005.CHK recovered, size 2K",
+      "\\FILE0006.CHK recovered, size 1K",
+      "\\FILE0007.CHK recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\FILE0001.CHK recovered, size 1K",
+      "\\FILE0002.CHK recovered, size 2K",
+      "\\FILE0003.CHK recovered, size 2K",
+      "\\FILE0004.CHK recovered, size 1K",
+      "\\FILE0005.CHK recovered, size 2K",
+      "\\FILE0006.CHK recovered, size 1K",
+      "\\FILE0007.CHK recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      43K in 11 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      43K in 11 user files",
+      "     310K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "A        BIN      2048 12-01-26 10:00a",
+      "FILE0001 CHK      1024 12-01-26 10:00a",
+      "FILE0002 CHK      2048 12-01-26 10:00a",
+      "FILE0003 CHK      2048 12-01-26 10:00a",
+      "FILE0004 CHK      1024 12-01-26 10:00a",
+      "FILE0005 CHK      2048 12-01-26 10:00a",
+      "FILE0006 CHK      1024 12-01-26 10:00a",
+      "FILE0007 CHK      3072 12-01-26 10:00a",
+      " 41K in 11 files        310K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      43K in 11 user files",
+      "     310K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "A        BIN      2048 12-01-26 10:00a",
+      "FILE0001 CHK      1024 12-01-26 10:00a",
+      "FILE0002 CHK      2048 12-01-26 10:00a",
+      "FILE0003 CHK      2048 12-01-26 10:00a",
+      "FILE0004 CHK      1024 12-01-26 10:00a",
+      "FILE0005 CHK      2048 12-01-26 10:00a",
+      "FILE0006 CHK      1024 12-01-26 10:00a",
+      "FILE0007 CHK      3072 12-01-26 10:00a",
+      " 41K in 11 files        310K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}12 lost clusters found in 7 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 1K{0D}{0A}\\FILE0002.CHK would be recovered, size 2K{0D}{0A}\\FILE0003.CHK would be recovered, size 2K{0D}{0A}\\FILE0004.CHK would be recovered, size 1K{0D}{0A}\\FILE0005.CHK would be recovered, size 2K{0D}{0A}\\FILE0006.CHK would be recovered, size 1K{0D}{0A}\\FILE0007.CHK would be recovered, size 3K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in bad clusters{0D}{0A}      12K would be in 7 recovered files{0D}{0A}      31K in 4 user files{0D}{0A}     310K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}12 lost clusters found in 7 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 1K{0D}{0A}\\FILE0002.CHK recovered, size 2K{0D}{0A}\\FILE0003.CHK recovered, size 2K{0D}{0A}\\FILE0004.CHK recovered, size 1K{0D}{0A}\\FILE0005.CHK recovered, size 2K{0D}{0A}\\FILE0006.CHK recovered, size 1K{0D}{0A}\\FILE0007.CHK recovered, size 3K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in bad clusters{0D}{0A}      12K in 7 recovered files{0D}{0A}      31K in 4 user files{0D}{0A}     310K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in bad clusters{0D}{0A}      43K in 11 user files{0D}{0A}     310K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}A        BIN      2048 12-01-26 10:00a{0D}{0A}FILE0001 CHK      1024 12-01-26 10:00a{0D}{0A}FILE0002 CHK      2048 12-01-26 10:00a{0D}{0A}FILE0003 CHK      2048 12-01-26 10:00a{0D}{0A}FILE0004 CHK      1024 12-01-26 10:00a{0D}{0A}FILE0005 CHK      2048 12-01-26 10:00a{0D}{0A}FILE0006 CHK      1024 12-01-26 10:00a{0D}{0A}FILE0007 CHK      3072 12-01-26 10:00a{0D}{0A} 41K in 11 files        310K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "A.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "7f4be8f319b7b7c8d64ac689741d868e8a00d2037ed70277943a10c59c9643a3",
+      "size": 1024,
+      "time": 20500
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0002.CHK",
+      "sha256": "5e19ecfeeb8109a7b9960fbfe745af1235838a106b4469024a41208bfab32e2e",
+      "size": 2048,
+      "time": 20500
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0003.CHK",
+      "sha256": "28d906ba7e6fca4382c99d607120504bc8386f0f408af7353da5cf273fea23d9",
+      "size": 2048,
+      "time": 20501
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0004.CHK",
+      "sha256": "b4aa56ff7b4a18a091943ea38a1a3d0c2a0f89dd501fbf495c1ce72aae7da955",
+      "size": 1024,
+      "time": 20501
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0005.CHK",
+      "sha256": "13557c6bd91f65d8326c92f7175013fe330a3fb348a38aa7ad0f18505c7cfb84",
+      "size": 2048,
+      "time": 20501
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0006.CHK",
+      "sha256": "5879cdf44425e5b6b0838680e94be86cd5412b14006ec205f5daf5b915cc9113",
+      "size": 1024,
+      "time": 20501
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0007.CHK",
+      "sha256": "220e5ff9602619096c18bf493361b1becb7fc48ba5177058b3ef24ffff9b7017",
+      "size": 3072,
+      "time": 20501
+     }
+    ],
+    "free": 310,
+    "lost": 1
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 FFF 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 037 000 000 000 000 FFF 000 000 000 000 032 000 000 000 000 000 000 000 000 000 FFF FFF 047 000 000 000 000 000 000 000 FFF 000 000 000 000 000 000 000 000 000 05B FFF 000 000 000 000 000 000 000 000 0C8 000 000 000 000 000 000 000 000 000 FF7 000 000 000 000 000 000 000 000 000 FFF 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 ABIN:31 FILE0001CHK:120 FILE0002CHK:100 FILE0003CHK:90 FILE0004CHK:80 FILE0005CHK:72 FILE0006CHK:70 FILE0007CHK:60",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "\\FILE0002.CHK would be recovered, size 2K",
+      "\\FILE0003.CHK would be recovered, size 2K",
+      "\\FILE0004.CHK would be recovered, size 1K",
+      "\\FILE0005.CHK would be recovered, size 2K",
+      "\\FILE0006.CHK would be recovered, size 1K",
+      "\\FILE0007.CHK would be recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K would be in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "\\FILE0002.CHK would be recovered, size 2K",
+      "\\FILE0003.CHK would be recovered, size 2K",
+      "\\FILE0004.CHK would be recovered, size 1K",
+      "\\FILE0005.CHK would be recovered, size 2K",
+      "\\FILE0006.CHK would be recovered, size 1K",
+      "\\FILE0007.CHK would be recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K would be in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "\\FILE0002.CHK would be recovered, size 2K",
+      "\\FILE0003.CHK would be recovered, size 2K",
+      "\\FILE0004.CHK would be recovered, size 1K",
+      "\\FILE0005.CHK would be recovered, size 2K",
+      "\\FILE0006.CHK would be recovered, size 1K",
+      "\\FILE0007.CHK would be recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K would be in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>CHKDSK /F",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     310K available disk space",
+      "A>CHKDSK /F",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "\\FILE0002.CHK recovered, size 2K",
+      "\\FILE0003.CHK recovered, size 2K",
+      "\\FILE0004.CHK recovered, size 1K",
+      "\\FILE0005.CHK recovered, size 2K",
+      "\\FILE0006.CHK recovered, size 1K",
+      "\\FILE0007.CHK recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     310K available disk space",
+      "A>CHKDSK /F",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "\\FILE0002.CHK recovered, size 2K",
+      "\\FILE0003.CHK recovered, size 2K",
+      "\\FILE0004.CHK recovered, size 1K",
+      "\\FILE0005.CHK recovered, size 2K",
+      "\\FILE0006.CHK recovered, size 1K",
+      "\\FILE0007.CHK recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\FILE0001.CHK recovered, size 1K",
+      "\\FILE0002.CHK recovered, size 2K",
+      "\\FILE0003.CHK recovered, size 2K",
+      "\\FILE0004.CHK recovered, size 1K",
+      "\\FILE0005.CHK recovered, size 2K",
+      "\\FILE0006.CHK recovered, size 1K",
+      "\\FILE0007.CHK recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      43K in 11 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      43K in 11 user files",
+      "     310K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "A        BIN      2048 26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      "FILE0002 CHK      2048 26-12-01 10:00a",
+      "FILE0003 CHK      2048 26-12-01 10:00a",
+      "FILE0004 CHK      1024 26-12-01 10:00a",
+      "FILE0005 CHK      2048 26-12-01 10:00a",
+      "FILE0006 CHK      1024 26-12-01 10:00a",
+      "FILE0007 CHK      3072 26-12-01 10:00a",
+      " 41K in 11 files        310K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      43K in 11 user files",
+      "     310K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "A        BIN      2048 26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      "FILE0002 CHK      2048 26-12-01 10:00a",
+      "FILE0003 CHK      2048 26-12-01 10:00a",
+      "FILE0004 CHK      1024 26-12-01 10:00a",
+      "FILE0005 CHK      2048 26-12-01 10:00a",
+      "FILE0006 CHK      1024 26-12-01 10:00a",
+      "FILE0007 CHK      3072 26-12-01 10:00a",
+      " 41K in 11 files        310K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}12 lost clusters found in 7 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 1K{0D}{0A}\\FILE0002.CHK would be recovered, size 2K{0D}{0A}\\FILE0003.CHK would be recovered, size 2K{0D}{0A}\\FILE0004.CHK would be recovered, size 1K{0D}{0A}\\FILE0005.CHK would be recovered, size 2K{0D}{0A}\\FILE0006.CHK would be recovered, size 1K{0D}{0A}\\FILE0007.CHK would be recovered, size 3K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in bad clusters{0D}{0A}      12K would be in 7 recovered files{0D}{0A}      31K in 4 user files{0D}{0A}     310K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}12 lost clusters found in 7 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 1K{0D}{0A}\\FILE0002.CHK recovered, size 2K{0D}{0A}\\FILE0003.CHK recovered, size 2K{0D}{0A}\\FILE0004.CHK recovered, size 1K{0D}{0A}\\FILE0005.CHK recovered, size 2K{0D}{0A}\\FILE0006.CHK recovered, size 1K{0D}{0A}\\FILE0007.CHK recovered, size 3K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in bad clusters{0D}{0A}      12K in 7 recovered files{0D}{0A}      31K in 4 user files{0D}{0A}     310K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in bad clusters{0D}{0A}      43K in 11 user files{0D}{0A}     310K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}A        BIN      2048 26-12-01 10:00a{0D}{0A}FILE0001 CHK      1024 26-12-01 10:00a{0D}{0A}FILE0002 CHK      2048 26-12-01 10:00a{0D}{0A}FILE0003 CHK      2048 26-12-01 10:00a{0D}{0A}FILE0004 CHK      1024 26-12-01 10:00a{0D}{0A}FILE0005 CHK      2048 26-12-01 10:00a{0D}{0A}FILE0006 CHK      1024 26-12-01 10:00a{0D}{0A}FILE0007 CHK      3072 26-12-01 10:00a{0D}{0A} 41K in 11 files        310K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "A.BIN",
+      "sha256": "20408ff12442cf3339b869d3c70c42ba0ace9ee79f523170e47958229aa310b1",
+      "size": 2048,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "7f4be8f319b7b7c8d64ac689741d868e8a00d2037ed70277943a10c59c9643a3",
+      "size": 1024,
+      "time": 20500
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0002.CHK",
+      "sha256": "5e19ecfeeb8109a7b9960fbfe745af1235838a106b4469024a41208bfab32e2e",
+      "size": 2048,
+      "time": 20500
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0003.CHK",
+      "sha256": "28d906ba7e6fca4382c99d607120504bc8386f0f408af7353da5cf273fea23d9",
+      "size": 2048,
+      "time": 20500
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0004.CHK",
+      "sha256": "b4aa56ff7b4a18a091943ea38a1a3d0c2a0f89dd501fbf495c1ce72aae7da955",
+      "size": 1024,
+      "time": 20500
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0005.CHK",
+      "sha256": "13557c6bd91f65d8326c92f7175013fe330a3fb348a38aa7ad0f18505c7cfb84",
+      "size": 2048,
+      "time": 20500
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0006.CHK",
+      "sha256": "5879cdf44425e5b6b0838680e94be86cd5412b14006ec205f5daf5b915cc9113",
+      "size": 1024,
+      "time": 20500
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0007.CHK",
+      "sha256": "220e5ff9602619096c18bf493361b1becb7fc48ba5177058b3ef24ffff9b7017",
+      "size": 3072,
+      "time": 20501
+     }
+    ],
+    "free": 310,
+    "lost": 1
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 FFF 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 037 000 000 000 000 FFF 000 000 000 000 032 000 000 000 000 000 000 000 000 000 FFF FFF 047 000 000 000 000 000 000 000 FFF 000 000 000 000 000 000 000 000 000 05B FFF 000 000 000 000 000 000 000 000 0C8 000 000 000 000 000 000 000 000 000 FF7 000 000 000 000 000 000 000 000 000 FFF 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 ABIN:31 FILE0001CHK:120 FILE0002CHK:100 FILE0003CHK:90 FILE0004CHK:80 FILE0005CHK:72 FILE0006CHK:70 FILE0007CHK:60",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "\\FILE0002.CHK would be recovered, size 2K",
+      "\\FILE0003.CHK would be recovered, size 2K",
+      "\\FILE0004.CHK would be recovered, size 1K",
+      "\\FILE0005.CHK would be recovered, size 2K",
+      "\\FILE0006.CHK would be recovered, size 1K",
+      "\\FILE0007.CHK would be recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K would be in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "\\FILE0002.CHK would be recovered, size 2K",
+      "\\FILE0003.CHK would be recovered, size 2K",
+      "\\FILE0004.CHK would be recovered, size 1K",
+      "\\FILE0005.CHK would be recovered, size 2K",
+      "\\FILE0006.CHK would be recovered, size 1K",
+      "\\FILE0007.CHK would be recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K would be in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Disk will not be corrected.",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "\\FILE0002.CHK would be recovered, size 2K",
+      "\\FILE0003.CHK would be recovered, size 2K",
+      "\\FILE0004.CHK would be recovered, size 1K",
+      "\\FILE0005.CHK would be recovered, size 2K",
+      "\\FILE0006.CHK would be recovered, size 1K",
+      "\\FILE0007.CHK would be recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K would be in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>CHKDSK /F",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     310K available disk space",
+      "A>CHKDSK /F",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "\\FILE0002.CHK recovered, size 2K",
+      "\\FILE0003.CHK recovered, size 2K",
+      "\\FILE0004.CHK recovered, size 1K",
+      "\\FILE0005.CHK recovered, size 2K",
+      "\\FILE0006.CHK recovered, size 1K",
+      "\\FILE0007.CHK recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     310K available disk space",
+      "A>CHKDSK /F",
+      "12 lost clusters found in 7 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "\\FILE0002.CHK recovered, size 2K",
+      "\\FILE0003.CHK recovered, size 2K",
+      "\\FILE0004.CHK recovered, size 1K",
+      "\\FILE0005.CHK recovered, size 2K",
+      "\\FILE0006.CHK recovered, size 1K",
+      "\\FILE0007.CHK recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\FILE0001.CHK recovered, size 1K",
+      "\\FILE0002.CHK recovered, size 2K",
+      "\\FILE0003.CHK recovered, size 2K",
+      "\\FILE0004.CHK recovered, size 1K",
+      "\\FILE0005.CHK recovered, size 2K",
+      "\\FILE0006.CHK recovered, size 1K",
+      "\\FILE0007.CHK recovered, size 3K",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      12K in 7 recovered files",
+      "      31K in 4 user files",
+      "     310K available disk space",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      43K in 11 user files",
+      "     310K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      43K in 11 user files",
+      "     310K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "A        BIN      2048 26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      "FILE0002 CHK      2048 26-12-01 10:00a",
+      "FILE0003 CHK      2048 26-12-01 10:00a",
+      "FILE0004 CHK      1024 26-12-01 10:00a",
+      "FILE0005 CHK      2048 26-12-01 10:00a",
+      "FILE0006 CHK      1024 26-12-01 10:00a",
+      "FILE0007 CHK      3072 26-12-01 10:00a",
+      " 41K in 11 files        310K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       1K in bad clusters",
+      "      43K in 11 user files",
+      "     310K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "A        BIN      2048 26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      "FILE0002 CHK      2048 26-12-01 10:00a",
+      "FILE0003 CHK      2048 26-12-01 10:00a",
+      "FILE0004 CHK      1024 26-12-01 10:00a",
+      "FILE0005 CHK      2048 26-12-01 10:00a",
+      "FILE0006 CHK      1024 26-12-01 10:00a",
+      "FILE0007 CHK      3072 26-12-01 10:00a",
+      " 41K in 11 files        310K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}12 lost clusters found in 7 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 1K{0D}{0A}\\FILE0002.CHK would be recovered, size 2K{0D}{0A}\\FILE0003.CHK would be recovered, size 2K{0D}{0A}\\FILE0004.CHK would be recovered, size 1K{0D}{0A}\\FILE0005.CHK would be recovered, size 2K{0D}{0A}\\FILE0006.CHK would be recovered, size 1K{0D}{0A}\\FILE0007.CHK would be recovered, size 3K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in bad clusters{0D}{0A}      12K would be in 7 recovered files{0D}{0A}      31K in 4 user files{0D}{0A}     310K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}12 lost clusters found in 7 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 1K{0D}{0A}\\FILE0002.CHK recovered, size 2K{0D}{0A}\\FILE0003.CHK recovered, size 2K{0D}{0A}\\FILE0004.CHK recovered, size 1K{0D}{0A}\\FILE0005.CHK recovered, size 2K{0D}{0A}\\FILE0006.CHK recovered, size 1K{0D}{0A}\\FILE0007.CHK recovered, size 3K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in bad clusters{0D}{0A}      12K in 7 recovered files{0D}{0A}      31K in 4 user files{0D}{0A}     310K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in bad clusters{0D}{0A}      43K in 11 user files{0D}{0A}     310K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}A        BIN      2048 26-12-01 10:00a{0D}{0A}FILE0001 CHK      1024 26-12-01 10:00a{0D}{0A}FILE0002 CHK      2048 26-12-01 10:00a{0D}{0A}FILE0003 CHK      2048 26-12-01 10:00a{0D}{0A}FILE0004 CHK      1024 26-12-01 10:00a{0D}{0A}FILE0005 CHK      2048 26-12-01 10:00a{0D}{0A}FILE0006 CHK      1024 26-12-01 10:00a{0D}{0A}FILE0007 CHK      3072 26-12-01 10:00a{0D}{0A} 41K in 11 files        310K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:CHKDSK.COM",
+  "Z:big A.BIN 2",
+  "Z:fat 60 50",
+  "Z:fat 50 55",
+  "Z:fat 55 end",
+  "Z:fat 70 71",
+  "Z:fat 71 end",
+  "Z:fat 72 71",
+  "Z:fat 80 A.BIN+1",
+  "Z:fat 90 91",
+  "Z:fat 91 90",
+  "Z:fat 100 200",
+  "Z:fat 110 bad",
+  "Z:fat 120 900",
+  "T:MODE 80",
+  "Q:CHKDSK",
+  "K:Y",
+  "P:",
+  "Q:CHKDSK /F",
+  "K:Y",
+  "P:",
+  "T:CHKDSK",
+  "T:DIR"
+ ]
+}

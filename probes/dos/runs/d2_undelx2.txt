@@ -1,0 +1,32 @@
+# UNDEL of all at once, where the second FAT gives one cluster to two: the start of another deleted file, a cluster of it, from a file in use; ends in 0
+O:UNDEL.COM
+Z:big K.BIN 3
+Z:big A.BIN 3
+Z:big B.BIN 3
+Z:big C.BIN 3
+Z:big D.BIN 3
+Z:big E.BIN 3
+Z:big F.BIN 3
+Z:big G.BIN 3
+Z:big I.BIN 3
+Z:big J.BIN 3
+Z:fat2 A.BIN+1 B.BIN+0
+Z:fat2 C.BIN+0 D.BIN+2
+Z:fat2 E.BIN+0 0
+Z:fat2 F.BIN+1 0
+Z:fat2 K.BIN+0 G.BIN+1
+Z:fat2 K.BIN+2 I.BIN+0
+Z:fat2 J.BIN+0 bad
+T:MODE 80
+T:DEL A.BIN
+T:DEL B.BIN
+T:DEL C.BIN
+T:DEL D.BIN
+T:DEL E.BIN
+T:DEL F.BIN
+T:DEL G.BIN
+T:DEL I.BIN
+T:DEL J.BIN
+T:UNDEL
+T:DIR
+T:UNDEL

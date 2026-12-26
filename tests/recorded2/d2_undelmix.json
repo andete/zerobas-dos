@@ -1,0 +1,1775 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.UDL",
+      "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+      "size": 3,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "THREE.TXT",
+      "sha256": "8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f",
+      "size": 5,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "D",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\THREE.TXT",
+      "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+      "size": 3,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "FILE0002.UDL",
+      "size": 0,
+      "time": 20480
+     }
+    ],
+    "free": 321,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "2cc4c3a1616f2c69",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [
+     "ONE     TXT 27 3"
+    ],
+    "dirty": 1,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF FFF FFF FFF 01F 020 FFF FFF FFF",
+    "fat2": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF FFF FFF FFF 01F 020 FFF FFF FFF FFF",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23 FILE0001UDL:28 THREETXT:29 D:30 SUB:33 FILE0002UDL:34",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>."
+     ],
+     "step": "T:DEL ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>."
+     ],
+     "step": "T:COPY TWO.TXT SUB\\A.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>."
+     ],
+     "step": "T:DEL TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>."
+     ],
+     "step": "T:UNDEL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "BIG      BIN      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "BIG      BIN      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>."
+     ],
+     "step": "T:DEL TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "BIG      BIN      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>."
+     ],
+     "step": "T:DEL THREE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "BIG      BIN      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>."
+     ],
+     "step": "T:REN BIG.BIN TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "BIG      BIN      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>."
+     ],
+     "step": "T:REN SUB THREE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "BIG      BIN      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>."
+     ],
+     "step": "T:UNDEL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "TWO      TXT      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "TWO      TXT      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>."
+     ],
+     "step": "T:DEL FILE*.UDL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "TWO      TXT      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>."
+     ],
+     "step": "T:UNDEL FILE*.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "TWO      TXT      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>."
+     ],
+     "step": "T:DEL D\\X.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "TWO      TXT      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>."
+     ],
+     "step": "T:RD D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "TWO      TXT      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>."
+     ],
+     "step": "T:REN TWO.TXT D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "TWO      TXT      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>."
+     ],
+     "step": "T:UNDEL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "TWO      TXT      3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "D               <dir>  12-01-26 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>UNDEL FILE0001.UDL\\*.*",
+      "*** Directory not found",
+      "A>."
+     ],
+     "step": "T:UNDEL FILE0001.UDL\\*.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>UNDEL FILE0001.UDL\\*.*",
+      "*** Directory not found",
+      "A>DIR /H",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "D                 3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "FILE0002 UDL    <dir>  12-01-26 10:00a",
+      " 26K in 8 files 321K free",
+      "A>."
+     ],
+     "step": "T:DIR /H",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>UNDEL FILE0001.UDL\\*.*",
+      "*** Directory not found",
+      "A>DIR /H",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 12-01-26 10:00a",
+      "THREE    TXT         5 12-01-26 10:00a",
+      "D                 3072 12-01-26 10:00a",
+      "SUB             <dir>  12-01-26 10:00a",
+      "FILE0002 UDL    <dir>  12-01-26 10:00a",
+      " 26K in 8 files 321K free",
+      "A>."
+     ],
+     "step": "T:DIR /H",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY TWO.TXT SUB\\A.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL{1B}K{1B}x4{0D}{0D}{0A}TWO.TXT     {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}TWO      TXT         3 12-01-26 10:00a{0D}{0A}THREE    TXT         5 12-01-26 10:00a{0D}{0A}BIG      BIN      3072 12-01-26 10:00a{0D}{0A}SUB             <dir>  12-01-26 10:00a{0D}{0A}D               <dir>  12-01-26 10:00a{0D}{0A} 26K in 8 files 320K free{0D}{0A}A>{1B}x4",
+    "DEL TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL THREE.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "REN BIG.BIN TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "REN SUB THREE.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL{1B}K{1B}x4{0D}{0D}{0A}TWO.TXT       renamed as FILE0001.UDL{0D}{0A}THREE.TXT   {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}FILE0001 UDL         3 12-01-26 10:00a{0D}{0A}THREE    TXT         5 12-01-26 10:00a{0D}{0A}TWO      TXT      3072 12-01-26 10:00a{0D}{0A}SUB             <dir>  12-01-26 10:00a{0D}{0A}D               <dir>  12-01-26 10:00a{0D}{0A} 26K in 8 files 320K free{0D}{0A}A>{1B}x4",
+    "DEL FILE*.UDL{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL FILE*.*{1B}K{1B}x4{0D}{0D}{0A}FILE0001.UDL{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DEL D\\X.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "RD D{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "REN TWO.TXT D{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL{1B}K{1B}x4{0D}{0D}{0A}D             renamed as FILE0002.UDL  (sub-directory){0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL FILE0001.UDL\\*.*{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Directory not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR /H{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}FILE0001 UDL         3 12-01-26 10:00a{0D}{0A}THREE    TXT         5 12-01-26 10:00a{0D}{0A}D                 3072 12-01-26 10:00a{0D}{0A}SUB             <dir>  12-01-26 10:00a{0D}{0A}FILE0002 UDL    <dir>  12-01-26 10:00a{0D}{0A} 26K in 8 files 321K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.UDL",
+      "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+      "size": 3,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "THREE.TXT",
+      "sha256": "8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f",
+      "size": 5,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "D",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\THREE.TXT",
+      "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+      "size": 3,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "FILE0002.UDL",
+      "size": 0,
+      "time": 20480
+     }
+    ],
+    "free": 321,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "2cc4c3a1616f2c69",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [
+     "ONE     TXT 27 3"
+    ],
+    "dirty": 1,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF FFF FFF FFF 01F 020 FFF FFF FFF",
+    "fat2": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF FFF FFF FFF 01F 020 FFF FFF FFF FFF",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23 FILE0001UDL:28 THREETXT:29 D:30 SUB:33 FILE0002UDL:34",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>."
+     ],
+     "step": "T:DEL ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>."
+     ],
+     "step": "T:COPY TWO.TXT SUB\\A.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>."
+     ],
+     "step": "T:DEL TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>."
+     ],
+     "step": "T:UNDEL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>."
+     ],
+     "step": "T:DEL TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>."
+     ],
+     "step": "T:DEL THREE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>."
+     ],
+     "step": "T:REN BIG.BIN TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>."
+     ],
+     "step": "T:REN SUB THREE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>."
+     ],
+     "step": "T:UNDEL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>."
+     ],
+     "step": "T:DEL FILE*.UDL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>."
+     ],
+     "step": "T:UNDEL FILE*.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>."
+     ],
+     "step": "T:DEL D\\X.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>."
+     ],
+     "step": "T:RD D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>."
+     ],
+     "step": "T:REN TWO.TXT D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>."
+     ],
+     "step": "T:UNDEL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>UNDEL FILE0001.UDL\\*.*",
+      "*** Directory not found",
+      "A>."
+     ],
+     "step": "T:UNDEL FILE0001.UDL\\*.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>UNDEL FILE0001.UDL\\*.*",
+      "*** Directory not found",
+      "A>DIR /H",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "D                 3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "FILE0002 UDL    <dir>  26-12-01 10:00a",
+      " 26K in 8 files 321K free",
+      "A>."
+     ],
+     "step": "T:DIR /H",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>UNDEL FILE0001.UDL\\*.*",
+      "*** Directory not found",
+      "A>DIR /H",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "D                 3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "FILE0002 UDL    <dir>  26-12-01 10:00a",
+      " 26K in 8 files 321K free",
+      "A>."
+     ],
+     "step": "T:DIR /H",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY TWO.TXT SUB\\A.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL{1B}K{1B}x4{0D}{0D}{0A}TWO.TXT     {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}TWO      TXT         3 26-12-01 10:00a{0D}{0A}THREE    TXT         5 26-12-01 10:00a{0D}{0A}BIG      BIN      3072 26-12-01 10:00a{0D}{0A}SUB             <dir>  26-12-01 10:00a{0D}{0A}D               <dir>  26-12-01 10:00a{0D}{0A} 26K in 8 files 320K free{0D}{0A}A>{1B}x4",
+    "DEL TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL THREE.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "REN BIG.BIN TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "REN SUB THREE.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL{1B}K{1B}x4{0D}{0D}{0A}TWO.TXT       renamed as FILE0001.UDL{0D}{0A}THREE.TXT   {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}FILE0001 UDL         3 26-12-01 10:00a{0D}{0A}THREE    TXT         5 26-12-01 10:00a{0D}{0A}TWO      TXT      3072 26-12-01 10:00a{0D}{0A}SUB             <dir>  26-12-01 10:00a{0D}{0A}D               <dir>  26-12-01 10:00a{0D}{0A} 26K in 8 files 320K free{0D}{0A}A>{1B}x4",
+    "DEL FILE*.UDL{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL FILE*.*{1B}K{1B}x4{0D}{0D}{0A}FILE0001.UDL{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DEL D\\X.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "RD D{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "REN TWO.TXT D{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL{1B}K{1B}x4{0D}{0D}{0A}D             renamed as FILE0002.UDL  (sub-directory){0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL FILE0001.UDL\\*.*{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Directory not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR /H{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}FILE0001 UDL         3 26-12-01 10:00a{0D}{0A}THREE    TXT         5 26-12-01 10:00a{0D}{0A}D                 3072 26-12-01 10:00a{0D}{0A}SUB             <dir>  26-12-01 10:00a{0D}{0A}FILE0002 UDL    <dir>  26-12-01 10:00a{0D}{0A} 26K in 8 files 321K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "UNDEL.COM",
+      "sha256": "d60760c68fc5d221bd934a80ffdff819837f2cd4c4e157353852fe9c5920ab96",
+      "size": 3953,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.UDL",
+      "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+      "size": 3,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "THREE.TXT",
+      "sha256": "8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f",
+      "size": 5,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "D",
+      "sha256": "923a19b0f05c101574a10b452ed7f06eec0409a0993ff0b2a5938c2afb6adb4e",
+      "size": 3072,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\THREE.TXT",
+      "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+      "size": 3,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "FILE0002.UDL",
+      "size": 0,
+      "time": 20480
+     }
+    ],
+    "free": 321,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "2cc4c3a1616f2c69",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [
+     "ONE     TXT 27 3"
+    ],
+    "dirty": 1,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF FFF FFF FFF 01F 020 FFF FFF FFF",
+    "fat2": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A FFF FFF FFF FFF 01F 020 FFF FFF FFF FFF",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 UNDELCOM:23 FILE0001UDL:28 THREETXT:29 D:30 SUB:33 FILE0002UDL:34",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>."
+     ],
+     "step": "T:DEL ONE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>."
+     ],
+     "step": "T:COPY TWO.TXT SUB\\A.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>."
+     ],
+     "step": "T:DEL TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>."
+     ],
+     "step": "T:UNDEL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>."
+     ],
+     "step": "T:DEL TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>."
+     ],
+     "step": "T:DEL THREE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL ONE.TXT",
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>."
+     ],
+     "step": "T:REN BIG.BIN TWO.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>COPY TWO.TXT SUB\\A.TXT",
+      "A>DEL TWO.TXT",
+      "A>UNDEL",
+      "TWO.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>."
+     ],
+     "step": "T:REN SUB THREE.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "TWO      TXT         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "BIG      BIN      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>."
+     ],
+     "step": "T:UNDEL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 26K in 8 files 320K free",
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DEL TWO.TXT",
+      "A>DEL THREE.TXT",
+      "A>REN BIG.BIN TWO.TXT",
+      "A>REN SUB THREE.TXT",
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>."
+     ],
+     "step": "T:DEL FILE*.UDL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>UNDEL",
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>."
+     ],
+     "step": "T:UNDEL FILE*.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "TWO.TXT       renamed as FILE0001.UDL",
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>."
+     ],
+     "step": "T:DEL D\\X.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "THREE.TXT",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>."
+     ],
+     "step": "T:RD D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>."
+     ],
+     "step": "T:REN TWO.TXT D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>."
+     ],
+     "step": "T:UNDEL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "TWO      TXT      3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:00a",
+      " 26K in 8 files 320K free",
+      "A>DEL FILE*.UDL",
+      "A>UNDEL FILE*.*",
+      "FILE0001.UDL",
+      "A>DEL D\\X.TXT",
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>UNDEL FILE0001.UDL\\*.*",
+      "*** Directory not found",
+      "A>."
+     ],
+     "step": "T:UNDEL FILE0001.UDL\\*.*",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>UNDEL FILE0001.UDL\\*.*",
+      "*** Directory not found",
+      "A>DIR /H",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "D                 3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "FILE0002 UDL    <dir>  26-12-01 10:00a",
+      " 26K in 8 files 321K free",
+      "A>."
+     ],
+     "step": "T:DIR /H",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RD D",
+      "A>REN TWO.TXT D",
+      "A>UNDEL",
+      "D             renamed as FILE0002.UDL  (sub-directory)",
+      "A>UNDEL FILE0001.UDL\\*.*",
+      "*** Directory not found",
+      "A>DIR /H",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "UNDEL    COM      3953",
+      "FILE0001 UDL         3 26-12-01 10:00a",
+      "THREE    TXT         5 26-12-01 10:00a",
+      "D                 3072 26-12-01 10:00a",
+      "SUB             <dir>  26-12-01 10:00a",
+      "FILE0002 UDL    <dir>  26-12-01 10:00a",
+      " 26K in 8 files 321K free",
+      "A>."
+     ],
+     "step": "T:DIR /H",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL ONE.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "COPY TWO.TXT SUB\\A.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL{1B}K{1B}x4{0D}{0D}{0A}TWO.TXT     {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}TWO      TXT         3 26-12-01 10:00a{0D}{0A}THREE    TXT         5 26-12-01 10:00a{0D}{0A}BIG      BIN      3072 26-12-01 10:00a{0D}{0A}SUB             <dir>  26-12-01 10:00a{0D}{0A}D               <dir>  26-12-01 10:00a{0D}{0A} 26K in 8 files 320K free{0D}{0A}A>{1B}x4",
+    "DEL TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "DEL THREE.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "REN BIG.BIN TWO.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "REN SUB THREE.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL{1B}K{1B}x4{0D}{0D}{0A}TWO.TXT       renamed as FILE0001.UDL{0D}{0A}THREE.TXT   {0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}FILE0001 UDL         3 26-12-01 10:00a{0D}{0A}THREE    TXT         5 26-12-01 10:00a{0D}{0A}TWO      TXT      3072 26-12-01 10:00a{0D}{0A}SUB             <dir>  26-12-01 10:00a{0D}{0A}D               <dir>  26-12-01 10:00a{0D}{0A} 26K in 8 files 320K free{0D}{0A}A>{1B}x4",
+    "DEL FILE*.UDL{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL FILE*.*{1B}K{1B}x4{0D}{0D}{0A}FILE0001.UDL{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DEL D\\X.TXT{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "RD D{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "REN TWO.TXT D{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "UNDEL{1B}K{1B}x4{0D}{0D}{0A}D             renamed as FILE0002.UDL  (sub-directory){0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "UNDEL FILE0001.UDL\\*.*{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Directory not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR /H{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}UNDEL    COM      3953{0D}{0A}FILE0001 UDL         3 26-12-01 10:00a{0D}{0A}THREE    TXT         5 26-12-01 10:00a{0D}{0A}D                 3072 26-12-01 10:00a{0D}{0A}SUB             <dir>  26-12-01 10:00a{0D}{0A}FILE0002 UDL    <dir>  26-12-01 10:00a{0D}{0A} 26K in 8 files 321K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:UNDEL.COM",
+  "Z:file ONE.TXT=\"one\"",
+  "Z:file TWO.TXT=\"two\"",
+  "Z:file THREE.TXT=\"three\"",
+  "Z:big BIG.BIN 3",
+  "Z:dir SUB",
+  "Z:dir D",
+  "Z:file D\\X.TXT=\"x\"",
+  "T:MODE 80",
+  "T:DEL ONE.TXT",
+  "T:COPY TWO.TXT SUB\\A.TXT",
+  "T:DEL TWO.TXT",
+  "T:UNDEL",
+  "T:DIR",
+  "T:DEL TWO.TXT",
+  "T:DEL THREE.TXT",
+  "T:REN BIG.BIN TWO.TXT",
+  "T:REN SUB THREE.TXT",
+  "T:UNDEL",
+  "T:DIR",
+  "T:DEL FILE*.UDL",
+  "T:UNDEL FILE*.*",
+  "T:DEL D\\X.TXT",
+  "T:RD D",
+  "T:REN TWO.TXT D",
+  "T:UNDEL",
+  "T:UNDEL FILE0001.UDL\\*.*",
+  "T:DIR /H"
+ ]
+}

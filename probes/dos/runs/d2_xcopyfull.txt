@@ -1,0 +1,12 @@
+# XCOPY: the target gets full; a big file, larger than one read
+O:XCOPY.COM
+Z:big BIG.BIN 70
+Z:big SMALL.BIN 3
+T:MODE 80
+T:RAMDISK 32
+T:XCOPY *.BIN H:
+T:DIR H:
+T:MD T
+T:XCOPY *.BIN T
+T:XCOPY T\*.BIN T2 /V
+T:DIR T

@@ -158,6 +158,8 @@ def _chain(img, p, first):
     c, out = first, []
     while 2 <= c < 0xFF0 and len(out) < 4096:
         out.append(c)
+        if c * 3 // 2 + 2 > len(fat):           # a cell the FAT does not have: a damaged disk
+            break
         v = struct.unpack_from("<H", fat, c * 3 // 2)[0]
         c = (v >> 4) if c & 1 else (v & 0xFFF)
     return out

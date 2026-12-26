@@ -1,0 +1,26 @@
+# UNDEL: hidden and read-only files, a directory's own name, more arguments
+O:UNDEL.COM
+Z:file HID.TXT="hidden"
+Z:dir SUB
+Z:file SUB\ONE.TXT="one"
+Z:file SUB\TWO.TXT="two"
+T:MODE 80
+T:ATTRIB +H HID.TXT
+T:DEL HID.TXT/H
+T:UNDEL
+T:DIR /H
+T:DEL SUB\*.TXT
+T:UNDEL SUB
+T:DIR SUB
+T:DEL SUB\*.TXT
+T:CD SUB
+T:\UNDEL O*.*
+T:DIR
+T:CD \
+T:UNDEL *.TXT *.BIN
+T:UNDEL NODIR\*.*
+T:UNDEL SUB\
+T:RAMDISK 32
+T:COPY HID.TXT H:/H
+T:DEL H:HID.TXT/H
+T:UNDEL H:

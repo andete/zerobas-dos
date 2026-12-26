@@ -1,0 +1,18 @@
+# DISKCOPY of a disk with a deleted file, onto one with other bytes in its boot sector
+O:DISKCOPY.COM
+O:UNDEL.COM
+M:D20
+F:ONE.TXT="one\r\n"
+N:wipe
+N:id 01020304
+N:boot 480 4F5552
+N:boot 3 5A45524F42415320
+T:MODE 80
+B:blank
+T:DEL ONE.TXT
+Q:DISKCOPY A: B:/X
+W:40
+P:
+T:UNDEL B:
+T:UNDEL A:
+T:DIR B:

@@ -1,0 +1,21 @@
+# CHKDSK: cluster numbers 0 and 1, a volume name, a deleted file, a file of no clusters with a size
+O:CHKDSK.COM
+Z:file V.TXT="x"
+Z:start V.TXT 1
+Z:big A.BIN 2
+Z:fat A.BIN+0 1
+Z:file E.TXT=""
+Z:size E.TXT 700
+Z:big F.BIN 2
+Z:size F.BIN 0
+Z:big G.BIN 2
+Z:size G.BIN 1024
+T:MODE 80
+Q:CHKDSK
+K:Y
+P:
+Q:CHKDSK /F
+K:Y
+P:
+T:CHKDSK
+T:DIR

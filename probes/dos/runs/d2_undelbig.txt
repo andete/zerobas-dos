@@ -1,0 +1,20 @@
+# UNDEL: files of more clusters, one with its clusters apart, an empty one, one whose name is back in use
+O:UNDEL.COM
+Z:file ONE.TXT="one\r\n"
+Z:big BIG.BIN 4
+Z:big SPLIT.BIN 2
+Z:big AFTER.BIN 1
+Z:file EMPTY.TXT=""
+Z:fat SPLIT.BIN+1 free+3
+Z:fat free+3 end
+T:MODE 80
+T:DEL *.BIN
+T:DEL *.TXT
+T:UNDEL B*.*
+T:UNDEL
+T:DIR
+T:DEL ONE.TXT
+T:REN BIG.BIN ONE.TXT
+T:UNDEL
+T:DIR
+T:UNDEL ONE.TXT

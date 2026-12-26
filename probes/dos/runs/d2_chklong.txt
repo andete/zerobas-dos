@@ -1,0 +1,9 @@
+# CHKDSK on a damaged disk: big BIG.BIN 5, size BIG.BIN 1500
+O:CHKDSK.COM
+Z:big BIG.BIN 5
+Z:size BIG.BIN 1500
+T:MODE 80
+T:CHKDSK
+T:CHKDSK /F
+T:CHKDSK
+T:DIR

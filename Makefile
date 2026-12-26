@@ -55,7 +55,8 @@ build/COMMAND.COM: src/command/command.asm src/inc/reloc.inc tools/reloc.py buil
 	$(PYTHON) -u tools/reloc.py command
 
 # MSX-DOS 2 (docs/dos2-plan.md): the resident part is assembled for $DB00 on its own, as DOS 1's
-dos2: build/MSXDOS2.SYS build/COMMAND2.COM
+TOOLS2 = XCOPY XDIR CHKDSK DISKCOPY FIXDISK UNDEL
+dos2: build/MSXDOS2.SYS build/COMMAND2.COM $(TOOLS2:%=build/%.COM)
 
 build/resident2.bin: src/msxdos2/resident.asm src/inc/msxdos2.inc Makefile
 	@mkdir -p build
@@ -82,6 +83,11 @@ build/COMMAND2.COM: src/command2/*.asm src/inc/command2.inc build/c2res.bin
 	cd src/command2 && $(PASMO) shell.asm ../../$@ ../../build/command2.sym > ../../build/command2.log 2>&1 || { cat ../../build/command2.log; exit 1; }
 	@$(PYTHON) -c "import os; s={l.split()[0]:int(l.split()[2].rstrip('H'),16) for l in open('build/command2.sym') if ' EQU ' in l.replace(chr(9),' ')}; \
 	  os.truncate('$@', s['tr_top']-s['TR']); assert s['VARSEND']<=s['CREC'] and s['CBUF']+s['STKGAP']+s['TRLEN']<0x7E00; print('COMMAND2.COM: %d bytes; variables %04X-%04X' % (os.path.getsize('$@'), s['VARS'], s['VARSEND']))"
+
+# the MSX-DOS 2 tools (docs/tools2-build.md): one program each
+$(TOOLS2:%=build/%.COM): build/%.COM: src/tools2/*.asm src/inc/tools2.inc
+	cd src/tools2 && f=$$(echo $* | tr A-Z a-z) && $(PASMO) $$f.asm ../../$@ ../../build/$$f.sym > ../../build/$$f.log 2>&1 || { cat ../../build/$$f.log; exit 1; }
+	@echo "$*.COM: $$(wc -c < $@ | tr -d ' ') bytes"
 
 release: dos
 	$(PYTHON) -u tools/make_release.py

@@ -1,0 +1,24 @@
+# CHKDSK: lost chains out of order: 60-50-55, 70 into 71 and 72 into 71, 80 into a file, 90-91-90, 100 into nothing, 110 bad
+O:CHKDSK.COM
+Z:big A.BIN 2
+Z:fat 60 50
+Z:fat 50 55
+Z:fat 55 end
+Z:fat 70 71
+Z:fat 71 end
+Z:fat 72 71
+Z:fat 80 A.BIN+1
+Z:fat 90 91
+Z:fat 91 90
+Z:fat 100 200
+Z:fat 110 bad
+Z:fat 120 900
+T:MODE 80
+Q:CHKDSK
+K:Y
+P:
+Q:CHKDSK /F
+K:Y
+P:
+T:CHKDSK
+T:DIR

@@ -1,0 +1,2022 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XCOPY.COM",
+      "sha256": "466cfc30d7193b97a2e2ef591121f1f6bfb1a21ee89f40199a7c2c78ce8973b7",
+      "size": 9992,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "TWO.TXT",
+      "sha256": "1b4b64bacc68f347d69e3f2f87652ca9a244d85ea6b4a01454c7cc8bdd3f69ca",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\A.TXT",
+      "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "size": 1,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB\\DEEP",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\B.TXT",
+      "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+      "size": 1,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\A.TXT",
+      "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "size": 1,
+      "time": 20480
+     }
+    ],
+    "free": 316,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E 01F 020 FFF FFF FFF FFF FFF FFF FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 XCOPYCOM:23 ONETXT:33 TWOTXT:34 SUB:35",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>."
+     ],
+     "step": "T:RAMDISK 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:XCOPY ONE.TXT+TWO.TXT H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "T:XCOPY ONE.TXT H:NEW.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT H:*.BAK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT H:ONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>XCOPY A.TXT B.TXT C.TXT",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:XCOPY A.TXT B.TXT C.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>XCOPY A.TXT B.TXT C.TXT",
+      "*** Invalid parameter",
+      "A>XCOPY SUB SUB\\DEEP /S",
+      "A.TXT",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB SUB\\DEEP /S",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>XCOPY A.TXT B.TXT C.TXT",
+      "*** Invalid parameter",
+      "A>XCOPY SUB SUB\\DEEP /S",
+      "A.TXT",
+      " 1 file copied",
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB H:\\NEW\\DEEPER",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid parameter",
+      "A>XCOPY SUB SUB\\DEEP /S",
+      "A.TXT",
+      " 1 file copied",
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB\\ H:\\ /S",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.TXT",
+      " 1 file copied",
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CON."
+     ],
+     "step": "Q:XCOPY CON H:X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "K:abc\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>^Z",
+      "A>."
+     ],
+     "step": "K:\\x1a\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>."
+     ],
+     "step": "T:MD H:\\D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT H:\\D\\*.Q /S",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 1 file copied",
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB\\*.TXT H:\\D /S/E",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? ."
+     ],
+     "step": "Q:XCOPY *.TXT H: /P",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? ."
+     ],
+     "step": "K:N",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? ."
+     ],
+     "step": "Q:XCOPY *.TXT H: /P",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>DIR H:\\D",
+      " Volume in drive H: has no name",
+      " Directory of H:\\D",
+      ".               <dir>  12-01-26 10:01a",
+      "..              <dir>  12-01-26 10:01a",
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  12-01-26 10:01a",
+      "A        TXT         1 12-01-26 10:00a",
+      "DEEP            <dir>  12-01-26 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>."
+     ],
+     "step": "T:DIR H:\\D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      ".               <dir>  12-01-26 10:01a",
+      "..              <dir>  12-01-26 10:01a",
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  12-01-26 10:01a",
+      "A        TXT         1 12-01-26 10:00a",
+      "DEEP            <dir>  12-01-26 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>DIR H:",
+      " Volume in drive H: has no name",
+      " Directory of H:\\",
+      "NEW      TXT         5",
+      "ONE      BAK         5",
+      "TWO      BAK         9",
+      "ONE                  5",
+      "A        TXT         1 12-01-26 10:00a",
+      "DEEP            <dir>  12-01-26 10:01a",
+      "X                    5 12-01-26 10:01a",
+      "D               <dir>  12-01-26 10:01a",
+      "TWO      TXT         9",
+      " 39 bytes in 9 files    18K free",
+      "A>."
+     ],
+     "step": "T:DIR H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  12-01-26 10:01a",
+      "A        TXT         1 12-01-26 10:00a",
+      "DEEP            <dir>  12-01-26 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>DIR H:",
+      " Volume in drive H: has no name",
+      " Directory of H:\\",
+      "NEW      TXT         5",
+      "ONE      BAK         5",
+      "TWO      BAK         9",
+      "ONE                  5",
+      "A        TXT         1 12-01-26 10:00a",
+      "DEEP            <dir>  12-01-26 10:01a",
+      "X                    5 12-01-26 10:01a",
+      "D               <dir>  12-01-26 10:01a",
+      "TWO      TXT         9",
+      " 39 bytes in 9 files    18K free",
+      "A>XDIR H:",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:XDIR H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  12-01-26 10:01a",
+      "A        TXT         1 12-01-26 10:00a",
+      "DEEP            <dir>  12-01-26 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>DIR H:",
+      " Volume in drive H: has no name",
+      " Directory of H:\\",
+      "NEW      TXT         5",
+      "ONE      BAK         5",
+      "TWO      BAK         9",
+      "ONE                  5",
+      "A        TXT         1 12-01-26 10:00a",
+      "DEEP            <dir>  12-01-26 10:01a",
+      "X                    5 12-01-26 10:01a",
+      "D               <dir>  12-01-26 10:01a",
+      "TWO      TXT         9",
+      " 39 bytes in 9 files    18K free",
+      "A>XDIR H:",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:XDIR H:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "RAMDISK 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XCOPY ONE.TXT+TWO.TXT H:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY ONE.TXT H:NEW.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H:*.BAK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A}TWO.TXT{0D}{0A} 2 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H:ONE{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A}TWO.TXT -- Duplicate destination filename{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY A.TXT B.TXT C.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB SUB\\DEEP /S{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.TXT{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB H:\\NEW\\DEEPER{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Directory not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB\\ H:\\ /S{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.TXT{0D}{0A}\\SUB\\DEEP{0D}{0A}   B.TXT{0D}{0A}   A.TXT{0D}{0A} 3 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY CON H:X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}CON{1B}x4",
+    "abc{1B}K{1B}x4{0D}{0A}{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "^Z{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "MD H:\\D{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H:\\D\\*.Q /S{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A}TWO.TXT{0D}{0A}\\SUB{0D}{0A}   A.TXT{0D}{0A}   \\SUB\\DEEP{0D}{0A}      B.TXT{0D}{0A}      A.TXT{0D}{0A} 5 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB\\*.TXT H:\\D /S/E{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.TXT{0D}{0A}\\SUB\\DEEP{0D}{0A}   B.TXT{0D}{0A}   A.TXT{0D}{0A} 3 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H: /P{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT - Copy (Y/N)? ",
+    "N{0D}{0A}TWO.TXT - Copy (Y/N)? ",
+    "Y{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H: /P{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT - Copy (Y/N)? ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR H:\\D{1B}K{1B}x4{0D}{0D}{0A} Volume in drive H: has no name{0D}{0A} Directory of H:\\D{0D}{0A}{0D}{0A}.               <dir>  12-01-26 10:01a{0D}{0A}..              <dir>  12-01-26 10:01a{0D}{0A}ONE      Q           5{0D}{0A}TWO      Q           9{0D}{0A}SUB             <dir>  12-01-26 10:01a{0D}{0A}A        TXT         1 12-01-26 10:00a{0D}{0A}DEEP            <dir>  12-01-26 10:01a{0D}{0A} 15 bytes in 7 files    18K free{0D}{0A}A>{1B}x4",
+    "DIR H:{1B}K{1B}x4{0D}{0D}{0A} Volume in drive H: has no name{0D}{0A} Directory of H:\\{0D}{0A}{0D}{0A}NEW      TXT         5{0D}{0A}ONE      BAK         5{0D}{0A}TWO      BAK         9{0D}{0A}ONE                  5{0D}{0A}A        TXT         1 12-01-26 10:00a{0D}{0A}DEEP            <dir>  12-01-26 10:01a{0D}{0A}X                    5 12-01-26 10:01a{0D}{0A}D               <dir>  12-01-26 10:01a{0D}{0A}TWO      TXT         9{0D}{0A} 39 bytes in 9 files    18K free{0D}{0A}A>{1B}x4",
+    "XDIR H:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XCOPY.COM",
+      "sha256": "466cfc30d7193b97a2e2ef591121f1f6bfb1a21ee89f40199a7c2c78ce8973b7",
+      "size": 9992,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "TWO.TXT",
+      "sha256": "1b4b64bacc68f347d69e3f2f87652ca9a244d85ea6b4a01454c7cc8bdd3f69ca",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\A.TXT",
+      "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "size": 1,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB\\DEEP",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\B.TXT",
+      "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+      "size": 1,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\A.TXT",
+      "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "size": 1,
+      "time": 20480
+     }
+    ],
+    "free": 316,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E 01F 020 FFF FFF FFF FFF FFF FFF FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 XCOPYCOM:23 ONETXT:33 TWOTXT:34 SUB:35",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>."
+     ],
+     "step": "T:RAMDISK 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:XCOPY ONE.TXT+TWO.TXT H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "T:XCOPY ONE.TXT H:NEW.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT H:*.BAK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT H:ONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>XCOPY A.TXT B.TXT C.TXT",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:XCOPY A.TXT B.TXT C.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>XCOPY A.TXT B.TXT C.TXT",
+      "*** Invalid parameter",
+      "A>XCOPY SUB SUB\\DEEP /S",
+      "A.TXT",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB SUB\\DEEP /S",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>XCOPY A.TXT B.TXT C.TXT",
+      "*** Invalid parameter",
+      "A>XCOPY SUB SUB\\DEEP /S",
+      "A.TXT",
+      " 1 file copied",
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB H:\\NEW\\DEEPER",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid parameter",
+      "A>XCOPY SUB SUB\\DEEP /S",
+      "A.TXT",
+      " 1 file copied",
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB\\ H:\\ /S",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.TXT",
+      " 1 file copied",
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CON."
+     ],
+     "step": "Q:XCOPY CON H:X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "K:abc\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>^Z",
+      "A>."
+     ],
+     "step": "K:\\x1a\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>."
+     ],
+     "step": "T:MD H:\\D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT H:\\D\\*.Q /S",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 1 file copied",
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB\\*.TXT H:\\D /S/E",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? ."
+     ],
+     "step": "Q:XCOPY *.TXT H: /P",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? ."
+     ],
+     "step": "K:N",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? ."
+     ],
+     "step": "Q:XCOPY *.TXT H: /P",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>DIR H:\\D",
+      " Volume in drive H: has no name",
+      " Directory of H:\\D",
+      ".               <dir>  26-12-01 10:01a",
+      "..              <dir>  26-12-01 10:01a",
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  26-12-01 10:01a",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>."
+     ],
+     "step": "T:DIR H:\\D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      ".               <dir>  26-12-01 10:01a",
+      "..              <dir>  26-12-01 10:01a",
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  26-12-01 10:01a",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>DIR H:",
+      " Volume in drive H: has no name",
+      " Directory of H:\\",
+      "NEW      TXT         5",
+      "ONE      BAK         5",
+      "TWO      BAK         9",
+      "ONE                  5",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:00a",
+      "X                    5 26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:01a",
+      "TWO      TXT         9",
+      " 39 bytes in 9 files    18K free",
+      "A>."
+     ],
+     "step": "T:DIR H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  26-12-01 10:01a",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>DIR H:",
+      " Volume in drive H: has no name",
+      " Directory of H:\\",
+      "NEW      TXT         5",
+      "ONE      BAK         5",
+      "TWO      BAK         9",
+      "ONE                  5",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:00a",
+      "X                    5 26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:01a",
+      "TWO      TXT         9",
+      " 39 bytes in 9 files    18K free",
+      "A>XDIR H:",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:XDIR H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  26-12-01 10:01a",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>DIR H:",
+      " Volume in drive H: has no name",
+      " Directory of H:\\",
+      "NEW      TXT         5",
+      "ONE      BAK         5",
+      "TWO      BAK         9",
+      "ONE                  5",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:00a",
+      "X                    5 26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:01a",
+      "TWO      TXT         9",
+      " 39 bytes in 9 files    18K free",
+      "A>XDIR H:",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:XDIR H:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "RAMDISK 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XCOPY ONE.TXT+TWO.TXT H:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY ONE.TXT H:NEW.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H:*.BAK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A}TWO.TXT{0D}{0A} 2 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H:ONE{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A}TWO.TXT -- Duplicate destination filename{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY A.TXT B.TXT C.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB SUB\\DEEP /S{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.TXT{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB H:\\NEW\\DEEPER{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Directory not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB\\ H:\\ /S{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.TXT{0D}{0A}\\SUB\\DEEP{0D}{0A}   B.TXT{0D}{0A}   A.TXT{0D}{0A} 3 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY CON H:X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}CON{1B}x4",
+    "abc{1B}K{1B}x4{0D}{0A}{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "^Z{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "MD H:\\D{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H:\\D\\*.Q /S{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A}TWO.TXT{0D}{0A}\\SUB{0D}{0A}   A.TXT{0D}{0A}   \\SUB\\DEEP{0D}{0A}      B.TXT{0D}{0A}      A.TXT{0D}{0A} 5 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB\\*.TXT H:\\D /S/E{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.TXT{0D}{0A}\\SUB\\DEEP{0D}{0A}   B.TXT{0D}{0A}   A.TXT{0D}{0A} 3 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H: /P{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT - Copy (Y/N)? ",
+    "N{0D}{0A}TWO.TXT - Copy (Y/N)? ",
+    "Y{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H: /P{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT - Copy (Y/N)? ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR H:\\D{1B}K{1B}x4{0D}{0D}{0A} Volume in drive H: has no name{0D}{0A} Directory of H:\\D{0D}{0A}{0D}{0A}.               <dir>  26-12-01 10:01a{0D}{0A}..              <dir>  26-12-01 10:01a{0D}{0A}ONE      Q           5{0D}{0A}TWO      Q           9{0D}{0A}SUB             <dir>  26-12-01 10:01a{0D}{0A}A        TXT         1 26-12-01 10:00a{0D}{0A}DEEP            <dir>  26-12-01 10:01a{0D}{0A} 15 bytes in 7 files    18K free{0D}{0A}A>{1B}x4",
+    "DIR H:{1B}K{1B}x4{0D}{0D}{0A} Volume in drive H: has no name{0D}{0A} Directory of H:\\{0D}{0A}{0D}{0A}NEW      TXT         5{0D}{0A}ONE      BAK         5{0D}{0A}TWO      BAK         9{0D}{0A}ONE                  5{0D}{0A}A        TXT         1 26-12-01 10:00a{0D}{0A}DEEP            <dir>  26-12-01 10:00a{0D}{0A}X                    5 26-12-01 10:00a{0D}{0A}D               <dir>  26-12-01 10:01a{0D}{0A}TWO      TXT         9{0D}{0A} 39 bytes in 9 files    18K free{0D}{0A}A>{1B}x4",
+    "XDIR H:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "XCOPY.COM",
+      "sha256": "466cfc30d7193b97a2e2ef591121f1f6bfb1a21ee89f40199a7c2c78ce8973b7",
+      "size": 9992,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "ONE.TXT",
+      "sha256": "5259d46a49644bf76792231ef7315b5293677c49ddd7e69d95557013e10320d4",
+      "size": 5,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "TWO.TXT",
+      "sha256": "1b4b64bacc68f347d69e3f2f87652ca9a244d85ea6b4a01454c7cc8bdd3f69ca",
+      "size": 9,
+      "time": 0
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\A.TXT",
+      "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "size": 1,
+      "time": 20480
+     },
+     {
+      "attr": 16,
+      "date": 23937,
+      "path": "SUB\\DEEP",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\B.TXT",
+      "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+      "size": 1,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "SUB\\DEEP\\A.TXT",
+      "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "size": 1,
+      "time": 20480
+     }
+    ],
+    "free": 316,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E 01F 020 FFF FFF FFF FFF FFF FFF FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 XCOPYCOM:23 ONETXT:33 TWOTXT:34 SUB:35",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>."
+     ],
+     "step": "T:RAMDISK 32",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:XCOPY ONE.TXT+TWO.TXT H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "T:XCOPY ONE.TXT H:NEW.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>RAMDISK 32",
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT H:*.BAK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY ONE.TXT+TWO.TXT H:",
+      "*** Invalid parameter",
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT H:ONE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY ONE.TXT H:NEW.TXT",
+      "ONE.TXT",
+      " 1 file copied",
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>XCOPY A.TXT B.TXT C.TXT",
+      "*** Invalid parameter",
+      "A>."
+     ],
+     "step": "T:XCOPY A.TXT B.TXT C.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY *.TXT H:*.BAK",
+      "ONE.TXT",
+      "TWO.TXT",
+      " 2 files copied",
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>XCOPY A.TXT B.TXT C.TXT",
+      "*** Invalid parameter",
+      "A>XCOPY SUB SUB\\DEEP /S",
+      "A.TXT",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB SUB\\DEEP /S",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY *.TXT H:ONE",
+      "ONE.TXT",
+      "TWO.TXT -- Duplicate destination filename",
+      " 1 file copied",
+      "A>XCOPY A.TXT B.TXT C.TXT",
+      "*** Invalid parameter",
+      "A>XCOPY SUB SUB\\DEEP /S",
+      "A.TXT",
+      " 1 file copied",
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB H:\\NEW\\DEEPER",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid parameter",
+      "A>XCOPY SUB SUB\\DEEP /S",
+      "A.TXT",
+      " 1 file copied",
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB\\ H:\\ /S",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A.TXT",
+      " 1 file copied",
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY SUB H:\\NEW\\DEEPER",
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CON."
+     ],
+     "step": "Q:XCOPY CON H:X",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "K:abc\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Directory not found",
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>^Z",
+      "A>."
+     ],
+     "step": "K:\\x1a\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>XCOPY SUB\\ H:\\ /S",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT NUL",
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>."
+     ],
+     "step": "T:MD H:\\D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "*** Invalid device operation",
+      "A>XCOPY CON H:X",
+      "CONabc",
+      " 1 file copied",
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY *.TXT H:\\D\\*.Q /S",
+     "timeout": false
+    },
+    {
+     "screen": [
+      " 1 file copied",
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>."
+     ],
+     "step": "T:XCOPY SUB\\*.TXT H:\\D /S/E",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>^Z",
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? ."
+     ],
+     "step": "Q:XCOPY *.TXT H: /P",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>MD H:\\D",
+      "A>XCOPY *.TXT H:\\D\\*.Q /S",
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? ."
+     ],
+     "step": "K:N",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE.TXT",
+      "TWO.TXT",
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\SUB",
+      "   A.TXT",
+      "   \\SUB\\DEEP",
+      "      B.TXT",
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? ."
+     ],
+     "step": "Q:XCOPY *.TXT H: /P",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "      A.TXT",
+      " 5 files copied",
+      "A>XCOPY SUB\\*.TXT H:\\D /S/E",
+      "A.TXT",
+      "\\SUB\\DEEP",
+      "   B.TXT",
+      "   A.TXT",
+      " 3 files copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE.TXT - Copy (Y/N)? N",
+      "TWO.TXT - Copy (Y/N)? Y",
+      " 1 file copied",
+      "A>XCOPY *.TXT H: /P",
+      "ONE.TXT - Copy (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>DIR H:\\D",
+      " Volume in drive H: has no name",
+      " Directory of H:\\D",
+      ".               <dir>  26-12-01 10:01a",
+      "..              <dir>  26-12-01 10:01a",
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  26-12-01 10:01a",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>."
+     ],
+     "step": "T:DIR H:\\D",
+     "timeout": false
+    },
+    {
+     "screen": [
+      ".               <dir>  26-12-01 10:01a",
+      "..              <dir>  26-12-01 10:01a",
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  26-12-01 10:01a",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>DIR H:",
+      " Volume in drive H: has no name",
+      " Directory of H:\\",
+      "NEW      TXT         5",
+      "ONE      BAK         5",
+      "TWO      BAK         9",
+      "ONE                  5",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:00a",
+      "X                    5 26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:01a",
+      "TWO      TXT         9",
+      " 39 bytes in 9 files    18K free",
+      "A>."
+     ],
+     "step": "T:DIR H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  26-12-01 10:01a",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>DIR H:",
+      " Volume in drive H: has no name",
+      " Directory of H:\\",
+      "NEW      TXT         5",
+      "ONE      BAK         5",
+      "TWO      BAK         9",
+      "ONE                  5",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:00a",
+      "X                    5 26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:01a",
+      "TWO      TXT         9",
+      " 39 bytes in 9 files    18K free",
+      "A>XDIR H:",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:XDIR H:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "ONE      Q           5",
+      "TWO      Q           9",
+      "SUB             <dir>  26-12-01 10:01a",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:01a",
+      " 15 bytes in 7 files    18K free",
+      "A>DIR H:",
+      " Volume in drive H: has no name",
+      " Directory of H:\\",
+      "NEW      TXT         5",
+      "ONE      BAK         5",
+      "TWO      BAK         9",
+      "ONE                  5",
+      "A        TXT         1 26-12-01 10:00a",
+      "DEEP            <dir>  26-12-01 10:00a",
+      "X                    5 26-12-01 10:00a",
+      "D               <dir>  26-12-01 10:01a",
+      "TWO      TXT         9",
+      " 39 bytes in 9 files    18K free",
+      "A>XDIR H:",
+      "*** Unrecognized command",
+      "A>."
+     ],
+     "step": "T:XDIR H:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "RAMDISK 32{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XCOPY ONE.TXT+TWO.TXT H:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY ONE.TXT H:NEW.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H:*.BAK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A}TWO.TXT{0D}{0A} 2 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H:ONE{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A}TWO.TXT -- Duplicate destination filename{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY A.TXT B.TXT C.TXT{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid parameter{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB SUB\\DEEP /S{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.TXT{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB H:\\NEW\\DEEPER{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Directory not found{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB\\ H:\\ /S{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.TXT{0D}{0A}\\SUB\\DEEP{0D}{0A}   B.TXT{0D}{0A}   A.TXT{0D}{0A} 3 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}{0D}{0A}{0D}{0A}*** Invalid device operation{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY CON H:X{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}CON{1B}x4",
+    "abc{1B}K{1B}x4{0D}{0A}{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "^Z{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "MD H:\\D{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H:\\D\\*.Q /S{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT{0D}{0A}TWO.TXT{0D}{0A}\\SUB{0D}{0A}   A.TXT{0D}{0A}   \\SUB\\DEEP{0D}{0A}      B.TXT{0D}{0A}      A.TXT{0D}{0A} 5 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY SUB\\*.TXT H:\\D /S/E{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}A.TXT{0D}{0A}\\SUB\\DEEP{0D}{0A}   B.TXT{0D}{0A}   A.TXT{0D}{0A} 3 files copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H: /P{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT - Copy (Y/N)? ",
+    "N{0D}{0A}TWO.TXT - Copy (Y/N)? ",
+    "Y{0D}{0A} 1 file copied{0D}{0A}{0D}{0A}A>{1B}x4",
+    "XCOPY *.TXT H: /P{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}ONE.TXT - Copy (Y/N)? ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR H:\\D{1B}K{1B}x4{0D}{0D}{0A} Volume in drive H: has no name{0D}{0A} Directory of H:\\D{0D}{0A}{0D}{0A}.               <dir>  26-12-01 10:01a{0D}{0A}..              <dir>  26-12-01 10:01a{0D}{0A}ONE      Q           5{0D}{0A}TWO      Q           9{0D}{0A}SUB             <dir>  26-12-01 10:01a{0D}{0A}A        TXT         1 26-12-01 10:00a{0D}{0A}DEEP            <dir>  26-12-01 10:01a{0D}{0A} 15 bytes in 7 files    18K free{0D}{0A}A>{1B}x4",
+    "DIR H:{1B}K{1B}x4{0D}{0D}{0A} Volume in drive H: has no name{0D}{0A} Directory of H:\\{0D}{0A}{0D}{0A}NEW      TXT         5{0D}{0A}ONE      BAK         5{0D}{0A}TWO      BAK         9{0D}{0A}ONE                  5{0D}{0A}A        TXT         1 26-12-01 10:00a{0D}{0A}DEEP            <dir>  26-12-01 10:00a{0D}{0A}X                    5 26-12-01 10:00a{0D}{0A}D               <dir>  26-12-01 10:01a{0D}{0A}TWO      TXT         9{0D}{0A} 39 bytes in 9 files    18K free{0D}{0A}A>{1B}x4",
+    "XDIR H:{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}*** Unrecognized command{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:XCOPY.COM",
+  "F:ONE.TXT=\"one\\r\\n\"",
+  "F:TWO.TXT=\"two two\\r\\n\"",
+  "Z:dir SUB",
+  "Z:file SUB\\A.TXT=\"a\"",
+  "Z:dir SUB\\DEEP",
+  "Z:file SUB\\DEEP\\B.TXT=\"b\"",
+  "T:MODE 80",
+  "T:RAMDISK 32",
+  "T:XCOPY ONE.TXT+TWO.TXT H:",
+  "T:XCOPY ONE.TXT H:NEW.TXT",
+  "T:XCOPY *.TXT H:*.BAK",
+  "T:XCOPY *.TXT H:ONE",
+  "T:XCOPY A.TXT B.TXT C.TXT",
+  "T:XCOPY SUB SUB\\DEEP /S",
+  "T:XCOPY SUB H:\\NEW\\DEEPER",
+  "T:XCOPY SUB\\ H:\\ /S",
+  "T:XCOPY *.TXT NUL",
+  "Q:XCOPY CON H:X",
+  "K:abc\\r",
+  "K:\\x1a\\r",
+  "T:MD H:\\D",
+  "T:XCOPY *.TXT H:\\D\\*.Q /S",
+  "T:XCOPY SUB\\*.TXT H:\\D /S/E",
+  "Q:XCOPY *.TXT H: /P",
+  "K:N",
+  "K:Y",
+  "Q:XCOPY *.TXT H: /P",
+  "K:\\x03",
+  "T:DIR H:\\D",
+  "T:DIR H:",
+  "T:XDIR H:"
+ ]
+}

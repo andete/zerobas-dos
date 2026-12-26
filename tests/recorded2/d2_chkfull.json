@@ -1,0 +1,3693 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E0",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E1",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E2",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E3",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E4",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E5",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E6",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E7",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E9",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E10",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E11",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E12",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E13",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E14",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E15",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E16",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E17",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E18",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E19",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E20",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E21",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E22",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E23",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E24",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E25",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E26",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E27",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E28",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E29",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E30",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E31",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E32",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E33",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E34",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E35",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E36",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E37",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E38",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E39",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E40",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E41",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E42",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E43",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E44",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E45",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E46",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E47",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E48",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E49",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E50",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E51",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E52",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E53",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E54",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E55",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E56",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E57",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E58",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E59",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E60",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E61",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E62",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E63",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E64",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E65",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E66",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E67",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E68",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E69",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E70",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E71",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E72",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E73",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E74",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E75",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E76",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E77",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E78",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E79",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E80",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E81",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E82",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E83",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E84",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E85",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E86",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E87",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E88",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E89",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E90",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E91",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E92",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E93",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E94",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E95",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E96",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E97",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E98",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E99",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E100",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E101",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E102",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E103",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E104",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E105",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E106",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "b0e3d4542e3f5362a6985aabc87e840c083c834246ff2dde6bb1601cc5c08edb",
+      "size": 2048,
+      "time": 20508
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0002.CHK",
+      "sha256": "530f67f595eaee4096afd6b5b5a38764bb346f396f834e3f93c65318b42ac89f",
+      "size": 1024,
+      "time": 20509
+     }
+    ],
+    "free": 321,
+    "lost": 1
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF FFF 022 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 E0:0 E1:0 E2:0 E3:0 E4:0 E5:0 E6:0 E7:0 E8:0 E9:0 E10:0 E11:0 E12:0 E13:0 E14:0 E15:0 E16:0 E17:0 E18:0 E19:0 E20:0 E21:0 E22:0 E23:0 E24:0 E25:0 E26:0 E27:0 E28:0 E29:0 E30:0 E31:0 E32:0 E33:0 E34:0 E35:0 E36:0 E37:0 E38:0 E39:0 E40:0 E41:0 E42:0 E43:0 E44:0 E45:0 E46:0 E47:0 E48:0 E49:0 E50:0 E51:0 E52:0 E53:0 E54:0 E55:0 E56:0 E57:0 E58:0 E59:0 E60:0 E61:0 E62:0 E63:0 E64:0 E65:0 E66:0 E67:0 E68:0 E69:0 E70:0 E71:0 E72:0 E73:0 E74:0 E75:0 E76:0 E77:0 E78:0 E79:0 E80:0 E81:0 E82:0 E83:0 E84:0 E85:0 E86:0 E87:0 E88:0 E89:0 E90:0 E91:0 E92:0 E93:0 E94:0 E95:0 E96:0 E97:0 E98:0 E99:0 E100:0 E101:0 E102:0 E103:0 E104:0 E105:0 E106:0 FILE0001CHK:33 FILE0002CHK:32",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 2K",
+      "\\FILE0002.CHK would be recovered, size 1K",
+      "\\FILE0003.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 2K",
+      "\\FILE0002.CHK would be recovered, size 1K",
+      "\\FILE0003.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 2K",
+      "\\FILE0002.CHK would be recovered, size 1K",
+      "\\FILE0003.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 2K",
+      "\\FILE0002.CHK recovered, size 1K",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 2K",
+      "\\FILE0002.CHK recovered, size 1K",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 2K",
+      "\\FILE0002.CHK recovered, size 1K",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       1K would still be in lost clusters",
+      "      32K in 112 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       1K would still be in lost clusters",
+      "      32K in 112 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "E87                  0 12-01-26 10:00a",
+      "E88                  0 12-01-26 10:00a",
+      "E89                  0 12-01-26 10:00a",
+      "E90                  0 12-01-26 10:00a",
+      "E91                  0 12-01-26 10:00a",
+      "E92                  0 12-01-26 10:00a",
+      "E93                  0 12-01-26 10:00a",
+      "E94                  0 12-01-26 10:00a",
+      "E95                  0 12-01-26 10:00a",
+      "E96                  0 12-01-26 10:00a",
+      "E97                  0 12-01-26 10:00a",
+      "E98                  0 12-01-26 10:00a",
+      "E99                  0 12-01-26 10:00a",
+      "E100                 0 12-01-26 10:00a",
+      "E101                 0 12-01-26 10:00a",
+      "E102                 0 12-01-26 10:00a",
+      "E103                 0 12-01-26 10:00a",
+      "E104                 0 12-01-26 10:00a",
+      "E105                 0 12-01-26 10:00a",
+      "E106                 0 12-01-26 10:00a",
+      "FILE0001 CHK      2048 12-01-26 10:00a",
+      "FILE0002 CHK      1024 12-01-26 10:00a",
+      " 30K in 112 files       321K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "E87                  0 12-01-26 10:00a",
+      "E88                  0 12-01-26 10:00a",
+      "E89                  0 12-01-26 10:00a",
+      "E90                  0 12-01-26 10:00a",
+      "E91                  0 12-01-26 10:00a",
+      "E92                  0 12-01-26 10:00a",
+      "E93                  0 12-01-26 10:00a",
+      "E94                  0 12-01-26 10:00a",
+      "E95                  0 12-01-26 10:00a",
+      "E96                  0 12-01-26 10:00a",
+      "E97                  0 12-01-26 10:00a",
+      "E98                  0 12-01-26 10:00a",
+      "E99                  0 12-01-26 10:00a",
+      "E100                 0 12-01-26 10:00a",
+      "E101                 0 12-01-26 10:00a",
+      "E102                 0 12-01-26 10:00a",
+      "E103                 0 12-01-26 10:00a",
+      "E104                 0 12-01-26 10:00a",
+      "E105                 0 12-01-26 10:00a",
+      "E106                 0 12-01-26 10:00a",
+      "FILE0001 CHK      2048 12-01-26 10:00a",
+      "FILE0002 CHK      1024 12-01-26 10:00a",
+      " 30K in 112 files       321K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}4 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 2K{0D}{0A}\\FILE0002.CHK would be recovered, size 1K{0D}{0A}\\FILE0003.CHK would be recovered, size 1K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       4K would be in 3 recovered files{0D}{0A}      29K in 110 user files{0D}{0A}     321K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}4 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 2K{0D}{0A}\\FILE0002.CHK recovered, size 1K{0D}{0A}Root directory full, cannot recover remaining file.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       3K in 2 recovered files{0D}{0A}       1K still in lost clusters{0D}{0A}      29K in 110 user files{0D}{0A}     321K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}1 lost cluster found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}Root directory full, cannot recover remaining file.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K would still be in lost clusters{0D}{0A}      32K in 112 user files{0D}{0A}     321K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}E0                   0 12-01-26 10:00a{0D}{0A}E1                   0 12-01-26 10:00a{0D}{0A}E2                   0 12-01-26 10:00a{0D}{0A}E3                   0 12-01-26 10:00a{0D}{0A}E4                   0 12-01-26 10:00a{0D}{0A}E5                   0 12-01-26 10:00a{0D}{0A}E6                   0 12-01-26 10:00a{0D}{0A}E7                   0 12-01-26 10:00a{0D}{0A}E8                   0 12-01-26 10:00a{0D}{0A}E9                   0 12-01-26 10:00a{0D}{0A}E10                  0 12-01-26 10:00a{0D}{0A}E11                  0 12-01-26 10:00a{0D}{0A}E12                  0 12-01-26 10:00a{0D}{0A}E13                  0 12-01-26 10:00a{0D}{0A}E14                  0 12-01-26 10:00a{0D}{0A}E15                  0 12-01-26 10:00a{0D}{0A}E16                  0 12-01-26 10:00a{0D}{0A}E17                  0 12-01-26 10:00a{0D}{0A}E18                  0 12-01-26 10:00a{0D}{0A}E19                  0 12-01-26 10:00a{0D}{0A}E20                  0 12-01-26 10:00a{0D}{0A}E21                  0 12-01-26 10:00a{0D}{0A}E22                  0 12-01-26 10:00a{0D}{0A}E23                  0 12-01-26 10:00a{0D}{0A}E24                  0 12-01-26 10:00a{0D}{0A}E25                  0 12-01-26 10:00a{0D}{0A}E26                  0 12-01-26 10:00a{0D}{0A}E27                  0 12-01-26 10:00a{0D}{0A}E28                  0 12-01-26 10:00a{0D}{0A}E29                  0 12-01-26 10:00a{0D}{0A}E30                  0 12-01-26 10:00a{0D}{0A}E31                  0 12-01-26 10:00a{0D}{0A}E32                  0 12-01-26 10:00a{0D}{0A}E33                  0 12-01-26 10:00a{0D}{0A}E34                  0 12-01-26 10:00a{0D}{0A}E35                  0 12-01-26 10:00a{0D}{0A}E36                  0 12-01-26 10:00a{0D}{0A}E37                  0 12-01-26 10:00a{0D}{0A}E38                  0 12-01-26 10:00a{0D}{0A}E39                  0 12-01-26 10:00a{0D}{0A}E40                  0 12-01-26 10:00a{0D}{0A}E41                  0 12-01-26 10:00a{0D}{0A}E42                  0 12-01-26 10:00a{0D}{0A}E43                  0 12-01-26 10:00a{0D}{0A}E44                  0 12-01-26 10:00a{0D}{0A}E45                  0 12-01-26 10:00a{0D}{0A}E46                  0 12-01-26 10:00a{0D}{0A}E47                  0 12-01-26 10:00a{0D}{0A}E48                  0 12-01-26 10:00a{0D}{0A}E49                  0 12-01-26 10:00a{0D}{0A}E50                  0 12-01-26 10:00a{0D}{0A}E51                  0 12-01-26 10:00a{0D}{0A}E52                  0 12-01-26 10:00a{0D}{0A}E53                  0 12-01-26 10:00a{0D}{0A}E54                  0 12-01-26 10:00a{0D}{0A}E55                  0 12-01-26 10:00a{0D}{0A}E56                  0 12-01-26 10:00a{0D}{0A}E57                  0 12-01-26 10:00a{0D}{0A}E58                  0 12-01-26 10:00a{0D}{0A}E59                  0 12-01-26 10:00a{0D}{0A}E60                  0 12-01-26 10:00a{0D}{0A}E61                  0 12-01-26 10:00a{0D}{0A}E62                  0 12-01-26 10:00a{0D}{0A}E63                  0 12-01-26 10:00a{0D}{0A}E64                  0 12-01-26 10:00a{0D}{0A}E65                  0 12-01-26 10:00a{0D}{0A}E66                  0 12-01-26 10:00a{0D}{0A}E67                  0 12-01-26 10:00a{0D}{0A}E68                  0 12-01-26 10:00a{0D}{0A}E69                  0 12-01-26 10:00a{0D}{0A}E70                  0 12-01-26 10:00a{0D}{0A}E71                  0 12-01-26 10:00a{0D}{0A}E72                  0 12-01-26 10:00a{0D}{0A}E73                  0 12-01-26 10:00a{0D}{0A}E74                  0 12-01-26 10:00a{0D}{0A}E75                  0 12-01-26 10:00a{0D}{0A}E76                  0 12-01-26 10:00a{0D}{0A}E77                  0 12-01-26 10:00a{0D}{0A}E78                  0 12-01-26 10:00a{0D}{0A}E79                  0 12-01-26 10:00a{0D}{0A}E80                  0 12-01-26 10:00a{0D}{0A}E81                  0 12-01-26 10:00a{0D}{0A}E82                  0 12-01-26 10:00a{0D}{0A}E83                  0 12-01-26 10:00a{0D}{0A}E84                  0 12-01-26 10:00a{0D}{0A}E85                  0 12-01-26 10:00a{0D}{0A}E86                  0 12-01-26 10:00a{0D}{0A}E87                  0 12-01-26 10:00a{0D}{0A}E88                  0 12-01-26 10:00a{0D}{0A}E89                  0 12-01-26 10:00a{0D}{0A}E90                  0 12-01-26 10:00a{0D}{0A}E91                  0 12-01-26 10:00a{0D}{0A}E92                  0 12-01-26 10:00a{0D}{0A}E93                  0 12-01-26 10:00a{0D}{0A}E94                  0 12-01-26 10:00a{0D}{0A}E95                  0 12-01-26 10:00a{0D}{0A}E96                  0 12-01-26 10:00a{0D}{0A}E97                  0 12-01-26 10:00a{0D}{0A}E98                  0 12-01-26 10:00a{0D}{0A}E99                  0 12-01-26 10:00a{0D}{0A}E100                 0 12-01-26 10:00a{0D}{0A}E101                 0 12-01-26 10:00a{0D}{0A}E102                 0 12-01-26 10:00a{0D}{0A}E103                 0 12-01-26 10:00a{0D}{0A}E104                 0 12-01-26 10:00a{0D}{0A}E105                 0 12-01-26 10:00a{0D}{0A}E106                 0 12-01-26 10:00a{0D}{0A}FILE0001 CHK      2048 12-01-26 10:00a{0D}{0A}FILE0002 CHK      1024 12-01-26 10:00a{0D}{0A} 30K in 112 files       321K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E0",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E1",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E2",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E3",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E4",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E5",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E6",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E7",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E9",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E10",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E11",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E12",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E13",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E14",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E15",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E16",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E17",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E18",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E19",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E20",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E21",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E22",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E23",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E24",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E25",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E26",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E27",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E28",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E29",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E30",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E31",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E32",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E33",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E34",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E35",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E36",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E37",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E38",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E39",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E40",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E41",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E42",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E43",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E44",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E45",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E46",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E47",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E48",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E49",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E50",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E51",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E52",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E53",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E54",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E55",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E56",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E57",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E58",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E59",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E60",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E61",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E62",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E63",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E64",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E65",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E66",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E67",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E68",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E69",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E70",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E71",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E72",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E73",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E74",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E75",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E76",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E77",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E78",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E79",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E80",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E81",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E82",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E83",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E84",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E85",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E86",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E87",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E88",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E89",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E90",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E91",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E92",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E93",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E94",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E95",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E96",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E97",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E98",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E99",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E100",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E101",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E102",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E103",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E104",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E105",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E106",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "b0e3d4542e3f5362a6985aabc87e840c083c834246ff2dde6bb1601cc5c08edb",
+      "size": 2048,
+      "time": 20506
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0002.CHK",
+      "sha256": "530f67f595eaee4096afd6b5b5a38764bb346f396f834e3f93c65318b42ac89f",
+      "size": 1024,
+      "time": 20508
+     }
+    ],
+    "free": 321,
+    "lost": 1
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF FFF 022 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 E0:0 E1:0 E2:0 E3:0 E4:0 E5:0 E6:0 E7:0 E8:0 E9:0 E10:0 E11:0 E12:0 E13:0 E14:0 E15:0 E16:0 E17:0 E18:0 E19:0 E20:0 E21:0 E22:0 E23:0 E24:0 E25:0 E26:0 E27:0 E28:0 E29:0 E30:0 E31:0 E32:0 E33:0 E34:0 E35:0 E36:0 E37:0 E38:0 E39:0 E40:0 E41:0 E42:0 E43:0 E44:0 E45:0 E46:0 E47:0 E48:0 E49:0 E50:0 E51:0 E52:0 E53:0 E54:0 E55:0 E56:0 E57:0 E58:0 E59:0 E60:0 E61:0 E62:0 E63:0 E64:0 E65:0 E66:0 E67:0 E68:0 E69:0 E70:0 E71:0 E72:0 E73:0 E74:0 E75:0 E76:0 E77:0 E78:0 E79:0 E80:0 E81:0 E82:0 E83:0 E84:0 E85:0 E86:0 E87:0 E88:0 E89:0 E90:0 E91:0 E92:0 E93:0 E94:0 E95:0 E96:0 E97:0 E98:0 E99:0 E100:0 E101:0 E102:0 E103:0 E104:0 E105:0 E106:0 FILE0001CHK:33 FILE0002CHK:32",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 2K",
+      "\\FILE0002.CHK would be recovered, size 1K",
+      "\\FILE0003.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 2K",
+      "\\FILE0002.CHK would be recovered, size 1K",
+      "\\FILE0003.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 2K",
+      "\\FILE0002.CHK would be recovered, size 1K",
+      "\\FILE0003.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 2K",
+      "\\FILE0002.CHK recovered, size 1K",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 2K",
+      "\\FILE0002.CHK recovered, size 1K",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 2K",
+      "\\FILE0002.CHK recovered, size 1K",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       1K would still be in lost clusters",
+      "      32K in 112 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       1K would still be in lost clusters",
+      "      32K in 112 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "E87                  0 26-12-01 10:00a",
+      "E88                  0 26-12-01 10:00a",
+      "E89                  0 26-12-01 10:00a",
+      "E90                  0 26-12-01 10:00a",
+      "E91                  0 26-12-01 10:00a",
+      "E92                  0 26-12-01 10:00a",
+      "E93                  0 26-12-01 10:00a",
+      "E94                  0 26-12-01 10:00a",
+      "E95                  0 26-12-01 10:00a",
+      "E96                  0 26-12-01 10:00a",
+      "E97                  0 26-12-01 10:00a",
+      "E98                  0 26-12-01 10:00a",
+      "E99                  0 26-12-01 10:00a",
+      "E100                 0 26-12-01 10:00a",
+      "E101                 0 26-12-01 10:00a",
+      "E102                 0 26-12-01 10:00a",
+      "E103                 0 26-12-01 10:00a",
+      "E104                 0 26-12-01 10:00a",
+      "E105                 0 26-12-01 10:00a",
+      "E106                 0 26-12-01 10:00a",
+      "FILE0001 CHK      2048 26-12-01 10:00a",
+      "FILE0002 CHK      1024 26-12-01 10:00a",
+      " 30K in 112 files       321K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "E87                  0 26-12-01 10:00a",
+      "E88                  0 26-12-01 10:00a",
+      "E89                  0 26-12-01 10:00a",
+      "E90                  0 26-12-01 10:00a",
+      "E91                  0 26-12-01 10:00a",
+      "E92                  0 26-12-01 10:00a",
+      "E93                  0 26-12-01 10:00a",
+      "E94                  0 26-12-01 10:00a",
+      "E95                  0 26-12-01 10:00a",
+      "E96                  0 26-12-01 10:00a",
+      "E97                  0 26-12-01 10:00a",
+      "E98                  0 26-12-01 10:00a",
+      "E99                  0 26-12-01 10:00a",
+      "E100                 0 26-12-01 10:00a",
+      "E101                 0 26-12-01 10:00a",
+      "E102                 0 26-12-01 10:00a",
+      "E103                 0 26-12-01 10:00a",
+      "E104                 0 26-12-01 10:00a",
+      "E105                 0 26-12-01 10:00a",
+      "E106                 0 26-12-01 10:00a",
+      "FILE0001 CHK      2048 26-12-01 10:00a",
+      "FILE0002 CHK      1024 26-12-01 10:00a",
+      " 30K in 112 files       321K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}4 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 2K{0D}{0A}\\FILE0002.CHK would be recovered, size 1K{0D}{0A}\\FILE0003.CHK would be recovered, size 1K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       4K would be in 3 recovered files{0D}{0A}      29K in 110 user files{0D}{0A}     321K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}4 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 2K{0D}{0A}\\FILE0002.CHK recovered, size 1K{0D}{0A}Root directory full, cannot recover remaining file.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       3K in 2 recovered files{0D}{0A}       1K still in lost clusters{0D}{0A}      29K in 110 user files{0D}{0A}     321K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}1 lost cluster found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}Root directory full, cannot recover remaining file.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K would still be in lost clusters{0D}{0A}      32K in 112 user files{0D}{0A}     321K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}E0                   0 26-12-01 10:00a{0D}{0A}E1                   0 26-12-01 10:00a{0D}{0A}E2                   0 26-12-01 10:00a{0D}{0A}E3                   0 26-12-01 10:00a{0D}{0A}E4                   0 26-12-01 10:00a{0D}{0A}E5                   0 26-12-01 10:00a{0D}{0A}E6                   0 26-12-01 10:00a{0D}{0A}E7                   0 26-12-01 10:00a{0D}{0A}E8                   0 26-12-01 10:00a{0D}{0A}E9                   0 26-12-01 10:00a{0D}{0A}E10                  0 26-12-01 10:00a{0D}{0A}E11                  0 26-12-01 10:00a{0D}{0A}E12                  0 26-12-01 10:00a{0D}{0A}E13                  0 26-12-01 10:00a{0D}{0A}E14                  0 26-12-01 10:00a{0D}{0A}E15                  0 26-12-01 10:00a{0D}{0A}E16                  0 26-12-01 10:00a{0D}{0A}E17                  0 26-12-01 10:00a{0D}{0A}E18                  0 26-12-01 10:00a{0D}{0A}E19                  0 26-12-01 10:00a{0D}{0A}E20                  0 26-12-01 10:00a{0D}{0A}E21                  0 26-12-01 10:00a{0D}{0A}E22                  0 26-12-01 10:00a{0D}{0A}E23                  0 26-12-01 10:00a{0D}{0A}E24                  0 26-12-01 10:00a{0D}{0A}E25                  0 26-12-01 10:00a{0D}{0A}E26                  0 26-12-01 10:00a{0D}{0A}E27                  0 26-12-01 10:00a{0D}{0A}E28                  0 26-12-01 10:00a{0D}{0A}E29                  0 26-12-01 10:00a{0D}{0A}E30                  0 26-12-01 10:00a{0D}{0A}E31                  0 26-12-01 10:00a{0D}{0A}E32                  0 26-12-01 10:00a{0D}{0A}E33                  0 26-12-01 10:00a{0D}{0A}E34                  0 26-12-01 10:00a{0D}{0A}E35                  0 26-12-01 10:00a{0D}{0A}E36                  0 26-12-01 10:00a{0D}{0A}E37                  0 26-12-01 10:00a{0D}{0A}E38                  0 26-12-01 10:00a{0D}{0A}E39                  0 26-12-01 10:00a{0D}{0A}E40                  0 26-12-01 10:00a{0D}{0A}E41                  0 26-12-01 10:00a{0D}{0A}E42                  0 26-12-01 10:00a{0D}{0A}E43                  0 26-12-01 10:00a{0D}{0A}E44                  0 26-12-01 10:00a{0D}{0A}E45                  0 26-12-01 10:00a{0D}{0A}E46                  0 26-12-01 10:00a{0D}{0A}E47                  0 26-12-01 10:00a{0D}{0A}E48                  0 26-12-01 10:00a{0D}{0A}E49                  0 26-12-01 10:00a{0D}{0A}E50                  0 26-12-01 10:00a{0D}{0A}E51                  0 26-12-01 10:00a{0D}{0A}E52                  0 26-12-01 10:00a{0D}{0A}E53                  0 26-12-01 10:00a{0D}{0A}E54                  0 26-12-01 10:00a{0D}{0A}E55                  0 26-12-01 10:00a{0D}{0A}E56                  0 26-12-01 10:00a{0D}{0A}E57                  0 26-12-01 10:00a{0D}{0A}E58                  0 26-12-01 10:00a{0D}{0A}E59                  0 26-12-01 10:00a{0D}{0A}E60                  0 26-12-01 10:00a{0D}{0A}E61                  0 26-12-01 10:00a{0D}{0A}E62                  0 26-12-01 10:00a{0D}{0A}E63                  0 26-12-01 10:00a{0D}{0A}E64                  0 26-12-01 10:00a{0D}{0A}E65                  0 26-12-01 10:00a{0D}{0A}E66                  0 26-12-01 10:00a{0D}{0A}E67                  0 26-12-01 10:00a{0D}{0A}E68                  0 26-12-01 10:00a{0D}{0A}E69                  0 26-12-01 10:00a{0D}{0A}E70                  0 26-12-01 10:00a{0D}{0A}E71                  0 26-12-01 10:00a{0D}{0A}E72                  0 26-12-01 10:00a{0D}{0A}E73                  0 26-12-01 10:00a{0D}{0A}E74                  0 26-12-01 10:00a{0D}{0A}E75                  0 26-12-01 10:00a{0D}{0A}E76                  0 26-12-01 10:00a{0D}{0A}E77                  0 26-12-01 10:00a{0D}{0A}E78                  0 26-12-01 10:00a{0D}{0A}E79                  0 26-12-01 10:00a{0D}{0A}E80                  0 26-12-01 10:00a{0D}{0A}E81                  0 26-12-01 10:00a{0D}{0A}E82                  0 26-12-01 10:00a{0D}{0A}E83                  0 26-12-01 10:00a{0D}{0A}E84                  0 26-12-01 10:00a{0D}{0A}E85                  0 26-12-01 10:00a{0D}{0A}E86                  0 26-12-01 10:00a{0D}{0A}E87                  0 26-12-01 10:00a{0D}{0A}E88                  0 26-12-01 10:00a{0D}{0A}E89                  0 26-12-01 10:00a{0D}{0A}E90                  0 26-12-01 10:00a{0D}{0A}E91                  0 26-12-01 10:00a{0D}{0A}E92                  0 26-12-01 10:00a{0D}{0A}E93                  0 26-12-01 10:00a{0D}{0A}E94                  0 26-12-01 10:00a{0D}{0A}E95                  0 26-12-01 10:00a{0D}{0A}E96                  0 26-12-01 10:00a{0D}{0A}E97                  0 26-12-01 10:00a{0D}{0A}E98                  0 26-12-01 10:00a{0D}{0A}E99                  0 26-12-01 10:00a{0D}{0A}E100                 0 26-12-01 10:00a{0D}{0A}E101                 0 26-12-01 10:00a{0D}{0A}E102                 0 26-12-01 10:00a{0D}{0A}E103                 0 26-12-01 10:00a{0D}{0A}E104                 0 26-12-01 10:00a{0D}{0A}E105                 0 26-12-01 10:00a{0D}{0A}E106                 0 26-12-01 10:00a{0D}{0A}FILE0001 CHK      2048 26-12-01 10:00a{0D}{0A}FILE0002 CHK      1024 26-12-01 10:00a{0D}{0A} 30K in 112 files       321K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E0",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E1",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E2",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E3",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E4",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E5",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E6",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E7",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E9",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E10",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E11",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E12",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E13",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E14",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E15",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E16",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E17",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E18",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E19",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E20",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E21",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E22",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E23",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E24",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E25",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E26",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E27",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E28",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E29",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E30",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E31",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E32",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E33",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E34",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E35",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E36",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E37",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E38",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E39",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E40",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E41",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E42",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E43",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E44",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E45",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E46",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E47",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E48",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E49",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E50",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E51",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E52",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E53",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E54",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E55",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E56",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E57",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E58",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E59",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E60",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E61",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E62",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E63",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E64",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E65",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E66",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E67",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E68",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E69",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E70",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E71",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E72",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E73",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E74",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E75",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E76",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E77",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E78",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E79",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E80",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E81",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E82",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E83",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E84",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E85",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E86",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E87",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E88",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E89",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E90",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E91",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E92",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E93",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E94",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E95",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E96",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E97",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E98",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E99",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E100",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E101",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E102",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E103",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E104",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E105",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "E106",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "b0e3d4542e3f5362a6985aabc87e840c083c834246ff2dde6bb1601cc5c08edb",
+      "size": 2048,
+      "time": 20506
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0002.CHK",
+      "sha256": "530f67f595eaee4096afd6b5b5a38764bb346f396f834e3f93c65318b42ac89f",
+      "size": 1024,
+      "time": 20507
+     }
+    ],
+    "free": 321,
+    "lost": 1
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF FFF 022 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 E0:0 E1:0 E2:0 E3:0 E4:0 E5:0 E6:0 E7:0 E8:0 E9:0 E10:0 E11:0 E12:0 E13:0 E14:0 E15:0 E16:0 E17:0 E18:0 E19:0 E20:0 E21:0 E22:0 E23:0 E24:0 E25:0 E26:0 E27:0 E28:0 E29:0 E30:0 E31:0 E32:0 E33:0 E34:0 E35:0 E36:0 E37:0 E38:0 E39:0 E40:0 E41:0 E42:0 E43:0 E44:0 E45:0 E46:0 E47:0 E48:0 E49:0 E50:0 E51:0 E52:0 E53:0 E54:0 E55:0 E56:0 E57:0 E58:0 E59:0 E60:0 E61:0 E62:0 E63:0 E64:0 E65:0 E66:0 E67:0 E68:0 E69:0 E70:0 E71:0 E72:0 E73:0 E74:0 E75:0 E76:0 E77:0 E78:0 E79:0 E80:0 E81:0 E82:0 E83:0 E84:0 E85:0 E86:0 E87:0 E88:0 E89:0 E90:0 E91:0 E92:0 E93:0 E94:0 E95:0 E96:0 E97:0 E98:0 E99:0 E100:0 E101:0 E102:0 E103:0 E104:0 E105:0 E106:0 FILE0001CHK:33 FILE0002CHK:32",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 2K",
+      "\\FILE0002.CHK would be recovered, size 1K",
+      "\\FILE0003.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 2K",
+      "\\FILE0002.CHK would be recovered, size 1K",
+      "\\FILE0003.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 2K",
+      "\\FILE0002.CHK would be recovered, size 1K",
+      "\\FILE0003.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 2K",
+      "\\FILE0002.CHK recovered, size 1K",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       4K would be in 3 recovered files",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 2K",
+      "\\FILE0002.CHK recovered, size 1K",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK /F",
+      "4 lost clusters found in 3 chains.",
+      "Convert lost chains to files (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 2K",
+      "\\FILE0002.CHK recovered, size 1K",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       1K would still be in lost clusters",
+      "      32K in 112 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "     354K total disk space",
+      "       3K in 2 recovered files",
+      "       1K still in lost clusters",
+      "      29K in 110 user files",
+      "     321K available disk space",
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "Root directory full, cannot recover remaining file.",
+      "     354K total disk space",
+      "       1K would still be in lost clusters",
+      "      32K in 112 user files",
+      "     321K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "E87                  0 26-12-01 10:00a",
+      "E88                  0 26-12-01 10:00a",
+      "E89                  0 26-12-01 10:00a",
+      "E90                  0 26-12-01 10:00a",
+      "E91                  0 26-12-01 10:00a",
+      "E92                  0 26-12-01 10:00a",
+      "E93                  0 26-12-01 10:00a",
+      "E94                  0 26-12-01 10:00a",
+      "E95                  0 26-12-01 10:00a",
+      "E96                  0 26-12-01 10:00a",
+      "E97                  0 26-12-01 10:00a",
+      "E98                  0 26-12-01 10:00a",
+      "E99                  0 26-12-01 10:00a",
+      "E100                 0 26-12-01 10:00a",
+      "E101                 0 26-12-01 10:00a",
+      "E102                 0 26-12-01 10:00a",
+      "E103                 0 26-12-01 10:00a",
+      "E104                 0 26-12-01 10:00a",
+      "E105                 0 26-12-01 10:00a",
+      "E106                 0 26-12-01 10:00a",
+      "FILE0001 CHK      2048 26-12-01 10:00a",
+      "FILE0002 CHK      1024 26-12-01 10:00a",
+      " 30K in 112 files       321K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "E87                  0 26-12-01 10:00a",
+      "E88                  0 26-12-01 10:00a",
+      "E89                  0 26-12-01 10:00a",
+      "E90                  0 26-12-01 10:00a",
+      "E91                  0 26-12-01 10:00a",
+      "E92                  0 26-12-01 10:00a",
+      "E93                  0 26-12-01 10:00a",
+      "E94                  0 26-12-01 10:00a",
+      "E95                  0 26-12-01 10:00a",
+      "E96                  0 26-12-01 10:00a",
+      "E97                  0 26-12-01 10:00a",
+      "E98                  0 26-12-01 10:00a",
+      "E99                  0 26-12-01 10:00a",
+      "E100                 0 26-12-01 10:00a",
+      "E101                 0 26-12-01 10:00a",
+      "E102                 0 26-12-01 10:00a",
+      "E103                 0 26-12-01 10:00a",
+      "E104                 0 26-12-01 10:00a",
+      "E105                 0 26-12-01 10:00a",
+      "E106                 0 26-12-01 10:00a",
+      "FILE0001 CHK      2048 26-12-01 10:00a",
+      "FILE0002 CHK      1024 26-12-01 10:00a",
+      " 30K in 112 files       321K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}4 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 2K{0D}{0A}\\FILE0002.CHK would be recovered, size 1K{0D}{0A}\\FILE0003.CHK would be recovered, size 1K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       4K would be in 3 recovered files{0D}{0A}      29K in 110 user files{0D}{0A}     321K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}4 lost clusters found in 3 chains.{0D}{0A}Convert lost chains to files (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 2K{0D}{0A}\\FILE0002.CHK recovered, size 1K{0D}{0A}Root directory full, cannot recover remaining file.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       3K in 2 recovered files{0D}{0A}       1K still in lost clusters{0D}{0A}      29K in 110 user files{0D}{0A}     321K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}1 lost cluster found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}Root directory full, cannot recover remaining file.{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K would still be in lost clusters{0D}{0A}      32K in 112 user files{0D}{0A}     321K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}E0                   0 26-12-01 10:00a{0D}{0A}E1                   0 26-12-01 10:00a{0D}{0A}E2                   0 26-12-01 10:00a{0D}{0A}E3                   0 26-12-01 10:00a{0D}{0A}E4                   0 26-12-01 10:00a{0D}{0A}E5                   0 26-12-01 10:00a{0D}{0A}E6                   0 26-12-01 10:00a{0D}{0A}E7                   0 26-12-01 10:00a{0D}{0A}E8                   0 26-12-01 10:00a{0D}{0A}E9                   0 26-12-01 10:00a{0D}{0A}E10                  0 26-12-01 10:00a{0D}{0A}E11                  0 26-12-01 10:00a{0D}{0A}E12                  0 26-12-01 10:00a{0D}{0A}E13                  0 26-12-01 10:00a{0D}{0A}E14                  0 26-12-01 10:00a{0D}{0A}E15                  0 26-12-01 10:00a{0D}{0A}E16                  0 26-12-01 10:00a{0D}{0A}E17                  0 26-12-01 10:00a{0D}{0A}E18                  0 26-12-01 10:00a{0D}{0A}E19                  0 26-12-01 10:00a{0D}{0A}E20                  0 26-12-01 10:00a{0D}{0A}E21                  0 26-12-01 10:00a{0D}{0A}E22                  0 26-12-01 10:00a{0D}{0A}E23                  0 26-12-01 10:00a{0D}{0A}E24                  0 26-12-01 10:00a{0D}{0A}E25                  0 26-12-01 10:00a{0D}{0A}E26                  0 26-12-01 10:00a{0D}{0A}E27                  0 26-12-01 10:00a{0D}{0A}E28                  0 26-12-01 10:00a{0D}{0A}E29                  0 26-12-01 10:00a{0D}{0A}E30                  0 26-12-01 10:00a{0D}{0A}E31                  0 26-12-01 10:00a{0D}{0A}E32                  0 26-12-01 10:00a{0D}{0A}E33                  0 26-12-01 10:00a{0D}{0A}E34                  0 26-12-01 10:00a{0D}{0A}E35                  0 26-12-01 10:00a{0D}{0A}E36                  0 26-12-01 10:00a{0D}{0A}E37                  0 26-12-01 10:00a{0D}{0A}E38                  0 26-12-01 10:00a{0D}{0A}E39                  0 26-12-01 10:00a{0D}{0A}E40                  0 26-12-01 10:00a{0D}{0A}E41                  0 26-12-01 10:00a{0D}{0A}E42                  0 26-12-01 10:00a{0D}{0A}E43                  0 26-12-01 10:00a{0D}{0A}E44                  0 26-12-01 10:00a{0D}{0A}E45                  0 26-12-01 10:00a{0D}{0A}E46                  0 26-12-01 10:00a{0D}{0A}E47                  0 26-12-01 10:00a{0D}{0A}E48                  0 26-12-01 10:00a{0D}{0A}E49                  0 26-12-01 10:00a{0D}{0A}E50                  0 26-12-01 10:00a{0D}{0A}E51                  0 26-12-01 10:00a{0D}{0A}E52                  0 26-12-01 10:00a{0D}{0A}E53                  0 26-12-01 10:00a{0D}{0A}E54                  0 26-12-01 10:00a{0D}{0A}E55                  0 26-12-01 10:00a{0D}{0A}E56                  0 26-12-01 10:00a{0D}{0A}E57                  0 26-12-01 10:00a{0D}{0A}E58                  0 26-12-01 10:00a{0D}{0A}E59                  0 26-12-01 10:00a{0D}{0A}E60                  0 26-12-01 10:00a{0D}{0A}E61                  0 26-12-01 10:00a{0D}{0A}E62                  0 26-12-01 10:00a{0D}{0A}E63                  0 26-12-01 10:00a{0D}{0A}E64                  0 26-12-01 10:00a{0D}{0A}E65                  0 26-12-01 10:00a{0D}{0A}E66                  0 26-12-01 10:00a{0D}{0A}E67                  0 26-12-01 10:00a{0D}{0A}E68                  0 26-12-01 10:00a{0D}{0A}E69                  0 26-12-01 10:00a{0D}{0A}E70                  0 26-12-01 10:00a{0D}{0A}E71                  0 26-12-01 10:00a{0D}{0A}E72                  0 26-12-01 10:00a{0D}{0A}E73                  0 26-12-01 10:00a{0D}{0A}E74                  0 26-12-01 10:00a{0D}{0A}E75                  0 26-12-01 10:00a{0D}{0A}E76                  0 26-12-01 10:00a{0D}{0A}E77                  0 26-12-01 10:00a{0D}{0A}E78                  0 26-12-01 10:00a{0D}{0A}E79                  0 26-12-01 10:00a{0D}{0A}E80                  0 26-12-01 10:00a{0D}{0A}E81                  0 26-12-01 10:00a{0D}{0A}E82                  0 26-12-01 10:00a{0D}{0A}E83                  0 26-12-01 10:00a{0D}{0A}E84                  0 26-12-01 10:00a{0D}{0A}E85                  0 26-12-01 10:00a{0D}{0A}E86                  0 26-12-01 10:00a{0D}{0A}E87                  0 26-12-01 10:00a{0D}{0A}E88                  0 26-12-01 10:00a{0D}{0A}E89                  0 26-12-01 10:00a{0D}{0A}E90                  0 26-12-01 10:00a{0D}{0A}E91                  0 26-12-01 10:00a{0D}{0A}E92                  0 26-12-01 10:00a{0D}{0A}E93                  0 26-12-01 10:00a{0D}{0A}E94                  0 26-12-01 10:00a{0D}{0A}E95                  0 26-12-01 10:00a{0D}{0A}E96                  0 26-12-01 10:00a{0D}{0A}E97                  0 26-12-01 10:00a{0D}{0A}E98                  0 26-12-01 10:00a{0D}{0A}E99                  0 26-12-01 10:00a{0D}{0A}E100                 0 26-12-01 10:00a{0D}{0A}E101                 0 26-12-01 10:00a{0D}{0A}E102                 0 26-12-01 10:00a{0D}{0A}E103                 0 26-12-01 10:00a{0D}{0A}E104                 0 26-12-01 10:00a{0D}{0A}E105                 0 26-12-01 10:00a{0D}{0A}E106                 0 26-12-01 10:00a{0D}{0A}FILE0001 CHK      2048 26-12-01 10:00a{0D}{0A}FILE0002 CHK      1024 26-12-01 10:00a{0D}{0A} 30K in 112 files       321K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:CHKDSK.COM",
+  "Z:file E0=\"\"",
+  "Z:file E1=\"\"",
+  "Z:file E2=\"\"",
+  "Z:file E3=\"\"",
+  "Z:file E4=\"\"",
+  "Z:file E5=\"\"",
+  "Z:file E6=\"\"",
+  "Z:file E7=\"\"",
+  "Z:file E8=\"\"",
+  "Z:file E9=\"\"",
+  "Z:file E10=\"\"",
+  "Z:file E11=\"\"",
+  "Z:file E12=\"\"",
+  "Z:file E13=\"\"",
+  "Z:file E14=\"\"",
+  "Z:file E15=\"\"",
+  "Z:file E16=\"\"",
+  "Z:file E17=\"\"",
+  "Z:file E18=\"\"",
+  "Z:file E19=\"\"",
+  "Z:file E20=\"\"",
+  "Z:file E21=\"\"",
+  "Z:file E22=\"\"",
+  "Z:file E23=\"\"",
+  "Z:file E24=\"\"",
+  "Z:file E25=\"\"",
+  "Z:file E26=\"\"",
+  "Z:file E27=\"\"",
+  "Z:file E28=\"\"",
+  "Z:file E29=\"\"",
+  "Z:file E30=\"\"",
+  "Z:file E31=\"\"",
+  "Z:file E32=\"\"",
+  "Z:file E33=\"\"",
+  "Z:file E34=\"\"",
+  "Z:file E35=\"\"",
+  "Z:file E36=\"\"",
+  "Z:file E37=\"\"",
+  "Z:file E38=\"\"",
+  "Z:file E39=\"\"",
+  "Z:file E40=\"\"",
+  "Z:file E41=\"\"",
+  "Z:file E42=\"\"",
+  "Z:file E43=\"\"",
+  "Z:file E44=\"\"",
+  "Z:file E45=\"\"",
+  "Z:file E46=\"\"",
+  "Z:file E47=\"\"",
+  "Z:file E48=\"\"",
+  "Z:file E49=\"\"",
+  "Z:file E50=\"\"",
+  "Z:file E51=\"\"",
+  "Z:file E52=\"\"",
+  "Z:file E53=\"\"",
+  "Z:file E54=\"\"",
+  "Z:file E55=\"\"",
+  "Z:file E56=\"\"",
+  "Z:file E57=\"\"",
+  "Z:file E58=\"\"",
+  "Z:file E59=\"\"",
+  "Z:file E60=\"\"",
+  "Z:file E61=\"\"",
+  "Z:file E62=\"\"",
+  "Z:file E63=\"\"",
+  "Z:file E64=\"\"",
+  "Z:file E65=\"\"",
+  "Z:file E66=\"\"",
+  "Z:file E67=\"\"",
+  "Z:file E68=\"\"",
+  "Z:file E69=\"\"",
+  "Z:file E70=\"\"",
+  "Z:file E71=\"\"",
+  "Z:file E72=\"\"",
+  "Z:file E73=\"\"",
+  "Z:file E74=\"\"",
+  "Z:file E75=\"\"",
+  "Z:file E76=\"\"",
+  "Z:file E77=\"\"",
+  "Z:file E78=\"\"",
+  "Z:file E79=\"\"",
+  "Z:file E80=\"\"",
+  "Z:file E81=\"\"",
+  "Z:file E82=\"\"",
+  "Z:file E83=\"\"",
+  "Z:file E84=\"\"",
+  "Z:file E85=\"\"",
+  "Z:file E86=\"\"",
+  "Z:file E87=\"\"",
+  "Z:file E88=\"\"",
+  "Z:file E89=\"\"",
+  "Z:file E90=\"\"",
+  "Z:file E91=\"\"",
+  "Z:file E92=\"\"",
+  "Z:file E93=\"\"",
+  "Z:file E94=\"\"",
+  "Z:file E95=\"\"",
+  "Z:file E96=\"\"",
+  "Z:file E97=\"\"",
+  "Z:file E98=\"\"",
+  "Z:file E99=\"\"",
+  "Z:file E100=\"\"",
+  "Z:file E101=\"\"",
+  "Z:file E102=\"\"",
+  "Z:file E103=\"\"",
+  "Z:file E104=\"\"",
+  "Z:file E105=\"\"",
+  "Z:file E106=\"\"",
+  "Z:lost 1",
+  "Z:lost 1",
+  "Z:lost 2",
+  "T:MODE 80",
+  "Q:CHKDSK",
+  "K:Y",
+  "P:",
+  "Q:CHKDSK /F",
+  "K:Y",
+  "P:",
+  "Q:CHKDSK",
+  "K:Y",
+  "P:",
+  "T:DIR"
+ ]
+}

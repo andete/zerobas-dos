@@ -1,0 +1,19 @@
+# FIXDISK, run from the RAM disk, on a disk with no volume id, as MSX-DOS 1 formats it; UNDEL there before and after
+O:FIXDISK.COM
+O:UNDEL.COM
+N:noid
+N:file ONE.TXT="one\r\n"
+T:MODE 80
+T:RAMDISK 32
+T:COPY FIXDISK.COM H:
+T:COPY UNDEL.COM H:
+T:H:
+D:blank
+T:DEL A:ONE.TXT
+T:UNDEL A:
+Q:FIXDISK A:
+K: 
+T:UNDEL A:
+T:DEL A:UNDEL.COM
+T:UNDEL A:
+T:DIR A:

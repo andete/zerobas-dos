@@ -1,0 +1,622 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     }
+    ],
+    "free": 320,
+    "lost": 5
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 021 022 023 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "K:N",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK/F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>CHKDSK/F <NUL",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Standard input error: End of file",
+      "A>."
+     ],
+     "step": "T:CHKDSK/F <NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>CHKDSK/F <NUL",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Standard input error: End of file",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      " 27K in 3 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>CHKDSK/F <NUL",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Standard input error: End of file",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      " 27K in 3 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "N{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       5K disk space would be freed{0D}{0A}      29K in 3 user files{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK/F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK/F <NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? {0D}{0A}{0D}{0A}*** Standard input error: End of file{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A} 27K in 3 files 320K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     }
+    ],
+    "free": 320,
+    "lost": 5
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 021 022 023 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "K:N",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK/F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>CHKDSK/F <NUL",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Standard input error: End of file",
+      "A>."
+     ],
+     "step": "T:CHKDSK/F <NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>CHKDSK/F <NUL",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Standard input error: End of file",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      " 27K in 3 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>CHKDSK/F <NUL",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Standard input error: End of file",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      " 27K in 3 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "N{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       5K disk space would be freed{0D}{0A}      29K in 3 user files{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK/F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK/F <NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? {0D}{0A}{0D}{0A}*** Standard input error: End of file{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A} 27K in 3 files 320K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     }
+    ],
+    "free": 320,
+    "lost": 5
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 021 022 023 FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "K:N",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK/F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>."
+     ],
+     "step": "K:\\x03",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? N",
+      "     354K total disk space",
+      "       5K disk space would be freed",
+      "      29K in 3 user files",
+      "     320K available disk space",
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>CHKDSK/F <NUL",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Standard input error: End of file",
+      "A>."
+     ],
+     "step": "T:CHKDSK/F <NUL",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>CHKDSK/F <NUL",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Standard input error: End of file",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      " 27K in 3 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK/F",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Ctrl-C pressed",
+      "A>CHKDSK/F <NUL",
+      "5 lost clusters found in 1 chain.",
+      "Convert lost chain to a file (Y/N)?",
+      "*** Standard input error: End of file",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      " 27K in 3 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "N{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       5K disk space would be freed{0D}{0A}      29K in 3 user files{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK/F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "{0D}{0A}{0D}{0A}*** Ctrl-C pressed{0D}{0A}{0D}{0A}A>{1B}x4",
+    "CHKDSK/F <NUL{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}5 lost clusters found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? {0D}{0A}{0D}{0A}*** Standard input error: End of file{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A} 27K in 3 files 320K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:CHKDSK.COM",
+  "Z:lost 5",
+  "T:MODE 80",
+  "Q:CHKDSK",
+  "K:N",
+  "Q:CHKDSK/F",
+  "K:\\x03",
+  "T:CHKDSK/F <NUL",
+  "T:DIR"
+ ]
+}

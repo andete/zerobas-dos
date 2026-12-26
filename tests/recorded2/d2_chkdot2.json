@@ -1,0 +1,1068 @@
+{
+ "format": 2,
+ "machines": {
+  "C20": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "ONE",
+      "sha256": "9d1c158aaabf850944b08b40f9f3e9da1b9d48a46866cac31d3315a1a317e05d",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "TWO",
+      "sha256": "d8610e0ad3025f7e08542401ade34ccca02d371110719dec2e73bad8d9bc43f6",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "THREE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FOUR",
+      "sha256": "8203ab85df9952699f9f70b6413981dab37ea26878042632811d8d6d2da3465c",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FIVE",
+      "sha256": "a83c7f6cd09a6df2a453ceb1e56cf5120366dff547ee3059b95a54d358720d82",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "0839e25c4327550a4b8c570958f6e1a61f2a0035f8e2bce7030c9745d428deca",
+      "size": 1024,
+      "time": 20506
+     }
+    ],
+    "free": 320,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF FFF FFF FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 ONE:31 TWO:32 THREE:0 FOUR:34 FIVE:35 FILE0001CHK:33",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "\\ONE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\ONE",
+      "   Allocation error, file size would be adjusted.",
+      "\\TWO",
+      "   Invalid sub-directory would be converted to file.",
+      "\\TWO",
+      "   Allocation error, file size would be adjusted.",
+      "\\THREE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size would be adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size would be adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size would be adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size would be adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       1K would be in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size would be adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size would be adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       1K would be in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK /F",
+      "\\ONE",
+      "   Invalid sub-directory converted to file.",
+      "\\ONE",
+      "   Allocation error, file size adjusted.",
+      "\\TWO",
+      "   Invalid sub-directory converted to file.",
+      "\\TWO",
+      "   Allocation error, file size adjusted.",
+      "\\THREE",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "     354K total disk space",
+      "       1K in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "     354K total disk space",
+      "       1K in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "     354K total disk space",
+      "       1K in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      34K in 9 user files",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      34K in 9 user files",
+      "     320K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "ONE               1024 12-01-26 10:00a",
+      "TWO               1024 12-01-26 10:00a",
+      "THREE                0 12-01-26 10:00a",
+      "FOUR              1024 12-01-26 10:00a",
+      "FIVE              1024 12-01-26 10:00a",
+      "FILE0001 CHK      1024 12-01-26 10:00a",
+      " 32K in 9 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      34K in 9 user files",
+      "     320K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "ONE               1024 12-01-26 10:00a",
+      "TWO               1024 12-01-26 10:00a",
+      "THREE                0 12-01-26 10:00a",
+      "FOUR              1024 12-01-26 10:00a",
+      "FIVE              1024 12-01-26 10:00a",
+      "FILE0001 CHK      1024 12-01-26 10:00a",
+      " 32K in 9 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}\\ONE{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\ONE{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\TWO{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\TWO{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\THREE{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\FOUR{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\FOUR{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\FIVE{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\FIVE{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}{0D}{0A}1 lost cluster found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 1K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K would be in 1 recovered file{0D}{0A}      29K in 3 user files{0D}{0A}       4K in 5 directories{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}\\ONE{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\ONE{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\TWO{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\TWO{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\THREE{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\FOUR{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\FOUR{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\FIVE{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\FIVE{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}{0D}{0A}1 lost cluster found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 1K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in 1 recovered file{0D}{0A}      29K in 3 user files{0D}{0A}       4K in 5 directories{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      34K in 9 user files{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}ONE               1024 12-01-26 10:00a{0D}{0A}TWO               1024 12-01-26 10:00a{0D}{0A}THREE                0 12-01-26 10:00a{0D}{0A}FOUR              1024 12-01-26 10:00a{0D}{0A}FIVE              1024 12-01-26 10:00a{0D}{0A}FILE0001 CHK      1024 12-01-26 10:00a{0D}{0A} 32K in 9 files 320K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "GT": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "ONE",
+      "sha256": "9d1c158aaabf850944b08b40f9f3e9da1b9d48a46866cac31d3315a1a317e05d",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "TWO",
+      "sha256": "d8610e0ad3025f7e08542401ade34ccca02d371110719dec2e73bad8d9bc43f6",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "THREE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FOUR",
+      "sha256": "8203ab85df9952699f9f70b6413981dab37ea26878042632811d8d6d2da3465c",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FIVE",
+      "sha256": "a83c7f6cd09a6df2a453ceb1e56cf5120366dff547ee3059b95a54d358720d82",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "0839e25c4327550a4b8c570958f6e1a61f2a0035f8e2bce7030c9745d428deca",
+      "size": 1024,
+      "time": 20504
+     }
+    ],
+    "free": 320,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF FFF FFF FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 ONE:31 TWO:32 THREE:0 FOUR:34 FIVE:35 FILE0001CHK:33",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "\\ONE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\ONE",
+      "   Allocation error, file size would be adjusted.",
+      "\\TWO",
+      "   Invalid sub-directory would be converted to file.",
+      "\\TWO",
+      "   Allocation error, file size would be adjusted.",
+      "\\THREE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size would be adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size would be adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size would be adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size would be adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       1K would be in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size would be adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size would be adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       1K would be in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK /F",
+      "\\ONE",
+      "   Invalid sub-directory converted to file.",
+      "\\ONE",
+      "   Allocation error, file size adjusted.",
+      "\\TWO",
+      "   Invalid sub-directory converted to file.",
+      "\\TWO",
+      "   Allocation error, file size adjusted.",
+      "\\THREE",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "     354K total disk space",
+      "       1K in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "     354K total disk space",
+      "       1K in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "     354K total disk space",
+      "       1K in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      34K in 9 user files",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      34K in 9 user files",
+      "     320K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "ONE               1024 26-12-01 10:00a",
+      "TWO               1024 26-12-01 10:00a",
+      "THREE                0 26-12-01 10:00a",
+      "FOUR              1024 26-12-01 10:00a",
+      "FIVE              1024 26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      " 32K in 9 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      34K in 9 user files",
+      "     320K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "ONE               1024 26-12-01 10:00a",
+      "TWO               1024 26-12-01 10:00a",
+      "THREE                0 26-12-01 10:00a",
+      "FOUR              1024 26-12-01 10:00a",
+      "FIVE              1024 26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      " 32K in 9 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}\\ONE{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\ONE{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\TWO{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\TWO{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\THREE{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\FOUR{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\FOUR{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\FIVE{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\FIVE{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}{0D}{0A}1 lost cluster found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 1K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K would be in 1 recovered file{0D}{0A}      29K in 3 user files{0D}{0A}       4K in 5 directories{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}\\ONE{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\ONE{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\TWO{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\TWO{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\THREE{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\FOUR{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\FOUR{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\FIVE{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\FIVE{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}{0D}{0A}1 lost cluster found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 1K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in 1 recovered file{0D}{0A}      29K in 3 user files{0D}{0A}       4K in 5 directories{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      34K in 9 user files{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}ONE               1024 26-12-01 10:00a{0D}{0A}TWO               1024 26-12-01 10:00a{0D}{0A}THREE                0 26-12-01 10:00a{0D}{0A}FOUR              1024 26-12-01 10:00a{0D}{0A}FIVE              1024 26-12-01 10:00a{0D}{0A}FILE0001 CHK      1024 26-12-01 10:00a{0D}{0A} 32K in 9 files 320K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  },
+  "ST": {
+   "disk": {
+    "entries": [
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "MSXDOS2.SYS",
+      "sha256": "3d09966882a16af9281b064ad240b7cdf6c7d3db5324e696e5e9a0fdac5dc999",
+      "size": 4870,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "COMMAND2.COM",
+      "sha256": "21f2e90251fdd8f0f726d67fc302d2aa57a1f157ceb31334a056530458845b85",
+      "size": 15708,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 0,
+      "path": "CHKDSK.COM",
+      "sha256": "98003a80055074f20a47651d70b99d8477b014ef90590b60fcc464767833b394",
+      "size": 7701,
+      "time": 0
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "ONE",
+      "sha256": "9d1c158aaabf850944b08b40f9f3e9da1b9d48a46866cac31d3315a1a317e05d",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "TWO",
+      "sha256": "d8610e0ad3025f7e08542401ade34ccca02d371110719dec2e73bad8d9bc43f6",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "THREE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FOUR",
+      "sha256": "8203ab85df9952699f9f70b6413981dab37ea26878042632811d8d6d2da3465c",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FIVE",
+      "sha256": "a83c7f6cd09a6df2a453ceb1e56cf5120366dff547ee3059b95a54d358720d82",
+      "size": 1024,
+      "time": 20480
+     },
+     {
+      "attr": 32,
+      "date": 23937,
+      "path": "FILE0001.CHK",
+      "sha256": "0839e25c4327550a4b8c570958f6e1a61f2a0035f8e2bce7030c9745d428deca",
+      "size": 1024,
+      "time": 20504
+     }
+    ],
+    "free": 320,
+    "lost": 0
+   },
+   "facts": {
+    "boot": "43ce6dbb22b8ff26",
+    "bpb": {
+     "bytes_per_sector": 512,
+     "fats": 2,
+     "heads": 1,
+     "media": 248,
+     "reserved_sectors": 1,
+     "root_entries": 112,
+     "sectors_per_cluster": 2,
+     "sectors_per_fat": 2,
+     "sectors_per_track": 9,
+     "total_sectors": 720
+    },
+    "deleted": [],
+    "dirty": 0,
+    "fat": "FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF FFF FFF FFF FFF FFF",
+    "fat2": "same",
+    "starts": "MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 ONE:31 TWO:32 THREE:0 FOUR:34 FIVE:35 FILE0001CHK:33",
+    "vol_id": true
+   },
+   "steps": [
+    {
+     "screen": [
+      "A>."
+     ],
+     "step": "T:MODE 80",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "Errors found but /F option not given.",
+      "Disk will not be corrected.",
+      "\\ONE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\ONE",
+      "   Allocation error, file size would be adjusted.",
+      "\\TWO",
+      "   Invalid sub-directory would be converted to file.",
+      "\\TWO",
+      "   Allocation error, file size would be adjusted.",
+      "\\THREE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size would be adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size would be adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size would be adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size would be adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       1K would be in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size would be adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory would be converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size would be adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK would be recovered, size 1K",
+      "     354K total disk space",
+      "       1K would be in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK /F",
+      "\\ONE",
+      "   Invalid sub-directory converted to file.",
+      "\\ONE",
+      "   Allocation error, file size adjusted.",
+      "\\TWO",
+      "   Invalid sub-directory converted to file.",
+      "\\TWO",
+      "   Allocation error, file size adjusted.",
+      "\\THREE",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? ."
+     ],
+     "step": "Q:CHKDSK /F",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "     354K total disk space",
+      "       1K in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "K:Y",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "\\THREE",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Invalid sub-directory converted to file.",
+      "\\FOUR",
+      "   Allocation error, file size adjusted.",
+      "\\FIVE",
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "     354K total disk space",
+      "       1K in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "   Invalid sub-directory converted to file.",
+      "\\FIVE",
+      "   Allocation error, file size adjusted.",
+      "1 lost cluster found in 1 chain.",
+      "Convert lost chain to a file (Y/N)? Y",
+      "\\FILE0001.CHK recovered, size 1K",
+      "     354K total disk space",
+      "       1K in 1 recovered file",
+      "      29K in 3 user files",
+      "       4K in 5 directories",
+      "     320K available disk space",
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      34K in 9 user files",
+      "     320K available disk space",
+      "A>."
+     ],
+     "step": "T:CHKDSK",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      34K in 9 user files",
+      "     320K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "ONE               1024 26-12-01 10:00a",
+      "TWO               1024 26-12-01 10:00a",
+      "THREE                0 26-12-01 10:00a",
+      "FOUR              1024 26-12-01 10:00a",
+      "FIVE              1024 26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      " 32K in 9 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "A>CHKDSK",
+      "     354K total disk space",
+      "      34K in 9 user files",
+      "     320K available disk space",
+      "A>DIR",
+      " Volume in drive A: has no name",
+      " Directory of A:\\",
+      "MSXDOS2  SYS      4870",
+      "COMMAND2 COM     15708",
+      "CHKDSK   COM      7701",
+      "ONE               1024 26-12-01 10:00a",
+      "TWO               1024 26-12-01 10:00a",
+      "THREE                0 26-12-01 10:00a",
+      "FOUR              1024 26-12-01 10:00a",
+      "FIVE              1024 26-12-01 10:00a",
+      "FILE0001 CHK      1024 26-12-01 10:00a",
+      " 32K in 9 files 320K free",
+      "A>."
+     ],
+     "step": "T:DIR",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "MSX-DOS version 2.30{0D}{0A}Copyright (1990) ASCII Corporation{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}Errors found but /F option not given.{0D}{0A}Disk will not be corrected.{0D}{0A}{0D}{0A}\\ONE{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\ONE{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\TWO{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\TWO{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\THREE{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\FOUR{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\FOUR{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}\\FIVE{0D}{0A}   Invalid sub-directory would be converted to file.{0D}{0A}\\FIVE{0D}{0A}   Allocation error, file size would be adjusted.{0D}{0A}{0D}{0A}1 lost cluster found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK would be recovered, size 1K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K would be in 1 recovered file{0D}{0A}      29K in 3 user files{0D}{0A}       4K in 5 directories{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK /F{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}\\ONE{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\ONE{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\TWO{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\TWO{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\THREE{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\FOUR{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\FOUR{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}\\FIVE{0D}{0A}   Invalid sub-directory converted to file.{0D}{0A}\\FIVE{0D}{0A}   Allocation error, file size adjusted.{0D}{0A}{0D}{0A}1 lost cluster found in 1 chain.{0D}{0A}Convert lost chain to a file (Y/N)? ",
+    "Y{0D}{0A}{0D}{0A}\\FILE0001.CHK recovered, size 1K{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}       1K in 1 recovered file{0D}{0A}      29K in 3 user files{0D}{0A}       4K in 5 directories{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "",
+    "CHKDSK{1B}K{1B}x4{0D}{0D}{0A}{0D}{0A}     354K total disk space{0D}{0A}      34K in 9 user files{0D}{0A}     320K available disk space{0D}{0A}{0D}{0A}{0D}{0A}A>{1B}x4",
+    "DIR{1B}K{1B}x4{0D}{0D}{0A} Volume in drive A: has no name{0D}{0A} Directory of A:\\{0D}{0A}{0D}{0A}MSXDOS2  SYS      4870{0D}{0A}COMMAND2 COM     15708{0D}{0A}CHKDSK   COM      7701{0D}{0A}ONE               1024 26-12-01 10:00a{0D}{0A}TWO               1024 26-12-01 10:00a{0D}{0A}THREE                0 26-12-01 10:00a{0D}{0A}FOUR              1024 26-12-01 10:00a{0D}{0A}FIVE              1024 26-12-01 10:00a{0D}{0A}FILE0001 CHK      1024 26-12-01 10:00a{0D}{0A} 32K in 9 files 320K free{0D}{0A}A>{1B}x4",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "O:CHKDSK.COM",
+  "Z:dir ONE",
+  "Z:data ONE 33 58",
+  "Z:dir TWO",
+  "Z:data TWO 11 20",
+  "Z:dir THREE",
+  "Z:start THREE 0",
+  "Z:dir FOUR",
+  "Z:data FOUR 43 20",
+  "Z:dir FIVE",
+  "Z:data FIVE 1 41",
+  "T:MODE 80",
+  "Q:CHKDSK",
+  "K:Y",
+  "P:",
+  "Q:CHKDSK /F",
+  "K:Y",
+  "P:",
+  "T:CHKDSK",
+  "T:DIR"
+ ]
+}

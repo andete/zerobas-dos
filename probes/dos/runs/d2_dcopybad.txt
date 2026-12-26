@@ -1,0 +1,17 @@
+# DISKCOPY with two drives onto another size of disk, with /X and other keys
+O:DISKCOPY.COM
+F:ONE.TXT="one\r\n"
+M:D20
+T:MODE 80
+Q:DISKCOPY A: B: /X
+P:
+Q:DISKCOPY A: B:
+K:q
+P:
+Q:DISKCOPY
+K:1
+K:A
+K:B
+K:\x03
+P:
+T:DISKCOPY A: B:/X/X

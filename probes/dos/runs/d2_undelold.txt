@@ -1,0 +1,14 @@
+# UNDEL, run from the RAM disk, where the disk has no volume id
+O:UNDEL.COM
+N:noid
+N:file ONE.TXT="one\r\n"
+T:MODE 80
+T:RAMDISK 32
+T:COPY UNDEL.COM H:
+T:H:
+D:blank
+T:DEL A:ONE.TXT
+T:UNDEL A:
+T:UNDEL A:ONE.TXT
+T:UNDEL A:NONE.X
+T:DIR A:

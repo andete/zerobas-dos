@@ -1,0 +1,387 @@
+Result: on a write-protected disk ours stops at the first repair, the original after the question; the original COMMAND2.COM starts no .COM file from a disk without a volume id, ours does
+Command: sh probes/dos/runs/dos2tools.sh prot (2026-12-26; originals: MSXDOS2.SYS 2.30 3da0efc5, COMMAND2.COM 2.31 1d780393, the six programs of the 2.31 set)
+
+== 
+
+===== toolprot ST
+-- T:MODE 80
+   |MSX-DOS version 2.30
+   |Copyright (1990) ASCII Corporation
+   |
+   |A>{1B}x4MODE 80{1B}K{1B}x4
+   |A>{1B}x4
+-- D:ro
+-- Q:CHKDSK /F
+   |CHKDSK /F{1B}K{1B}x4
+   |
+   |\A.BIN
+   |   Allocation error, file size adjusted.
+   |
+   |2 lost clusters found in 1 chain.
+   |Convert lost chain to a file (Y/N)? 
+-- Q:Y
+   |Y
+   |
+   |\FILE0001.CHK recovered, size 2K
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+   |Abort, Retry or Ignore (A/R/I)? 
+-- Q:I
+   |I
+   |
+   |Error writing FAT 1.
+   |Error writing FAT 2.
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+-- Q:I
+   |I
+   |Error writing FAT 2.
+   |
+   |Error writing FAT 1.
+   |Error writing FAT 2.
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+-- Q:I
+   |I
+   |Error writing FAT 2.
+   |
+   |     354K total disk space
+   |       2K in 1 recovered file
+   |      31K in 4 user files
+   |     321K available disk space
+   |
+   |
+   |A>{1B}x4{1B}K{1B}x4
+   |A>{1B}x4
+-- Q:I
+   |I{1B}K{1B}x4
+   |
+   |*** Unrecognized command
+   |A>{1B}x4
+-- Q:I
+   |I{1B}K{1B}x4
+   |
+   |*** Unrecognized command
+   |A>{1B}x4
+-- Q:I
+-- facts vol_id: True
+-- facts dirty: 0
+-- facts fat: FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 FFF 022 FFF
+-- facts fat2: same
+-- facts deleted: []
+-- facts starts: MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 ABIN:31
+
+-- disk: free 321 lost 2; MSXDOS2.SYS 20 4870; COMMAND2.COM 20 15708; CHKDSK.COM 20 7701; A.BIN 20 1
+
+===== toolprota ST
+-- T:MODE 80
+   |MSX-DOS version 2.30
+   |Copyright (1990) ASCII Corporation
+   |
+   |A>{1B}x4MODE 80{1B}K{1B}x4
+   |A>{1B}x4
+-- D:ro
+-- Q:CHKDSK /F
+   |CHKDSK /F{1B}K{1B}x4
+   |
+   |\A.BIN
+   |   Allocation error, file size adjusted.
+   |
+   |2 lost clusters found in 1 chain.
+   |Convert lost chain to a file (Y/N)? 
+-- Q:Y
+   |Y
+   |
+   |\FILE0001.CHK recovered, size 2K
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+   |Abort, Retry or Ignore (A/R/I)? 
+-- T:A
+   |A
+   |
+   |*** Disk operation aborted
+   |
+   |A>{1B}x4{1B}K{1B}x4
+   |A>{1B}x4
+-- T:CHKDSK /F <NUL
+   |CHKDSK /F <NUL{1B}K{1B}x4
+   |
+   |\A.BIN
+   |   Allocation error, file size adjusted.
+   |
+   |2 lost clusters found in 1 chain.
+   |Convert lost chain to a file (Y/N)? 
+   |
+   |*** Standard input error: End of file
+   |
+   |A>{1B}x4
+-- T:CHKDSK /F <NUL
+-- facts vol_id: True
+-- facts dirty: 0
+-- facts fat: FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 FFF 022 FFF
+-- facts fat2: same
+-- facts deleted: []
+-- facts starts: MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 ABIN:31
+
+-- disk: free 321 lost 2; MSXDOS2.SYS 20 4870; COMMAND2.COM 20 15708; CHKDSK.COM 20 7701; A.BIN 20 1
+== ours
+ours: CHKDSK.COM 5c3afed6 DISKCOPY.COM 11dec834 FIXDISK.COM 1da74ece UNDEL.COM 18458ca9 XCOPY.COM f4682ece XDIR.COM 24b165fa
+
+===== toolprot ST; TIMEOUT at ['Q:I']
+-- T:MODE 80
+   |MSX-DOS version 2.30
+   |Copyright (1990) ASCII Corporation
+   |
+   |A>{1B}x4MODE 80{1B}K{1B}x4
+   |A>{1B}x4
+-- D:ro
+-- Q:CHKDSK /F
+   |CHKDSK /F{1B}K{1B}x4
+   |
+   |\A.BIN
+   |   Allocation error, file size adjusted.
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+-- Q:Y
+   |Y
+   |Abort, Retry or Ignore (A/R/I)? 
+   |Abort, Retry or Ignore (A/R/I)? 
+-- Q:I
+   |I
+   |
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+-- Q:I
+   |I
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+-- Q:I
+   |I
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+   |Abort, Retry or Ignore (A/R/I)? 
+-- Q:I
+   |I
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+-- Q:I
+   |I
+   |2 lost clusters found in 1 chain.
+   |Convert lost chain to a file (Y/N)? 
+   |Convert lost chain to a file (Y/N)? 
+-- Q:I
+-- facts vol_id: True
+-- facts dirty: 0
+-- facts fat: FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 FFF 022 FFF
+-- facts fat2: same
+-- facts deleted: []
+-- facts starts: MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 ABIN:31
+
+-- disk: free 321 lost 2; MSXDOS2.SYS 20 4870; COMMAND2.COM 20 15708; CHKDSK.COM 20 7701; A.BIN 20 1
+
+===== toolprota ST; TIMEOUT at ['T:CHKDSK /F <NUL', 'T:CHKDSK /F <NUL']
+-- T:MODE 80
+   |MSX-DOS version 2.30
+   |Copyright (1990) ASCII Corporation
+   |
+   |A>{1B}x4MODE 80{1B}K{1B}x4
+   |A>{1B}x4
+-- D:ro
+-- Q:CHKDSK /F
+   |CHKDSK /F{1B}K{1B}x4
+   |
+   |\A.BIN
+   |   Allocation error, file size adjusted.
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+-- Q:Y
+   |Y
+   |Abort, Retry or Ignore (A/R/I)? 
+   |Abort, Retry or Ignore (A/R/I)? 
+-- T:A
+   |A
+   |
+   |*** Disk operation aborted
+   |
+   |A>{1B}x4{1B}K{1B}x4
+   |A>{1B}x4
+-- T:CHKDSK /F <NUL
+   |CHKDSK /F <NUL{1B}K{1B}x4
+   |
+   |\A.BIN
+   |   Allocation error, file size adjusted.
+   |
+   |Write protected disk writing drive A:
+   |Abort, Retry or Ignore (A/R/I)? 
+-- T:CHKDSK /F <NUL
+-- facts vol_id: True
+-- facts dirty: 0
+-- facts fat: FF8 FFF 003 004 005 006 FFF 008 009 00A 00B 00C 00D 00E 00F 010 011 012 013 014 015 016 FFF 018 019 01A 01B 01C 01D 01E FFF 020 FFF 022 FFF
+-- facts fat2: same
+-- facts deleted: []
+-- facts starts: MSXDOS2SYS:2 COMMAND2COM:7 CHKDSKCOM:23 ABIN:31
+
+-- disk: free 321 lost 2; MSXDOS2.SYS 20 4870; COMMAND2.COM 20 15708; CHKDSK.COM 20 7701; A.BIN 20 1
+== 
+
+===== oldver ST
+-- T:MODE 80
+   |MSX-DOS version 2.30
+   |Copyright (1990) ASCII Corporation
+   |
+   |A>{1B}x4MODE 80{1B}K{1B}x4
+   |A>{1B}x4
+-- T:RAMDISK 32
+   |RAMDISK 32{1B}K{1B}x4
+   |A>{1B}x4
+-- D:blank
+-- T:OK
+   |OK{1B}K{1B}x4
+   |
+   |*** Wrong version of MSX-DOS
+   |A>{1B}x4
+-- T:B
+   |B{1B}K{1B}x4
+   |batch
+   |
+   |*** Wrong version of MSX-DOS
+   |A>{1B}x4
+-- T:COPY OK.COM H:
+   |COPY OK.COM H:{1B}K{1B}x4
+   |A>{1B}x4
+-- T:H:OK
+   |H:OK{1B}K{1B}x4
+   |O
+   |A>{1B}x4
+-- T:PATH H:\
+   |PATH H:\{1B}K{1B}x4
+   |A>{1B}x4
+-- T:OK
+   |OK{1B}K{1B}x4
+   |
+   |*** Wrong version of MSX-DOS
+   |A>{1B}x4
+-- T:H:
+   |H:{1B}K{1B}x4
+   |H>{1B}x4
+-- T:OK
+   |OK{1B}K{1B}x4
+   |O
+   |H>{1B}x4
+-- T:A:OK
+   |A:OK{1B}K{1B}x4
+   |
+   |*** Wrong version of MSX-DOS
+   |H>{1B}x4
+-- T:COMMAND2 ECHO x
+   |COMMAND2 ECHO x{1B}K{1B}x4
+   |
+   |*** Unrecognized command
+   |H>{1B}x4
+-- T:DIR A:
+   |DIR A:{1B}K{1B}x4
+   | Volume in drive A: has no name
+   | Directory of A:\
+   |
+   |MSXDOS2  SYS      4870
+   |COMMAND2 COM     15708
+   |OK       COM         8 26-12-01 10:00a
+   |B        BAT        16 26-12-01 10:00a
+   | 20K in 4 files 331K free
+   |H>{1B}x4
+-- D:main
+-- T:VER
+   |VER{1B}K{1B}x4
+   |MSX-DOS kernel version 2.30
+   |MSXDOS2.SYS version 2.30
+   |COMMAND2.COM version 2.31
+   |Copyright 1991 ASCII Corporation
+   |H>{1B}x4
+-- T:VER
+-- disk: free 333 lost 0; MSXDOS2.SYS 20 4870; COMMAND2.COM 20 15708
+-- blank: free 331 lost 0; MSXDOS2.SYS 20 4870; COMMAND2.COM 20 15708; OK.COM 20 8; B.BAT 20 16
+== ours
+ours: CHKDSK.COM 5c3afed6 COMMAND.COM f54425d5 COMMAND2.COM f3fe6abf DISKCOPY.COM 11dec834 FIXDISK.COM 1da74ece MSXDOS.SYS 8521c44c MSXDOS2.SYS f3652e3a UNDEL.COM 18458ca9 XCOPY.COM f4682ece XDIR.COM 24b165fa
+
+===== oldver ST
+-- T:MODE 80
+   |MSX-DOS version 2.30
+   |zerobas-dos, BSD-2-Clause
+   |
+   |A>{1B}x4MODE 80{1B}K{1B}x4
+   |A>{1B}x4
+-- T:RAMDISK 32
+   |RAMDISK 32{1B}K{1B}x4
+   |A>{1B}x4
+-- D:blank
+-- T:OK
+   |OK{1B}K{1B}x4
+   |O
+   |A>{1B}x4
+-- T:B
+   |B{1B}K{1B}x4
+   |batch
+   |O
+   |A>{1B}x4
+-- T:COPY OK.COM H:
+   |COPY OK.COM H:{1B}K{1B}x4
+   |A>{1B}x4
+-- T:H:OK
+   |H:OK{1B}K{1B}x4
+   |O
+   |A>{1B}x4
+-- T:PATH H:\
+   |PATH H:\{1B}K{1B}x4
+   |A>{1B}x4
+-- T:OK
+   |OK{1B}K{1B}x4
+   |O
+   |A>{1B}x4
+-- T:H:
+   |H:{1B}K{1B}x4
+   |H>{1B}x4
+-- T:OK
+   |OK{1B}K{1B}x4
+   |O
+   |H>{1B}x4
+-- T:A:OK
+   |A:OK{1B}K{1B}x4
+   |O
+   |H>{1B}x4
+-- T:COMMAND2 ECHO x
+   |COMMAND2 ECHO x{1B}K{1B}x4
+   |
+   |*** Unrecognized command
+   |H>{1B}x4
+-- T:DIR A:
+   |DIR A:{1B}K{1B}x4
+   | Volume in drive A: has no name
+   | Directory of A:\
+   |
+   |MSXDOS2  SYS      4870
+   |COMMAND2 COM     15708
+   |OK       COM         8 26-12-01 10:00a
+   |B        BAT        16 26-12-01 10:00a
+   | 20K in 4 files 331K free
+   |H>{1B}x4
+-- D:main
+-- T:VER
+   |VER{1B}K{1B}x4
+   |MSX-DOS kernel version 2.30
+   |MSXDOS2.SYS version 2.30
+   |COMMAND2.COM version 2.31
+   |Copyright 2026 zerobas-dos (BSD)
+   |H>{1B}x4
+-- T:VER
+-- disk: free 333 lost 0; MSXDOS2.SYS 20 4870; COMMAND2.COM 20 15708
+-- blank: free 331 lost 0; MSXDOS2.SYS 20 4870; COMMAND2.COM 20 15708; OK.COM 20 8; B.BAT 20 16

@@ -1,0 +1,29 @@
+# XCOPY: names that become the same; attributes; a target that is there already; a directory in the way
+O:XCOPY.COM
+F:A.TXT="a"
+F:A.DOC="doc"
+F:B.TXT@23="b"
+F:C.TXT="c"
+Z:dir SUB
+Z:dir T
+Z:dir T\C.TXT
+Z:dir HD
+Z:file HD\X.TXT="x"
+T:MODE 80
+T:XCOPY A.* T\*.Q
+T:XCOPY A.* T\*.Q
+T:XCOPY B.TXT T /H
+T:XCOPY C.TXT T
+T:XCOPY *.TXT T\Z /H
+T:ATDIR +H HD
+T:XCOPY *.X SUB /S/E
+T:XCOPY *.X SUB /S/E/H
+T:XCOPY /H/P/X
+T:XCOPY A.TXT /T T
+T:XCOPY A.TXT T/A/M
+T:ATTRIB +R A.TXT
+T:XCOPY A.TXT T /M
+T:XCOPY T
+T:XCOPY T\*.Q A.DOC
+T:DIR T
+T:DIR SUB
