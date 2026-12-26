@@ -26,13 +26,14 @@ TCLSH = shutil.which("tclsh") or "tclsh"
 MARK = bytes.fromhex("D1E2C3B4A5968778")      # a marker no plausible table holds, planted in masked RAM
 
 
-def stubs(mem_hex, slots):
+def stubs(mem_hex, slots, ports=(3, 2, 1, 0)):
     """Tcl stubs: a 64 KB RAM image and the slot each page shows."""
     return "\n".join([
         f"set ::mem [binary format H* {mem_hex}]",
         f"set ::slots {{{' '.join('{' + s + '}' for s in slots)}}}",
         "proc get_selected_slot {p} { return [lindex $::slots $p] }",
         "proc debug {op what a {n 1}} {",
+        f"  if {{$what eq {{ioports}}}} {{ return [lindex {{{' '.join(str(p) for p in ports)}}} [expr {{$a - 0xFC}}]] }}",
         "  if {$what eq {VRAM}} { return [string repeat \\x20 $n] }",
         "  if {$op eq {read}} { binary scan [string index $::mem $a] cu v; return $v }",
         "  return [string range $::mem $a [expr {$a + $n - 1}]] }",
@@ -49,10 +50,13 @@ def run_tcl(script):
     return p.stdout
 
 
-def capture(mem, reads, own=(), slots=("0 0", "0 0", "0 0", "0 0"), variant=None):
+def capture(mem, reads, own=(), slots=("0 0", "0 0", "0 0", "0 0"), variant=None,
+            mapper=None, ports=(3, 2, 1, 0)):
     """Run cap::read for each (addr, len) over `mem`; returns the decoded segments per read. `variant` patches the
     library for a control."""
-    pre = DC.tcl_prelude(own=own, salt="testsalt")
+    pre = DC.tcl_prelude(own=own, salt="testsalt", mapper=mapper)
+    if variant == "nomapper":    # the DOS 1 rule: the slot alone decides
+        pre += "set cap::tpa {}\n"
     if variant == "nomask":
         pre += "proc cap::class {a} { return 0 }\n"
     elif variant == "allmask":
@@ -62,7 +66,7 @@ def capture(mem, reads, own=(), slots=("0 0", "0 0", "0 0", "0 0"), variant=None
                 "  for {set a $addr} {$a < $addr + $len} {incr a} { lappend b $a [debug read memory $a] }\n"
                 "  return [list [list M $addr $len [list [format %02x:%s [expr {$addr >> 8}] [cap::_fnv $b]]]]] }\n")
     body = "".join(f"puts [cap::read {a} {n}]\n" for a, n in reads)
-    out = run_tcl(stubs(bytes(mem).hex(), slots) + pre + body)
+    out = run_tcl(stubs(bytes(mem).hex(), slots, ports) + pre + body)
     return [DC.segments(line) for line in out.splitlines()]
 
 
@@ -164,6 +168,29 @@ def rom_page_not_read(variant=None):
     segs = capture(m, [(0x0000, 0x4000)], own=[(0x0100, 0x0200, "test")], slots=("0 0", "3 0", "3 0", "3 0"),
                    variant=variant)[0]
     return MARK not in data_bytes(segs) and all(s["kind"] == "N" for s in segs)
+
+
+@check
+def kernel_segment_not_read(variant=None):
+    """MSX-DOS 2: RAM in every page, but the kernel's segments (14, 13 of 16) are in pages 0 and 2. The published
+    page-0 cells and an own range there are not returned nor hashed; page 1, the program's segment, still is. The
+    register's unused bits read as ones (F0h | segment)."""
+    m = base_mem()
+    m[0x0080:0x0088] = MARK
+    m[0x8000:0x8008] = MARK
+    p0, p1, p2 = capture(m, [(0x0000, 0x4000), (0x4000, 0x10), (0x8000, 0x4000)],
+                         own=[(0x0100, 0x0200, "test"), (0x4000, 0x4010, "test"), (0x8000, 0x8010, "test")],
+                         mapper=((3, 2, 1), 16), ports=(0xFE, 0xF2, 0xFD, 0xF0), variant=variant)
+    return all(s["kind"] == "N" for s in p0 + p2) and data_bytes(p1) == bytes(m[0x4000:0x4010])
+
+
+@check
+def own_segments_read(variant=None):
+    """MSX-DOS 2 with the program's own segments in place: its ranges and the published cells are returned."""
+    m = base_mem()
+    segs = capture(m, [(0x0080, 8), (0x8000, 0x10)], own=[(0x8000, 0x8010, "test")], mapper=((3, 2, 1), 16),
+                   ports=(0xF3, 0xF2, 0xF1, 0xF0), variant=variant)
+    return [data_bytes(s) for s in segs] == [bytes(m[0x80:0x88]), bytes(m[0x8000:0x8010])]
 
 
 def pair_run(variant=None):
@@ -307,7 +334,8 @@ def disk_checks():
 
 
 # the rival each check must reject: "nomask" (every byte readable) unless named here
-CONTROL = {"block_rule_no_window": "window", "own_range_returned": "allmask"}
+CONTROL = {"block_rule_no_window": "window", "own_range_returned": "allmask", "kernel_segment_not_read": "nomapper",
+           "own_segments_read": "allmask"}
 
 
 def main():

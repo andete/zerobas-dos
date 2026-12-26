@@ -17,6 +17,9 @@
 #   3. A masked byte is hashed only as part of its whole 256-byte block (all masked RAM bytes of the block, whatever
 #      the request covered), so no choice of window can single a byte out; a block with fewer than MINHASH masked
 #      bytes gets no hash at all.
+#   2b. With a memory mapper (MSX-DOS 2: cap::tpa set, tcl_prelude's `mapper`), RAM in pages 0-2 counts only while the
+#      program's own segment is selected there: the kernel runs from a RAM segment in page 0, over the same addresses
+#      as the published page-0 cells. Any other segment is "not RAM": neither returned nor hashed.
 #   4. VRAM: only the current text screen's name table (cap::screen). The pattern tables hold the reference's font.
 #
 # Output of cap::read: one Tcl list per segment
@@ -31,6 +34,8 @@ namespace eval cap {
     variable code {}       ;# {start end name} -- masked always
     variable own {}        ;# {start end reason} -- the probe's own ranges
     variable MINHASH 16
+    variable tpa {}        ;# {p0 p1 p2}: the segment numbers of the program's own 64K in pages 0-2; {} = no mapper rule
+    variable segmask 255   ;# the register bits that count: the mapper's number of segments - 1
 }
 
 proc cap::_in {a ranges} {
@@ -43,8 +48,14 @@ proc cap::_in {a ranges} {
 # which of pages 0-3 show RAM; taken once per cap::read (the probe is paused while a Tcl callback runs)
 proc cap::_slots {} {
     variable ramp {}
+    variable tpa
+    variable segmask
     for {set p 0} {$p < 4} {incr p} {
-        lappend ramp [expr {$p == 3 || [get_selected_slot $p] eq [get_selected_slot 3]}]
+        set ok [expr {$p == 3 || [get_selected_slot $p] eq [get_selected_slot 3]}]
+        if {$ok && $p < 3 && [llength $tpa]} {     ;# the mapper's page register, I/O port FCh + page
+            set ok [expr {([debug read ioports [expr {0xFC + $p}]] & $segmask) == ([lindex $tpa $p] & $segmask)}]
+        }
+        lappend ramp $ok
     }
 }
 
@@ -152,6 +163,8 @@ proc cap::_pair_ok {a} {
     variable code
     variable pair_code
     variable pair_pages
+    variable tpa
+    if {$a < 0xC000 && [llength $tpa]} { return 0 }     ;# no pair work below page 3 with a mapper in use
     if {$a < 0 || $a >= 0xFFFF} { return 0 }
     if {$a < 0xC000 && !($pair_code && [lindex $pair_pages [expr {$a >> 14}]])} { return 0 }
     return [expr {$pair_code || ![cap::_in $a $code]}]

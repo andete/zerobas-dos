@@ -1,0 +1,505 @@
+Result: 2026-12-26, the original COMMAND2.COM 2.31 works on a stand-in MSXDOS2.SYS (dos2pub.asm) that calls the kernel through published entries only, on kernels 2.20, 2.30 and 2.31: prompt, VER, MD, COPY, DIR, TYPE, SET, a program, 32 KB of file data over page 1 by handle and by FCB, and a disk error aborted. Against the original MSXDOS2.SYS it lacks the start message and the Abort / Retry question, which the stand-in leaves out. The Ctrl-C step (!ctrlc) is not a test: its keys meet the program still running, on the original too.
+
+#### the stand-in
+MSXDOS2.SYS: dos2pub.asm, 1158 bytes
+
+===== C20 
+-- boot
+   |  A>.
+-- VER
+   |  A>VER
+   |  MSX-DOS kernel version 2.20
+   |  stand-in of zerobas-dos, 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporation
+   |  A>.
+-- MD SUB
+   |  A>MD SUB
+   |  A>.
+-- COPY OWN.TXT SUB
+   |  A>COPY OWN.TXT SUB
+   |  A>.
+-- DIR SUB
+   |  A>DIR SUB
+   |   Volume in drive A: has no name
+   |   Directory of A:\SUB
+   |  .               <dir>  12-26-26
+   |  ..              <dir>  12-26-26
+   |  OWN      TXT        17
+   |   17 bytes in 3 files    299K free
+   |  A>.
+-- TYPE SUB\\OWN.TXT
+   |  A>TYPE SUB\OWN.TXT
+   |  a file of ours
+   |  A>.
+-- SET FOO=BAR
+   |  A>SET FOO=BAR
+   |  A>.
+-- SET FOO
+   |  A>SET FOO
+   |  BAR
+   |  A>.
+-- HELLO
+   |  A>HELLO
+   |  HELLO RAN
+   |  A>.
+-- DOS2RD
+   |  A>DOS2RD
+-- !ctrlc
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>
+-- DIR, no disk
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>CBCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  *** Disk operation aborted
+   |  A>.
+-- !eject
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>CBCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  *** Disk operation aborted
+   |  A>A.
+-- VER
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>CBCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  *** Disk operation aborted
+   |  A>ACLS
+   |  *** Unrecognized command
+   |  A>VER
+   |  MSX-DOS kernel version 2.20
+   |  stand-in of zerobas-dos, 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporation
+   |  A>.
+
+===== ST 
+-- boot
+   |  A>.
+-- VER
+   |  A>VER
+   |  MSX-DOS kernel version 2.30
+   |  stand-in of zerobas-dos, 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  ion
+   |  A>.
+-- MD SUB
+   |  A>MD SUB
+   |  A>.
+-- COPY OWN.TXT SUB
+   |  A>COPY OWN.TXT SUB
+   |  A>.
+-- DIR SUB
+   |  A>DIR SUB
+   |   Volume in drive A: has no na
+   |  me
+   |   Directory of A:\SUB
+   |  .               <dir>
+   |  ..              <dir>
+   |  OWN      TXT        17
+   |   17 bytes in 3 files    299K
+   |  free
+   |  A>.
+-- TYPE SUB\\OWN.TXT
+   |  A>TYPE SUB\OWN.TXT
+   |  a file of ours
+   |  A>.
+-- SET FOO=BAR
+   |  A>SET FOO=BAR
+   |  A>.
+-- SET FOO
+   |  A>SET FOO
+   |  BAR
+   |  A>.
+-- HELLO
+   |  A>HELLO
+   |  HELLO RAN
+   |  A>.
+-- DOS2RD
+   |  A>DOS2RD
+   |  HANDLE OK
+-- !ctrlc
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>ABC.
+-- DIR, no disk
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>ABCCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  *** Disk operation aborted
+   |  A>.
+-- !eject
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>ABCCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  *** Disk operation aborted
+   |  A>A.
+-- VER
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>ABCCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  *** Disk operation aborted
+   |  A>ACLS
+   |  *** Unrecognized command
+   |  A>VER
+   |  MSX-DOS kernel version 2.30
+   |  stand-in of zerobas-dos, 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  ion
+   |  A>.
+
+===== GT 
+-- boot
+   |  A>.
+-- VER
+   |  A>VER
+   |  MSX-DOS kernel version 2.31
+   |  stand-in of zerobas-dos, 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  ion
+   |  A>.
+-- MD SUB
+   |  A>MD SUB
+   |  A>.
+-- COPY OWN.TXT SUB
+   |  A>COPY OWN.TXT SUB
+   |  A>.
+-- DIR SUB
+   |  A>DIR SUB
+   |   Volume in drive A: has no na
+   |  me
+   |   Directory of A:\SUB
+   |  .               <dir>
+   |  ..              <dir>
+   |  OWN      TXT        17
+   |   17 bytes in 3 files    299K
+   |  free
+   |  A>.
+-- TYPE SUB\\OWN.TXT
+   |  A>TYPE SUB\OWN.TXT
+   |  a file of ours
+   |  A>.
+-- SET FOO=BAR
+   |  A>SET FOO=BAR
+   |  A>.
+-- SET FOO
+   |  A>SET FOO
+   |  BAR
+   |  A>.
+-- HELLO
+   |  A>HELLO
+   |  HELLO RAN
+   |  A>.
+-- DOS2RD
+   |  A>DOS2RD
+   |  HANDLE OK
+-- !ctrlc
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>ABC.
+-- DIR, no disk
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>ABCCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  *** Disk operation aborted
+   |  A>.
+-- !eject
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>ABCCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  *** Disk operation aborted
+   |  A>A.
+-- VER
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>ABCCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  *** Disk operation aborted
+   |  A>ACLS
+   |  *** Unrecognized command
+   |  A>VER
+   |  MSX-DOS kernel version 2.31
+   |  stand-in of zerobas-dos, 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  ion
+   |  A>.
+
+#### the original MSXDOS2.SYS 2.30, the same commands
+MSXDOS2.SYS: the original
+
+===== C20 
+-- boot
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corporation
+   |  A>.
+-- VER
+   |  A>VER
+   |  MSX-DOS kernel version 2.20
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporation
+   |  A>.
+-- MD SUB
+   |  A>MD SUB
+   |  A>.
+-- COPY OWN.TXT SUB
+   |  A>COPY OWN.TXT SUB
+   |  A>.
+-- DIR SUB
+   |  A>DIR SUB
+   |   Volume in drive A: has no name
+   |   Directory of A:\SUB
+   |  .               <dir>  12-26-26
+   |  ..              <dir>  12-26-26
+   |  OWN      TXT        17
+   |   17 bytes in 3 files    296K free
+   |  A>.
+-- TYPE SUB\\OWN.TXT
+   |  A>TYPE SUB\OWN.TXT
+   |  a file of ours
+   |  A>.
+-- SET FOO=BAR
+   |  A>SET FOO=BAR
+   |  A>.
+-- SET FOO
+   |  A>SET FOO
+   |  BAR
+   |  A>.
+-- HELLO
+   |  A>HELLO
+   |  HELLO RAN
+   |  A>.
+-- DOS2RD
+   |  A>DOS2RD
+-- !ctrlc
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+-- DIR, no disk
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>CLSCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  Not ready reading drive A:
+   |  Abort or Retry (A/R)? .
+-- !eject
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>CLSCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  Not ready reading drive A:
+   |  Abort or Retry (A/R)? A
+   |  *** Disk operation aborted
+   |  A>.
+-- VER
+   |  A>VER
+   |  MSX-DOS kernel version 2.20
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporation
+   |  A>.
+
+===== ST 
+-- boot
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corpor
+   |  ation
+   |  A>.
+-- VER
+   |  A>VER
+   |  MSX-DOS kernel version 2.30
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  ion
+   |  A>.
+-- MD SUB
+   |  A>MD SUB
+   |  A>.
+-- COPY OWN.TXT SUB
+   |  A>COPY OWN.TXT SUB
+   |  A>.
+-- DIR SUB
+   |  A>DIR SUB
+   |   Volume in drive A: has no na
+   |  me
+   |   Directory of A:\SUB
+   |  .               <dir>
+   |  ..              <dir>
+   |  OWN      TXT        17
+   |   17 bytes in 3 files    296K
+   |  free
+   |  A>.
+-- TYPE SUB\\OWN.TXT
+   |  A>TYPE SUB\OWN.TXT
+   |  a file of ours
+   |  A>.
+-- SET FOO=BAR
+   |  A>SET FOO=BAR
+   |  A>.
+-- SET FOO
+   |  A>SET FOO
+   |  BAR
+   |  A>.
+-- HELLO
+   |  A>HELLO
+   |  HELLO RAN
+   |  A>.
+-- DOS2RD
+   |  A>DOS2RD
+   |  HANDLE OK
+-- !ctrlc
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>B.
+-- DIR, no disk
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>BCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  Not ready reading drive A:
+   |  Abort or Retry (A/R)? .
+-- !eject
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>BCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  Not ready reading drive A:
+   |  Abort or Retry (A/R)? A
+   |  *** Disk operation aborted
+   |  A>.
+-- VER
+   |  A>VER
+   |  MSX-DOS kernel version 2.30
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  ion
+   |  A>.
+
+===== GT 
+-- boot
+   |  MSX-DOS version 2.30
+   |  Copyright (1990) ASCII Corpor
+   |  ation
+   |  A>.
+-- VER
+   |  A>VER
+   |  MSX-DOS kernel version 2.31
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  ion
+   |  A>.
+-- MD SUB
+   |  A>MD SUB
+   |  A>.
+-- COPY OWN.TXT SUB
+   |  A>COPY OWN.TXT SUB
+   |  A>.
+-- DIR SUB
+   |  A>DIR SUB
+   |   Volume in drive A: has no na
+   |  me
+   |   Directory of A:\SUB
+   |  .               <dir>
+   |  ..              <dir>
+   |  OWN      TXT        17
+   |   17 bytes in 3 files    296K
+   |  free
+   |  A>.
+-- TYPE SUB\\OWN.TXT
+   |  A>TYPE SUB\OWN.TXT
+   |  a file of ours
+   |  A>.
+-- SET FOO=BAR
+   |  A>SET FOO=BAR
+   |  A>.
+-- SET FOO
+   |  A>SET FOO
+   |  BAR
+   |  A>.
+-- HELLO
+   |  A>HELLO
+   |  HELLO RAN
+   |  A>.
+-- DOS2RD
+   |  A>DOS2RD
+   |  HANDLE OK
+-- !ctrlc
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>B.
+-- DIR, no disk
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>BCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  Not ready reading drive A:
+   |  Abort or Retry (A/R)? .
+-- !eject
+   |  A>DOS2RD
+   |  HANDLE OK
+   |  FCB OK
+   |  A>BCLS
+   |  *** Unrecognized command
+   |  A>DIR
+   |  Not ready reading drive A:
+   |  Abort or Retry (A/R)? A
+   |  *** Disk operation aborted
+   |  A>.
+-- VER
+   |  A>VER
+   |  MSX-DOS kernel version 2.31
+   |  MSXDOS2.SYS version 2.30
+   |  COMMAND2.COM version 2.31
+   |  Copyright 1991 ASCII Corporat
+   |  ion
+   |  A>.

@@ -58,10 +58,15 @@ def _tcl_list(rows):
     return "{" + " ".join("{%d %d {%s}}" % (s, e, n.replace("{", "(").replace("}", ")")) for s, e, n, *_ in rows) + "}"
 
 
-def tcl_prelude(own=(), salt=None):
+def tcl_prelude(own=(), salt=None, mapper=None):
     """Tcl that loads capture.tcl and sets its tables. `own`: (start, end exclusive, reason) ranges the probe owns
     (its program image, its buffers); CODE stays masked inside them. `salt`: per run by default, so hashes compare
-    within one run only."""
+    within one run only. `mapper`: ((seg0, seg1, seg2), segments) under MSX-DOS 2 -- the program's own segments in pages
+    0-2 and the mapper's size (a power of two); a page showing any other segment is not read."""
+    if mapper is not None:
+        segs, total = mapper
+        if len(segs) != 3 or total < 8 or total & (total - 1) or any(not 0 <= s < total for s in segs):
+            raise ValueError(f"mapper {mapper}: three segments and a power-of-two size, 8 or more")
     for s, e, r in own:
         if not (0 <= s < e <= 0x10000) or not r:
             raise ValueError(f"own range {s:#x}-{e:#x} needs bounds inside memory and a reason")
@@ -71,6 +76,7 @@ def tcl_prelude(own=(), salt=None):
         f"set cap::salt {{{salt}}}",
         f"set cap::readable {_tcl_list(READABLE)}",
         f"set cap::code {_tcl_list(CODE)}",
+        *([f"set cap::tpa {{{' '.join(str(s) for s in mapper[0])}}}", f"set cap::segmask {mapper[1] - 1}"] if mapper else []),
         f"set cap::own {_tcl_list([(s, e, r) for s, e, r in own])}",
         "",
     ])

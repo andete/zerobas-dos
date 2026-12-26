@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # MSX-DOS 2 — plan (DRAFT, 2026-12-26)
 
-Nothing is built yet, and MSX-DOS 1 stays as it is. Points marked **ruled** are Joost's; the rest is proposed.
+Phase 1 is done: **go** (below). Nothing of the product is built yet, and MSX-DOS 1 stays as it is. Points marked **ruled** are Joost's; the rest is proposed.
 
 ## Scope
 
@@ -14,8 +14,10 @@ Nothing is built yet, and MSX-DOS 1 stays as it is. Points marked **ruled** are 
 - Proposed: in this repository, beside MSX-DOS 1. Shared: the probes, the comparator, the clean-room rules, CI, the
   release script. Its own: `src/msxdos2/`, `src/command2/`, `tests/recorded2/`, doc pages, a release zip and a version
   number.
-- Not in scope: the kernel, Disk BASIC 2, FAT16, hard-disk drivers. The separate tools of the DOS 2 disk
-  (CHKDSK and others) are for later.
+- **Wanted (Joost, 2026-12-26):** our own XCOPY "and friends" beside COMMAND2.COM: XCOPY, XDIR, CHKDSK, DISKCOPY,
+  FIXDISK, UNDEL. KMODE (kanji mode, in the Japanese set) only if asked for. They are ordinary programs on the published
+  calls, so they do not depend on the two system files and can be written in any order.
+- Not in scope: the kernel, Disk BASIC 2, FAT16, hard-disk drivers.
 
 ## Versions
 
@@ -53,7 +55,7 @@ The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
 | | contract | new for DOS 2 |
 | --- | --- | --- |
 | A | boot-in | published (System 2.00, 2.2): the kernel looks for MSXDOS2.SYS in the root of the boot drive, then of every drive, reads it to `$0100` and jumps there; page 0 is already set up. The boot sector is called once first, so a disk can start something of its own, but unlike DOS 1 it does not load the system |
-| B | kernel surface | outline published (System 2.00, 2.4): MSXDOS2.SYS moves itself to the top of page 3, points `$0005` and `$F37D` at its own entry, copies parameters through its own page-3 buffers, pages in the kernel's code and data segments and calls it in page 0; it takes disk errors and aborts from `KDSK_VECT` and `KAB_VECT`. Not published as far as read: the addresses and registers. Those are the main thing to measure |
+| B | kernel surface | outline published (System 2.00, 2.4): MSXDOS2.SYS moves itself to the top of page 3, points `$0005` and `$F37D` at its own entry, copies parameters through its own page-3 buffers, pages in the kernel's code and data segments and calls it in page 0; it takes disk errors and aborts from `KDSK_VECT` and `KAB_VECT`. The addresses are not published, **and not needed: `$F37D` and the published vectors do the job** ([dos2.md](interface/dos2.md)) |
 | C | program environment | 49 calls 40h-70h beside the CP/M-style ones; mapper support routines; abort and disk-error handlers; environment strings; standard file handles |
 | D | shell loading | the SHELL item, fork / join around a program, reload after it, the "Insert COMMAND2.COM disk" path |
 | E | user | 33 internal commands (39 names) by the 2.20 manual; CHKDSK, DISKCOPY, FIXDISK, UNDEL, XCOPY and XDIR are separate programs; paths, pipes and redirection, history and line editing, environment items, AUTOEXEC / REBOOT |
@@ -61,19 +63,25 @@ The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
 ## Phases
 
 1. **Size it.** Versions on hand; the call list MSXDOS2.SYS makes at boot and per function; which functions it handles
-   itself. Ends with a go / no-go on contract B.
+   itself. Ends with a go / no-go on contract B. **Done 2026-12-26: go** ([dos2.md](interface/dos2.md)): the original
+   COMMAND2.COM works on a 1 KB stand-in that uses only published kernel entries, the same on the three kernels.
+   So MSXDOS2.SYS is the small part, and most of the work is COMMAND2.COM.
 2. **Record.** Sessions for every command under the original files on the reference kernels: the acceptance bar.
 3. **MSXDOS2.SYS**, tested with the original COMMAND2.COM.
 4. **COMMAND2.COM**: line editor and simple commands; directories and file commands; batch files and environment;
    redirection and pipes. Tested with the original MSXDOS2.SYS too.
-5. **Programs, real hardware, release.** Later: zerobas's kernel.
+5. **The separate tools:** XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK, UNDEL, each with its page and recorded answers.
+6. **Programs, real hardware, release.** Later: zerobas's kernel.
+
+**The documentation is as much part of the release as the files (Joost, 2026-12-26), as for DOS 1.** Every phase ends
+with its pages: the interfaces as they are measured, one page per command, each statement with its evidence. A release
+without them is not finished.
 
 ## Risks
 
-- Contract B needs addresses that no document read so far names, and they may differ between kernels 2.20, 2.30 and
-  2.31. DOS 1 had the same problem and it was solved by measuring.
-- The capture tool's list of readable memory is DOS 1's. It must be redrawn for DOS 2, where memory is switched by the
-  mapper, before any memory is read.
+- Going through `$F37D` may cost speed, or differ in a case not tried yet: Ctrl-C, retry and ignore, the disk-change
+  question, `BASIC` and back are open. The unpublished direct way stays a fallback, and would need a ruling first.
+- CHKDSK, FIXDISK and UNDEL repair disks: a mistake there loses data. They come last and need the hardest tests.
 - COMMAND2.COM is about three times COMMAND.COM (15.5 KB against 5 KB).
 - CI has no free DOS 2 kernel of ours to run on. Whether a Nextor ROM may be used there has to be checked against its
   licence.

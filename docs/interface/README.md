@@ -83,4 +83,4 @@ buffers and the DPBs below. Drive A's DPB, `$F197` on the NMS 8250, is `$F0CF` a
 ## What is still open
 
 The open lists on each page; the whole map, with the probe that closes each row, is
-[spec-completeness.md](../spec-completeness.md).
+[spec-completeness.md](../spec-completeness.md). MSX-DOS 2 has begun its own page: [dos2.md](dos2.md).
