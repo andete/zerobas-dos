@@ -1,4 +1,4 @@
-- [ ] **MSX-DOS 2 IN THE RELEASE BUILD: THE FILES AND THE DOCUMENTATION (D-DOS2REL).**
+- [x] **MSX-DOS 2 IN THE RELEASE BUILD: THE FILES AND THE DOCUMENTATION (D-DOS2REL).**
       🎚️ TIER 2 — Joost 2026-12-26: "don't forget to also update the docs and the released files as part of the build in
       the end". Filed 2026-12-26. After D-DOS2PROG. `make release` ([make_release.py](../../tools/make_release.py)) packs
       only MSXDOS.SYS and COMMAND.COM today. To do:
@@ -12,3 +12,6 @@
       without it.
       ✅ 2026-12-27: (1) and (2) done. `make release` packs both; the MSX-DOS 2 disk was started on seven machines
       ([dos2rel](../../evidence/dos2rel_20261227.out)). The zip is called "unreleased" until (3), which is open.
+      ✅ 2026-12-27: (3) done. Joost: "1.1 is good, publish it now". Release
+      [v1.1](https://github.com/andete/zerobas-dos/releases/tag/v1.1), one version number for MSX-DOS 1 and 2, with KMODE as the seventh
+      tool. A clean checkout of the commit builds both zips byte for byte, and the downloaded zips are the same.
