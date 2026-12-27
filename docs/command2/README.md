@@ -9,6 +9,8 @@ What each command of MSX-DOS 2 does, as measured on ASCII's files: **MSXDOS2.SYS
 kernels 2.20 (Philips NMS 8250 with ASCII's cartridge), 2.30 (Panasonic FS-A1ST) and 2.31 (FS-A1GT). zerobas-dos's own
 pair ([MSXDOS2.SYS](../dos2-build.md), [COMMAND2.COM](../command2-build.md)) and [separate programs](../tools2-build.md) do the same; where ours differs, the page says so. Released since 1.1. MSX-DOS 1's commands are in [docs/command](../command/README.md).
 
+Each page first tells how to use the commands. A section "For implementers" at its end has the measurements, the details and what is still open.
+
 Measured on emulated machines.
 
 | page | what |

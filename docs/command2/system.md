@@ -3,72 +3,239 @@ Copyright (c) 2026 Joost Yervante Damad
 SPDX-License-Identifier: BSD-2-Clause
 -->
 
-# Disk and system: VOL, FORMAT, RAMDISK, ASSIGN, VERIFY, BUFFERS, VER, MODE, CLS, DATE, TIME, HELP
+# Disk and system
 
-## `VOL` `[M [system](../../tests/recorded2/d2_system.json), [ramdisk](../../tests/recorded2/d2_ramdisk.json)]`
+| command | what it is for |
+| --- | --- |
+| [FORMAT](#format) | make a disk ready for use |
+| [VOL](#vol) | show or change the name of a disk |
+| [RAMDISK](#ramdisk) | make a fast disk in memory |
+| [DATE](#date), [TIME](#time) | show or set the clock |
+| [MODE](#mode), [CLS](#cls) | set the width of the screen; clear it |
+| [VERIFY](#verify), [BUFFERS](#buffers) | safer or faster disk access |
+| [ASSIGN](#assign) | let one drive letter stand for another |
+| [VER](#ver) | show the versions |
+| [HELP](#help) | list the commands |
 
-`VOL [d:]` shows ` Volume in drive A: has no name` or ` Volume in drive A: is MY DISK    ` (11 characters, blanks included; a longer name is cut).
-`VOL [d:]name` sets it, blanks allowed. The name is an entry with attribute 28h in the root.
+In the lines that show how to type a command, `[ ]` is a part you can leave out and `d:` is a drive letter such as `A:`.
 
-## `FORMAT` `[M [format](../../tests/recorded2/d2_format.json), [twodrives](../../tests/recorded2/d2_twodrives.json)]`
+## FORMAT
 
-`FORMAT` alone; a parameter is `*** Invalid parameter`, a drive that does not exist `*** Invalid drive` `[M [odd2](../../tests/recorded2/d2_odd2.json)]`. Ours also takes `FORMAT d:`. It asks `Drive name? (A,B) `, then the disk ROM's own question (sides), then
-`All data on drive A: will be destroyed` / `Press any key to continue `. There is no message at the end. Two sides: 1440 sectors,
-2 per cluster, two FATs of 3, 112 root entries, media byte F9h, 713K free. One side: 354K free.
-
-## `RAMDISK` `[M [ramdisk](../../tests/recorded2/d2_ramdisk.json)]`
-
-Drive H:, made of 16 KB segments. `RAMDISK` shows the size, `RAMDISK=32K`, or `*** RAM disk does not exist`. `RAMDISK 32` makes one of
-at most 32 KB (29K free when empty), and prints nothing. If one is there: `Destroy all data on RAM disk (Y/N)? `; one key is enough;
-any size is rounded up to 16 KB; `/D` takes away the question. `RAMDISK 0 /D` and `RAMDISK /D` alone remove it `[M [odd2](../../tests/recorded2/d2_odd2.json)]`.
-
-## `ASSIGN` `[M [system](../../tests/recorded2/d2_system.json), [twodrives](../../tests/recorded2/d2_twodrives.json)]`
-
-`ASSIGN A: B:` lets A: mean B: from then on; `ASSIGN` alone undoes all. A drive that is not there: `*** Invalid drive`.
-
-## `VERIFY`, `BUFFERS` `[M [system](../../tests/recorded2/d2_system.json)]`
-
-`VERIFY` shows `VERIFY=ON`; `VERIFY ON` / `OFF` sets it. `BUFFERS` shows `BUFFERS=5`, the start value; `BUFFERS 10` or `BUFFERS=10` sets it.
-`BUFFERS 0` is taken without an error and shows 5 afterwards; 300 is `*** Invalid parameter`.
-
-## `VER` `[M [system](../../tests/recorded2/d2_system.json)]`
+Makes a disk ready for use. **Everything on the disk is lost**, and UNDEL can't bring it back.
 
 ```
-MSX-DOS kernel version 2.31
-MSXDOS2.SYS version 2.30
-COMMAND2.COM version 2.31
-Copyright 1991 ASCII Corporation
+FORMAT
 ```
 
-The second line is MSXDOS2.SYS's own text ([dos2.md](../interface/dos2.md)). Ours has its own last line, `Copyright 2026 zerobas-dos (BSD)`.
+It asks for the drive and the kind of disk. The choices come from the machine's own disk ROM, so they can look different on yours.
 
-## `MODE`, `CLS` `[M [system](../../tests/recorded2/d2_system.json), [dir](../../tests/recorded2/d2_dir.json)]`
+```
+A>FORMAT
 
-`MODE number`; 25, 32, 40 and 80 are measured. 0 and 81: `*** Invalid parameter`. MODE needs a number. CLS sends one 0Ch.
+Drive name? (A,B) A
 
-## `DATE` `[M [datetime](../../tests/recorded2/d2_datetime.json)]`
+1 - 1 side, double track
+2 - 2 sides,double track
+? 2
+All data on drive A: will be destroyed
+Press any key to continue
+```
 
-`DATE` shows `Current date is Tue 2026-12-01` and asks `Enter new date (yy-mm-dd): `; Return alone keeps it. A date after the command
-is set without a question. Without a DATE item there are no brackets `[M [odd4](../../tests/recorded2/d2_odd4.json)]`. The order and the text between them are the DATE item's, letters as typed there
-(`SET DATE=DD/MM/YY`: `(DD/MM/YY)`), **but the date itself is shown with `-`** (`29-02-2000`).
+Press Ctrl-C to stop before it begins. When the prompt is back, it is done: 713K free on a two-sided disk, 354K on a one-sided one.
 
-- The numbers may be parted by `-` or `.`, whatever the item says; the manual has more `[P]`. Left out numbers keep their value: ` - -19` changes the day only.
-- Two digits: 86 is 1986, 3 is 2003.
-- A year of two digits: 80 to 99 are 1980 to 1999, 0 to 79 are 2000 to 2079 `[M [gaps](../../tests/recorded2/d2_gaps.json) for 80, 81 and 82]`.
-- A wrong date, also after the command, is `*** Invalid date`, and **the question comes again** until it is answered. `DATE 85` is
-  wrong with the order year-month-day.
+The new disk has no system files. To make it start MSX-DOS 2, copy `MSXDOS2.SYS` and `COMMAND2.COM` onto it.
 
-## `TIME` `[M [datetime](../../tests/recorded2/d2_datetime.json)]`
+## VOL
 
-`TIME` shows `Current time is 10:03:15a` and asks `Enter new time: ` `[M [gaps](../../tests/recorded2/d2_gaps.json)]`. `16:45`, `11p`, `12:30a` and `1:2:3:4` are taken. A wrong one: `*** Invalid time`, and the question again.
+Shows or changes the name of a disk.
 
-## `HELP` `[M [help](../../tests/recorded2/d2_help.json)]`
+```
+VOL [d:][name]
+```
 
-`HELP` alone shows COMMAND2.COM's own list of the commands, three screens at 80 columns. `HELP ENV` shows the file ENV.HLP in the
-directory of the HELP item, with a pause at each full screen. No such file: `*** File for HELP not found`. With a file named HELP.HLP
-in place, `HELP` still shows its own list. The sessions use help files of our own.
-Ours has a list of its own, by subject and narrow enough for 40 columns; it has no help files yet, so a name gives the `not found` until some are in place.
+| example | what it does |
+| --- | --- |
+| `VOL` | shows ` Volume in drive A: has no name` |
+| `VOL B:MY DISK` | names the disk in drive B |
 
-## Open
+A name has at most 11 characters, blanks included; the rest is cut off. `DIR` shows it at the top.
+
+## RAMDISK
+
+Makes a disk in the computer's memory, drive `H:`. It is very fast, but **what is on it is gone when you switch the machine off**.
+
+```
+RAMDISK [size] [/D]
+```
+
+| example | what it does |
+| --- | --- |
+| `RAMDISK 32` | makes a RAM disk of at most 32 KB |
+| `RAMDISK` | shows the size: `RAMDISK=32K` |
+| `RAMDISK 0` | removes it, after a question |
+
+- The size is rounded up to a multiple of 16. If there is less memory free, the disk is smaller.
+- If there is a RAM disk already you are asked `Destroy all data on RAM disk (Y/N)?`. `/D` does it without asking.
+- To have one every time, put the command in [AUTOEXEC.BAT](batch.md#files-that-run-by-themselves).
+
+## DATE
+
+Shows the date, and lets you set it.
+
+```
+DATE [date]
+```
+
+```
+A>DATE
+
+Current date is Tue 2026-12-01
+Enter new date (yy-mm-dd):
+```
+
+Type a new date or just press Return to keep it. `DATE 2026-12-01` sets it at once.
+
+- The order is shown between the brackets. It depends on the machine; change it with [SET DATE](environment.md#the-items).
+- You can put a `-` or a `.` between the numbers.
+- A year of two digits: 80 to 99 is 1980 to 1999, 0 to 79 is 2000 to 2079.
+- After `*** Invalid date` it asks again. Return keeps the date as it was.
+
+## TIME
+
+Shows the time, and lets you set it.
+
+```
+TIME [time]
+```
+
+```
+A>TIME
+
+Current time is 10:03:15a
+Enter new time:
+```
+
+Type a new time or press Return to keep it. You can write `16:45`, `4:45p`, `11p` or `12:30a`: `a` is before noon, `p` after. `SET TIME=24` shows
+times in 24 hours.
+
+## MODE
+
+Sets how many characters fit on a line, and clears the screen.
+
+```
+MODE number
+```
+
+`MODE 80` gives 80 columns, `MODE 40` gives 40. The number can be 1 to 80.
+
+## CLS
+
+Clears the screen.
+
+## VERIFY
+
+Lets the machine check everything it writes to disk. That is safer, but slower.
+
+```
+VERIFY [ON|OFF]
+```
+
+`VERIFY` alone shows how it is now. A turbo R starts with `ON`, the MSX-DOS 2.20 cartridge with `OFF`. It only helps if the disk drive's own software
+supports it.
+
+## BUFFERS
+
+Sets how many disk buffers MSX-DOS uses. More buffers can make some programs faster, but take memory.
+
+```
+BUFFERS [number]
+```
+
+`BUFFERS` alone shows the number, 5 at the start. More than 10 rarely helps. If a command says `Not enough memory`, a lower number may solve
+it; below 3 the disk gets slow.
+
+## ASSIGN
+
+Lets one drive letter stand for another, for example for a program that insists on drive A.
+
+```
+ASSIGN [d: [d:]]
+```
+
+| example | what it does |
+| --- | --- |
+| `ASSIGN A: B:` | everything for drive A goes to drive B from now on |
+| `ASSIGN A:` | shows what A stands for: `A:=B:`, or `A:=A:` when it is normal |
+| `ASSIGN` | makes all drives normal again |
+
+## VER
+
+Shows the versions of the kernel in ROM, `MSXDOS2.SYS` and `COMMAND2.COM`.
+
+## HELP
+
+Shows a list of all commands.
+
+```
+HELP [name]
+```
+
+`HELP COPY` would show the help file COPY.HLP. zerobas-dos has no help files yet, so for now you get `*** File for HELP not found`. If you have or
+write any, put them in the directory `A:\HELP`, or name another one with [SET HELP](environment.md#the-items).
+
+## Differences from the original
+
+- **HELP** shows a list of our own, by subject, that also fits on 40 columns.
+- **VER** ends with `Copyright 2026 zerobas-dos (BSD)`.
+- **FORMAT** also takes a drive: `FORMAT B:`.
+
+---
+
+## For implementers
+
+The rest of this page is for people who write or test a DOS. The marks are explained in [the overview](README.md#reading-the-pages). The forms of
+the commands are `[P]`, and so are the advice on buffers and verify, the range of MODE and that a RAM disk is made smaller when memory is short. The rest is measured:
+
+| command | recorded sessions |
+| --- | --- |
+| FORMAT | `[M [format](../../tests/recorded2/d2_format.json), [twodrives](../../tests/recorded2/d2_twodrives.json), [odd2](../../tests/recorded2/d2_odd2.json)]` |
+| VOL | `[M [system](../../tests/recorded2/d2_system.json), [ramdisk](../../tests/recorded2/d2_ramdisk.json)]` |
+| RAMDISK | `[M [ramdisk](../../tests/recorded2/d2_ramdisk.json), [odd2](../../tests/recorded2/d2_odd2.json), [docs](../../tests/recorded2/d2_docs.json)]` |
+| DATE, TIME | `[M [datetime](../../tests/recorded2/d2_datetime.json), [odd4](../../tests/recorded2/d2_odd4.json), [gaps](../../tests/recorded2/d2_gaps.json), [docs](../../tests/recorded2/d2_docs.json)]` |
+| MODE, CLS | `[M [system](../../tests/recorded2/d2_system.json), [dir](../../tests/recorded2/d2_dir.json)]` |
+| VERIFY, BUFFERS, VER | `[M [system](../../tests/recorded2/d2_system.json)]` |
+| ASSIGN | `[M [system](../../tests/recorded2/d2_system.json), [twodrives](../../tests/recorded2/d2_twodrives.json), [docs](../../tests/recorded2/d2_docs.json)]` |
+| HELP | `[M [help](../../tests/recorded2/d2_help.json)]` |
+
+- **FORMAT:** a parameter is `*** Invalid parameter`, a drive that does not exist `*** Invalid drive`. The disk ROM asks about the sides. There is no
+  message at the end. Two sides: 1440 sectors, 2 per cluster, two FATs of 3, 112 root entries, media byte F9h.
+- **VOL:** ` Volume in drive A: is MY DISK    ` has 11 characters, blanks included. The name is an entry with attribute 28h in the root.
+- **RAMDISK:** without one, `RAMDISK` says `*** RAM disk does not exist`. 32 KB has 29K free when empty. At the question one key is enough.
+  `RAMDISK /D` alone removes it too.
+- **BUFFERS:** `BUFFERS=10` is the same as `BUFFERS 10`. 0 is taken without an error and shows 5 afterwards; 300 is `*** Invalid parameter`.
+- **ASSIGN:** a drive that is not there: `*** Invalid drive`.
+- **MODE:** 25, 32, 40 and 80 are measured. 0 and 81: `*** Invalid parameter`; no number: `*** Missing parameter`. CLS sends one 0Ch.
+- **VER** of the original, on a kernel 2.31. The second line is MSXDOS2.SYS's own text ([dos2.md](../interface/dos2.md)):
+
+  ```
+  MSX-DOS kernel version 2.31
+  MSXDOS2.SYS version 2.30
+  COMMAND2.COM version 2.31
+  Copyright 1991 ASCII Corporation
+  ```
+
+- **HELP** of the original is three screens at 80 columns. `HELP ENV` shows the file ENV.HLP in the directory of the HELP item, with a pause at each
+  full screen. With a file named HELP.HLP in place, `HELP` still shows its own list. The sessions use help files of our own.
+
+### DATE and TIME
+
+- The order and the text between the brackets are the DATE item's, letters as typed there (`SET DATE=DD/MM/YY`: `(DD/MM/YY)`), **but the date itself
+  is shown with `-`** (`29-02-2000`). Without a DATE item there are no brackets.
+- The numbers may be parted by `-` or `.`, whatever the item says; the manual has more `[P]`. Left out numbers keep their value: ` - -19` changes the
+  day only.
+- A wrong date after the command also asks again, until it is answered. `DATE 85` is wrong with the order year-month-day.
+- `1:2:3:4` is taken as a time. A wrong one: `*** Invalid time`, and the question again.
+
+### Open
 
 FORMAT on a write-protected disk and on a drive that cannot; the largest RAM disk; DATE and TIME shown at other settings.
