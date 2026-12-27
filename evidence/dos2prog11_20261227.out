@@ -1,0 +1,23 @@
+Result: the final files of 1.1, 234 programs, each with a copy of the disk it came from, on the FS-A1ST: 126 agree, 80 agree when both start with the same memory, 14 differ between two runs of the original too, 14 differ. Three of these did not differ with the build before (dos2prog_20261227.out): all three run into memory that is not theirs
+Command: CORPUS_DIR=(private) DOS2SUBJECT=build python3 -u probes/dos/corpus2_probe.py sweep --disk; trace --disk --far --ids ID (2026-12-27; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM d4206338; the originals 2.30 and 2.31; ids: first 10 digits of the sha256)
+
+   02f753475f DIFFERS (step 4: the screen) [stays in the program]
+   20d618378f DIFFERS (step 5: the screen)
+   392f4d0d12 DIFFERS (the number of steps) [stays in the program]
+   3bba280591 DIFFERS (step 4: the screen) [stays in the program]
+   4b2fb41ba2 DIFFERS (step 3: the screen)
+   55aeb6f9b2 DIFFERS (the number of steps)
+   6ffcc3936b DIFFERS (the number of steps)
+   b819ce1d3d DIFFERS (step 3: the screen)
+   d3d80e5b7f DIFFERS (step 3: the screen) [stays in the program]
+   dc2e8ced55 DIFFERS (step 3: the screen)
+   e06ab04e22 DIFFERS (step 3: the screen)
+   e91f0e26f7 DIFFERS (step 3: the screen) [stays in the program] [asks for COMMAND2.COM: the original only]
+   f7357a5f32 DIFFERS (step 3: the screen) [stays in the program]
+   fba37f9013 DIFFERS (the number of steps)
+
+== the three that are new
+   02f753475f jumps to $E00F and 392f4d0d12 to $E012, inside MSXDOS2.SYS; under the original's bytes there they come back to the prompt
+   6ffcc3936b makes the same calls under both, and jumps to $D600, above its memory, again and again under both
+
+== the same three with the build before (COMMAND2.COM 12341c1a), run again: 2 agree, 1 agrees when both start with the same memory

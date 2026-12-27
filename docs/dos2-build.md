@@ -75,5 +75,7 @@ Repeat everything with [dos2sys.sh](../probes/dos/runs/dos2sys.sh); the original
   the same (79 of them only when both start with the same memory: they go by what is left in it), 14 differ between two runs of the original too,
   and 12 differ. Of the 18 that differ anywhere, 15 are explained by the program: most jump to a fixed address inside the original
   MSXDOS2.SYS, such as `$E000` or `$E021`, or write over the system's memory. Three are not explained ([dos2prog](../evidence/dos2prog_20261227.out)).
+  The final files of 1.1 were run with the programs' own disks once more: 206 the same, 14 vary by themselves, 14 differ. Three of those are new, 21 in all: they
+  too run into memory that is not theirs, so what they do changes with every build ([dos2prog11](../evidence/dos2prog11_20261227.out)).
 - Four disks with MSX-DOS 2 programs print the same as under the original in 11 of 12
   starts; one of them does not work on a 2.20 machine with either ([dos2disks](../evidence/dos2disks_20261227.out)).

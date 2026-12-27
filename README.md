@@ -53,7 +53,7 @@ Released since 1.1, as a zip with the files and a bootable 720 KB disk. That dis
 its tools run, on the kernels 2.20, 2.30 and 2.31 in openMSX ([dos2rel](evidence/dos2rel_20261227.out)). It also starts from a hard disk partition,
 tried with the Nextor kernel ([harddisk](evidence/harddisk_20261227.out)); CHKDSK and UNDEL work on FAT12 partitions only.
 
-Of 234 programs of a private collection, 18 do not do the same as under the original files: most of them use memory that is not
+Of 234 programs of a private collection, 21 do not do the same as under the original files: most of them use memory that is not
 theirs, three are not explained ([dos2-build.md](docs/dos2-build.md), Open).
 
 - **[The commands and tools](docs/command2/README.md)**: what each one does, measured on ASCII's own files.
