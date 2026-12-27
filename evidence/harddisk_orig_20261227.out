@@ -1,0 +1,190 @@
+Result: the original CHKDSK and UNDEL (2.31 set) and ours on hard disk partitions (kernel: Nextor 2.1.4, NMS 8250, openMSX): on 15 MB (FAT12) the same; on 100 MB (FAT16) neither pair works: the original CHKDSK gives the disk error Not a DOS disk with Abort or Retry, the original UNDEL ends with Not enough memory, ours both end with Not a DOS disk
+Command: DOS2SUBJECT=build python3 -u probes/dos/harddisk_probe.py --ext SunriseIDE_Nextor.xml --size 15M|100M [--original CHKDSK.COM,UNDEL.COM | --original UNDEL.COM] (2026-12-27)
+
+######## 15 MB, the original two
+-- W:25
+   |  MSX-DOS version 2.30
+   |  zerobas-dos, BSD-2-Clause
+   |  A>
+   |  A>.
+-- S:
+   |  MSX-DOS version 2.30
+   |  zerobas-dos, BSD-2-Clause
+   |  A>
+   |  A>.
+-- Q:MODE 80
+   |A>.
+-- Q:VER
+   |MSX-DOS kernel version 2.31
+   |MSXDOS2.SYS version 2.30
+   |COMMAND2.COM version 2.31
+   |Copyright 2026 zerobas-dos (BSD)
+   |A>.
+-- Q:DIR
+   | Volume in drive A: has no name
+   | Directory of A:\
+   |KMODE    COM       834 12-27-26  6:12a
+   |COMMAND2 COM     12160 12-27-26  6:12a
+   |DISKCOPY COM      1053 12-27-26  6:12a
+   |XCOPY    COM      2353 12-27-26  6:12a
+   |XDIR     COM      1408 12-27-26  6:12a
+   |CHKDSK   COM      7701 12-27-26  6:12a
+   |MSXDOS2  SYS      2612 12-27-26  6:12a
+   |UNDEL    COM      3953 12-27-26  6:12a
+   |FIXDISK  COM       522 12-27-26  6:12a
+   | 31K in 9 files 15200K free
+   |A>.
+-- Q:VOL
+   | Volume in drive A: has no name
+   |A>.
+-- Q:CHKDSK
+   |   15344K total disk space
+   |     144K in 9 user files
+   |   15200K available disk space
+   |A>.
+-- Q:MD SUB
+   |A>.
+-- Q:XCOPY X*.COM SUB
+   |XCOPY.COM
+   |XDIR.COM
+   | 2 files copied
+   |A>.
+-- Q:XDIR
+   |Volume in drive A: has no name
+   |X-Directory of A:\
+   |KMODE.COM            834
+   |COMMAND2.COM       12160
+   |DISKCOPY.COM        1053
+   |XCOPY.COM           2353
+   |XDIR.COM            1408
+   |CHKDSK.COM          7701
+   |MSXDOS2.SYS         2612
+   |UNDEL.COM           3953
+   |FIXDISK.COM          522
+   |\SUB
+   |   XCOPY.COM           2353
+   |   XDIR.COM            1408
+   |35K in 11 files   15152K free
+   |A>.
+-- Q:COPY XDIR.COM Z.COM
+   |A>.
+-- Q:DEL Z.COM
+   |A>.
+-- Q:UNDEL Z.COM
+   |Z.COM
+   |A>.
+-- Q:DIR Z.COM
+   | Volume in drive A: has no name
+   | Directory of A:\
+   |Z        COM      1408 12-27-26  6:12a
+   | 1K in 1 file   15136K free
+   |A>.
+-- Q:COPY *.COM SUB
+   |KMODE.COM
+   |COMMAND2.COM
+   |DISKCOPY.COM
+   |XCOPY.COM
+   |XDIR.COM
+   |CHKDSK.COM
+   |UNDEL.COM
+   |FIXDISK.COM
+   |Z.COM
+   |      9 files copied
+   |A>.
+-- Q:CHKDSK
+   |   15344K total disk space
+   |     304K in 19 user files
+   |      16K in 1 directory
+   |   15024K available disk space
+   |A>.
+-- Q:DIR | XDIR
+   |KMODE.COM            834
+   |COMMAND2.COM       12160
+   |DISKCOPY.COM        1053
+   |XCOPY.COM           2353
+   |XDIR.COM            1408
+   |CHKDSK.COM          7701
+   |MSXDOS2.SYS         2612
+   |UNDEL.COM           3953
+   |FIXDISK.COM          522
+   |Z.COM               1408
+   |%PIPE000.$$$         571
+   |\SUB
+   |   XCOPY.COM           2353
+   |   XDIR.COM            1408
+   |   KMODE.COM            834
+   |   COMMAND2.COM       12160
+   |   DISKCOPY.COM        1053
+   |   CHKDSK.COM          7701
+   |   UNDEL.COM           3953
+   |   FIXDISK.COM          522
+   |   Z.COM               1408
+   |64K in 20 files   15008K free
+   |A>.
+-- Q:DEL SUB
+   |Erase all files (Y/N)? .
+-- K:Y
+   |DISKCOPY.COM        1053
+   |XCOPY.COM           2353
+   |XDIR.COM            1408
+   |CHKDSK.COM          7701
+   |MSXDOS2.SYS         2612
+   |UNDEL.COM           3953
+   |FIXDISK.COM          522
+   |Z.COM               1408
+   |%PIPE000.$$$         571
+   |\SUB
+   |   XCOPY.COM           2353
+   |   XDIR.COM            1408
+   |   KMODE.COM            834
+   |   COMMAND2.COM       12160
+   |   DISKCOPY.COM        1053
+   |   CHKDSK.COM          7701
+   |   UNDEL.COM           3953
+   |   FIXDISK.COM          522
+   |   Z.COM               1408
+   |64K in 20 files   15008K free
+   |A>DEL SUB
+   |Erase all files (Y/N)? Y
+   |A>.
+-- Q:RD SUB
+   |A>.
+-- Q:CHKDSK
+   |   15344K total disk space
+   |     160K in 10 user files
+   |   15184K available disk space
+   |A>.
+-- Q:CHKDSK
+   |   15344K total disk space
+   |     160K in 10 user files
+   |   15184K available disk space
+   |A>.
+
+######## 100 MB, the original CHKDSK (up to its question)
+-- Q:CHKDSK
+   |Not a DOS disk reading drive A:
+   |Abort or Retry (A/R)? .
+
+######## 100 MB, the original UNDEL
+-- Q:DEL Z.COM
+   |A>.
+-- Q:UNDEL Z.COM
+   |*** Not enough memory
+   |A>.
+
+######## 100 MB, ours
+-- Q:CHKDSK
+   |*** Not a DOS disk
+   |A>.
+-- Q:UNDEL Z.COM
+   |*** Not a DOS disk
+   |A>.
+-- Q:CHKDSK
+   |*** Not a DOS disk
+   |A>.
+-- Q:CHKDSK
+   |*** Not a DOS disk
+   |A>.
+-- Q:CHKDSK
+   |*** Not a DOS disk
+   |A>.

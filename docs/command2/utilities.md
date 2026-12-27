@@ -144,5 +144,6 @@ ends where its chain stops being its own.
 ## Open
 
 - XCOPY and DISKCOPY on one drive are compared by eye only: how often the disks change depends on the memory.
-- The original CHKDSK on disks larger than 720K and on a hard disk (ours: [harddisk](../../evidence/harddisk_20261227.out)); UNDEL on a write-protected disk.
+- The original CHKDSK on hard disk partitions other than one of 15 MB, where it does the same as ours, and one of 100 MB (FAT16), where neither works
+  ([harddisk_orig](../../evidence/harddisk_orig_20261227.out)); UNDEL on a write-protected disk.
 - The tools in kanji mode.

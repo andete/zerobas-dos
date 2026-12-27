@@ -4,12 +4,14 @@
 r"""harddisk_probe -- our MSX-DOS 2 files on a partition of a memory card or hard disk.
 
     DOS2SUBJECT=build python3 -u probes/dos/harddisk_probe.py [--ext NAME] [--machine NAME] [--size 15M] [--format nextor|dos2] [--sysname NAME]
+        [--original TOOL,TOOL]
 
 openMSX makes the card image itself (diskmanipulator: a partition table and two partitions), with our files in the root of the first and nothing
 else on it. The interface is an extension of openMSX with its own ROM (default: MegaFlashROM SCC+ SD, whose kernel is Nextor, run
-as a black box: only screens are looked at). NAME may be the path of an extension .xml file. No file of ASCII's or Microsoft's is used."""
+as a black box: only screens are looked at). NAME may be the path of an extension .xml file. --original CHKDSK.COM,UNDEL.COM: these tools are the
+originals ($DOS2TOOLS), copied on as they are and only run; else no file of ASCII's or Microsoft's is used."""
 import os
-import subprocess
+import shutil
 import sys
 
 import dos2_lib as L
@@ -45,6 +47,10 @@ def main():
     os.makedirs(folder, exist_ok=True)
     for n in FILES:
         open(os.path.join(folder, n), "wb").write(open(os.path.join(os.environ["DOS2SUBJECT"], n), "rb").read())
+    for n in filter(None, opt("--original", "").split(",")):
+        if n not in FILES[2:]:
+            raise SystemExit(f"--original {n}: not one of the tools")
+        shutil.copyfile(os.path.join(os.environ["DOS2TOOLS"], n), os.path.join(folder, n))
     if "--sysname" in sys.argv:                      # our MSXDOS2.SYS under another name as well
         open(os.path.join(folder, opt("--sysname", "")), "wb").write(open(os.path.join(folder, "MSXDOS2.SYS"), "rb").read())
     for p in (card, out):
