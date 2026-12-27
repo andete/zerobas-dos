@@ -8,10 +8,11 @@
 #   disk   the programs with these ids, each with a copy of the disk it came from: sh dos2prog.sh disk ID,ID
 #   disks  the corpus's own MSX-DOS 2 disks, started whole on the three kernels
 #   trace  the same ids: system calls, and the addresses outside its memory that a program jumps to and reads
+#   far    as trace, much further, without the ordinary system calls
 #   DOS2DISK=... DOS2SYS=... [CORPUS_DIR=...] sh probes/dos/runs/dos2prog.sh PART
 cd "$(dirname "$0")/../../.."
 : "${DOS2DISK:?}" "${DOS2SYS:?}"
-[ "$1" = disk ] || [ "$1" = sweep ] || make dos2 >/dev/null || exit 1       # (long runs: do not rebuild meanwhile)
+[ "$1" = disk ] || [ "$1" = sweep ] || [ "$1" = far ] || make dos2 >/dev/null || exit 1       # (long runs: do not rebuild meanwhile)
 T=/tmp/zerobas-dos/dos2prog.$$; mkdir -p "$T/sys"; cp build/MSXDOS2.SYS "$T/sys/"   # ours, with the original's shell
 P="python3 -u probes/dos"
 case "$1" in
@@ -31,5 +32,6 @@ disks) for k in ST GT C20; do $P/corpus2_probe.py disks --on $k; done ;;
 sweep) for r in 1-60 61-120 121-180 181-240; do $P/corpus2_probe.py sweep --only $r; done ;;
 disk) $P/corpus2_probe.py sweep --disk --ids "$2" ;;
 trace) $P/corpus2_probe.py trace --ids "$2" ;;
-*) sed -n 5,11p "$0"; exit 2 ;;
+far) $P/corpus2_probe.py trace --far --ids "$2" ;;
+*) sed -n 5,12p "$0"; exit 2 ;;
 esac

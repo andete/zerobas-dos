@@ -70,5 +70,10 @@ Repeat everything with [dos2sys.sh](../probes/dos/runs/dos2sys.sh); the original
 
 - A machine whose disk interfaces take more memory: tried by lowering `$F349` by hand only, not on such a machine.
 - Real hardware; a printer or serial driver on the BIOS table; kanji mode.
-- Programs of others: being tried now (phase 6 of the plan). Four disks with MSX-DOS 2 programs print the same as under the original in 11 of 12
-  starts; one of them does not work on a 2.20 machine with either ([dos2disks](../evidence/dos2disks_20261226.out)).
+- Programs of others: 234 different programs of a private collection were run under the original pair and under ours, on an FS-A1ST with a copy of
+  the disk each came from, and alone; those that were not simply the same, also on an FS-A1GT and on a 2.20 machine. With their own disk 208 do
+  the same (79 of them only when both start with the same memory: they go by what is left in it), 14 differ between two runs of the original too,
+  and 12 differ. Of the 18 that differ anywhere, 15 are explained by the program: most jump to a fixed address inside the original
+  MSXDOS2.SYS, such as `$E000` or `$E021`, or write over the system's memory. Three are not explained ([dos2prog](../evidence/dos2prog_20261227.out)).
+- Four disks with MSX-DOS 2 programs print the same as under the original in 11 of 12
+  starts; one of them does not work on a 2.20 machine with either ([dos2disks](../evidence/dos2disks_20261227.out)).

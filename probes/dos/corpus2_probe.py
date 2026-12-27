@@ -187,7 +187,7 @@ def sweep(root, a, trace=False):
 
     if trace:
         os.environ["DOS2CALLS"] = "1"
-        os.environ["DOS2MOVES"] = "1"
+        os.environ["DOS2MOVES"] = "far" if "--far" in a else "1"
         run("e")
         os.environ["DOS2SUBJECT"] = ours
         run("v")

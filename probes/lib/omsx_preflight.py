@@ -374,6 +374,8 @@ def private_home(cmd):
     home = tempfile.mkdtemp(prefix="omsxhome_", dir=probe_tmp.ROOT)
     import shutil                                   # the pinned battery-backed state (the clock chips' CMOS)
     shutil.copytree(PERSISTENT, os.path.join(home, "persistent"))
+    import atexit                                   # gone again at the probe's end: 19692 of them had piled up by 2026-12-27
+    atexit.register(shutil.rmtree, home, ignore_errors=True)
     env = [f"OPENMSX_HOME={home}", f"OPENMSX_USER_DATA={openmsx_paths.find_user_share()}"]
     if isinstance(cmd, str):
         return "env " + " ".join(f"'{e}'" for e in env) + " " + cmd

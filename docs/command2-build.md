@@ -68,4 +68,4 @@ Repeat everything with [dos2cmd.sh](../probes/dos/runs/dos2cmd.sh).
   manual, not compared.
 - How deep the stack goes has not been measured.
 - Help files for `HELP name`.
-- Programs: only the six separate tools and our own test programs have run on it (phase 6 of the plan).
+- Programs of others: 234 have been started by it; three differences are not explained ([dos2-build.md](dos2-build.md), **Open**).

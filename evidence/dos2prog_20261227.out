@@ -1,0 +1,72 @@
+Result: 234 programs, on their own disks 12 differ, alone 12; 18 differ somewhere, 15 of them explained by the program itself, 3 not (one of these alone too, two only with their own disk)
+Command: python3 -u probes/dos/corpus2_probe.py sweep, with --disk, with --on GT and --on C20; sh probes/dos/runs/dos2prog.sh far ID,ID (2026-12-27; MSXDOS2.SYS 2612 bytes and COMMAND2.COM 12672 bytes, against the originals 2.30 and 2.31; ids: first 10 digits of the sha256)
+== FS-A1ST, each with a copy of the disk it came from: 234 programs: 129 agree, 79 agree when both start with the same memory, 14 differ between two runs of the original too, 12 differ
+   20d618378f DIFFERS (step 5: the screen)
+   3bba280591 DIFFERS (step 4: the screen) [stays in the program]
+   4b2fb41ba2 DIFFERS (step 3: the screen)
+   55aeb6f9b2 DIFFERS (the number of steps)
+   5f488bb435 DIFFERS (step 4: the screen) [stays in the program]
+   b819ce1d3d DIFFERS (step 3: the screen)
+   d3d80e5b7f DIFFERS (step 3: the screen) [stays in the program]
+   dc2e8ced55 DIFFERS (step 3: the screen)
+   e06ab04e22 DIFFERS (step 3: the screen)
+   e91f0e26f7 DIFFERS (step 3: the screen) [stays in the program] [asks for COMMAND2.COM: the original only]
+   f7357a5f32 DIFFERS (step 3: the screen) [stays in the program]
+   fba37f9013 DIFFERS (the number of steps)
+== FS-A1ST, alone on a disk: 234 programs: 133 agree, 78 agree when both start with the same memory, 11 differ between two runs of the original too, 12 differ
+   20d618378f DIFFERS (step 2: the screen) [stays in the program]
+   4b2fb41ba2 DIFFERS (step 2: the screen)
+   55aeb6f9b2 DIFFERS (the number of steps)
+   71c701b1a4 DIFFERS (step 2: the screen) [stays in the program]
+   b7b2af4968 DIFFERS (the number of steps) [stays in the program]
+   b819ce1d3d DIFFERS (step 2: the screen)
+   d3d80e5b7f DIFFERS (step 2: the screen) [stays in the program]
+   d769fe8617 DIFFERS (step 2: the screen) [stays in the program]
+   dc2e8ced55 DIFFERS (step 2: the screen)
+   e06ab04e22 DIFFERS (step 2: the screen)
+   e91f0e26f7 DIFFERS (step 2: the screen)
+   f7357a5f32 DIFFERS (step 2: the screen) [stays in the program]
+== FS-A1GT, alone, those that were not a plain "agree" on the FS-A1ST: 35 programs: 12 agree, 5 agree when both start with the same memory, 7 differ between two runs of the original too, 11 differ
+   4b2fb41ba2 DIFFERS (step 2: the screen)
+   71c701b1a4 DIFFERS (step 2: the screen) [stays in the program]
+   9f00a1fb12 DIFFERS (the number of steps)
+   abc1a145d3 DIFFERS (the number of steps) [stays in the program]
+   b819ce1d3d DIFFERS (step 2: the screen)
+   d3d80e5b7f DIFFERS (step 2: the console stream)
+   d769fe8617 DIFFERS (step 2: the screen) [stays in the program]
+   dc2e8ced55 DIFFERS (step 2: the screen)
+   e06ab04e22 DIFFERS (step 2: the screen)
+   e91f0e26f7 DIFFERS (the number of steps)
+   f7357a5f32 DIFFERS (step 2: the screen) [stays in the program]
+== NMS 8250 with kernel 2.20, the same ones: 35 programs: 13 agree, 7 agree when both start with the same memory, 1 differ between two runs of the original too, 14 differ
+   2f52e6f046 DIFFERS (step 4: the screen) [stays in the program]
+   4b2fb41ba2 DIFFERS (step 2: the screen)
+   55aeb6f9b2 DIFFERS (the number of steps) [stays in the program]
+   71c701b1a4 DIFFERS (step 2: the screen) [stays in the program]
+   9f00a1fb12 DIFFERS (the number of steps)
+   b7b2af4968 DIFFERS (step 3: the screen) [stays in the program]
+   b819ce1d3d DIFFERS (step 2: the screen)
+   d3d80e5b7f DIFFERS (the number of steps) [stays in the program]
+   d769fe8617 DIFFERS (the number of steps) [stays in the program]
+   dc2e8ced55 DIFFERS (step 2: the screen)
+   e06ab04e22 DIFFERS (step 2: the screen)
+   e91f0e26f7 DIFFERS (step 2: ended under the first only)
+   f7357a5f32 DIFFERS (step 2: the screen) [stays in the program]
+   fba37f9013 DIFFERS (step 2: ended under the second only) [stays in the program]
+== why (sh probes/dos/runs/dos2prog.sh far ID,ID on the FS-A1ST unless said otherwise)
+   5f488bb435 jumps to $E00F, code of the original MSXDOS2.SYS
+   e06ab04e22, dc2e8ced55, 4b2fb41ba2 jump to $E021 and b819ce1d3d to $E000, the same
+   abc1a145d3 jumps to $E00C, the same (FS-A1GT)
+   20d618378f, b7b2af4968 (alone) do not find files of theirs, read the timer at $FC9E and jump to $E3CD, $DD12, $DDC9 or $F7FE, $FE7E, $EBC2
+   d769fe8617 (alone) does not find files of its own either and ends up at $0030; with its own disk it agrees
+   71c701b1a4 jumps to $FCD2, in the BIOS's table of slot attributes: no code
+   e91f0e26f7 jumps to $D815, above its memory
+   f7357a5f32, d3d80e5b7f write over $0001, then jump to $0000
+   9f00a1fb12 writes over the system's memory from $D800 up (NMS 8250)
+   fba37f9013 (alone) writes over $E187 and $E287 (NMS 8250)
+   2f52e6f046 the same calls; its screen also differs between two runs of the original on the FS-A1ST and FS-A1GT
+   3bba280591 the same calls; the screen that differs is a picture, which the comparison reads as text
+== not explained
+   55aeb6f9b2 calls $5C11 in slot 3-2 (a disk ROM's own address) and does not come back; the same registers under both until then
+   20d618378f with its own disk: no jump out of its memory in 4 million instructions, then calls with function numbers that do not exist, under the original only
+   fba37f9013 with its own disk: 25 calls under the original, 46 under ours; the same addresses touched; it reads the timer at $FC9E

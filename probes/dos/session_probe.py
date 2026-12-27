@@ -395,17 +395,18 @@ debug set_bp 0x0005 {[get_selected_slot 0] eq [get_selected_slot 3]} { c2call }
 # DOS2MOVES=1, for a program our loader evenram.asm starts (all registers 0 at $0100): its first 16 moves of control out of
 # $0100-$D5FF, as the address it goes to, SP, and how many instructions of its own it had run. Nothing is followed outside:
 # until its own code runs again with the stack as after a return (a move that never returns is the last one).
-# Interrupts and ROM in pages 0-2 are outside too; it stops after 400000 instructions of any kind. The corpus ruling of 2026-12-03: where a third-party program leaves its
+# Interrupts and ROM in pages 0-2 are outside too; it stops after 400000 instructions of any kind. DOS2MOVES=far: 4 million,
+# and a call of $0005 or $F37D is not reported or counted. The corpus ruling of 2026-12-03: where a third-party program leaves its
 # memory, addresses only. And READ2, WRITE2: the addresses below $0100 and from $D600 up that its own code reads and writes, each once, the first
 # 60 (the same ruling: "which kernel-RAM addresses it touches. Addresses only, never values").
 MOVES2_TCL = r"""
 set ::mv_on 0; set ::mv_n 0; set ::mv_out 0; set ::mv_back 0; set ::mv_i 0; set ::mv_c ""; set ::mv_all 0
-set ::mv_said 0
+set ::mv_said 0; set ::mv_far [expr {[info exists ::env(DOS2MOVES)] && $::env(DOS2MOVES) eq "far"}]
 proc mv_regs {} { format "AF=%04X BC=%04X DE=%04X HL=%04X IX=%04X IY=%04X" [reg af] [reg bc] [reg de] [reg hl] [reg ix] [reg iy] }
 proc mv_end {} { set ::mv_on 0; after realtime 0 { catch { debug remove_condition $::mv_c } } }
 proc mv_step {} {
   if {!$::mv_on} { return 0 }
-  if {[incr ::mv_all] > 400000} { clsay "MOVE2 (looked no further)"; mv_end; return 0 }
+  if {[incr ::mv_all] > ($::mv_far ? 4000000 : 400000)} { clsay "MOVE2 (looked no further)"; mv_end; return 0 }
   set pc [reg pc]
   if {$pc >= 0x0100 && $pc < 0xD600 && [get_selected_slot [expr {$pc >> 14}]] eq [get_selected_slot 3]} {
     if {$::mv_out} { if {[reg sp] != $::mv_back} { return 0 }; set ::mv_out 0; if {$::mv_said} { clsay "MOVE2 back [mv_regs]"; set ::mv_said 0 } }
@@ -413,7 +414,7 @@ proc mv_step {} {
     return 0 }
   if {$::mv_out} { return 0 }
   set ::mv_out 1; set ::mv_back [expr {([reg sp] + 2) & 0xFFFF}]
-  if {$pc == 0x0038} { return 0 }
+  if {$pc == 0x0038 || ($::mv_far && ($pc == 0x0005 || $pc == 0xF37D))} { return 0 }
   set ::mv_said 1
   clsay [format "MOVE2 %04X SP=%04X IFF=%d IM=%d %s after=%d" $pc [reg sp] [expr {[reg iff] & 1}] [reg im] [mv_regs] $::mv_i]
   if {[incr ::mv_n] >= 16} { mv_end }
