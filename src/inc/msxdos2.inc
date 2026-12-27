@@ -22,5 +22,5 @@ ENASLT  equ 0024h               ; [P]
 DOSVER  equ 0230h
 CALSLT  equ 001Ch               ; [P] IY high the slot, IX the address
 EXPTBL  equ 0FCC1h              ; the main ROM's slot [P]
-AUXIN   equ 0F371h              ; the kernel's jumps to the AUX routines ($F327, $F32C; without a driver: 1Ah, nothing) [M]
+AUXIN   equ 0F371h              ; the kernel's AUX entries (without a driver: 1Ah, nothing) [M; ruling of 2026-12-27, spec-plan.md]
 AUXOUT  equ 0F374h

@@ -5,24 +5,24 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # zerobas-dos
 
-An open-source MSX-DOS 1 for MSX computers: a new `MSXDOS.SYS` and `COMMAND.COM`, written from scratch and
-compatible with Microsoft's MSX-DOS 1.03 and COMMAND.COM 1.11 (Tim Paterson's fixed build of 1.08).
+Open-source MSX-DOS for MSX computers, written from scratch. There are two, each with a zip of its own in every release:
 
-What is released is MSX-DOS 1, **not MSX-DOS 2**: no subdirectories, no memory mapper support and no DOS 2 function
-calls. It is the small DOS that runs on any MSX with a disk drive and 64 KB of RAM, MSX1 included.
+**MSX-DOS 1**: `MSXDOS.SYS` and `COMMAND.COM`, compatible with Microsoft's MSX-DOS 1.03 and COMMAND.COM 1.11 (Tim Paterson's
+fixed build of 1.08). It has no subdirectories, no memory mapper support and no DOS 2 function calls. It is the small DOS that
+runs on any MSX with a disk drive and 64 KB of RAM, MSX1 included.
 
-**MSX-DOS 2 is in this repository too, not published yet**: `MSXDOS2.SYS`, `COMMAND2.COM` and the tools `XCOPY`, `XDIR`, `CHKDSK`,
-`DISKCOPY`, `FIXDISK` and `UNDEL`, compatible with ASCII's 2.30 / 2.31. They need an MSX-DOS 2 kernel (2.20 or later) in ROM, as in an
+**MSX-DOS 2** (new in 1.1): `MSXDOS2.SYS`, `COMMAND2.COM` and the tools `XCOPY`, `XDIR`, `CHKDSK`,
+`DISKCOPY`, `FIXDISK`, `UNDEL` and `KMODE`, compatible with ASCII's 2.30 / 2.31. They need an MSX-DOS 2 kernel (2.20 or later) in ROM, as in an
 MSX turbo R or an MSX-DOS 2 cartridge; the kernel is not part of this project. See [MSX-DOS 2](#msx-dos-2).
 
 It is the companion of [zerobas](https://github.com/andete/zerobas), an open-source MSX1 BASIC and disk ROM. Together
-they give a bootable MSX-DOS system without any Microsoft code. The two DOS files also run on an ordinary MSX1 or
+they give a bootable MSX-DOS 1 system without any Microsoft code. The two MSX-DOS 1 files also run on an ordinary MSX1 or
 MSX2 with its own disk ROM.
 
 The project has two parts, and the second matters as much as the first:
 
-1. **The DOS**: the two files, ready to put on a boot disk.
-2. **The documentation**: a description of how MSX-DOS 1 behaves, measured on Microsoft's own files, for users and
+1. **The DOS**: the files, ready to put on a boot disk.
+2. **The documentation**: a description of how MSX-DOS 1 and 2 behave, measured on the original files, for users and
    for anyone writing or testing a DOS or a program. See [Documentation](#documentation) below.
 
 ## Documentation
@@ -49,8 +49,12 @@ About this project:
 
 ## MSX-DOS 2
 
-`make release` packs these files too, with a bootable 720 KB disk ([make_release.py](tools/make_release.py)). That disk starts, and all
-its tools run, on the kernels 2.20, 2.30 and 2.31 in openMSX ([dos2rel](evidence/dos2rel_20261227.out)). It has not run on a real MSX.
+Released since 1.1, as a zip with the files and a bootable 720 KB disk. That disk starts, and all
+its tools run, on the kernels 2.20, 2.30 and 2.31 in openMSX ([dos2rel](evidence/dos2rel_20261227.out)). It also starts from a hard disk partition,
+tried with the Nextor kernel ([harddisk](evidence/harddisk_20261227.out)); CHKDSK and UNDEL work on FAT12 partitions only.
+
+Of 234 programs of a private collection, 18 do not do the same as under the original files: most of them use memory that is not
+theirs, three are not explained ([dos2-build.md](docs/dos2-build.md), Open).
 
 - **[The commands and tools](docs/command2/README.md)**: what each one does, measured on ASCII's own files.
 - **[The interface](docs/interface/dos2.md)**: what MSXDOS2.SYS offers a program and COMMAND2.COM.
@@ -62,18 +66,17 @@ its tools run, on the kernels 2.20, 2.30 and 2.31 in openMSX ([dos2rel](evidence
 
 This section is about MSX-DOS 1.
 
-Version **1.0.1** (1.0, 2026-12-20, was the first full release; 1.0.1 gives back the registers of a DOS call and a
+Version **1.1** (2026-12-27) adds MSX-DOS 2; the MSX-DOS 1 files are those of 1.0.1 (1.0, 2026-12-20, was the first full release; 1.0.1 gave back the registers of a DOS call and a
 program's start as Microsoft's: [D-BDOSREGS](todo/done/D-BDOSREGS.md)): it boots, the commands work, and programs start and return to the
-prompt, in an emulator. (The earlier 0.1-preview followed COMMAND.COM 1.08.)
+prompt. (The earlier 0.1-preview followed COMMAND.COM 1.08.)
 
 It has been tested in the [openMSX](https://openmsx.org) emulator on a National CF-3300 and a Philips VG-8020 with
 the HBD-F1 drive (MSX1), and a Philips NMS 8250 and NMS 8255 (MSX2). Each test session is recorded with Microsoft's two files, then
 replayed with ours, and the screen, the DOS calls and the disk must come out the same. Each of our files was also
 tested alongside Microsoft's other file. A fifth machine, [C-BIOS](https://github.com/cbios/cbios) with zerobas's
-disk ROM, runs in CI on every push.
+disk ROM, runs in CI on every push. A first run on real hardware is planned for spring 2027.
 
 Known limits:
-- **It has not run on a real MSX yet.** The first test on real hardware is planned for spring 2027.
 - Every distinct .COM program of a 137-disk corpus was run under Microsoft's DOS and ours. Where they differ, the
   program depends on something MSX-DOS does not promise: memory it never loaded, COMMAND.COM's own code, or
   registers the published interface leaves open. These are documented as not supported
@@ -90,11 +93,20 @@ Problems found on real hardware or with real programs are very welcome; see [Con
 
 ## Using it
 
-Download the zip from the [releases page](https://github.com/andete/zerobas-dos/releases). It contains:
+Download a zip from the [releases page](https://github.com/andete/zerobas-dos/releases).
+
+**MSX-DOS 2** (`zerobas-dos-msxdos2-…zip`): a bootable 720 KB disk image with `MSXDOS2.SYS`, `COMMAND2.COM` and the seven tools, the same
+files on their own, a `README.TXT` and the licence. It needs a machine with an MSX-DOS 2 kernel in ROM, for example:
+
+```bash
+openmsx -machine Panasonic_FS-A1ST -diska zerobas-dos-msxdos2-1.1-720k.dsk
+```
+
+**MSX-DOS 1** (`zerobas-dos-msxdos1-…zip`) contains:
 - a bootable 720 KB disk image (double-sided) with our two files and nothing of Microsoft's, ready for an emulator
   or to write to a floppy;
 - the same as a 360 KB single-sided image, for the single-sided drives common on MSX1. Both boot on the four machines and C-BIOS in openMSX
-  ([release_boot101_20261220.out](evidence/release_boot101_20261220.out));
+  ([release_boot11_20261227.out](evidence/release_boot11_20261227.out));
 - `MSXDOS.SYS` and `COMMAND.COM` on their own;
 - a short `README.TXT` and the licence.
 
@@ -104,10 +116,10 @@ To use the two files on a disk of your own, format it on an MSX (`CALL FORMAT` i
 To try it in openMSX, insert the disk image in drive A of an MSX with a disk drive and start it, for example:
 
 ```bash
-openmsx -machine Philips_NMS_8250 -diska zerobas-dos-720k.dsk
+openmsx -machine Philips_NMS_8250 -diska zerobas-dos-msxdos1-1.1-720k.dsk
 ```
 
-(use the `.dsk` file's name from the zip). You get the banner, the date prompt on machines without a clock, and
+You get the banner, the date prompt on machines without a clock, and
 `A>`.
 
 For developers, to run it on C-BIOS with zerobas's disk ROM from a checkout:

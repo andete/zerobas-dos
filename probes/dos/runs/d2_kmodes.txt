@@ -1,0 +1,26 @@
+# KMODE /S: the questions, other drives and wrong parameters
+O:KMODE.COM
+T:MODE 80
+T:RAMDISK 32
+Q:KMODE 1 /S A:
+W:2
+K: 
+T:VER
+Q:KMODE /S 
+W:2
+K:x
+T:KMODE /S 2
+T:KMODE 2 A:
+T:KMODE 2 /S Z:
+T:KMODE 2 /S A: X
+T:KMODE 2/S/S
+T:KMODE /S OFF
+T:KMODE A: /S
+T:KMODE 2 /T
+T:KMODE OF
+T:KMODE OFFF
+T:KMODE 12
+Q:KMODE 2 /S H:
+W:2
+K: 
+T:VER

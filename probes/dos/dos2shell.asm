@@ -287,14 +287,6 @@ sv3:    inc hl
         ld a,(CNT)
         dec a
         ret nz
-        ld hl,0F100h
-        ld de,9800h
-        ld bc,0EFFh
-        ldir
-        ld hl,0
-        ld de,0A700h
-        ld bc,5Ch
-        ldir
         ld de,0A760h
         ld hl,0D000h
 sv4:    ld bc,0

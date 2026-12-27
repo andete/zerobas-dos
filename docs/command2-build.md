@@ -7,9 +7,9 @@ SPDX-License-Identifier: BSD-2-Clause
 
 What it does is described command by command in [command2/](command2/README.md); the plan is [dos2-plan.md](dos2-plan.md); its
 other half is [dos2-build.md](dos2-build.md). It follows ASCII's COMMAND2.COM 2.31 and runs on our MSXDOS2.SYS and on the
-original one. Tested on emulated machines only. It is in the release build (`make release`), **not published yet**.
+original one. Released since 1.1.
 
-`make dos2` makes `build/COMMAND2.COM`: 12672 bytes (the original: 15708).
+`make dos2` makes `build/COMMAND2.COM`: 12160 bytes (the original: 15708).
 
 ## In memory
 
@@ -34,10 +34,10 @@ A program finds `$D600` in `($0006)`, as with the original. Another shell inside
   disk. So the buffer begins at `$4000` and each file's data on a multiple of 512.
 - **COPY reads as many files as fit before it writes**, 32 at most. The source is still open when the target is
   made: that is how a copy onto itself is noticed.
-- **Only published calls and addresses**: the 40h-70h functions, EXTBIO for the mapper, and the BIOS for MODE. FORMAT, BASIC and the
+- **Published calls and addresses**, with one exception, the disk ROM's BASIC entry `$4022`, which is measured ([rom-surface.md](interface/rom-surface.md)): the 40h-70h functions, EXTBIO for the mapper, and the BIOS for MODE. FORMAT and the
   rest go through the kernel. Which calls the original makes, and in what order, was looked at
   ([dos2cmd_calls](../evidence/dos2cmd_calls_20261226.out); allowed by the ruling of 2026-12-26, [spec-plan.md](spec-plan.md)); nothing they point at was.
-- **Screen texts** a user has to recognise are the original's, HELP's list of commands included. The copyright line under VER is ours.
+- **Screen texts** a user has to recognise are the original's, but not all: HELP's list and the copyright line under VER are ours.
 
 ## How it compares
 
@@ -45,7 +45,7 @@ Repeat everything with [dos2cmd.sh](../probes/dos/runs/dos2cmd.sh).
 
 | | |
 | --- | --- |
-| recorded sessions | 287 of 287 agree on the original MSXDOS2.SYS and 287 of 287 on ours ([dos2ses](../evidence/dos2ses_20261227.out); the first 109: [dos2cmd_rec](../evidence/dos2cmd_rec_20261226.out), [dos2cmd_both](../evidence/dos2cmd_both_20261226.out)) |
+| recorded sessions | 299 of 299 agree on the original MSXDOS2.SYS and 299 of 299 on ours, with the seven tools ours too ([dos2ses](../evidence/dos2ses_20261227.out); the first 109: [dos2cmd_rec](../evidence/dos2cmd_rec_20261226.out), [dos2cmd_both](../evidence/dos2cmd_both_20261226.out)) |
 | allowed to differ there | the copyright lines, the file's own hash, a file's time by up to 16 s and on the screen by a minute, and one CONCAT name (below) |
 | what a program finds | the same memory, page 0, stack, FCBs, environment and handles; IX, IY and the alternate registers hold something else ([dos2cmd_in](../evidence/dos2cmd_in_20261226.out)) |
 | speed | 24 command lines: 72 to 74 s, the original 73 to 77 s. The largest loss is 0.3 s, for a DIR on the 3.5 MHz machine ([dos2cmd_time](../evidence/dos2cmd_time_20261226.out)) |

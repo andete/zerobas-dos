@@ -74,14 +74,14 @@ da3:    ld e,(ix+0)             ; which of the three comes now
         ld a,(hl)
         or a
         jr nz,da5
-        ld hl,(num1)            ; 81-99 are 1981-1999, less is 2000 and on
+        ld hl,(num1)            ; 80-99 are 1980-1999, less is 2000 and on [M gaps]
         ld de,100
         or a
         sbc hl,de
         add hl,de
         jr nc,da6
         ld a,l
-        cp 81
+        cp 80
         ld de,1900
         jr nc,da3a
         ld de,2000
@@ -268,7 +268,7 @@ c_time: call skpsep
         or a
         jr nz,ti2
         call prt
-        db "Current time is ",0
+        db "Current time is ",0         ; [M gaps]
         dos 2Ch
         ld a,d
         ld (numcs),a

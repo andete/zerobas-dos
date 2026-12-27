@@ -12,7 +12,7 @@ page says so in a line starting "zerobas-dos:", and the [README](../../README.md
 differences. Its messages use Microsoft's wording, except the copyright line under the start-up banner, which is
 our own.
 
-The pages have been measured on emulated machines only; zerobas-dos has not yet run on a real MSX.
+The pages have been measured on emulated machines.
 
 | page | what |
 | --- | --- |

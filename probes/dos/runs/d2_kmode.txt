@@ -1,0 +1,14 @@
+# KMODE (the separate program) on a machine as it starts: no kanji driver yet
+O:KMODE.COM
+T:MODE 80
+T:KMODE
+T:KMODE 0
+T:KMODE 1
+T:KMODE OFF
+T:KMODE off
+T:KMODE 4
+T:KMODE X
+T:KMODE 0 X
+T:KMODE A:
+T:KMODE /X
+T:VER

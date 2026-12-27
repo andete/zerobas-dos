@@ -2,7 +2,7 @@
 ; SPDX-License-Identifier: BSD-2-Clause
 ;
 ; The MSX-DOS 2 tools (docs/tools2-build.md): what XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK and UNDEL share -- output,
-; questions, the command line. Every call is a published one (Function Specification). Included by each, behind its code.
+; questions, the command line; with SMALL = 1 without numbers, error texts and Y/N questions (KMODE). Every call is a published one (Function Specification). Included by each, behind its code.
 
 ; A to the output; all registers kept
 putc:   push af
@@ -34,6 +34,7 @@ prt:    ex (sp),hl
         inc hl
         ex (sp),hl
         ret
+        if SMALL = 0
 ; B blanks, 0 none
 blanks: inc b
 bl1:    dec b
@@ -89,6 +90,7 @@ plural: ld a,h
         ret z
 pl1:    ld a,'s'
         jp putc
+        endif
 
 ; an error in the command line: a line more
 argerr: push af
@@ -97,6 +99,7 @@ argerr: push af
 ; the end: with error A, whose text COMMAND2.COM prints; 0 none
 err:    ld b,a
         dos 62h
+        if SMALL = 0
 ; " -- text" of error A
 prexpl: push af
         call prt
@@ -107,7 +110,9 @@ prexpl: push af
         dos 66h
         ld hl,XBUF
         jp puts
+        endif
 
+        if SMALL = 0
 ; a key, shown, as a capital in A; a new line behind it
 key:    ld a,(oldkey)
         or a
@@ -123,6 +128,7 @@ keynow: dos 8
         call nc,putc
         call crlf
         pop af
+        endif
 ; A as a capital
 upper:  cp 'a'
         ret c
@@ -130,7 +136,10 @@ upper:  cp 'a'
         ret nc
         sub 32
         ret
+        if SMALL = 0
 oldkey: db 0                    ; not 0: they do
+        endif
+        if SMALL = 0
 ; the question that the routine HL prints, until Y or N: Z for Y
 askyn:  push hl
         call jphl
@@ -145,9 +154,12 @@ askyn:  push hl
         or a
         ret
 jphl:   jp (hl)
+        endif
+        if SMALL = 0
 anykey: call prt
         db "Press any key to continue... ",0
         jr key
+        endif
 
 ; ---- the command line ----
 ; HL at its text, a 0 behind it

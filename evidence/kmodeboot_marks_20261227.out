@@ -1,0 +1,46 @@
+Result: after the kanji driver starts ({00}), its CALL KANJI routine comes back (R) on the 2.20 cartridge; on the FS-A1ST and FS-A1GT the hook H.NEWS is reached instead (N). The R before {00} is another ROM that does not take the statement
+Command: . env; DOS2SUBJECT=build python3 -u probes/dos/kmodeboot_probe.py --marks (2026-12-27; our own boot code, with marks)
+
+WARNING: Switching to 3 pass mode on line 175 of file /tmp/zerobas-dos/run_kc/zbprobe_85394_npy4ehen/kmarks/kmarks.asm
+WARNING: Var E_DIRX is never used on line 14 of file ../inc/tools2.inc
+WARNING: Var E_EOF is never used on line 11 of file ../inc/tools2.inc
+WARNING: Var E_FILRO is never used on line 13 of file ../inc/tools2.inc
+WARNING: Var E_IDEV is never used on line 10 of file ../inc/tools2.inc
+WARNING: Var E_IFORM is never used on line 19 of file ../inc/tools2.inc
+WARNING: Var E_IOPT is never used on line 6 of file ../inc/tools2.inc
+WARNING: Var E_NDOS is never used on line 20 of file ../inc/tools2.inc
+WARNING: Var E_NODIR is never used on line 15 of file ../inc/tools2.inc
+WARNING: Var E_NOFIL is never used on line 16 of file ../inc/tools2.inc
+WARNING: Var E_NORAM is never used on line 18 of file ../inc/tools2.inc
+WARNING: Var E_SYSX is never used on line 12 of file ../inc/tools2.inc
+WARNING: Var argerr is never used on line 96 of file lib.asm
+== 0 on ST: sectors changed [0]; boot sector fe08047bb1, disk parameters the same, volume id the same
+  KMODE
+   T:MODE 80: b'MSX-DOS version 2.30{0D}{0A}zerobas-dos, BSD-2-Clause{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4'
+   Q:KMODE 0 /S: b'KMODE 0 /S{1B}K{1B}x4{0D}{0D}{0A}Disk in drive A: will only be able to boot MSX-DOS 2{0D}{0A}Press any key to continue... '
+   K: : b'{0D}{0A}{0D}{0A}A>{1B}x4'
+  the start after it: TIMEOUT at ['Q:VER']
+   W:12: b'R{00}NMSX-DOS version 2.30{0D}{0A}zerobas-dos, BSD-2-Clause{0D}{0A}{0D}{0A}A>{1B}x4'
+   Q:KBIO: b'KBIO{1B}K{1B}x4{0D}{0D}{0A}01D306{0D}{0A}A>{1B}x4'
+   Q:KBIO 0000 00FF: b'KBIO 0000 00FF{1B}K{1B}x4{0D}{0D}{0A}01{0D}{0A}0000 0100 1234 1100 5678{0D}{0A}00FF 0100 1234 1100 5678{0D}{0A}A>{1B}x4'
+   Q:VER: b'VER{1B}K{1B}x4{0D}{0D}{0A}MSX-DOS kernel version 2.30{0D}{0A}MSXDOS2.SYS version 2.30{0D}{0A}COMMAND2.COM version 2.31{0D}{0A}Copyright 2026 zerobas-dos (BSD){0D}{0A}A>{1B}x4'
+== 0 on GT: sectors changed [0]; boot sector fe08047bb1, disk parameters the same, volume id the same
+  KMODE
+   T:MODE 80: b'MSX-DOS version 2.30{0D}{0A}zerobas-dos, BSD-2-Clause{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4'
+   Q:KMODE 0 /S: b'KMODE 0 /S{1B}K{1B}x4{0D}{0D}{0A}Disk in drive A: will only be able to boot MSX-DOS 2{0D}{0A}Press any key to continue... '
+   K: : b'{0D}{0A}{0D}{0A}A>{1B}x4'
+  the start after it: TIMEOUT at ['Q:VER']
+   W:12: b'R{00}NMSX-DOS version 2.30{0D}{0A}zerobas-dos, BSD-2-Clause{0D}{0A}{0D}{0A}A>{1B}x4'
+   Q:KBIO: b'KBIO{1B}K{1B}x4{0D}{0D}{0A}01D306{0D}{0A}A>{1B}x4'
+   Q:KBIO 0000 00FF: b'KBIO 0000 00FF{1B}K{1B}x4{0D}{0D}{0A}01{0D}{0A}0000 0100 1234 1100 5678{0D}{0A}00FF 0100 1234 1100 5678{0D}{0A}A>{1B}x4'
+   Q:VER: b'VER{1B}K{1B}x4{0D}{0D}{0A}MSX-DOS kernel version 2.31{0D}{0A}MSXDOS2.SYS version 2.30{0D}{0A}COMMAND2.COM version 2.31{0D}{0A}Copyright 2026 zerobas-dos (BSD){0D}{0A}A>{1B}x4'
+== 0 on C20: sectors changed [0]; boot sector fe08047bb1, disk parameters the same, volume id the same
+  KMODE
+   T:MODE 80: b'MSX-DOS version 2.30{0D}{0A}zerobas-dos, BSD-2-Clause{0D}{0A}{0D}{0A}A>{1B}x4MODE 80{1B}K{1B}x4{0D}{0D}{0A}A>{1B}x4'
+   Q:KMODE 0 /S: b'KMODE 0 /S{1B}K{1B}x4{0D}{0D}{0A}Disk in drive A: will only be able to boot MSX-DOS 2{0D}{0A}Press any key to continue... '
+   K: : b'{0D}{0A}{0D}{0A}A>{1B}x4'
+  the start after it: TIMEOUT at ['Q:VER']
+   W:12: b'{00}RMSX-DOS version 2.30{0D}{0A}zerobas-dos, BSD-2-Clause{0D}{0A}{0D}{0A}A>{1B}x4'
+   Q:KBIO: b'KBIO{1B}K{1B}x4{0D}{0D}{0A}01D606{0D}{0A}A>{1B}x4'
+   Q:KBIO 0000 00FF: b'KBIO 0000 00FF{1B}K{1B}x4{0D}{0D}{0A}01{0D}{0A}0000 0100 1234 1100 5678{0D}{0A}00FF 0100 1234 1100 5678{0D}{0A}A>{1B}x4'
+   Q:VER: b'VER{1B}K{1B}x4{0D}{0D}{0A}MSX-DOS kernel version 2.20{0D}{0A}MSXDOS2.SYS version 2.30{0D}{0A}COMMAND2.COM version 2.31{0D}{0A}Copyright 2026 zerobas-dos (BSD){0D}{0A}A>{1B}x4'

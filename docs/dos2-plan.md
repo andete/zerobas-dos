@@ -15,7 +15,8 @@ Phases 1 (**go**) to 4 are done (below): MSXDOS2.SYS and COMMAND2.COM are writte
   release script. Its own: `src/msxdos2/`, `src/command2/`, `tests/recorded2/`, doc pages, a release zip and a version
   number.
 - **Wanted (Joost, 2026-12-26):** our own XCOPY "and friends" beside COMMAND2.COM: XCOPY, XDIR, CHKDSK, DISKCOPY,
-  FIXDISK, UNDEL. KMODE (kanji mode, in the Japanese set) only if asked for. They are ordinary programs on the published
+  FIXDISK, UNDEL. KMODE too (Joost, 2026-12-27: "with 1.1, we're in no rush"): it is on ASCII's
+  English disk and on the FS-A1GT's. They are ordinary programs on the published
   calls, so they do not depend on the two system files and can be written in any order.
 - Not in scope: the kernel, Disk BASIC 2, FAT16, hard-disk drivers.
 
@@ -81,8 +82,8 @@ The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
    disks made at random ([tools2-build.md](tools2-build.md)).
 6. **Programs, real hardware, release.** Under way since 2026-12-26. Programs in the emulator: done 2026-12-27, 234 of them, the
    original system files beside ours. Found and fixed: room for resident programs in high memory, LOAD_FLAG, SET's order after an
-   inner shell, and keys typed before a question; three differences are not explained ([dos2-build.md](dos2-build.md)). `make release` packs the
-   MSX-DOS 2 files and a disk with them since then; publishing waits for Joost's word. Later: zerobas's kernel.
+   inner shell, and keys typed before a question; three differences are not explained ([dos2-build.md](dos2-build.md)). Released in 1.1,
+   before the test on real hardware (Joost, 2026-12-27: "1.1 is good, publish it now"). That test: spring 2027. Later: zerobas's kernel.
 
 **The documentation is as much part of the release as the files (Joost, 2026-12-26), as for DOS 1.** Every phase ends
 with its pages: the interfaces as they are measured, one page per command, each statement with its evidence. A release

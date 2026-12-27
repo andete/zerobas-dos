@@ -2,10 +2,10 @@
 # Copyright (c) 2026 Joost Yervante Damad
 # SPDX-License-Identifier: BSD-2-Clause
 """make_release -- the release zips: MSX-DOS 1 (our MSXDOS.SYS and COMMAND.COM, bootable 720 KB and 360 KB disks with them, a
-read-me) and MSX-DOS 2 (our MSXDOS2.SYS, COMMAND2.COM and six tools, a 720 KB disk with them, a read-me of its own).
+read-me) and MSX-DOS 2 (our MSXDOS2.SYS, COMMAND2.COM and seven tools, a 720 KB disk with them, a read-me of its own).
 
     python3 tools/make_release.py            # (make release) writes build/release/zerobas-dos-msxdos1-<VERSION>.zip
-                                             # and zerobas-dos-msxdos2-<VERSION2>.zip
+                                             # and zerobas-dos-msxdos2-<VERSION>.zip
 
 The disk holds nothing of Microsoft's: it starts from the blank disk zerobas's FORMAT wrote on C-BIOS 0.34's (0.35's: the same bytes) disk
 machine (tests/base/cb_formatted.dsk.gz: zerobas's boot sector, empty FATs and root, BSD-2-Clause like this
@@ -25,20 +25,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "probes", "dos"))
 from disk_probe_bdos import fat12_add  # noqa: E402
 
-VERSION = "1.0.1"
-DATE = (2026, 12, 20, 12, 0, 0)          # the release's date: the zip members' and the disk entries' stamp
+VERSION = "1.1"                          # one number for both (Joost, 2026-12-27)
+DATE = (2026, 12, 27, 12, 0, 0)          # the release's date: the zip members' and the disk entries' stamp
 NAME = f"zerobas-dos-msxdos1-{VERSION}"
 FILES = ("MSXDOS.SYS", "COMMAND.COM")
 
-VERSION2 = "unreleased"                  # MSX-DOS 2: the number is Joost's to give (D-DOS2REL)
-DATE2 = (2026, 12, 27, 12, 0, 0)
-NAME2 = f"zerobas-dos-msxdos2-{VERSION2}"
-FILES2 = ("MSXDOS2.SYS", "COMMAND2.COM", "XCOPY.COM", "XDIR.COM", "CHKDSK.COM", "DISKCOPY.COM", "FIXDISK.COM", "UNDEL.COM")
+NAME2 = f"zerobas-dos-msxdos2-{VERSION}"
+FILES2 = ("MSXDOS2.SYS", "COMMAND2.COM", "XCOPY.COM", "XDIR.COM", "CHKDSK.COM", "DISKCOPY.COM", "FIXDISK.COM", "UNDEL.COM", "KMODE.COM")
 
 README = f"""zerobas-dos {VERSION} -- an open-source MSX-DOS 1
 =================================================
 
-THIS IS MSX-DOS 1, NOT MSX-DOS 2 (and not Nextor).
+THIS IS MSX-DOS 1. For MSX-DOS 2, take zerobas-dos-msxdos2 from the same release. (Neither is Nextor.)
 
 zerobas-dos is a clean-room, open-source replacement for Microsoft's MSXDOS.SYS 1.03 and COMMAND.COM 1.11, the
 MSX-DOS 1 found on most MSX1 and MSX2 disk systems. It runs MSX-DOS 1 programs (.COM files) and batch files, and
@@ -47,8 +45,7 @@ It does not have MSX-DOS 2's subdirectories, memory mapper support or environmen
 
 It boots, the command line works, and programs start and return. It has been tested in the openMSX emulator: on
 four machines (National CF-3300, Philips VG-8020 with the HBD-F1 drive, Philips NMS 8250 and NMS 8255), where it
-answers as Microsoft's files do in every recorded test session, and on C-BIOS 0.35. It has NOT yet run on a real
-MSX. Known differences from Microsoft's are listed in the project's README.
+answers as Microsoft's files do in every recorded test session, and on C-BIOS 0.35. Known differences from Microsoft's are listed in the project's README.
 
 
 What is in this zip
@@ -83,7 +80,7 @@ Your own programs and batch files go on the same disk; type a program's name at 
 Known limits
 ------------
 
-- Not yet run on real hardware.
+- All testing so far was in openMSX; reports from real machines are welcome.
 - When a cartridge takes RAM from the disk ROM, MSX-DOS sits lower in memory. Ours handles 25 pages of 256 bytes
   of that, Microsoft's 27; past that, ours says "not enough memory" and stops.
 - A few small differences from Microsoft's remain; see the project's README.
@@ -100,18 +97,18 @@ MSX-DOS and MSX are trademarks of their owners; zerobas-dos is not affiliated wi
 """
 
 
-README2 = f"""zerobas-dos {VERSION2} -- an open-source MSX-DOS 2
+README2 = f"""zerobas-dos {VERSION} -- an open-source MSX-DOS 2
 =====================================================
 
 THIS NEEDS AN MSX-DOS 2 KERNEL, version 2.20 or later, IN ROM: an MSX turbo R, or an MSX2 with an MSX-DOS 2
 cartridge. The kernel is not part of this. Without one, use zerobas-dos's MSX-DOS 1.
 
 zerobas-dos is a clean-room, open-source replacement for ASCII's MSXDOS2.SYS 2.30, COMMAND2.COM 2.31 and the separate
-tools XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK and UNDEL. It has subdirectories, environment items, pipes and
+tools XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK, UNDEL and KMODE. It has subdirectories, environment items, pipes and
 redirection, batch files, and the same built-in commands as COMMAND2.COM.
 
-It has been tested in the openMSX emulator only: on a Panasonic FS-A1ST (kernel 2.30) and FS-A1GT (2.31), and on a
-Philips NMS 8250 and NMS 8255 with an MSX-DOS 2 cartridge (2.20). It has NOT yet run on a real MSX.
+It has been tested in the openMSX emulator, on a Panasonic FS-A1ST (kernel 2.30) and FS-A1GT (2.31), and on a
+Philips NMS 8250 and NMS 8255 with an MSX-DOS 2 cartridge (2.20).
 
 
 What is in this zip
@@ -122,6 +119,7 @@ What is in this zip
   MSXDOS2.SYS       the system files on their own, to copy onto a disk of your own
   COMMAND2.COM
   XCOPY.COM  XDIR.COM  CHKDSK.COM  DISKCOPY.COM  FIXDISK.COM  UNDEL.COM
+  KMODE.COM
                     the separate tools
   README.TXT        this file
   LICENSE.TXT       the licence (BSD 2-Clause)
@@ -142,10 +140,14 @@ MSX-DOS 1 formatted has no volume id, which UNDEL needs: FIXDISK /S gives it one
 Known limits
 ------------
 
-- Not yet run on real hardware, nor with a hard disk.
+- All testing so far was in openMSX; reports from real machines are welcome.
+- Hard disks: tried with a Sunrise IDE interface and the Nextor 2.1.4 kernel, partitions of 4, 15 and
+  100 MB. CHKDSK and UNDEL work on FAT12 partitions only and refuse the others.
+- Of 234 programs tried in the emulator, 18 do not do the same as under the original. Most of them use memory that is
+  not theirs; three are not explained.
 - HELP lists the commands, but there are no help files, so HELP with a name finds nothing to show.
 - 17 command shells fit inside the first one, 23 with the original.
-- Kanji mode has not been tested.
+- KMODE needs a kanji driver in the machine or cartridge. In kanji mode only KMODE itself, the prompt and VER were tried.
 - A few small differences are on purpose; the project's documentation lists them.
 
 
@@ -168,14 +170,14 @@ def dos_time(h, mi, s):
     return (h << 11) | (mi << 5) | (s // 2)
 
 
-def stamp(img, name, date=DATE):
+def stamp(img, name):
     """the root entry of NAME gets the release's date and time (bytes 22-25 of the entry)"""
     bps = struct.unpack_from("<H", img, 11)[0]
     root = (struct.unpack_from("<H", img, 14)[0] + img[16] * struct.unpack_from("<H", img, 22)[0]) * bps
     want = name.split(".")[0].ljust(8).encode() + name.split(".")[1].ljust(3).encode()
     for e in range(root, root + struct.unpack_from("<H", img, 17)[0] * 32, 32):
         if bytes(img[e:e + 11]) == want:
-            struct.pack_into("<HH", img, e + 22, dos_time(*date[3:]), dos_date(*date[:3]))
+            struct.pack_into("<HH", img, e + 22, dos_time(*DATE[3:]), dos_date(*DATE[:3]))
             return
     sys.exit(f"make_release: {name} not in the root directory")
 
@@ -205,7 +207,7 @@ def ours(names, target):
     return files
 
 
-def pack(name, date, disks, files, readme):
+def pack(name, disks, files, readme):
     """the disk images and the zip with everything, in build/release"""
     members = [(f"{name}-{size}.dsk", data) for size, data in disks.items()] + list(files.items()) + [
         ("README.TXT", readme.replace("\n", "\r\n").encode("ascii")),
@@ -217,7 +219,7 @@ def pack(name, date, disks, files, readme):
     zpath = os.path.join(out, f"{name}.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for n, data in members:
-            info = zipfile.ZipInfo(f"{name}/{n}", date_time=date)
+            info = zipfile.ZipInfo(f"{name}/{n}", date_time=DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, data)
@@ -236,7 +238,7 @@ def main():
             fat12_add(img, *n.split("."), files[n])
             stamp(img, n)
         disks[size] = bytes(img)
-    pack(NAME, DATE, disks, files, README)
+    pack(NAME, disks, files, README)
 
     files, img = ours(FILES2, "dos2"), bytearray(base)
     boot = ours(["boot2.bin"], "dos2")["boot2.bin"]
@@ -245,8 +247,8 @@ def main():
         sys.exit("make_release: boot2.bin does not fit in the boot sector")
     for n in FILES2:
         fat12_add(img, *n.split("."), files[n])
-        stamp(img, n, DATE2)
-    pack(NAME2, DATE2, {"720k": bytes(img)}, files, README2)
+        stamp(img, n)
+    pack(NAME2, {"720k": bytes(img)}, files, README2)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@
 ; XDIR [filespec] [/H]: the files of a directory and of all directories in it (docs/command2/utilities.md)
 
         include "../inc/tools2.inc"
+SMALL   equ 0
         org 100h
         call tail
         ld (argp),hl

@@ -1,5 +1,5 @@
-Result: 287 of 287 recorded sessions agree, on the kernels 2.20, 2.30, 2.31 and a machine with two drives: with our MSXDOS2.SYS alone, with our COMMAND2.COM alone, and with all our files and tools
-Command: DOS2SUBJECT=(a folder with only that file; build/) python3 -u probes/dos/session2_probe.py verify all (2026-12-27; MSXDOS2.SYS 2.30 3da0efc5, COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM 12341c1a, XCOPY.COM 5cd25dd3, XDIR.COM 51189da8, CHKDSK.COM cfa3b3d5, DISKCOPY.COM cb6285ca, FIXDISK.COM 0eae796b, UNDEL.COM 71569fc9)
+Result: 299 of 299 recorded sessions agree, on the kernels 2.20, 2.30, 2.31 and a machine with two drives: with our MSXDOS2.SYS alone, with our COMMAND2.COM alone, and with all our files and tools. HELP's list is ours; it is compared line for line with its own source
+Command: DOS2SUBJECT=(a folder with only that file; build/) python3 -u probes/dos/session2_probe.py verify all (2026-12-27; MSXDOS2.SYS 2.30 3da0efc5, COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM d4206338, XCOPY.COM 5cd25dd3, XDIR.COM 51189da8, CHKDSK.COM cfa3b3d5, DISKCOPY.COM cb6285ca, FIXDISK.COM 0eae796b, UNDEL.COM 71569fc9, KMODE.COM 96893480)
 
 == our MSXDOS2.SYS, the rest original
 ours: MSXDOS2.SYS dbed5e2d
@@ -163,6 +163,9 @@ fixolds GT: AGREE
 format C20: AGREE
 format ST: AGREE
 format GT: AGREE
+gaps ST: AGREE
+gaps C20: AGREE
+gaps GT: AGREE
 help C20: AGREE
 help ST: AGREE
 help GT: AGREE
@@ -172,6 +175,15 @@ insert GT: AGREE
 insert2 ST: AGREE
 insert2 C20: AGREE
 insert2 GT: AGREE
+kmode C20: AGREE
+kmode ST: AGREE
+kmode GT: AGREE
+kmodeon C20: AGREE
+kmodeon ST: AGREE
+kmodeon GT: AGREE
+kmodes C20: AGREE
+kmodes ST: AGREE
+kmodes GT: AGREE
 nest C20: AGREE
 nest ST: AGREE
 nest GT: AGREE
@@ -290,10 +302,10 @@ xdirhid GT: AGREE
 xdirodd C20: AGREE
 xdirodd ST: AGREE
 xdirodd GT: AGREE
--- 287 of 287 agree
+-- 299 of 299 agree
 
 == our COMMAND2.COM, the rest original
-ours: COMMAND2.COM 12341c1a
+ours: COMMAND2.COM d4206338
 autoexec C20: AGREE
 autoexec ST: AGREE
 autoexec GT: AGREE
@@ -454,6 +466,9 @@ fixolds GT: AGREE
 format C20: AGREE
 format ST: AGREE
 format GT: AGREE
+gaps ST: AGREE
+gaps C20: AGREE
+gaps GT: AGREE
 help C20: AGREE
 help ST: AGREE
 help GT: AGREE
@@ -463,6 +478,15 @@ insert GT: AGREE
 insert2 ST: AGREE
 insert2 C20: AGREE
 insert2 GT: AGREE
+kmode C20: AGREE
+kmode ST: AGREE
+kmode GT: AGREE
+kmodeon C20: AGREE
+kmodeon ST: AGREE
+kmodeon GT: AGREE
+kmodes C20: AGREE
+kmodes ST: AGREE
+kmodes GT: AGREE
 nest C20: AGREE
 nest ST: AGREE
 nest GT: AGREE
@@ -581,10 +605,10 @@ xdirhid GT: AGREE
 xdirodd C20: AGREE
 xdirodd ST: AGREE
 xdirodd GT: AGREE
--- 287 of 287 agree
+-- 299 of 299 agree
 
-== all ours
-ours: CHKDSK.COM cfa3b3d5 COMMAND2.COM 12341c1a DISKCOPY.COM cb6285ca FIXDISK.COM 0eae796b MSXDOS2.SYS dbed5e2d UNDEL.COM 71569fc9 XCOPY.COM 5cd25dd3 XDIR.COM 51189da8
+== all files ours
+ours: CHKDSK.COM cfa3b3d5 COMMAND2.COM d4206338 DISKCOPY.COM cb6285ca FIXDISK.COM 0eae796b KMODE.COM 96893480 MSXDOS2.SYS dbed5e2d UNDEL.COM 71569fc9 XCOPY.COM 5cd25dd3 XDIR.COM 51189da8
 autoexec C20: AGREE
 autoexec ST: AGREE
 autoexec GT: AGREE
@@ -745,6 +769,9 @@ fixolds GT: AGREE
 format C20: AGREE
 format ST: AGREE
 format GT: AGREE
+gaps ST: AGREE
+gaps C20: AGREE
+gaps GT: AGREE
 help C20: AGREE
 help ST: AGREE
 help GT: AGREE
@@ -754,6 +781,15 @@ insert GT: AGREE
 insert2 ST: AGREE
 insert2 C20: AGREE
 insert2 GT: AGREE
+kmode C20: AGREE
+kmode ST: AGREE
+kmode GT: AGREE
+kmodeon C20: AGREE
+kmodeon ST: AGREE
+kmodeon GT: AGREE
+kmodes C20: AGREE
+kmodes ST: AGREE
+kmodes GT: AGREE
 nest C20: AGREE
 nest ST: AGREE
 nest GT: AGREE
@@ -872,4 +908,4 @@ xdirhid GT: AGREE
 xdirodd C20: AGREE
 xdirodd ST: AGREE
 xdirodd GT: AGREE
--- 287 of 287 agree
+-- 299 of 299 agree

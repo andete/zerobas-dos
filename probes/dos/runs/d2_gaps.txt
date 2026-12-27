@@ -1,0 +1,28 @@
+# Three points the clean-room review of 2026-12-27 found without a source: DATE with the years 80 to 82, TIME alone, and XCOPY
+# onto a system file (and what it leaves of it).
+M:ST,C20,GT
+O:XCOPY.COM
+F:NEW.TXT="new one"
+F:SYS.TXT@04="old system one"
+T:MODE 80
+T:SET DATE=YY-MM-DD
+T:DATE 81-3-4
+Q:DATE
+K:\r
+P:
+T:DATE 80-3-4
+Q:DATE
+K:\r
+P:
+T:DATE 82-3-4
+Q:DATE
+K:\r
+P:
+Q:TIME
+K:\r
+P:
+T:MD SUB
+T:COPY NEW.TXT SUB\SYS.TXT
+T:XCOPY SUB\SYS.TXT \
+T:XCOPY SUB\SYS.TXT \ /H
+T:TYPE SYS.TXT /H

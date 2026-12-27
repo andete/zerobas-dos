@@ -10,6 +10,7 @@
 ; Without /F all is done alike, but nothing is written.
 
         include "../inc/tools2.inc"
+SMALL   equ 0
 
 ; STATE, a byte for each cluster
 B_USED  equ 0                   ; a file or a directory has it

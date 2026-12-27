@@ -5,6 +5,7 @@
 ; (docs/command2/utilities.md). The kernel writes it: _FORMAT with A = FEh or FFh [P Function Specification, 3.83].
 
         include "../inc/tools2.inc"
+SMALL   equ 0
         org 100h
         call tail
         jr z,f1

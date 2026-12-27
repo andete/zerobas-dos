@@ -1,7 +1,7 @@
-Result: the MSX-DOS 2 release disk starts on the kernels 2.20, 2.30, 2.31 and on a 2.20 machine with two drives; all six tools start (a whole DISKCOPY is not waited for), a deleted file comes back, and the released files are unchanged afterwards. On three machines without the kernel it says what is missing and goes on to BASIC
-Command: make release && python3 -u probes/dos/dos2rel_probe.py [--screens] (2026-12-27; MSXDOS2.SYS 2.30 3da0efc5, COMMAND2.COM 2.31 1d780393; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM 12341c1a, XCOPY.COM 5cd25dd3, XDIR.COM 51189da8, CHKDSK.COM cfa3b3d5, DISKCOPY.COM cb6285ca, FIXDISK.COM 0eae796b, UNDEL.COM 71569fc9)
+Result: the MSX-DOS 2 release disk starts on the kernels 2.20, 2.30, 2.31 and on a 2.20 machine with two drives; all seven tools start (a whole DISKCOPY is not waited for), a deleted file comes back, and the released files are unchanged afterwards. On three machines without the kernel it says what is missing and goes to BASIC; after our KMODE 1 /S it goes to BASIC there at once
+Command: make release && python3 -u probes/dos/dos2rel_probe.py [--screens] (2026-12-27; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM d4206338, XCOPY.COM 5cd25dd3, XDIR.COM 51189da8, CHKDSK.COM cfa3b3d5, DISKCOPY.COM cb6285ca, FIXDISK.COM 0eae796b, UNDEL.COM 71569fc9, KMODE.COM 96893480)
 
-the disk: sha256 125edabdb9fc416c, 8 files
+the disk: sha256 f6c8d8f4b7074cfc, 9 files
 C20: works
 ST: works
 GT: works
@@ -9,3 +9,4 @@ D20: works
 NMS 8250 without the kernel: works
 CF-3300 without the kernel: works
 VG-8020 without the kernel: works
+the disk after KMODE 1 /S, without the kernel: works

@@ -7,6 +7,7 @@
 ; at before it is written: a directory, a read-only file, the source itself and a file of this very run stay as they are.
 
         include "../inc/tools2.inc"
+SMALL   equ 0
         org 100h
         call crlf
         call tail
@@ -632,7 +633,7 @@ pa1:    djnz part
 t_dup:  db "Duplicate destination filename",0
 t_dir:  db "Cannot copy onto sub-directory",0
 t_ro:   db "Cannot copy onto read only file",0
-t_sys:  db "Cannot copy onto system file",0
+t_sys:  db "Cannot copy onto system file",0     ; [M gaps]
 
         include "lib.asm"
         include "spec.asm"

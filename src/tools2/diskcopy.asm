@@ -7,6 +7,7 @@
 ; UNDEL can find something goes along [M dos2del].
 
         include "../inc/tools2.inc"
+SMALL   equ 0
         org 100h
         ld hl,(6)               ; whole sectors between us and our stack
         ld de,0-BUF-400h

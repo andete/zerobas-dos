@@ -723,7 +723,7 @@ gbeof:  call bclose
 gbeol:  xor a
         ret
 
-; 64h's routine while the batch file is read: the wrong disk is in the drive (B)
+; 64h's routine while the batch file is read: the wrong disk is in the drive (B). [P the command manual]
 wrongd: cp E_WDISK
         jr z,wd1
         cp E_WFILE
@@ -748,4 +748,4 @@ wd1:    push bc
 t_term: db "Terminate batch file (Y/N)? ",0
 t_rederr: db "Redirection error: ",0
 t_pipe: db "Piping error: ",0
-t_tmpnm: db "%PIPE000.$$$",0
+t_tmpnm: db "%PIPE000.$$$",0            ; [P the command manual]

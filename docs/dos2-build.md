@@ -7,7 +7,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 The interface it keeps to is [interface/dos2.md](interface/dos2.md); the plan is [dos2-plan.md](dos2-plan.md). It follows ASCII's
 MSXDOS2.SYS 2.30, needs a kernel 2.20 or later, and is tested with the original COMMAND2.COM 2.31 and with
-[ours](command2-build.md). Tested on emulated machines only. It is in the release build (`make release`), **not published yet**.
+[ours](command2-build.md). Released since 1.1.
 
 `make dos2` makes `build/MSXDOS2.SYS`: 2612 bytes (the original: 4870).
 
@@ -25,7 +25,7 @@ change when the resident part goes to another page.
 
 ## The release disk
 
-[make_release.py](../tools/make_release.py) puts the two system files and the six tools on a 720 KB disk. Its boot sector is ours
+[make_release.py](../tools/make_release.py) puts the two system files and the seven tools on a 720 KB disk. Its boot sector is ours
 ([boot2.asm](../src/msxdos2/boot2.asm)): disk parameters, a volume id, which UNDEL needs, and nothing to load, because the kernel finds MSXDOS2.SYS itself. On a machine
 without an MSX-DOS 2 kernel it says `This disk needs MSX-DOS 2` and, after a key, the disk ROM goes on to BASIC. Every copy of the
 image has the same volume id until FIXDISK `/S` or FORMAT gives another. Started on seven machines, with and without the kernel:
@@ -57,7 +57,7 @@ Repeat everything with [dos2sys.sh](../probes/dos/runs/dos2sys.sh); the original
 
 | | |
 | --- | --- |
-| recorded sessions | 287 of 287 agree, on the kernels 2.20, 2.30, 2.31 and a machine with two drives, beside the original COMMAND2.COM and beside ours ([dos2ses](../evidence/dos2ses_20261227.out); the first 88: [dos2ours](../evidence/dos2ours_20261226.out)). Two differences are allowed: the copyright line, and a file's time by up to 4 s |
+| recorded sessions | 299 of 299 agree, on the kernels 2.20, 2.30, 2.31 and a machine with two drives, beside the original COMMAND2.COM and beside ours ([dos2ses](../evidence/dos2ses_20261227.out); the first 88: [dos2ours](../evidence/dos2ours_20261226.out)). Two differences are allowed: the copyright line, and a file's time by up to 4 s |
 | function calls | 786 of 786 answered alike on each of the three kernels: 131 calls with data and stack in pages 0, 1, 2 and 3 and across `$4000` ([dos2call](../evidence/dos2call_20261227.out); the first time: [26 December](../evidence/dos2call_20261226.out)) |
 | the shell's start and end | the same in 98 runs ([dos2shell](../evidence/dos2shell_20261226.out)) |
 | memory taken by another program | the same addresses as the original in every case that starts, `($F349)` from `$E7B0` to `$CC20` ([dos2low](../evidence/dos2low_20261227.out)) |

@@ -7,9 +7,9 @@ SPDX-License-Identifier: BSD-2-Clause
 
 What each command of MSX-DOS 2 does, as measured on ASCII's files: **MSXDOS2.SYS 2.30 with COMMAND2.COM 2.31**, on the
 kernels 2.20 (Philips NMS 8250 with ASCII's cartridge), 2.30 (Panasonic FS-A1ST) and 2.31 (FS-A1GT). zerobas-dos's own
-pair ([MSXDOS2.SYS](../dos2-build.md), [COMMAND2.COM](../command2-build.md)) and [separate programs](../tools2-build.md) do the same; where ours differs, the page says so. It is in no release yet. MSX-DOS 1's commands are in [docs/command](../command/README.md).
+pair ([MSXDOS2.SYS](../dos2-build.md), [COMMAND2.COM](../command2-build.md)) and [separate programs](../tools2-build.md) do the same; where ours differs, the page says so. Released since 1.1. MSX-DOS 1's commands are in [docs/command](../command/README.md).
 
-Measured on emulated machines only.
+Measured on emulated machines.
 
 | page | what |
 | --- | --- |
@@ -19,7 +19,7 @@ Measured on emulated machines only.
 | [Environment items](environment.md) | SET, PATH, ECHO and PROMPT, UPPER, REDIR, SHELL, TEMP and the rest |
 | [Batch files, redirection, shells](batch.md) | `.BAT`, PAUSE, REM, ECHO, `>` `<` <code>&#124;</code>, COMMAND2, EXIT, BASIC |
 | [The command line and errors](command-line.md) | editing, history, Ctrl-C and CTRL+STOP, disk errors |
-| [The separate programs](utilities.md) | XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK, UNDEL |
+| [The separate programs](utilities.md) | XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK, UNDEL, KMODE |
 
 ## Reading the pages
 

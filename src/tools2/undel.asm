@@ -9,6 +9,7 @@
 ; come back as far as its chain in the second FAT is free in the first, and is no other one's.
 
         include "../inc/tools2.inc"
+SMALL   equ 0
         org 100h
         call tail
         call getspec

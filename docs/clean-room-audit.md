@@ -37,6 +37,8 @@ In this repository the hops are concrete:
 - **asm line** — the code of the two targets:
   - **msxdos**: [`src/msxdos/`](../src/msxdos/) with `src/inc/msxdos.inc`, `src/inc/bdos.inc`, `src/inc/reloc.inc`
     and [`tools/reloc.py`](../tools/reloc.py);
+  - **msxdos2**, **command2**, **tools2** (since 1.1): [`src/msxdos2/`](../src/msxdos2/), [`src/command2/`](../src/command2/),
+    [`src/tools2/`](../src/tools2/), each with its file in `src/inc/`, and [`tools/make_sys2.py`](../tools/make_sys2.py);
   - **command**: [`src/command/`](../src/command/) with `src/inc/command.inc` and
     [`src/wording.json`](../src/wording.json).
 - **finding** — a rule on a page: [`build-design.md`](build-design.md), [`interface/`](interface/README.md) (contracts
@@ -191,6 +193,26 @@ not be black-box-verified. State plainly what was re-run vs what could not be ve
 ## Audit run log
 
 Newest first.
+
+### 2026-12-27 — paper trail of MSX-DOS 2 (before 1.1)
+
+Three targets, never audited before: `src/msxdos2/` with `src/inc/msxdos2.inc`; `src/command2/` with `src/inc/command2.inc`; `src/tools2/` with
+`src/inc/tools2.inc` and what [make_release.py](../tools/make_release.py) packs. Findings: [interface/dos2.md](interface/dos2.md), [command2/](command2/README.md),
+the three build pages. One read-only reviewer each; none edited a file or ran a probe. The mechanical floor: 741 files, 3 allowed hits.
+
+No forbidden source is cited, no decoded code was found, and nothing that ships comes from Microsoft's or ASCII's files. **Four things went past the rules or
+needed a ruling; Joost ruled on each** ([spec-plan.md](spec-plan.md), Rulings, 2026-12-27):
+
+- **Masked memory was read.** dos2shell.asm copied `$F100`-`$FFFE` into memory the probe called its own, and the jumps at `$F371` / `$F374` were
+  read there. Accepted; the copy and the probe's `--state` are removed.
+- **The separate tools' calls were recorded** in one evidence file for an hour, function numbers only (commit c98dc62, taken out in 84791ef). Accepted, and
+  left in the history; no line of our tools rests on it.
+- **Where VER finds the version text** was found by the addresses it reads in our stand-in. Accepted.
+- **HELP's list** was the original's word for word. Ours is reworded.
+
+Found by looking for sources, and fixed: `DATE` with the year 80 gave 2080, the original 1980. XCOPY's "Cannot copy onto system file" had been written by
+analogy; the original says the same ([gaps](../tests/recorded2/d2_gaps.json)). Smaller gaps in tags and sentences are corrected on the pages. The question for a batch file's
+disk and the name of a pipe's file (line.asm) are from ASCII's command manual.
 
 ### 2026-12-20 — paper trail, the diff since 1.0 (before 1.0.1)
 

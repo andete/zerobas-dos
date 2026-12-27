@@ -223,6 +223,52 @@ THEIRS, OURS = "Copyright (1990) ASCII Corporation", "zerobas-dos, BSD-2-Clause"
 THEIRS_VER, OURS_VER = "Copyright 1991 ASCII Corporation", "Copyright 2026 zerobas-dos (BSD)"  # equally long, so that they wrap alike
 
 
+NL, STEP = "{0D}{0A}", "\x01"                     # STEP: where one step's output ends and the next one's begins
+PAUSE = rf"(?:Press any key to continue {STEP}+.{re.escape(NL)})?"
+
+
+def help_lists():
+    """HELP's list, line by line: [(the original's as recorded, ours from its source)]. Ours has its own words (Joost, 2026-12-27)
+    and as many lines, so the pauses, the keys and all around the list are still compared"""
+    rec = STEP.join(json.load(open(os.path.join(ANSWERS, "d2_help.json")))["machines"]["ST"]["stream"][1:4])
+    theirs = re.sub(PAUSE, "", rec).split("{0D}{0D}{0A}", 1)[1].split(NL)
+    ours = []
+    for l in open(os.path.join(REPO, "src", "command2", "cmdhelp.asm")).read().split("\nt_list:\n")[1].splitlines():
+        if l.strip() == "db 0":
+            break
+        part = re.findall(r'"([^"]*)"', l)
+        ours.append(part[0].ljust(15) + part[1] if len(part) > 1 else "".join(part))
+    if theirs[len(ours):len(ours) + 1] != [""] or not theirs[len(ours) - 1]:
+        raise SystemExit("HELP's list: ours and the original's have not as many lines")
+    return list(zip(theirs, ours))
+
+
+def help_as_ours(w):
+    pairs = help_lists()
+    whole = re.compile("".join(re.escape(a + NL) + f"({PAUSE})" for a, _ in pairs))
+    w["stream"] = whole.sub(lambda m: "".join(b + NL + p for (_, b), p in zip(pairs, m.groups())), STEP.join(w["stream"])).split(STEP)
+    line = {a: n for n, (a, _) in enumerate(pairs) if a}
+    for st in w["steps"]:                          # a recorded screen has no blank rows: the stretch of the list on it, as one
+        rows = st["screen"]
+        on = [i for i, r in enumerate(rows) if r.rstrip() in line]
+        if len(on) < 3:
+            continue
+        a, b = line[rows[on[0]].rstrip()], line[rows[on[-1]].rstrip()]
+        last = b == len(pairs) - 1
+        height = len(rows) + sum(not t for t, _ in pairs[a:b]) + last
+        if a and not pairs[a - 1][0] and on[0] == 0 and height < 24:      # a blank one is the top row
+            a -= 1
+        if not last and not pairs[b + 1][0] and height < 24:
+            b += 1
+        after, k = {}, a                           # an earlier pause among them, by the line it stands behind
+        for r in rows[on[0]:on[-1] + 1]:
+            if r.rstrip() in line:
+                k = line[r.rstrip()]
+            else:
+                after[k] = r
+        rows[on[0]:on[-1] + 1] = [x for k in range(a, b + 1) for x in (pairs[k][1], after.get(k)) if x]
+
+
 def as_ours(want, folder):
     """a recorded answer as it should read with the files of FOLDER in the originals' place: our copyright lines, in
     the banner (MSXDOS2.SYS) and under VER (COMMAND2.COM)"""
@@ -235,6 +281,8 @@ def as_ours(want, folder):
         if "T:CONCAT *.DOC *.OUT" in [st["step"] for st in want["steps"]]:     # theirs: a name left from the command before
             text = text.replace("ALL3     OUT", "A1       OUT").replace("ALL3.OUT", "A1.OUT")
     w = json.loads(text)
+    if com2:
+        help_as_ours(w)
     for st in w["steps"]:                         # the start's screen, before anything clears it
         rows = st["screen"]
         for i in range(1, len(rows)):

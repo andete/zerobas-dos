@@ -27,7 +27,7 @@ CBUF    equ 4000h               ; from here to (cend): what COPY, CONCAT, TYPE, 
 STKGAP  equ 0200h               ; between its copy and the resident part: the program's stack
 
 RSIZE   equ 0400h               ; the resident part without the saved environment: code and state 512 bytes, BBUF, PARM, CMDL
-PROGTOP equ 0159h               ; free above the largest program: its first stack [M dos2cmd, a program of $D3A7 bytes at most]
+PROGTOP equ 0159h               ; free above the largest program: its first stack [M, seen with a program of $D3A7 bytes; no run kept]
 
 ; the resident part's state, from IY (resident.asm: rstate = its start + 9)
 S_VEC   equ 0                   ; what stood at ($0001) + 1 before us

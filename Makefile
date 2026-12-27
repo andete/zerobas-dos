@@ -55,7 +55,7 @@ build/COMMAND.COM: src/command/command.asm src/inc/reloc.inc tools/reloc.py buil
 	$(PYTHON) -u tools/reloc.py command
 
 # MSX-DOS 2 (docs/dos2-plan.md): tools/make_sys2.py puts its parts together
-TOOLS2 = XCOPY XDIR CHKDSK DISKCOPY FIXDISK UNDEL
+TOOLS2 = XCOPY XDIR CHKDSK DISKCOPY FIXDISK UNDEL KMODE
 dos2: build/MSXDOS2.SYS build/COMMAND2.COM $(TOOLS2:%=build/%.COM) build/boot2.bin
 
 # the release disk's boot sector, from byte 1Eh on

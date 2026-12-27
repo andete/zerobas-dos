@@ -12,7 +12,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 ## `FORMAT` `[M [format](../../tests/recorded2/d2_format.json), [twodrives](../../tests/recorded2/d2_twodrives.json)]`
 
-`FORMAT` alone; a parameter is `*** Invalid parameter`. It asks `Drive name? (A,B) `, then the disk ROM's own question (sides), then
+`FORMAT` alone; a parameter is `*** Invalid parameter`, a drive that does not exist `*** Invalid drive` `[M [odd2](../../tests/recorded2/d2_odd2.json)]`. Ours also takes `FORMAT d:`. It asks `Drive name? (A,B) `, then the disk ROM's own question (sides), then
 `All data on drive A: will be destroyed` / `Press any key to continue `. There is no message at the end. Two sides: 1440 sectors,
 2 per cluster, two FATs of 3, 112 root entries, media byte F9h, 713K free. One side: 354K free.
 
@@ -54,19 +54,20 @@ is set without a question. Without a DATE item there are no brackets `[M [odd4](
 
 - The numbers may be parted by `-` or `.`, whatever the item says; the manual has more `[P]`. Left out numbers keep their value: ` - -19` changes the day only.
 - Two digits: 86 is 1986, 3 is 2003.
+- A year of two digits: 80 to 99 are 1980 to 1999, 0 to 79 are 2000 to 2079 `[M [gaps](../../tests/recorded2/d2_gaps.json) for 80, 81 and 82]`.
 - A wrong date, also after the command, is `*** Invalid date`, and **the question comes again** until it is answered. `DATE 85` is
   wrong with the order year-month-day.
 
 ## `TIME` `[M [datetime](../../tests/recorded2/d2_datetime.json)]`
 
-The same with `Enter new time: `. `16:45`, `11p`, `12:30a` and `1:2:3:4` are taken. A wrong one: `*** Invalid time`, and the question again.
+`TIME` shows `Current time is 10:03:15a` and asks `Enter new time: ` `[M [gaps](../../tests/recorded2/d2_gaps.json)]`. `16:45`, `11p`, `12:30a` and `1:2:3:4` are taken. A wrong one: `*** Invalid time`, and the question again.
 
 ## `HELP` `[M [help](../../tests/recorded2/d2_help.json)]`
 
 `HELP` alone shows COMMAND2.COM's own list of the commands, three screens at 80 columns. `HELP ENV` shows the file ENV.HLP in the
 directory of the HELP item, with a pause at each full screen. No such file: `*** File for HELP not found`. With a file named HELP.HLP
 in place, `HELP` still shows its own list. The sessions use help files of our own.
-Ours shows the same list in its own copy; it has no help files yet, so a name gives the `not found` until some are in place.
+Ours has a list of its own, by subject and narrow enough for 40 columns; it has no help files yet, so a name gives the `not found` until some are in place.
 
 ## Open
 

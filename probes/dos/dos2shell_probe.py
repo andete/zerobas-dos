@@ -83,7 +83,7 @@ def main():
         out = L.probe_tmp.tmp(f"dos2shell_{case}_{k}.out")
         tcl = "\n".join([SP.calls_tcl(out, dos2=True), *trace, *[f"after time {t} {{ {c} }}" for t, c in keys if c],
                          f"after time {27 if case in ('abort', 'ikeys', 'inodisk') else 24} {{ set f [open {{OUT}} a]; puts $f \"SCREEN [cap::screen]\"",
-                         "  puts $f \"REC [cap::read 0x8000 0x1800]\"; puts $f \"VARS [cap::read 0x9800 0xF6B]\"; puts $f \"N [cap::byte 0xBFFE]\"; close $f; exit }", ""])
+                         "  puts $f \"REC [cap::read 0x8000 0x1800]\"; puts $f \"N [cap::byte 0xBFFE]\"; close $f; exit }", ""])
         own = [(0x8000, 0xA76B, "dos2shell's records"), (0xBFFE, 0xBFFF, "its count")]
         args, segs = L.KERNELS[k]
         extra = []
@@ -107,13 +107,6 @@ def main():
                 print("   " + l[3:])
         seg = [s for s in L.DC.segments(kv.get("REC", "")) if s["kind"] == "D"]
         r = seg[0]["data"] if seg else b""
-        seg = [s for s in L.DC.segments(kv.get("VARS", "")) if s["kind"] == "D"]
-        state = {"pages in use": r[836:1024], "vars": seg[0]["data"] if seg else b""}
-        if "--state" in sys.argv:                 # what is left in memory at the first start
-            print("   pages $14-$CF, bytes not zero: " + " ".join(f"{0x14 + j:02X}:{v}" for j, v in enumerate(state["pages in use"]) if v))
-            v = state["vars"]
-            for j in range(0, len(v), 32):
-                print(f"   ${(0xF100 + j) & 0xFFFF:04X} {v[j:j + 32].hex(' ')}")
         prev = None
         for i in range(n if n < 7 else 0):
             x = r[1024 * i:1024 * i + 1024]

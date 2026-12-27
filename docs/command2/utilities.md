@@ -3,7 +3,7 @@ Copyright (c) 2026 Joost Yervante Damad
 SPDX-License-Identifier: BSD-2-Clause
 -->
 
-# The separate programs: XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK, UNDEL
+# The separate programs: XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK, UNDEL, KMODE
 
 ASCII's `.COM` files from the 2.31 set, and ours: programs of the same names that do the same ([tools2-build.md](../tools2-build.md)). Where ours
 differs, the page says so. The shell puts an empty line before and after each of them.
@@ -97,7 +97,7 @@ Last, clusters that **two files** have: `\B.BIN` / `   Is cross linked at cluste
 
 `FIXDISK [d:] [/S]` `[P]`. For disks that MSX-DOS 1 formatted. `Disk in drive A: will only be able to boot MSX-DOS`, a key, and it is done. The files are untouched.
 
-- Without `/S` only the disk's parameters in the boot sector are written: the disk still has no volume id, and UNDEL does not work on it.
+- Without `/S` only the disk's parameters in the boot sector are written `[P]`; on a disk where they were right nothing changes. The disk still has no volume id, and UNDEL does not work on it.
 - **With `/S` it gets a whole MSX-DOS 2 boot sector with a volume id**: UNDEL works from then on.
 - On a RAM disk: `*** Cannot format this drive`.
 
@@ -127,8 +127,22 @@ Measured on kernels 2.20, 2.30 and 2.31, which do the same ([dos2del](../../evid
 UNDEL restores the first FAT and the entry. A file comes back when its first cluster is free and no other deleted file's chain goes on into it; it
 ends where its chain stops being its own.
 
+## `KMODE` `[M [kmode](../../tests/recorded2/d2_kmode.json), [kmodeon](../../tests/recorded2/d2_kmodeon.json), [kmodes](../../tests/recorded2/d2_kmodes.json)]`
+
+`KMODE 0|1|2|3|OFF` puts the text screen in one of the four kanji modes or back to normal text. `KMODE [0|1|2|3|OFF] /S [d:]` changes the disk instead.
+
+- It needs a kanji driver that is started: `CALL KANJI` in BASIC, or a disk with `/S`. Without one: `*** Kanji driver is not installed` and
+  `*** use "CALL KANJI" under BASIC.` The FS-A1ST, the FS-A1GT and the MSX-DOS 2 cartridge (2.20) have a driver.
+- `KMODE` alone: `*** Missing parameter`. Another mode: `*** Invalid parameter`. In kanji mode the kernel gives its error texts in Japanese.
+- **`/S`** says `Disk in drive A: will only be able to boot MSX-DOS 2` and waits for a key, which is not shown. It writes the boot sector only; the disk's parameters
+  and the volume id stay, and a disk without a volume id gets none. **A machine started from that disk has the driver, in that mode**; with `OFF` or
+  no mode the driver is there and the screen normal `[M [kmodeboot](../../evidence/kmodeboot_orig_20261227.out)]`. The mode of the moment does not change.
+- The driver takes 768 bytes of a program's memory on the FS-A1ST and FS-A1GT when the disk starts it, none on the cartridge (same runs).
+- `/S` on a RAM disk: `*** Cannot format this drive`. What follows `/S` has to be a drive: else `*** Invalid drive`; more after that is `*** Too many parameters`.
+- Ours: the question of `/S` is in English also in kanji mode, where the original asks in Japanese.
+
 ## Open
 
 - XCOPY and DISKCOPY on one drive are compared by eye only: how often the disks change depends on the memory.
-- CHKDSK on disks larger than 720K and on a hard disk; UNDEL on a write-protected disk.
+- The original CHKDSK on disks larger than 720K and on a hard disk (ours: [harddisk](../../evidence/harddisk_20261227.out)); UNDEL on a write-protected disk.
 - The tools in kanji mode.

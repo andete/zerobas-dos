@@ -46,7 +46,7 @@ with `CALL SYSTEM`; the original then places itself below that program `[M low, 
 - the CP/M BIOS table's page is the high byte of `($F349)` − `$0A07`, so `($0001)` is that page + 03h; its bottom is two
   pages lower. `$E7BA` gives `$DD03`, `$E707` too, `$E706` gives `$DC03`;
 - the lowest page for the table is `$C2`. With `($F349)` at `$CC00` or less it does not start, without
-  a message or with a crash; from about `$C400` down the disk ROM itself says "Not enough memory";
+  a message or with a crash; from about `$C400` down the disk ROM itself says "Not enough memory" (seen once, no run kept);
 - HIMEM alone is not looked at: with that lowered to as little as `$DF00` it stays where it was `[M himem]`, and
   `CALL SYSTEM` works after `CLEAR 200,&HD000` `[M [clear](../../tests/recorded2/d2_clear.json)]`.
 
@@ -73,7 +73,7 @@ What `$F37D` leaves to MSXDOS2.SYS:
 
 | 0Eh (select a drive) | the kernel gives E + 1 back; MSXDOS2.SYS gives E as it was, and keeps the drive at `$0004` when it exists `[M call]` |
 | 1Ch-20h | no functions: A = 0 through `$0005`, error `$DC` at `$F37D` `[M call]` |
-| AUX in the BIOS table | the kernel's jumps `$F371` (in) and `$F374` (out), to the routines at `$F327` and `$F32C`; without a serial driver they give 1Ah and do nothing `[M hand]` |
+| AUX in the BIOS table | the kernel's jumps `$F371` (in) and `$F374` (out); without a serial driver they give 1Ah and do nothing `[M hand]`. How these were found: [spec-plan.md](../spec-plan.md), Rulings, 2026-12-27 |
 
 Ctrl-C, CTRL+STOP, abort, retry and ignore, the disk-change question, `BASIC` and back all work through these entries:
 every recorded session agrees with ours in the original's place ([dos2ours_20261226.out](../../evidence/dos2ours_20261226.out)).
@@ -109,7 +109,7 @@ AF and HL come back.
 
 ## D. Between MSXDOS2.SYS and COMMAND2.COM
 
-**What the shell is given** `[M shell]`. The file is loaded at `$0100` from the root of the drive the system was started from,
+**What the shell is given** `[M shell]` (SP and DE are in the probe's output, not in the kept file). The file is loaded at `$0100` from the root of the drive the system was started from,
 and entered with SP = `$DCFE`, 0 on the stack, AF = `$0044`, BC = `$00FF`, DE = `$DCFF`, HL = 0; `($0006)` = `$DB06`,
 `($0001)` = `$DD03`, DMA `$0080`, both FCBs zero, the environment empty, no handle open but the standard five.
 
