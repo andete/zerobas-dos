@@ -1,0 +1,18 @@
+UNDEL - bring back deleted files
+
+UNDEL [files]
+
+UNDEL            all it can, here
+UNDEL ONE.TXT
+UNDEL SUB        a directory, empty
+UNDEL SUB\*.*    then its files
+
+Use it AT ONCE: when something new is
+written to the disk, it is too late.
+CHKDSK /F ends the chance too.
+
+"Can't undelete on this disk": it was
+formatted by MSX-DOS 1. HELP FIXDISK.
+
+FAT12 only: not for a FAT16 partition.
+UNDEL is a program: UNDEL.COM.

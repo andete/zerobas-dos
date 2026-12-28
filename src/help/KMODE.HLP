@@ -1,0 +1,17 @@
+KMODE - the Japanese text screen
+
+KMODE 0|1|2|3|OFF
+KMODE [0|1|2|3|OFF] /S [d:]
+
+KMODE 1        kanji mode 1
+KMODE OFF      normal text
+KMODE 1 /S A:  a machine started from
+               this disk is in mode 1
+
+"Kanji driver is not installed": type
+CALL KANJI in BASIC, then CALL SYSTEM.
+
+DON'T use /S on a game or another disk
+that starts by itself.
+
+KMODE is a program: KMODE.COM.

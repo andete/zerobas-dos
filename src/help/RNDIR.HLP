@@ -1,0 +1,12 @@
+RNDIR - give a directory another name
+
+RNDIR directories name [/P]
+
+RNDIR SUB NEW
+RNDIR /H HID NEW
+  for a hidden directory: /H in front
+
+"Duplicate filename": that name is in
+use, by a directory or a file.
+
+See also: HELP MVDIR, HELP REN

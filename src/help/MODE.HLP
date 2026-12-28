@@ -1,0 +1,9 @@
+MODE - characters on a line
+
+MODE number
+
+MODE 80   80 columns
+MODE 40   40 columns
+
+The number is 1 to 80. The screen is
+cleared.

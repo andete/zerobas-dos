@@ -1,0 +1,10 @@
+VERIFY - check what is written to disk
+
+VERIFY [ON|OFF]
+
+VERIFY       shows how it is now
+VERIFY ON    safer, but slower
+VERIFY OFF   faster
+
+It only helps if the drive's own
+software supports it.

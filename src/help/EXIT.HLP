@@ -1,0 +1,13 @@
+EXIT - leave this command line
+
+EXIT [number]
+
+EXIT      ends a batch file, or goes
+          back after COMMAND2
+EXIT 40   the same, with an error
+          number
+
+On the first command line it only puts
+the settings back as at the start.
+
+See also: HELP COMMAND2

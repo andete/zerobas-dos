@@ -9,7 +9,7 @@ PASMO ?= pasmo
 
 .DELETE_ON_ERROR:
 
-.PHONY: all dos dos2 release site check audit-citations evidence-check machines-check temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test capture-live transplant-selftest
+.PHONY: all dos dos2 release site check audit-citations evidence-check machines-check temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test capture-live transplant-selftest help-check
 
 all: check dos dos2
 
@@ -94,7 +94,11 @@ release: dos dos2
 site:
 	$(PYTHON) tools/make_site.py
 
-check: temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test audit-citations evidence-check machines-check
+check: temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test audit-citations evidence-check machines-check help-check
+
+# HELP's files (src/help): their rules, and one for each command
+help-check:
+	$(PYTHON) -u tools/help_files.py
 
 audit-citations:
 	$(PYTHON) -u tools/audit_citations.py

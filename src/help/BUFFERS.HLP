@@ -1,0 +1,11 @@
+BUFFERS - memory for disk work
+
+BUFFERS [number]
+
+BUFFERS      shows the number
+BUFFERS 10   sets it
+
+More can make some programs faster,
+but takes memory. More than 10 rarely
+helps; below 3 the disk gets slow.
+"Not enough memory"? Try fewer.

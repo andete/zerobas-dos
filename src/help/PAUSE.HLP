@@ -1,0 +1,10 @@
+PAUSE - wait for a key
+
+PAUSE [text]
+
+PAUSE Put in the next disk
+
+Shows the text, then "Press any key to
+continue". For batch files.
+
+See also: HELP BATCH

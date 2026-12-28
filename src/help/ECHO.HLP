@@ -1,0 +1,11 @@
+ECHO - show a text
+
+ECHO [text]
+
+ECHO Done
+ECHO        shows an empty line
+
+SET ECHO ON shows each line of a batch
+file before it runs.
+
+See also: HELP BATCH

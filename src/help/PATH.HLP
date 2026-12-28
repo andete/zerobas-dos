@@ -1,0 +1,12 @@
+PATH - where programs are looked for
+
+PATH [+|-][directories]
+
+PATH                  shows the list
+PATH A:\BIN;A:\TOOLS  a new list
+PATH +A:\OTHER        adds one
+PATH -A:\OTHER        takes one away
+
+The directory you are in is always
+searched first. Write the drive too:
+then it works from any drive.

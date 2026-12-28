@@ -1,0 +1,13 @@
+ATDIR - hide a directory
+
+ATDIR +H|-H directories [/H] [/P]
+
+ATDIR +H SECRET     hides it
+ATDIR -H SECRET /H  visible again
+
+/H  find hidden ones; needed for -H
+/P  wait at each full screen
+
+DIR /H shows hidden directories.
+
+See also: HELP ATTRIB

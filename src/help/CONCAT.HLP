@@ -1,0 +1,15 @@
+CONCAT - join files into a new one
+
+CONCAT files target [options]
+
+CONCAT *.DOC ALL.TXT
+CONCAT A3.DOC + A1.DOC NEW.TXT
+  joins them in the order you type
+
+/B  for files that are not text
+/V  verify what is written
+/H  hidden files too
+/P  wait at each full screen
+
+An existing target is overwritten.
+Write its name without * or ?.

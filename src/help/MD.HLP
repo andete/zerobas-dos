@@ -1,0 +1,11 @@
+MD - make a directory
+MKDIR is the same.
+
+MD [d:]path
+
+MD GAMES
+MD GAMES\MAPS
+  makes MAPS in GAMES, which has to
+  exist already
+
+See also: HELP CD, HELP RD

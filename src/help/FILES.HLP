@@ -1,0 +1,19 @@
+FILES - how files are named
+
+[d:][path\]name
+
+ONE.TXT            in this directory
+B:\LETTERS\JUNE.TXT
+
+*.TXT    all that end in .TXT
+?WO.TXT  ? is any one character
+SUB      a directory: all in it
+A + B    both of them
+
+..       the directory above
+\        the top of the disk
+
+A name is up to 8 characters, with up
+to 3 behind the dot.
+
+See also: HELP CD, HELP DIR

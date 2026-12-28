@@ -1,0 +1,9 @@
+VOL - the name of a disk
+
+VOL [d:][name]
+
+VOL            shows it
+VOL B:MY DISK  names the disk in B
+
+A name has at most 11 characters. DIR
+shows it at the top.

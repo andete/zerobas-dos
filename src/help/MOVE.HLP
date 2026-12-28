@@ -1,0 +1,15 @@
+MOVE - move files to another directory
+
+MOVE files [directory] [/H] [/P]
+
+MOVE *.TXT \LETTERS
+MOVE SUB\THREE.TXT
+  moves it to where you are now
+
+/H  hidden files too
+/P  wait at each full screen
+
+Only within one drive. To another
+drive: COPY the file, then DEL it.
+
+See also: HELP COPY, HELP MVDIR

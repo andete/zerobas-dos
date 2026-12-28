@@ -1,0 +1,20 @@
+Result: on the MSX-DOS 2 release disk with help files, HELP shows the text for each of the 53 names, on one screen of 40 columns, on the kernels 2.20, 2.30, 2.31 and on a 2.20 machine with two drives; CHKDSK finds no fault with the HELP directory, and the whole disk still passes dos2rel_probe.py
+Command: make release && python3 -u probes/dos/dos2help_probe.py; python3 -u probes/dos/dos2rel_probe.py
+
+== dos2help_probe.py
+the disk: sha256 02429fbafc738115; 53 names
+C20: every text as written, no pause
+ST: every text as written, no pause
+GT: every text as written, no pause
+D20: every text as written, no pause
+
+== dos2rel_probe.py
+the disk: sha256 02429fbafc738115, 62 files
+C20: works
+ST: works
+GT: works
+D20: works
+NMS 8250 without the kernel: works
+CF-3300 without the kernel: works
+VG-8020 without the kernel: works
+the disk after KMODE 1 /S, without the kernel: works

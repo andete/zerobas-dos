@@ -1,0 +1,21 @@
+ERRORS - what messages mean
+
+Abort or Retry (A/R)?
+  A disk can't be used. Put it right
+  and press R, or stop with A.
+Not ready
+  No disk in the drive.
+Write protected disk
+  Open the write protection.
+Not a DOS disk
+  Not formatted. FORMAT wipes it.
+
+Unrecognized command
+  No command or program of that name
+  here or in the PATH.
+File not found
+  Perhaps it is hidden: try /H.
+Invalid option
+  The command has no such / option.
+Not enough memory
+  Try fewer BUFFERS.

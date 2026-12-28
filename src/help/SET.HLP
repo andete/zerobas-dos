@@ -1,0 +1,14 @@
+SET - show or change settings
+
+SET [name[=value]]
+
+SET             shows all
+SET PROMPT      shows one
+SET PROMPT=ON   changes it
+SET GAME=       removes GAME
+
+A setting lasts until you switch off.
+To have it every time, put the line in
+AUTOEXEC.BAT.
+
+See also: HELP ENV, HELP BATCH

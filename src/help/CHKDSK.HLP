@@ -1,0 +1,21 @@
+CHKDSK - look for errors on a disk
+
+CHKDSK [d:] [/F]
+
+CHKDSK B:     only looks
+CHKDSK B: /F  repairs too
+
+Before you use /F:
+1. Run UNDEL if you want a deleted
+   file back. Later it can't be done.
+2. Copy what you can still read to
+   another disk.
+
+"Lost clusters" are in use, but belong
+to no file. Y makes files of them,
+FILE0001.CHK and on; N frees them.
+"Cross linked": two files share a
+piece. Copy both, see which is good.
+
+FAT12 only: not for a FAT16 partition.
+CHKDSK is a program: CHKDSK.COM.

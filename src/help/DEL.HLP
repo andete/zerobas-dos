@@ -1,0 +1,18 @@
+DEL - delete files
+ERA and ERASE are the same.
+
+DEL files [/H] [/P]
+
+DEL ONE.TXT
+DEL *.BAK    all that end in .BAK,
+             WITHOUT a question
+DEL SUB      all files in SUB, after
+             a question
+
+/H  hidden files too
+/P  wait at each full screen
+
+A read-only file stays: HELP ATTRIB.
+A mistake? Run UNDEL at once.
+
+See also: HELP UNDEL, HELP RD

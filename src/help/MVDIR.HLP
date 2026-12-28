@@ -1,0 +1,15 @@
+MVDIR - move a directory
+with everything in it
+
+MVDIR directories [path] [/H] [/P]
+
+MVDIR MAPS GAMES   puts MAPS in GAMES
+MVDIR GAMES\MAPS   moves it to where
+                   you are now
+
+/H  hidden directories too
+/P  wait at each full screen
+
+A directory can't go into itself.
+
+See also: HELP RNDIR, HELP MOVE

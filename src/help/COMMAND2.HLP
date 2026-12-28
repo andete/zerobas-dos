@@ -1,0 +1,14 @@
+COMMAND2 - a second command line
+
+COMMAND2 [command]
+
+COMMAND2
+  starts it; EXIT goes back
+COMMAND2 OTHER.BAT
+  runs OTHER.BAT and comes back: for
+  use in another batch file
+
+What you change with SET in the second
+one is forgotten at EXIT.
+
+See also: HELP EXIT, HELP BATCH

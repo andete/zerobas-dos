@@ -1,0 +1,19 @@
+DIR - list the files in a directory
+
+DIR [files] [/W] [/P] [/H]
+
+DIR          all in this directory
+DIR SUB      all in the directory SUB
+DIR *.BAK    all that end in .BAK
+DIR B:       all on drive B
+
+/W  names only, in columns
+/P  wait for a key at each full screen
+/H  show hidden files too
+
+After a name: r is read-only, h is
+hidden, <dir> is a directory.
+On a narrow screen the date and size
+may be left out. MODE 80 shows all.
+
+See also: HELP XDIR, HELP FILES

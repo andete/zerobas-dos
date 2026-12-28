@@ -1,0 +1,11 @@
+ASSIGN - another drive for a letter
+
+ASSIGN [d: [d:]]
+
+ASSIGN A: B:  what is for drive A goes
+              to drive B
+ASSIGN A:     shows what A stands for
+ASSIGN        all drives normal again
+
+For example for a program that always
+uses drive A.

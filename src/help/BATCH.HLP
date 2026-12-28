@@ -1,0 +1,21 @@
+BATCH - batch files
+
+A text file with a command on each
+line. Its name ends in .BAT. Type the
+name to run it.
+
+%1 to %9   the words after the name
+%0         the name itself
+%PATH%     a setting, here PATH
+%%         a %
+
+COMMAND2 OTHER.BAT in it runs another
+one and comes back.
+
+AUTOEXEC.BAT runs at the start, and
+REBOOT.BAT when you come from BASIC.
+Put them at the top of the disk. In
+both, %1 is the drive.
+
+See also: HELP ECHO, HELP PAUSE,
+HELP REM, HELP EXIT, HELP COMMAND2

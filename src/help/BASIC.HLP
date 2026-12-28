@@ -1,0 +1,12 @@
+BASIC - go to Disk BASIC
+
+BASIC [program]
+
+BASIC
+BASIC GAME.BAS   starts GAME.BAS
+
+To come back, type in BASIC:
+CALL SYSTEM
+
+The settings are kept, and REBOOT.BAT
+runs if there is one.

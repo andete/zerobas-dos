@@ -1,0 +1,15 @@
+XDIR - list a directory and all below
+
+XDIR [files] [/H]
+
+XDIR          all files
+XDIR *.TXT    all that end in .TXT
+XDIR B:\      all of drive B
+
+/H  hidden ones too
+
+r is a read-only file, h a hidden one.
+
+XDIR is a program: XDIR.COM.
+
+See also: HELP DIR

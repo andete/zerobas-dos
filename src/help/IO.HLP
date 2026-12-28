@@ -1,0 +1,13 @@
+IO - to and from files
+
+DIR >LIST.TXT     to a file
+DIR B: >>LIST.TXT   add it at the end
+DATE <ANSWER.TXT  read from a file
+ONE | TWO         what ONE prints is
+                  the input of TWO
+
+An existing file is overwritten by >.
+| needs room for a file on the disk
+that SET TEMP names.
+
+See also: HELP ENV

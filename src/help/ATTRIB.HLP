@@ -1,0 +1,16 @@
+ATTRIB - protect or hide files
+
+ATTRIB +R|-R|+H|-H files [/H] [/P]
+
+ATTRIB +R TWO.TXT     read-only: can't
+                      be deleted
+ATTRIB -R TWO.TXT     ordinary again
+ATTRIB +H TWO.TXT     hidden
+ATTRIB -H TWO.TXT /H  visible again
+
+/H  find hidden files; needed for -H
+/P  wait at each full screen
+
+DIR /H shows what is set.
+
+See also: HELP ATDIR

@@ -1,0 +1,14 @@
+TYPE - show a text file
+
+TYPE files [/P] [/B] [/H]
+
+TYPE ONE.TXT
+TYPE ONE.TXT + TWO.TXT
+
+/P  wait for a key at each full screen
+/B  send the file as it is, also when
+    it is not text
+/H  find hidden files too
+
+Give the whole name: TYPE ONE does not
+find ONE.TXT.

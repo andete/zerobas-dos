@@ -1,0 +1,21 @@
+HELP - show help
+
+HELP [name]
+
+HELP         lists all commands
+HELP COPY    tells about COPY
+
+More than commands:
+HELP FILES   names of files, * and ?
+HELP KEYS    editing and stopping
+HELP ERRORS  what messages mean
+HELP BATCH   batch files, AUTOEXEC.BAT
+HELP IO      > < >> and |
+HELP ENV     settings
+
+[ ] is a part you can leave out,
+d: is a drive such as A:, and a | b
+is one of the two.
+
+The texts are files in A:\HELP.
+Elsewhere? SET HELP=B:\HELP

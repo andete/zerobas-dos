@@ -1,0 +1,16 @@
+RD - remove empty directories
+RMDIR is the same.
+
+RD directories [/H] [/P]
+
+RD OLD
+RD OLD + OLDER
+
+/H  hidden directories too
+/P  wait at each full screen
+
+"Directory not empty": delete or move
+what is in it first. DIR /H shows
+hidden files too.
+
+A mistake? UNDEL brings it back.

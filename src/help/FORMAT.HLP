@@ -1,0 +1,16 @@
+FORMAT - make a disk ready for use
+
+FORMAT [d:]
+
+ALL FILES ON THE DISK ARE LOST, and
+UNDEL can't bring them back.
+
+It asks for the drive, unless you give
+it, and for the kind of disk. Press
+Ctrl-C to stop before it begins.
+
+To start MSX-DOS 2 from the new disk,
+copy MSXDOS2.SYS and COMMAND2.COM
+onto it.
+
+See also: HELP DISKCOPY, HELP FIXDISK

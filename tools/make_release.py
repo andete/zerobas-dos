@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Joost Yervante Damad
 # SPDX-License-Identifier: BSD-2-Clause
 """make_release -- the release zips: MSX-DOS 1 (our MSXDOS.SYS and COMMAND.COM, bootable 720 KB and 360 KB disks with them, a
-read-me) and MSX-DOS 2 (our MSXDOS2.SYS, COMMAND2.COM and seven tools, a 720 KB disk with them, a read-me of its own).
+read-me) and MSX-DOS 2 (our MSXDOS2.SYS, COMMAND2.COM, seven tools and the help files, a 720 KB disk with them, a read-me of its own).
 
     python3 tools/make_release.py            # (make release) writes build/release/zerobas-dos-msxdos1-<VERSION>.zip
                                              # and zerobas-dos-msxdos2-<VERSION>.zip
@@ -20,6 +20,8 @@ import os
 import struct
 import sys
 import zipfile
+
+import help_files
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "probes", "dos"))
@@ -114,13 +116,14 @@ Philips NMS 8250 and NMS 8255 with an MSX-DOS 2 cartridge (2.20).
 What is in this zip
 -------------------
 
-  {NAME2}-720k.dsk   a bootable 720 KB disk with our files and nothing else
+  {NAME2}-720k.dsk   a bootable 720 KB disk with all the files below and nothing else
                     Its boot sector is ours too; no byte of the disk is ASCII's or Microsoft's.
   MSXDOS2.SYS       the system files on their own, to copy onto a disk of your own
   COMMAND2.COM
   XCOPY.COM  XDIR.COM  CHKDSK.COM  DISKCOPY.COM  FIXDISK.COM  UNDEL.COM
   KMODE.COM
                     the separate tools
+  HELP              a directory with the help files for the command HELP
   README.TXT        this file
   LICENSE.TXT       the licence (BSD 2-Clause)
 
@@ -134,7 +137,8 @@ In openMSX: insert the .dsk in drive A of a machine with an MSX-DOS 2 kernel and
 On a real MSX: write the image to a double-sided disk.
 
 On a disk of your own: put MSXDOS2.SYS and COMMAND2.COM on it, in place of the originals if it has those. A disk that
-MSX-DOS 1 formatted has no volume id, which UNDEL needs: FIXDISK /S gives it one.
+MSX-DOS 1 formatted has no volume id, which UNDEL needs: FIXDISK /S gives it one. For HELP with a name, such as HELP COPY,
+copy the directory HELP too.
 
 
 Known limits
@@ -145,7 +149,6 @@ Known limits
   100 MB. CHKDSK and UNDEL work on FAT12 partitions only and refuse the others.
 - Of 234 programs tried in the emulator, 21 do not do the same as under the original. Most of them use memory that is
   not theirs; three are not explained.
-- HELP lists the commands, but there are no help files, so HELP with a name finds nothing to show.
 - 17 command shells fit inside the first one, 23 with the original.
 - KMODE needs a kanji driver in the machine or cartridge. In kanji mode only KMODE itself, the prompt and VER were tried.
 - A few small differences are on purpose; the project's documentation lists them.
@@ -180,6 +183,37 @@ def stamp(img, name):
             struct.pack_into("<HH", img, e + 22, dos_time(*DATE[3:]), dos_date(*DATE[:3]))
             return
     sys.exit(f"make_release: {name} not in the root directory")
+
+
+def add_dir(img, name, files):
+    """a directory NAME in the root of IMG with FILES in it (contents by name), all with the release's date"""
+    when = struct.pack("<HH", dos_time(*DATE[3:]), dos_date(*DATE[:3]))
+
+    def entry(n, attr, cluster, size):
+        base, _, ext = n.partition(".") if n.strip(".") else (n, "", "")
+        return (base.ljust(8) + ext.ljust(3)).encode("ascii") + bytes([attr]) + bytes(10) + when + struct.pack("<HI", cluster, size)
+
+    bps, spc = struct.unpack_from("<H", img, 11)[0], img[13]
+    root = (struct.unpack_from("<H", img, 14)[0] + img[16] * struct.unpack_from("<H", img, 22)[0]) * bps
+    end = root + struct.unpack_from("<H", img, 17)[0] * 32
+    size = -(-(len(files) + 2) * 32 // (bps * spc)) * bps * spc          # whole clusters
+
+    def put(n, ext, data):
+        """data as a root file (fat12_add finds the clusters); its entry's offset and first cluster"""
+        fat12_add(img, n, ext, data)
+        want = (n.ljust(8) + ext.ljust(3)).encode("ascii")
+        at = next(e for e in range(root, end, 32) if bytes(img[e:e + 11]) == want)
+        return at, struct.unpack_from("<H", img, at + 26)[0]
+
+    top, first = put(name, "", bytes(size))
+    img[top:top + 32] = entry(name, 0x10, first, 0)
+    rows = [entry(".", 0x10, first, 0), entry("..", 0x10, 0, 0)]
+    for n, data in files.items():
+        at, c = put("ZBTMP", "$$$", data)
+        img[at:at + 32] = bytes(32)                                      # its entry belongs in the directory
+        rows.append(entry(n, 0x20, c, len(data)))
+    where = end + (first - 2) * bps * spc                                # its clusters follow each other: the disk was empty behind them
+    img[where:where + len(rows) * 32] = b"".join(rows)
 
 
 def single_sided(base):
@@ -248,7 +282,9 @@ def main():
     for n in FILES2:
         fat12_add(img, *n.split("."), files[n])
         stamp(img, n)
-    pack(NAME2, {"720k": bytes(img)}, files, README2)
+    helps = help_files.load()
+    add_dir(img, "HELP", helps)
+    pack(NAME2, {"720k": bytes(img)}, {**files, **{f"HELP/{n}": d for n, d in helps.items()}}, README2)
 
 
 if __name__ == "__main__":

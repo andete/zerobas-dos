@@ -11,7 +11,6 @@ documentation. Each line links to a file with the details ([how items are filed]
 - [ ] [Test on real MSX computers](todo/open/D-HARDWARE.md) (D-HARDWARE) <!-- item:open/D-HARDWARE -->
 - [ ] [MSX-DOS 2 on a hard disk with ASCII's own kernel](todo/open/D-DOS2HD.md) (D-DOS2HD) <!-- item:open/D-DOS2HD -->
 - [ ] [Three programs that behave differently under our MSX-DOS 2 files, unexplained](todo/open/D-DOS2ODD.md) (D-DOS2ODD) <!-- item:open/D-DOS2ODD -->
-- [ ] [Help files for the HELP command of MSX-DOS 2](todo/open/D-HELPFILES.md) (D-HELPFILES) <!-- item:open/D-HELPFILES -->
 
 # Done
 
@@ -24,6 +23,7 @@ documentation. Each line links to a file with the details ([how items are filed]
 - [x] [Phase 5: our XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK and UNDEL](todo/done/D-DOS2TOOLS.md) (D-DOS2TOOLS) <!-- item:done/D-DOS2TOOLS -->
 - [x] [Phase 6: other people's programs under our files](todo/done/D-DOS2PROG.md) (D-DOS2PROG) <!-- item:done/D-DOS2PROG -->
 - [x] [MSX-DOS 2 in the release: files and documentation](todo/done/D-DOS2REL.md) (D-DOS2REL) <!-- item:done/D-DOS2REL -->
+- [x] [Help files for the HELP command of MSX-DOS 2](todo/done/D-HELPFILES.md) (D-HELPFILES) <!-- item:done/D-HELPFILES -->
 
 ## MSX-DOS 1
 

@@ -15,7 +15,7 @@ SPDX-License-Identifier: BSD-2-Clause
 | [VERIFY](#verify), [BUFFERS](#buffers) | safer or faster disk access |
 | [ASSIGN](#assign) | let one drive letter stand for another |
 | [VER](#ver) | show the versions |
-| [HELP](#help) | list the commands |
+| [HELP](#help) | list the commands, or explain one |
 
 In the lines that show how to type a command, `[ ]` is a part you can leave out and `d:` is a drive letter such as `A:`.
 
@@ -173,14 +173,26 @@ Shows the versions of the kernel in ROM, `MSXDOS2.SYS` and `COMMAND2.COM`.
 
 ## HELP
 
-Shows a list of all commands.
+Shows a list of all commands, or a short text about one of them.
 
 ```
 HELP [name]
 ```
 
-`HELP COPY` would show the help file COPY.HLP. zerobas-dos has no help files yet, so for now you get `*** File for HELP not found`. If you have or
-write any, put them in the directory `A:\HELP`, or name another one with [SET HELP](environment.md#the-items).
+```
+A>HELP CLS
+CLS - clear the screen
+
+CLS
+```
+
+There is a text for each command and each [separate program](utilities.md), and for some subjects: `HELP FILES`, `HELP KEYS`, `HELP ERRORS`, `HELP BATCH`,
+`HELP IO` (redirection and pipes) and `HELP ENV` (settings).
+
+The texts are files, such as COPY.HLP, in the directory `A:\HELP`, where A is the drive you started from. If they are not there you see `*** File for HELP not found`:
+copy the directory HELP to your disk, or say where it is with [SET HELP](environment.md#the-items). You can add texts of your own.
+
+**Release 1.1 does not have the help files.** They come with the next release.
 
 ## Differences from the original
 
@@ -225,6 +237,8 @@ the commands are `[P]`, and so are the advice on buffers and verify, the range o
 
 - **HELP** of the original is three screens at 80 columns. `HELP ENV` shows the file ENV.HLP in the directory of the HELP item, with a pause at each
   full screen. With a file named HELP.HLP in place, `HELP` still shows its own list. The sessions use help files of our own.
+- The help files in [src/help](../../src/help/README.md) are ours. Each fits on one screen of 40 columns, checked on all three kernels
+  ([M [dos2help](../../evidence/dos2help_20261228.out)]).
 
 ### DATE and TIME
 

@@ -1,0 +1,11 @@
+KEYS - keys on the command line
+
+up, down      earlier lines
+left, right   move in the line
+INS           insert what you type
+DEL           remove at the cursor
+BS            remove before it
+HOME          to the start
+ESC, SELECT   clear the line
+
+Ctrl-C or CTRL+STOP stops a command.

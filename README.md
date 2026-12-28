@@ -80,7 +80,7 @@ has the machines and the results.
 - Of 234 programs tried, 21 do not do the same as under the original files. Most of these use memory that is not theirs; three are not explained
   ([details](docs/dos2-build.md)).
 - On a hard disk, `CHKDSK` and `UNDEL` work on FAT12 partitions only, as ASCII's own do. Starting from a hard disk was tried with the Nextor kernel.
-- `HELP` lists the commands, but there are no help files yet.
+- `HELP` lists the commands, but `HELP COPY` finds nothing in 1.1: the [help files](src/help/README.md) come with the next release.
 - Small differences from the originals are listed on the pages of the commands.
 
 ## Building

@@ -1,0 +1,13 @@
+TIME - show or set the time
+
+TIME [time]
+
+TIME         shows it and asks for a
+             new one; Return keeps it
+TIME 16:45   sets it at once
+TIME 4:45p   the same
+
+a is before noon, p is after.
+SET TIME=24 shows times in 24 hours.
+
+See also: HELP DATE, HELP ENV

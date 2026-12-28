@@ -34,6 +34,7 @@ output and the disk must come out the same. Each of our system files was also te
 - **A hard disk partition,** with the Nextor kernel ([harddisk](../evidence/harddisk_20261227.out); the original CHKDSK and UNDEL there:
   [harddisk_orig](../evidence/harddisk_orig_20261227.out)).
 - **The release disk** starts, and all its tools run, on the three kernels ([dos2rel](../evidence/dos2rel_20261227.out)).
+- **The help files** (since 1.1): `HELP` shows each of the 53 as written, on one screen ([dos2help](../evidence/dos2help_20261228.out)).
 
 ## Running the tests
 

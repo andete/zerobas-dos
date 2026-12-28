@@ -1,0 +1,21 @@
+COPY - copy files
+
+COPY files [target] [options]
+
+COPY ONE.TXT NEW.TXT
+  makes a copy called NEW.TXT
+COPY *.TXT SUB   into directory SUB
+COPY CON NEW.TXT
+  makes a file of what you type;
+  end with Ctrl-Z and Return
+
+/T  give the copy today's date
+/V  verify what is written
+/A  text: stop at the end mark, Ctrl-Z
+/H  hidden files too
+/P  wait at each full screen
+
+An existing file is overwritten
+WITHOUT a question.
+
+See also: HELP XCOPY, HELP CONCAT

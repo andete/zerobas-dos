@@ -1,0 +1,16 @@
+CD - go to another directory
+CHDIR is the same.
+
+CD [d:][path]
+
+CD           shows where you are
+CD SUB       goes to SUB
+CD ..        goes up one directory
+CD \         goes to the top directory
+CD B:\GAMES  the directory of drive B;
+             type B: to go there
+
+SET PROMPT ON shows the directory in
+the prompt.
+
+See also: HELP MD, HELP DIR

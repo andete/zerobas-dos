@@ -1,0 +1,14 @@
+DATE - show or set the date
+
+DATE [date]
+
+DATE             shows it and asks for
+                 a new one; Return
+                 keeps it
+DATE 2026-12-01  sets it at once
+
+Type day, month and year in the order
+shown between brackets. To change it:
+SET DATE=DD/MM/YY
+
+See also: HELP TIME, HELP ENV

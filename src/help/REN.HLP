@@ -1,0 +1,13 @@
+REN - give files another name
+RENAME is the same.
+
+REN files name [/P]
+
+REN ONE.TXT FIRST.TXT
+REN *.TXT *.OLD
+REN /H HID.TXT NEW.TXT
+  for a hidden file: /H in front
+
+The new name has no directory in it.
+To put a file elsewhere: HELP MOVE.
+For a directory: HELP RNDIR.

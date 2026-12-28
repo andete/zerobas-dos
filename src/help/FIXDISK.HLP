@@ -1,0 +1,16 @@
+FIXDISK - an MSX-DOS 1 disk for
+MSX-DOS 2
+
+FIXDISK [d:] [/S]
+
+FIXDISK B:     corrects what the disk
+               says about its format
+FIXDISK B: /S  a full MSX-DOS 2 disk,
+               needed for UNDEL
+
+Your files stay as they are.
+DON'T use /S on a game or another disk
+that starts by itself: it won't start
+any more.
+
+FIXDISK is a program: FIXDISK.COM.

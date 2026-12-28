@@ -1,0 +1,15 @@
+DISKCOPY - copy a whole disk
+
+DISKCOPY [d: [d:]] [/X]
+
+DISKCOPY A: B:   copies A onto B
+
+/X  don't ask anything
+
+ALL FILES ON THE TARGET ARE LOST.
+The target has to be formatted, and be
+the same kind of disk.
+
+DISKCOPY is a program: DISKCOPY.COM.
+
+See also: HELP FORMAT

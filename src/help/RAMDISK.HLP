@@ -1,0 +1,14 @@
+RAMDISK - a fast disk in memory, H:
+
+RAMDISK [size] [/D]
+
+RAMDISK 32   makes one of 32 KB
+RAMDISK      shows the size
+RAMDISK 0    removes it
+
+/D  don't ask before an existing one
+    is wiped
+
+It is smaller if there is less memory
+free. What is on it IS GONE when you
+switch the machine off.

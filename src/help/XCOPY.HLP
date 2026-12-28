@@ -1,0 +1,21 @@
+XCOPY - copy files and directories
+
+XCOPY [files [target]] [options]
+
+XCOPY A:\ B:\ /S /E  all of A to B
+XCOPY *.* B: /S /M   only what changed
+                     since last time
+
+/S  directories below too
+/E  with /S: also empty ones
+/H  hidden files too
+/A  only files not yet backed up
+/M  the same, and mark them as done
+/P  ask for each file
+/W  wait for a key first
+/T  give the copies today's date
+/V  verify what is written
+
+Make the target directory first, or it
+is taken for the name of a file.
+XCOPY is a program: XCOPY.COM.
