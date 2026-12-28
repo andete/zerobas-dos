@@ -39,7 +39,7 @@ The design of the two MSX-DOS 1 files, for people who read or change the code. M
   a negated address, say, fails the build), and puts those bytes' offsets at the file's end. The file's first code
   ([reloc.inc](../src/inc/reloc.inc)) makes them k lower in the file as loaded, before anything else -- MSXDOS.SYS
   with k from `$4030`'s answer (3.2), COMMAND.COM with k from `($0006)` (4).
-- **Disks:** the probes start from a copy of a boot disk (Microsoft's, or zerobas's formatted base for C-BIOS) -- [make_dos_boot_disk.py](../tools/make_dos_boot_disk.py), copied from zerobas, is not used;
+- **Disks:** the probes start from a copy of a boot disk (Microsoft's, or zerobas's formatted base for C-BIOS);
   the session probe has `--subject DIR`, which puts our MSXDOS.SYS / COMMAND.COM on the session's disk copy in
   place of Microsoft's (the comparator excepts those two files from the effects).
 

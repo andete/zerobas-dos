@@ -165,12 +165,7 @@ have lasting value"):
 
 ## Copied tooling
 
-These came from zerobas at commit `7a5c56c5` (tag `cbios-disk-rom-1`, the first pin) and are adapted as they are
-first used: `probes/lib/` (omsx_preflight, probe_tmp, probe_refcache), `probes/dos/` (the DOS session harness,
-`fat12_add`, the file-write probe), and `tools/` (gate_wt, todo_items, todo_inventory, check_todo_citations,
-spec_rules, spec_live, check_temp_root, make_dos_boot_disk, openmsx_paths, docs_tier). In use here: omsx_preflight,
-probe_tmp, the session harness, `fat12_add`, todo_items, check_temp_root, openmsx_paths. Not used:
-`spec_rules` and `spec_live` (zerobas's executable page rules; here the recorded answers and the comparator took
-their place, [spec-method.md](spec-method.md)), and `gate_wt`, `docs_tier`, `probe_refcache`, `todo_inventory`,
-`check_todo_citations`, `make_dos_boot_disk`, which no make target or probe calls. Those still name zerobas paths, machines or modules
-that this repo does not have ([D-TOOLADAPT](../todo/open/D-TOOLADAPT.md)).
+These came from zerobas at commit `7a5c56c5` (tag `cbios-disk-rom-1`, the first pin) and were adapted here: `omsx_preflight` and
+`probe_tmp` in `probes/lib/`, the DOS session harness and `fat12_add` (in `disk_probe_bdos.py`, whose own test is zerobas's and is not run here) in
+`probes/dos/`, and `todo_items`, `check_temp_root` and `openmsx_paths` in `tools/`. Nine more were never used and were deleted on
+2026-12-28 ([D-TOOLADAPT](../todo/done/D-TOOLADAPT.md)).

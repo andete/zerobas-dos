@@ -95,9 +95,8 @@ def find_user(explicit: str | None = None) -> str:
 def find_user_share(explicit: str | None = None) -> str:
     """The user share dir openMSX itself reads: machines, settings.xml, systemroms.
 
-    `$OPENMSX_USER_DATA` when set -- openMSX honours that variable, and D-GATEWT
-    (tools/gate_wt.py) sets it so a gate worktree has machines of its OWN under the
-    same names; otherwise `<user dir>/share`."""
+    `$OPENMSX_USER_DATA` when set -- openMSX honours that variable;
+    otherwise `<user dir>/share`."""
     env = os.environ.get("OPENMSX_USER_DATA")
     if env:
         return env

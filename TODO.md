@@ -12,7 +12,6 @@ documentation. Each line links to a file with the details ([how items are filed]
 - [ ] [MSX-DOS 2 on a hard disk with ASCII's own kernel](todo/open/D-DOS2HD.md) (D-DOS2HD) <!-- item:open/D-DOS2HD -->
 - [ ] [Three programs that behave differently under our MSX-DOS 2 files, unexplained](todo/open/D-DOS2ODD.md) (D-DOS2ODD) <!-- item:open/D-DOS2ODD -->
 - [ ] [Help files for the HELP command of MSX-DOS 2](todo/open/D-HELPFILES.md) (D-HELPFILES) <!-- item:open/D-HELPFILES -->
-- [ ] [Adapt the scripts copied from zerobas when each is first used](todo/open/D-TOOLADAPT.md) (D-TOOLADAPT) <!-- item:open/D-TOOLADAPT -->
 
 # Done
 
@@ -48,3 +47,7 @@ documentation. Each line links to a file with the details ([how items are filed]
 - [x] [Which programs use more than the published interface](todo/done/D-P0CORPUS.md) (D-P0CORPUS) <!-- item:done/D-P0CORPUS -->
 - [x] [The reference transcripts of Microsoft's files](todo/done/D-P0BASELINE.md) (D-P0BASELINE) <!-- item:done/D-P0BASELINE -->
 - [x] [Provenance check of zerobas's kernel specification](todo/done/D-KABIPROV.md) (D-KABIPROV) <!-- item:done/D-KABIPROV -->
+
+## Tools
+
+- [x] [Adapt the scripts copied from zerobas when each is first used](todo/done/D-TOOLADAPT.md) (D-TOOLADAPT) <!-- item:done/D-TOOLADAPT -->

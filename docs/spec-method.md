@@ -32,9 +32,6 @@ took that over for zerobas-dos. It is not what happened here:
   (`make comparator-test`), the message catalogue over every recorded screen (`make msg-catalogue`), the capture
   library's masking (`make capture-check`, `make capture-test`).
 
-`tools/spec_rules.py` and `tools/spec_live.py` were copied from zerobas and are not used here (they still name
-zerobas's paths; [dev-workflow.md](dev-workflow.md), "Copied tooling").
-
 ## 1. Where things go
 
 - **One page per internal command** in [command/](command/README.md) (`DIR.md`, `COPY.md`, ...), plus concept pages
