@@ -195,6 +195,17 @@ not be black-box-verified. State plainly what was re-run vs what could not be ve
 
 Newest first.
 
+### 2026-12-28 — paper trail, the diff since 1.1 (1.1.1)
+
+Read right after 1.1.1 was published, by the session that made the changes, not by a separate reviewer. No break.
+
+- **The shipped code:** one change, in `src/command/command.asm` (D-AUTOEXEC0). It rests on recorded screens
+  ([cmd_autoexec_20261228.out](../evidence/cmd_autoexec_20261228.out)). The MSX-DOS 2 files are byte for byte those of 1.1.
+- **The help files** ([src/help/](../src/help/README.md)): our own texts, from the user part of our command pages. ASCII's help files were not read.
+- **A test tool went too far, and was corrected** (D-DOS2ODD): for some runs the tracer in session_probe.py also logged addresses where ROM code and
+  the system's own code ran or wrote. Addresses only, no contents. Those logs were deleted, nothing of them is in the repository, and no line of ours rests on them. The tracer now
+  counts only the program's own memory segments (`cap::own_page`).
+
 ### 2026-12-27 — paper trail of MSX-DOS 2 (before 1.1)
 
 Three targets, never audited before: `src/msxdos2/` with `src/inc/msxdos2.inc`; `src/command2/` with `src/inc/command2.inc`; `src/tools2/` with
