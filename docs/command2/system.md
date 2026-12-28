@@ -192,7 +192,7 @@ There is a text for each command and each [separate program](utilities.md), and 
 The texts are files, such as COPY.HLP, in the directory `A:\HELP`, where A is the drive you started from. If they are not there you see `*** File for HELP not found`:
 copy the directory HELP to your disk, or say where it is with [SET HELP](environment.md#the-items). You can add texts of your own.
 
-**Release 1.1 does not have the help files.** They come with the next release.
+The help files are in the release since 1.1.1; 1.1 does not have them.
 
 ## Differences from the original
 

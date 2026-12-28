@@ -23,8 +23,8 @@ output and the disk must come out the same. Each of our system files was also te
 - **Programs:** every distinct .COM program of a 137-disk corpus was run under Microsoft's DOS and ours. Where they differ, the program depends on something
   MSX-DOS does not promise: memory it never loaded, COMMAND.COM's own code, or registers the published interface leaves open. These are documented as
   not supported ([D-P0CORPUS](../todo/done/D-P0CORPUS.md)).
-- **Fixed since 1.1:** `%0` in an `AUTOEXEC.BAT` is empty now, as under Microsoft's files; 1.1 gives `AUTOEXEC` ([cmd_autoexec_fixed](../evidence/cmd_autoexec_fixed_20261228.out)).
-- **The release disks** boot on the four machines and C-BIOS ([release_boot11_20261227.out](../evidence/release_boot11_20261227.out)).
+- **Fixed in 1.1.1:** `%0` in an `AUTOEXEC.BAT` is empty, as under Microsoft's files; 1.1 gives `AUTOEXEC` ([cmd_autoexec_fixed](../evidence/cmd_autoexec_fixed_20261228.out)).
+- **The release disks** boot on the four machines and C-BIOS ([release_boot111_20261228.out](../evidence/release_boot111_20261228.out)).
 
 ## MSX-DOS 2
 
@@ -35,8 +35,8 @@ output and the disk must come out the same. Each of our system files was also te
   the screens say the same as with the original files ([harddisk_ascii](../evidence/harddisk_ascii_20261228.out)).
 - **A hard disk partition** with the Nextor kernel ([harddisk](../evidence/harddisk_20261227.out); the original CHKDSK and UNDEL there:
   [harddisk_orig](../evidence/harddisk_orig_20261227.out)).
-- **The release disk** starts, and all its tools run, on the three kernels ([dos2rel](../evidence/dos2rel_20261227.out)).
-- **The help files** (since 1.1): `HELP` shows each of the 53 as written, on one screen ([dos2help](../evidence/dos2help_20261228.out)).
+- **The release disk** starts, and all its tools run, on the three kernels ([dos2rel111](../evidence/dos2rel111_20261228.out)).
+- **The help files** (since 1.1.1): `HELP` shows each of the 53 as written, on one screen ([dos2help](../evidence/dos2help_20261228.out)).
 
 ## Running the tests
 

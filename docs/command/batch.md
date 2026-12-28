@@ -70,7 +70,7 @@ What was measured, case by case. The tags are explained in [the list of commands
 | ... answered `N` | the batch goes on with the line after `PAUSE` (`TYPE T1.TXT` ran, then `A>`) | [M [cmd_batch.json](../../tests/recorded/cmd_batch.json)] (all four) |
 | another key at "Terminate batch file (Y/N)?" | echoed, then the question again on the next row [M [cmd_open_files.json](../../tests/recorded/cmd_open_files.json)] | `[M]` |
 | Ctrl-C while a program inside the batch runs | the program is stopped: `^C`, "Terminate batch file (Y/N)?"; `n` / `N`: the batch goes on at its next line; `y` / `Y`: the batch ends; another key: the question again. The same on the CF-3300, the VG-8020 + HBD-F1 and the NMS 8250 [M [m1_brkreg_20261215.out](../../evidence/m1_brkreg_20261215.out)] ([shell.md](../interface/shell.md)) | `[M]` |
-| `%0` in AUTOEXEC.BAT at a cold start | empty, on all four machines (`A>REM auto [] []`). In zerobas-dos 1.1 it is `AUTOEXEC`; fixed since ([D-AUTOEXEC0](../../todo/done/D-AUTOEXEC0.md)) | [M [cmd_autoexec.json](../../tests/recorded/cmd_autoexec.json), [cmd_autoexec_20261228.out](../../evidence/cmd_autoexec_20261228.out)] |
+| `%0` in AUTOEXEC.BAT at a cold start | empty, on all four machines (`A>REM auto [] []`). In zerobas-dos 1.1 it is `AUTOEXEC`; fixed in 1.1.1 ([D-AUTOEXEC0](../../todo/done/D-AUTOEXEC0.md)) | [M [cmd_autoexec.json](../../tests/recorded/cmd_autoexec.json), [cmd_autoexec_20261228.out](../../evidence/cmd_autoexec_20261228.out)] |
 | AUTOEXEC.BAT | run at a cold start in place of the date prompt: on the CF-3300 (no clock) the banner is followed by `A>` and AUTOEXEC.BAT's first line, with no date prompt [M [absbuf_20261203.out](../../evidence/absbuf_20261203.out)] | `[P]` `[M]` |
 
 ### How the reference does it

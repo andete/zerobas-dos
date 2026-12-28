@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # What is still to be done
 
-Releases 1.0, 1.0.1 and 1.1 are out; this is what is left. Smaller things that are not measured yet are under **Open** on each page of the
+Releases 1.0, 1.0.1, 1.1 and 1.1.1 are out; this is what is left. Smaller things that are not measured yet are under **Open** on each page of the
 documentation. Each line links to a file with the details ([how items are filed](docs/dev-workflow.md#todo-items)).
 
 - [ ] [Test on real MSX computers](todo/open/D-HARDWARE.md) (D-HARDWARE) <!-- item:open/D-HARDWARE -->

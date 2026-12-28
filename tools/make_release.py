@@ -27,8 +27,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "probes", "dos"))
 from disk_probe_bdos import fat12_add  # noqa: E402
 
-VERSION = "1.1"                          # one number for both (Joost, 2026-12-27)
-DATE = (2026, 12, 27, 12, 0, 0)          # the release's date: the zip members' and the disk entries' stamp
+VERSION = "1.1.1"                          # one number for both (Joost, 2026-12-27)
+DATE = (2026, 12, 28, 12, 0, 0)          # the release's date: the zip members' and the disk entries' stamp
 NAME = f"zerobas-dos-msxdos1-{VERSION}"
 FILES = ("MSXDOS.SYS", "COMMAND.COM")
 
@@ -146,7 +146,8 @@ Known limits
 
 - All testing so far was in openMSX; reports from real machines are welcome.
 - Hard disks: tried with a Sunrise IDE interface, on the kernels 2.20, 2.30 and 2.31 (partitions of 4, 15
-  and 31 MB) and on the Nextor 2.1.4 kernel (4, 15 and 100 MB). CHKDSK and UNDEL work on FAT12 partitions only and refuse the others.
+  and 31 MB) and on the Nextor 2.1.4 kernel (4, 15 and 100 MB). CHKDSK and
+  UNDEL work on FAT12 partitions only and refuse the others.
 - Of 234 programs tried in the emulator, 21 do not do the same as under the original. Most of them use memory that is
   not theirs; three crash under both, in different ways.
 - 17 command shells fit inside the first one, 23 with the original.

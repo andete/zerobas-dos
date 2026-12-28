@@ -1,0 +1,12 @@
+Result: 2026-12-28, the MSX-DOS 2 disk of release 1.1.1 (zerobas-dos-msxdos2-1.1.1.zip, sha256 4f1620b5409cb61b), now with the help files, starts on the kernels 2.20, 2.30, 2.31 and on a 2.20 machine with two drives; all seven tools start (a whole DISKCOPY is not waited for), a deleted file comes back, and the released files are unchanged afterwards. On three machines without the kernel it says what is missing and goes to BASIC
+Command: make release && python3 -u probes/dos/dos2rel_probe.py (2026-12-28; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM d4206338, XCOPY.COM 5cd25dd3, XDIR.COM 51189da8, CHKDSK.COM cfa3b3d5, DISKCOPY.COM cb6285ca, FIXDISK.COM 0eae796b, UNDEL.COM 71569fc9, KMODE.COM 96893480)
+
+the disk: sha256 b486d00a7cbb7643, 62 files
+C20: works
+ST: works
+GT: works
+D20: works
+NMS 8250 without the kernel: works
+CF-3300 without the kernel: works
+VG-8020 without the kernel: works
+the disk after KMODE 1 /S, without the kernel: works

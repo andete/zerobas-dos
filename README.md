@@ -22,12 +22,12 @@ Not sure which one? Take MSX-DOS 1, unless you know that your machine has MSX-DO
 
 ## Download
 
-The latest version is **1.1**. Take one of the two zips from the [releases page](https://github.com/andete/zerobas-dos/releases):
+The latest version is **1.1.1**. Take one of the two zips from the [releases page](https://github.com/andete/zerobas-dos/releases):
 
 | zip | what is in it |
 | --- | --- |
-| `zerobas-dos-msxdos1-1.1.zip` | a bootable 720 KB disk image, a 360 KB one for single-sided drives, and the two files on their own |
-| `zerobas-dos-msxdos2-1.1.zip` | a bootable 720 KB disk image, and the nine files on their own |
+| `zerobas-dos-msxdos1-1.1.1.zip` | a bootable 720 KB disk image, a 360 KB one for single-sided drives, and the two files on their own |
+| `zerobas-dos-msxdos2-1.1.1.zip` | a bootable 720 KB disk image, and the nine files and the help files on their own |
 
 Each also has a short `README.TXT` and the licence. The disks hold nothing of Microsoft's or ASCII's.
 
@@ -36,11 +36,11 @@ Each also has a short `README.TXT` and the licence. The disks hold nothing of Mi
 **In an emulator:** put the disk image in drive A and start the machine. With [openMSX](https://openmsx.org), for example:
 
 ```bash
-openmsx -machine Philips_NMS_8250 -diska zerobas-dos-msxdos1-1.1-720k.dsk
+openmsx -machine Philips_NMS_8250 -diska zerobas-dos-msxdos1-1.1.1-720k.dsk
 ```
 
 ```bash
-openmsx -machine Panasonic_FS-A1ST -diska zerobas-dos-msxdos2-1.1-720k.dsk
+openmsx -machine Panasonic_FS-A1ST -diska zerobas-dos-msxdos2-1.1.1-720k.dsk
 ```
 
 **On a real MSX:** write the disk image to a floppy disk. Use the 360 KB image for a single-sided drive.
@@ -81,7 +81,6 @@ has the machines and the results.
   ([details](docs/dos2-build.md)).
 - On a hard disk, `CHKDSK` and `UNDEL` work on FAT12 partitions only, as ASCII's own do. Starting from a hard disk was tried with a Sunrise IDE interface,
   on ASCII's kernels 2.20, 2.30 and 2.31 and on Nextor.
-- `HELP` lists the commands, but `HELP COPY` finds nothing in 1.1: the [help files](src/help/README.md) come with the next release.
 - Small differences from the originals are listed on the pages of the commands.
 
 ## Building

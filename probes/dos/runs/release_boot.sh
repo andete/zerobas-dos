@@ -12,7 +12,7 @@
 #   make release && bash probes/dos/runs/release_boot.sh
 # Output as committed: evidence/release_boot_20261216.out (720 KB only), evidence/release_boot_20261219.out,
 #                      evidence/release_boot_20261220.out (1.0), evidence/release_boot101_20261220.out (1.0.1),
-#                      evidence/release_boot11_20261227.out (1.1)
+#                      evidence/release_boot11_20261227.out (1.1), evidence/release_boot111_20261228.out (1.1.1)
 set -u
 cd "$(dirname "$0")/../../.."
 T="${ZEROBAS_DOS_TMP:-/tmp/zerobas-dos}/release_boot"
@@ -39,9 +39,13 @@ print(f"#### {size}: release disk vs the probe's disk on that blank base:", len(
       "all in the two entries' date / time" if set(diff) <= stamps else "OUTSIDE the stamps: " + str(diff[:8]))
 PYEOF
   for m in CF HB M2 M5 CB; do
-    python3 -u probes/dos/session_probe.py $m --subject build --base $T/base_$size.dsk --script $T/st.txt > $T/$m.log 2>&1
+    mkdir -p "$T/$size$m"
+    ZEROBAS_DOS_TMP="$T/$size$m" python3 -u probes/dos/session_probe.py $m --subject build --base $T/base_$size.dsk --script $T/st.txt > $T/$size$m.log 2>&1 &        # the five side by side
+  done
+  wait
+  for m in CF HB M2 M5 CB; do
     echo "######## $size $m"
-    awk '/^-- step 5/{f=1} /^-- disk/{f=0} f' $T/$m.log | grep "^   |" | grep -v "^   |\s*$"
-    grep -c "TIMEOUT" $T/$m.log | sed 's/^/timeouts: /'
+    awk '/^-- step 5/{f=1} /^-- disk/{f=0} f' $T/$size$m.log | grep "^   |" | grep -v "^   |\s*$"
+    grep -c "TIMEOUT" $T/$size$m.log | sed 's/^/timeouts: /'
   done
 done
