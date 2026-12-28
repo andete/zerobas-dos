@@ -82,7 +82,7 @@ def link(href, page):
 
 def convert(page):
     text = open(os.path.join(ROOT, page), encoding="utf-8").read()
-    text = re.sub(r"<!-- github only -->.*?<!-- /github only -->\n?", "", text, flags=re.S)    # e.g. the link to this site
+    text = re.sub(r"<!-- github only -->.*?<!-- /github only -->", "", text, flags=re.S)    # e.g. the link to this site; not at the start of a line: GitHub would take it for HTML
     text = re.sub(r"\A<!--.*?-->\s*", "", text, flags=re.S)
     title = re.sub(r"[`*]", "", re.search(r"^# (.*)$", text, flags=re.M).group(1))
     body = subprocess.run(["pandoc", "-f", "gfm+gfm_auto_identifiers-tex_math_dollars", "-t", "html", "--wrap=none", "--no-highlight"],
