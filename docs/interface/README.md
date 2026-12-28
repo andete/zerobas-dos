@@ -14,18 +14,7 @@ own files also run on C-BIOS with zerobas's disk ROM. The method: [spec-plan.md]
 [spec-method.md](../spec-method.md); the lab notes: [phase0-surface.md](../phase0-surface.md),
 [phase0-f37d.md](../phase0-f37d.md).
 
-```
-                                   User
-                                    ^ E  commands, prompts, errors
-                                    v
-   .COM programs                COMMAND.COM
-        | C  $0005, page 0          ^ D  loads, checks, reloads it
-        v                           |
-   +------------------- MSXDOS.SYS -------------------+
-        ^ A  loads it, enters it    | B  which ROM entries it calls
-        |                           v
-   Boot sector                   Disk ROM
-```
+![A diagram. The boot sector loads and starts MSXDOS.SYS (A). MSXDOS.SYS calls the disk ROM's entries (B). Programs call MSXDOS.SYS through $0005 and page 0 (C). MSXDOS.SYS loads and checks COMMAND.COM (D). The user types commands to COMMAND.COM and reads its messages (E).](interfaces.svg)
 
 | | page |
 | --- | --- |

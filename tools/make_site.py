@@ -43,6 +43,9 @@ NAV = [
 PAGES = [p for _, group in NAV for p, _ in group]
 
 
+PICTURES = {}       # a page's pictures: file in the repository -> file on the site (convert fills it)
+
+
 def out_name(src):
     if src == "README.md":
         return "index.html"
@@ -89,6 +92,8 @@ def convert(page):
                           input=text, capture_output=True, text=True, check=True).stdout
     body = re.sub(r"<colgroup>.*?</colgroup>", "", body, flags=re.S)
     body = re.sub(r'(<a href=")([^"]*)(")', lambda m: m[1] + html.escape(link(html.unescape(m[2]), page)) + m[3], body)
+    for src in re.findall(r'<img [^>]*?src="([^":]+)"', body):        # a picture beside its page: copied beside it (main)
+        PICTURES[os.path.normpath(os.path.join(os.path.dirname(page), src))] = os.path.normpath(os.path.join(os.path.dirname(out_name(page)), src))
     body = body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
     m = re.search(r'<h2 id="for-implementers">', body)
     if m:
@@ -155,6 +160,8 @@ def main(argv):
             os.makedirs(os.path.dirname(f), exist_ok=True)
             open(f, "w", encoding="utf-8").write(text)
     shutil.copy(os.path.join(ROOT, "site", "style.css"), out)
+    for src, dst in PICTURES.items():             # a missing one stops the build
+        shutil.copy(os.path.join(ROOT, src), os.path.join(out, dst))
     bad = check(out)
     print("\n".join(bad))
     print(f"{'FAIL' if bad else 'PASS'}  site: {len(PAGES)} pages in {os.path.relpath(out, ROOT)}, {len(bad)} broken links")

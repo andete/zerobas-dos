@@ -23,6 +23,7 @@ h3 { font-size:1.1rem; margin:1.6rem 0 .4rem; }
 h1 code, h2 code, h3 code { background:none; padding:0; }
 code { background:var(--code); padding:.1em .3em; border-radius:3px; font:.9em/1.4 ui-monospace,Menlo,Consolas,monospace; overflow-wrap:anywhere; }
 pre { background:var(--scr); color:var(--scrfg); padding:.9rem 1.1rem; border-radius:6px; overflow-x:auto; }
+main img { max-width:100%; height:auto; }
 pre code { background:none; padding:0; color:inherit; overflow-wrap:normal; }
 .table { overflow-x:auto; margin:1rem 0; }
 table { border-collapse:collapse; width:100%; font-size:.95rem; }
