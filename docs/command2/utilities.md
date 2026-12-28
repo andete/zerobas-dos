@@ -323,15 +323,15 @@ The forms of the commands and the meaning of the options are `[P]`. What the pro
 
 | program | recorded sessions |
 | --- | --- |
-| XCOPY | `[M [xcopy](../../tests/recorded2/d2_xcopy.json), [xcopyodd](../../tests/recorded2/d2_xcopyodd.json), [xcopyfull](../../tests/recorded2/d2_xcopyfull.json), [xcopydup](../../tests/recorded2/d2_xcopydup.json), [twodrives](../../tests/recorded2/d2_twodrives.json)]` |
-| XDIR | `[M [xdir](../../tests/recorded2/d2_xdir.json), [xdirodd](../../tests/recorded2/d2_xdirodd.json), [xdirhid](../../tests/recorded2/d2_xdirhid.json)]` |
-| CHKDSK | `[M [chkdsk](../../tests/recorded2/d2_chkdsk.json), [chklost](../../tests/recorded2/d2_chklost.json), [chkcross](../../tests/recorded2/d2_chkcross.json), [chkdir](../../tests/recorded2/d2_chkdir.json), [chkfull](../../tests/recorded2/d2_chkfull.json), [chknoid](../../tests/recorded2/d2_chknoid.json), [chkstop](../../tests/recorded2/d2_chkstop.json), [chkund](../../tests/recorded2/d2_chkund.json)]` and 20 more, `d2_chk*` |
-| DISKCOPY | `[M [diskcopy](../../tests/recorded2/d2_diskcopy.json), [twodrives](../../tests/recorded2/d2_twodrives.json), [dcopyb](../../tests/recorded2/d2_dcopyb.json), [dcopyx](../../tests/recorded2/d2_dcopyx.json), [dcopyask](../../tests/recorded2/d2_dcopyask.json), [dcopybad](../../tests/recorded2/d2_dcopybad.json), [dcopydel](../../tests/recorded2/d2_dcopydel.json), [dcopy1](../../tests/recorded2/d2_dcopy1.json)]` |
-| FIXDISK | `[M [fixdisk](../../tests/recorded2/d2_fixdisk.json), [fixodd](../../tests/recorded2/d2_fixodd.json), [fixold](../../tests/recorded2/d2_fixold.json), [fixolds](../../tests/recorded2/d2_fixolds.json)]` |
-| UNDEL | `[M [undel](../../tests/recorded2/d2_undel.json), [undelold](../../tests/recorded2/d2_undelold.json), [undelbig](../../tests/recorded2/d2_undelbig.json), [undelodd](../../tests/recorded2/d2_undelodd.json), [undelmix](../../tests/recorded2/d2_undelmix.json), [undelre](../../tests/recorded2/d2_undelre.json), [undelfat2](../../tests/recorded2/d2_undelfat2.json), [undelx](../../tests/recorded2/d2_undelx.json)]` |
-| KMODE | `[M [kmode](../../tests/recorded2/d2_kmode.json), [kmodeon](../../tests/recorded2/d2_kmodeon.json), [kmodes](../../tests/recorded2/d2_kmodes.json)]`, and starting from a disk made with `/S` `[M [kmodeboot](../../evidence/kmodeboot_orig_20261227.out)]` |
-| hard disk partitions | `[M [harddisk](../../evidence/harddisk_20261227.out), [harddisk_orig](../../evidence/harddisk_orig_20261227.out)]` |
-| write-protected disks | `[M [dos2tools_prot](../../evidence/dos2tools_prot_20261226.out)]` |
+| XCOPY | [M [xcopy](../../tests/recorded2/d2_xcopy.json), [xcopyodd](../../tests/recorded2/d2_xcopyodd.json), [xcopyfull](../../tests/recorded2/d2_xcopyfull.json), [xcopydup](../../tests/recorded2/d2_xcopydup.json), [twodrives](../../tests/recorded2/d2_twodrives.json)] |
+| XDIR | [M [xdir](../../tests/recorded2/d2_xdir.json), [xdirodd](../../tests/recorded2/d2_xdirodd.json), [xdirhid](../../tests/recorded2/d2_xdirhid.json)] |
+| CHKDSK | [M [chkdsk](../../tests/recorded2/d2_chkdsk.json), [chklost](../../tests/recorded2/d2_chklost.json), [chkcross](../../tests/recorded2/d2_chkcross.json), [chkdir](../../tests/recorded2/d2_chkdir.json), [chkfull](../../tests/recorded2/d2_chkfull.json), [chknoid](../../tests/recorded2/d2_chknoid.json), [chkstop](../../tests/recorded2/d2_chkstop.json), [chkund](../../tests/recorded2/d2_chkund.json)] and 20 more, `d2_chk*` |
+| DISKCOPY | [M [diskcopy](../../tests/recorded2/d2_diskcopy.json), [twodrives](../../tests/recorded2/d2_twodrives.json), [dcopyb](../../tests/recorded2/d2_dcopyb.json), [dcopyx](../../tests/recorded2/d2_dcopyx.json), [dcopyask](../../tests/recorded2/d2_dcopyask.json), [dcopybad](../../tests/recorded2/d2_dcopybad.json), [dcopydel](../../tests/recorded2/d2_dcopydel.json), [dcopy1](../../tests/recorded2/d2_dcopy1.json)] |
+| FIXDISK | [M [fixdisk](../../tests/recorded2/d2_fixdisk.json), [fixodd](../../tests/recorded2/d2_fixodd.json), [fixold](../../tests/recorded2/d2_fixold.json), [fixolds](../../tests/recorded2/d2_fixolds.json)] |
+| UNDEL | [M [undel](../../tests/recorded2/d2_undel.json), [undelold](../../tests/recorded2/d2_undelold.json), [undelbig](../../tests/recorded2/d2_undelbig.json), [undelodd](../../tests/recorded2/d2_undelodd.json), [undelmix](../../tests/recorded2/d2_undelmix.json), [undelre](../../tests/recorded2/d2_undelre.json), [undelfat2](../../tests/recorded2/d2_undelfat2.json), [undelx](../../tests/recorded2/d2_undelx.json)] |
+| KMODE | [M [kmode](../../tests/recorded2/d2_kmode.json), [kmodeon](../../tests/recorded2/d2_kmodeon.json), [kmodes](../../tests/recorded2/d2_kmodes.json)], and starting from a disk made with `/S` [M [kmodeboot](../../evidence/kmodeboot_orig_20261227.out)] |
+| hard disk partitions | [M [harddisk](../../evidence/harddisk_20261227.out), [harddisk_orig](../../evidence/harddisk_orig_20261227.out)] |
+| write-protected disks | [M [dos2tools_prot](../../evidence/dos2tools_prot_20261226.out)] |
 
 That FIXDISK `/S` stops a disk with a start-up program of its own from starting is `[P]`; for KMODE `/S` it is `[A]`, as it writes the same sector.
 
@@ -351,8 +351,8 @@ The shell puts an empty line before and after each program.
   free, bad or impossible cluster. `Invalid sub-directory converted to file`: a directory without clusters, or without `.` and `..`.
 - The recovered files are numbered from the last chain of the disk to the first; numbers in use are left out. With the root full the rest stays
   lost. At the question, a key other than `Y` or `N` asks again.
-- Stopped at that question, the repairs made before it are on the disk `[M [chkstop](../../tests/recorded2/d2_chkstop.json)]`.
-- `/F` writes both FATs even when nothing is wrong, and so takes away what UNDEL needs `[M [chkund](../../tests/recorded2/d2_chkund.json)]`.
+- Stopped at that question, the repairs made before it are on the disk [M [chkstop](../../tests/recorded2/d2_chkstop.json)].
+- `/F` writes both FATs even when nothing is wrong, and so takes away what UNDEL needs [M [chkund](../../tests/recorded2/d2_chkund.json)].
 
 ### DISKCOPY and FIXDISK
 

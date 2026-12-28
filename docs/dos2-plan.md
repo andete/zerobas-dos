@@ -3,9 +3,11 @@ Copyright (c) 2026 Joost Yervante Damad
 SPDX-License-Identifier: BSD-2-Clause
 -->
 
-# MSX-DOS 2 — plan (DRAFT, 2026-12-26)
+# MSX-DOS 2 — the plan of 2026-12-26, carried out
 
-Phases 1 (**go**) to 4 are done (below): MSXDOS2.SYS and COMMAND2.COM are written, the separate tools are next. MSX-DOS 1 stays as it is. Points marked **ruled** are Joost's; the rest is proposed.
+All of it was done and released in 1.1 (2026-12-27): the two system files and the seven tools. The plan is kept as it was written. How things are
+now: [dos2-build.md](dos2-build.md), [command2-build.md](command2-build.md), [tools2-build.md](tools2-build.md) and [the interface](interface/dos2.md).
+Points marked **ruled** are Joost's; the rest was proposed.
 
 ## Scope
 

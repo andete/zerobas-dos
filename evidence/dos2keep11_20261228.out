@@ -1,0 +1,8 @@
+Result: COMMAND2.COM of release 1.1 comes back without its file as long as $A480-$D3FF is whole (the build of 27 December before it needed $A280-$D3FF: dos2keep_20261227.out)
+Command: python3 -u probes/dos/dos2keep_probe.py --from A000 --to A800 --step 0080 | --from D200 --to D600 --step 0080, DOS2SUBJECT = the files of release 1.1 (COMMAND2.COM d4206338, 12,160 bytes)
+
+== one block at a time (asks: that block was needed)
+ST ours: A000-A47F -
+ST ours: A480-A7FF asks
+ST ours: D200-D3FF asks
+ST ours: D400-D5FF -

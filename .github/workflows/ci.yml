@@ -16,8 +16,8 @@ jobs:
       dos: ${{ steps.dos.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install tclsh and pasmo
-        run: sudo apt-get update && sudo apt-get install -y tcl pasmo
+      - name: Install tclsh, pasmo and pandoc
+        run: sudo apt-get update && sudo apt-get install -y tcl pasmo pandoc
       - name: Show toolchain
         run: |
           python3 --version
@@ -25,7 +25,9 @@ jobs:
           pasmo --version || true
       - name: make check
         run: make check
-      - name: make dos dos2 (our two pairs of system files, the six MSX-DOS 2 tools and the boot sector, with Ubuntu's pasmo 0.5.3)
+      - name: make site (the website builds, and no link in it is broken)
+        run: make site
+      - name: make dos dos2 (our two pairs of system files, the seven MSX-DOS 2 tools and the boot sector, with Ubuntu's pasmo 0.5.3)
         id: dos
         run: |
           make dos dos2

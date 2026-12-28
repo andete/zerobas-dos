@@ -1,0 +1,24 @@
+Result: AUTOEXEC.BAT runs in place of the date prompt on all four machines and C-BIOS 0.35, with %0 and %1 empty; ours the same but for %0, which gives AUTOEXEC (D-AUTOEXEC0).
+Command: bash probes/dos/runs/recorded.sh verify cmd_autoexec; bash probes/dos/runs/recorded_cb.sh verify cmd_autoexec; SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" bash probes/dos/runs/subject.sh cmd_autoexec; SUBJECT_CB=1 bash probes/dos/runs/subject.sh cmd_autoexec
+
+== Microsoft's files, run again
+cmd_autoexec: verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+cmd_autoexec: verify CB: AGREE;
+== ours
+######## cmd_autoexec
+CF: 2 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'E:': after 27 out 27 27: reference 27 out 27 out 27 out / subject out 27 out 27 out 27
+   stream      step 0 'E:': line 6: reference '{1B}x5A>REM auto [] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}HELLO{0D}...' / subject '{1B}x5A>REM auto [AUTOEXEC] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}H...'
+HB: 2 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'E:': after 27 out 27 27: reference 27 out 27 out 27 out / subject out 27 out 27 out 27
+   stream      step 0 'E:': line 6: reference '{1B}x5A>REM auto [] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}HELLO{0D}...' / subject '{1B}x5A>REM auto [AUTOEXEC] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}H...'
+M2: 2 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'E:': after 27 out 27 27: reference 27 out 27 out 27 out / subject out 27 out 27 out 27
+   stream      step 0 'E:': line 6: reference '{1B}x5A>REM auto [] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}HELLO{0D}...' / subject '{1B}x5A>REM auto [AUTOEXEC] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}H...'
+M5: 2 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'E:': after 27 out 27 27: reference 27 out 27 out 27 out / subject out 27 out 27 out 27
+   stream      step 0 'E:': line 6: reference '{1B}x5A>REM auto [] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}HELLO{0D}...' / subject '{1B}x5A>REM auto [AUTOEXEC] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}H...'
+######## cmd_autoexec
+CB: 2 difference(s); accepted 1 x free bytes: the files under test
+   calls       step 0 'E:': after 27 out 27 27: reference 27 out 27 out 27 out / subject out 27 out 27 out 27
+   stream      step 0 'E:': line 6: reference '{1B}x5A>REM auto [] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}HELLO{0D}...' / subject '{1B}x5A>REM auto [AUTOEXEC] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}H...'

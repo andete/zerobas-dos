@@ -3,7 +3,10 @@ Copyright (c) 2026 Joost Yervante Damad
 SPDX-License-Identifier: BSD-2-Clause
 -->
 
-# zerobas-dos — build design
+# MSX-DOS 1 — how our MSXDOS.SYS and COMMAND.COM are built
+
+The design of the two MSX-DOS 1 files, for people who read or change the code. MSX-DOS 2 has its own pages: [MSXDOS2.SYS](dos2-build.md),
+[COMMAND2.COM](command2-build.md) and [the tools](tools2-build.md).
 
 > The decisions in section 7 are Joost's (2026-12-14). The specification is the pages in [interface/](interface/README.md)
 > and [command/](command/README.md); this document turns their measurements into decisions for the code, names the
@@ -46,11 +49,11 @@ SPDX-License-Identifier: BSD-2-Clause
 
 | range | what | why |
 | --- | --- | --- |
-| `$0000`-`$00FF` | page 0: `JP` warm boot at `$0000`; `JP $D606` at `$0005`; the slot routines at the published addresses (RDSLT `$000C`, WRSLT `$0014`, CALSLT `$001C`, ENASLT `$0024`, CALLF `$0030`) and `$0038` handing interrupts to the BIOS, our secondary-slot switcher at `$0040`; the FCBs / DMA area untouched. **Installed once, by the start**; the warm boot rewrites only `$0000`-`$0002` and `$0005`-`$0007`, as Microsoft's does (its code writes no other byte of `$0000`-`$005B`, at its start or after, `[m1_p0w_20261215.out](../evidence/m1_p0w_20261215.out)`; nothing else wrote ours through session_ctrl's breaks, `[m1_ctrlc_20261215.out](../evidence/m1_ctrlc_20261215.out)` P0) | [program-environment.md](interface/program-environment.md); the ROM's `$F368` / `$F36B` call page-0 ENASLT, its file functions CALSLT ([rom-surface.md](interface/rom-surface.md)) |
+| `$0000`-`$00FF` | page 0: `JP` warm boot at `$0000`; `JP $D606` at `$0005`; the slot routines at the published addresses (RDSLT `$000C`, WRSLT `$0014`, CALSLT `$001C`, ENASLT `$0024`, CALLF `$0030`) and `$0038` handing interrupts to the BIOS, our secondary-slot switcher at `$0040`; the FCBs / DMA area untouched. **Installed once, by the start**; the warm boot rewrites only `$0000`-`$0002` and `$0005`-`$0007`, as Microsoft's does (its code writes no other byte of `$0000`-`$005B`, at its start or after, [m1_p0w_20261215.out](../evidence/m1_p0w_20261215.out); nothing else wrote ours through session_ctrl's breaks, [m1_ctrlc_20261215.out](../evidence/m1_ctrlc_20261215.out) P0) | [program-environment.md](interface/program-environment.md); the ROM's `$F368` / `$F36B` call page-0 ENASLT, its file functions CALSLT ([rom-surface.md](interface/rom-surface.md)) |
 | `$0100`- | the TPA | |
 | `$D606` | the BDOS entry: the `$0005` target, then our second jump (`r_wboot`) | `($0006)` = `$D606`. Room for at most four 3-byte jumps below COMMAND.COM's cells at `$D613`: the corpus program read as "walking a 27-entry table" reads memory at a 3-byte stride across those cells -- not a table (2026-12-16). **Every address in this table is for MSX-DOS at `$D606`; all move down by k whole pages together** when the disk ROM's RAM starts below `$DC80`, as Microsoft's MSXDOS.SYS and COMMAND.COM do (2, 3.2; [program-environment.md](interface/program-environment.md)) |
-| `$D613`-`$D6D4` | **fixed cells for COMMAND.COM**: checksum start / length in words / sum (`$D613`-`$D618`), batch running (`$D619`), warm flag (`$D61A`), the batch state with its FCB at `$D62F`, **reaching `$D6D4` for a full command line** | [shell.md](interface/shell.md): Microsoft's COMMAND.COM writes and reads exactly these; its batch state was taken to end at `$D658` until a long batch line overwrote our code there `[m1_batcharea_20261215.out](../evidence/m1_batcharea_20261215.out)` |
-| the rest of `$D6D5`-`$DBFD` | the dispatcher, the warm-boot / reload code, the two handlers, then **the page-0 slot routines at the top** (they switch page 2, so they must stay in page 3 when MSX-DOS moves down: below them, nothing switches page 2) -- built (2026-12-16): `$D606`-`$DB32` since 2026-12-19 (D-CALSLTEI's 10 bytes paid for by 12 freed in the warm boot, the print loop, the slot routines and the interrupt entry, [calsltei_20261219.out](../evidence/calsltei_20261219.out); 12 freed on 2026-12-18, [resident_slim_20261218.out](../evidence/resident_slim_20261218.out); the code from `$D6D5`); the build fails past `$DB34` (CODEEND, [msxdos.inc](../src/inc/msxdos.inc)), which leaves `$DB34`-`$DBFF` to the stack: measured to reach `$DB48` at most, 20 bytes to spare ([stack_depth_more_20261215.out](../evidence/stack_depth_more_20261215.out); the earlier runs, with less code: [stack_depth_wp_20261215.out](../evidence/stack_depth_wp_20261215.out), [stack_depth_s4_20261215.out](../evidence/stack_depth_s4_20261215.out), [stack_depth_20261215.out](../evidence/stack_depth_20261215.out)) | ours to place; Joost (2026-12-15): compact, stay below `$DC80`; and again when the batch area grew to `$D6D4`: compact by the ~120 bytes, neither `$DC80`-`$DCFF` nor a smaller stack |
+| `$D613`-`$D6D4` | **fixed cells for COMMAND.COM**: checksum start / length in words / sum (`$D613`-`$D618`), batch running (`$D619`), warm flag (`$D61A`), the batch state with its FCB at `$D62F`, **reaching `$D6D4` for a full command line** | [shell.md](interface/shell.md): Microsoft's COMMAND.COM writes and reads exactly these; its batch state was taken to end at `$D658` until a long batch line overwrote our code there [m1_batcharea_20261215.out](../evidence/m1_batcharea_20261215.out) |
+| the rest of `$D6D5`-`$DBFD` | the dispatcher, the warm-boot / reload code, the two handlers, then **the page-0 slot routines at the top** (they switch page 2, so they must stay in page 3 when MSX-DOS moves down: below them, nothing switches page 2) -- built (2026-12-16): the code ends at `$DB30` since 2026-12-20 ([D-BDOSREGS](../todo/done/D-BDOSREGS.md); `$DB32` on 2026-12-19: D-CALSLTEI's 10 bytes paid for by 12 freed in the warm boot, the print loop, the slot routines and the interrupt entry, [calsltei_20261219.out](../evidence/calsltei_20261219.out); 12 freed on 2026-12-18, [resident_slim_20261218.out](../evidence/resident_slim_20261218.out); the code from `$D6D5`); the build fails past `$DB34` (CODEEND, [msxdos.inc](../src/inc/msxdos.inc)), which leaves `$DB34`-`$DBFF` to the stack: measured to reach `$DB48` at most, 20 bytes to spare ([stack_depth_more_20261215.out](../evidence/stack_depth_more_20261215.out); the earlier runs, with less code: [stack_depth_wp_20261215.out](../evidence/stack_depth_wp_20261215.out), [stack_depth_s4_20261215.out](../evidence/stack_depth_s4_20261215.out), [stack_depth_20261215.out](../evidence/stack_depth_20261215.out)) | ours to place; Joost (2026-12-15): compact, stay below `$DC80`; and again when the batch area grew to `$D6D4`: compact by the ~120 bytes, neither `$DC80`-`$DCFF` nor a smaller stack |
 | `$DBFE`-`$DBFF` | **left free**: the one word of COMMAND.COM's stack below the `$DC00` it is entered with (all it writes above the TPA) | [shell.md](interface/shell.md) |
 | `$DC00`-`$DC7F` | our variables (`$DC00`-`$DC17`), the disk-error handler's long texts (`$DC18`-`$DC5A`, [restext.asm](../src/msxdos/restext.asm), copied there at the start: they are not in the reload's way), then `$DC5B`-`$DC7F` **one FCB for two uses**: the FCB COMMAND.COM is loaded with (IY at its entry), and the copy the ROM works on in every FCB function (Microsoft's copy lies at `$DA40`, inside its code; the load's own FOPEN / RDBLK copy it onto itself) | spare: nothing else writes there; inside the budget |
 | `$DC80` up | not ours: below the disk ROM's floor (`$4030` returns `$DD08`-`$DD0E`) is slack, then the disk ROM's RAM. `$DC80` is the DE Microsoft's code passes to `$50A9`, presumably its own end; the hard limit is `$4030`'s HL | [rom-surface.md](interface/rom-surface.md) |
@@ -61,13 +64,13 @@ SPDX-License-Identifier: BSD-2-Clause
    IX and IY depend on the boot sector (Microsoft's and zerobas FORMAT's differ) and are never used; keep BC (= HL =
    our length) ([boot-in.md](interface/boot-in.md)).
 2. **Place ourselves:** call `$4030` (HL = the bottom of the disk ROM's RAM); our end goes at the highest `$xx80` not
-   above it, at most `$DC80` -- k pages below `$D606`, Microsoft's rule `[m4_claim_20261216.out](../evidence/m4_claim_20261216.out)`.
+   above it, at most `$DC80` -- k pages below `$D606`, Microsoft's rule [m4_claim_20261216.out](../evidence/m4_claim_20261216.out).
    k > 0: the relocation table (2) patched first. More than KMAX: "not enough memory" through the main ROM's CHPUT,
    page 0 switched to EXPTBL's slot by a stub copied to page 2 (published facts only; the disk ROM's `$F37D` printed
    nothing there; shown on an expanded slot 0 too, the FS-A1WSX), nothing
    of ours placed, stop. KMAX is the build's: the most pages before our slot routines -- the top of our code, the
    one part that must stay in page 3, as it switches page 2 -- would leave it: 25. Microsoft's runs 26 and 27 pages
-   down; from 28 neither machine boots MSX-DOS at all `[m4_kmax_20261216.out](../evidence/m4_kmax_20261216.out)`.
+   down; from 28 neither machine boots MSX-DOS at all [m4_kmax_20261216.out](../evidence/m4_kmax_20261216.out).
    **A known limit (2026-12-18):** ours stops at 26 and 27 pages, which only a cartridge claiming about 6.6-6.9 KB before
    the disk ROM reaches (none known; the corpus memory manager moves 5). Reaching 26 would mean moving what runs before
    any switch below the page-3 part; it was tried and not kept (D-M4RELOC).
@@ -78,8 +81,8 @@ SPDX-License-Identifier: BSD-2-Clause
    the resident part is copied around COMMAND.COM's cells. **Warm** (it was non-zero): page 0, the two handler
    pointers, then COMMAND.COM loaded again and entered at `$0100` (3.5), as Microsoft's does after CALL SYSTEM
    ([rom-surface.md](interface/rom-surface.md)) -- no banner, the cells as COMMAND.COM left them, its warm flag
-   too, so it starts without the date prompt (entering the resident part instead put the prompt up seconds early: cmd_basic) -- also when MSX-DOS moved since (`($0007)` at the start differs, within KMAX pages): COMMAND.COM's cells are copied from the old place first, before the resident part covers it, so COMMAND.COM comes back warm as Microsoft's does after a corpus memory manager moved it `$500` `[m4_mmafter_20261216.out](../evidence/m4_mmafter_20261216.out)`. **Cold:** page 1 to RAM; install page 0 (3.1); **write all of `$D613`-`$D6D4`** (Microsoft's start writes every byte of
-   `$D613`-`$D658`, measured by address `[kcells_20261214.out](../evidence/kcells_20261214.out)`; ours clears the batch area to its end too): `$D61A` := 0 (cold start, COMMAND.COM's warm flag), `$D619` := 0 (no batch),
+   too, so it starts without the date prompt (entering the resident part instead put the prompt up seconds early: cmd_basic) -- also when MSX-DOS moved since (`($0007)` at the start differs, within KMAX pages): COMMAND.COM's cells are copied from the old place first, before the resident part covers it, so COMMAND.COM comes back warm as Microsoft's does after a corpus memory manager moved it `$500` [m4_mmafter_20261216.out](../evidence/m4_mmafter_20261216.out). **Cold:** page 1 to RAM; install page 0 (3.1); **write all of `$D613`-`$D6D4`** (Microsoft's start writes every byte of
+   `$D613`-`$D658`, measured by address [kcells_20261214.out](../evidence/kcells_20261214.out); ours clears the batch area to its end too): `$D61A` := 0 (cold start, COMMAND.COM's warm flag), `$D619` := 0 (no batch),
    the rest 0 (our choice; values not read); **set `$F323` and `$F325`** to pointers to our disk-error and Ctrl-C
    handler words (Microsoft's start writes both words, and nothing else writes them from power-on on).
 4. Print the banner (version 1.03; our own second line).
@@ -92,21 +95,21 @@ SPDX-License-Identifier: BSD-2-Clause
 - **Dispatch by the de-facto entries** ([rom-surface.md](interface/rom-surface.md)): `$F368` (page 1 to the disk
   ROM) with the function's entry on the stack, so its `RET` enters the function with the caller's registers; the
   function returns into ours, which calls `$F36B` (page 1 back to RAM). **`$F36B` keeps every register**, AF BC DE HL
-  IX IY, on all four references (145 / 147 / 132 / 132 calls `[m1_ramp1_20261215.out](../evidence/m1_ramp1_20261215.out)`), so nothing is saved around it.
+  IX IY, on all four references (145 / 147 / 132 / 132 calls [m1_ramp1_20261215.out](../evidence/m1_ramp1_20261215.out)), so nothing is saved around it.
 - **FCB functions:** copy the caller's 37-byte FCB to our buffer, hand the ROM the copy, copy all 37 bytes back
   afterwards (measured: the copy goes back whole, [program-environment.md](interface/program-environment.md)). The
   caller's FCB address waits on our stack under the way back, not in a cell: the disk-error handler calls the BDOS
   itself (its texts, its key) in the middle of a function, and a cell would be overwritten. A flag bit in each
   function's table entry marks the FCB functions.
-- **Through `$F37D`** (route 1) every function whose de-facto entry was never measured: BUFIN (0Ah), 1Ch-20h, 25h, 29h (03h-05h, 07h and 08h have measured entries, [conmap_20261215.out](../evidence/conmap_20261215.out)); `$F37D` answers as `$0005`. FDEL gets the FCB copy as the other FCB functions do. **SNEXT (12h) gets the caller's FCB copied in and out like the others**: COMMAND.COM's COPY runs SFIRST (DE = `$005C`), FOPEN of its own FCB (`$D403`), the copy, then SNEXT (DE = `$005C`) `[m1_snext_20261215.out](../evidence/m1_snext_20261215.out)`, so handing the ROM "the copy SFIRST left" handed it FOPEN's -- COPY of a wildcard copied one file. With the copy, cmd_copy matches but for three time stamps 2 s early on the NMS 8250 / 8255 (ours runs faster) `[m1_recorded_20261215.out](../evidence/m1_recorded_20261215.out)`.
+- **Through `$F37D`** (route 1) BUFIN (0Ah; its entry `$50E0` is measured, but Microsoft's hands the ROM an area of its own there, and `$F37D` passes every recorded script) and every function whose de-facto entry was never measured: FDEL (13h), 1Ch-20h, 25h, 29h (03h-05h, 07h and 08h have measured entries, [conmap_20261215.out](../evidence/conmap_20261215.out)); `$F37D` answers as `$0005`. FDEL gets the FCB copy as the other FCB functions do. **SNEXT (12h) gets the caller's FCB copied in and out like the others**: COMMAND.COM's COPY runs SFIRST (DE = `$005C`), FOPEN of its own FCB (`$D403`), the copy, then SNEXT (DE = `$005C`) [m1_snext_20261215.out](../evidence/m1_snext_20261215.out), so handing the ROM "the copy SFIRST left" handed it FOPEN's -- COPY of a wildcard copied one file. With the copy, cmd_copy matches but for three time stamps 2 s early on the NMS 8250 / 8255 (ours runs faster) [m1_recorded_20261215.out](../evidence/m1_recorded_20261215.out).
 - **`$0038` works with the stack in page 0.** The main ROM's handler runs with page 0 switched to the ROM, so ours
   moves to our stack (`$DC00`) first whenever SP is below `$4000`: no BDOS call is under way then, and an interrupt
   nested in the ROM's handler finds SP in page 3 and stays put. A program may keep its stack there: blockers.sh's
   stand-in COMMAND.COM runs on a stack at `$0285` and finishes under Microsoft's MSXDOS.SYS; under ours, before this,
-  it hung on all three machines a few characters into its report `[m1_fake_20261215.out](../evidence/m1_fake_20261215.out)`.
+  it hung on all three machines a few characters into its report [m1_fake_20261215.out](../evidence/m1_fake_20261215.out).
 - **CALLF goes on into CALSLT**, with IX = the address and IY high = the slot; neither is kept, nor need it be:
   Microsoft's CALSLT and CALLF return IX = the address and IY changed (CALLF: IY low = the flags), and the
-  alternate registers changed too, which ours keeps `[m1_altregs_20261215.out](../evidence/m1_altregs_20261215.out)`.
+  alternate registers changed too, which ours keeps [m1_altregs_20261215.out](../evidence/m1_altregs_20261215.out).
 - **A page in a subslot of our RAM's own slot.** The secondary-slot register is written through `$FFFF` with page 3
   on the slot's primary, by a switcher of ours in page 0 (`$0040`): page 3 moves, so that code cannot be in page 3.
   But when the slot is a subslot of the slot our RAM is in (on the NMS 8250 RAM is 3-2 and its sub-ROM 3-0; on the CF-3300 RAM is 3-0 -- openMSX's machine files),
@@ -116,68 +119,68 @@ SPDX-License-Identifier: BSD-2-Clause
   before the secondary register is restored through `$0040`: the other order ran the switcher in the target slot's
   page 0. Before both (2026-12-18), SLT.COM's RDSLT of page 0 in an expanded slot crashed the NMS 8250 and CF-3300 and
   only by chance did not crash the VG-8020 (it came back with interrupts on); Microsoft's reads all of them --
-  an MSX2 program calling the NMS 8250's sub-ROM through CALSLT hits the case `[m4_p3off_20261218.out](../evidence/m4_p3off_20261218.out)`.
+  an MSX2 program calling the NMS 8250's sub-ROM through CALSLT hits the case [m4_p3off_20261218.out](../evidence/m4_p3off_20261218.out).
   On the CF-3300 SLT.COM's group 2 stops Microsoft's pair too, so there it judges nothing.
-- **The slot routines keep SLTTBL** (`$FCC5` + the primary slot, MSX2 TH appendix 4) **in step** with every secondary-slot register they write: the BIOS restores from it, and without it the CF-3300 lost page 0 in the middle of a program's STROUT (an interrupt during the BIOS's print) `[m1_warm_20261215.out](../evidence/m1_warm_20261215.out)`. Where RAM and the disk ROM share an expanded slot (CF-3300, NMS 8250 / 8255) it matters; on the HBD-F1 no secondary register changes.
+- **The slot routines keep SLTTBL** (`$FCC5` + the primary slot, MSX2 TH appendix 4) **in step** with every secondary-slot register they write: the BIOS restores from it, and without it the CF-3300 lost page 0 in the middle of a program's STROUT (an interrupt during the BIOS's print) [m1_warm_20261215.out](../evidence/m1_warm_20261215.out). Where RAM and the disk ROM share an expanded slot (CF-3300, NMS 8250 / 8255) it matters; on the HBD-F1 no secondary register changes.
 - **FCB functions** are entered with BC = 0; the ROM does not read A there (measured), so ours need not reproduce
   Microsoft's per-function A.
 - **`$F306` := 01h before every entry by RET; HL := B, A on the way back while it is still 01h.** The ROM's flag
   cell: left 00h, RDSEQ ended after one record under ours (any program reading a file with RDSEQ; COMMAND.COM's
   TYPE and the reload were not affected), and the caller got the ROM's raw HL for VERSION, CURDRV, CONST where Microsoft's (and `$F37D`) give
-  B, A `[m1_rdseq_20261215.out](../evidence/m1_rdseq_20261215.out), [m1_regs_20261215.out](../evidence/m1_regs_20261215.out)`;
+  B, A [m1_rdseq_20261215.out](../evidence/m1_rdseq_20261215.out), [m1_regs_20261215.out](../evidence/m1_regs_20261215.out);
   [rom-surface.md](interface/rom-surface.md). `$F37D` (route 1) sets and reads the cell itself.
 - **Function 00h** and a program's `RET` to `$0000`: the warm boot (3.4).
 - **Ctrl-C:** `$F325`-`$F326` holds **a pointer to a word that holds the handler's address** (measured: a program that
   put its own address straight into `$F325` crashed or misbehaved on all three machines; one that put the address of a
-  word holding its routine's address there was entered, `[blockers_20261214.out](../evidence/blockers_20261214.out)`). The handler is entered by a jump with SP =
+  word holding its routine's address there was entered, [blockers_20261214.out](../evidence/blockers_20261214.out)). The handler is entered by a jump with SP =
   `$DBF8`, all four pages RAM, interrupts off: ours prints "^C" where the cursor is (as Microsoft's: session_ctrl's
   "LIST     ^C", COMMAND.COM's prompt then on a new row) and ends the program as the warm boot does. **It first waits
   until CTRL+STOP is let go** (BREAKX `$00B7` through CALSLT, the main ROM's slot from EXPTBL), **then prints "^C" by
   calling `$535D` with A = 03h** (`$F368`, a direct call, `$F36B`), as Microsoft's handler calls it
-  `[conmap_20261215.out](../evidence/conmap_20261215.out)`: the ROM checks CTRL+STOP for every character it prints and
+  [conmap_20261215.out](../evidence/conmap_20261215.out): the ROM checks CTRL+STOP for every character it prints and
   enters the handler again, so a handler that printed at once while the key was still held went 16 bytes deeper per
   character until the stack ran out (COPY to PRN, a CTRL+STOP at the prompt: cmd_more,
-  `[m1_more_20261215.out](../evidence/m1_more_20261215.out)`). Microsoft's own handler writes nothing in the ROM's RAM
+  [m1_more_20261215.out](../evidence/m1_more_20261215.out)). Microsoft's own handler writes nothing in the ROM's RAM
   before `$535D`; whether it also waits is not separated (its record had a typed Ctrl-C, no held key) `[A]`. **With a batch
   running (`$D619` non-zero) it asks first**, as Microsoft's MSXDOS.SYS does (COMMAND.COM is not involved): a new row,
   `Terminate batch file (Y/N)? `, the key echoed and the row ended; Y / y: `$D619` := 0, N / n: nothing, then the warm
-  boot either way; another key: the question again ([shell.md](interface/shell.md), `[m1_brkreg_20261215.out](../evidence/m1_brkreg_20261215.out)`). The printer echo comes from the disk ROM.
+  boot either way; another key: the question again ([shell.md](interface/shell.md), [m1_brkreg_20261215.out](../evidence/m1_brkreg_20261215.out)). The printer echo comes from the disk ROM.
 - **Disk errors:** `$F323`-`$F324` is a pointer of the same form to our disk-error handler's word. The ROM **calls** the
   handler (SP = `$DBF2`, all pages RAM, interrupts off); **the handler prints** the error line and "Abort, Retry,
   Ignore?" (our wording, decision 7d), reads the key and **returns C = 0 (ignore), 1 (retry) or 2 (abort)**; the ROM
   does the rest (ignore: the function returns an error; retry: the access again; abort: the program ends, back at
   the prompt). **Its input: A = the drive, C = the error code with bit 0 set for a write** (02h "Not ready" read,
   01h "Write protect" write), B = 1; DE / HL carry nothing. Measured here and, first, in zerobas's D-DISKVE
-  (2026-11-17), which also found Abort to be a warm boot `[diskve_20261214.out](../evidence/diskve_20261214.out),
-  [abort_20261214.out](../evidence/abort_20261214.out)`.
+  (2026-11-17), which also found Abort to be a warm boot [diskve_20261214.out](../evidence/diskve_20261214.out),
+  [abort_20261214.out](../evidence/abort_20261214.out).
 - **The handler's messages**, by C (the drive letter from A; "reading" for an even C, "writing" for an odd one):
   00h/01h `Write protect error`, 02h/03h `Not ready error`, 0Ah `Unsupported media type error` (no question:
   return C = 2), FEh/FFh `Bad FAT, drive d` (no question: return C = 2), every other code `Disk error`. Output: a new
   line, then `<text> reading|writing drive d`, a new line, `Abort, Retry, Ignore? `, the key echoed, a new line; return A = 2, R = 1,
-  I = 0. Measured by calling Microsoft's handler with every code `[dvecall_20261214.out](../evidence/dvecall_20261214.out)`; the exact
+  I = 0. Measured by calling Microsoft's handler with every code [dvecall_20261214.out](../evidence/dvecall_20261214.out); the exact
   layout and the other keys are in [rom-surface.md](interface/rom-surface.md).
 - **The code is the disk ROM's, passed through.** A disk whose media byte the ROM refuses reaches the handler as 0Ah
   (HBD-F1, NMS 8250: "Unsupported media type", no question) or 0Ch (CF-3300: "Disk error", asks), with **B = the
   media byte** instead of 1. So the handler must key its line on C alone, treat B as data, and print "Disk error"
   for any code it does not know: a real drive's CRC / seek / record-not-found codes (never seen on an emulated image)
-  and other disk ROMs' codes land there `[badmedia_20261214.out](../evidence/badmedia_20261214.out)`. A broken
+  and other disk ROMs' codes land there [badmedia_20261214.out](../evidence/badmedia_20261214.out). A broken
   cluster chain calls no handler: the file ends early (match the reference's record counts, decision 7e,
-  `[badfat_20261214.out](../evidence/badfat_20261214.out)`). Through DMK raw-track images (probes/dos/dmk.py):
+  [badfat_20261214.out](../evidence/badfat_20261214.out)). Through DMK raw-track images (probes/dos/dmk.py):
   a bad data CRC is 04h ("Disk error") on all three machines, and Ignore delivers the sector as read; a sector that
   cannot be found is 02h ("Not ready") on the CF-3300 / NMS 8250 and 08h on the HBD-F1
-  `[dmkerr_20261214.out](../evidence/dmkerr_20261214.out)`. **DMK images are the test bed for the error paths:**
+  [dmkerr_20261214.out](../evidence/dmkerr_20261214.out). **DMK images are the test bed for the error paths:**
   our MSXDOS.SYS runs the same cases and must print and return the same.
 
 ### 3.4 Warm boot
 
 Reset SP; page 1 RAM; **rewrite `$0000`-`$0002` and `$0005`-`$0007`** -- the bytes Microsoft's warm boot writes
 every time (passing or failing check); it leaves `$0003`-`$0004`, the rest of page 0, `$D619`-`$D6D4` and `$F323`-`$F326` alone, and a
-program's own bytes in `$0003`-`$0004` survive into the next program `[kcells_20261214.out](../evidence/kcells_20261214.out), [blockers_20261214.out](../evidence/blockers_20261214.out)`; set the DMA to `$0080`
+program's own bytes in `$0003`-`$0004` survive into the next program [kcells_20261214.out](../evidence/kcells_20261214.out), [blockers_20261214.out](../evidence/blockers_20261214.out); set the DMA to `$0080`
 (the next program finds it there after one that moved it: whether MSXDOS.SYS or COMMAND.COM resets it is not
 separated, so ours does); keep the current drive (after a program's SELDSK B the prompt is `B>` and the next program's
 CURDRV is 01). **Call `$50A9` with HL = `$D606`** (by `$F368`, the entry's RET, then `$F36B`), as Microsoft's warm
 boot does every time -- after a program's RET and after a disk error's Abort alike -- before COMMAND.COM runs again
-`[m1_wp_20261215.out](../evidence/m1_wp_20261215.out)`; the IX it returns (drive B's DPB) is the IX the passing
+[m1_wp_20261215.out](../evidence/m1_wp_20261215.out); the IX it returns (drive B's DPB) is the IX the passing
 check enters with. Without it, COPY on a write-protected disk answered I and then A did not ask a second time where
 Microsoft's does (cmd_open_wp; answered A, A alone both ask once): the second question comes from inside `$50A9`, which
 writes back what the Ignore left unwritten (rom-surface.md). What `$50A9` does inside the ROM is not examined -- the
@@ -193,12 +196,12 @@ put it in between broke every Ctrl-C (cmd_batch, session_ctrl).
 
 From the **default drive**; **the whole file, any size**: stand-ins of 3,000, 8,000 and 20,000 bytes (none a multiple
 of 128) were loaded whole, with BC = HL = the exact size in bytes and nothing written past the end, so our
-COMMAND.COM's size is free `[blockers_20261214.out](../evidence/blockers_20261214.out)`. COMMAND.COM missing: our wording of RELOAD_DISK / RELOAD_KEY, a key, try again
+COMMAND.COM's size is free [blockers_20261214.out](../evidence/blockers_20261214.out). COMMAND.COM missing: our wording of RELOAD_DISK / RELOAD_KEY, a key, try again
 ([shell.md](interface/shell.md), [messages.md](command/messages.md)). **A key the script types before the prompt is out races it**: session_reload
 typed its key about 2 s after CLOBBER, as the prompt began; Microsoft's prints it more slowly and asked once, ours
 finished first, took the key, found no COMMAND.COM yet and asked again (dropping buffered keys after the prompt, as
 KILBUF does, did not change it). Its script now waits for the prompt (`U:ready`), its answers were recorded again
-on the four references, and ours agrees on all four `[m1_reload_20261215.out](../evidence/m1_reload_20261215.out)`.
+on the four references, and ours agrees on all four [m1_reload_20261215.out](../evidence/m1_reload_20261215.out).
 
 ### 3.6 The CP/M BIOS table
 
@@ -209,7 +212,7 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 - **Placement.** Everything of ours -- the shell (CBASE), its variables and stack, COPY's buffer end (CBASE - 1), the cells it uses -- is for
   `($0006)` = `$D606` and moves with MSX-DOS: the loader's first code takes k = `$D6` - `($0007)` and patches its
   relocation table (2), as Microsoft's COMMAND.COM 1.08 moves with its MSXDOS.SYS
-  `[m4_cmdplace_20261216.out](../evidence/m4_cmdplace_20261216.out)`.
+  [m4_cmdplace_20261216.out](../evidence/m4_cmdplace_20261216.out).
 - **Resident and transient.** A small resident part at the top of the TPA (below `$D606`) that registers itself in
   `$D613`-`$D618` and is re-entered there after a program; the rest transient, reloaded when a program destroyed it.
   The registered start is ours to choose (Microsoft's MSXDOS.SYS re-enters wherever it is told).
@@ -234,14 +237,14 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
   under Microsoft's MSXDOS.SYS ([shell.md](interface/shell.md)).
 - **Line input** through BDOS 0Ah, as Microsoft's COMMAND.COM does: BUFIN's template is the caller's own buffer
   (measured, [program-environment.md](interface/program-environment.md)), so COMMAND.COM keeps one input buffer and
-  gets the template editing for free. (0Ah's de-facto entry is not measured yet: bdosmap does not run it.)
+  gets the template editing for free. (Ours calls 0Ah through `$F37D`.)
 - **The parser** ([program-environment.md](interface/program-environment.md)): the FCBs at `$005C` / `$006C` and the
   tail at `$0080` by the measured rules (separators, `/` switches, `"`, drive bytes, upper-casing, 8.3 cuts).
 - **Internal commands**, one module each, from their pages ([command/](command/README.md)). The screen-dependent parts
   read LINLEN (`$F3B0`) and the date format (`$F30E`): DIR's count on one line from width 34, the time column from
   36; DATE's year with four digits from width 30. **FORMAT** hands over: `CALL $F368`, `CALL $4025` with HL = `$0100`, BC = `$C200`, and back at the prompt when it returns.
   **BASIC** hands over: `CALL $F368`, `JP $4022`; the file name is in the tail at `$0080` ([BASIC.md](command/BASIC.md)).
-- **Batch files** ([batch.md](command/batch.md)): the state in `$D619` and the block at `$D61B`-`$D658` (its layout is
+- **Batch files** ([batch.md](command/batch.md)): the state in `$D619` and the block at `$D61B`-`$D6D4` (its layout is
   ours when both files are ours; with Microsoft's MSXDOS.SYS it only has to stay in that block).
 - **Cold start:** with `$D61A` = 0 -- our banner (version 1.11), then AUTOEXEC.BAT, or the date prompt unless `$F338`
   (the clock flag) is set; then `$D61A` non-zero.
@@ -255,7 +258,7 @@ The `JP` at `$0000` is required; no table behind it until a program needs one (d
 | M0 | the tooling: `--subject DIR` in the session probe; `make dos` assembling empty stubs; a CI job that builds them | `make check`, CI; **done 2026-12-14**: both halves of the swap run on the CF-3300 ([subject_smoke_20261214.out](../evidence/subject_smoke_20261214.out); open: the COMMAND.COM stub is started again about every 10 s under Microsoft's MSXDOS.SYS: its stack, explained in M2 slice 0) |
 | M1 | **our MSXDOS.SYS running Microsoft's COMMAND.COM** (one half of the swap matrix; tests the kernel alone) | every recorded script on the four references, through the comparator. **Slice 1 done 2026-12-15** (start, page 0, the BDOS dispatch, the load, the warm boot's passing check): COMMAND.COM 1.08 starts, DIR, TYPE and a program's RET work on the four references ([m1_slice1_20261215.out](../evidence/m1_slice1_20261215.out)); **Slice 2 done 2026-12-15** (the reload): session_reload, cmd_reload_drive agree with the recorded answers on the four references, cmd_twodrive up to its disk-error step (M5) ([m1_reload_20261215.out](../evidence/m1_reload_20261215.out)); the reload enters with Microsoft's registers for 3,000 / 8,000 / 20,000-byte files, IX included ([m1_fake_20261215.out](../evidence/m1_fake_20261215.out)); found on the way: `$0038` with the stack in page 0 (3.3); **Slice 3 done 2026-12-15** (the disk-error and Ctrl-C handlers, 3.3): session_errors, session_ctrl, session_reload, cmd_reload_drive agree with the recorded answers on the four references (session_reload's script now waits for the reload prompt, 3.5) and cmd_twodrive on the NMS 8255 (the comparator now judges groups of steps between markers, dev-workflow.md); the error cases measured under Microsoft's (diskve, abort, badmedia, dmkerr, badfat) run under ours and judged by the comparator: every handler path (G, H) and every DMK case agrees on the three machines but for the SP WARM's own routine records at the handler's entry, 2 lower under ours (the ROM entered one word deeper: `$DBFC`, Microsoft's `$DBFE`); abort's mode E (the direct-form control, undefined under both) differs from its step on [m1_errors_20261215.out](../evidence/m1_errors_20261215.out); To fit below `$DB20` the start's FCB copy became the load FCB, the handler's long texts moved to `$DC18`, the slot routines were folded (3.1). Found on the way: **`$F306`** (3.3): without it RDSEQ ended after one record (already so in slices 1-2: [m1_at_commit_20261215.out](../evidence/m1_at_commit_20261215.out)) and VERSION / CURDRV / CONST returned the ROM's raw HL ([m1_rdseq_20261215.out](../evidence/m1_rdseq_20261215.out), [m1_regs_20261215.out](../evidence/m1_regs_20261215.out)); console speed (presentation): three DIRs of 42 files take ours 22.5 s, Microsoft's 20.7 s on the CF-3300 (24.5 / 22.0 s on the NMS 8250) [m1_speed_20261215.out](../evidence/m1_speed_20261215.out). **Slice 4 (the recorded set) done 2026-12-15**: every recorded script under ours [m1_recorded_20261215.out](../evidence/m1_recorded_20261215.out): cmd_type, cmd_delren, cmd_misc, cmd_batch, cmd_format2, cmd_basic, cmd_open_date, cmd_open_misc, cmd_open_wp, cmd_open_files, cmd_more, cmd_progenv, cmd_format, cmd_copy, cmd_reload_drive, cmd_datewidth, cmd_edit, session_ctrl, session_reload, session_errors agree on the four references, cmd_twodrive on the NMS 8255; cmd_dir differs only in MSXDOS.SYS's own entry, cmd_copy only in three time stamps 2 s early (NMS 8250 / 8255). Fixed on the way: **COMMAND.COM's batch state reaches `$D6D4`** (3.1; our code began at `$D659` and a long batch line overwrote it: cmd_batch hung) -- the code now starts at `$D6D5`, compacted by ~120 bytes (page 0 installed once, CALLF through CALSLT, the FCB flag in the function table, the FCB address on the stack); **the batch question is MSXDOS.SYS's** (3.3); **SNEXT takes the caller's FCB** (3.3); **the warm flag `$F340`** (3.2): read and set by the start, so BASIC starts without the ROM's date question and CALL SYSTEM comes back, loading COMMAND.COM again ([m1_f346_20261215.out](../evidence/m1_f346_20261215.out), [m1_basic_20261215.out](../evidence/m1_basic_20261215.out)); session_ctrl's pictures after Ctrl-C now wait for the prompt (its answers recorded again, [m1_ctrlc_20261215.out](../evidence/m1_ctrlc_20261215.out)). The error cases give slice 3's verdicts unchanged ([m1_errors_s4_20261215.out](../evidence/m1_errors_s4_20261215.out)). **`$50A9` at every warm boot** (3.4: cmd_open_wp, [m1_wp_20261215.out](../evidence/m1_wp_20261215.out)); session_ctrl's Ctrl-C during TYPE now waits for the first line (a Ctrl-C during the disk read is lost by chance under Microsoft's too, [m1_ctrlc_w_20261215.out](../evidence/m1_ctrlc_w_20261215.out)). **the five waiting character functions routed as Microsoft's, and the Ctrl-C handler waits for CTRL+STOP's release and prints through `$535D`** (3.3: cmd_more); cmd_open_files's script lets the batch finish before typing on (its reference lost characters too) and the answers record the disk before boot, so DIR's free bytes are judged after its `DEL *.*` (dev-workflow.md); two scripts made timing-proof after the new code moved COPY's FOPEN 0.2 s later on the CF-3300 (a key typed ahead of a disk access survives by chance: cmd_open_wp now waits for the question, [m1_wp_revs_20261215.out](../evidence/m1_wp_revs_20261215.out); cmd_misc's last picture no longer waits 60 s for a prompt that never comes), their answers recorded again. cmd_progenv: no kernel difference -- PROGENV 1 now shows ALLOC's free clusters plus those MSXDOS.SYS and COMMAND.COM take (the same whichever pair is under test), Ignore answered with the disk back in (with it out a second question came on the HBD-F1 and the next command line went into it, under both), and the comparator judges PROGENV 7's dots as a listing and drops scroll tears: the same calls into `$0005` at the CF-3300's extra "A>P" row under both ([m1_progenv_20261215.out](../evidence/m1_progenv_20261215.out), session_probe's ZB_CALLS). cmd_format: the script now waits out the format (95-200 s; P: waits 60 s, so DIR had been typed into the running FORMAT under both and which keys survived was timing), answers recorded again. cmd_copy: ours reaches each step 1.2-1.5 s sooner, so on the NMS 8250 / 8255 three files COPY writes are stamped 2 s earlier; the stamping itself is the same ([m1_copytime_20261215.out](../evidence/m1_copytime_20261215.out)), and the comparator allows a time stamp 4 s off (dev-workflow.md). cmd_dir: DIR's row for a file under test is judged by its name (dev-workflow.md). **Every recorded script agrees on every reference it runs on** (cmd_twodrive: the NMS 8255 only), judged again after the last comparator change: [m1_judge_20261215.out](../evidence/m1_judge_20261215.out) |
 | M2 | **our COMMAND.COM on Microsoft's MSXDOS.SYS** (the other half) | the same. **Done 2026-12-16** (5.1) |
-| M3 | both ours; a recorded set of Microsoft's answers on C-BIOS's disk machine (0.35; 0.34 until 2026-12-20) (recorded locally, where the files may run), so CI replays our files there | the comparator, locally and in CI. **Done 2026-12-16**: both ours agree on the four references except the small differences the [README](../README.md#status) names; CI replays the C-BIOS scripts that agree there (all 28 since C-BIOS 0.35, 2026-12-20, [ci_scripts.txt](../tests/recorded_cb/ci_scripts.txt), [cb035_ours_20261220.out](../evidence/cb035_ours_20261220.out); 20 of 28 on 0.34, [D-M3CBIOS](../todo/done/D-M3CBIOS.md)) |
+| M3 | both ours; a recorded set of Microsoft's answers on C-BIOS's disk machine (0.35; 0.34 until 2026-12-20) (recorded locally, where the files may run), so CI replays our files there | the comparator, locally and in CI. **Done 2026-12-16**: both ours agree with every recorded answer on the four references (116 of 116 runs, [regs101_20261220.out](../evidence/regs101_20261220.out); one difference found since, `%0` in AUTOEXEC.BAT: [D-AUTOEXEC0](../todo/open/D-AUTOEXEC0.md)); CI replays the C-BIOS scripts that agree there (all 28 since C-BIOS 0.35, 2026-12-20, [ci_scripts.txt](../tests/recorded_cb/ci_scripts.txt), [cb035_ours_20261220.out](../evidence/cb035_ours_20261220.out); 20 of 28 on 0.34, [D-M3CBIOS](../todo/done/D-M3CBIOS.md)) |
 | M4 | the corpus differential test: programs under ours and under Microsoft's, divergences judged by the three criteria. **First run 2026-12-16:** 5 of the 7 picked programs agree on the CF-3300 and NMS 8250; a function past the table fixed; the memory manager needed MSX-DOS to move down by whole pages as Microsoft's does -- done (D-M4RELOC, 2.); the memory scanner reads the kernel's bytes ([m4_corpus_20261216.out](../evidence/m4_corpus_20261216.out)). **The sweep 2026-12-17:** every distinct .COM of the corpus (227); each difference judged and the item closed 2026-12-18 -- the rest depend on what MSX-DOS does not promise, documented as not supported ([m4_resweep_20261218.out](../evidence/m4_resweep_20261218.out)) | D-P0CORPUS (done) |
 
 ### 5.1 M2 plan (proposed 2026-12-15)
@@ -284,8 +287,7 @@ first step (both ours) on the four references, before the C-BIOS recording. **Do
 
 ## 6. Still to measure (the code works without them)
 
-- **The disk-error handler's edges**: which failure gives FEh / FFh ("Bad FAT"); codes 21h-FDh; keys other than
-  A / R / I; the CRC / seek / record-not-found / write-fault paths on real hardware.
+- **The disk-error handler's edges**: which failure gives FEh / FFh ("Bad FAT"); codes 21h-FDh; the CRC / seek / record-not-found / write-fault paths on real hardware.
 - **Real hardware** (a first-class target, no hardware yet): everything the emulator cannot produce is listed in the
   pages as `[A: real hardware]` (left after the DMK runs: seek errors and write fault; errors on a write can still be run with DMK); the disk-change timing (a swap within a second goes unnoticed) is a disk-ROM
   matter, not ours, but a reason to test on real drives. (Measured 2026-12-14, agreeing with zerobas's D-DISKVE: the `$F323` pointer, the call, A = drive,
@@ -305,7 +307,7 @@ first step (both ours) on the four references, before the C-BIOS recording. **Do
   `$F37D` with buffers in pages 0, 2, 3 on the three machines. Rerun the same day: V4 on the CF-3300 and the NMS 8250's
   part of rule 6 also work with SLTTBL kept. The NMS 1200's page-0 buffer hang, and its never booting MSX-DOS from
   the oracle disk (rule 10), were openMSX's NMS 1200 extension: with the corrected file (openMSX 6f9fe7250) both go
-  `[M [nms1200_fix_20261215.out](../evidence/nms1200_fix_20261215.out), [nms1200_fix_boot_20261215.out](../evidence/nms1200_fix_boot_20261215.out)]`.)
+  [M [nms1200_fix_20261215.out](../evidence/nms1200_fix_20261215.out), [nms1200_fix_boot_20261215.out](../evidence/nms1200_fix_boot_20261215.out)].)
 
 
 ## 7. Decisions (Joost, 2026-12-14)

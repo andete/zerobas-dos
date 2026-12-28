@@ -5,7 +5,10 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # MSX-DOS 2 — how MSXDOS2.SYS is started and what it can use
 
-What phases 1 and 3 of [dos2-plan.md](../dos2-plan.md) measured. How ours is built: [dos2-build.md](../dos2-build.md). `[P]` is published by ASCII: System 2.00
+What the MSX-DOS 2 kernel hands to MSXDOS2.SYS, and what a program finds. For people who write a system file for MSX-DOS 2 (A, B and D) or programs (C).
+How ours is built: [dos2-build.md](../dos2-build.md).
+
+The tags: `[P]` is published by ASCII: System 2.00
 (the MSX-DOS 2 System Specification, 1986), Function and Program Interface (2.20). `[M]` is measured black-box:
 **in** = [dos2in_20261226.out](../../evidence/dos2in_20261226.out), **pub** =
 [dos2pub_20261226.out](../../evidence/dos2pub_20261226.out), **shell** =
@@ -48,7 +51,7 @@ with `CALL SYSTEM`; the original then places itself below that program `[M low, 
 - the lowest page for the table is `$C2`. With `($F349)` at `$CC00` or less it does not start, without
   a message or with a crash; from about `$C400` down the disk ROM itself says "Not enough memory" (seen once, no run kept);
 - HIMEM alone is not looked at: with that lowered to as little as `$DF00` it stays where it was `[M himem]`, and
-  `CALL SYSTEM` works after `CLEAR 200,&HD000` `[M [clear](../../tests/recorded2/d2_clear.json)]`.
+  `CALL SYSTEM` works after `CLEAR 200,&HD000` [M [clear](../../tests/recorded2/d2_clear.json)].
 
 ## B. The kernel's entries
 
@@ -70,13 +73,13 @@ What `$F37D` leaves to MSXDOS2.SYS:
 | LOAD_FLAG `$0037` | cleared at every `$0005` call (D) `[M flag]` |
 | a disk error | the kernel calls the routine behind `$F323`: A = the drive, C = the DOS 1 error code, **A' = the DOS 2 error code**, B = flags, DE = the sector; it returns C = 0 ignore, 1 retry, 2 abort `[P System 2.00, 2.3.2]`. IX, IY and the alternate registers must come back as they were `[M hand]`. `$F323` holds the address of a word that holds the routine's address, as on [DOS 1](rom-surface.md); aborting works `[M pub]` |
 | a program's end | the kernel jumps to the routine behind `$F325`, A = the error, B = a second one, the stack as at the call `[P System 2.00, 2.3.3]` |
-
 | 0Eh (select a drive) | the kernel gives E + 1 back; MSXDOS2.SYS gives E as it was, and keeps the drive at `$0004` when it exists `[M call]` |
 | 1Ch-20h | no functions: A = 0 through `$0005`, error `$DC` at `$F37D` `[M call]` |
 | AUX in the BIOS table | the kernel's jumps `$F371` (in) and `$F374` (out); without a serial driver they give 1Ah and do nothing `[M hand]`. How these were found: [spec-plan.md](../spec-plan.md), Rulings, 2026-12-27 |
 
 Ctrl-C, CTRL+STOP, abort, retry and ignore, the disk-change question, `BASIC` and back all work through these entries:
-every recorded session agrees with ours in the original's place ([dos2ours_20261226.out](../../evidence/dos2ours_20261226.out)).
+every recorded session, 299 of 299, agrees with ours in the original's place ([dos2ses_20261227.out](../../evidence/dos2ses_20261227.out)).
+The first 88: [dos2ours_20261226.out](../../evidence/dos2ours_20261226.out).
 What it costs in time is in [dos2-build.md](../dos2-build.md).
 
 ## C. What a program finds
@@ -134,7 +137,7 @@ and entered with SP = `$DCFE`, 0 on the stack, AF = `$0044`, BC = `$00FF`, DE = 
 - **Without the file**: an empty line, `Insert COMMAND2.COM disk in drive A:`, `Press any key to continue... `, a key, and
   again.
 - **Keys typed before such a question do not answer it**: they are read (`08h`) for as long as `0Bh` says one is waiting. So a key hit too early does
-  not abort a program `[M [wkerr](../../tests/recorded2/d2_wkerr.json)]`.
+  not abort a program [M [wkerr](../../tests/recorded2/d2_wkerr.json)].
 - **A disk error** that no routine of the program takes: an empty line, `Not ready reading drive A:`, then
   `Abort or Retry (A/R)? `. A, R or I, in lower case too; I works though it is not named. Another key repeats only the
   question. A key from 20h up is shown. Ctrl-C and CTRL+STOP abort.

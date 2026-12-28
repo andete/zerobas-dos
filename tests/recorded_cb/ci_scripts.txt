@@ -7,6 +7,7 @@
 # The others were D-M3CBIOS's. Recorded again with COMMAND.COM 1.11 on 2026-12-19 (D-CMD111): the same 20 agree
 # (cmd111_ours_20261219.out; 1.11 says no stale Write error, so cmd_drive needs no acceptance there now).
 # 2026-12-20, C-BIOS 0.35 (zerobas tag cbios-disk-rom-7): all 28 agree, the last eight added (cb035_ours_20261220.out).
+# 2026-12-28: cmd_docs, the examples of the command pages (cmd_docs_20261228.out).
 cmd_batch
 cmd_copy2
 cmd_datewidth
@@ -35,3 +36,4 @@ cmd_reload_drive
 session_errors
 cmd_wpdel
 cmd_wplower
+cmd_docs

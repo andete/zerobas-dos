@@ -9,7 +9,7 @@ PASMO ?= pasmo
 
 .DELETE_ON_ERROR:
 
-.PHONY: all dos dos2 release check audit-citations evidence-check machines-check temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test capture-live transplant-selftest
+.PHONY: all dos dos2 release site check audit-citations evidence-check machines-check temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test capture-live transplant-selftest
 
 all: check dos dos2
 
@@ -89,6 +89,10 @@ $(TOOLS2:%=build/%.COM): build/%.COM: src/tools2/*.asm src/inc/tools2.inc
 
 release: dos dos2
 	$(PYTHON) -u tools/make_release.py
+
+# the website from the markdown pages, in build/site (needs pandoc)
+site:
+	$(PYTHON) tools/make_site.py
 
 check: temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test audit-citations evidence-check machines-check
 

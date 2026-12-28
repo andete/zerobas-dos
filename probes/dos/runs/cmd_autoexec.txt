@@ -1,0 +1,9 @@
+# AUTOEXEC.BAT at a cold start (2026-12-28, docs pass): it runs in place of the date prompt, also on a machine without a
+# clock; %1 is empty; the last line without a line end; then the prompt is the usual one. Prediction: no "Enter new date".
+F:T1.TXT="HELLO\r\nWORLD\r\n\x1a"
+F:AUTOEXEC.BAT="REM auto [%0] [%1]\r\nTYPE T1.TXT\r\n"
+E:
+T:DIR T1.TXT
+Q:DATE
+K:\r
+P:

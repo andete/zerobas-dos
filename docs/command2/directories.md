@@ -162,9 +162,9 @@ the commands and the options are `[P]`; what is printed and done is measured:
 
 | command | recorded sessions |
 | --- | --- |
-| DIR | `[M [dir](../../tests/recorded2/d2_dir.json), [dirp](../../tests/recorded2/d2_dirp.json), [odd2](../../tests/recorded2/d2_odd2.json), [odd4](../../tests/recorded2/d2_odd4.json)]` |
-| CD | `[M [dirs](../../tests/recorded2/d2_dirs.json), [ramdisk](../../tests/recorded2/d2_ramdisk.json)]` |
-| MD, RD, RNDIR, MVDIR, ATDIR | `[M [dirs](../../tests/recorded2/d2_dirs.json), [docs](../../tests/recorded2/d2_docs.json)]` |
+| DIR | [M [dir](../../tests/recorded2/d2_dir.json), [dirp](../../tests/recorded2/d2_dirp.json), [odd2](../../tests/recorded2/d2_odd2.json), [odd4](../../tests/recorded2/d2_odd4.json)] |
+| CD | [M [dirs](../../tests/recorded2/d2_dirs.json), [ramdisk](../../tests/recorded2/d2_ramdisk.json)] |
+| MD, RD, RNDIR, MVDIR, ATDIR | [M [dirs](../../tests/recorded2/d2_dirs.json), [docs](../../tests/recorded2/d2_docs.json)] |
 
 ### DIR
 

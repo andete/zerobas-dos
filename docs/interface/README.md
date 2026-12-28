@@ -37,7 +37,7 @@ own files also run on C-BIOS with zerobas's disk ROM. The method: [spec-plan.md]
 
 ## The address map
 
-Every address the pages name, in one list. "Who" is who provides it.
+The main addresses the pages name, in one list. "Who" is who provides it.
 
 **The addresses from `$C300` to `$DC80` are for MSX-DOS at `($0006)` = `$D606`, the usual case.** When the disk ROM's RAM starts lower (a cartridge or a program that claims RAM), MSXDOS.SYS and COMMAND.COM sit whole pages lower, and all of these addresses move down by the same pages: `$D606` becomes `$D506`, `$D406`, ... ([program-environment.md](program-environment.md), [shell.md](shell.md)). A program takes the top of its memory from `($0006)`.
 

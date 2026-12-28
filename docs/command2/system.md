@@ -198,14 +198,14 @@ the commands are `[P]`, and so are the advice on buffers and verify, the range o
 
 | command | recorded sessions |
 | --- | --- |
-| FORMAT | `[M [format](../../tests/recorded2/d2_format.json), [twodrives](../../tests/recorded2/d2_twodrives.json), [odd2](../../tests/recorded2/d2_odd2.json)]` |
-| VOL | `[M [system](../../tests/recorded2/d2_system.json), [ramdisk](../../tests/recorded2/d2_ramdisk.json)]` |
-| RAMDISK | `[M [ramdisk](../../tests/recorded2/d2_ramdisk.json), [odd2](../../tests/recorded2/d2_odd2.json), [docs](../../tests/recorded2/d2_docs.json)]` |
-| DATE, TIME | `[M [datetime](../../tests/recorded2/d2_datetime.json), [odd4](../../tests/recorded2/d2_odd4.json), [gaps](../../tests/recorded2/d2_gaps.json), [docs](../../tests/recorded2/d2_docs.json)]` |
-| MODE, CLS | `[M [system](../../tests/recorded2/d2_system.json), [dir](../../tests/recorded2/d2_dir.json)]` |
-| VERIFY, BUFFERS, VER | `[M [system](../../tests/recorded2/d2_system.json)]` |
-| ASSIGN | `[M [system](../../tests/recorded2/d2_system.json), [twodrives](../../tests/recorded2/d2_twodrives.json), [docs](../../tests/recorded2/d2_docs.json)]` |
-| HELP | `[M [help](../../tests/recorded2/d2_help.json)]` |
+| FORMAT | [M [format](../../tests/recorded2/d2_format.json), [twodrives](../../tests/recorded2/d2_twodrives.json), [odd2](../../tests/recorded2/d2_odd2.json)] |
+| VOL | [M [system](../../tests/recorded2/d2_system.json), [ramdisk](../../tests/recorded2/d2_ramdisk.json)] |
+| RAMDISK | [M [ramdisk](../../tests/recorded2/d2_ramdisk.json), [odd2](../../tests/recorded2/d2_odd2.json), [docs](../../tests/recorded2/d2_docs.json)] |
+| DATE, TIME | [M [datetime](../../tests/recorded2/d2_datetime.json), [odd4](../../tests/recorded2/d2_odd4.json), [gaps](../../tests/recorded2/d2_gaps.json), [docs](../../tests/recorded2/d2_docs.json)] |
+| MODE, CLS | [M [system](../../tests/recorded2/d2_system.json), [dir](../../tests/recorded2/d2_dir.json)] |
+| VERIFY, BUFFERS, VER | [M [system](../../tests/recorded2/d2_system.json)] |
+| ASSIGN | [M [system](../../tests/recorded2/d2_system.json), [twodrives](../../tests/recorded2/d2_twodrives.json), [docs](../../tests/recorded2/d2_docs.json)] |
+| HELP | [M [help](../../tests/recorded2/d2_help.json)] |
 
 - **FORMAT:** a parameter is `*** Invalid parameter`, a drive that does not exist `*** Invalid drive`. The disk ROM asks about the sides. There is no
   message at the end. Two sides: 1440 sectors, 2 per cluster, two FATs of 3, 112 root entries, media byte F9h.

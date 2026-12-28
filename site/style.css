@@ -1,0 +1,47 @@
+/* Copyright (c) 2026 Joost Yervante Damad -- SPDX-License-Identifier: BSD-2-Clause */
+:root { --bg:#fff; --fg:#1d2330; --mut:#5b6475; --line:#dde1ea; --side:#f5f6fa; --acc:#3340c4; --code:#eef0f7; --scr:#2a35b0; --scrfg:#fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#14171f; --fg:#e4e7ee; --mut:#9aa3b5; --line:#2c3240; --side:#1a1e28; --acc:#9aa5ff; --code:#242a38; --scr:#232c86; --scrfg:#f2f3ff; }
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:1rem; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; display:grid; grid-template-columns:17rem minmax(0,1fr); }
+a { color:var(--acc); text-underline-offset:.15em; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+.skip { position:absolute; left:-99rem; } .skip:focus { left:1rem; top:1rem; background:var(--bg); padding:.5rem; }
+nav.side { background:var(--side); border-right:1px solid var(--line); padding:1.25rem 1rem 3rem 1.25rem; position:sticky; top:0; height:100vh; overflow-y:auto; font-size:.93rem; }
+nav.side .brand { display:block; font-weight:700; font-size:1.15rem; color:var(--fg); text-decoration:none; margin-bottom:.75rem; }
+nav.side h2 { font-size:.8rem; color:var(--mut); margin:1.25rem 0 .25rem; font-weight:600; }
+nav.side ul { list-style:none; margin:0; padding:0; }
+nav.side li a { display:block; padding:.18rem .5rem; border-radius:4px; color:var(--fg); text-decoration:none; }
+nav.side li a:hover { background:var(--line); }
+nav.side li a[aria-current] { background:var(--acc); color:var(--bg); }
+main { padding:2rem clamp(1rem,4vw,3.5rem) 4rem; max-width:62rem; width:100%; }
+h1 { font-size:1.9rem; line-height:1.25; margin:.2rem 0 1rem; }
+h2 { font-size:1.35rem; margin:2.2rem 0 .6rem; padding-top:.4rem; border-top:1px solid var(--line); }
+h3 { font-size:1.1rem; margin:1.6rem 0 .4rem; }
+h1 code, h2 code, h3 code { background:none; padding:0; }
+code { background:var(--code); padding:.1em .3em; border-radius:3px; font:.9em/1.4 ui-monospace,Menlo,Consolas,monospace; overflow-wrap:anywhere; }
+pre { background:var(--scr); color:var(--scrfg); padding:.9rem 1.1rem; border-radius:6px; overflow-x:auto; }
+pre code { background:none; padding:0; color:inherit; overflow-wrap:normal; }
+.table { overflow-x:auto; margin:1rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.95rem; }
+th, td { text-align:left; vertical-align:top; padding:.45rem .7rem; border-bottom:1px solid var(--line); }
+th { color:var(--mut); font-weight:600; }
+td code { overflow-wrap:break-word; }
+details.impl { margin-top:2.5rem; border:1px solid var(--line); border-radius:6px; padding:0 1.1rem; }
+details.impl > summary { cursor:pointer; padding:.8rem 0; font-weight:600; }
+details.impl h2:first-of-type { display:none; }
+details.impl { font-size:.94rem; }
+footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--mut); font-size:.88rem; }
+.menu { display:none; }
+@media (max-width:52rem) {
+  body { display:block; }
+  .menu { display:block; border-bottom:1px solid var(--line); background:var(--side); }
+  .menu > summary { padding:.8rem 1rem; font-weight:700; cursor:pointer; }
+  .menu nav.side { position:static; height:auto; border:0; padding-top:0; }
+  .menu nav.side .brand { display:none; }
+  body > nav.side { display:none; }
+  main { padding-top:1.25rem; }
+}
+@media print { nav.side, .menu { display:none; } body { display:block; } }

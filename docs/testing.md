@@ -14,13 +14,14 @@ output and the disk must come out the same. Each of our system files was also te
 ## MSX-DOS 1
 
 - **Four machines:** a National CF-3300 and a Philips VG-8020 with the HBD-F1 drive (MSX1), a Philips NMS 8250 and NMS 8255 (MSX2).
-- **C-BIOS** 0.35 with zerobas's disk ROM: ours agrees with Microsoft's files in all 28 test sessions, and CI replays them on every push
-  ([cb035_ours_20261220.out](../evidence/cb035_ours_20261220.out)). C-BIOS 0.34 carried an older zerobas disk ROM on which 8 of them differed (Retry after a
+- **C-BIOS** 0.35 with zerobas's disk ROM: ours agrees with Microsoft's files in all 29 test sessions, and CI replays them on every push
+  ([cb035_ours_20261220.out](../evidence/cb035_ours_20261220.out), [cmd_docs_20261228.out](../evidence/cmd_docs_20261228.out)). C-BIOS 0.34 carried an older zerobas disk ROM on which 8 of them differed (Retry after a
   disk error, a write-protected disk: [D-M3CBIOS](../todo/done/D-M3CBIOS.md)).
 - **32 more machines** with a disk drive: only timing and the machines' own ways differed ([machines.md](machines.md)).
 - **Programs:** every distinct .COM program of a 137-disk corpus was run under Microsoft's DOS and ours. Where they differ, the program depends on something
   MSX-DOS does not promise: memory it never loaded, COMMAND.COM's own code, or registers the published interface leaves open. These are documented as
   not supported ([D-P0CORPUS](../todo/done/D-P0CORPUS.md)).
+- **One difference known:** in an `AUTOEXEC.BAT`, `%0` is empty under Microsoft's files and `AUTOEXEC` under ours ([D-AUTOEXEC0](../todo/open/D-AUTOEXEC0.md)).
 - **The release disks** boot on the four machines and C-BIOS ([release_boot11_20261227.out](../evidence/release_boot11_20261227.out)).
 
 ## MSX-DOS 2

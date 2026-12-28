@@ -125,12 +125,12 @@ The rest of this page is for people who write or test a DOS. The marks are expla
 
 | about | recorded sessions |
 | --- | --- |
-| batch files | `[M [batch](../../tests/recorded2/d2_batch.json), [odd5](../../tests/recorded2/d2_odd5.json), [odd6](../../tests/recorded2/d2_odd6.json), [ctrlc](../../tests/recorded2/d2_ctrlc.json), [docs](../../tests/recorded2/d2_docs.json)]` |
-| AUTOEXEC.BAT, REBOOT.BAT | `[M [autoexec](../../tests/recorded2/d2_autoexec.json)]` |
-| ECHO, PAUSE, REM | `[M [batch](../../tests/recorded2/d2_batch.json), [env](../../tests/recorded2/d2_env.json)]` |
-| redirection and pipes | `[M [redir](../../tests/recorded2/d2_redir.json), [odd3](../../tests/recorded2/d2_odd3.json), [odd4](../../tests/recorded2/d2_odd4.json), [odd5](../../tests/recorded2/d2_odd5.json), [odd6](../../tests/recorded2/d2_odd6.json)]` |
-| COMMAND2, EXIT | `[M [shell](../../tests/recorded2/d2_shell.json)]` |
-| BASIC | `[M [basic](../../tests/recorded2/d2_basic.json), [autoexec](../../tests/recorded2/d2_autoexec.json)]` |
+| batch files | [M [batch](../../tests/recorded2/d2_batch.json), [odd5](../../tests/recorded2/d2_odd5.json), [odd6](../../tests/recorded2/d2_odd6.json), [ctrlc](../../tests/recorded2/d2_ctrlc.json), [docs](../../tests/recorded2/d2_docs.json)] |
+| AUTOEXEC.BAT, REBOOT.BAT | [M [autoexec](../../tests/recorded2/d2_autoexec.json)] |
+| ECHO, PAUSE, REM | [M [batch](../../tests/recorded2/d2_batch.json), [env](../../tests/recorded2/d2_env.json)] |
+| redirection and pipes | [M [redir](../../tests/recorded2/d2_redir.json), [odd3](../../tests/recorded2/d2_odd3.json), [odd4](../../tests/recorded2/d2_odd4.json), [odd5](../../tests/recorded2/d2_odd5.json), [odd6](../../tests/recorded2/d2_odd6.json)] |
+| COMMAND2, EXIT | [M [shell](../../tests/recorded2/d2_shell.json)] |
+| BASIC | [M [basic](../../tests/recorded2/d2_basic.json), [autoexec](../../tests/recorded2/d2_autoexec.json)] |
 
 ### Batch files
 
@@ -149,7 +149,7 @@ The rest of this page is for people who write or test a DOS. The marks are expla
 
 - PAUSE prints `Press any key to continue `; its text is shown above that, without the blanks in front.
 - **Keys typed before the question do not answer it**; that holds for every question of COMMAND2.COM and of the tools, except CHKDSK's `(Y/N)?`
-  `[M [wkpause](../../tests/recorded2/d2_wkpause.json), [wkhelp](../../tests/recorded2/d2_wkhelp.json), [wktype](../../tests/recorded2/d2_wktype.json), [wkdel](../../tests/recorded2/d2_wkdel.json), [wkform](../../tests/recorded2/d2_wkform.json), [wkchk](../../tests/recorded2/d2_wkchk.json)]`.
+  [M [wkpause](../../tests/recorded2/d2_wkpause.json), [wkhelp](../../tests/recorded2/d2_wkhelp.json), [wktype](../../tests/recorded2/d2_wktype.json), [wkdel](../../tests/recorded2/d2_wkdel.json), [wkform](../../tests/recorded2/d2_wkform.json), [wkchk](../../tests/recorded2/d2_wkchk.json)].
 - ECHO prints the rest of the line behind **one** separator (`ECHO,,a` gives `,a`).
 
 ### Redirection and pipes

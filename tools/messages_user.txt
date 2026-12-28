@@ -1,0 +1,54 @@
+<!--
+Copyright (c) 2026 Joost Yervante Damad
+SPDX-License-Identifier: BSD-2-Clause
+
+The user's part of docs/command/messages.md: tools/message_catalogue.py --page puts it above the generated table.
+Links are written as from docs/command/.
+-->
+
+# Messages
+
+What the messages of MSX-DOS 1 mean, and what you can do.
+
+## A command did not work
+
+| message | meaning |
+| --- | --- |
+| `Bad command or file name` | it is not a command, and there is no such program or batch file on the disk. Type a program's name without `.COM` |
+| `File not found` | no file has that name. [DIR](DIR.md) shows what is on the disk; hidden files are not found |
+| `Rename error` | [REN](REN.md): there is no such file, or the new name is already used |
+| `File cannot be copied onto itself` | [COPY](COPY.md): give the copy another name or another drive |
+| `Invalid drive specification` | the machine has no such drive |
+| `Invalid parameter` | [MODE](MODE.md): a width the machine cannot show. [VERIFY](VERIFY.md): only `ON` or `OFF` |
+| `Invalid date`, `Invalid time` | [DATE](DATE.md) and [TIME](TIME.md): type it in the order the machine shows it |
+| `Bad parameter` | [FORMAT](FORMAT.md): the choice is not in the list |
+
+## A question
+
+| message | keys |
+| --- | --- |
+| `Are you sure (Y/N)?` | `DEL *.*`: `Y` deletes all files, `N` keeps them |
+| `Terminate batch file (Y/N)?` | you pressed Ctrl-C: `Y` stops the [batch file](batch.md), `N` goes on with its next line |
+| `Strike a key when ready` | any key goes on |
+| `Insert diskette for drive B:` | a machine with one drive wants the other disk: put it in and press a key |
+| `Insert DOS disk in default drive` | MSX-DOS needs COMMAND.COM again: put a disk with it in and press a key |
+
+## A disk error
+
+```
+Write protect error writing drive A
+Abort, Retry, Ignore?
+```
+
+| key | what it does |
+| --- | --- |
+| `A` | stops the command or program |
+| `R` | tries again, for example after you put the disk in |
+| `I` | goes on as if nothing happened; what could not be read or written is missing |
+
+| message | meaning |
+| --- | --- |
+| `Not ready error` | there is no disk in the drive |
+| `Write protect error` | the disk is write-protected |
+| `Disk error` | the disk cannot be read: it is damaged, or not formatted |
+| `Unsupported media type error` | the disk is not formatted, or in a way this machine does not know |

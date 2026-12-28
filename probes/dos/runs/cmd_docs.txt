@@ -1,0 +1,49 @@
+# The examples of the user parts of docs/command/*.md that no other session types (2026-12-28, docs pass): lower case,
+# a batch file run by itself, DATE with the year left out, 24-hour and p times, a wildcard typed at DIR before DEL,
+# PAUSE with a text, VERIFY OFF. Predictions: lower case works as capitals; TIME 13:30 and 1:30p set the same time;
+# DATE 2-3 keeps the year where the year comes last and is refused where it comes first (CF-3300).
+F:T1.TXT="HELLO\r\nWORLD\r\n\x1a"
+F:T2.TXT="SECOND\r\n\x1a"
+F:P2.BAT="TYPE %1\r\nREM %2 is %2\r\n"
+F:C1.TXT="ONE\r\n\x1a"
+F:C2.TXT="TWO\r\n\x1a"
+T:dir t1.txt
+T:type t1.txt
+T:copy t1.txt low.txt
+T:verify on
+T:VERIFY ON
+T:VERIFY OFF
+K:P2 T2.TXT P1\r
+E:
+K:p2 t2.txt p1\r
+E:
+T:DIR C?.TXT
+T:DEL C?.TXT
+T:DIR C?.TXT
+Q:PAUSE look here
+K:x
+P:
+T:REM anything at all
+T:TIME 13:30
+Q:TIME
+K:\r
+P:
+T:TIME 1:30p
+Q:TIME
+K:\r
+P:
+Q:DATE 2-3
+S:
+K:\r
+P:
+Q:DATE
+K:\r
+P:
+T:MODE 40
+T:DIR T1.TXT
+Q:MODE 80
+S:
+T:DIR T1.TXT
+T:MODE 40
+T:b:
+T:a:

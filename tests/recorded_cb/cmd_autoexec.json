@@ -1,0 +1,326 @@
+{
+ "format": 1,
+ "machines": {
+  "CB": {
+   "calls": [
+    [
+     "09",
+     "0F",
+     "0E:FF",
+     "02*2",
+     "06*3",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*3",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27*3",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "27",
+     "02",
+     "1A",
+     "0F",
+     "27",
+     "02*16",
+     "19",
+     "02*2",
+     "0F",
+     "1A",
+     "27",
+     "02",
+     "27",
+     "02",
+     "19",
+     "02*2",
+     "0A",
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "1A",
+     "11",
+     "02*30",
+     "09",
+     "02",
+     "1B",
+     "02*8",
+     "09",
+     "02*2",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [
+     "02",
+     "09",
+     "2A",
+     "02*14",
+     "09",
+     "0A"
+    ],
+    [
+     "02",
+     "19",
+     "02*2",
+     "0A"
+    ],
+    [],
+    []
+   ],
+   "disk": [
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "MSXDOS.SYS",
+     "sha256": "f65e3ac22f0c8eb842e1863fa885aeb8cef4e0ace02efff92e2bb311db2de469",
+     "size": 2432,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "COMMAND.COM",
+     "sha256": "7600d3ccfdac18a11b59b8d91b43120d8b1d36b4354e503cdb9a3f9fd88e6293",
+     "size": 6656,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "T1.TXT",
+     "sha256": "12af4050415a45cfbe9222b33ecf3820bae138866d68e7a8293ad89583d18d67",
+     "size": 15,
+     "time": 0
+    },
+    {
+     "attr": 32,
+     "date": 0,
+     "name": "AUTOEXEC.BAT",
+     "sha256": "e696bd9b3237f1406f3fd7a0a7b8cb4ab44eccf66942860f860a44d51b547bab",
+     "size": 33,
+     "time": 0
+    }
+   ],
+   "disk0": [
+    {
+     "name": "MSXDOS.SYS",
+     "size": 2432
+    },
+    {
+     "name": "COMMAND.COM",
+     "size": 6656
+    },
+    {
+     "name": "T1.TXT",
+     "size": 15
+    },
+    {
+     "name": "AUTOEXEC.BAT",
+     "size": 33
+    }
+   ],
+   "machine": "CBDOS_v0_35",
+   "steps": [
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  A>REM auto [] []",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>",
+      "  A>."
+     ],
+     "step": "E:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  A>REM auto [] []",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT      15",
+      "         1 file   717824 bytes free",
+      "  A>."
+     ],
+     "step": "T:DIR T1.TXT",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  A>REM auto [] []",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT      15",
+      "         1 file   717824 bytes free",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date: ."
+     ],
+     "step": "Q:DATE",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  A>REM auto [] []",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT      15",
+      "         1 file   717824 bytes free",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>."
+     ],
+     "step": "K:\\r",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  A>REM auto [] []",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT      15",
+      "         1 file   717824 bytes free",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    },
+    {
+     "screen": [
+      "  MSX-DOS version 1.03",
+      "  Copyright 1984 by Microsoft",
+      "  COMMAND version 1.11",
+      "  A>REM auto [] []",
+      "  A>TYPE T1.TXT",
+      "  HELLO",
+      "  WORLD",
+      "  A>",
+      "  A>",
+      "  A>DIR T1.TXT",
+      "  T1       TXT      15",
+      "         1 file   717824 bytes free",
+      "  A>DATE",
+      "  Current date is Sun 1984-01-01",
+      "  Enter new date:",
+      "  A>."
+     ],
+     "step": "P:",
+     "timeout": false
+    }
+   ],
+   "stream": [
+    "{0D}{0A}MSX-DOS version 1.03{0D}{0A}Copyright 1984 by Microsoft{0D}{0A}{0D}{0A}COMMAND version 1.11{0D}{0A}{0D}{0A}{1B}x5A>REM auto [] []{0D}{0A}A>TYPE T1.TXT{0D}{0A}HELLO{0D}{0A}WORLD{0D}{0A}{0D}{0A}A>{0D}{0A}A>{BUFIN}{0D}{0A}A>{BUFIN}",
+    "DIR T1.TXT{0D}{0A}T1       TXT      15{0D}{0A}       1 file   717824 bytes free{0D}{0A}A>{BUFIN}",
+    "DATE{0D}{0A}Current date is Sun 1984-01-01{0D}{0A}Enter new date: {BUFIN}",
+    "{0D}{0A}A>{BUFIN}",
+    "",
+    ""
+   ]
+  }
+ },
+ "script": [
+  "F:T1.TXT=\"HELLO\\r\\nWORLD\\r\\n\\x1a\"",
+  "F:AUTOEXEC.BAT=\"REM auto [%0] [%1]\\r\\nTYPE T1.TXT\\r\\n\"",
+  "E:",
+  "T:DIR T1.TXT",
+  "Q:DATE",
+  "K:\\r",
+  "P:"
+ ]
+}

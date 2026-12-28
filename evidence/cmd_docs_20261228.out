@@ -1,0 +1,14 @@
+Result: the examples of the MSX-DOS 1 command pages (cmd_docs) repeat on Microsoft's files, and ours agree, on the CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255 and C-BIOS 0.35.
+Command: bash probes/dos/runs/recorded.sh verify cmd_docs; bash probes/dos/runs/recorded_cb.sh verify cmd_docs; SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" bash probes/dos/runs/subject.sh cmd_docs; SUBJECT_CB=1 bash probes/dos/runs/subject.sh cmd_docs
+
+== Microsoft's files, run again
+cmd_docs: verify CF: AGREE;verify HB: AGREE;verify M2: AGREE;verify M5: AGREE;
+cmd_docs: verify CB: AGREE;
+== ours
+######## cmd_docs
+CF: AGREE; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 4 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_docs
+CB: AGREE; accepted 4 x free bytes: the files under test; accepted 1 x own wording

@@ -34,7 +34,7 @@ An error of a command is shown as an empty line and `*** ` with the text; an err
 
 ## What differs between the kernels
 
-The three kernels gave the same answers in every session but for `[M [system](../../tests/recorded2/d2_system.json), [datetime](../../tests/recorded2/d2_datetime.json), [format](../../tests/recorded2/d2_format.json), [shell](../../tests/recorded2/d2_shell.json)]`:
+The three kernels gave the same answers in every session but for [M [system](../../tests/recorded2/d2_system.json), [datetime](../../tests/recorded2/d2_datetime.json), [format](../../tests/recorded2/d2_format.json), [shell](../../tests/recorded2/d2_shell.json)]:
 
 | | 2.20 (NMS 8250) | 2.30, 2.31 (turbo R) |
 | --- | --- | --- |

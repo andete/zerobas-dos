@@ -106,11 +106,11 @@ what REDIR does to `<` and the pipe, APPEND, and that a RAM disk makes things fa
 
 | about | recorded sessions |
 | --- | --- |
-| SET | `[M [env](../../tests/recorded2/d2_env.json), [odd2](../../tests/recorded2/d2_odd2.json)]` |
-| the items at the start | `[M [env](../../tests/recorded2/d2_env.json), [autoexec](../../tests/recorded2/d2_autoexec.json), [autoshell](../../tests/recorded2/d2_autoshell.json), [odd4](../../tests/recorded2/d2_odd4.json)]` |
-| PATH | `[M [env](../../tests/recorded2/d2_env.json), [odd2](../../tests/recorded2/d2_odd2.json), [docs](../../tests/recorded2/d2_docs.json)]` |
-| SHELL | `[M [shell](../../tests/recorded2/d2_shell.json), [insert](../../tests/recorded2/d2_insert.json), [docs](../../tests/recorded2/d2_docs.json)]` |
-| the order of the list | `[M [envorder](../../tests/recorded2/d2_envorder.json)]` |
+| SET | [M [env](../../tests/recorded2/d2_env.json), [odd2](../../tests/recorded2/d2_odd2.json)] |
+| the items at the start | [M [env](../../tests/recorded2/d2_env.json), [autoexec](../../tests/recorded2/d2_autoexec.json), [autoshell](../../tests/recorded2/d2_autoshell.json), [odd4](../../tests/recorded2/d2_odd4.json)] |
+| PATH | [M [env](../../tests/recorded2/d2_env.json), [odd2](../../tests/recorded2/d2_odd2.json), [docs](../../tests/recorded2/d2_docs.json)] |
+| SHELL | [M [shell](../../tests/recorded2/d2_shell.json), [insert](../../tests/recorded2/d2_insert.json), [docs](../../tests/recorded2/d2_docs.json)] |
+| the order of the list | [M [envorder](../../tests/recorded2/d2_envorder.json)] |
 
 ### SET
 

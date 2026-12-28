@@ -228,12 +228,12 @@ printed and done is measured:
 
 | command | recorded sessions |
 | --- | --- |
-| file specs | `[M [dir](../../tests/recorded2/d2_dir.json), [type](../../tests/recorded2/d2_type.json), [files](../../tests/recorded2/d2_files.json), [dirs](../../tests/recorded2/d2_dirs.json)]` |
-| COPY | `[M [copy](../../tests/recorded2/d2_copy.json), [odd3](../../tests/recorded2/d2_odd3.json)]` |
-| CONCAT | `[M [concat](../../tests/recorded2/d2_concat.json)]` |
-| TYPE | `[M [type](../../tests/recorded2/d2_type.json), [dirp](../../tests/recorded2/d2_dirp.json)]` |
-| DEL, REN, ATTRIB | `[M [files](../../tests/recorded2/d2_files.json), [odd3](../../tests/recorded2/d2_odd3.json), [odd6](../../tests/recorded2/d2_odd6.json), [docs](../../tests/recorded2/d2_docs.json)]` |
-| MOVE | `[M [files](../../tests/recorded2/d2_files.json), [ramdisk](../../tests/recorded2/d2_ramdisk.json)]` |
+| file specs | [M [dir](../../tests/recorded2/d2_dir.json), [type](../../tests/recorded2/d2_type.json), [files](../../tests/recorded2/d2_files.json), [dirs](../../tests/recorded2/d2_dirs.json)] |
+| COPY | [M [copy](../../tests/recorded2/d2_copy.json), [odd3](../../tests/recorded2/d2_odd3.json)] |
+| CONCAT | [M [concat](../../tests/recorded2/d2_concat.json)] |
+| TYPE | [M [type](../../tests/recorded2/d2_type.json), [dirp](../../tests/recorded2/d2_dirp.json)] |
+| DEL, REN, ATTRIB | [M [files](../../tests/recorded2/d2_files.json), [odd3](../../tests/recorded2/d2_odd3.json), [odd6](../../tests/recorded2/d2_odd6.json), [docs](../../tests/recorded2/d2_docs.json)] |
+| MOVE | [M [files](../../tests/recorded2/d2_files.json), [ramdisk](../../tests/recorded2/d2_ramdisk.json)] |
 
 ### File specs
 

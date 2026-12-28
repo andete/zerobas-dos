@@ -56,7 +56,7 @@ driver A comes back unchanged.
 `/S` keeps the disk's parameters and the volume id in the boot sector and puts 205 bytes of ours behind them. The kernel calls them at the start, in Disk
 BASIC's surroundings (System Specification 2.00, 2.2). They offer the statement `CALL KANJI0` to `KANJI3` to each cartridge, as BASIC does (MSX2 Technical
 Handbook, chapter 5). On the FS-A1ST and FS-A1GT that call does not come back; BASIC's hook `H.NEWS` is reached instead, so ours takes control back there
-`[M [kmodeboot_marks](../evidence/kmodeboot_marks_20261227.out)]`. How the original does it is not known.
+[M [kmodeboot_marks](../evidence/kmodeboot_marks_20261227.out)]. How the original does it is not known.
 
 [kmodeboot_probe.py](../probes/dos/kmodeboot_probe.py) starts the machine from the disk that KMODE left. In 27 of 30 cases on the three kernels ours and the original
 give the same mode, the same free memory and the same screens; the other three are the disk without a volume id, from which the original COMMAND2.COM starts no program
@@ -77,11 +77,11 @@ byte; after `/F` no chain has an invalid cell, sizes fit, nothing is lost, and n
 that is back under its name holds what it held. It found two things the scripts had missed: CHKDSK's line about disks without a volume id, and how
 UNDEL cuts a chain.
 
-The differences we know of are on the command page, under **Ours**.
+The differences we know of are on [the command page](command2/utilities.md#differences-from-the-originals).
 
 ## Open
 
 - Real hardware. Hard disks: only in the emulator, and only with the Nextor 2.1.4 kernel: on partitions of 4 and 15 MB CHKDSK, UNDEL, XCOPY and XDIR work; on 100 MB (FAT16)
-  XCOPY and XDIR do, and CHKDSK and UNDEL refuse the disk `[M [harddisk](../evidence/harddisk_20261227.out)]`. The originals do not work there either, with other messages:
-  CHKDSK asks Abort or Retry after "Not a DOS disk", UNDEL ends with "Not enough memory" `[M [harddisk_orig](../evidence/harddisk_orig_20261227.out)]`. DISKCOPY, FIXDISK and KMODE /S have not been tried there.
+  XCOPY and XDIR do, and CHKDSK and UNDEL refuse the disk [M [harddisk](../evidence/harddisk_20261227.out)]. The originals do not work there either, with other messages:
+  CHKDSK asks Abort or Retry after "Not a DOS disk", UNDEL ends with "Not enough memory" [M [harddisk_orig](../evidence/harddisk_orig_20261227.out)]. DISKCOPY, FIXDISK and KMODE /S have not been tried there.
 - A write error half-way: only a write-protected disk was tried.

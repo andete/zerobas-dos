@@ -33,7 +33,7 @@ image has the same volume id until FIXDISK `/S` or FORMAT gives another. Started
 
 ## Decisions
 
-- **Only the kernel's published entry**, `$F37D`. The original is described as calling the kernel directly, through
+- **Only the kernel's published entry**, `$F37D`, for function calls. Three measured addresses besides: `$F349`, `$F371` and `$F374`. The original is described as calling the kernel directly, through
   entries that are not published; we did not look for them and do not need them.
 - **A short way for most calls.** A table says for each function what it points at. Where that is nothing, the registers
   are saved, the kernel called and the registers put back. Otherwise a string, FCB, line buffer or file info block that
@@ -63,7 +63,7 @@ Repeat everything with [dos2sys.sh](../probes/dos/runs/dos2sys.sh); the original
 | memory taken by another program | the same addresses as the original in every case that starts, `($F349)` from `$E7B0` to `$CC20` ([dos2low](../evidence/dos2low_20261227.out)) |
 | LOAD_FLAG, `$F37D` called by a program | the same on the three kernels ([dos2flag](../evidence/dos2flag_20261227.out)) |
 | own error and abort routines, BIOS table | the same, 56 records ([dos2hand](../evidence/dos2hand_20261226.out)); only on the 2.20 kernel |
-| speed ([dos2time](../evidence/dos2time_20261226.out)) | from power-on to the prompt within 0.1 s, `CALL SYSTEM` within 0.2 s. A call costs 0.1 to 0.2 ms more: printing by function 02h takes a tenth longer on a 3.5 MHz machine and a third longer on a turbo R, though in time that is the smaller difference; printing by 09h and file work the same |
+| speed ([dos2time](../evidence/dos2time_20261226.out), the build of 26 December) | from power-on to the prompt within 0.1 s, `CALL SYSTEM` within 0.2 s. A call costs 0.1 to 0.2 ms more: printing by function 02h takes a tenth longer on a 3.5 MHz machine and a third longer on a turbo R, though in time that is the smaller difference; printing by 09h and file work the same |
 | our stacks | 30 of 128 and 148 of 288 bytes used ([dos2hand](../evidence/dos2hand_20261226.out)) |
 
 ## Open

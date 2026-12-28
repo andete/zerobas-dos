@@ -99,11 +99,11 @@ disk helps is `[A]`.
 
 | about | recorded sessions |
 | --- | --- |
-| commands and programs | `[M [system](../../tests/recorded2/d2_system.json), [env](../../tests/recorded2/d2_env.json), [odd1](../../tests/recorded2/d2_odd1.json)]` |
-| editing | `[M [edit](../../tests/recorded2/d2_edit.json)]` |
-| stopping | `[M [ctrlc](../../tests/recorded2/d2_ctrlc.json)]` |
-| disk errors | `[M [errors](../../tests/recorded2/d2_errors.json)]` |
-| one drive as two | `[M [system](../../tests/recorded2/d2_system.json)]` |
+| commands and programs | [M [system](../../tests/recorded2/d2_system.json), [env](../../tests/recorded2/d2_env.json), [odd1](../../tests/recorded2/d2_odd1.json)] |
+| editing | [M [edit](../../tests/recorded2/d2_edit.json)] |
+| stopping | [M [ctrlc](../../tests/recorded2/d2_ctrlc.json)] |
+| disk errors | [M [errors](../../tests/recorded2/d2_errors.json)] |
+| one drive as two | [M [system](../../tests/recorded2/d2_system.json)] |
 
 ### Commands and programs
 
