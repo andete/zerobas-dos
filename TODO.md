@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # zerobas-dos roadmap
 
-The plan is [docs/spec-plan.md](docs/spec-plan.md); how to work is [docs/dev-workflow.md](docs/dev-workflow.md). One
+The plan the project started from is [docs/spec-plan.md](docs/spec-plan.md); how to work is [docs/dev-workflow.md](docs/dev-workflow.md). One
 file per item under `todo/`; the stub lines below are generated (`python3 tools/todo_items.py --index`).
 
 ## Phase 0 — measure before any code

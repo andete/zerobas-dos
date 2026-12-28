@@ -5,7 +5,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 # Clean-room audit — two checks
 
-How to *prove*, after the fact, that our `MSXDOS.SYS` and `COMMAND.COM` are clean-room compliant — not just assert
+How to *prove*, after the fact, that our system files and tools, for MSX-DOS 1 and 2, are clean-room compliant — not just assert
 it. This is the audit companion to [`allowed-sources.md`](allowed-sources.md) (the *what is allowed* catalogue) and
 [`dev-workflow.md`](dev-workflow.md) (the *how to build it cleanly* procedure). The method was adapted from zerobas's
 `docs/clean-room-audit.md` (commit `3b64ff46f`, 2026-12-03); zerobas's own run log stays there.
@@ -14,7 +14,7 @@ It exists because, in zerobas, a sub-agent once derived assembly from a path the
 the probes pass" did **not** surface it. Two checks catch that class of failure deliberately. **What runs
 automatically, and what does not:** the mechanical floor, `make audit-citations`, is part of `make check`, so it runs
 before every commit and on every push in CI. The two checks themselves -- the paper trail and the full verify trail
--- are run by reviewers, on demand, scoped to one target (`msxdos` or `command`, below); the heavier one is gated to
+-- are run by reviewers, on demand, scoped to one target (below); the heavier one is gated to
 milestones.
 
 ## The chain every clean line stands on
@@ -27,14 +27,14 @@ asm line ──cites──> finding (a page's rule) ──cites──> probe (co
 
 A line is clean iff this chain **exists**, is **unbroken**, and **every hop is from an allowed source** —
 black-box oracle observation, a published document or standard, or our own design; never a disassembly, never a
-byte-copy of a reference ROM / `MSXDOS.SYS` / `COMMAND.COM`. (Some hops legitimately ground out in a document or
+byte-copy of a reference ROM or of Microsoft's or ASCII's files. (Some hops legitimately ground out in a document or
 standard rather than a probe — e.g. ECMA-107's FAT12 offsets, the MSX2 Technical Handbook's BDOS functions. Those
 terminate the chain just as validly; the audit confirms the cited document is itself `Clean`/`Scoped` per
 [`allowed-sources.md`](allowed-sources.md), not that a probe exists.)
 
 In this repository the hops are concrete:
 
-- **asm line** — the code of the two targets:
+- **asm line** — the code of the five targets:
   - **msxdos**: [`src/msxdos/`](../src/msxdos/) with `src/inc/msxdos.inc`, `src/inc/bdos.inc`, `src/inc/reloc.inc`
     and [`tools/reloc.py`](../tools/reloc.py);
   - **msxdos2**, **command2**, **tools2** (since 1.1): [`src/msxdos2/`](../src/msxdos2/), [`src/command2/`](../src/command2/),
@@ -42,11 +42,11 @@ In this repository the hops are concrete:
   - **command**: [`src/command/`](../src/command/) with `src/inc/command.inc` and
     [`src/wording.json`](../src/wording.json).
 - **finding** — a rule on a page: [`build-design.md`](build-design.md), [`interface/`](interface/README.md) (contracts
-  A to D), [`command/`](command/README.md) (the commands), each sentence with its evidence tag.
+  A to D, and MSX-DOS 2), [`command/`](command/README.md) and [`command2/`](command2/README.md) (the commands), and the MSX-DOS 2 build pages, each sentence with its evidence tag.
 - **probe** — a black-box program or session script in [`probes/dos/`](../probes/dos/) (the kept scripts in
   [`probes/dos/runs/`](../probes/dos/runs/)), its output in [`evidence/`](../evidence/) with a `Result:` line
-  first, or a recorded answer in [`tests/recorded/`](../tests/recorded/).
-- **oracle** — a reference machine with Microsoft's files under openMSX, observed only through its legal interface
+  first, or a recorded answer in [`tests/recorded/`](../tests/recorded/) or [`tests/recorded2/`](../tests/recorded2/).
+- **oracle** — a reference machine with Microsoft's or ASCII's files under openMSX, observed only through its legal interface
   (inputs in, outputs out), every memory read through the capture library ([`capture.tcl`](../probes/lib/capture.tcl)).
 
 ## The two checks — what each actually catches
@@ -124,12 +124,12 @@ So for each cited probe the auditor must make one judgement call — **"is this 
 
 ## Brief template — Paper trail (provenance audit)
 
-Copy into an Agent prompt. Scope to one `<target>` (`msxdos` or `command`, above) or one diff. Read-only; no
+Copy into an Agent prompt. Scope to one `<target>` (of the five above) or one diff. Read-only; no
 emulator.
 
 ```
 You are running a PAPER-TRAIL clean-room audit of zerobas-dos <target> (msxdos: src/msxdos/ and its includes;
-command: src/command/ and its includes). Read-only. Do NOT run openMSX or any probe. Goal: prove every asm region
+command: src/command/ and its includes; msxdos2, command2, tools2: the folder of that name and its includes). Read-only. Do NOT run openMSX or any probe. Goal: prove every asm region
 stands on an unbroken, allowed-source provenance chain — or list the breaks.
 
 Read first, in order:
@@ -137,6 +137,7 @@ Read first, in order:
   - docs/allowed-sources.md (the rated source catalogue + the ✗ list)
   - docs/clean-room-audit.md (this method; the chain model)
   - docs/build-design.md, docs/interface/*.md, docs/command/*.md (the findings)
+  - for MSX-DOS 2: docs/command2/*.md, docs/dos2-build.md, docs/command2-build.md, docs/tools2-build.md
 
 Then walk the target's .asm / .inc files region by region. For EACH region:
   1. Find its provenance citation (inline comment: page / rule / run file / document section). MISSING citation

@@ -31,12 +31,13 @@ It asks for the drive and the kind of disk. The choices come from the machine's 
 
 ```
 A>FORMAT
-
 Drive name? (A,B) A
 
 1 - 1 side, double track
 2 - 2 sides,double track
+
 ? 2
+
 All data on drive A: will be destroyed
 Press any key to continue
 ```
@@ -88,7 +89,6 @@ DATE [date]
 
 ```
 A>DATE
-
 Current date is Tue 2026-12-01
 Enter new date (yy-mm-dd):
 ```
@@ -110,7 +110,6 @@ TIME [time]
 
 ```
 A>TIME
-
 Current time is 10:03:15a
 Enter new time:
 ```
@@ -212,7 +211,7 @@ the commands are `[P]`, and so are the advice on buffers and verify, the range o
 - **VOL:** ` Volume in drive A: is MY DISK    ` has 11 characters, blanks included. The name is an entry with attribute 28h in the root.
 - **RAMDISK:** without one, `RAMDISK` says `*** RAM disk does not exist`. 32 KB has 29K free when empty. At the question one key is enough.
   `RAMDISK /D` alone removes it too.
-- **BUFFERS:** `BUFFERS=10` is the same as `BUFFERS 10`. 0 is taken without an error and shows 5 afterwards; 300 is `*** Invalid parameter`.
+- **BUFFERS:** `BUFFERS=10` is the same as `BUFFERS 10`. 0 and 1 are taken without an error and show 5 afterwards; 300 is `*** Invalid parameter`.
 - **ASSIGN:** a drive that is not there: `*** Invalid drive`.
 - **MODE:** 25, 32, 40 and 80 are measured. 0 and 81: `*** Invalid parameter`; no number: `*** Missing parameter`. CLS sends one 0Ch.
 - **VER** of the original, on a kernel 2.31. The second line is MSXDOS2.SYS's own text ([dos2.md](../interface/dos2.md)):
@@ -234,6 +233,8 @@ the commands are `[P]`, and so are the advice on buffers and verify, the range o
 - The numbers may be parted by `-` or `.`, whatever the item says; the manual has more `[P]`. Left out numbers keep their value: ` - -19` changes the
   day only.
 - A wrong date after the command also asks again, until it is answered. `DATE 85` is wrong with the order year-month-day.
+- After `DATE 81-3-4`, DATE shows `Sun 1981-01-04` on all three kernels; the same date in 1980 and 1982 comes out right
+  ([d2_gaps](../../tests/recorded2/d2_gaps.json)). The cause is not known.
 - `1:2:3:4` is taken as a time. A wrong one: `*** Invalid time`, and the question again.
 
 ### Open

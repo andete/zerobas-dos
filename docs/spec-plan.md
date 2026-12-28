@@ -215,7 +215,7 @@ the recorded answers ([build-design.md](build-design.md) section 5).
 The points this plan left open for Joost, and how each was settled:
 - contract B: decided 2026-12-03, on the de-facto entries (rulings above);
 - which kernel-peeking addresses to support: the criteria were ruled 2026-12-03; the jump table at `$D606` is kept,
-  `$D700`-`$D702` wait for the corpus test ([build-design.md](build-design.md) section 7a, D-P0CORPUS);
+  `$D700`-`$D702` have no fixed meaning: the corpus test found no program that needs one ([build-design.md](build-design.md) section 7a, D-P0CORPUS);
 - the NMS 1200 and MSX2 rows in the swap matrix: the MSX2 machines (NMS 8250, NMS 8255) are references from the
   start; the NMS 1200 was dropped for openMSX's extension bug, the VG-8020 + HBD-F1 taking its place;
 - the provenance check on zerobas's kernel ABI spec: not needed, as contract B does not rely on it (D-KABIPROV).

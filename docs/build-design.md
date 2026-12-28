@@ -313,7 +313,7 @@ first step (both ours) on the four references, before the C-BIOS recording. **Do
 ## 7. Decisions (Joost, 2026-12-14)
 
 a. **The corpus addresses:** a jump table of 3-byte entries at `$D606` (the BDOS entry first) -- kept, it costs
-   nothing; `$D700`-`$D702` get no fixed meaning now and are decided after the corpus test (M4). `$F347`-`$F348` are
+   nothing; `$D700`-`$D702` get no fixed meaning: the corpus test (M4) found no program that needs one ([D-P0CORPUS](../todo/done/D-P0CORPUS.md)). `$F347`-`$F348` are
    the disk ROM's cells: nothing for us.
 b. **The CP/M BIOS table:** none until a program needs it -- only the required `JP` at `$0000` to the warm boot.
 c. **Milestone order:** the kernel first, M1 (our MSXDOS.SYS with Microsoft's COMMAND.COM) before M2.

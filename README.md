@@ -61,7 +61,7 @@ The documentation is as much a part of this project as the files: it describes h
 | **programmers**: what a program can rely on | [the interfaces](docs/interface/README.md) | [the interface](docs/interface/dos2.md) |
 | **the curious**: how ours is built | [design](docs/build-design.md) | [MSXDOS2.SYS](docs/dos2-build.md), [COMMAND2.COM](docs/command2-build.md), [the tools](docs/tools2-build.md) |
 
-How the behaviour was measured is in [spec-method.md](docs/spec-method.md) and [spec-plan.md](docs/spec-plan.md). What is still to be done is in [TODO.md](TODO.md).
+How the behaviour was measured is in [spec-method.md](docs/spec-method.md) and [spec-plan.md](docs/spec-plan.md). Open work is in [TODO.md](TODO.md); what is not measured yet is under **Open** on each page.
 
 ## Known limits
 

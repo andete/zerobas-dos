@@ -40,13 +40,14 @@ here since: the reference machines, the recorded answers and the comparator are 
   `dos_capture.tcl_prelude(own=[...])`: `cap::read`, `cap::word`, `cap::byte`, `cap::screen`. Declare your
   program and buffers as `own`; everything else that is not a published data cell comes back masked. Disk images go
   through `dos_capture.disk_contents` / `image_diff`. `make capture-check` fails a raw read.
+- For MSX-DOS 2 the same rules hold for ASCII's files: `DOS2DISK`, `DOS2SYS` and `DOS2TOOLS` say where they are ([testing.md](testing.md#against-asciis-msx-dos-2)).
 
 ## Commits
 
 - Stage explicit paths only: `git add <paths>`, never `-A` or `-u`.
 - Write the message to a file and commit with `git commit -F <file>`.
 - Never commit red: `make check` passes first.
-- End the message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- End the message with the `Co-Authored-By:` line of the model that did the work.
 
 ## TODO items
 
@@ -94,10 +95,10 @@ have lasting value"):
   Microsoft against itself repeated exactly on all 23 scripts of 2026-12-15 and the four machines; every script
   recorded since is verified the same way when it is added (`recorded.sh verify`). `ZB_NOCALLS=1` turns both off.
 - **MSX-DOS 2 has a recorder of its own**, [session2_probe.py](../probes/dos/session2_probe.py): scripts `probes/dos/runs/d2_*.txt`,
-  answers `tests/recorded2/`, kernels 2.20, 2.30 and 2.31. `show`, `record` or `verify`, a script's name or `all` (88 runs in
-  about a minute, eight at a time). [dos2rec.sh](../probes/dos/runs/dos2rec.sh) verifies all and runs the control;
+  answers `tests/recorded2/`, kernels 2.20, 2.30 and 2.31. `show`, `record` or `verify`, a script's name or `all` (299 runs for 1.1,
+  eight at a time). [dos2rec.sh](../probes/dos/runs/dos2rec.sh) verifies all and runs the control;
   `make session2-test` checks its guard and the recordings without an emulator. `DOS2SUBJECT=build` with `verify` puts our
-  MSXDOS2.SYS (`make dos2`) in the original's place; [dos2sys.sh](../probes/dos/runs/dos2sys.sh) runs that and every other comparison of ours
+  files (`make dos2`: MSXDOS2.SYS, COMMAND2.COM, the tools) in the originals' place; [dos2sys.sh](../probes/dos/runs/dos2sys.sh) runs that and every other comparison of ours
   with the original.
 - **What earns a place.** A script tests behaviour that stays true -- a command's effect, the error class and the keys
   it takes, an edge case -- and waits on markers (`P:`, `U:`, `E:`), never on time. A batch file ends at `E:`, not
@@ -154,9 +155,9 @@ have lasting value"):
   `make check` and builds our files with Ubuntu's pasmo 0.5.3; then (as zerobas's CI: Ubuntu's openMSX, pasmo 0.5.5 built
   from its source) checks that 0.5.5 gives the same bytes -- an EQU on a label not yet seen came out 0 under 0.5.3
   ([m3_pasmo053_20261216.out](../evidence/m3_pasmo053_20261216.out)), so define a symbol after what it names -- builds C-BIOS 0.35's disk machine from its public repository and replays the C-BIOS answers in
-  [ci_scripts.txt](../tests/recorded_cb/ci_scripts.txt) against our two files (the others: D-M3CBIOS). By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
+  [ci_scripts.txt](../tests/recorded_cb/ci_scripts.txt) against our two files. By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
   recorded answer that no longer holds is found.
-  Off the gate, by hand: `make release` (the release zip, [make_release.py](../tools/make_release.py)), `make capture-live`
+  Off the gate, by hand: `make release` (the two release zips, [make_release.py](../tools/make_release.py)), `make capture-live`
   (the capture library inside a real openMSX on C-BIOS) and `make transplant-selftest` (the two-machine transplant
   method must find exactly the cell it planted); neither opens a Microsoft file.
 

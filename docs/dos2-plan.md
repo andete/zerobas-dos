@@ -6,7 +6,7 @@ SPDX-License-Identifier: BSD-2-Clause
 # MSX-DOS 2 — the plan of 2026-12-26, carried out
 
 All of it was done and released in 1.1 (2026-12-27): the two system files and the seven tools. The plan is kept as it was written. How things are
-now: [dos2-build.md](dos2-build.md), [command2-build.md](command2-build.md), [tools2-build.md](tools2-build.md) and [the interface](interface/dos2.md).
+now, sizes included: [dos2-build.md](dos2-build.md), [command2-build.md](command2-build.md), [tools2-build.md](tools2-build.md) and [the interface](interface/dos2.md).
 Points marked **ruled** are Joost's; the rest was proposed.
 
 ## Scope
@@ -82,7 +82,7 @@ The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
 5. **The separate tools:** XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK, UNDEL, each with its page and recorded answers.
    **Done 2026-12-26:** 500 to 3991 bytes each; 156 of 156 sessions agree, damaged disks included, and so do CHKDSK and UNDEL on
    disks made at random ([tools2-build.md](tools2-build.md)).
-6. **Programs, real hardware, release.** Under way since 2026-12-26. Programs in the emulator: done 2026-12-27, 234 of them, the
+6. **Programs, real hardware, release.** Released; real hardware is left. Programs in the emulator: done 2026-12-27, 234 of them, the
    original system files beside ours. Found and fixed: room for resident programs in high memory, LOAD_FLAG, SET's order after an
    inner shell, and keys typed before a question; three differences are not explained ([dos2-build.md](dos2-build.md)). Released in 1.1,
    before the test on real hardware (Joost, 2026-12-27: "1.1 is good, publish it now"). That test: spring 2027. Later: zerobas's kernel.
@@ -95,12 +95,12 @@ without them is not finished.
 
 - Going through `$F37D` costs 0.1 to 0.2 ms a call and no difference in behaviour was found ([dos2-build.md](dos2-build.md)). The
   unpublished direct way stays a fallback, and would need a ruling first.
-- CHKDSK, FIXDISK and UNDEL repair disks: a mistake there loses data. So they were tested on random damage too, and judged without the original ([tools2-build.md](tools2-build.md)). Hard disks and real ones are still untried.
-- COMMAND2.COM is about three times COMMAND.COM (15.5 KB against 5 KB); ours is 12.4 KB.
+- CHKDSK, FIXDISK and UNDEL repair disks: a mistake there loses data. So they were tested on random damage too, and judged without the original ([tools2-build.md](tools2-build.md)). A hard disk was tried in the emulator since ([testing.md](testing.md)); real hardware is still untried.
+- COMMAND2.COM is about three times COMMAND.COM (15.5 KB against 5 KB); ours is 11.9 KB in 1.1.
 - CI has no free DOS 2 kernel of ours to run on. Whether a Nextor ROM may be used there has to be checked against its
   licence.
 
-## To rule
+## To rule (both settled: one repository, and 1.1 came before the hardware test)
 
 1. The repository layout above.
 2. When: before or after the first real-hardware test of DOS 1 (2027-03-20 at the earliest).

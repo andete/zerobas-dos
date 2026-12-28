@@ -126,9 +126,10 @@ CTRL+STOP also works in PAUSE, DATE and `COPY CON`; the file is not made.
 
 ### Disk errors
 
-- **There is no Ignore in any of the cases measured:** no disk, a write-protected disk (`Write protected disk writing drive A:`), an unformatted one
-  (`Not a DOS disk reading drive A:`). The manual shows `Abort, Retry or Ignore (A/R/I)?`.
-- `I` is taken there all the same: the operation is tried again, and the question comes back. Another key (X) repeats only the question.
+- **The commands measured never offer Ignore:** no disk, a write-protected disk (`Write protected disk writing drive A:`), an unformatted one
+  (`Not a DOS disk reading drive A:`). CHKDSK `/F` on a write-protected disk does: `Abort, Retry or Ignore (A/R/I)?`
+  ([dos2tools_prot](../../evidence/dos2tools_prot_20261226.out)).
+- At `Abort or Retry (A/R)?` `I` is taken all the same: the operation is tried again, and the question comes back. Another key (X) repeats only the question.
 - A program that cannot be loaded gives the same question.
 
 ### One drive as two
@@ -137,4 +138,4 @@ The text is the disk ROM's.
 
 ### Open
 
-The Ignore question, and which errors give it; a disk changed in the middle of a command; Ctrl-C at the A/R question; errors in a batch file.
+Which other errors offer Ignore; a disk changed in the middle of a command; Ctrl-C at the A/R question; errors in a batch file.

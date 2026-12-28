@@ -136,7 +136,7 @@ def page():
          "360 KB disk of the release. Scripts: " + ", ".join(f"`{s}`" for s in scripts) + ".", "",
          "Kinds of difference: **ours** -- our files behave differently (none found); **timing** -- the same behaviour,",
          "reached sooner or later; **harness** -- the test's own keys landing differently; **machine** -- the machine's",
-         "own behaviour, the same under both pairs, keeps a script from running to its end; **not run** -- the script",
+         "own behaviour, the same under both pairs, keeps a script from running to its end; **not judged** -- the script",
          "does not fit the machine, nothing judged.", "",
          "The four reference machines (National CF-3300, Philips VG-8020 + HBD-F1, NMS 8250, NMS 8255) and C-BIOS are",
          "judged by every recorded script instead ([build-design.md](build-design.md)).", "",
@@ -155,7 +155,7 @@ def page():
         elif "unsorted" in kinds:
             res = "**unsorted difference**"
         elif "not-run" in kinds:
-            res = "not run: " + ", ".join(sorted({s for s, _ in kinds["not-run"]}))
+            res = "agrees; not judged, the script does not fit the machine: " + ", ".join(sorted({s for s, _ in kinds["not-run"]}))
         else:
             extra = [k for k in ("timing", "harness", "machine") if k in kinds]
             extra = ["machine's own" if k == "machine" else k for k in extra]

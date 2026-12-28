@@ -9,11 +9,11 @@ Adapted from zerobas's `docs/allowed-sources.md` (commit `3b64ff46f`, 2026-12-03
 the scope and the file names are this repository's.
 
 This is the **detailed, per-document** companion to the clean-room rule in
-[`../README.md`](../README.md) ("The clean-room rule": the firewall and the category list). The README states the
+[`../README.md`](../README.md) ("Clean room": the firewall and the category list). The README states the
 rules; this file rates the concrete documents and maps each to the **MSX generation(s)** it serves. Where each line
 of our code got its facts is written in the code's comments, which cite the pages in
-[`command/`](command/README.md), [`interface/`](interface/README.md) and [`build-design.md`](build-design.md), and
-they cite their evidence; [`clean-room-audit.md`](clean-room-audit.md) is how that chain is checked.
+[`command/`](command/README.md), [`command2/`](command2/README.md), [`interface/`](interface/README.md), [`build-design.md`](build-design.md) and the
+MSX-DOS 2 build pages, and they cite their evidence; [`clean-room-audit.md`](clean-room-audit.md) is how that chain is checked.
 
 ## The one governing test
 
@@ -64,10 +64,9 @@ that keeps it clean:
 
 `1` MSX1 · `2` MSX2 · `2+` MSX2+ · `R` Turbo-R · `all` every gen · `disk`
 disk-equipped machines · `ext` extension-cartridge hardware (not a built-in part
-of any generation — present only when the cartridge is). zerobas-dos covers **MSX1
-and MSX2 running MSX-DOS 1**; the `2+`/`R`/`ext` rows are catalogued as zerobas rated
-them and are not in this project's scope. MSX-DOS 2's two system files are planned
-([`dos2-plan.md`](dos2-plan.md)); its rows below apply to that work.
+of any generation — present only when the cartridge is). zerobas-dos covers **MSX-DOS 1
+on every MSX with a disk drive, and MSX-DOS 2 on MSX2 and turbo R** (since 1.1). The `ext`
+rows are catalogued as zerobas rated them.
 
 ---
 
@@ -120,7 +119,7 @@ interface the original conforms to, never the protected implementation behind it
 
 | Source | Q | Adm | Gen | Scope / caveat |
 |--------|:-:|:---:|-----|----------------|
-| **This project's own black-box oracle** | A | **Clean *iff* black-box** | 1·2 (the reference machines: CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255) | observed input→output behaviour. Gold standard — *the discipline is the methodology*: inputs in, outputs out, never read/disassemble a reference ROM or proprietary binary (BIOS, BASIC ROM, disk-ROM, MSXDOS.SYS, COMMAND.COM). The instant you disassemble, it flips to ✗ |
+| **This project's own black-box oracle** | A | **Clean *iff* black-box** | 1·2·R (the reference machines: CF-3300, VG-8020 + HBD-F1, NMS 8250, NMS 8255; for MSX-DOS 2 the NMS 8250 with ASCII's cartridge, FS-A1ST, FS-A1GT) | observed input→output behaviour. Gold standard — *the discipline is the methodology*: inputs in, outputs out, never read/disassemble a reference ROM or proprietary binary (BIOS, BASIC ROM, disk-ROM, the MSX-DOS 2 kernel, MSXDOS.SYS, COMMAND.COM, MSXDOS2.SYS, COMMAND2.COM and its tools). The instant you disassemble, it flips to ✗ |
 | **National CF-3300 schematic** (open hardware) | B | Clean | 1 | FDC wiring / register-window facts — hardware = facts, not code; **still to pin** — lead: MSX service-manual repos (hansotten file-hunter "Manuals and Guides", elektrotanya). The FDC is the Fujitsu **MB8877A** |
 | **C-BIOS source** (BSD-2) | B | Conditional | 1·2 | a **peer clean-room reimplementation**, not an authority. Use for *facts* (published sysvar addresses / memory map) only. The binding condition is **clean-room independence** (we don't lift its code/expression even though BSD-2 would permit it, so our reimplementation stays our own), not the licence |
 | **openMSX source** (GPL) | C | Conditional | all | hardware *register / port facts* only. **GPL is the binding condition**: code/expression must never enter this BSD-2-Clause tree — only non-copyrightable facts, and even those are corroboration (openMSX's model is itself partly RE'd) cross-checked against the datasheet |
@@ -143,8 +142,11 @@ of rating quality and admissibility separately.
 
 - the **MSX Red Book** and any other BIOS/ROM **disassembly published as a book or doc**;
 - **any** reference BIOS / BASIC-ROM / disk-ROM disassembly;
-- the bytes of any proprietary system binary (reference ROM, MSXDOS.SYS, COMMAND.COM)
+- the bytes of any proprietary system binary (reference ROM, MSXDOS.SYS, COMMAND.COM,
+  MSXDOS2.SYS, COMMAND2.COM and its tools)
   read as anything other than an **oracle** (identical inputs in, observed outputs out);
+- **Nextor's source**, and any source of the MSX-DOS 2 kernel, COMMAND2.COM or the tools
+  (running Nextor as a machine is fine);
 - the **MSX Wiki, MSX Resource Center**, and other community reverse-engineering
   compilations — where they restate a published interface, cite that published source
   instead; where they reveal proprietary internals, they are out.

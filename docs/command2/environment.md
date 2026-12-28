@@ -66,11 +66,8 @@ PATH [+|-][directories]
 
 ```
 A>PATH \BIN
-
 A>PATH +A:\OTHER
-
 A>PATH
-
 ; \BIN; A:\OTHER
 ```
 

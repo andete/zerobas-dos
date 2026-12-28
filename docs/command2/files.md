@@ -54,7 +54,6 @@ COPY files [target] [options]
 
 ```
 A>COPY ONE.TXT + TWO.TXT SUB
-
 ONE.TXT
 TWO.TXT
       2 files copied
@@ -98,7 +97,6 @@ CONCAT files target [/B] [/V] [/H] [/P]
 
 ```
 A>CONCAT *.DOC ALL.TXT
-
 A1.DOC
 A2.DOC
 A3.DOC
@@ -121,7 +119,6 @@ TYPE files [/P] [/B] [/H]
 
 ```
 A>TYPE ONE.TXT + TWO.TXT
-
 ONE.TXT
 -------
 one

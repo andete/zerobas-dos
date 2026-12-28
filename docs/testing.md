@@ -6,7 +6,8 @@ SPDX-License-Identifier: BSD-2-Clause
 # How it is tested
 
 For everyone who wants to know what has been tried, and for developers who want to run the tests. All of it runs in the
-[openMSX](https://openmsx.org) emulator, without a window. The work list has what is not tested yet: [TODO.md](../TODO.md).
+[openMSX](https://openmsx.org) emulator, without a window. What is not tested yet is under **Open** on each page and in the
+[known limits](../README.md#known-limits).
 
 The method is the same for both versions: a session of typed commands is recorded with the original files, then replayed with ours, and the screen, the
 output and the disk must come out the same. Each of our system files was also tested alongside the original's other file.
@@ -17,7 +18,8 @@ output and the disk must come out the same. Each of our system files was also te
 - **C-BIOS** 0.35 with zerobas's disk ROM: ours agrees with Microsoft's files in all 29 test sessions, and CI replays them on every push
   ([cb035_ours_20261220.out](../evidence/cb035_ours_20261220.out), [cmd_docs_20261228.out](../evidence/cmd_docs_20261228.out)). C-BIOS 0.34 carried an older zerobas disk ROM on which 8 of them differed (Retry after a
   disk error, a write-protected disk: [D-M3CBIOS](../todo/done/D-M3CBIOS.md)).
-- **32 more machines** with a disk drive: only timing and the machines' own ways differed ([machines.md](machines.md)).
+- **32 more machines** with a disk drive, on 2026-12-19, still against COMMAND.COM 1.08: on 30 only timing and the machines' own ways differed. Two start
+  their built-in word processor and could not be judged ([machines.md](machines.md)).
 - **Programs:** every distinct .COM program of a 137-disk corpus was run under Microsoft's DOS and ours. Where they differ, the program depends on something
   MSX-DOS does not promise: memory it never loaded, COMMAND.COM's own code, or registers the published interface leaves open. These are documented as
   not supported ([D-P0CORPUS](../todo/done/D-P0CORPUS.md)).

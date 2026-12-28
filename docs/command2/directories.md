@@ -44,7 +44,6 @@ DIR [files] [/W] [/P] [/H]
 
 ```
 A>DIR NEW /H
-
  Volume in drive A: has no name
  Directory of A:\NEW
 

@@ -82,7 +82,6 @@ XDIR [files] [/H]
 
 ```
 A>XDIR *.TXT
-
 Volume in drive A: has no name
 X-Directory of A:\
 
@@ -180,7 +179,6 @@ Insert target disk in drive B:
 Press any key to continue...
 
 Diskcopy finished ok
-
 Copy more disks (Y/N)? N
 ```
 
@@ -203,7 +201,6 @@ FIXDISK [d:] [/S]
 
 ```
 A>FIXDISK /S
-
 Disk in drive A: will only be able to boot MSX-DOS
 Press any key to continue...
 ```
@@ -222,9 +219,7 @@ UNDEL [files]
 
 ```
 A>DEL *.TXT
-
 A>UNDEL
-
 ONE.TXT
 TWO.TXT
 ```
@@ -234,11 +229,9 @@ its files:
 
 ```
 A>UNDEL SUB
-
 SUB           (sub-directory)
 
 A>UNDEL SUB\*.*
-
 ONE.TXT
 ```
 
@@ -335,7 +328,7 @@ The forms of the commands and the meaning of the options are `[P]`. What the pro
 
 That FIXDISK `/S` stops a disk with a start-up program of its own from starting is `[P]`; for KMODE `/S` it is `[A]`, as it writes the same sector.
 
-The shell puts an empty line before and after each program.
+The shell puts an empty line after each program. One before it, as with XCOPY, CHKDSK and DISKCOPY, is the program's own.
 
 ### XCOPY and XDIR
 

@@ -34,7 +34,7 @@ An error of a command is shown as an empty line and `*** ` with the text; an err
 
 ## What differs between the kernels
 
-The three kernels gave the same answers in every session but for [M [system](../../tests/recorded2/d2_system.json), [datetime](../../tests/recorded2/d2_datetime.json), [format](../../tests/recorded2/d2_format.json), [shell](../../tests/recorded2/d2_shell.json)]:
+The answers of the three kernels differ only in what this table shows. The order of the date shows in every session that prints one; for the rest see [M [system](../../tests/recorded2/d2_system.json), [datetime](../../tests/recorded2/d2_datetime.json), [format](../../tests/recorded2/d2_format.json), [shell](../../tests/recorded2/d2_shell.json)]:
 
 | | 2.20 (NMS 8250) | 2.30, 2.31 (turbo R) |
 | --- | --- | --- |
@@ -60,5 +60,6 @@ away, on 2.20 and 2.30, not on one that MSX-DOS 1 really formatted
 byte of ASCII's files: names, sizes and hashes only.
 Which system calls the original makes for each command is in [dos2cmd_calls_20261226.out](../../evidence/dos2cmd_calls_20261226.out).
 
-`d2_odd1` to `d2_odd6` and `d2_nest` were added for our own COMMAND2.COM: odd forms the first sessions left open. All 109 runs
-agree with it: [command2-build.md](../command2-build.md). Another 50 were added for the separate programs, with damaged disks: [tools2-build.md](../tools2-build.md).
+`d2_odd1` to `d2_odd6` and `d2_nest` were added for our own COMMAND2.COM: odd forms the first sessions left open. That made
+109 runs ([command2-build.md](../command2-build.md)). 50 more scripts, 156 runs, are for the separate programs, damaged disks included
+([tools2-build.md](../tools2-build.md)). Our files agree in all 299 runs recorded for 1.1 ([dos2ses](../../evidence/dos2ses_20261227.out)).

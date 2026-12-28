@@ -10,7 +10,7 @@ files against Microsoft's, the corpus runs. A file is here because a doc, a TODO
 names it; `make evidence-check` ([check_evidence.py](../tools/check_evidence.py)) fails on one that nothing names.
 
 Each file is the output of a kept script under [probes/dos/runs/](../probes/dos/runs/) or a probe under
-[probes/](../probes/), and its name ends in the date it was run (`what_YYYYMMDD.out`). Newer files start with a
+[probes/](../probes/), and its name ends in the date it was run (`what_YYYYMMDD.out`), apart from some of the first, of 2026-12-03. Newer files start with a
 `Result:` line that says what the run found; the script that made a file names it in its header ("Output as
 committed: ...").
 
@@ -21,6 +21,6 @@ The files keep the exact bytes that were cited, so they are never edited afterwa
 was called `scratchpad/`, and paths inside the older files still use that name: read `scratchpad/X` as `evidence/X`.
 Commit messages before that date also use the old name.
 
-What is never here: a byte of Microsoft's MSXDOS.SYS or COMMAND.COM, a disk image, or anything that names a file of
+What is never here: a byte of Microsoft's MSXDOS.SYS or COMMAND.COM or of ASCII's MSXDOS2.SYS, COMMAND2.COM and tools, a disk image, or anything that names a file of
 the reference disk we did not write or of the corpus (program ids only). The runs record screens, addresses and
 outcomes.

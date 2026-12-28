@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Joost Yervante Damad
 # SPDX-License-Identifier: BSD-2-Clause
 #
-# The push gate (docs/dev-workflow.md, "Test strategy"): the static checks and the build of our two files (static),
+# The push gate (docs/dev-workflow.md, "Test strategy"): the static checks and the build of our system files, tools and website (static),
 # then M3's replay (replay): our MSXDOS.SYS and COMMAND.COM, no Microsoft file, on C-BIOS 0.35's disk machine (all open
 # source: C-BIOS from its public repository, zerobas's disk ROM inside it), booted from the blank disk zerobas's FORMAT
 # wrote (tests/base/), judged against Microsoft's answers recorded there locally (tests/recorded_cb/).

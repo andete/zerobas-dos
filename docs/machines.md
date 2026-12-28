@@ -12,7 +12,7 @@ files on the same disk. [compare_recorded.py](../tools/compare_recorded.py) judg
 
 Kinds of difference: **ours** -- our files behave differently (none found); **timing** -- the same behaviour,
 reached sooner or later; **harness** -- the test's own keys landing differently; **machine** -- the machine's
-own behaviour, the same under both pairs, keeps a script from running to its end; **not run** -- the script
+own behaviour, the same under both pairs, keeps a script from running to its end; **not judged** -- the script
 does not fit the machine, nothing judged.
 
 The four reference machines (National CF-3300, Philips VG-8020 + HBD-F1, NMS 8250, NMS 8255) and C-BIOS are
@@ -44,7 +44,7 @@ judged by every recorded script instead ([build-design.md](build-design.md)).
 | Philips VG 8235-20 | MSX2 | WD2793 | 1 | 1 | yes | yes | agrees (machine's own only) |
 | Sanyo MPC-25FD | MSX2 | WD2793 | 1 | 2 | yes | no | agrees (machine's own only) |
 | Sanyo MPC-25FS | MSX2 | WD2793 | 1 | 1 | yes | no | agrees (machine's own only) |
-| Sony HB-701FD | MSX | WD2793 | 1 | 1 | no | no | not run: cmd_open_wp, cmd_wpdel |
+| Sony HB-701FD | MSX | WD2793 | 1 | 1 | no | no | agrees; not judged, the script does not fit the machine: cmd_open_wp, cmd_wpdel |
 | Sony HB-F1XD | MSX2 | WD2793 | 1 | 2 | yes | no | agrees |
 | Sony HB-F1XDmk2 | MSX2 | WD2793 | 1 | 2 | yes | no | agrees |
 | Sony HB-F500 | MSX2 | WD2793 | 1 | 2 | yes | no | agrees (timing only) |

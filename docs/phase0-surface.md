@@ -7,7 +7,8 @@ SPDX-License-Identifier: BSD-2-Clause
 
 These are the phase-0 lab notes, kept as measured then (2026-12-03 and the days after); the current description of
 contracts A to D is the interface pages, [interface/](interface/README.md), built from these notes and measured
-further since. A later finding that overturns a conclusion here is noted where it stands.
+further since. A later finding that overturns a conclusion here is noted where it stands. They were
+measured with COMMAND.COM 1.08; 1.11 differs in its size and in HL at a program's entry (`$5800`).
 
 Published facts from the MSX2 Technical Handbook (ASCII 1987; the public English text
 by Nestor Soriano, 1997), chapter 3 "MSX-DOS", cited `[P §]`. Measured facts cite their run `[M file]`; open ones

@@ -10,7 +10,7 @@ COMMAND.COM do only what the spec pages say? Every observable behaviour or choic
 [src/msxdos/](../src/msxdos/) and [src/command/](../src/command/) was set beside the sentence that backs it and its tag
 (`[M]` measured, `[P]` published, `[A]` assumed; [spec-plan.md](spec-plan.md)). About 60 rows of MSXDOS.SYS and 85 of
 COMMAND.COM are backed by `[M]` or `[P]`. This page lists the rest -- the gaps -- by how each closes. A row that has
-been fixed stays, marked **Done** with its commit; the line links were checked against the tree of 2026-12-16
+been fixed stays, marked **Done** with its commit; the line numbers are those of 2026-12-16
 (the docs review, D-DOCREVIEW A17). The C list is as filed on 2026-12-15: some of its points have been measured
 since, in M2's slices; the command and interface pages' Open lists are the current account.
 
@@ -20,12 +20,12 @@ The rule from now on: a behaviour no page states is measured and written down be
 
 | # | code | ours | measured | |
 | --- | --- | --- | --- | --- |
-| A1 | [resident.asm:464](../src/msxdos/resident.asm:464) (`cslt`; the `di` after the call, :494) | CALSLT / CALLF return with interrupts off | CALSLT to the main ROM's CHSNS returns with them on | [program-environment.md:104](interface/program-environment.md:104) |
+| A1 | [resident.asm:464](../src/msxdos/resident.asm:464) (`cslt`; the `di` after the call, :494) | CALSLT / CALLF return with interrupts off | CALSLT to the main ROM's CHSNS returns with them on | [program-environment.md:104](interface/program-environment.md:104) | **Done 2026-12-19** (D-CALSLTEI) |
 | A2 | [resident.asm:28](../src/msxdos/resident.asm:28) (`d_none`) | function FFh (and anything from 31h): A = 0, HL = 0, no call | FFh calls `$F368`, `$50A9` (HL = `$D606`), `$F36B`; what the caller gets back `[A]` | [rom-surface.md:231](interface/rom-surface.md:231) | **Done 2026-12-16** (c91075a): measured under Microsoft's (A = B = 0, F = 44h, DE and HL kept: [program-environment.md:126](interface/program-environment.md:126)) and coded so |
 | A3 | [msxdos.asm:23-125](../src/msxdos/msxdos.asm:23), [resident.asm:250-283](../src/msxdos/resident.asm:250) | start: `$4030`, `$50A9`, the banner by STROUT, FOPEN / RDBLK through the dispatcher, SETDTA around RDBLK | `$4030`, the banner by DIRIO `$5454` one character a call, `$50A9`, FOPEN, RDBLK by plain CALL, no SETDTA | [rom-surface.md:275-291](interface/rom-surface.md:275) |
 | A4 | [resident.asm:601](../src/msxdos/resident.asm:601) (`intr`) | `$0038` straight to the BIOS; no hooks | page 0 calls the disk ROM's RAM code at `+$A0` every interrupt, `+$146` before inter-slot calls, `+$18D` on page-1 switches (only `$003B` / `$004B` ruled not owed) | [rom-surface.md:178](interface/rom-surface.md:178) |
 | A5 | [resident.asm:243](../src/msxdos/resident.asm:243) | COMMAND.COM re-entered with IY = `$DC5B` (our FCB copy, the reload's FCB) | IY = `$DA40` (Microsoft's FCB copy) | [shell.md:58](interface/shell.md:58) |
-| A6 | [shell.asm:236-242](../src/command/shell.asm:236) | a program gets HL = 0, DE = `$0080`, SP; AF, BC, IX, IY left over | AF `$0044`, BC `$581A`, IX = drive A's DPB, IY `$DA40` | [program-environment.md:51](interface/program-environment.md:51) |
+| A6 | [shell.asm:236-242](../src/command/shell.asm:236) | a program gets HL = 0, DE = `$0080`, SP; AF, BC, IX, IY left over | AF `$0044`, BC `$581A`, IX = drive A's DPB, IY `$DA40` | [program-environment.md:51](interface/program-environment.md:51) | **Done 2026-12-20** (D-BDOSREGS; HL as 1.11's, `$5800`) |
 | A7 | [shell.asm](../src/command/shell.asm) | `$F23B` never touched | read and written every command (what is written `[A]`) | [shell.md:82](interface/shell.md:82) |
 | A8 | [shell.asm:22-35](../src/command/shell.asm:22) | the prompt: CURDRV | SELDSK with E = FFh, then CURDRV (what it is for `[A]`) | [COPY.md:111](command/COPY.md:111) | **Done 2026-12-15** (cb04f16; and the count it answers checks a named drive: shell.md) |
 | A9 | [cmdcopy.asm:225-232](../src/command/cmdcopy.asm:225) | COPY searches with an FCB of its own | searches with `$005C`, parsed again for each `+` source (the DE differs only; no screen or disk difference) | [COPY.md:92-94](command/COPY.md:92) |
@@ -38,7 +38,7 @@ The rule from now on: a behaviour no page states is measured and written down be
 | B2 | [build-design.md:97](build-design.md:97), [rom-surface.md:410](interface/rom-surface.md:410) | 03h-05h, 07h, 08h through `$F37D` / not measured | their de-facto entries, measured ([rom-surface.md:224](interface/rom-surface.md:224)) | **Done 2026-12-16** (the docs review, D-DOCREVIEW A2 / A16) |
 | B3 | [build-design.md:52](build-design.md:52) | CODEEND `$DB28`, stack to `$DB44` | `$DB34`, stack measured to `$DB48` ([msxdos.inc:30](../src/inc/msxdos.inc:30)) | **Done 2026-12-16** (69c3045) |
 | B4 | [build-design.md](build-design.md) section 4 | COMMAND.COM's variables `$D380`-`$D5FF` | `$D300`-`$D5FF` | **Done**: section 4 now places the variables from CBASE (VARBASE), not at fixed addresses |
-| B5 | [resident.asm:141](../src/msxdos/resident.asm:141) (a comment) | SNEXT uses the copy SFIRST left | the caller's FCB is copied (the code's `FCB` flag on the same line, and [program-environment.md:121](interface/program-environment.md:121)) |
+| B5 | [resident.asm:141](../src/msxdos/resident.asm:141) (a comment) | SNEXT uses the copy SFIRST left | the caller's FCB is copied (the code's `FCB` flag on the same line, and [program-environment.md:121](interface/program-environment.md:121)) | **Done**: the comment is corrected |
 | B6 | [rom-surface.md:321](interface/rom-surface.md:321) / [build-design.md:163](build-design.md:163) | the warm boot's `$50A9` "directly" / "by the entry's RET" | one wording |
 | B7 | [COPY.md](command/COPY.md) | (nothing) | a one-to-one wildcard copy defaults to binary -- in the code header only |
 
