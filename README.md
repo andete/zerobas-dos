@@ -54,6 +54,7 @@ name of a program to start it. In MSX-DOS 2, `HELP` lists the commands.
 ## Documentation
 
 The documentation is as much a part of this project as the files: it describes how MSX-DOS 1 and 2 behave, measured on the original files.
+It can also be read as a website: [andete.github.io/zerobas-dos](https://andete.github.io/zerobas-dos/).
 
 | for | MSX-DOS 1 | MSX-DOS 2 |
 | --- | --- | --- |

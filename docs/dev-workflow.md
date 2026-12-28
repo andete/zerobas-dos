@@ -157,6 +157,8 @@ have lasting value"):
   ([m3_pasmo053_20261216.out](../evidence/m3_pasmo053_20261216.out)), so define a symbol after what it names -- builds C-BIOS 0.35's disk machine from its public repository and replays the C-BIOS answers in
   [ci_scripts.txt](../tests/recorded_cb/ci_scripts.txt) against our two files. By hand, on a work-day morning: `recorded.sh verify` against the real reference machines, so a
   recorded answer that no longer holds is found.
+  The website, <https://andete.github.io/zerobas-dos/>, is made from these pages by [make_site.py](../tools/make_site.py) (`make site`; a new page
+  goes in its `NAV`) and put online by [pages.yml](../.github/workflows/pages.yml) on every push to main.
   Off the gate, by hand: `make release` (the two release zips, [make_release.py](../tools/make_release.py)), `make capture-live`
   (the capture library inside a real openMSX on C-BIOS) and `make transplant-selftest` (the two-machine transplant
   method must find exactly the cell it planted); neither opens a Microsoft file.
