@@ -1,0 +1,127 @@
+Result: a hard disk on ASCII's own kernels 2.20, 2.30 and 2.31 (Sunrise IDE, its own BIOS 2.50, in openMSX): our files start from it, and all screens say the same as with the original files and tools: partitions of 4, 15 and 31 MB, and across two partitions and a floppy. 12 of 12 runs of 22 steps.
+Command: DOS2SUBJECT=build python3 -u probes/dos/harddisk_probe.py --compare --kernel C20|ST|GT --ext ide --format dos2 --size 4M|15M|31M; the same with --size 15M --drives [--show] (2026-12-28; ide250.dat sha1 93e41c7d47; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM d4206338). Not compared, as they must differ: the copyright lines, the sizes of our files and the totals in K that follow, times of day, the number in a pipe file's name.
+Drives there: A: and B: the two partitions, C: an empty unit of the interface ("Not ready"), D: the floppy, E: its second logical drive (--letters).
+
+--kernel C20 --ext ide --format dos2 --size 4M: 22 steps, the same
+--kernel ST --ext ide --format dos2 --size 4M: 22 steps, the same
+--kernel GT --ext ide --format dos2 --size 4M: 22 steps, the same
+--kernel C20 --ext ide --format dos2 --size 15M: 22 steps, the same
+--kernel ST --ext ide --format dos2 --size 15M: 22 steps, the same
+--kernel GT --ext ide --format dos2 --size 15M: 22 steps, the same
+--kernel C20 --ext ide --format dos2 --size 31M: 22 steps, the same
+--kernel ST --ext ide --format dos2 --size 31M: 22 steps, the same
+--kernel GT --ext ide --format dos2 --size 31M: 22 steps, the same
+--kernel C20 --ext ide --format dos2 --size 15M --drives: 22 steps, the same
+--kernel ST --ext ide --format dos2 --size 15M --drives: 22 steps, the same
+--kernel GT --ext ide --format dos2 --size 15M --drives: 22 steps, the same
+
+######## ours, FS-A1ST, 15M --drives
+-- W:25
+   |  MSX-DOS version 2.30
+   |  zerobas-dos, BSD-2-Clause
+   |  A>
+   |  A>.
+-- S:
+   |  MSX-DOS version 2.30
+   |  zerobas-dos, BSD-2-Clause
+   |  A>
+   |  A>.
+-- Q:MODE 80
+   |A>.
+-- Q:MD B:\SUB
+   |A>.
+-- Q:XCOPY *.COM B:\SUB
+   |KMODE.COM
+   |COMMAND2.COM
+   |DISKCOPY.COM
+   |XCOPY.COM
+   |XDIR.COM
+   |CHKDSK.COM
+   |UNDEL.COM
+   |FIXDISK.COM
+   | 8 files copied
+   |A>.
+-- Q:DIR B:\SUB
+   | Volume in drive B: has no name
+   | Directory of B:\SUB
+   |.               <dir>  26-12-01 10:00a
+   |..              <dir>  26-12-01 10:00a
+   |KMODE    COM       834 26-12-28  8:09a
+   |COMMAND2 COM     12160 26-12-28  8:09a
+   |DISKCOPY COM      1053 26-12-28  8:09a
+   |XCOPY    COM      2353 26-12-28  8:09a
+   |XDIR     COM      1408 26-12-28  8:09a
+   |CHKDSK   COM      4018 26-12-28  8:09a
+   |UNDEL    COM      2034 26-12-28  8:09a
+   |FIXDISK  COM       522 26-12-28  8:09a
+   | 23K in 10 files        15292K free
+   |A>.
+-- Q:CHKDSK B:
+   |   15336K total disk space
+   |      40K in 8 user files
+   |       4K in 1 directory
+   |   15292K available disk space
+   |A>.
+-- Q:COPY X*.COM D:
+   |XCOPY.COM
+   |XDIR.COM
+   |      2 files copied
+   |A>.
+-- Q:XDIR D:
+   |Volume in drive D: has no name
+   |X-Directory of D:\
+   |XCOPY.COM           2353
+   |XDIR.COM            1408
+   |3K in 2 files   708K free
+   |A>.
+-- Q:CHKDSK D:
+   |Disk is not formatted by MSX-DOS2
+   |     713K total disk space
+   |       5K in 2 user files
+   |     708K available disk space
+   |A>.
+-- Q:XCOPY D:*.* B:
+   |XCOPY.COM
+   |XDIR.COM
+   | 2 files copied
+   |A>.
+-- Q:D:
+   |D>.
+-- Q:DIR
+   | Volume in drive D: has no name
+   | Directory of D:\
+   |XCOPY    COM      2353 26-12-28  8:09a
+   |XDIR     COM      1408 26-12-28  8:09a
+   | 3K in 2 files  708K free
+   |D>.
+-- Q:DEL XDIR.COM
+   |D>.
+-- Q:A:UNDEL
+   |*** Can't undelete on this disk
+   |D>.
+-- Q:XDIR
+   |*** Unrecognized command
+   |D>.
+-- Q:B:
+   |B>.
+-- Q:DIR
+   | Volume in drive B: has no name
+   | Directory of B:\
+   |SUB             <dir>  26-12-01 10:00a
+   |XCOPY    COM      2353 26-12-28  8:09a
+   |XDIR     COM      1408 26-12-28  8:09a
+   | 3K in 3 files  15284K free
+   |B>.
+-- Q:REN XDIR.COM Y.COM
+   |B>.
+-- Q:DIR A:X*.*
+   | Volume in drive A: has no name
+   | Directory of A:\
+   |XCOPY    COM      2353 26-12-28  8:09a
+   |XDIR     COM      1408 26-12-28  8:09a
+   | 3K in 2 files  15292K free
+   |B>.
+-- Q:A:
+   |A>.
+-- Q:A:
+   |A>.

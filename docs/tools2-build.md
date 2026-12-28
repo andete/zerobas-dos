@@ -81,7 +81,7 @@ The differences we know of are on [the command page](command2/utilities.md#diffe
 
 ## Open
 
-- Real hardware. Hard disks: only in the emulator, and only with the Nextor 2.1.4 kernel: on partitions of 4 and 15 MB CHKDSK, UNDEL, XCOPY and XDIR work; on 100 MB (FAT16)
+- Real hardware. Hard disks: only in the emulator. On ASCII's kernels with partitions up to 31 MB all is as with the originals ([harddisk_ascii](../evidence/harddisk_ascii_20261228.out)). With the Nextor 2.1.4 kernel: on partitions of 4 and 15 MB CHKDSK, UNDEL, XCOPY and XDIR work; on 100 MB (FAT16)
   XCOPY and XDIR do, and CHKDSK and UNDEL refuse the disk [M [harddisk](../evidence/harddisk_20261227.out)]. The originals do not work there either, with other messages:
   CHKDSK asks Abort or Retry after "Not a DOS disk", UNDEL ends with "Not enough memory" [M [harddisk_orig](../evidence/harddisk_orig_20261227.out)]. DISKCOPY, FIXDISK and KMODE /S have not been tried there.
 - A write error half-way: only a write-protected disk was tried.

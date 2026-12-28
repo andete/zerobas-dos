@@ -145,8 +145,8 @@ Known limits
 ------------
 
 - All testing so far was in openMSX; reports from real machines are welcome.
-- Hard disks: tried with a Sunrise IDE interface and the Nextor 2.1.4 kernel, partitions of 4, 15 and
-  100 MB. CHKDSK and UNDEL work on FAT12 partitions only and refuse the others.
+- Hard disks: tried with a Sunrise IDE interface, on the kernels 2.20, 2.30 and 2.31 (partitions of 4, 15
+  and 31 MB) and on the Nextor 2.1.4 kernel (4, 15 and 100 MB). CHKDSK and UNDEL work on FAT12 partitions only and refuse the others.
 - Of 234 programs tried in the emulator, 21 do not do the same as under the original. Most of them use memory that is
   not theirs; three crash under both, in different ways.
 - 17 command shells fit inside the first one, 23 with the original.

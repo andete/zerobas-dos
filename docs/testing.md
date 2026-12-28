@@ -31,7 +31,9 @@ output and the disk must come out the same. Each of our system files was also te
 - **Three kernels:** 2.20 (NMS 8250 with a cartridge), 2.30 (Panasonic FS-A1ST) and 2.31 (FS-A1GT), and a machine with two drives. All 299 sessions
   recorded for 1.1 agree ([dos2ses_20261227.out](../evidence/dos2ses_20261227.out)).
 - **Programs:** 234 of a private collection; 21 do not do the same as under the original files ([dos2-build.md](dos2-build.md), Open).
-- **A hard disk partition,** with the Nextor kernel ([harddisk](../evidence/harddisk_20261227.out); the original CHKDSK and UNDEL there:
+- **A hard disk** on a Sunrise IDE interface with ASCII's kernels 2.20, 2.30 and 2.31: partitions of 4, 15 and 31 MB, a second partition and a floppy;
+  the screens say the same as with the original files ([harddisk_ascii](../evidence/harddisk_ascii_20261228.out)).
+- **A hard disk partition** with the Nextor kernel ([harddisk](../evidence/harddisk_20261227.out); the original CHKDSK and UNDEL there:
   [harddisk_orig](../evidence/harddisk_orig_20261227.out)).
 - **The release disk** starts, and all its tools run, on the three kernels ([dos2rel](../evidence/dos2rel_20261227.out)).
 - **The help files** (since 1.1): `HELP` shows each of the 53 as written, on one screen ([dos2help](../evidence/dos2help_20261228.out)).

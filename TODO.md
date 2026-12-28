@@ -9,7 +9,6 @@ Releases 1.0, 1.0.1 and 1.1 are out; this is what is left. Smaller things that a
 documentation. Each line links to a file with the details ([how items are filed](docs/dev-workflow.md#todo-items)).
 
 - [ ] [Test on real MSX computers](todo/open/D-HARDWARE.md) (D-HARDWARE) <!-- item:open/D-HARDWARE -->
-- [ ] [MSX-DOS 2 on a hard disk with ASCII's own kernel](todo/open/D-DOS2HD.md) (D-DOS2HD) <!-- item:open/D-DOS2HD -->
 
 # Done
 
@@ -24,6 +23,7 @@ documentation. Each line links to a file with the details ([how items are filed]
 - [x] [MSX-DOS 2 in the release: files and documentation](todo/done/D-DOS2REL.md) (D-DOS2REL) <!-- item:done/D-DOS2REL -->
 - [x] [Help files for the HELP command of MSX-DOS 2](todo/done/D-HELPFILES.md) (D-HELPFILES) <!-- item:done/D-HELPFILES -->
 - [x] [Three programs that behave differently under our MSX-DOS 2 files, explained](todo/done/D-DOS2ODD.md) (D-DOS2ODD) <!-- item:done/D-DOS2ODD -->
+- [x] [MSX-DOS 2 on a hard disk with ASCII's own kernel](todo/done/D-DOS2HD.md) (D-DOS2HD) <!-- item:done/D-DOS2HD -->
 
 ## MSX-DOS 1
 
