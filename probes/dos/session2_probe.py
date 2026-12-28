@@ -90,6 +90,8 @@ def load(name):
 
 def session(sc, kernel):
     """one script on one kernel: its answer, and what openMSX said"""
+    for key in [m for m in MOVES if m[:2] == (sc["name"], kernel)]:     # the same script run before, under other files
+        del MOVES[key]
     args, segs = L.KERNELS[kernel]
     img = bytearray(L.make_disk(original=("MSXDOS2.SYS", "COMMAND2.COM")))
     if sc.get("image"):                              # corpus2_probe: somebody's own disk, the pair under test on it
@@ -152,6 +154,8 @@ def session(sc, kernel):
             text = []
             ans_calls.append(calls)
             calls = {}
+    if calls:                                        # after the last picture: a session that broke off
+        ans_calls.append(calls)
     if ans_calls:
         CALLS[sc["name"], kernel] = ans_calls
 

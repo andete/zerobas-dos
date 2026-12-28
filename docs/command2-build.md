@@ -67,4 +67,4 @@ Repeat everything with [dos2cmd.sh](../probes/dos/runs/dos2cmd.sh).
 - `/P` of the file commands, a disk changed in the middle of a command, and the other points under **Open** on the command pages: written by the
   manual, not compared.
 - How deep the stack goes has not been measured.
-- Programs of others: 234 have been started by it; three differences are not explained ([dos2-build.md](dos2-build.md), **Open**).
+- Programs of others: 234 have been started by it; 21 do not do the same, and no fault of ours was found in them ([dos2-build.md](dos2-build.md), **Open**).

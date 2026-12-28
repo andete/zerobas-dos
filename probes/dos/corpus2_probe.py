@@ -15,7 +15,11 @@ named by an id (sha256 of its bytes, 10 digits), and no name, screen text or byt
         many short ones run on into what a shell left behind them. --disk: each with a copy of the disk it came
         from in the drive, so that it finds its files, and COMMAND2.COM is there only if it was. --detail: the first step that differs, of a program's own text the shape only; --plain: of the runs as they are. DIFFERS: ours does not do what the original does both times
     CORPUS_DIR=... DOS2DISK=... DOS2SYS=... python3 -u probes/dos/corpus2_probe.py trace [--on ST] --ids ID,ID
-        with the same memory: the system calls the program makes under both, functions and registers, where they part; and where it leaves its own memory
+        with the same memory: the system calls the program makes under both, functions and registers, where they part; and where it leaves its own memory. $DOS2FROM=xxxx: follow it only from its first call with DE = xxxx
+        --ends: not stepped, to its end at full speed: how it ends and what it writes above its memory. $DOS2TAIL=s,n: its jumps
+        from s seconds after its start, n seconds long
+    ... sweep --vary --ids ID,ID
+        each started at six moments under both, as trace --ends: how it ends. $DOS2UNHOOK=1: the timer hook is emptied then
     CORPUS_DIR=... DOS2DISK=... DOS2SYS=... python3 -u probes/dos/corpus2_probe.py disks [--on ST]
         its disks with MSX-DOS 2 on them, started whole with the pair under test: AUTOEXEC.BAT, two Enters, VER, SET, DIR
 """
@@ -148,14 +152,15 @@ def sweep(root, a, trace=False):
     progs = [p for p in progs if (p[1] in ids if ids else lo <= p[0] <= hi)]
     ours = os.environ.pop("DOS2SUBJECT", None) or "build"
     os.environ["ZB_WAITMAX"] = "60"
+    os.environ["ZB_P3MAX"] = "5"                                                   # a program that switches page 3 away for good: a crash
     os.environ["ZB_WALL"] = "200" if trace else "600"                             # other work on this computer must not cut a session short
 
     def job(p, t):
         n, i, name, data, img, path = p
         stem, _, ext = name.partition(".")
         # the second run of the original starts later: a program that goes by the clock or by leftovers shows itself
-        fill = EVEN.get(t)
-        steps = ["T:MODE 80"] + (["W:3"] if t == "b" else ["W:1"]) + [f"Q:EVENRAM {name}" if fill else f"Q:{stem}", "W:4", "K:\\r", "P:"]
+        fill = EVEN.get(t[0])
+        steps = ["T:MODE 80"] + ([f"W:{t[1:]}"] if t[1:] else ["W:3"] if t == "b" else ["W:1"]) + [f"Q:EVENRAM {name}" if fill else f"Q:{stem}", "W:4", "K:\\r", "P:"]
         own = None
         if disk:                                             # its own disk in the drive, a copy, with a volume id: the
             own = L.probe_tmp.tmp(f"own{n}{t}.dsk")          # original starts no program from one without (docs/command2)
@@ -167,7 +172,7 @@ def sweep(root, a, trace=False):
                     L.stand_in(b, f, L.system_files(), os.environ.get("DOS2SUBJECT"))
             open(own, "wb").write(b)
             run_it = f"Q:EVENRAM {path}" if fill else f"Q:{path.rsplit('.', 1)[0]}"
-            steps = ["T:MODE 80", "W:3" if t == "b" else "W:1"] + (["T:RAMDISK 32", "T:COPY EVENRAM.COM H:"] if fill else [])
+            steps = ["T:MODE 80", f"W:{t[1:]}" if t[1:] else "W:3" if t == "b" else "W:1"] + (["T:RAMDISK 32", "T:COPY EVENRAM.COM H:"] if fill else [])
             steps += [f"D:file={own}", run_it if not fill else "Q:H:" + run_it[2:], "W:4", "K:\\r", "P:"]
         ans = S2.session({"name": f"cp{n}{t}", "files": [], "filesb": [], "tools": [], "damage": [], "other": [], "on": None,
                            "raw": [(stem, ext, data)] + ([("EVENRAM", "COM", fill)] if fill else []), "steps": steps}, k)[0]
@@ -185,9 +190,29 @@ def sweep(root, a, trace=False):
 
     EVEN = {t: L.assemble("evenram.asm", "--equ", f"FILL={b}")[0] for t, b in (("e", 0xC9), ("f", 0), ("v", 0xC9))}
 
+    if "--vary" in a:                                         # the same program started at 6 other moments, each under both
+        os.environ["DOS2MOVES"] = "ends"
+        seen = {}
+        for who, sub in (("the original", None), ("ours", ours)):
+            os.environ.pop("DOS2SUBJECT", None)
+            if sub:
+                os.environ["DOS2SUBJECT"] = sub
+            jobs = [(p, f"e{s}") for p in progs for s in range(1, 7)]
+            with L.ThreadPoolExecutor(6) as ex:
+                for (p, t), ans in zip(jobs, ex.map(lambda j: job(*j), jobs)):
+                    m = S2.MOVES.get((f"cp{p[0]}{t}", k, "MOVE2"), [])
+                    m = [re.sub(r"(\+[0-9]+)\.[0-9]+s", r"\1s", l.split(" SP=")[0]) for l in m if not l.startswith("top=")] or ["stays in its memory"]
+                    last = ans["steps"][-1] if ans["steps"] else {"timeout": True, "screen": []}
+                    end = "at the prompt" if not last["timeout"] else "no prompt, and page 3 switched away" if not any(
+                        r.strip() for r in last["screen"]) else "no prompt"
+                    seen.setdefault((p[1], who), []).append("; ".join(m) + " -> " + end)
+        for (i, who), v in sorted(seen.items()):
+            print(f"{i} {k}, {who}, started at {len(v)} moments:")
+            print("\n".join(f"    {v.count(x)} x {x}" for x in sorted(set(v), key=lambda x: -v.count(x))))
+        return 0
     if trace:
         os.environ["DOS2CALLS"] = "1"
-        os.environ["DOS2MOVES"] = "far" if "--far" in a else "1"
+        os.environ["DOS2MOVES"] = "far" if "--far" in a else "ends" if "--ends" in a else "1"
         run("e")
         os.environ["DOS2SUBJECT"] = ours
         run("v")

@@ -1,0 +1,46 @@
+Result: the three programs left unexplained on 2026-12-27 crash or break the system under the original files too; no fault of ours found. 55aeb6f9b2 calls a disk ROM's internal address; 20d618378f runs into nonsense after a key, under both; fba37f9013 ends with its timer hook still in place, and without that hook both systems end alike.
+Command: CORPUS_DIR=(private) DOS2SUBJECT=build python3 -u probes/dos/corpus2_probe.py sweep --disk --vary --on ST|GT --ids ID; the same with DOS2UNHOOK=1; DOS2TAIL=11.55,0.4 ... trace --disk --ends --on ST|GT --ids ID (2026-12-28; ours: MSXDOS2.SYS dbed5e2d, COMMAND2.COM d4206338; the originals 2.30 and 2.31; ids: first 10 digits of the sha256). Each with a copy of its own disk, the same memory under both, started 1 to 6 seconds after the prompt. Addresses only.
+
+== 55aeb6f9b2: a call of $5C11 in slot 3-2 (a disk ROM's own address, not an entry) that does not come back; the calls before it are the same
+   55aeb6f9b2 GT, ours, started at 6 moments:
+       6 x stays in its memory -> no prompt, and page 3 switched away
+   55aeb6f9b2 GT, the original, started at 6 moments:
+       6 x stays in its memory -> no prompt, and page 3 switched away
+   On the FS-A1ST, the same six starts: ours "no prompt" six times, the original "no prompt, and page 3 switched away" six times.
+
+== 20d618378f: after RETURN, the jumps in its own memory (from>to/SP)
+   == ST
+   -HEAD 0000>015B/D5FE 0170>4BC5/D5FC 4BC7>B501/D5F6 B50F>04FA/D5F6 051F>054F/D5F7 0552>0582/D5F7 0590>059A/D5F5 05A3>50F3/D5F9 50F3>CBFF/D5FB CBFF>734B/D5FD
+   -END2 0000 +11.65s SP=D601 AF=DC80 BC=00FF DE=000F HL=0000 IX=0605 IY=0000
+   +HEAD 0000>015B/D5FE 0170>4BC5/D5FC 4BC7>B501/D5F6 B5A8>56B6/D5F3 56B6>4B6E/D5F3 4B6E>734B/D5FD 734B>56B6/2020 56B6>B6C3/2022 B6DF>C320/2021 C320>56B6/2023 56B6>5190/201F 5190>C320/2021 C320>56B6/2023 56B6>5190/201F 5190>C320/2021 C320>56B6/2023 56B6>5190/201F 5190>C320/2021 C320>56B6/2023 56B6>5190/201F 5190>C320/2021 ... (the same three again)
+   +END2 still running +11.95s SP=2027 AF=C928 BC=4123 DE=C9C9 HL=0000 IX=C350 IY=0000
+   == GT
+   -HEAD 0000>015B/D5FE 0170>4BC5/D5FC 4BC7>B501/D5F6 B50F>04FA/D5F6 051F>054F/D5F7 0552>0582/D5F7 0590>059A/D5F5 05A3>50F3/D5F9 50F3>CBFF/D5FB CBFF>734B/D5FD
+   -END2 0000 +11.65s SP=D601 AF=DC80 BC=00FF DE=000F HL=0000 IX=0605 IY=0000
+   +HEAD 0000>015B/D5FE 0170>4BC5/D5FC 4BC7>B501/D5F6 B5A8>56BA/D5F3 56BA>4B72/D5F3 4B74>734B/D5FD 734B>56BA/2020 56BA>BAC3/2022 BAC3>C356/2024 C356>5010/2026 5010>40C3/2028 45BC>0100/0002 011A>4D52/0000 4D52>C000/0038
+   +END2 still running +11.95s SP=0004 AF=80B8 BC=000F DE=4D99 HL=000A IX=B501 IY=0000
+   Under both the same way to $B501; from there it differs, and the stack is lost under both. Why it differs from there was not looked for.
+
+== fba37f9013: as it is
+   fba37f9013 ST, ours, started at 6 moments:
+       6 x HOOK writes the timer hook 3 time(s), last +13s; END2 0000 +15s -> no prompt
+   fba37f9013 ST, the original, started at 6 moments:
+       6 x HOOK writes the timer hook 3 time(s), last +13s; END2 0000 +15s -> no prompt, and page 3 switched away
+   fba37f9013 GT, ours, started at 6 moments:
+       6 x HOOK writes the timer hook 3 time(s), last +13s; END2 0000 +15s -> no prompt
+   fba37f9013 GT, the original, started at 6 moments:
+       4 x HOOK writes the timer hook 3 time(s), last +13s; END2 0000 +15s -> no prompt, and page 3 switched away
+       2 x HOOK writes the timer hook 3 time(s), last +13s; END2 0000 +14s -> no prompt, and page 3 switched away
+
+== fba37f9013: with a RET put in the timer hook ($FD9F) at the moment it ends (DOS2UNHOOK=1)
+   fba37f9013 ST, ours, started at 6 moments:
+       6 x HOOK writes the timer hook 3 time(s), last +13s; END2 0000 +15s -> no prompt
+   fba37f9013 ST, the original, started at 6 moments:
+       6 x HOOK writes the timer hook 3 time(s), last +13s; END2 0000 +15s -> no prompt
+   fba37f9013 GT, ours, started at 6 moments:
+       6 x HOOK writes the timer hook 3 time(s), last +13s; END2 0000 +15s -> no prompt
+   fba37f9013 GT, the original, started at 6 moments:
+       4 x HOOK writes the timer hook 3 time(s), last +13s; END2 0000 +15s -> no prompt
+       2 x HOOK writes the timer hook 3 time(s), last +13s; END2 0000 +14s -> no prompt
+
+"page 3 switched away": the RAM of page 3 is gone for 5 seconds, so nothing can run any more.

@@ -84,7 +84,7 @@ The same five boundaries as DOS 1 ([spec-plan.md](spec-plan.md)); what changes:
    disks made at random ([tools2-build.md](tools2-build.md)).
 6. **Programs, real hardware, release.** Released; real hardware is left. Programs in the emulator: done 2026-12-27, 234 of them, the
    original system files beside ours. Found and fixed: room for resident programs in high memory, LOAD_FLAG, SET's order after an
-   inner shell, and keys typed before a question; three differences are not explained ([dos2-build.md](dos2-build.md)). Released in 1.1,
+   inner shell, and keys typed before a question; three differences were not explained then, and are now ([dos2-build.md](dos2-build.md)). Released in 1.1,
    before the test on real hardware (Joost, 2026-12-27: "1.1 is good, publish it now"). That test: spring 2027. Later: zerobas's kernel.
 
 **The documentation is as much part of the release as the files (Joost, 2026-12-26), as for DOS 1.** Every phase ends

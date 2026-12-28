@@ -139,6 +139,13 @@ proc cap::byte {addr} {
 # The text screen: {width hex} of the name table of SCREEN 0 or 1 (SCRMOD $FCAF; TXTNAM $F3B3 / T32NAM $F3BD, MSX2
 # Technical Handbook appendix 4), 24 rows. SCREEN 0 with LINL40 ($F3AE) above 40 is MSX2's 80-column mode (its name
 # table 80 a row: MODE 80 under COMMAND.COM 1.11, D-CMD111). The only VRAM read this library offers.
+# is the program's own memory in page p (0-3)? the RAM's slot, and with a mapper the segment in cap::tpa: yes or no only
+proc cap::own_page {p} {
+    variable tpa
+    variable segmask
+    if {[get_selected_slot $p] ne [get_selected_slot 3]} { return 0 }
+    return [expr {$p == 3 || ![llength $tpa] || ([debug read ioports [expr {0xFC + $p}]] & $segmask) == ([lindex $tpa $p] & $segmask)}]
+}
 proc cap::screen {} {
     set m [cap::byte 0xFCAF]
     if {$m == 0} {

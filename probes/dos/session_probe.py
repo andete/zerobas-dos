@@ -422,23 +422,79 @@ proc mv_step {} {
 proc mv_read {} {
   set a $::wp_last_address; set pc [reg pc]
   if {!$::mv_on || $::mv_out || $pc < 0x0100 || $pc >= 0xD600 || [info exists ::mv_r($a)] || [array size ::mv_r] >= 60} { return }
-  if {[get_selected_slot [expr {$pc >> 14}]] ne [get_selected_slot 3]} { return }
+  if {![p2_own $pc]} { return }
   set ::mv_r($a) 1
   clsay [format "READ2 %04X" $a] }
 array set ::mv_r {}
+# DOS2FROM=xxxx: the follower starts only at the program's first call of $0005 with DE = xxxx, to see far into a long run; and SLOT2: the program's
+# own code sets the slots so that page 3 is no longer where it was (its own address only, as everything here)
+set ::mv_from [expr {[info exists ::env(DOS2FROM)] ? $::env(DOS2FROM) : {}}]; set ::mv_3 0
+proc mv_start {} { set ::mv_on 1; set ::mv_c [debug set_condition {[mv_step]} {}] }
+proc mv_slot {} {
+  if {[incr ::mv_3] <= 5} { clsay [format "MOVE2 SLOT2 at %04X, page 3 now %s" [reg pc] [string map {{ } -} [get_selected_slot 3]]] } }
 proc mv_write {} {
   set a $::wp_last_address; set pc [reg pc]
   if {!$::mv_on || $::mv_out || $pc < 0x0100 || $pc >= 0xD600 || [info exists ::mv_w($a)] || [array size ::mv_w] >= 60} { return }
-  if {[get_selected_slot [expr {$pc >> 14}]] ne [get_selected_slot 3]} { return }
+  if {![p2_own $pc]} { return }
   set ::mv_w($a) 1
   clsay [format "WRITE2 %04X" $a] }
 array set ::mv_w {}
 debug set_bp 0x0100 {[get_selected_slot 0] eq [get_selected_slot 3] && !([reg af] >> 8) && ![reg bc] && ![reg de] && ![reg hl]} {
-  if {$::mv_c eq ""} { set ::mv_on 1; set ::mv_c [debug set_condition {[mv_step]} {}]
+  if {[info exists ::env(DOS2MOVES)] && $::env(DOS2MOVES) eq "ends"} { mw_start } elseif {![info exists ::mv_begun]} { set ::mv_begun 1; set ::mv_own3 [get_selected_slot 3]
+    if {$::mv_from ne {}} { debug set_bp 0x0005 {!$::mv_on && $::mv_c eq {} && [format %04X [reg de]] eq $::mv_from && [get_selected_slot 0] eq [get_selected_slot 3]} { mv_start }
+    } else { mv_start }
+    debug set_watchpoint write_io 0xA8 {[reg pc] >= 0x0100 && [reg pc] < 0xD600 && [p2_own [reg pc]] && $::wp_last_value >> 6 != [lindex $::mv_own3 0]} { mv_slot }
     debug set_watchpoint read_mem {0xD600 0xFFFF} {} { mv_read }
     debug set_watchpoint read_mem {0x0000 0x00FF} {} { mv_read }
     debug set_watchpoint write_mem {0xD600 0xFFFF} {} { mv_write }
     debug set_watchpoint write_mem {0x0000 0x00FF} {} { mv_write } } }
+"""
+
+
+# DOS2MOVES=ends: nothing is stepped, so a program is seen to its end at full speed: every address from ($0006) up that its own
+# code (or a stack it set there) writes, as ranges, and how it ends (END2: $0000 or function 00h / 62h, SP and the registers). Addresses only.
+ENDS2_TCL = r"""
+# the program's own memory at an address: the RAM's slot, and in pages 0-2 the mapper segment MSX-DOS 2 gives a program (cap::tpa).
+# The system's code runs in RAM below page 3 too, in segments of its own: that is never followed or written down
+proc p2_own {a} { cap::own_page [expr {$a >> 14}] }
+proc p2_since {} { format "+%.2fs" [expr {[machine_info time] - $::p2_t0}] }
+array set ::mw {}; set ::mw_on 0; set ::mw_begun 0
+proc mw_own {} { set p [reg pc]; expr {$p >= 0x0100 && $p < $::mw_top && [p2_own $p]} }
+proc mw_say {} {
+  set out {}; set a -2; set b -2
+  foreach x [lsort -integer [array names ::mw]] { if {$x == $b + 1} { set b $x } else { if {$a >= 0} { lappend out [format %04X-%04X $a $b] }; set a $x; set b $x } }
+  if {$a >= 0} { lappend out [format %04X-%04X $a $b] }
+  foreach x [lrange $out 0 39] { clsay "WRITE2 $x" } }
+# DOS2TAIL=s,n: from s seconds after its start, n seconds long at most, each step in its own memory: the first 60 jumps and the
+# last 60 before it ends, with SP. Addresses only
+set ::mw_tail {}; set ::mw_head {}; set ::mw_prev 0
+proc mw_step {} {
+  set p [reg pc]
+  if {!$::mw_on || $p < 0x0100 || $p >= $::mw_top || ![p2_own $p]} { return 0 }
+  if {$p < $::mw_prev || $p > $::mw_prev + 4} { set j [format %04X>%04X/%04X $::mw_prev $p [reg sp]]; lappend ::mw_tail $j; if {[llength $::mw_head] < 60} { lappend ::mw_head $j }; if {[llength $::mw_tail] > 400} { set ::mw_tail [lrange $::mw_tail end-59 end] } }
+  set ::mw_prev $p; return 0 }
+# DOS2UNHOOK=1: when it has ended a plain RET is put in the timer hook: does the system come back then?
+proc mw_end {how} { if {!$::mw_on} { return }; set ::mw_on 0
+  if {[info exists ::env(DOS2UNHOOK)]} { debug write memory 0xFD9F 0xC9 }
+  # how often it wrote the timer interrupt's hook ($FD9F): once is taken and not given back
+  if {$::mw_hook} { clsay "MOVE2 HOOK writes the timer hook $::mw_hook time(s), last $::mw_hookt" }
+  if {$::mw_tail ne {}} { clsay "MOVE2 HEAD $::mw_head"; clsay "MOVE2 TAIL [lrange $::mw_tail end-59 end]" }; clsay [format "MOVE2 END2 %s %s SP=%04X %s" $how [p2_since] [reg sp] [mv_regs]]; mw_say }
+set ::mw_hook 0; set ::mw_cal 0; set ::mw_hookt {}
+proc mw_start {} {
+  if {$::mw_begun} { return }; set ::mw_begun 1; set ::mw_on 1; set ::p2_t0 [machine_info time]; set ::mw_wild 0; set ::mw_3 [get_selected_slot 3]; set ::mw_top [cap::word 0x0006]
+  clsay [format "MOVE2 top=%04X SP=%04X" $::mw_top [reg sp]]
+  debug set_watchpoint write_mem [list $::mw_top 0xFFFE] {$::mw_on && [get_selected_slot 3] eq $::mw_3 && [mw_own]} {
+    set ::mw($::wp_last_address) 1; if {$::wp_last_address == 0xFD9F} { incr ::mw_hook; set ::mw_hookt [p2_since] } }
+  debug set_bp 0x0000 {$::mw_on && [get_selected_slot 0] eq $::mw_3} { mw_end 0000 }
+  debug set_bp 0x0005 {$::mw_on && [get_selected_slot 0] eq $::mw_3 && ([reg bc] & 255) in {0 98}} { mw_end call }
+  debug set_bp 0x0005 {$::mw_on && !$::mw_wild && [p2_own 5] && ([reg bc] & 255) > 0x71} {
+    set ::mw_wild 1; clsay [format "MOVE2 a function that does not exist: %02X %s SP=%04X" [expr {[reg bc] & 255}] [p2_since] [reg sp]] }
+  if {[info exists ::env(DOS2TAIL)]} { lassign [split $::env(DOS2TAIL) ,] s n; after time $s { debug set_condition {[mw_step]} {} }; after time [expr {$s + $n}] { mw_end "still running" } }
+  # a call of a ROM's own address through CALSLT, and whether it comes back
+  debug set_bp 0x001C {$::mw_on && $::mw_cal < 3 && [p2_own 0x1C] && [p2_own [cap::word [reg sp]]] && [reg ix] >= 0x4000 && [reg ix] < 0x8000} {
+    incr ::mw_cal; clsay [format "MOVE2 calls %04X in slot %02X %s" [reg ix] [expr {[reg iy] >> 8}] [p2_since]]
+    debug set_bp -once [cap::word [reg sp]] {[p2_own [reg pc]]} { clsay "MOVE2 comes back from it [p2_since]" } }
+  after time 60 { mw_end "still running" } }
 """
 
 
@@ -487,7 +543,7 @@ def calls_tcl(out, dos2=False):
     if dos2 and os.environ.get("DOS2CALLS"):      # ruling 2026-12-26: the system calls at $0005, the function and the
         say += "\n" + CALLS2_TCL                   # registers at the call and at its return
     if dos2 and os.environ.get("DOS2MOVES"):
-        say += "\n" + MOVES2_TCL
+        say += "\n" + ENDS2_TCL + MOVES2_TCL
     lines = [say] if dos2 else [say] + extra + [f'debug set_bp 0x0005 {{[get_selected_slot 0] eq [get_selected_slot 3]}} {{clsay "0005 {c}"}}',
              f'debug set_bp 0xF37D {{}} {{clsay "F37D {c}"}}']
     # every character the console prints, at the BIOS's published CHPUT entry ($00A2, MSX2 TH) while page 0 is the
@@ -604,6 +660,9 @@ def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False, mapper=None)
         "    if {$row ne {}} { set prev $last; set last [string trim $row] } }",
         # the last two lines, joined by a newline: a one-line U: text still matches the last line's end
         "  if {$prev eq {}} { return $last }; return \"$prev\\n$last\" }",
+        # ZB_P3MAX=seconds (corpus2_probe): page 3 away that long is a crash; the step ends as a TIMEOUT with an empty screen --
+        # without it the wait never ends, as such polls are not counted (found 2026-12-28, D-DOS2ODD)
+        f"proc crashed {{}} {{ clsay CRASHED; set f [open {{{out}}} a]; puts $f \"STEP $::i TIMEOUT T 0 SCREEN 40 [string repeat 20 960]\"; close $f; set ::p3off 0; step }}",
         "proc stable {} {",
         # a poll while page 3 is off its usual slot (a slot switch in progress: the disk ROM's reads, SSW) reads $FF for
         # the screen's cells and the cursor's -- it is taken again 2 ms later, not counted (cmd_open_files on the
@@ -614,6 +673,7 @@ def build(steps, out, dsk, clock=False, dskb=None, boot_wait=False, mapper=None)
         # switch takes microseconds, so that long is not one (2026-12-18, SLT.COM's RDSLT on page 2 under ours)
         "  if {$::p3 ne {} && [get_selected_slot 3] ne $::p3} { set ::lag [expr {$::lag + 0.002}]; incr ::p3off;"
         " if {$::p3off == 50 && [info procs clsay] ne {}} { clsay [format \"P3OFF step=%d slot=%s want=%s\" $::i [get_selected_slot 3] $::p3] };"
+        + (f" if {{$::p3off >= {int(float(os.environ['ZB_P3MAX']) * 500)}}} {{ crashed; return }};" if os.environ.get("ZB_P3MAX") else "") +
         " after time 0.002 stable; return }",
         "  set ::p3off 0",
         "  incr ::waited",
