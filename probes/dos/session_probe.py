@@ -996,12 +996,12 @@ def main():
         open(script, "w").write(build(steps, out, dsk, clock=key in CLOCKED, dskb=dskb, boot_wait=key == "SW"))
         errf = open(probe_tmp.tmp(f"session_{key}.err"), "w+b")    # a file, not a pipe: openMSX blocks once a
         p = subprocess.Popen(omsx_preflight.guarded(                  # full pipe is never read (2026-12-18, a Tcl
-            [OMSX] + MACHINES[key] + ["-diska", dsk] + (["-diskb", dskb] if two else []) + (["-cart", os.environ["ZB_CART"]] if os.environ.get("ZB_CART") else []) + ["-command", "set renderer none; set sound_driver null",
+            [OMSX] + MACHINES[key] + ["-diska", dsk] + (["-diskb", dskb] if two else []) + (["-cart", os.environ["ZB_CART"]] if os.environ.get("ZB_CART") else []) + ["-command", "set renderer none",
                                       "-script", script]),
             stdout=subprocess.DEVNULL, stderr=errf, start_new_session=True)     # error said at every instruction)
         deadline = time.time() + 600
         while p.poll() is None and time.time() < deadline:
-            time.sleep(0.5)
+            time.sleep(0.05)
         if p.poll() is None:
             os.killpg(os.getpgid(p.pid), signal.SIGTERM)
         print(f"\n===== {key}")

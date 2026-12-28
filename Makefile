@@ -94,7 +94,7 @@ release: dos dos2
 site:
 	$(PYTHON) tools/make_site.py
 
-check: temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test capture-check capture-test audit-citations evidence-check machines-check help-check
+check: temp-root-check todo-check doc-links msg-catalogue comparator-test session2-test launch-test capture-check capture-test audit-citations evidence-check machines-check help-check
 
 # HELP's files (src/help): their rules, and one for each command
 help-check:
@@ -130,6 +130,10 @@ comparator-test:
 # every recording belongs to its script
 session2-test:
 	$(PYTHON) -u tools/test_session2.py
+
+# what every start of openMSX by a test gets (probes/lib/omsx_preflight.py): settings not saved, no window, no sound
+launch-test:
+	$(PYTHON) -u probes/lib/omsx_preflight.py --selftest
 
 # every relative link in the docs points at a file that exists
 doc-links:

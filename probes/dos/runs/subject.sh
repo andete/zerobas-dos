@@ -9,6 +9,7 @@
 #   bash probes/dos/runs/subject.sh SCRIPT ...        machines: SUBJECT_MACHINES (default CF HB M2 M5); SUBJECT_REV=commit
 #                                                     builds that commit's files instead of the working tree's; answers
 #                                                     of ours in subject_rec (M1), subject_rec_cmd (M2), subject_rec_both
+#   SUBJECT_JOBS: how many scripts run at the same time (default 4; each has a scratch folder of its own), reported in order
 #   SUBJECT_CB=1: M3 in CI -- both ours on C-BIOS 0.35's disk machine (CB; 0.34 until 2026-12-20), booted from tests/base/ (--base cb), judged
 #   against tests/recorded_cb/ (recorded_cb.sh); no Microsoft file is opened. Exit status: 1 if any script disagrees
 # Output as committed: evidence/m1_reload_20261215.out (session_reload cmd_reload_drive cmd_twodrive)
@@ -44,22 +45,29 @@ if [ "${1:-}" = --fake ]; then
   done
   exit 0
 fi
-rc=0
-for s in "$@"; do
-  machines=${SUBJECT_MACHINES:-CF HB M2 M5}; base=""; rec=tests/recorded
+one() {                                     # one script: run ours, judge the answer; its block of the report in $T/$1.sum
+  local s=$1 machines=${SUBJECT_MACHINES:-CF HB M2 M5} base="" rec=tests/recorded
   if [ "$s" = cmd_twodrive ]; then machines=M5; fi
   if [ "$s" = cmd_copyab ] && [ -z "${SUBJECT_CB:-}" ]; then machines="CF HB M2"; fi
   if [ -n "${SUBJECT_CB:-}" ]; then machines=CB; base="--base cb"; rec=tests/recorded_cb; fi
-  rm -f $T/$s.json
+  rm -f $T/$s.json $T/$s.bad
   python3 -u probes/dos/session_probe.py $machines $base --subject $T/files --script probes/dos/runs/$s.txt \
       --record $T/$s.json > $T/$s.log 2>&1
-  echo "######## $s"
   python3 tools/compare_recorded.py --wording src/wording.json $rec/$s.json $T/$s.json $machines > $T/$s.cmp 2>&1
-  cat $T/$s.cmp
-  if grep -qE "difference|[Ee]rror:|Traceback" $T/$s.cmp; then
-    rc=1
-    grep -E "openMSX said|NO OUTPUT|Traceback|Error" $T/$s.log | head -3   # why a session ended early (CI has no log)
-  fi
+  { echo "######## $s"
+    cat $T/$s.cmp
+    if grep -qE "difference|[Ee]rror:|Traceback" $T/$s.cmp; then
+      touch $T/$s.bad
+      grep -E "openMSX said|NO OUTPUT|Traceback|Error" $T/$s.log | head -3   # why a session ended early (CI has no log)
+    fi; } > $T/$s.sum
+}
+export -f one; export T
+for s in "$@"; do rm -f $T/$s.sum; done
+printf '%s\n' "$@" | xargs -P "${SUBJECT_JOBS:-4}" -I{} bash -c 'one {}'
+rc=0
+for s in "$@"; do                           # the report in the order asked for; a script without a verdict is a failure
+  if [ -f $T/$s.sum ]; then cat $T/$s.sum; else echo "######## $s"; echo "NO VERDICT"; rc=1; fi
+  if [ -f $T/$s.bad ]; then rc=1; fi
 done
 exit $rc
 

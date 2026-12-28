@@ -140,7 +140,7 @@ def main():
         script = probe_tmp.tmp(f"args_{key}.tcl")
         open(script, "w").write("set throttle off\n" + DC.tcl_prelude(own=[(0xB000, 0xB0C4, "ARGS's record")]) + tcl(log))
         proc = subprocess.Popen(omsx_preflight.guarded(
-            [OMSX] + MACHINES[key] + cart + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+            [OMSX] + MACHINES[key] + cart + ["-diska", dsk, "-command", "set renderer none",
                                       "-script", script]),
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
         deadline = time.time() + 600

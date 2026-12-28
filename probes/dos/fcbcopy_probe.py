@@ -74,7 +74,7 @@ after time 14 { type "\r"; after time 3 { type "FCBCOPY\r"; after time 1 check }
     if os.path.exists(log):
         os.unlink(log)
     proc = subprocess.Popen(omsx_preflight.guarded(
-        [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+        [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none",
                                   "-script", script]),
         stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
     deadline = time.time() + 300

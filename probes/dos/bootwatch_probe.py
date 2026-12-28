@@ -72,7 +72,7 @@ def main():
             "tpatop=[cap::word 6] SCREEN [cap::screen]\" }",
             "foreach t {3 8 15 30 60} { after time $t \"shot $t\" }", "after time 61 exit", ""]))
         p = subprocess.Popen(omsx_preflight.guarded(
-            [B.OMSX] + B.MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+            [B.OMSX] + B.MACHINES[key] + ["-diska", dsk, "-command", "set renderer none",
                                           "-script", sc]),
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
         deadline = time.time() + 180

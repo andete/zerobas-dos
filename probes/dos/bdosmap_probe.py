@@ -183,7 +183,7 @@ def main():
                                 + TCL % {"log": log, "first": com[:3].hex(), "dfloor": DFLOOR.get(key, "0xF100"),
                                                         "reads": int(src != "bdosmap.asm")})
         proc = subprocess.Popen(omsx_preflight.guarded(
-            [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+            [OMSX] + MACHINES[key] + ["-diska", dsk, "-command", "set renderer none",
                                       "-script", script]),
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
         deadline = time.time() + 600

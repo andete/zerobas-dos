@@ -146,7 +146,7 @@ def boot(args, dsk, script, wall):
     err = script + ".err"                        # a file, not a pipe: a full pipe that nobody reads blocks openMSX
     with open(err, "w+b") as errf:
         proc = subprocess.Popen(omsx_preflight.guarded(
-            [OMSX] + args + ["-diska", dsk, "-command", "set renderer none; set sound_driver null", "-script", script]),
+            [OMSX] + args + ["-diska", dsk, "-command", "set renderer none", "-script", script]),
             stdout=subprocess.DEVNULL, stderr=errf, start_new_session=True)
         end = time.time() + wall
         while proc.poll() is None and time.time() < end:

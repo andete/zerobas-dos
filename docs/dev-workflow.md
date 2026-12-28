@@ -140,6 +140,11 @@ have lasting value"):
   MSXDOS.SYS instead: a difference that comes and goes with the build, not with the code's meaning, is timing). Its controls
   ([test_comparator.py](../tools/test_comparator.py), in `make check`) mutate a recorded answer: presentation changes
   must agree, information and effect changes must differ.
+  subject.sh runs four scripts at the same time (`SUBJECT_JOBS`), each with a scratch folder of its own, and reports them in
+  the order asked for. No test opens a window or the sound device: [omsx_preflight.py](../probes/lib/omsx_preflight.py)
+  tells SDL so from outside (`make launch-test`), as `set sound_driver null` inside openMSX costs processor time. All 32
+  scripts on the four machines take about 36 s this way, 2 min 33 s before, with the same report
+  ([replay_speed_20261228.out](../evidence/replay_speed_20261228.out)).
 - **The C-BIOS answers (M3, 2026-12-16).** Microsoft's answers on C-BIOS's disk machine (0.35 since 2026-12-20; CB: zerobas's disk ROM),
   recorded locally into [tests/recorded_cb/](../tests/recorded_cb/) by [recorded_cb.sh](../probes/dos/runs/recorded_cb.sh)
   (not cmd_twodrive, two drives; not cmd_basic, C-BIOS has no BASIC), every script booted from the blank disk zerobas's

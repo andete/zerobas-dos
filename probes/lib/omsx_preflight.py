@@ -347,7 +347,7 @@ def guarded(cmd):
     # (probes/lib/emu_slot.py: flock + exec, same pid). Unset: the argv is unchanged.
     if os.environ.get("ZEROBAS_EMU_SLOTS") and cmd and "openmsx" in os.path.basename(str(cmd[0])).lower():
         cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "emu_slot.py"), *cmd]
-    return private_home(cmd)
+    return quiet(private_home(cmd))
 
 
 # the battery-backed state every run starts from: the NMS 8250's and 8255's clock-chip CMOS as the recorded answers
@@ -355,6 +355,22 @@ def guarded(cmd):
 # answers' timing on those machines (cmd_progenv, cmd_edit, cmd_more, session_ctrl: D-OMSXHOME)
 PERSISTENT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                           "tests", "base", "omsx_persistent")
+
+
+# No launch of a test opens a window or the computer's sound device: SDL is told so from outside (SDL 3 reads the names
+# with a second underscore, SDL 2 the others). `set sound_driver null` in the emulator did the same and made a run cost
+# more processor time (found by zerobas 2026-12-28, measured here the same day: docs/dev-workflow.md, Test strategy).
+# A name the caller has set itself is kept. Only `guarded` does this: runs/cb_desk.py, which opens openMSX for a person,
+# calls private_home and keeps its window and sound.
+QUIET = ("SDL_AUDIO_DRIVER", "SDL_AUDIODRIVER", "SDL_VIDEO_DRIVER", "SDL_VIDEODRIVER")
+
+
+def quiet(cmd):
+    """An openMSX launch (one naming -machine) with window and sound turned off, by `env` in front."""
+    if "-machine" not in (cmd if isinstance(cmd, str) else " ".join(str(a) for a in cmd)):
+        return cmd
+    env = [f"{v}={os.environ.get(v, 'dummy')}" for v in QUIET]
+    return "env " + " ".join(env) + " " + cmd if isinstance(cmd, str) else ["env", *env, *cmd]
 
 
 def private_home(cmd):
@@ -490,7 +506,19 @@ def _selftest() -> int:
         ok = got == want
         bad += not ok
         print(f"  {'ok  ' if ok else 'FAIL'}  {label}" + ("" if ok else f"  got {got}"))
-    print(f"{len(arms) - bad}/{len(arms)} selftest arms pass")
+    launch, off = ["om", "-machine", "M"], [f"{v}=dummy" for v in QUIET]
+    for v in QUIET:
+        os.environ.pop(v, None)
+    os.environ.pop("OPENMSX_HOME", None)
+    os.environ.setdefault("OPENMSX_USER_DATA", "none")      # nothing is started: openMSX need not be installed
+    for label, got, want in (
+            ("a test's launch: no window and no sound device", quiet(launch), ["env", *off, *launch]),
+            ("...as a shell string too", quiet("om -machine M"), "env " + " ".join(off) + " om -machine M"),
+            ("...but cb_desk.py's private_home leaves both on", [w for w in private_home(launch) if w in off], [])):
+        ok = got == want
+        bad += not ok
+        print(f"  {'ok  ' if ok else 'FAIL'}  {label}" + ("" if ok else f"  got {got}"))
+    print(f"{len(arms) + 3 - bad}/{len(arms) + 3} selftest arms pass")
     return 1 if bad else 0
 
 

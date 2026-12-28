@@ -101,7 +101,7 @@ def missing_roms(path, have):
 def starts(name):
     try:
         cmd = omsx_preflight.guarded([OMSX, "-machine", name, "-command",
-                                      "set renderer none; set sound_driver null", "-command", "after time 1 exit"])
+                                      "set renderer none", "-command", "after time 1 exit"])
     except SystemExit:
         return "REFUSED", "preflight: a file the config names is missing"
     try:

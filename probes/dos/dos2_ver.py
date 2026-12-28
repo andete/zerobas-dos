@@ -97,7 +97,7 @@ def boot(kernel, img, n, bare):
         "after time 45 { shot BOOT; type \"VER\\r\" }",
         "after time 55 { shot VER; exit }", ""]))
     proc = subprocess.Popen(omsx_preflight.guarded(
-        [OMSX] + KERNELS[kernel] + ["-diska", dsk, "-command", "set renderer none; set sound_driver null",
+        [OMSX] + KERNELS[kernel] + ["-diska", dsk, "-command", "set renderer none",
                                     "-script", script]),
         stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
     end = time.time() + 180
