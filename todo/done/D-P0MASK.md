@@ -1,4 +1,4 @@
-- [x] **MASK THE REFERENCE'S CODE IN RAM BEFORE ANY CAPTURE (D-P0MASK, 2026-12-03).**
+- [x] **Keep the original's code out of every memory capture (D-P0MASK).**
       🎚️ TIER 1 — a precondition: no RAM capture of a DOS session may run before it.
       The resident kernel (`$D606`-`$DD0E` on the CF-3300) and COMMAND.COM's image are Microsoft code in RAM. The probe
       library must replace those ranges with a hash in every capture, and compare the two DOS files on a disk image by

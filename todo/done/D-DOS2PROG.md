@@ -1,4 +1,4 @@
-- [x] **MSX-DOS 2, PHASE 6: OTHER PEOPLE'S PROGRAMS UNDER OUR MSXDOS2.SYS AND COMMAND2.COM (D-DOS2PROG).**
+- [x] **Phase 6: other people's programs under our files (D-DOS2PROG).**
       🎚️ TIER 2 — Joost 2026-12-26: "Start phase 6" ([dos2-plan.md](../../docs/dos2-plan.md)). Filed 2026-12-26. To do:
       (1) every distinct .COM program of the corpus, under the original pair twice and under ours; (2) the corpus's
       MSX-DOS 2 disks started whole; (3) each difference traced: ours fixed, or documented; (4) the pages. Real hardware

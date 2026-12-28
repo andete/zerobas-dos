@@ -1,4 +1,4 @@
-- [x] **RUN OUR PAIR AGAINST MICROSOFT'S ON EVERY OPENMSX MACHINE WITH A DISK DRIVE (D-MSWEEP).**
+- [x] **Our files on every openMSX machine with a disk drive (D-MSWEEP).**
       🎚️ TIER 2 — before the Nijmegen fair; not a 0.5 blocker. Filed 2026-12-19; done 2026-12-19.
       Of openMSX's 67 bundled MSX / MSX2 / MSX2+ machines with a disk drive, 35 start here with the ROMs Joost
       supplied ([msweep_roms_20261219.out](../../evidence/msweep_roms_20261219.out)); 32 swept beyond the three

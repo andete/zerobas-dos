@@ -1,4 +1,4 @@
-- [x] **OUR PAGE-0 CALSLT / CALLF RETURN WITH INTERRUPTS OFF, MICROSOFT'S WITH THE ROUTINE'S OWN STATE (D-CALSLTEI).**
+- [x] **Interrupts after CALSLT and CALLF, as Microsoft's (D-CALSLTEI).**
       🎚️ TIER 2 — a compatibility bug of ours; not a 0.5 blocker unless a program in the corpus hits it. Filed 2026-12-19.
       Found by EJECTW (probes/dos/ejectw.asm): a program that calls the main ROM's CHPUT through `$001C` and then
       waits on JIFFY hangs under ours and runs under Microsoft's MSXDOS.SYS ([dirkeep_variants_20261219.out](../../evidence/dirkeep_variants_20261219.out);

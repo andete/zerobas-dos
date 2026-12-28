@@ -1,4 +1,4 @@
-- [x] **MSX-DOS 2, PHASE 1: SIZE IT -- HOW MSXDOS2.SYS IS STARTED AND WHAT IT ASKS OF THE KERNEL (D-DOS2SIZE).**
+- [x] **Phase 1: how MSXDOS2.SYS is started and what it asks of the kernel (D-DOS2SIZE).**
       🎚️ TIER 2 — Joost 2026-12-26: "Start phase 1". The plan: [dos2-plan.md](../../docs/dos2-plan.md). Ours will be
       MSXDOS2.SYS and COMMAND2.COM, following 2.30 + 2.31; the kernel ROM is zerobas's, later. Filed 2026-12-26.
       To do: (1) the capture guard for DOS 2 (mapper segments; the published cells) before any memory is read; (2) the

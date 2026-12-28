@@ -5,7 +5,7 @@
 
 Layout:
   TODO.md                 the SKELETON: the headings and prose of the roadmap, and one stub line per item --
-                          `- [ ] **<title>** -> [<id>](todo/open/<id>.md) <!-- item:open/<id> -->` -- in the
+                          `- [ ] [<title>](todo/open/<id>.md) (<id>) <!-- item:open/<id> -->` -- in the
                           items' order. It is generated from the item files (`python3 tools/todo_items.py --index`,
                           also run by the pre-commit hook); hand edits go into the item files and the prose.
   todo/open/<id>.md       one open item: its text VERBATIM, from its `- [ ]` line on (body lines indented as
@@ -155,8 +155,8 @@ def stub_line(item):
     t = item.title()
     if len(t) > 110:
         t = t[:107].rstrip() + "..."
-    t = t.replace("*", "")
-    return f"- [{box}] **{t}** -> [{item.id}]({item.rel}) <!-- item:{item.state}/{item.id} -->"
+    t = re.sub(rf"\s*\({re.escape(item.id)}\)\.?$", "", t.replace("*", ""))      # the id follows the link
+    return f"- [{box}] [{t}]({item.rel}) ({item.id}) <!-- item:{item.state}/{item.id} -->"
 
 
 def write_index():

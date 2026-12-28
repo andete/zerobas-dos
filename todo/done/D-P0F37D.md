@@ -1,4 +1,4 @@
-- [x] **WHAT THE DISK ROM'S OWN $F37D ANSWERS WITH NO MSXDOS.SYS LOADED (D-P0F37D, decides contract B).**
+- [x] **What the disk ROM's own `$F37D` answers without MSXDOS.SYS (D-P0F37D).**
       🎚️ TIER 1 — Phase 0, measurement 1.
       Boot a data disk into BASIC, so no MSXDOS.SYS is loaded, and call the ROM's `$F37D` for every MSX-DOS 1 function,
       including `$0A` line input and console I/O, with RAM in pages 0 and 1 as a DOS program would have it. On the

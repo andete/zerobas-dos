@@ -1,4 +1,4 @@
-- [x] **UNDER MICROSOFT'S MSXDOS.SYS, DOES RDABS / WRABS WITH THE DMA IN PAGE 0 WORK ON THE VG-8020 + NMS 1200 AND THE NMS 8250? (D-P0ABSBUF, 2026-12-03).**
+- [x] **Do absolute disk reads and writes work with a buffer in page 0? (D-P0ABSBUF).**
       🎚️ TIER 2 — decides whether a published-only MSXDOS.SYS needs a bounce buffer for `$2F` / `$30`.
       From a DOS environment built from published page-0 services, the ROM's `$F37D` hangs on absolute sector I/O
       with the buffer at `$0080` on those two ROMs and works with it in page 3

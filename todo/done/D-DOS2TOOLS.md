@@ -1,4 +1,4 @@
-- [x] **MSX-DOS 2, PHASE 5: OUR XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK AND UNDEL (D-DOS2TOOLS).**
+- [x] **Phase 5: our XCOPY, XDIR, CHKDSK, DISKCOPY, FIXDISK and UNDEL (D-DOS2TOOLS).**
       🎚️ TIER 2 — Joost 2026-12-26: "Start phase 5" ([dos2-plan.md](../../docs/dos2-plan.md)). Follows the programs of the 2.31
       set. Filed 2026-12-26. To do: (1) record what phase 2 left open: CHKDSK and `/F` on damaged disks, FIXDISK on DOS 1
       disks, UNDEL after other disk work, DISKCOPY on one drive, XCOPY's odd forms; (2) write `src/tools2`; (3) every

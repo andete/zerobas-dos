@@ -1,4 +1,4 @@
-- [x] **MSX-DOS 2 IN THE RELEASE BUILD: THE FILES AND THE DOCUMENTATION (D-DOS2REL).**
+- [x] **MSX-DOS 2 in the release: files and documentation (D-DOS2REL).**
       🎚️ TIER 2 — Joost 2026-12-26: "don't forget to also update the docs and the released files as part of the build in
       the end". Filed 2026-12-26. After D-DOS2PROG. `make release` ([make_release.py](../../tools/make_release.py)) packs
       only MSXDOS.SYS and COMMAND.COM today. To do:

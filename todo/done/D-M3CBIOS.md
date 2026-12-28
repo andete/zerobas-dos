@@ -1,4 +1,4 @@
-- [x] **SEVEN RECORDED SCRIPTS WAIT OUT OF CI FOR A NEWER ZEROBAS DISK ROM THAN C-BIOS 0.34'S (D-M3CBIOS).**
+- [x] **All recorded scripts in CI, on C-BIOS 0.35 (D-M3CBIOS).**
       🎚️ TIER 2 — M3 ([build-design.md](../../docs/build-design.md) 5). Filed 2026-12-16.
       Microsoft's answers on C-BIOS 0.34 (zerobas's disk ROM) are recorded ([tests/recorded_cb/](../../tests/recorded_cb/),
       [recorded_cb.sh](../../probes/dos/runs/recorded_cb.sh)); our two files agree on 13 of 22 scripts there (17 since 2026-12-17: cmd_open_misc, cmd_drive, cmd_more and session_ctrl, below), which CI replays

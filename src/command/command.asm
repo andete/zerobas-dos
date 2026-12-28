@@ -30,7 +30,7 @@
         ld de,t_banner
         call prs
         ld hl,t_auto            ; AUTOEXEC.BAT: run in place of the date prompt (batch.md; shell.md: the FOPEN after
-        ld (cmdpos),hl          ; the banner); its %0 is AUTOEXEC
+        ld (cmdpos),hl          ; the banner)
         ld de,cmdfcb
         call pfcb
         ld hl,t_bat
@@ -42,6 +42,8 @@
         call BDOS
         inc a
         jr z,cold1
+        ld hl,t_autoe           ; no line started it: %0 is empty as well (batch.md, cmd_autoexec)
+        ld (cmdpos),hl
         call batini
         jp warm
 cold1:  ld a,(CLOCKF)           ; a clock: no date prompt (shell.md)
@@ -72,7 +74,8 @@ reg1:   ld a,(hl)
         ret
 
 t_banner: db 13, 10, "COMMAND version 1.11", 13, 10, "$"   ; (1.11's: one CR LF less than 1.08's, D-CMD111)
-t_auto: db "AUTOEXEC", 13
+t_auto: db "AUTOEXEC"
+t_autoe: db 13
 
         include "../inc/reloc.inc"
 

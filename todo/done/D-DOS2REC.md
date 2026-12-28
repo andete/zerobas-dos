@@ -1,4 +1,4 @@
-- [x] **MSX-DOS 2, PHASE 2: RECORD EVERY COMMAND UNDER THE ORIGINAL FILES (D-DOS2REC).**
+- [x] **Phase 2: every command recorded under the original files (D-DOS2REC).**
       🎚️ TIER 2 — Joost 2026-12-26: "Start phase 2". The acceptance bar for our MSXDOS2.SYS and COMMAND2.COM
       ([dos2-plan.md](../../docs/dos2-plan.md)). Filed 2026-12-26. To do: (1) a session recorder for DOS 2; (2) a script for each
       command and each of the six separate programs, on kernels 2.20, 2.30 and 2.31; (3) the recordings repeat, and a

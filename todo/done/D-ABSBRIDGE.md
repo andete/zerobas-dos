@@ -1,4 +1,4 @@
-- [x] **WHAT DOES MICROSOFT'S MSXDOS.SYS BRIDGE FOR PAGE-0 SECTOR BUFFERS ON THE NMS 8250? (D-ABSBRIDGE, 2026-12-03).**
+- [x] **How Microsoft's MSXDOS.SYS handles sector buffers in page 0 on the NMS 8250 (D-ABSBRIDGE).**
       🎚️ TIER 4 — only matters if a page-3 bounce buffer for `$2F` / `$30` is not accepted.
       From our published-services DOS environment the NMS 8250's (and NMS 1200's) `$F37D` fails on absolute sectors
       with the buffer in page 0; under Microsoft's MSX-DOS the same works ([phase0-f37d.md](../../docs/phase0-f37d.md)

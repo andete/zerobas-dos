@@ -1,4 +1,4 @@
-- [x] **THE REGISTERS A BDOS CALL RETURNS, AND HL AT A PROGRAM'S ENTRY, AS MICROSOFT'S (D-BDOSREGS).**
+- [x] **The registers a system call returns, as Microsoft's (D-BDOSREGS).**
       🎚️ TIER 2 — zerobas's report 2026-12-20 (its D-DOSCIBDOS, blocked on it): on zerobas-dos 1.0, B C D E (and
       HL, IX, IY in some rows) after a BDOS call follow the disk ROM, where Microsoft's MSXDOS.SYS gives the same on
       the CF-3300 and on zerobas's ROM; and five of its COMMAND.COM rows differ by machine. Filed 2026-12-20.

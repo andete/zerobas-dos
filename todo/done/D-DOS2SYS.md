@@ -1,4 +1,4 @@
-- [x] **MSX-DOS 2, PHASE 3: OUR MSXDOS2.SYS, UNDER THE ORIGINAL COMMAND2.COM (D-DOS2SYS).**
+- [x] **Phase 3: our MSXDOS2.SYS (D-DOS2SYS).**
       🎚️ TIER 2 — Joost 2026-12-26: "Start phase 3" ([dos2-plan.md](../../docs/dos2-plan.md)). Follows 2.30. Filed
       2026-12-26. To do: (1) measure what the shell is given and what happens when it ends (contract D); (2) write
       `src/msxdos2` on the kernel's published entries; (3) every phase 2 session agrees with ours in the original's place, but

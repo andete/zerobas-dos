@@ -1,4 +1,4 @@
-- [x] **MSX-DOS 2, PHASE 4: OUR COMMAND2.COM (D-DOS2CMD).**
+- [x] **Phase 4: our COMMAND2.COM (D-DOS2CMD).**
       🎚️ TIER 2 — Joost 2026-12-26: "Start phase 4" ([dos2-plan.md](../../docs/dos2-plan.md)). Follows 2.31. Filed
       2026-12-26. To do: (1) record the original's system calls (ruling of 2026-12-26) and the odd cases the phase 2
       sessions leave open (`d2_odd1`-`d2_odd6`); (2) write `src/command2`: a resident part that loads programs and

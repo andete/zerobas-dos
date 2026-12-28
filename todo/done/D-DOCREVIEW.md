@@ -1,4 +1,4 @@
-- [x] **THE DOCS REVIEW BEFORE THE FIRST PUBLIC RELEASE: SIX REVIEWERS' FINDINGS (D-DOCREVIEW).**
+- [x] **The review of the documentation before the first public release (D-DOCREVIEW).**
       🎚️ TIER 1 — release prep (paths, README, audit, **docs**, release). Filed 2026-12-16.
       Six fresh read-only reviewers, 2026-12-16 (spec-method.md §6 roles, plus two for the release):
       R1 the command pages as a new MSX user; R2 the command pages as test writer; R3 boot-in + rom-surface as

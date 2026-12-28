@@ -1,4 +1,4 @@
-- [x] **COMMAND.COM 1.11: HOW THE FIXED BUILD DIFFERS FROM THE 1.08 WE FOLLOW (D-CMD111).**
+- [x] **Follow COMMAND.COM 1.11 instead of 1.08 (D-CMD111).**
       🎚️ TIER 1 — Joost 2026-12-19: checked before the 1.0 release ("ideally we should be compatible with
       command.com 1.11, one of the fixed ones"). Filed 2026-12-19.
       MSX-DOS 1.03 + COMMAND 1.11 is what most MSX2 machines and drives shipped with (the NMS 8245 / 8250 / 8255 /

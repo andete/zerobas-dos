@@ -1,0 +1,10 @@
+Result: with an empty %0 in AUTOEXEC.BAT ours agrees with Microsoft's answers in every recorded script: CF 31, HB 31, M2 31, M5 31, CB 30.
+Command: SUBJECT_FILES="MSXDOS.SYS COMMAND.COM" bash probes/dos/runs/subject.sh SCRIPT ...; SUBJECT_CB=1 bash probes/dos/runs/subject.sh SCRIPT ... (every script of tests/recorded and of ci_scripts.txt with cmd_autoexec)
+
+######## cmd_autoexec
+CF: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+HB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M2: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+M5: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording
+######## cmd_autoexec
+CB: AGREE; accepted 1 x free bytes: the files under test; accepted 1 x own wording

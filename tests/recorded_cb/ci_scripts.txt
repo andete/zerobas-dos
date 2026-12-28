@@ -37,3 +37,4 @@ session_errors
 cmd_wpdel
 cmd_wplower
 cmd_docs
+cmd_autoexec
